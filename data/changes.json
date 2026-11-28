@@ -2869,5 +2869,23 @@
   "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-mega-colors-poppy-red",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-11-28T21:49:18+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Cousin A5 book (English)",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-a5-techo-cousin-book-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-28T21:51:29+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "A5 cover · Colors: Chiffon Greige",
+  "url": "https://www.dromgooles.com/products/hobonichi-a5-cousin-cover-only-colors-chiffon-greige",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
