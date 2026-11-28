@@ -53,5 +53,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-inkvent-2026"
+ },
+ {
+  "at": "2026-11-28T16:54:04+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Bubbly",
+  "url": "https://www.atlasstationers.com/products/diamine-inkvent-bubbly-50ml-bottled-ink",
+  "section": "inks",
+  "from": "coming_soon",
+  "to": "sold_out",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
