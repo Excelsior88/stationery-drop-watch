@@ -75,5 +75,16 @@
   "from": "sold_out",
   "to": "coming_soon",
   "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-11-28T20:23:20+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Let It Snow",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-chameleon-bottled-ink-in-let-it-snow-50-ml",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
