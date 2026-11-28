@@ -2860,5 +2860,23 @@
   "url": "https://www.dromgooles.com/products/hobonichi-a5-cousin-cover-only-colors-chiffon-greige",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-11-28T22:50:09+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks cover · minä perhonen: felice (Blue)",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-weeks-cover-mina-perhonen-felice-blue",
+  "from": "in_stock",
+  "to": "coming_soon"
+ },
+ {
+  "at": "2026-11-28T22:51:22+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-akiko-miyakoshi-once-in-spring-4580812709774",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
