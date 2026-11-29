@@ -5038,7 +5038,12 @@ PRINT_DROP_COPY = {
              "Pick your size and a theme, add stickers, washi tape and templates, "
              "then download a print-ready PDF."),
     "note": "The free studio is open in beta. A Stationery Drop Watch creation.",
-    "button": "Try the free beta",
+    "button": "Make custom printable planner pages",
+    # Descriptive link text (SEO, Nov 28): The Print Drop wants to rank for
+    # "custom printable planner pages" and "printable planner inserts".
+    # "free printable planner maker" and "inserts" are both on its landing page.
+    "strip_link": "Make printable planner inserts",
+    "thumb_alt": "The Print Drop, a free printable planner page maker",
 }
 
 def print_drop_card(heading="h2"):
@@ -5046,7 +5051,7 @@ def print_drop_card(heading="h2"):
     c = PRINT_DROP_COPY
     return f"""<aside class="card print-drop-card" id="the-print-drop" aria-labelledby="print-drop-h">
   <a class="print-drop-thumb" href="{PRINT_DROP_URL}" rel="noopener" target="_blank" tabindex="-1" aria-hidden="true">
-    <img src="{PRINT_DROP_ICON}" alt="" width="120" height="120" loading="lazy" decoding="async">
+    <img src="{PRINT_DROP_ICON}" alt="{E(c['thumb_alt'])}" width="120" height="120" loading="lazy" decoding="async">
   </a>
   <div class="print-drop-body">
     <p class="eyebrow">{E(c['eyebrow'])}</p>
@@ -5059,11 +5064,12 @@ def print_drop_card(heading="h2"):
 
 def print_drop_compact():
     """One-line 'Made by us' strip for The Print Drop, placed above the listings. Same one link target as the full card."""
+    c = PRINT_DROP_COPY
     return f"""<aside class="card print-drop-compact" id="the-print-drop" aria-label="Made by us">
   <a class="print-drop-thumb" href="{PRINT_DROP_URL}" rel="noopener" target="_blank" tabindex="-1" aria-hidden="true">
-    <img src="{PRINT_DROP_ICON}" alt="" width="56" height="56" loading="lazy" decoding="async">
+    <img src="{PRINT_DROP_ICON}" alt="{E(c['thumb_alt'])}" width="56" height="56" loading="lazy" decoding="async">
   </a>
-  <p class="print-drop-line"><span class="eyebrow">Made by us</span> <strong>The Print Drop</strong>: a free beta tool for making custom planner pages you print at home. <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">Try it free</a></p>
+  <p class="print-drop-line"><span class="eyebrow">Made by us</span> <strong>The Print Drop</strong>: a free beta tool for making custom planner pages you print at home. <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">{E(c['strip_link'])}</a></p>
 </aside>"""
 
 HOLIDAY_CARD_ENDS = dt.date(2026, 12, 31)  # last day the Hobonichi tracker shows The Holiday Planner Pages
