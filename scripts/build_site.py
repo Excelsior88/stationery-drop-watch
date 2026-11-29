@@ -42,11 +42,14 @@ picks = json.loads((ROOT / "content/editor_picks.json").read_text())
 # Some shops put an availability phrase in the product or variant title ("In Stock - Ships Now",
 # "Preorder Only - Ships Mid February", "... In Stock", "[SOLD OUT]"). Our status column already says
 # that, and a stale phrase can contradict it, so pages show the title without it. A ship date stays.
+# Display only: the status, the row keys and the stock matching never read this cleaned title.
 # The raw data files keep the shop's exact title.
 _TITLE_STATUS = (
-    (re.compile(r"\s*/\s*In Stock - Ships Now\b", re.I), ""),
-    (re.compile(r"\bPreorder Only - (Ships [^/]+)", re.I), r"\1"),
-    (re.compile(r"\s*\[SOLD OUT\]", re.I), ""),
+    (re.compile(r"^\s*PREVIEW\s*[-\u2013\u2014:|]\s*", re.I), ""),  # Wonder Pens leaves "PREVIEW - " on titles after launch
+    (re.compile(r"\s*[/|-]?\s*In Stock\s*-\s*Ships Now\b", re.I), ""),
+    (re.compile(r"\bPre-?order Only - (Ships [^/]+)", re.I), r"\1"),
+    (re.compile(r"\s*\[(?:SOLD OUT|PRE-?ORDER|IN STOCK)\]", re.I), ""),
+    (re.compile(r"\s*[/|-]?\s*Pre-?order\s*$", re.I), ""),
     (re.compile(r"\s+-?\s*In Stock\s*$", re.I), ""),
     (re.compile(r"\s*\u263e"), ""),  # Notebook Therapy's decorative crescent moon in its titles
 )
@@ -883,7 +886,16 @@ def sold_everywhere_html(items, status="status", shop="store_id"):
 # A listing that does not name one is left blank. It is never guessed, and it is never counted as in stock.
 _ISO_SIZE = re.compile(r"\b(A4|A5|A6|A7|B5|B6|B7)\b", re.I)
 _SIZE_RANK = {name: i for i, name in enumerate(
-    ["A6", "A5", "A4", "A7", "B6", "B5", "B7", "Weeks", "Weeks Mega", "Regular", "Card", "Large"])}
+    ["A6", "A5", "A4", "A7", "B6", "B5", "B7", "Letter", "Square", "TN", "Pocket",
+     "Weeks", "Weeks Mega", "Regular", "Card", "Large"])}
+# Archer and Olive names some notebooks by a short code (LS, SQ, 8x8, TN, PS) instead of an A or B paper size.
+# These plain labels apply to dot grid listings only, so the Hobonichi size logic is never touched.
+_DOTGRID_SIZES = (
+    ("Letter", re.compile(r"\b(?:LS|letter)\b", re.I)),
+    ("Square", re.compile(r"\b(?:SQ|square|8\s*[x\u00d7]\s*8)\b", re.I)),
+    ("TN", re.compile(r"\bTN\b", re.I)),
+    ("Pocket", re.compile(r"\b(?:PS|pocket)\b", re.I)),
+)
 
 def listing_blob(p):
     return " ".join(x for x in (p.get("label"), p.get("title"), p.get("canonical")) if x)
@@ -898,6 +910,10 @@ def listing_size(p):
     m = _ISO_SIZE.search(blob)
     if m:
         return m.group(1).upper()
+    if t.startswith("Dot grid"):
+        for name, rx in _DOTGRID_SIZES:
+            if rx.search(blob):
+                return name
     low = blob.lower()
     if "card size" in low:
         return "Card"
@@ -1643,7 +1659,7 @@ def build_privacy():
     body = f"""
 <article class="prose">
 {crumbs((fname, "Privacy"))}
-{eyebrow("Privacy", "updated Nov 23, 2026")}
+{eyebrow("Privacy", "updated Nov 28, 2026")}
 <h1>Privacy</h1>
 <p class="lede">What this site collects, who handles it, and how to reach us. In short: your email address if you sign up for alerts, plus page-view and performance statistics from Cloudflare Web Analytics. The site sets no cookies and runs no ad trackers.</p>
 <h2>Email alerts (Kit)</h2>
@@ -1653,10 +1669,34 @@ def build_privacy():
 <p>Clicking unsubscribe stops future alerts by placing your address on a suppression list so we don't re-email you, whereas emailing {mailto_email()} permanently deletes your record.</p>
 <p>We never sell, rent, or share subscriber emails. Alerts run on your consent, and you can email {mailto_email()} anytime to request access, export, or permanent deletion. Data is processed in the United States. The site and alerts are for people 13 and older. If a child under 13 signed up, email {mailto_email()} and we will delete it.</p>
 <p>The signup form is protected from bots by <a href="https://www.cloudflare.com/application-services/products/turnstile/" target="_blank" rel="noopener">Cloudflare Turnstile</a>, an anti-spam check. On pages with the form, your browser loads a script from Cloudflare (challenges.cloudflare.com) and, when you submit, sends Cloudflare a token that we verify on our server. Cloudflare may look at things like your IP address and browser details to tell people from bots, and may use browser storage for that, under <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">its privacy policy</a>. The form goes through our own server at stationerydropwatch.com/api/subscribe, which passes your email address and chosen trackers to Kit and doesn't store them itself.</p>
+<h2 id="email-you-send-us">Email you send us</h2>
+<p>Email sent to {mailto_email()} is received in a <a href="https://proton.me" target="_blank" rel="noopener">Proton Mail</a> inbox run by Proton AG, our email provider for that address. Your message, your email address and the name your email account shows are stored there under <a href="https://proton.me/legal/privacy" target="_blank" rel="noopener">Proton's privacy policy</a>. We use them to answer you, to carry out a removal or deletion request, and to keep a record of what we said. Writing to us does not add you to the alert list.</p>
 <h2>Hosting</h2>
 <p>The site is hosted on Cloudflare Pages. Cloudflare handles standard request data, such as your IP address, to deliver and protect the site. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's privacy policy</a>.</p>
 <p>The site uses <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a>, a cookie-free analytics service from our host, Cloudflare. It loads a small script (beacon.min.js from static.cloudflareinsights.com) that counts page views and measures how pages perform, and sends those counts to this site at /cdn-cgi/rum. The statistics we can see include pages visited, referrer, browser and device type, country, and load times. Cloudflare says Web Analytics collects the minimum information needed to show how a site performs and does not track individual end users across its customers' Internet properties.</p>
 <p>This site doesn't set its own cookies and doesn't run ad trackers.</p>
+<h2 id="how-long-we-keep-it">How long we keep it</h2>
+<ul>
+<li><strong>Alert signups (Kit):</strong> until you unsubscribe. After you unsubscribe, Kit keeps your address marked as unsubscribed so we don't re-email you. If you email {mailto_email()}, we delete your record completely.</li>
+<li><strong>Our previous email service:</strong> the old subscriber list described under "Email alerts (Kit)" is deleted after December 8, 2026.</li>
+<li><strong>Email you send us:</strong> for as long as it helps us answer you and keep a record of our reply. We delete it sooner if you ask.</li>
+<li><strong>Page-view statistics:</strong> Cloudflare Web Analytics keeps the full beacon data for 7 days, then rolls it into combined figures (about a tenth of the original volume). Its dashboard shows the previous six months, per <a href="https://developers.cloudflare.com/web-analytics/faq/" target="_blank" rel="noopener">Cloudflare's Web Analytics FAQ</a>. We see totals such as pages visited, not individual people.</li>
+<li><strong>Hosting and anti-spam check:</strong> Cloudflare keeps standard request data and Turnstile check data under its own policies. The code behind our signup form doesn't save your email address or IP address; it passes the email address and chosen trackers to Kit.</li>
+</ul>
+<h2 id="eu-uk">If you are in the EU, UK or similar places</h2>
+<p>Stationery Drop Watch LLC, a Michigan limited liability company, decides how the information in this notice is used. We rely on:</p>
+<ul>
+<li><strong>Your consent</strong> to email you restock alerts. You pick the trackers, then click the confirmation link in Kit's email. You can withdraw consent at any time by clicking unsubscribe in any alert or emailing {mailto_email()}.</li>
+<li><strong>Our legitimate interests</strong> in running, securing and improving the site (hosting, the Turnstile anti-spam check, Cloudflare Web Analytics page-view statistics, and Kit's open and click counts that show whether alerts are read), and in answering the emails you send us. We keep this light: the site sets no cookies and runs no ad trackers.</li>
+</ul>
+<p>You have the right to access your personal data, correct it, have it deleted, restrict or object to how we use it, receive a copy of it, and withdraw your consent. You can also complain to your local data protection authority, such as the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">UK Information Commissioner's Office</a> or one on the <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en" target="_blank" rel="noopener">EU list</a>. To use these rights, email {mailto_email()}. We may need to confirm the request comes from you, and we'll reply within 30 days. We don't make decisions about you by automated means or build profiles of you.</p>
+<p>We are based in the United States. Our providers (Kit, Cloudflare and Proton) may process information in the United States and other countries where they operate, under their own privacy policies and agreements with us.</p>
+<h2 id="california">California residents</h2>
+<p>If you live in California, you have the right to know what personal information we collect and how we use it, to ask us to delete or correct it, and to opt out of its sale or sharing. We collect your email address and the trackers you pick (from you, when you sign up), email open and click counts (from Kit), and what you write to us if you email us. We use it for the purposes described above. We do not sell personal information, we do not share it for cross-context behavioral advertising, and we do not use or disclose sensitive personal information. We only share it with the service providers named in this notice, so they can run the site, send alerts and handle email for us. To make a request, email {mailto_email()}. We may need to confirm the request comes from you, and we won't treat you differently for using your rights.</p>
+<h2 id="children">Children</h2>
+<p>The site and alerts are for people 13 and older. We don't knowingly collect personal information from children under 13, in line with the U.S. Children's Online Privacy Protection Act (COPPA). If you believe a child under 13 has signed up for alerts or emailed us, email {mailto_email()} and we will delete it.</p>
+<h2 id="changes">Changes to this notice</h2>
+<p>If we start collecting something new or change who handles your information, we'll update this page and the date at the top.</p>
 <h2>Links to other sites</h2>
 <p>When you follow a link to a shop we track, or to Amazon, Etsy, or Teachers Pay Teachers for our own planners, journals, and printables, that site has its own privacy policy. This site doesn't set cookies to credit those visits.</p>
 <p>We don't use affiliate links on Stationery Drop Watch.</p>
@@ -3267,7 +3307,7 @@ def hobo_design_nav():
     return (f'<details class="design-fold" id="by-product"><summary>Design pages ({len(links)})</summary>'
             f'<ul class="link-list">{"".join(links)}</ul></details>')
 
-STATIC_LASTMOD = {"hobonichi-2027/": "2026-11-27", "about/": "2026-11-22", "privacy/": "2026-11-22", "terms/": "2026-11-23", "transparency/": "2026-11-25", TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
+STATIC_LASTMOD = {"hobonichi-2027/": "2026-11-27", "about/": "2026-11-22", "privacy/": "2026-11-28", "terms/": "2026-11-23", "transparency/": "2026-11-25", TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
 
 def build_sitemap():
     home_mod = latest(*[p.get("status_since") for p in stock["products"]], *[c["at"] for c in changes], CONTENT_LASTMOD)
