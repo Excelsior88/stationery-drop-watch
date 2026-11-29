@@ -189,7 +189,9 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         )
         self.assertNotIn("&lt;time", html)
         lede = re.search(r'<p class="lede">(.*?)</p>', html, re.S).group(1)
-        self.assertIn('<time class="time-instant" datetime="2026-11-29T00:07:00-05:00">12:07 AM ET</time>', lede)
+        # Plain text (no time tag): local-time.js would otherwise rewrite a time tag and repeat the date.
+        self.assertIn("around 12:07 AM ET", lede)
+        self.assertNotIn("<time", lede)
         self.assertNotIn("at Nov 29", lede)
 
     def test_cutoff_rows_use_parallel_order_by_wording(self):
