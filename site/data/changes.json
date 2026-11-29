@@ -2950,5 +2950,14 @@
   "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-colours-midnight-blue-4580812709750",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-11-29T15:48:45+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "Weeks · Moomin: At the Table",
+  "url": "https://www.thejournalshop.com/products/hobonichi-2027-weeks-moomin-at-the-table",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
