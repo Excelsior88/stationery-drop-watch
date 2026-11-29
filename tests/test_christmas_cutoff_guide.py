@@ -1,0 +1,143 @@
+"""Christmas 2026 last-order guide (built Nov 29, 2026; needs the owner's yes before it goes live)."""
+import html as htmllib
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_site as site
+
+SLUG = "last-day-to-order-for-christmas-delivery-2026"
+BANNED = re.compile(r"designphil|midori|traveler|pen heaven|appelboom|oblation|pen chalet|amazon\.|amzn\.|[?&]tag=", re.I)
+POSTED = (
+    "The Goulet Pen Company",
+    "Yoseka Stationery",
+    "Laywine's",
+    "M.Lovewell",
+    "Lovenotebooks",
+    "Baum-kuchen",
+    "Blesket Canada",
+    "Kinokuniya USA",
+)
+SOURCES = (
+    "https://www.gouletpens.com/policies/shipping-policy",
+    "https://yosekastationery.com/blogs/news/2026-yoseka-holiday-schedule",
+    "https://laywines.com/pages/copy-of-holiday-2025-shipping-deadlines",
+    "https://www.mlovewell.com/policies/shipping-policy",
+    "https://lovenotebooks.com/pages/holiday-shipping-calendar",
+    "https://www.baum-kuchen.net/",
+    "https://blesket.com/pages/stationery-store-near-toronto",
+    "https://usa.kinokuniya.com/",
+    "https://www.usps.com/holiday/holiday-shipping-dates.htm",
+    "https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm",
+    "https://assets.ups.com/adobe/assets/urn:aaid:aem:e8548535-8096-4fa9-9cef-2b81aef7c26c/original/as/year-end-holiday-schedule-us-en.pdf",
+    "https://www.fedex.com/content/dam/fedex/us-united-states/services/2026_Peak_Last_Day_to_ship.pdf",
+    "https://www.fedex.com/en-us/holiday/last-days-to-ship.html",
+)
+
+
+def doc():
+    fname, html = site.build_christmas_cutoffs()
+    assert fname == SLUG + "/"
+    return html
+
+
+def visible(html):
+    main = re.search(r"<main.*?</main>", html, re.S).group(0)
+    return htmllib.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>", "", main, flags=re.S)))
+
+
+class ChristmasCutoffGuideTests(unittest.TestCase):
+    def test_slug_and_listing_everywhere(self):
+        self.assertIn((SLUG + "/", "Christmas delivery order dates (2026)"), site.GUIDES)
+        self.assertEqual(len(site.GUIDES), 8)
+        self.assertIn(SLUG + "/", site.GUIDE_BLURBS)
+        _, idx = site.build_guides_index()
+        self.assertIn("8 guides", idx)
+        self.assertIn(f'href="/{SLUG}/"', idx)
+        start = idx.index('<ul class="guide-list">')
+        self.assertEqual(idx[start:idx.index("</ul>", start)].count("<li>"), len(site.GUIDES))
+        self.assertIn(f"/{SLUG}/", site.build_sitemap())
+        items = site.search_index()["items"]
+        self.assertTrue(any(i["id"] == "guide-" + SLUG and i["u"] == f"/{SLUG}/" for i in items))
+
+    def test_meta_and_typography(self):
+        html = doc()
+        desc = re.search(r'<meta name="description" content="([^"]*)"', html).group(1)
+        self.assertLessEqual(len(htmllib.unescape(desc)), 155)
+        self.assertGreaterEqual(len(htmllib.unescape(desc)), 110)
+        self.assertIn(f'<link rel="canonical" href="https://stationerydropwatch.com/{SLUG}/">', html)
+        text = visible(html) + htmllib.unescape(desc)
+        self.assertNotIn("\u2014", html)  # no em dashes anywhere on the page
+        self.assertNotIn("\u2013", text)  # nor en dashes in the visible text
+        self.assertNotIn(" bullet journal", text.lower())
+        self.assertNotRegex(html, BANNED)
+        article = re.search(r"<article.*?</article>", html, re.S).group(0)
+        self.assertNotIn("Stationery Drop Watch LLC", article)
+        self.assertIn("Guides", html)
+        self.assertIn('aria-current=page', re.search(r'<nav class="site-nav site-nav-bar" aria-label="Main">(.*?)</nav>', html).group(1))
+        self.assertIn('href="/guides/"', html)
+
+    def test_json_ld_parses(self):
+        html = doc()
+        blocks = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+        kinds = {b["@type"] for b in blocks}
+        self.assertTrue({"Article", "FAQPage", "BreadcrumbList"} <= kinds)
+        art = next(b for b in blocks if b["@type"] == "Article")
+        self.assertEqual(art["datePublished"], "2026-12-01")
+        self.assertGreaterEqual(art["dateModified"], art["datePublished"])
+        self.assertEqual(art["headline"], "Last day to order stationery for Christmas delivery, shop by shop (2026)")
+
+    def test_posted_shops_and_sources(self):
+        html = doc()
+        text = visible(html)
+        for name in POSTED:
+            self.assertIn(name, text)
+        for url in SOURCES:
+            self.assertIn(url, html)
+        self.assertNotIn("2026-holiday-reminders", html)  # that Yoseka URL is the 2025 post
+        self.assertIn("Carrier ship-by dates (not shop dates)", text)
+        self.assertIn("not posted a 2026 cutoff yet", text.lower())
+        # dates we actually read
+        self.assertIn("December 15", text)  # Goulet Standard US
+        self.assertIn("December 16", text)  # Yoseka / Lovenotebooks priority
+        self.assertIn("December 14", text)  # M.Lovewell / Lovenotebooks standard / Laywine's
+        self.assertIn("December 7", text)  # Baum / Goulet FedEx Economy
+        self.assertIn("December 3", text)  # Kinokuniya
+        self.assertIn("December 15", text)  # Blesket too
+        self.assertIn("not a US cutoff", text)
+        self.assertIn("Christmas delivery is not guaranteed", text)
+
+    def test_not_posted_lists_the_other_tracked_shops(self):
+        html = doc()
+        text = visible(html)
+        posted_ids = set(site.XMAS_POSTED_IDS)
+        names = site.tracked_shop_names()
+        self.assertEqual(len(posted_ids), 8)
+        self.assertEqual(len(names) - 8, 26)
+        for sid, name in names.items():
+            if sid in posted_ids:
+                continue
+            self.assertIn(name, text)
+        # do not treat a leftover older schedule, or a Cult Pens partner estimate, as a shop cutoff
+        self.assertNotIn("JetPens", "".join(n for n in POSTED))
+        self.assertIn("JetPens", text)
+
+    def test_does_not_invent_cutoffs(self):
+        html = doc()
+        text = visible(html)
+        # JetPens must appear only as not posted, never with a made-up date
+        not_posted = text[text.index("Shops that have not posted a 2026 cutoff yet"):]
+        self.assertIn("JetPens", not_posted)
+        self.assertNotIn("order by about Dec", text.lower())
+        self.assertNotIn("Designphil", text)
+        self.assertNotIn("MIDORI", text)
+        self.assertNotIn("Traveler's", text)
+        self.assertNotIn("Travellers", text)
+
+
+if __name__ == "__main__":
+    unittest.main()
