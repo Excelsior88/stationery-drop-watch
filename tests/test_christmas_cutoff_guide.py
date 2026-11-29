@@ -138,6 +138,30 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         self.assertNotIn("Traveler's", text)
         self.assertNotIn("Travellers", text)
 
+    def test_country_badges_match_stores_and_sit_under_shop_names(self):
+        html = doc()
+        names = site.tracked_shop_names()
+        self.assertEqual(len(names), 34)
+        article = re.search(r"<article.*?</article>", html, re.S).group(0)
+        for sid, name in names.items():
+            self.assertIn(sid, site.REGION)
+            self.assertIn(site.REGION[sid], site.REGION_NAME)
+            tag = site.region_tag(sid)
+            self.assertTrue(tag)
+            # Same helper markup the trackers use, on the line under the shop name.
+            self.assertIn(f"{site.E(name)}<br>{tag.lstrip()}", article)
+            self.assertIn(f'data-store="{sid}"', article)
+            self.assertIn(f'data-country="{site.REGION[sid]}"', article)
+        # Display names already strip a trailing country (Leuchtturm1917 US); the badge carries it.
+        self.assertIn("Leuchtturm1917 (official)<br>" + site.region_tag("leuchtturm-us").lstrip(), article)
+        self.assertIn("Country tags show where each shop is based, not where it ships", article)
+        # Both shop tables use the tracker table classes.
+        self.assertGreaterEqual(article.count('<div class="table-wrap"><table class="stock">'), 2)
+        # No guessed country codes: every badge in the article is from REGION.
+        codes = set(re.findall(r'<span class="region"[^>]*>([A-Z]{2})</span>', article))
+        self.assertTrue(codes <= set(site.REGION_NAME))
+        self.assertTrue(codes <= {site.REGION[sid] for sid in names})
+
 
 if __name__ == "__main__":
     unittest.main()

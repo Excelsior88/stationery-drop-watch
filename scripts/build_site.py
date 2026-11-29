@@ -4558,53 +4558,59 @@ def build_christmas_cutoffs():
                         key=lambda item: item[1].casefold())
     n_posted = len(XMAS_POSTED_IDS)
     n_waiting = len(not_posted)
-    waiting = "".join(f"<li>{E(name)}</li>" for _, name in not_posted)
+    missing_region = [sid for sid in names if not region_tag(sid)]
+    if missing_region:
+        raise SystemExit(f"Christmas cutoff guide: no country tag in stores.json for {missing_region}")
+
+    def shop_name_cell(sid):
+        """Shop name with the same country badge the trackers use, on the line under the name."""
+        return f'{E(names[sid])}<br>{region_tag(sid).lstrip()}'
 
     def src(n, label):
         return f'<a href="#src-xmas-{n}">{E(label)}</a>'
 
     rows = [
-        ("The Goulet Pen Company",
+        ("goulet",
          "<strong>United States.</strong> Order by December 15 with Standard; December 21 with FedEx 2Day; "
          "December 22 with FedEx Overnight.<br>"
          "<strong>International.</strong> Order ASAP with Standard International; December 7 with FedEx Economy; "
          "December 11 with FedEx Priority.<br>"
          '<span class="muted small">FedEx processing: orders in by 11 AM ET ship the same business day.</span>',
          src(1, "[1]")),
-        ("Yoseka Stationery",
+        ("yoseka",
          "Place your order by December 16 so it can ship in time to reach you for the holidays. "
          "The post does not name a shipping method, and it does not split the United States from international orders. "
          "Online shipping pauses from December 25 to January 1 and resumes on January 2.",
          src(2, "[2]")),
-        ("Laywine's",
+        ("laywines",
          "A Canadian shop. Dates are guidelines only, for delivery by 25 December 2026.<br>"
          "Standard: Canada territories 30 November 2026; Canada excluding territories, and international outside Canada, "
          "14 December 2026; Toronto, the GTA, Montreal, Calgary and Vancouver, 17 December 2026.<br>"
          "Expedited 19 December 2026; Express 22 December 2026; GTA same-day by 11:00 a.m. (ET) on 24 December 2026.<br>"
          '<span class="muted small">No US-destination table is posted.</span>',
          src(3, "[3]")),
-        ("M.Lovewell",
+        ("mlovewell",
          "Order by December 14 to get it by December 25. The shipping method is not stated. "
          "An international cutoff is not posted (the shop ships to Canada, Australia and the UK). "
          "Delivery times are not guaranteed. The shop also notes possible shipping delays through January 2027.",
          src(4, "[4]")),
-        ("Lovenotebooks",
+        ("lovenotebooks",
          "Dates below are for domestic shipments in the USA: December 14 last order date for standard shipping; "
          "December 16 last order date for priority shipping; December 18 last order date for express shipping, "
          "to arrive before Christmas. An international cutoff is not posted. Engraving adds three weeks. "
          "The calendar does not print the year; its page was last updated October 10, 2026.",
          src(5, "[5]")),
-        ("Baum-kuchen",
+        ("baum",
          "To receive your package before December 24, place your order by December 7 so it is picked up by the "
          "shipping carriers before their holiday delivery cutoff. The method and an international cutoff are not stated. "
          "The announcement does not print the year; it was on the shop's homepage when we read it.",
          src(6, "[6]")),
-        ("Blesket Canada",
+        ("blesket",
          "To receive an online order before Christmas, order by Tuesday, December 15. Store pickup is available until "
          "Wednesday, December 23. The store is closed from Thursday, December 24, 2026 to Monday, January 4, 2027. "
          "The shipping method is not stated. This is a Canada online cutoff, not a US cutoff.",
          src(7, "[7]")),
-        ("Kinokuniya USA",
+        ("kinousa",
          "Place your orders by Thursday, December 3. The shop says it will do its very best to get your order to you "
          "in time, but Christmas delivery is not guaranteed. The shipping method is not stated. "
          "The banner does not print the year; December 3, 2026 is a Thursday.",
@@ -4613,7 +4619,17 @@ def build_christmas_cutoffs():
     table = (
         '<div class="table-wrap"><table class="stock">'
         "<thead><tr><th>Shop</th><th>Last day to order, as the shop published it</th><th>Source</th></tr></thead><tbody>"
-        + "".join(f"<tr><td>{E(shop)}</td><td>{cell}</td><td>{source}</td></tr>" for shop, cell, source in rows)
+        + "".join(
+            f'<tr data-store="{E(sid)}" data-country="{E(REGION[sid])}"><td>{shop_name_cell(sid)}</td><td>{cell}</td><td>{source}</td></tr>'
+            for sid, cell, source in rows)
+        + "</tbody></table></div>"
+    )
+    waiting = (
+        '<div class="table-wrap"><table class="stock">'
+        "<thead><tr><th>Shop</th></tr></thead><tbody>"
+        + "".join(
+            f'<tr data-store="{E(sid)}" data-country="{E(REGION[sid])}"><td>{shop_name_cell(sid)}</td></tr>'
+            for sid, _name in not_posted)
         + "</tbody></table></div>"
     )
     faq = [
@@ -4661,12 +4677,14 @@ def build_christmas_cutoffs():
 <section class="card" id="shops">
   <h2>Shops that have posted 2026 dates</h2>
   <p>Read the source link for the shop's full wording, including any caveats.</p>
+  {region_legend(list(XMAS_POSTED_IDS))}
   {table}
 </section>
 <section class="card" id="not-posted">
   <h2>Shops that have not posted a 2026 cutoff yet</h2>
   <p>We checked for a 2026 holiday or Christmas last-order date on each of these shops. None had published one when we looked. A few still show an older year's schedule, or a shipping estimate that is not the shop's own last-order date; those are not listed as 2026 cutoffs.</p>
-  <ul>{waiting}</ul>
+  {region_legend([sid for sid, _name in not_posted])}
+  {waiting}
 </section>
 <section class="card" id="carriers">
   <h2>Carrier ship-by dates (not shop dates)</h2>
