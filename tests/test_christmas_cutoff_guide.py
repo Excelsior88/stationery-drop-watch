@@ -113,6 +113,8 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         self.assertIn("December 15", text)  # Blesket too
         self.assertIn("not a US cutoff", text)
         self.assertIn("Christmas delivery is not guaranteed", text)
+        self.assertIn("November 30, 2026", text)  # Laywine's Standard to Canada territories
+        self.assertIn("has passed", text.lower())  # that territories date, static for Dec 1 go-live
 
     def test_not_posted_lists_the_other_tracked_shops(self):
         html = doc()
@@ -231,6 +233,9 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
                     self.assertIn("Shipping method is not stated", cell, sid)
             if sid in ("yoseka", "mlovewell", "lovenotebooks", "baum"):
                 self.assertIn("An international cutoff is not posted", cell, sid)
+            if sid == "laywines":
+                self.assertIn("The Standard cutoff to Canada territories, Monday, November 30, 2026, has passed.", cell)
+                self.assertIn("Order by Monday, December 14, 2026 with Standard to the rest of Canada", cell)
 
 
 if __name__ == "__main__":

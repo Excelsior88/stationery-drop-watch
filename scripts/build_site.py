@@ -4583,7 +4583,8 @@ def build_christmas_cutoffs():
          "Online shipping pauses from December 25 to January 1 and resumes on January 2.",
          src(2, "[2]")),
         ("laywines",
-         "Order by Monday, November 30, 2026 with Standard to Canada territories; Monday, December 14, 2026 with Standard to the rest of Canada, "
+         "The Standard cutoff to Canada territories, Monday, November 30, 2026, has passed. "
+         "Order by Monday, December 14, 2026 with Standard to the rest of Canada, "
          "and with Standard International outside Canada; Thursday, December 17, 2026 with Standard to Toronto, the GTA, Montreal, Calgary and Vancouver.<br>"
          "Order by Saturday, December 19, 2026 with Expedited, and Tuesday, December 22, 2026 with Express, to Canada excluding territories. "
          "GTA same-day: order by 11:00 a.m. (ET) on Thursday, December 24, 2026.<br>"
