@@ -4660,7 +4660,7 @@ def build_christmas_cutoffs():
     modified = max(published, guide_modified(build_christmas_cutoffs))
     title = "Last day to order stationery for Christmas delivery, shop by shop (2026)"
     body = f"""
-<article class="prose guide">
+<article class="prose guide xmas-cutoffs">
 {crumbs(("guides/", "Guides"), (fname, "Christmas delivery order dates (2026)"))}
 <p class="eyebrow">Guide · Christmas delivery 2026 · checked {checked}, {n_posted} shops have posted a cutoff</p>
 <h1>{title}</h1>

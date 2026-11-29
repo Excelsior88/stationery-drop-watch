@@ -819,3 +819,31 @@ table.stock.compare thead th{vertical-align:top}
 @media (max-width:640px){
   .guide-fold>summary{min-height:44px;flex-wrap:wrap;font-size:1.05rem}
 }
+/* Christmas cutoff guide only: on phones, do not mid-word-break table text.
+   Trackers and other pages keep the site-wide table-layout:fixed / overflow-wrap:anywhere rules. */
+@media (max-width:640px){
+  article.xmas-cutoffs .table-wrap{overflow-x:visible}
+  article.xmas-cutoffs table.stock{table-layout:auto}
+  article.xmas-cutoffs .stock th,article.xmas-cutoffs .stock td{
+    overflow-wrap:break-word;word-break:normal;hyphens:none;-webkit-hyphens:none
+  }
+  /* Posted dates: stack each row into a card so the cutoff text can use the full width. */
+  article.xmas-cutoffs #shops .table-wrap{border:0;background:transparent}
+  article.xmas-cutoffs #shops .stock thead{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0
+  }
+  article.xmas-cutoffs #shops .stock tbody tr{
+    display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;background:var(--paper)
+  }
+  article.xmas-cutoffs #shops .stock tbody tr:last-child{margin-bottom:0}
+  article.xmas-cutoffs #shops .stock td{display:block;border-top:0;padding:0;width:auto}
+  article.xmas-cutoffs #shops .stock td:first-child{font-weight:500;margin-bottom:8px}
+  article.xmas-cutoffs #shops .stock td:nth-child(2){margin-bottom:8px}
+  article.xmas-cutoffs #shops .stock td:last-child{
+    font:500 .9rem/1.4 var(--sans)
+  }
+  article.xmas-cutoffs #shops .stock td:last-child::before{
+    content:"Source ";font:600 .74rem var(--sans);letter-spacing:.04em;color:var(--ink-2)
+  }
+}

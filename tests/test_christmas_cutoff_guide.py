@@ -165,6 +165,26 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         self.assertTrue(codes <= set(site.REGION_NAME))
         self.assertTrue(codes <= {site.REGION[sid] for sid in names})
 
+    def test_phone_table_wrap_is_scoped_to_this_guide(self):
+        html = doc()
+        article = re.search(r"<article[^>]*>", html).group(0)
+        self.assertIn('class="prose guide xmas-cutoffs"', article)
+        css = (ROOT / "site/assets/style.css").read_text()
+        start = css.index("/* Christmas cutoff guide only")
+        block = css[start:]
+        self.assertIn("@media (max-width:640px)", block)
+        self.assertIn("article.xmas-cutoffs", block)
+        self.assertIn("overflow-wrap:break-word", block)
+        self.assertIn("word-break:normal", block)
+        self.assertIn("hyphens:none", block)
+        # Site-wide tracker rules stay as they were.
+        self.assertIn("table.stock{table-layout:fixed}", css)
+        self.assertIn(".stock td,.stock th{overflow-wrap:anywhere}", css)
+        # Other pages do not get the hook.
+        self.assertNotIn("xmas-cutoffs", site.build_hobo_tracker())
+        self.assertNotIn("xmas-cutoffs", site.build_gift_guide()[1])
+        self.assertNotIn("xmas-cutoffs", site.build_guides_index()[1])
+
     def test_posted_shops_are_open_then_not_posted_fold_then_carriers(self):
         html = doc()
         # Posted dates are a normal open section, not a fold.
