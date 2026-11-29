@@ -4674,6 +4674,22 @@ def build_christmas_cutoffs():
     <li>USPS, UPS and FedEx dates in the carrier section come from the carriers' own 2026 pages. They are not shop cutoffs.</li>
   </ul>
 </section>
+<section class="card" id="shops">
+  <h2>Shops that have posted 2026 dates</h2>
+  <p>Open the source link to read the shop's full wording.</p>
+  {region_legend(list(XMAS_POSTED_IDS))}
+  {table}
+</section>
+<section class="card" id="not-posted">
+  <details class="guide-fold">
+    <summary>Show {n_waiting} shops that haven't posted yet</summary>
+    <div class="guide-fold-body">
+      <p>We looked for a 2026 holiday or Christmas last-order date on each of these shops, and none had posted a 2026 cutoff yet. A few still show an older year's schedule, or a shipping estimate that is not the shop's own last-order date. Those are not listed as 2026 cutoffs.</p>
+      {region_legend([sid for sid, _name in not_posted])}
+      {waiting}
+    </div>
+  </details>
+</section>
 <section class="card" id="carriers">
   <h2>Carrier ship-by dates (not shop dates)</h2>
   <p>These dates come from the carriers, not from the stationery shops. A shop may close its order window earlier so it can pack and hand the package off in time. Customs can add time to international shipments. The carriers say dates can change; confirm on their pages.</p>
@@ -4704,26 +4720,7 @@ def build_christmas_cutoffs():
     <li>U.S. to Puerto Rico follows a similar pattern to Canada on the FedEx chart. For other international destinations, FedEx points to its rate tool.</li>
   </ul>
 </section>
-<section class="card" id="shops">
-  <details class="guide-fold">
-    <summary>Show {n_posted} shops with posted dates</summary>
-    <div class="guide-fold-body">
-      <p>Open the source link to read the shop's full wording.</p>
-      {region_legend(list(XMAS_POSTED_IDS))}
-      {table}
-    </div>
-  </details>
-</section>
-<section class="card" id="not-posted">
-  <details class="guide-fold">
-    <summary>Show {n_waiting} shops that haven't posted yet</summary>
-    <div class="guide-fold-body">
-      <p>We looked for a 2026 holiday or Christmas last-order date on each of these shops, and none had posted a 2026 cutoff yet. A few still show an older year's schedule, or a shipping estimate that is not the shop's own last-order date. Those are not listed as 2026 cutoffs.</p>
-      {region_legend([sid for sid, _name in not_posted])}
-      {waiting}
-    </div>
-  </details>
-</section>
+
 <section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
 <h2>Sources</h2>
 <ol class="sources">

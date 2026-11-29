@@ -165,19 +165,23 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         self.assertTrue(codes <= set(site.REGION_NAME))
         self.assertTrue(codes <= {site.REGION[sid] for sid in names})
 
-    def test_shop_tables_are_collapsed_details_and_carriers_sit_near_the_top(self):
+    def test_posted_shops_are_open_then_not_posted_fold_then_carriers(self):
         html = doc()
-        # Native details/summary, no open attribute, so both tables start collapsed with no JS.
+        # Posted dates are a normal open section, not a fold.
+        self.assertIn("<h2>Shops that have posted 2026 dates</h2>", html)
+        self.assertNotIn("Show 8 shops with posted dates", html)
+        shops = re.search(r'<section class="card" id="shops">.*?</section>', html, re.S).group(0)
+        self.assertNotIn("<details", shops)
+        self.assertIn('<div class="table-wrap"><table class="stock">', shops)
+        # Only the not-posted list is a native details/summary, loaded collapsed, no JS.
         folds = re.findall(r'<details class="guide-fold"(.*?)>', html)
-        self.assertEqual(len(folds), 2)
+        self.assertEqual(len(folds), 1)
         self.assertTrue(all("open" not in attrs for attrs in folds))
-        self.assertIn(f"Show {len(site.XMAS_POSTED_IDS)} shops with posted dates", html)
         self.assertIn(f"Show {len(site.tracked_shop_names()) - len(site.XMAS_POSTED_IDS)} shops that haven't posted yet", html)
-        self.assertIn("<summary>", html)
-        # Carrier dates come before the shop folds, so they sit near the top when the tables are closed.
-        self.assertLess(html.index('id="carriers"'), html.index('id="shops"'))
+        # After the quick answer: posted shops, then the not-posted fold, then carrier dates.
+        self.assertLess(html.index('id="quick"'), html.index('id="shops"'))
         self.assertLess(html.index('id="shops"'), html.index('id="not-posted"'))
-        self.assertLess(html.index('id="quick"'), html.index('id="carriers"'))
+        self.assertLess(html.index('id="not-posted"'), html.index('id="carriers"'))
 
     def test_eyebrow_renders_the_checked_time_tag(self):
         html = doc()
