@@ -93,6 +93,16 @@ jobs:
           test -f out/index.html && test -f out/404.html && test -f out/data/stock.json && test -f out/.well-known/security.txt
           ls -la out
 
+      # IndexNow (scripts/indexnow.py): the fingerprints live on the site now are the previous deploy's.
+      # Missing (first deploy) means this deploy is the baseline and nothing is sent. Neither step may soften errors with a workflow flag
+      # (tests/test_require_fresh_pages_artifact.py), so both end in `|| echo` and cannot fail.
+      - name: IndexNow - read the live page fingerprints
+        if: success() && steps.gate.outputs.enabled == 'true'
+        run: |
+          curl -fsS --max-time 20 -H 'Cache-Control: no-cache' -o /tmp/indexnow-prev.json \
+            "https://stationerydropwatch.com/data/indexnow-pages.json?run=${{ github.run_id }}" \
+            || echo "No live page fingerprints; this deploy is the IndexNow baseline."
+
       - uses: actions/setup-node@v7
         if: success() && steps.gate.outputs.enabled == 'true'
         with:
@@ -119,3 +129,11 @@ jobs:
           npx --yes wrangler@4 pages deploy out \
             --project-name="$CF_PROJECT" --branch=main \
             --commit-hash="${{ github.event.workflow_run.head_sha }}" --commit-dirty=true
+
+      # Only pages whose content changed (new, edited or removed sitemap pages); stock-only runs send nothing.
+      # Logs the URLs and IndexNow's HTTP status. Never fails the deploy.
+      - name: IndexNow - submit pages whose content changed
+        if: success() && steps.gate.outputs.enabled == 'true'
+        run: |
+          python3 scripts/indexnow.py ping --old /tmp/indexnow-prev.json --new out/data/indexnow-pages.json \
+            || echo "::warning::IndexNow step errored; the deploy above is unaffected."

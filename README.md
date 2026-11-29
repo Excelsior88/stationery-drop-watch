@@ -16,6 +16,15 @@ Live at https://stationerydropwatch.com/. A restock tracker, checked about every
 
 Pen stock and other paper are not tracked.
 
+### IndexNow (`scripts/indexnow.py`)
+
+After each production Cloudflare deploy, pages whose content changed are sent to IndexNow (Bing, Yandex and others share it). The key is public by design and is served at `/e17e837930352dd6bc6624c25bca8822.txt` (`site/`).
+
+- The checker job runs `python scripts/indexnow.py fingerprint` after its data commit. It builds a copy of the repo with every checker-written value (statuses, prices, variant counts, check and restock times, the restock feed) set to one fixed value, then hashes each sitemap page's title, meta description, canonical and `<main>` without `<time>` elements. The hashes ship as `/data/indexnow-pages.json` (never committed).
+- The deploy job reads the live copy of that file before uploading, then after a successful upload runs `indexnow.py ping`: new, changed and removed sitemap pages only, capped at 200, nothing sent when nothing changed. URLs and the HTTP status go to the workflow log. Neither step can fail the deploy. With no live file (the first deploy), that deploy is the baseline.
+- Stock-only runs give identical hashes, so they never ping (checked against the last 40 commits on main: every `data:` commit gave 0 URLs except one that added the first check of new Robert Oster listings).
+- Preview: `python3 scripts/indexnow.py ping --old A.json --new B.json --dry-run`.
+
 ### Ink tracker (`scripts/ink_tracker.py`)
 
     python3 scripts/ink_tracker.py check      # every checker run (check-and-deploy.yml): data/inks/stock.json, changes.json, retired.json

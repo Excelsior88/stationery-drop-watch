@@ -134,6 +134,13 @@ jobs:
             --data @/tmp/ping.json)
           echo "Webhook responded HTTP $code"
 
+      # IndexNow: stock-independent page fingerprints (scripts/indexnow.py), shipped with the site as
+      # data/indexnow-pages.json after the data commit, so they are never committed. cloudflare-pages.yml
+      # compares them with the live copy after a deploy. A failure here never blocks the deploy.
+      - name: IndexNow page fingerprints
+        continue-on-error: true
+        run: python scripts/indexnow.py fingerprint
+
       # Site artifact for "Deploy to Cloudflare Pages" (download name: github-pages).
       # GitHub Pages is not published from this workflow. The old publish step only updated
       # excelsior88.github.io/stationery-drop-watch/, which 301-redirects to stationerydropwatch.com.
