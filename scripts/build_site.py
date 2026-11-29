@@ -4571,54 +4571,54 @@ def build_christmas_cutoffs():
 
     rows = [
         ("goulet",
-         "<strong>United States.</strong> Order by December 15 with Standard; December 21 with FedEx 2Day; "
-         "December 22 with FedEx Overnight.<br>"
-         "<strong>International.</strong> Order ASAP with Standard International; December 7 with FedEx Economy; "
-         "December 11 with FedEx Priority.<br>"
+         "<strong>United States.</strong> Order by Tuesday, December 15 with Standard; by Monday, December 21 with FedEx 2Day; "
+         "by Tuesday, December 22 with FedEx Overnight.<br>"
+         "<strong>International.</strong> Order ASAP with Standard International; order by Monday, December 7 with FedEx Economy; "
+         "by Friday, December 11 with FedEx Priority.<br>"
          '<span class="muted small">FedEx processing: orders in by 11 AM ET ship the same business day.</span>',
          src(1, "[1]")),
         ("yoseka",
-         "Place your order by December 16 so it can ship in time to reach you for the holidays. "
-         "The post does not name a shipping method, and it does not split the United States from international orders. "
+         "Order by Wednesday, December 16, so the shop can ship in time for the holidays. "
+         "Shipping method is not stated. An international cutoff is not posted. "
          "Online shipping pauses from December 25 to January 1 and resumes on January 2.",
          src(2, "[2]")),
         ("laywines",
-         "A Canadian shop. Dates are guidelines only, for delivery by 25 December 2026.<br>"
-         "Standard: Canada territories 30 November 2026; Canada excluding territories, and international outside Canada, "
-         "14 December 2026; Toronto, the GTA, Montreal, Calgary and Vancouver, 17 December 2026.<br>"
-         "Expedited 19 December 2026; Express 22 December 2026; GTA same-day by 11:00 a.m. (ET) on 24 December 2026.<br>"
-         '<span class="muted small">No US-destination table is posted.</span>',
+         "Order by Monday, November 30, 2026 with Standard to Canada territories; Monday, December 14, 2026 with Standard to the rest of Canada, "
+         "and with Standard International outside Canada; Thursday, December 17, 2026 with Standard to Toronto, the GTA, Montreal, Calgary and Vancouver.<br>"
+         "Order by Saturday, December 19, 2026 with Expedited, and Tuesday, December 22, 2026 with Express, to Canada excluding territories. "
+         "GTA same-day: order by 11:00 a.m. (ET) on Thursday, December 24, 2026.<br>"
+         '<span class="muted small">Dates are guidelines only, for delivery by Friday, December 25, 2026. A US-destination table is not posted.</span>',
          src(3, "[3]")),
         ("mlovewell",
-         "Order by December 14 to get it by December 25. The shipping method is not stated. "
-         "An international cutoff is not posted (the shop ships to Canada, Australia and the UK). "
-         "Delivery times are not guaranteed. The shop also notes possible shipping delays through January 2027.",
+         "Order by Monday, December 14 to get it by Friday, December 25. "
+         "Shipping method is not stated. An international cutoff is not posted (the shop ships to Canada, Australia and the UK). "
+         "Delivery times are not guaranteed, and there may be shipping delays through January 2027.",
          src(4, "[4]")),
         ("lovenotebooks",
-         "Dates below are for domestic shipments in the USA: December 14 last order date for standard shipping; "
-         "December 16 last order date for priority shipping; December 18 last order date for express shipping, "
-         "to arrive before Christmas. An international cutoff is not posted. Engraving adds three weeks. "
+         "Order by Monday, December 14 with standard shipping; Wednesday, December 16 with priority shipping; "
+         "Friday, December 18 with express shipping, for domestic USA shipments to arrive before Christmas. "
+         "An international cutoff is not posted. Engraving adds three weeks. "
          "The calendar does not print the year; its page was last updated October 10, 2026.",
          src(5, "[5]")),
         ("baum",
-         "To receive your package before December 24, place your order by December 7 so it is picked up by the "
-         "shipping carriers before their holiday delivery cutoff. The method and an international cutoff are not stated. "
+         "Order by Monday, December 7 to receive your package before Thursday, December 24, so it can be picked up by the "
+         "shipping carriers before their holiday delivery cutoff. "
+         "Shipping method is not stated. An international cutoff is not posted. "
          "The announcement does not print the year; it was on the shop's homepage when we read it.",
          src(6, "[6]")),
         ("blesket",
-         "To receive an online order before Christmas, order by Tuesday, December 15. Store pickup is available until "
+         "Order by Tuesday, December 15 to receive an online order before Christmas. Store pickup is available until "
          "Wednesday, December 23. The store is closed from Thursday, December 24, 2026 to Monday, January 4, 2027. "
-         "The shipping method is not stated. This is a Canada online cutoff, not a US cutoff.",
+         "Shipping method is not stated. This is a Canada online cutoff, not a US cutoff.",
          src(7, "[7]")),
         ("kinousa",
-         "Place your orders by Thursday, December 3. The shop says it will do its very best to get your order to you "
-         "in time, but Christmas delivery is not guaranteed. The shipping method is not stated. "
-         "The banner does not print the year; December 3, 2026 is a Thursday.",
+         "Order by Thursday, December 3. Shipping method is not stated. Christmas delivery is not guaranteed. "
+         "The banner does not print the year.",
          src(8, "[8]")),
     ]
     table = (
         '<div class="table-wrap"><table class="stock">'
-        "<thead><tr><th>Shop</th><th>Last day to order, as the shop published it</th><th>Source</th></tr></thead><tbody>"
+        "<thead><tr><th>Shop</th><th>Last day to order</th><th>Source</th></tr></thead><tbody>"
         + "".join(
             f'<tr data-store="{E(sid)}" data-country="{E(REGION[sid])}"><td>{shop_name_cell(sid)}</td><td>{cell}</td><td>{source}</td></tr>'
             for sid, cell, source in rows)
@@ -4670,21 +4670,9 @@ def build_christmas_cutoffs():
   <h2>Quick answer</h2>
   <ul>
     <li><strong>{n_posted} shops we list</strong> have published a 2026 Christmas or holiday order cutoff. The other {n_waiting} have not posted one yet.</li>
-    <li>The dates below are what each shop's own page said when we read it. They are not a delivery guarantee.</li>
+    <li>The shop dates are what each shop's own page said when we read them. They are not a delivery guarantee.</li>
     <li>USPS, UPS and FedEx dates in the carrier section come from the carriers' own 2026 pages. They are not shop cutoffs.</li>
   </ul>
-</section>
-<section class="card" id="shops">
-  <h2>Shops that have posted 2026 dates</h2>
-  <p>Read the source link for the shop's full wording, including any caveats.</p>
-  {region_legend(list(XMAS_POSTED_IDS))}
-  {table}
-</section>
-<section class="card" id="not-posted">
-  <h2>Shops that have not posted a 2026 cutoff yet</h2>
-  <p>We checked for a 2026 holiday or Christmas last-order date on each of these shops. None had published one when we looked. A few still show an older year's schedule, or a shipping estimate that is not the shop's own last-order date; those are not listed as 2026 cutoffs.</p>
-  {region_legend([sid for sid, _name in not_posted])}
-  {waiting}
 </section>
 <section class="card" id="carriers">
   <h2>Carrier ship-by dates (not shop dates)</h2>
@@ -4715,6 +4703,26 @@ def build_christmas_cutoffs():
     <li><strong>U.S. to Mexico.</strong> International Next Flight, First and Priority: Dec. 22. Other listed services: Dec. 21.</li>
     <li>U.S. to Puerto Rico follows a similar pattern to Canada on the FedEx chart. For other international destinations, FedEx points to its rate tool.</li>
   </ul>
+</section>
+<section class="card" id="shops">
+  <details class="guide-fold">
+    <summary>Show {n_posted} shops with posted dates</summary>
+    <div class="guide-fold-body">
+      <p>Open the source link to read the shop's full wording.</p>
+      {region_legend(list(XMAS_POSTED_IDS))}
+      {table}
+    </div>
+  </details>
+</section>
+<section class="card" id="not-posted">
+  <details class="guide-fold">
+    <summary>Show {n_waiting} shops that haven't posted yet</summary>
+    <div class="guide-fold-body">
+      <p>We looked for a 2026 holiday or Christmas last-order date on each of these shops, and none had posted a 2026 cutoff yet. A few still show an older year's schedule, or a shipping estimate that is not the shop's own last-order date. Those are not listed as 2026 cutoffs.</p>
+      {region_legend([sid for sid, _name in not_posted])}
+      {waiting}
+    </div>
+  </details>
 </section>
 <section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
 <h2>Sources</h2>

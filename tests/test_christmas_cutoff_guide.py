@@ -100,7 +100,10 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
             self.assertIn(url, html)
         self.assertNotIn("2026-holiday-reminders", html)  # that Yoseka URL is the 2025 post
         self.assertIn("Carrier ship-by dates (not shop dates)", text)
-        self.assertIn("not posted a 2026 cutoff yet", text.lower())
+        self.assertIn("posted a 2026 cutoff yet", text.lower())
+        self.assertNotIn("as the shop published it", text.lower())
+        self.assertNotIn("the post does not name", text.lower())
+        self.assertIn("Last day to order", html)
         # dates we actually read
         self.assertIn("December 15", text)  # Goulet Standard US
         self.assertIn("December 16", text)  # Yoseka / Lovenotebooks priority
@@ -130,7 +133,7 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         html = doc()
         text = visible(html)
         # JetPens must appear only as not posted, never with a made-up date
-        not_posted = text[text.index("Shops that have not posted a 2026 cutoff yet"):]
+        not_posted = text[text.index("shops that haven't posted yet"):]
         self.assertIn("JetPens", not_posted)
         self.assertNotIn("order by about Dec", text.lower())
         self.assertNotIn("Designphil", text)
@@ -161,6 +164,34 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         codes = set(re.findall(r'<span class="region"[^>]*>([A-Z]{2})</span>', article))
         self.assertTrue(codes <= set(site.REGION_NAME))
         self.assertTrue(codes <= {site.REGION[sid] for sid in names})
+
+    def test_shop_tables_are_collapsed_details_and_carriers_sit_near_the_top(self):
+        html = doc()
+        # Native details/summary, no open attribute, so both tables start collapsed with no JS.
+        folds = re.findall(r'<details class="guide-fold"(.*?)>', html)
+        self.assertEqual(len(folds), 2)
+        self.assertTrue(all("open" not in attrs for attrs in folds))
+        self.assertIn(f"Show {len(site.XMAS_POSTED_IDS)} shops with posted dates", html)
+        self.assertIn(f"Show {len(site.tracked_shop_names()) - len(site.XMAS_POSTED_IDS)} shops that haven't posted yet", html)
+        self.assertIn("<summary>", html)
+        # Carrier dates come before the shop folds, so they sit near the top when the tables are closed.
+        self.assertLess(html.index('id="carriers"'), html.index('id="shops"'))
+        self.assertLess(html.index('id="shops"'), html.index('id="not-posted"'))
+        self.assertLess(html.index('id="quick"'), html.index('id="carriers"'))
+
+    def test_cutoff_rows_use_parallel_order_by_wording(self):
+        html = doc()
+        article = re.search(r"<article.*?</article>", html, re.S).group(0)
+        # Lead with the date; same wording for missing method / international cutoff.
+        for sid in site.XMAS_POSTED_IDS:
+            cell = re.search(rf'data-store="{sid}"[^>]*>.*?<td>.*?</td><td>(.*?)</td>', article, re.S).group(1)
+            self.assertTrue(re.search(r"Order by |Order ASAP", cell), sid)
+            if sid in ("yoseka", "mlovewell", "lovenotebooks", "baum", "blesket", "kinousa"):
+                if "Shipping method is not stated" not in cell and sid != "lovenotebooks":
+                    # Lovenotebooks names standard/priority/express, so it should not use the missing-method line.
+                    self.assertIn("Shipping method is not stated", cell, sid)
+            if sid in ("yoseka", "mlovewell", "lovenotebooks", "baum"):
+                self.assertIn("An international cutoff is not posted", cell, sid)
 
 
 if __name__ == "__main__":
