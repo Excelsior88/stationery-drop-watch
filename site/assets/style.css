@@ -686,7 +686,7 @@ table.stock.compare thead th{vertical-align:top}
 .signup-strip .signup-status{order:4;flex:1 1 100%;margin:4px 0 0;font:500 .92rem/1.4 var(--sans);color:var(--ink)}
 .signup-strip .signup-status[data-state=ok]{color:#23603a}
 .signup-strip .signup-status[data-state=error]{color:#a8452e}
-.signup-strip .cf-turnstile{order:5;flex:1 1 100%}
+.signup-strip .cf-turnstile{order:5;flex:1 1 100%;min-width:0;max-width:100%}
 @media (min-width:901px){.signup-strip button{order:2}}
 .signup-strip .cf-turnstile:empty{display:none}
 

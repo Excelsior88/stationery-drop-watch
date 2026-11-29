@@ -78,7 +78,7 @@ class TurnstileSignupTests(unittest.TestCase):
     def test_box_has_turnstile_honeypot_and_status(self):
         doc = site.signup()
         self.assertIn('class="cf-turnstile"', doc)
-        self.assertIn('data-size="flexible"', doc)
+        self.assertIn('data-size="compact"', doc)
         self.assertIn(f'data-sitekey="{site.TURNSTILE_SITEKEY}"', doc)
         self.assertIn('name="website"', doc)  # honeypot
         self.assertIn('class="signup-status"', doc)

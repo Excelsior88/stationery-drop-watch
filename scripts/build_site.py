@@ -509,7 +509,7 @@ def seo_desc(text):
         cut += "."
     return cut
 
-# Public URL of the site (GitHub Pages custom domain, see site/CNAME). Used for canonical/OG URLs, JSON-LD and sitemap.xml.
+# Public URL of the site (custom domain on Cloudflare Pages and in the repo's GitHub Pages settings). Used for canonical/OG URLs, JSON-LD and sitemap.xml.
 BASE = "https://stationerydropwatch.com/"
 CNAME = "stationerydropwatch.com"
 OG_IMAGE = BASE + "assets/brand/og-image.png"  # 1200x630, made by scripts/brand/make_og.py (site-wide default card)
@@ -726,7 +726,7 @@ def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE
     <input id="{eid}" type="email" name="email_address" placeholder="you@example.com" required autocomplete="email">
     <fieldset class="strip-trackers"><legend>Email me about</legend>{boxes}</fieldset>
     <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="flexible"></div>
+    <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="compact"></div>
     <button type="submit">Notify me</button>
     <p class="signup-status" role="status" aria-live="polite" hidden></p>
   </form>
@@ -1458,7 +1458,7 @@ def find_bar():
   <form class="find-form" id="find-form" action="/hobonichi-restock-tracker/" method="get" role="search" aria-label="Find my item">
     <label id="find-label" for="find-q">Find my item</label>
     <div class="find-row">
-      <span class="find-field"><input id="find-q" type="search" name="q" placeholder="Planner, dot grid, ink, Lamy pen, guide or shop" autocomplete="off" enterkeyhint="search" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list" aria-haspopup="listbox" aria-keyshortcuts="/ Control+K Meta+K"><kbd class="find-kbd" aria-hidden="true">/</kbd></span>
+      <span class="find-field"><input id="find-q" type="search" name="q" placeholder="Planner, dot grid, ink, pen…" autocomplete="off" enterkeyhint="search" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list" aria-haspopup="listbox" aria-keyshortcuts="/ Control+K Meta+K"><kbd class="find-kbd" aria-hidden="true">/</kbd></span>
       <button type="submit">Search</button>
     </div>
     <p id="find-count" class="find-count" role="status" aria-live="polite"></p>
@@ -1931,7 +1931,7 @@ def build_for_shops():
 
 <h2>How our checker behaves on your site</h2>
 <ul>
-<li><strong>It says who it is.</strong> Every request identifies itself with this User-Agent, including a link back to us and an email address:<br><code>{E(CHECKER_UA)}</code></li>
+<li><strong>It says who it is.</strong> Every request identifies itself with this User-Agent, including a link back to us and an email address:<br><!--email_off--><code>{E(CHECKER_UA)}</code><!--/email_off--></li>
 <li><strong>It follows your robots.txt.</strong> It reads your robots.txt before checking. If you add a group for <code>{robots_name}</code>, that group is followed ahead of the general <code>*</code> rules.</li>
 <li><strong>It goes slowly.</strong> It makes one request at a time to your shop and waits at least {CHECKER_DELAY} seconds between requests.</li>
 <li><strong>It asks only for what we track.</strong> In each check that's about one request per product page we track, plus a small request for your store's currency setting. Two listings on the same product page share one request. For limited inks we also read your shop's own pre-order and coming-soon lists, and once a day your public product list, to spot new limited inks.</li>
@@ -2123,12 +2123,15 @@ def build_tpt_page():
 <p class="muted">Each card links to the product's own Teachers Pay Teachers page. Titles, grades, formats and page counts are copied from those pages. For current price and availability, check the Teachers Pay Teachers page. You can also <a href="{E(TPT_STORE)}" rel="noopener" target="_blank">see the whole store on Teachers Pay Teachers</a>, or go back to <a href="shop/">our shop</a>.</p>
 {sections}
 </article>"""
-    def prod_ld(p):
-        return {"@type": "Product", "name": p["title"], "url": p["url"],
+    # Plain ListItems, not Product: the page shows no prices (see TPT_PRODUCTS), and a Product without
+    # offers/review/aggregateRating is an "invalid item" in Google Search Console (audit Nov 29, 2026).
+    # Prices are not copied into markup that the visible page does not show.
+    def item_ld(i, p):
+        return {"@type": "ListItem", "position": i + 1, "name": p["title"], "url": p["url"],
                 "image": BASE + asset(p["slug"], 600), "description": p["desc"]}
     items_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Stationery Drop Watch on Teachers Pay Teachers",
                 "numberOfItems": n,
-                "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": prod_ld(p)} for i, p in enumerate(TPT_PRODUCTS)]}
+                "itemListElement": [item_ld(i, p) for i, p in enumerate(TPT_PRODUCTS)]}
     title = "Teachers Pay Teachers resources: Level Up! and Cute Pastel"
     desc = f"All {n} classroom printables in our Teachers Pay Teachers store: Level Up! planner and sets for grades 2-5, and Cute Pastel visual supports for PreK-2."
     return fname, page(fname, title, desc, body, ld=(crumbs_ld(("shop/", "Shop"), (fname, "Teachers Pay Teachers")), items_ld))
@@ -4131,6 +4134,12 @@ GIFT_SALE_ENDS = dt.date(2026, 12, 1)  # last day of the Etsy Cyber sale named i
 def gift_today():
     return dt.datetime.now(ET).date()
 
+def etsy_sale_running():
+    """True while the Etsy sale named in ETSY_PRICE[1] is on (through GIFT_SALE_ENDS, US Eastern).
+    Every checker run rebuilds the site, so /shop and the gift guide drop the sale line on their own
+    with the first build after the last sale day (audit Nov 29, 2026: /shop had no end-date check)."""
+    return gift_today() <= GIFT_SALE_ENDS and "% off" in ETSY_PRICE[1]
+
 def etsy_item_price(item):
     """Regular price shown for an Etsy printable: the item's own price, or the shared ETSY_PRICE."""
     return item.get("price", ETSY_PRICE[0])
@@ -4144,7 +4153,7 @@ def gift_sale_note():
     (each checker run rebuilds the page, so it comes off on Dec 2 by itself), when /shop drops the
     sale line, or when a shared-price printable isn't on that sale."""
     items = gift_shared_price_listings()
-    if not items or gift_today() > GIFT_SALE_ENDS or "% off" not in ETSY_PRICE[1]:
+    if not items or not etsy_sale_running():
         return ""
     if not all(e.get("sale_confirmed", True) for e in items):
         return ""
@@ -5034,7 +5043,7 @@ PRINT_DROP_LASTMOD = "2026-11-26"
 PRINT_DROP_COPY = {
     "eyebrow": "New from us · Free beta",
     "title": "The Print Drop",
-    "body": ("A little studio for planner pages you make yourself and print at home. "
+    "body": ("A little studio for custom planner pages you make yourself and print at home. "
              "Pick your size and a theme, add stickers, washi tape and templates, "
              "then download a print-ready PDF."),
     "note": "The free studio is open in beta. A Stationery Drop Watch creation.",
@@ -5178,8 +5187,10 @@ def guard_release(fname, doc):
         url = etsy_listing_url(item)
         if card.count(url) < 2 or "Etsy listing not published yet" in card or "not a live listing" in card:
             raise SystemExit(f"{fname}: published Soft Days card has the wrong listing state")
-        if item.get("sale_confirmed", True) and (ETSY_PRICE[1] not in card or "Regular price" in card):
+        if item.get("sale_confirmed", True) and etsy_sale_running() and (ETSY_PRICE[1] not in card or "Regular price" in card):
             raise SystemExit(f"{fname}: Soft Days must use the shared sale note, not a standalone intro price")
+        if not etsy_sale_running() and ETSY_PRICE[1] in card:
+            raise SystemExit(f"{fname}: Soft Days still shows the Etsy sale line after the sale ended")
     else:
         if "etsy.com" in card or "not a live listing" not in card or "Etsy listing not published yet" not in card:
             raise SystemExit(f"{fname}: preview Soft Days card is not gated")
@@ -5301,7 +5312,7 @@ def build_shop():
     def etsy_price_html(item):
         price = item.get("price", ETSY_PRICE[0])
         url = etsy_listing_url(item)
-        if item.get("sale_confirmed", True) and url:
+        if item.get("sale_confirmed", True) and url and etsy_sale_running():
             note = item.get("sale_note", ETSY_PRICE[1])
             return f'<p class="shop-price"><strong>{E(price)}</strong> <span class="muted small">{E(note)}</span></p>'
         return f'<p class="shop-price"><strong>{E(price)}</strong> <span class="muted small">Regular price</span></p>'
@@ -6291,12 +6302,14 @@ def main():
         (SITE / old / "index.html").write_text(redirect_page(new))
     (SITE / "sitemap.xml").write_text(build_sitemap())
     (SITE / "robots.txt").write_text(ROBOTS)
-    (SITE / "CNAME").write_text(CNAME + "\n")
+    # No site/CNAME: Cloudflare Pages ignores it, GitHub Pages uses the workflow build type (custom domain lives in the
+    # repo's Pages settings), and the file was only a public leftover (audit Nov 29, 2026).
+    (SITE / "CNAME").unlink(missing_ok=True)
     for html_path in SITE.rglob("*.html"):
         guard_release(str(html_path.relative_to(SITE)), html_path.read_text())
     state = "preview" if shop_preview() else ("listed" if any(e.get("kind") == "insert" and etsy_listing_url(e) for e in SHOP_ETSY) else "gated")
     print("shop release gate:", state)
-    print("built", sorted(str(p.relative_to(SITE)) for p in SITE.rglob("*.html")), "+ sitemap.xml, robots.txt, CNAME")
+    print("built", sorted(str(p.relative_to(SITE)) for p in SITE.rglob("*.html")), "+ sitemap.xml, robots.txt")
 
 if __name__ == "__main__":
     main()
