@@ -70,7 +70,7 @@ class PrivacyCopyTests(unittest.TestCase):
         self.text = visible(self.doc)
 
     def test_hosting_analytics_and_required_disclosures(self):
-        self.assertIn("updated Nov 23, 2026", self.text)
+        self.assertIn("updated Nov 28, 2026", self.text)
         self.assertIn("The site is hosted on Cloudflare Pages.", self.text)
         self.assertNotIn("GitHub Pages", self.text)
         self.assertNotIn("backup copy", self.text)
