@@ -801,3 +801,10 @@ table.stock.compare thead th{vertical-align:top}
 .terms-callout h2{margin-top:.85em}
 .terms-callout strong{font-weight:700;color:var(--ink)}
 @media (max-width:640px){.terms-jump ol{columns:1}}
+
+.print-drop-compact{display:flex;align-items:center;gap:14px;padding:12px 16px;margin:0 0 16px}
+.print-drop-compact .print-drop-thumb{flex:0 0 auto;display:block;line-height:0}
+.print-drop-compact .print-drop-thumb img{width:56px;height:56px;border-radius:13px;display:block}
+.print-drop-compact .print-drop-line{margin:0;min-width:0}
+.print-drop-compact .eyebrow{display:block;margin:0 0 .15em}
+@media (max-width:640px){.print-drop-compact{padding:12px 14px;gap:12px}.print-drop-compact .print-drop-thumb img{width:44px;height:44px;border-radius:10px}}
