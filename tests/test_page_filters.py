@@ -263,7 +263,7 @@ class PageFilterMarkupTests(unittest.TestCase):
             self.assertIn(">couldn't check this run<", body, name)
             if "design-fold" in body:
                 self.assertLess(body.index("<h2>Recent restocks</h2>"), body.index("design-fold"), name)
-                self.assertLess(body.index("design-fold"), body.index('class="filters'), name)
+                self.assertLess(body.index('class="filters'), body.index("design-fold"), name)  # design links sit below the filter bar
                 self.assertNotIn('class="design-fold" open', body, name)
         self.assertEqual(len(sequences), 1 + len(site.GROUPS))
 

@@ -1073,7 +1073,6 @@ def tracker_block(prods, rows, search_hint, other_opt="", extra="", prefix=""):
     country_label = country_filter_label(sids, 'id="f-country"')
     noscript_rows = tracker_static(rows)
     return f"""<section class="card" id="tracker">
-      {prefix}
       <div class="section-head"><h2>Every listing we track</h2><p class="muted small"><span id="count"></span> · {checked_line(prods)}</p></div>
       <form class="filters" id="filters" role="search" aria-label="Filters" onsubmit="return false">
         <details class="filter-more" open>
@@ -1093,6 +1092,7 @@ def tracker_block(prods, rows, search_hint, other_opt="", extra="", prefix=""):
         {group_toggle_html()}
       </form>
       {lang_note}
+      {prefix}
       <div id="rows" class="tracker-groups"><noscript>{noscript_rows}</noscript></div>
       <button type="button" id="more" class="btn-ghost more" hidden>Show all</button>
       <p class="muted small">Groups can be collapsed. "Not yet on sale" means the store has a preview page up but isn't taking orders yet. "Couldn't check" is a failed check, not a sold-out guess.{link_help}</p>
@@ -1377,7 +1377,7 @@ def build_hobo_tracker():
       <h2>Recent restocks</h2>
       {feed_html}
     </section>
-    {tracker_html}{holiday_planner_card()}
+    {print_drop_compact()}{tracker_html}{holiday_planner_card()}
     {faq_html}
     <section class="card"><p class="eyebrow">More restock pages</p><ul class="link-list">{more}</ul></section>
     {guides_block()}
@@ -2539,8 +2539,9 @@ def build_group(g, oe=None):
 <div class="layout solo">
   <div class="main-col">
     <section class="card"><h2>Recent restocks</h2>{restock_html}</section>
+    {print_drop_compact()}
     <div id="tracker"{' class="card-filtered"' if ext else ''}>
-    {design_nav}{shop_nav}{card_filter or group_toggle_html()}{''.join(parts)}
+    {shop_nav}{card_filter or group_toggle_html()}{design_nav}{''.join(parts)}
     <p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p>
     </div>
     {dg_tracker}{lines_grid_card() if g.get("slug") == "hobonichi-weeks-2027" else ""}
@@ -3927,6 +3928,7 @@ def build_dotgrid_guide():
   <li><strong>Notebook Therapy Tsuki</strong>: 160 GSM paper in a slightly smaller book (135 × 195 mm) with 128 gilded-edge pages. {s("nt")}</li>
 </ul>
 
+{print_drop_compact()}
 <h2>Side by side</h2>
 <p class="muted small">A5 dot grid versions (the Tsuki comes in one size), from each maker's US product page as of {specs_asof}. Numbers in brackets point to the sources below. Where a page doesn't list something, we say so instead of guessing. We don't show prices, because they change and differ by edition.</p>
 <div class="table-wrap"><table class="stock compare">
@@ -5055,6 +5057,15 @@ def print_drop_card(heading="h2"):
   </div>
 </aside>"""
 
+def print_drop_compact():
+    """One-line 'Made by us' strip for The Print Drop, placed above the listings. Same one link target as the full card."""
+    return f"""<aside class="card print-drop-compact" id="the-print-drop" aria-label="Made by us">
+  <a class="print-drop-thumb" href="{PRINT_DROP_URL}" rel="noopener" target="_blank" tabindex="-1" aria-hidden="true">
+    <img src="{PRINT_DROP_ICON}" alt="" width="56" height="56" loading="lazy" decoding="async">
+  </a>
+  <p class="print-drop-line"><span class="eyebrow">Made by us</span> <strong>The Print Drop</strong>: a free beta tool for making custom planner pages you print at home. <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">Try it free</a></p>
+</aside>"""
+
 HOLIDAY_CARD_ENDS = dt.date(2026, 12, 31)  # last day the Hobonichi tracker shows The Holiday Planner Pages
 
 def site_today():
@@ -5643,6 +5654,7 @@ def build_inks():
 <div class="layout solo">
   <div class="main-col">
     <section class="card"><h2>Recent restocks</h2>{ink_restock_html()}</section>
+    {print_drop_compact()}
     {soon_html}
     <div id="tracker">
     <p id="ink-store-note" class="muted small" hidden></p>
