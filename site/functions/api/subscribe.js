@@ -12,8 +12,10 @@ const KIT_HOSTED_FORM = "https://stationery-drop-watch.kit.com/ada05fa216";
 
 const MSG = {
   // One reply for new, already-subscribed and previously unsubscribed addresses, so the form never tells anyone
-  // whether an address is (or was) on the list. The last sentence is the rejoin path for people who unsubscribed.
-  ok: "Almost done. Check your inbox for a confirmation email from Stationery Drop Watch and click the link in it. You aren't on the list until you click it. If you are already on the list, nothing changes: use the \"Update your profile\" link in any of our emails to change what you get. No email after a few minutes? Check your spam folder. If you unsubscribed in the past, Kit only lets you rejoin through our Kit signup page: " + KIT_HOSTED_FORM,
+  // whether an address is (or was) on the list. Only a new address gets Kit's confirmation email, hence "New here?".
+  // The rejoin link is not in this text: the page script adds "Unsubscribed before? Rejoin here." as a real link to
+  // its own copy of the Kit signup URL when the reply has rejoin: true (the no-JS page adds the same link).
+  ok: "Almost done! New here? Check your inbox for a confirmation email and click the link in it (check spam if it doesn't show up).",
   email: "That email address doesn't look right. Please check it and try again.",
   tags: "Pick at least one tracker so we know what to email you about.",
   check: "The anti-spam check didn't pass. Please reload the page and try again. It needs JavaScript and a browser that can run Cloudflare Turnstile.",
@@ -32,9 +34,9 @@ function wantsJson(request) {
 function reply(request, status, ok, message, extra = {}) {
   const headers = { "cache-control": "no-store", "x-robots-tag": "noindex" };
   if (wantsJson(request)) {
-    return new Response(JSON.stringify({ ok, message, ...extra }), { status, headers: { ...headers, "content-type": "application/json; charset=utf-8" } });
+    return new Response(JSON.stringify({ ok, message, ...(ok ? { rejoin: true } : {}), ...extra }), { status, headers: { ...headers, "content-type": "application/json; charset=utf-8" } });
   }
-  const fallback = ok ? "" : `<p>If this keeps happening you can also sign up on <a href="${KIT_HOSTED_FORM}">our Kit signup page</a>, or email us at <a href="mailto:admin@stationerydropwatch.com">admin@stationerydropwatch.com</a>.</p>`;
+  const fallback = ok ? `<p>Unsubscribed before? <a href="${KIT_HOSTED_FORM}" target="_blank" rel="noopener">Rejoin here</a>.</p>` : `<p>If this keeps happening you can also sign up on <a href="${KIT_HOSTED_FORM}">our Kit signup page</a>, or email us at <a href="mailto:admin@stationerydropwatch.com">admin@stationerydropwatch.com</a>.</p>`;
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${ok ? "Check your email" : "Signup problem"} | Stationery Drop Watch</title>
 <style>body{margin:0;background:#fbf6ec;color:#2a2420;font:17px/1.55 Georgia,"Times New Roman",serif}main{max-width:560px;margin:12vh auto;padding:0 20px}h1{font-size:1.7rem;margin:0 0 .4em}a{color:#a8452e}.brand{font-size:1rem;margin-bottom:1.5rem}.btn{display:inline-block;margin-top:.8rem;padding:.55em 1.1em;background:#a8452e;color:#fff;border-radius:8px;text-decoration:none}</style></head>
 <body><main><p class="brand"><a href="/">Stationery Drop Watch</a></p><h1>${ok ? "Check your email" : "We couldn't sign you up"}</h1><p>${esc(message)}</p>${fallback}<a class="btn" href="/">Back to the site</a></main></body></html>`;
