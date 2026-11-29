@@ -70,12 +70,20 @@ reset(); turnstileHostname = "stationery-drop-watch.pages.dev"; r = await post(b
 reset(); state = "active"; r = await post(base); assert.equal(r.status, 200); assert.equal(calls.length, 2);
 
 // unsubscribed before: change nothing, and give the same reply as a new or active address (no "you unsubscribed" leak).
-// The shared reply carries the Kit signup page for people who need to rejoin.
+// The shared reply sets rejoin: true; the page script turns that into a link to the Kit signup page.
 reset(); r = await post(base); const okNew = await r.json();
 reset(); state = "active"; r = await post(base); const okActive = await r.json();
 reset(); state = "cancelled"; r = await post(base); j = await r.json(); assert.equal(r.status, 200); assert.equal(calls.length, 2);
-assert.deepEqual(j, okNew); assert.deepEqual(j, okActive); assert.equal(j.ok, true); assert.equal(j.rejoin, undefined);
-assert.match(j.message, /stationery-drop-watch\.kit\.com\/ada05fa216/); assert.doesNotMatch(j.message, /This address unsubscribed/);
+assert.deepEqual(j, okNew); assert.deepEqual(j, okActive); assert.equal(j.ok, true);
+assert.equal(j.rejoin, true); assert.doesNotMatch(j.message, /This address unsubscribed/);
+assert.equal(j.message, "Almost done! New here? Check your inbox for a confirmation email and click the link in it (check spam if it doesn't show up).");
+assert.doesNotMatch(j.message, /https?:|kit\.com/);  // no raw URL in the text; the page script adds the link
+// errors never carry the rejoin flag
+reset(); r = await post(base, { origin: "null" }); j = await r.json(); assert.equal(j.rejoin, undefined);
+// no-JS success page has the same short reply plus a real rejoin link
+reset(); state = "cancelled"; r = await post(base, { accept: "text/html" }); { const t = await r.text();
+  assert.match(t, /Unsubscribed before\? <a href="https:\/\/stationery-drop-watch\.kit\.com\/ada05fa216" target="_blank" rel="noopener">Rejoin here<\/a>\./);
+  assert.match(t, /Almost done! New here\?/); }
 
 // cross-origin refused
 reset(); r = await post(base, { origin: "https://evil.example" }); assert.equal(r.status, 403); assert.equal(calls.length, 0);
