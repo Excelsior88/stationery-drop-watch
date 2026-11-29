@@ -12,7 +12,7 @@
 <meta name="twitter:title" content="For shops and brands · Stationery Drop Watch"><meta name="twitter:description" content="How our checker treats your shop: a named User-Agent, robots.txt respected, slow requests, no affiliate tags, and link only or removal on request."><meta name="twitter:image" content="https://stationerydropwatch.com/assets/brand/og-image.png"><meta name="twitter:image:alt" content="Stationery Drop Watch: Never miss a stationery restock. We check 28 shops for you: Hobonichi Techo 2027, dot grid journals and limited-edition inks, checked about every 30 minutes. Clip, the paper clip mascot, holds a magnifying glass.">
 <link rel="preload" href="/assets/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/liberation-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=582ba286">
+<link rel="stylesheet" href="/assets/style.css?v=5eab7f6f">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
@@ -43,7 +43,7 @@
 
 <h2>How our checker behaves on your site</h2>
 <ul>
-<li><strong>It says who it is.</strong> Every request identifies itself with this User-Agent, including a link back to us and an email address:<br><code>Mozilla/5.0 (compatible; StationeryDropWatch/0.1; Agent/StationeryDropWatch; restock tracker; +https://stationerydropwatch.com/; contact: admin@stationerydropwatch.com)</code></li>
+<li><strong>It says who it is.</strong> Every request identifies itself with this User-Agent, including a link back to us and an email address:<br><!--email_off--><code>Mozilla/5.0 (compatible; StationeryDropWatch/0.1; Agent/StationeryDropWatch; restock tracker; +https://stationerydropwatch.com/; contact: admin@stationerydropwatch.com)</code><!--/email_off--></li>
 <li><strong>It follows your robots.txt.</strong> It reads your robots.txt before checking. If you add a group for <code>StationeryDropWatch</code>, that group is followed ahead of the general <code>*</code> rules.</li>
 <li><strong>It goes slowly.</strong> It makes one request at a time to your shop and waits at least 2.5 seconds between requests.</li>
 <li><strong>It asks only for what we track.</strong> In each check that's about one request per product page we track, plus a small request for your store's currency setting. Two listings on the same product page share one request. For limited inks we also read your shop's own pre-order and coming-soon lists, and once a day your public product list, to spot new limited inks.</li>

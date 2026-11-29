@@ -19,7 +19,7 @@ class FindBar(unittest.TestCase):
         self.bar = site.find_bar()
 
     def test_placeholder_badge_and_shortcuts(self):
-        self.assertIn('placeholder="Planner, dot grid, ink, Lamy pen, guide or shop"', self.bar)
+        self.assertIn('placeholder="Planner, dot grid, ink, pen…"', self.bar)
         self.assertIn('aria-keyshortcuts="/ Control+K Meta+K"', self.bar)
         self.assertIn('<kbd class="find-kbd" aria-hidden="true">/</kbd>', self.bar)
 

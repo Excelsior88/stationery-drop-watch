@@ -206,7 +206,7 @@ class PageTests(unittest.TestCase):
         data = json.loads(site.TRACKER_DATA_FILES[src])
         rows = data if isinstance(data, list) else [dict(zip(data["k"], [data["d"][k][v] if v is not None and k in data["d"] else v for k, v in zip(data["k"], r)])) for r in data["r"]]
         link = [r for r in rows if r["sid"] in LINK_ONLY_IDS]
-        self.assertEqual(len(link), 113 - sum(1 for r in site.LINK_ROWS if site.section_of(r) != "hobonichi"))  # Notebook Therapy's 5 rows (Nov 23) counted in; Laywine's 22 left Nov 26
+        self.assertEqual(len(link), 111 - sum(1 for r in site.LINK_ROWS if site.section_of(r) != "hobonichi"))  # Notebook Therapy's 5 rows (Nov 23) counted in; Laywine's 22 left Nov 26; Blesket's 2 dead Leuchtturm links left Nov 29
         for r in link:
             self.assertEqual(r["st"], "link_only")
             for k in ("at", "since", "va", "tv", "on"):

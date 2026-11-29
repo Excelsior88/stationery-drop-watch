@@ -203,7 +203,7 @@ class HomepageSearchMarkupTests(unittest.TestCase):
         self.assertIn('role="listbox"', self.bar)
         self.assertIn('aria-live="polite"', self.bar)
         self.assertIn('action="/hobonichi-restock-tracker/" method="get"', self.bar)
-        self.assertIn("Planner, dot grid, ink, Lamy pen, guide or shop", self.bar)
+        self.assertIn("Planner, dot grid, ink, pen…", self.bar)
         self.assertNotIn("bullet", self.bar.lower())
         self.assertNotIn("midori", self.bar.lower())
         self.assertNotIn("traveler", self.bar.lower())

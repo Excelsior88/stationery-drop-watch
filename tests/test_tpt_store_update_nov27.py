@@ -31,7 +31,7 @@ class TptStoreUpdateNov27(unittest.TestCase):
             if data.get("@type") == "ItemList":
                 items = data
         self.assertEqual(items.get("numberOfItems"), 19)
-        names = [el["item"]["name"] for el in items["itemListElement"]]
+        names = [el["name"] for el in items["itemListElement"]]  # plain ListItems since Nov 29 (no Product items)
         self.assertEqual(len(names), 19)
         self.assertIn("Level Up! Bundle | Video Game Planner, Goals, Review, Behavior & Reading Log", names)
         self.assertIn("Cute Pastel Classroom Jobs Chart | Editable Job Cards with Pictures + Name Clips", names)
