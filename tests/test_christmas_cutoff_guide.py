@@ -179,6 +179,19 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         self.assertLess(html.index('id="shops"'), html.index('id="not-posted"'))
         self.assertLess(html.index('id="quick"'), html.index('id="carriers"'))
 
+    def test_eyebrow_renders_the_checked_time_tag(self):
+        html = doc()
+        self.assertIn(
+            '<p class="eyebrow">Guide · Christmas delivery 2026 · checked '
+            '<time class="time-instant" datetime="2026-11-29T00:07:00-05:00">Nov 29, 12:07 AM ET</time>'
+            ', 8 shops have posted a cutoff</p>',
+            html,
+        )
+        self.assertNotIn("&lt;time", html)
+        lede = re.search(r'<p class="lede">(.*?)</p>', html, re.S).group(1)
+        self.assertIn('<time class="time-instant" datetime="2026-11-29T00:07:00-05:00">12:07 AM ET</time>', lede)
+        self.assertNotIn("at Nov 29", lede)
+
     def test_cutoff_rows_use_parallel_order_by_wording(self):
         html = doc()
         article = re.search(r"<article.*?</article>", html, re.S).group(0)
