@@ -213,6 +213,22 @@ class AddedNov27Tests(unittest.TestCase):
         shops = {l["store_id"] for l in self.inks["sailor-voyage-20th"]["listings"]}
         self.assertEqual(shops, {"dromgooles", "penboutique", "wonder", "yoseka"})
 
+    def test_post_inkvent_limited_inks_nov30(self):
+        """Diamine 160th, Manyo 5th Anniversary, Compass Dipton Sheen, Robert Oster Holiday Season."""
+        want = {"diamine-160th-anniversary": ({"dromgooles", "goldspot", "penboutique", "cultpens"}, 6, 24),
+                "sailor-manyo-5th-anniversary": ({"yoseka", "wonder", "cultpens"}, 5, 13),
+                "sailor-compass-dipton-sheen": ({"dromgooles", "penboutique"}, 3, 6),
+                "robert-oster-holiday-season": ({"cultpens"}, 8, 8)}
+        for iid, (shops, colors, rows) in want.items():
+            ls = self.inks[iid]["listings"]
+            self.assertEqual({l["store_id"] for l in ls}, shops, iid)
+            self.assertEqual(len({l["color"] for l in ls}), colors, iid)
+            self.assertEqual(len(ls), rows, iid)
+            self.assertEqual(len({l["url"] for l in ls}), rows, iid)
+            for l in ls:
+                if l.get("variant_id"):
+                    self.assertIn(f"variant={l['variant_id']}", l["url"])
+
 
 if __name__ == "__main__":
     unittest.main()
