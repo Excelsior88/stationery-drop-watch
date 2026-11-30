@@ -579,6 +579,16 @@ def url_for(fname):
     return BASE + pretty(fname)
 
 PUBLIC_EMAIL = "admin@stationerydropwatch.com"
+# The LLC's business mailbox (owner, Nov 30, 2026). Public on Contact, Privacy and Terms. Never a home address.
+MAILING_ADDRESS_LINES = ("Stationery Drop Watch LLC", "14943 E 9 Mile Rd", "Unit #244", "Eastpointe, MI 48021")
+
+def mailing_address_block():
+    """The postal address, one line per row (Contact page)."""
+    return "<br>".join(E(x) for x in MAILING_ADDRESS_LINES)
+
+def mailing_address_inline():
+    """The postal address on one line (Privacy, Terms)."""
+    return E(", ".join(MAILING_ADDRESS_LINES))
 # One sentence, on every page footer and on About and Contact.
 INDEPENDENT_NOTE = (
     "Stationery Drop Watch is an independent site. "
@@ -1734,7 +1744,7 @@ def build_privacy():
 <p>When you follow a link to a shop we track, or to Amazon, Etsy, or Teachers Pay Teachers for our own planners, journals, and printables, that site has its own privacy policy. This site doesn't set cookies to credit those visits.</p>
 <p>We don't use affiliate links on Stationery Drop Watch.</p>
 <h2>Contact</h2>
-<p>This site is operated by Stationery Drop Watch LLC.</p>
+<p>This site is operated by Stationery Drop Watch LLC. Our mailing address is {mailing_address_inline()}.</p>
 <p>Questions, or want your email address removed? Email {mailto_email()}.</p>
 <p>How the site may be used, including our ban on reselling, is covered in our <a href="terms/">Terms of Use</a>.</p>
 </article>"""
@@ -1868,7 +1878,7 @@ def build_terms():
 <li><strong>Entire agreement.</strong> These terms, together with our <a href="privacy/">Privacy</a> page, are the entire agreement between you and us about the Service.</li>
 </ul>
 {terms_heading(21)}
-<p>Questions about these terms? Email {mailto_email()}, or visit our <a href="contact/">Contact</a> page.</p>
+<p>Questions about these terms? Email {mailto_email()}, or visit our <a href="contact/">Contact</a> page. Mail can be sent to {mailing_address_inline()}.</p>
 </article>"""
     return page(fname, "Terms of Use", "The terms for using Stationery Drop Watch, a free restock tracker: information only, no reselling or bot buying, no guarantee of stock, and Michigan law.", body, ld=(crumbs_ld((fname, "Terms of Use")),))
 
@@ -2206,6 +2216,7 @@ def build_contact():
 <h1>Contact</h1>
 <p class="lede">Stationery Drop Watch checks planner, journal and limited-edition ink stock at official stores and independent shops, and writes down what each shop last reported.</p>
 <p>Stationery Drop Watch LLC is run by Andrew Robinson and can be reached at {shown}. Questions, corrections, or a shop we should track are welcome.</p>
+<p>Mail can be sent to:<br>{mailing_address_block()}</p>
 <p class="small"><a href="about/">About</a> explains how the checks work. <a href="privacy/">Privacy</a> explains the email list.</p>
 </article>"""
     desc = ("How to reach Stationery Drop Watch with questions, corrections, or a shop to add to the stock trackers. "
