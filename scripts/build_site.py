@@ -301,8 +301,11 @@ def names_and(n):
 
 def dotgrid_names():
     """Store names as shown in shop lists, including an (official) mark when present.
-    Only shops we check: a link-only maker store (Notebook Therapy since Nov 23, 2026) is left out."""
-    return names_and([s["name"] for s in DOTGRID_SHOPS if not s.get("link_only")])
+    Only shops we check: a link-only maker store (Notebook Therapy since Nov 23, 2026) is left out.
+    Retailer-only brands (Rhodia) follow as "Rhodia (at independent shops)", never "(official)":
+    we check them only at verified retailers (owner t2238s9987, Nov 29, 2026)."""
+    return names_and([s["name"] for s in DOTGRID_SHOPS if not s.get("link_only")]
+                     + [f"{n} (at independent shops)" for _b, n in retailer_only_dotgrid_brands()])
 
 def bare_shop_name(name):
     """Store name without a trailing (official) mark, for brand lists in prose."""

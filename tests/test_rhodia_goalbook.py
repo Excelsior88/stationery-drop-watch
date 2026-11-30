@@ -46,6 +46,14 @@ class RhodiaGoalbookTests(unittest.TestCase):
                                   "Raspberry", "Beige", "Tangerine", "Yellow", "Lilac", "Taupe", "White"})  # t2235u
         self.assertNotIn("Rosewood", colors)  # no Goldspot page
 
+    def test_faq_and_about_list_rhodia_without_official(self):
+        """Owner t2238s9987: the FAQ line and the About dot grid list include Rhodia, never marked official."""
+        names = site.dotgrid_names()
+        self.assertTrue(names.endswith("and Rhodia (at independent shops)"), names)
+        self.assertNotIn("Rhodia (official)", names)
+        self.assertEqual(names.count("(official)"), 3)  # Archer and Olive, Leuchtturm1917, Scribbles That Matter
+        self.assertEqual(site.shop_names("dotgrid"), names)  # feeds the About list and the homepage FAQ line
+
     def test_only_verified_rhodia_retailers(self):
         self.assertEqual({sid for sid, _ in self.rows()}, {"atlas", "goldspot"})  # Dromgoole's not on Exaclair's list
 

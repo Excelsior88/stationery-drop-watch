@@ -14,6 +14,7 @@ Owner messages are quoted exactly as written (all Nov 29, 2026, ET):
 - **t2232s9959** (widget answer): "Add Goldspot and fix the ink card wording, then show me before merging"
 - **t2234u:** "go ahead and merge, but should we leave things out?" (merge PR #143)
 - **t2235u:** asked to add the 7 other standard Goldspot Goalbook colors in a follow-up PR.
+- **t2238s9987** (widget answer): "Add the Rhodia FAQ and About fix to #144, then merge"
 
 ---
 
@@ -96,6 +97,12 @@ Owner messages are quoted exactly as written (all Nov 29, 2026, ET):
 - **Still left out:** Rhodiarama Titane and Copper (Goldspot titles them 5.5 x 8.25), the Cross pen gift sets, and Rosewood (no Goldspot page). Note: Exaclair's 2026 catalog lists Gold, Copper and Titane (117811C/117812C/117814C) in the same Goalbook table at 6 x 8¼". Goldspot's own titles give a different size, so they stay out unless the owner decides otherwise.
 - **Tracker check before the PR (Nov 29, 2026, ~11:30 PM ET):** `checker.check_store` on all 19 Goldspot Goalbook rows returned real statuses: 16 in stock, Midnight and Tangerine sold out. No "Couldn't check".
 - **No false restocks:** the new rows' first check is a first observation and writes no change event.
+
+### 2f. Rhodia in the FAQ and About shop lists (Nov 29, 2026, owner t2238s9987)
+
+- **Asked by:** owner **t2238s9987**: "Add the Rhodia FAQ and About fix to #144, then merge".
+- **Why:** after #143 went live, the homepage FAQ line ("Dot grid journaling: 14 shops, Archer and Olive (official), Leuchtturm1917 (official) and Scribbles That Matter (official).") and the About page's dot grid list named only the makers' own stores, so Rhodia was missing.
+- **Change:** `dotgrid_names()` now adds "Rhodia (at independent shops)" after the maker stores. Rhodia is never marked "(official)", because we check it only at verified retailers (Atlas, Goldspot) and never on its own site. The same list also feeds the footer link list. The guides (best dot grid journals, holiday gift guide) were left alone, as asked.
 
 ## 3. Limited inks added after Inkvent (Nov 29, 2026; merged Nov 29, 10:45 PM ET)
 
