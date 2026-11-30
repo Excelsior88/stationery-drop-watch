@@ -30,16 +30,29 @@ class RhodiaGoalbookTests(unittest.TestCase):
             self.assertEqual(p["url"].split("?variant=")[1], str(p["variant_id"]))
             self.assertNotRegex(p["source_title"], r"Gold|Copper|Titane")  # metallic editions left out
 
-    def test_goldspot_12_sku_matched_standard_a5_pages(self):
-        """Owner t2232s9959: Goldspot, same edition and size as Atlas (matched by Exaclair SKU), no Rhodiarama."""
+    def test_goldspot_19_standard_a5_pages(self):
+        """Owner t2232s9959 (12 colors matched to Atlas by Exaclair SKU), then t2234u/t2235u (the 7 other
+        standard A5 colors Goldspot sells). No Rhodiarama metallics, no pen gift sets."""
         rows = [p for sid, p in self.rows() if sid == "goldspot"]
-        self.assertEqual(len(rows), 12)  # Atlas's 13 colors minus Rosewood (no Goldspot page)
+        self.assertEqual(len(rows), 19)
         for p in rows:
             self.assertTrue(p["url"].startswith("https://goldspot.com/products/rhodia-goalbook-"))
             self.assertNotIn("variant", p)
             self.assertRegex(p["source_title"], r"^Rhodia Goalbook A5 Dot Grid Notebook in .+ - 5\.75 x 8\.25$")
-            self.assertNotRegex(p["source_title"] + p["url"], r"(?i)rhodiarama|titane|copper|gold\b")
-        self.assertNotIn("Rosewood", " ".join(p["source_title"] for p in rows))
+            self.assertNotRegex(p["source_title"] + p["url"], r"(?i)rhodiarama|titane|copper|gold\b|cross")
+        colors = {p["source_title"].split(" in ", 1)[1].split(" - ")[0] for p in rows}
+        self.assertEqual(colors, {"Iris", "Anise", "Black", "Midnight", "Orange", "Peacock", "Poppy", "Purple", "Sage",
+                                  "Sapphire Blue", "Silver", "Turquoise",  # matched to Atlas
+                                  "Raspberry", "Beige", "Tangerine", "Yellow", "Lilac", "Taupe", "White"})  # t2235u
+        self.assertNotIn("Rosewood", colors)  # no Goldspot page
+
+    def test_faq_and_about_list_rhodia_without_official(self):
+        """Owner t2238s9987: the FAQ line and the About dot grid list include Rhodia, never marked official."""
+        names = site.dotgrid_names()
+        self.assertTrue(names.endswith("and Rhodia (at independent shops)"), names)
+        self.assertNotIn("Rhodia (official)", names)
+        self.assertEqual(names.count("(official)"), 3)  # Archer and Olive, Leuchtturm1917, Scribbles That Matter
+        self.assertEqual(site.shop_names("dotgrid"), names)  # feeds the About list and the homepage FAQ line
 
     def test_only_verified_rhodia_retailers(self):
         self.assertEqual({sid for sid, _ in self.rows()}, {"atlas", "goldspot"})  # Dromgoole's not on Exaclair's list
