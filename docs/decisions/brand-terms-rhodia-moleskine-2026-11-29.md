@@ -2,13 +2,21 @@
 
 Kept by: Grok Bot for the owner. Times are Eastern Time (America/New_York).
 This is a record of what we decided and why, with sources. It is not legal advice.
-Entries marked **[owner wording not on file]** cite an owner message whose exact text this log's author did not have; the CEO agent relayed the decision.
+Owner messages are quoted exactly as written (all Nov 29, 2026, ET):
+- **t2220u:** "Do shoring up 1 3, and 4 - Hold two until were closer to that date ... new trackers, - lets check T&C for the official manufacturers on number 3, i dont want another designphil. and yes, obviously 4"
+- **t2221u:** "you can have mitch do the brand terms cheeck as deep reserch"
+- **t2225u** (on inks): "I defer to you on the inks,"
+- **t2226u:** "yes" (merge PR #142)
+- **t2227u:** "add rhodia, keep meticulous notes on why we made our decisions"
+- **t2228u:** "as far as moleskin, ... draft an email explaining who we are, what we want to do, etc. and let me see it"
+- **t2230u:** asked for a line offering not to track Moleskine at all if they prefer.
+- **t2231u:** the owner sent the Moleskine email (see 2a).
 
 ---
 
 ## 1. Background: why we check brand terms at all (Designphil, Nov 19, 2026)
 
-- **What happened.** We asked TRAVELER'S COMPANY USA for permission to use their official product photos. On **Nov 19, 2026** their support team replied asking us to drop both Designphil brands (Traveler's Company and MIDORI), because public restock alerts "push that stock toward resellers."
+- **What happened.** We asked TRAVELER'S COMPANY USA for permission to use their official product photos. On **Nov 19, 2026** their support team replied asking us to drop both Designphil brands (Traveler's Company and MIDORI), because public restock alerts "push that stock toward resellers." (Quote as given in Mitch's report, `/workspace/sdw-rhodia-moleskine-terms.md`; the original email is not in the repo.)
 - **What we did.** Removed both brands the same day: PR #63, merged as `7b8faf8fce5a6cb8fef5b73c73d988bf18292206` at 6:49 PM ET Nov 19, 2026; live-verified 7:04 PM ET. The site, checker, alerts and ink discovery now block `midori|traveler's|designphil` in code (`scripts/new_in_stock.py`, `scripts/ink_tracker.py`).
 - **The lesson.** The trigger was not Designphil's published terms (which say "any party may link") but a brand's own objection, and it came in response to *our* request. So, before adding a brand, we now (a) read its published terms, brand and linking rules, and robots.txt, and (b) do not ask brands for photo permission.
 - **Standing rule:** never recommend or track Designphil, MIDORI or Traveler's Company products.
@@ -16,11 +24,13 @@ Entries marked **[owner wording not on file]** cite an owner message whose exact
 
 ## 2. Brand terms check: Rhodia and Moleskine (Nov 29, 2026)
 
-- **Asked by:** owner **t2220u** (Nov 29, 2026, about 10:26 PM ET): "new trackers – lets check T&C for the official manufacturers on number 3, i dont want another designphil." The research was then moved to Mitch (owner change of plan, relayed 10:30 PM ET). Mitch's report: `/workspace/sdw-rhodia-moleskine-terms.md` (prepared Nov 29, 2026; read-only, no brand contacted).
+- **Asked by:** owner **t2220u**: "new trackers, - lets check T&C for the official manufacturers on number 3, i dont want another designphil." Then **t2221u**: "you can have mitch do the brand terms cheeck as deep reserch", so Mitch did the research. Mitch's report: `/workspace/sdw-rhodia-moleskine-terms.md` (prepared Nov 29, 2026; read-only, no brand contacted).
 
 ### 2a. Moleskine: skipped
 
-- **Decision:** do not add a Moleskine tracker. **[owner wording not on file: t2221u / t2225u]**
+- **Decision:** Moleskine is **not tracked**. Instead of deciding on our own, the owner asked to ask Moleskine first. **t2228u:** "as far as moleskin, ... draft an email explaining who we are, what we want to do, etc. and let me see it". Per **t2230u**, the draft gained a line offering not to track Moleskine at all if they prefer.
+- **Sent:** per **t2231u**, the owner sent it himself from the site's official email at about 10:55 PM ET Nov 29, 2026, to customercare@moleskine.com (the contact Moleskine's terms name for link consent), BCC stationerydropwatch@gmail.com.
+- **Until Moleskine replies,** nothing about Moleskine goes on the site: no tracker, no listings, no links. If they decline, we don't track it.
 - **Why:** Moleskine's US site terms (checked live Nov 29, 2026) require consent to link to moleskine.com at all and forbid deep links:
   > "Anyone interested in linking the Home page and other pages of the website, which are publicly accessible, please contact the Manager … The contact is necessary to enable the requesting consent to hyperlink to moleskine.com. … It is, in any case, forbidden the activation of deep hyperlinks (such as deep frames or deep links) to the Site … without the consent of the Manager."
   They also forbid reproducing any site content, images or logos without written consent. That is stricter on paper than Designphil's terms were, and it hands Moleskine a ready-made reason to object, which is exactly the risk we want to avoid.
@@ -44,12 +54,12 @@ Entries marked **[owner wording not on file]** cite an owner message whose exact
 
 ### 2c. Rhodia: which shops, and why only Atlas for now
 
-- **Owner's ask:** Goalbook at Dromgoole's and Atlas (t2227u relay).
+- **Owner's ask:** **t2227u** "add rhodia"; the Goalbook at Dromgoole's and Atlas was the shortlist from our Nov 29 ideas list.
 - **Evidence checked (Nov 29, 2026):** Exaclair's "Shop Online" retailer page, https://exaclair2.com/featured/shop_online.php, lists by brand. Under **Rhodia** it lists The Goulet Pen Company, Anderson Pens, Fountain Pen Hospital, Blick, JetPens, **Atlas Stationers**, Fahrney's, Wet Paint, iPenstore, **Goldspot**, Hyatt's and European Paper Company. **Dromgoole's appears under Clairefontaine and J. Herbin, not under Rhodia.**
-  - Caveat: the live page returned HTTP 500 on Nov 29, 2026; the list above is the copy in a web search index, and it still names Jet.com (closed in 2020), so it is old. No newer official list was found (exaclair.com/where-to-buy/ sits behind a bot challenge).
+  - **Caveat:** the live page returned HTTP 500 on the night of Nov 29, 2026. The list above was read from an older saved copy (a web search index); it still names Jet.com (closed in 2020), so it is not current. No newer official list was found (exaclair.com/where-to-buy/ sits behind a bot challenge).
   - Supporting: Atlas's own 2026 Sidewalk Sale post lists "Exaclair, Inc. (Rhodia, Clairefontaine, J. Herbin)" as a confirmed vendor. https://www.atlasstationers.com/blogs/news/sidewalk-sale-39-a-stationery-festival-august-13-14
   - Dromgoole's own Rhodia collection and About pages make no authorized-dealer statement (checked Nov 29, 2026).
-- **Decision:** **Atlas only** in this PR. Dromgoole's waits until an official source names it as a Rhodia retailer. Goldspot is on the same Exaclair list under Rhodia, is already a tracked shop, and lists Goalbooks; it is a candidate for the owner to approve separately (not added).
+- **Decision:** **Atlas only** in this PR. **Dromgoole's is excluded because it isn't on Exaclair's Rhodia list** (only its Clairefontaine and J. Herbin lists); it waits until an official source names it as a Rhodia retailer. Goldspot is on the same Exaclair list under Rhodia, is already a tracked shop, and lists Goalbooks; it is a candidate for the owner to approve separately (not added).
 - **What we track at Atlas:** https://www.atlasstationers.com/products/rhodia-softcover-goalbook, checked per color variant. Atlas's page says: numbered 5mm dot grid pages, undated annual and monthly pages, "Fauz leather soft cover", glued spine that lies flat, 90g ivory paper, two ribbon markers, back pocket, elastic closure. Its spec table says "Size N/A", so our label gives **no size**. (The page also gives two different page counts, 244 and 224, so we quote neither.)
   - 13 standard colors tracked: Iris, Anise, Black, Midnight, Orange, Peacock, Poppy, Purple, Rosewood, Sage, Sapphire, Silver, Turquoise.
   - Left out: Gold, Copper and Titane. They share Atlas's listing, but another retailer sells those colors as Rhodiarama Goalbooks in a different size, and Atlas's page doesn't settle it.
@@ -57,7 +67,7 @@ Entries marked **[owner wording not on file]** cite an owner message whose exact
 
 ## 3. Limited inks added after Inkvent (Nov 29, 2026; merged Nov 29, 10:45 PM ET)
 
-- **Asked by:** owner **t2220u** ("and yes, obviously 4"). Merged on owner **t2226u** ("yes"): PR #142, `db70899b884a57709f87fb919715a22658d7242e`.
+- **Asked by:** owner **t2220u** ("and yes, obviously 4"). On the choice of inks, **t2225u**: "I defer to you on the inks," then **t2226u** "yes" to merge PR #142 (`db70899b884a57709f87fb919715a22658d7242e`, 10:45 PM ET).
 - **Why:** the ink tracker was mostly Diamine Inkvent, which ends with the season. These four lines are limited or anniversary inks already in our discovery scan, at shop+brand pairs already on each brand's own dealer list (`inks.json` "brands"; research/inks-2026-11-21.md):
   1. Diamine 160th Anniversary inks, 6 colors, 75ml: Dromgoole's, Goldspot, Pen Boutique, Cult Pens.
   2. Sailor Manyo 5th Anniversary inks, 5 colors, limited: Yoseka, Wonder Pens, Cult Pens (3 colors).
