@@ -175,6 +175,15 @@ HOBO_SHOPS = {s["id"] for s in stores["stores"] if not s.get("brand") and not s.
 # plus one page per other section below. A listing's section is its own "section", its canonical's "section",
 # or (older dot grid entries) a canonical with a "brand" or a store entry with a "brand".
 DOTGRID_SHOPS = [s for s in stores["stores"] if s.get("brand")]
+# Dot grid brands we track only at independent shops, never on the brand's own site (no maker store row).
+# Rhodia: owner t2227u, Nov 29, 2026. Retailer pages only; see docs/decisions/brand-terms-rhodia-moleskine-2026-11-29.md.
+RETAILER_ONLY_DOTGRID_BRANDS = {"rhodia": "Rhodia"}
+
+def retailer_only_dotgrid_brands():
+    """(brand id, display name) for retailer-only brands that have at least one listing in stores.json."""
+    canons = {c["id"]: c.get("brand") for c in stores["canonical"]}
+    used = {canons.get(p.get("canonical")) for s in stores["stores"] if not s.get("link_only") for p in s.get("products") or []}
+    return [(b, n) for b, n in RETAILER_ONLY_DOTGRID_BRANDS.items() if b in used]
 SECTIONS = {  # non-Hobonichi sections in nav/footer order; each has one page (the GROUPS entry with that section)
     # Slugs stay on the published URLs. Visible names describe what the page tracks.
     # /dot-grid-journal-restock-tracker/ covers all four dot-grid makers. It used to live at
@@ -300,11 +309,13 @@ def bare_shop_name(name):
     return re.sub(r"\s+\(official\)$", "", name, flags=re.I).rstrip()
 
 def dotgrid_brand_names():
-    return names_and([bare_shop_name(s["name"]) for s in DOTGRID_SHOPS])
+    return names_and([bare_shop_name(s["name"]) for s in DOTGRID_SHOPS] + [n for _b, n in retailer_only_dotgrid_brands()])
 
 def dotgrid_checked_brand_names():
-    """Brands whose own store we check. A link-only maker (Notebook Therapy since Nov 23, 2026) is left out."""
-    return names_and([bare_shop_name(s["name"]) for s in DOTGRID_SHOPS if not s.get("link_only")])
+    """Brands we check: makers whose own store we check, plus retailer-only brands (Rhodia) checked at independent shops.
+    A link-only maker (Notebook Therapy since Nov 23, 2026) is left out."""
+    return names_and([bare_shop_name(s["name"]) for s in DOTGRID_SHOPS if not s.get("link_only")]
+                     + [n for _b, n in retailer_only_dotgrid_brands()])
 
 def dotgrid_link_only_clause():
     """'Notebook Therapy is listed as a link only: we don't check its stock.' or '' when every maker is checked."""
@@ -331,6 +342,11 @@ def _dotgrid_coverage():
             n = len(independents)
             counts[s["id"]] = n
             mixed.append(f"{name} at its official US store and {n} independent {'shop' if n == 1 else 'shops'}")
+    canon_brand = {c["id"]: c.get("brand") for c in stores["canonical"]}
+    for b, name in retailer_only_dotgrid_brands():
+        shops = {p["store_id"] for p in listings if canon_brand.get(p.get("canonical")) == b}
+        if shops:  # no maker store: never "on each maker's own store" or "official"
+            counts[b] = len(shops)
     return only, mixed, counts
 
 def leuchtturm_independent_count():
@@ -340,19 +356,33 @@ def dotgrid_meta_desc():
     """Tracker meta/og description, kept within DESC_LIMIT so it is not cut mid-phrase."""
     n = leuchtturm_independent_count()
     shops = "shop" if n == 1 else "shops"
+    counts = _dotgrid_coverage()[2]
+    extra = "".join(f", {counts[b]} for {name}" for b, name in retailer_only_dotgrid_brands() if counts.get(b))
+    if extra:  # shorter wording so the retailer-only brand still fits in DESC_LIMIT
+        return f"Are {dotgrid_checked_brand_names()} in stock? Official stores, {n} independent {shops} for Leuchtturm1917{extra}."
     return (
         f"Are {dotgrid_checked_brand_names()} in stock right now? Official stores, "
         f"plus {n} independent {shops} for Leuchtturm1917."
     )
 
+def dotgrid_retailer_only_sentence():
+    """'We check Rhodia at 1 independent shop, not on the brand's own site.' or '' (no retailer-only listings yet)."""
+    counts = _dotgrid_coverage()[2]
+    parts = [f"{name} at {counts[b]} independent {'shop' if counts[b] == 1 else 'shops'}"
+             for b, name in retailer_only_dotgrid_brands() if counts.get(b)]
+    if not parts:
+        return ""
+    return f"We check {names_and(parts)}, not on the brand's own site."
+
 def dotgrid_where_checked():
     """Which shops we check for each dot-grid brand, from the live stock file."""
     only, mixed, _counts = _dotgrid_coverage()
+    extra = (" " + dotgrid_retailer_only_sentence()) if dotgrid_retailer_only_sentence() else ""
     if only and mixed:
-        return f"We check {names_and(only)} on each maker's own store, and {names_and(mixed)}."
+        return f"We check {names_and(only)} on each maker's own store, and {names_and(mixed)}.{extra}"
     if mixed:
-        return f"We check {names_and(mixed)}."
-    return f"We check {names_and(only) or dotgrid_brand_names()} on each maker's own store."
+        return f"We check {names_and(mixed)}.{extra}"
+    return f"We check {names_and(only) or dotgrid_brand_names()} on each maker's own store.{extra}"
 
 def shop_names(sec):
     return dotgrid_names() if sec == "dotgrid" else names_and([s["name"] for s in section_shops(sec)])
@@ -2284,7 +2314,7 @@ def listing_group_id(l):
 
 # Dot grid product groups follow the maker, not whichever other shop happens to list a Leuchtturm notebook.
 # Archer and Olive stays together at the top, including the refill notebooks.
-DOTGRID_BRAND_ORDER = ("archerandolive", "leuchtturm1917", "scribblesthatmatter", "notebooktherapy")
+DOTGRID_BRAND_ORDER = ("archerandolive", "leuchtturm1917", "scribblesthatmatter", "rhodia", "notebooktherapy")
 
 def dotgrid_group_key(cid):
     base = cid.split("|", 1)[0]

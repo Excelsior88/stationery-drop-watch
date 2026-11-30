@@ -1,0 +1,83 @@
+# Decision log: brand terms, Rhodia, Moleskine and the Nov 29–30 tracker changes
+
+Kept by: Grok Bot for the owner. Times are Eastern Time (America/New_York).
+This is a record of what we decided and why, with sources. It is not legal advice.
+Entries marked **[owner wording not on file]** cite an owner message whose exact text this log's author did not have; the CEO agent relayed the decision.
+
+---
+
+## 1. Background: why we check brand terms at all (Designphil, Nov 19, 2026)
+
+- **What happened.** We asked TRAVELER'S COMPANY USA for permission to use their official product photos. On **Nov 19, 2026** their support team replied asking us to drop both Designphil brands (Traveler's Company and MIDORI), because public restock alerts "push that stock toward resellers."
+- **What we did.** Removed both brands the same day: PR #63, merged as `7b8faf8fce5a6cb8fef5b73c73d988bf18292206` at 6:49 PM ET Nov 19, 2026; live-verified 7:04 PM ET. The site, checker, alerts and ink discovery now block `midori|traveler's|designphil` in code (`scripts/new_in_stock.py`, `scripts/ink_tracker.py`).
+- **The lesson.** The trigger was not Designphil's published terms (which say "any party may link") but a brand's own objection, and it came in response to *our* request. So, before adding a brand, we now (a) read its published terms, brand and linking rules, and robots.txt, and (b) do not ask brands for photo permission.
+- **Standing rule:** never recommend or track Designphil, MIDORI or Traveler's Company products.
+- Sources: Designphil terms https://www.designphil.co.jp/english/terms-of-use/ · TRAVELER'S COMPANY USA FAQ https://shop.travelerscompanyusa.com/pages/faq · our local takedown report `takedown-2026-11-19/REPORT.md` (not in the repo).
+
+## 2. Brand terms check: Rhodia and Moleskine (Nov 29, 2026)
+
+- **Asked by:** owner **t2220u** (Nov 29, 2026, about 10:26 PM ET): "new trackers – lets check T&C for the official manufacturers on number 3, i dont want another designphil." The research was then moved to Mitch (owner change of plan, relayed 10:30 PM ET). Mitch's report: `/workspace/sdw-rhodia-moleskine-terms.md` (prepared Nov 29, 2026; read-only, no brand contacted).
+
+### 2a. Moleskine: skipped
+
+- **Decision:** do not add a Moleskine tracker. **[owner wording not on file: t2221u / t2225u]**
+- **Why:** Moleskine's US site terms (checked live Nov 29, 2026) require consent to link to moleskine.com at all and forbid deep links:
+  > "Anyone interested in linking the Home page and other pages of the website, which are publicly accessible, please contact the Manager … The contact is necessary to enable the requesting consent to hyperlink to moleskine.com. … It is, in any case, forbidden the activation of deep hyperlinks (such as deep frames or deep links) to the Site … without the consent of the Manager."
+  They also forbid reproducing any site content, images or logos without written consent. That is stricter on paper than Designphil's terms were, and it hands Moleskine a ready-made reason to object, which is exactly the risk we want to avoid.
+- **Ownership:** Moleskine Srl, 100% owned by D'Ieteren Group.
+- Sources: https://www.moleskine.com/en-us/terms-condition.html · https://www.dieterengroup.com/moleskine/
+
+### 2b. Rhodia: added, with guardrails
+
+- **Decision:** add Rhodia. Owner **t2227u** (Nov 29, 2026, about 10:45 PM ET): "add rhodia, keep meticulous notes on why we made our decisions".
+- **Why it's OK:** Mitch found no published terms from Rhodia, Clairefontaine or Exaclair (its exclusive US distributor) that restrict third-party sites from listing, linking to or tracking Rhodia products. robots.txt on clairefontaine.com and exaclair.com allow crawling. The only "Rhodia" enforcement found was domain-name cases brought by **Rhodia Operations**, a separate chemicals company.
+- **Ownership:** Rhodia belongs to the Exacompta Clairefontaine group (acquired 1997). Exaclair, Inc. is the group's US subsidiary and exclusive US distributor.
+  Sources: https://www.exacomptaclairefontaine.fr/rhodia/ · https://exaclair.com/
+- **Guardrails (all apply to this PR):**
+  1. Track and link **retailer pages only**. Never scrape, link to or copy from the Rhodia US brand site (it also screens out bots) or any other brand site.
+  2. Only retailers we can show are authorized Rhodia/Exaclair sellers (see 2c).
+  3. Brand name used only to identify the product ("Rhodia · Goalbook softcover dot grid notebook"). No logos, no brand imagery, no brand fonts or colors, and nothing saying "official" or "authorized". There is no "Rhodia (official)" store on the site.
+  4. No brand names in new page slugs, handles or domains. This PR adds no new page; Rhodia appears as a product group on the existing dot grid tracker.
+  5. Our own wording only; no copied brand descriptions or photos.
+  6. Do not ask Exaclair or Rhodia for photo permission (that's what started the Designphil removal). If that ever changes, it's the owner's call.
+  7. The site-wide "independent, not affiliated" disclaimer stays.
+
+### 2c. Rhodia: which shops, and why only Atlas for now
+
+- **Owner's ask:** Goalbook at Dromgoole's and Atlas (t2227u relay).
+- **Evidence checked (Nov 29, 2026):** Exaclair's "Shop Online" retailer page, https://exaclair2.com/featured/shop_online.php, lists by brand. Under **Rhodia** it lists The Goulet Pen Company, Anderson Pens, Fountain Pen Hospital, Blick, JetPens, **Atlas Stationers**, Fahrney's, Wet Paint, iPenstore, **Goldspot**, Hyatt's and European Paper Company. **Dromgoole's appears under Clairefontaine and J. Herbin, not under Rhodia.**
+  - Caveat: the live page returned HTTP 500 on Nov 29, 2026; the list above is the copy in a web search index, and it still names Jet.com (closed in 2020), so it is old. No newer official list was found (exaclair.com/where-to-buy/ sits behind a bot challenge).
+  - Supporting: Atlas's own 2026 Sidewalk Sale post lists "Exaclair, Inc. (Rhodia, Clairefontaine, J. Herbin)" as a confirmed vendor. https://www.atlasstationers.com/blogs/news/sidewalk-sale-39-a-stationery-festival-august-13-14
+  - Dromgoole's own Rhodia collection and About pages make no authorized-dealer statement (checked Nov 29, 2026).
+- **Decision:** **Atlas only** in this PR. Dromgoole's waits until an official source names it as a Rhodia retailer. Goldspot is on the same Exaclair list under Rhodia, is already a tracked shop, and lists Goalbooks; it is a candidate for the owner to approve separately (not added).
+- **What we track at Atlas:** https://www.atlasstationers.com/products/rhodia-softcover-goalbook, checked per color variant. Atlas's page says: numbered 5mm dot grid pages, undated annual and monthly pages, "Fauz leather soft cover", glued spine that lies flat, 90g ivory paper, two ribbon markers, back pocket, elastic closure. Its spec table says "Size N/A", so our label gives **no size**. (The page also gives two different page counts, 244 and 224, so we quote neither.)
+  - 13 standard colors tracked: Iris, Anise, Black, Midnight, Orange, Peacock, Poppy, Purple, Rosewood, Sage, Sapphire, Silver, Turquoise.
+  - Left out: Gold, Copper and Titane. They share Atlas's listing, but another retailer sells those colors as Rhodiarama Goalbooks in a different size, and Atlas's page doesn't settle it.
+- **Robots:** Atlas's robots.txt disallows only sorted/filtered collection URLs; product pages and `.js` reads are allowed (checked Nov 29, 2026).
+
+## 3. Limited inks added after Inkvent (Nov 29, 2026; merged Nov 29, 10:45 PM ET)
+
+- **Asked by:** owner **t2220u** ("and yes, obviously 4"). Merged on owner **t2226u** ("yes"): PR #142, `db70899b884a57709f87fb919715a22658d7242e`.
+- **Why:** the ink tracker was mostly Diamine Inkvent, which ends with the season. These four lines are limited or anniversary inks already in our discovery scan, at shop+brand pairs already on each brand's own dealer list (`inks.json` "brands"; research/inks-2026-11-21.md):
+  1. Diamine 160th Anniversary inks, 6 colors, 75ml: Dromgoole's, Goldspot, Pen Boutique, Cult Pens.
+  2. Sailor Manyo 5th Anniversary inks, 5 colors, limited: Yoseka, Wonder Pens, Cult Pens (3 colors).
+  3. Sailor Compass Dipton Sheen inks, 3 colors, limited, 20ml: Dromgoole's, Pen Boutique.
+  4. Robert Oster Holiday Season limited inks, 4 standard and 4 Shake 'n' Shimmy: Cult Pens.
+- **Why we don't say "limited" for Diamine 160th:** the shops' pages call it "160th Anniversary" but none says "limited", so neither do we. Sailor and Robert Oster lines say "limited" because the shops' own titles do.
+- **No false restocks:** a new listing's first check is a first observation and writes no change event, so it cannot trigger a drop alert. Verified after the merge: none of the 51 ink rows or 5 new Hobonichi rows appeared in `data/changes.json` or `data/inks/changes.json`.
+
+## 4. Take Note: Original A6 (Japanese) removed (Nov 29, 2026)
+
+- **Asked by:** owner **t2220u** ("Do shoring up 1 3, and 4"). Merged in PR #142 (t2226u).
+- **Why:** the page returned HTTP 404 and had shown "Couldn't check" since it was added on Nov 23, 2026. Take Note's search, product sitemap and Hobonichi collection showed no Japanese Original A6 listing, so there was no correct replacement URL. The row was never in `data/changes.json`, so no history was lost. Take Note stays tracked for its other Hobonichi listings.
+
+## 5. No Hobonichi rows at Goulet, Goldspot, Cult Pens or Lovenotebooks (Nov 29, 2026)
+
+- **Asked by:** owner **t2220u** (shoring up item 3, thin shops).
+- **Why not:** we track Hobonichi only at shops on Hobonichi's own 2027 stockist list, https://www.1101.com/store/techo/2027/placelist_en.json (read Nov 29, 2026). None of these four is on it. Present & Correct and Greenstar Paperie are, so they got Weeks Mega rows in PR #142 (Present & Correct: Canaria Yellow, Sea Glass, Midnight Blue; Greenstar: Sea Glass, Pink Sapphire). The four shops stay tracked for Leuchtturm1917 and inks.
+
+## 6. Hobonichi April-start editions: on hold until near Feb 1, 2027
+
+- **Asked by:** owner **t2220u**: "Hold two until were closer to that date."
+- **Why:** Hobonichi's April-start editions (Japanese Original, Cousin and Weeks) go on sale Feb 1, 2027 at 11 AM JST, and shops won't have pages before then. Revisit in mid-to-late January 2027.
+- Source: https://www.1101.com/store/techo/en/faq/articles/4889929315230.html

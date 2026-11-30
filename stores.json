@@ -463,6 +463,12 @@
    "id": "cousin-avec-a5-jp",
    "label": "Cousin Avec A5 books, 2-book set (Japanese)",
    "type": "Book"
+  },
+  {
+   "id": "rhodia-goalbook",
+   "label": "Rhodia · Goalbook softcover dot grid notebook",
+   "type": "Dot grid notebook",
+   "brand": "rhodia"
   }
  ],
  "stores": [
@@ -1906,6 +1912,110 @@
      "type": "Book",
      "url": "https://www.atlasstationers.com/products/hobonichi-techo-a5-cousin-avec-books",
      "source_title": "Hobonichi Techo A5 Cousin Avec Books"
+    },
+    {
+     "canonical": "rhodia-goalbook",
+     "label": "Rhodia · Goalbook softcover dot grid notebook",
+     "type": "Dot grid notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871984783521",
+     "source_title": "Rhodia Softcover Goalbook · Iris",
+     "variant_id": 42871984783521
+    },
+    {
+     "canonical": "rhodia-goalbook",
+     "label": "Rhodia · Goalbook softcover dot grid notebook",
+     "type": "Dot grid notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871984685217",
+     "source_title": "Rhodia Softcover Goalbook · Anise",
+     "variant_id": 42871984685217
+    },
+    {
+     "canonical": "rhodia-goalbook",
+     "label": "Rhodia · Goalbook softcover dot grid notebook",
+     "type": "Dot grid notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871984717985",
+     "source_title": "Rhodia Softcover Goalbook · Black",
+     "variant_id": 42871984717985
+    },
+    {
+     "canonical": "rhodia-goalbook",
+     "label": "Rhodia · Goalbook softcover dot grid notebook",
+     "type": "Dot grid notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871984816289",
+     "source_title": "Rhodia Softcover Goalbook · Midnight",
+     "variant_id": 42871984816289
+    },
+    {
+     "canonical": "rhodia-goalbook",
+     "label": "Rhodia · Goalbook softcover dot grid notebook",
+     "type": "Dot grid notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871984849057",
+     "source_title": "Rhodia Softcover Goalbook · Orange",
+     "variant_id": 42871984849057
+    },
+    {
+     "canonical": "rhodia-goalbook",
+     "label": "Rhodia · Goalbook softcover dot grid notebook",
+     "type": "Dot grid notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871984881825",
+     "source_title": "Rhodia Softcover Goalbook · Peacock",
+     "variant_id": 42871984881825
+    },
+    {
+     "canonical": "rhodia-goalbook",
+     "label": "Rhodia · Goalbook softcover dot grid notebook",
+     "type": "Dot grid notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871984914593",
+     "source_title": "Rhodia Softcover Goalbook · Poppy",
+     "variant_id": 42871984914593
+    },
+    {
+     "canonical": "rhodia-goalbook",
+     "label": "Rhodia · Goalbook softcover dot grid notebook",
+     "type": "Dot grid notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871984947361",
+     "source_title": "Rhodia Softcover Goalbook · Purple",
+     "variant_id": 42871984947361
+    },
+    {
+     "canonical": "rhodia-goalbook",
+     "label": "Rhodia · Goalbook softcover dot grid notebook",
+     "type": "Dot grid notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871984980129",
+     "source_title": "Rhodia Softcover Goalbook · Rosewood",
+     "variant_id": 42871984980129
+    },
+    {
+     "canonical": "rhodia-goalbook",
+     "label": "Rhodia · Goalbook softcover dot grid notebook",
+     "type": "Dot grid notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871985012897",
+     "source_title": "Rhodia Softcover Goalbook · Sage",
+     "variant_id": 42871985012897
+    },
+    {
+     "canonical": "rhodia-goalbook",
+     "label": "Rhodia · Goalbook softcover dot grid notebook",
+     "type": "Dot grid notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871985045665",
+     "source_title": "Rhodia Softcover Goalbook · Sapphire",
+     "variant_id": 42871985045665
+    },
+    {
+     "canonical": "rhodia-goalbook",
+     "label": "Rhodia · Goalbook softcover dot grid notebook",
+     "type": "Dot grid notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871985078433",
+     "source_title": "Rhodia Softcover Goalbook · Silver",
+     "variant_id": 42871985078433
+    },
+    {
+     "canonical": "rhodia-goalbook",
+     "label": "Rhodia · Goalbook softcover dot grid notebook",
+     "type": "Dot grid notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871985111201",
+     "source_title": "Rhodia Softcover Goalbook · Turquoise",
+     "variant_id": 42871985111201
     }
    ]
   },

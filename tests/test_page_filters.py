@@ -135,11 +135,13 @@ class PageFilterMarkupTests(unittest.TestCase):
                         brands.append("lt")
                     elif n.startswith("Scribbles That Matter"):
                         brands.append("stm")
+                    elif n.startswith("Rhodia"):
+                        brands.append("rh")
                     elif n.startswith("Notebook Therapy"):
                         brands.append("nt")
                     else:
                         self.fail("unexpected product group: " + n)
-                self.assertEqual(brands, sorted(brands, key=lambda b: ("ao", "lt", "stm", "nt").index(b)))
+                self.assertEqual(brands, sorted(brands, key=lambda b: ("ao", "lt", "stm", "rh", "nt").index(b)))
                 ao_ids = [c["id"] for c in site.stores["canonical"] if c.get("brand") == "archerandolive"]
                 self.assertEqual(brands.count("ao"), len(ao_ids))
                 self.assertIn("Archer and Olive · Ice Castle dot grid notebook", names)
