@@ -151,7 +151,9 @@ class SeoHeadTests(unittest.TestCase):
         self.assertLess(small.stat().st_size, 200_000)
         self.assertFalse((ROOT / "site/assets/shop/soft-days-narrow-inserts.png").exists())
         shop = site.build_shop()[1]
-        self.assertIn("soft-days-narrow-inserts-900.webp 900w", shop)
+        # The 900 file stays the plain src; Cloudflare Images serves the 900w and 1800w candidates from the 1800 file.
+        self.assertIn('src="/assets/shop/soft-days-narrow-inserts-900.webp"', shop)
+        self.assertIn("soft-days-narrow-inserts-1800.webp 900w", shop)
         self.assertIn("soft-days-narrow-inserts-1800.webp 1800w", shop)
 
     def test_january_april_guide_publishes_the_approved_wording(self):

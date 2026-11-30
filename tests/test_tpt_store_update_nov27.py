@@ -93,8 +93,8 @@ class TptStoreUpdateNov27(unittest.TestCase):
         srcsets = re.findall(r'srcset="([^"]*assets/tpt/[^"]*)"', self.doc)
         self.assertEqual(len(srcsets), 19)
         for val in srcsets:
-            for part in val.split(","):
-                url = part.strip().split()[0]
+            for part in re.split(r",\s+", val):  # Cloudflare Images option lists contain bare commas
+                url = re.sub(r"^/cdn-cgi/image/[^/]+", "", part.strip().split()[0])  # Cloudflare Images (Nov 30)
                 self.assertTrue(url.startswith("/assets/tpt/"), val)
 
     def test_every_catalog_cover_has_300_and_600_webp(self):
