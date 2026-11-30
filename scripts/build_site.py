@@ -5529,7 +5529,7 @@ def check_none_claim(fname, doc):
 # --- Limited-edition fountain pen ink tracker ----------------------------------------------------------
 # Rows come from data/inks/stock.json (scripts/ink_tracker.py), filtered to owner-approved inks in inks.json.
 # Only shop + brand pairs on each brand's own dealer list are tracked. Ink restock emails go to the Kit 'inks' tag.
-INK_HUB_LINE = "Diamine Inkvent, Sailor Manyo and other limited inks, at shops on each brand's own dealer list."
+INK_HUB_LINE = "Diamine Inkvent, Sailor Manyo, Diamine 160th Anniversary and more, at shops on each brand's own dealer list."  # owner t2232s9959: don't imply Diamine 160th is limited
 INK_FAQ_TRACK = ("On a separate limited inks page, we track limited-edition fountain pen inks from Diamine, Sailor and Robert Oster, "
                  "only at shops on each brand's own dealer list. Ink restocks show on that page, and you can get them by email.")
 INK_DEALER_LABEL = {"diamine": "Diamine's retailer list", "sailor": "Sailor's dealer list", "robert-oster": "Robert Oster's where-to-buy page"}

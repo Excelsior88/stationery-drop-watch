@@ -11,6 +11,7 @@ Owner messages are quoted exactly as written (all Nov 29, 2026, ET):
 - **t2228u:** "as far as moleskin, ... draft an email explaining who we are, what we want to do, etc. and let me see it"
 - **t2230u:** asked for a line offering not to track Moleskine at all if they prefer.
 - **t2231u:** the owner sent the Moleskine email (see 2a).
+- **t2232s9959** (widget answer): "Add Goldspot and fix the ink card wording, then show me before merging"
 
 ---
 
@@ -52,18 +53,31 @@ Owner messages are quoted exactly as written (all Nov 29, 2026, ET):
   6. Do not ask Exaclair or Rhodia for photo permission (that's what started the Designphil removal). If that ever changes, it's the owner's call.
   7. The site-wide "independent, not affiliated" disclaimer stays.
 
-### 2c. Rhodia: which shops, and why only Atlas for now
+### 2c. Rhodia: which shops (Atlas, then Goldspot), and why not Dromgoole's
 
 - **Owner's ask:** **t2227u** "add rhodia"; the Goalbook at Dromgoole's and Atlas was the shortlist from our Nov 29 ideas list.
 - **Evidence checked (Nov 29, 2026):** Exaclair's "Shop Online" retailer page, https://exaclair2.com/featured/shop_online.php, lists by brand. Under **Rhodia** it lists The Goulet Pen Company, Anderson Pens, Fountain Pen Hospital, Blick, JetPens, **Atlas Stationers**, Fahrney's, Wet Paint, iPenstore, **Goldspot**, Hyatt's and European Paper Company. **Dromgoole's appears under Clairefontaine and J. Herbin, not under Rhodia.**
   - **Caveat:** the live page returned HTTP 500 on the night of Nov 29, 2026. The list above was read from an older saved copy (a web search index); it still names Jet.com (closed in 2020), so it is not current. No newer official list was found (exaclair.com/where-to-buy/ sits behind a bot challenge).
   - Supporting: Atlas's own 2026 Sidewalk Sale post lists "Exaclair, Inc. (Rhodia, Clairefontaine, J. Herbin)" as a confirmed vendor. https://www.atlasstationers.com/blogs/news/sidewalk-sale-39-a-stationery-festival-august-13-14
   - Dromgoole's own Rhodia collection and About pages make no authorized-dealer statement (checked Nov 29, 2026).
-- **Decision:** **Atlas only** in this PR. **Dromgoole's is excluded because it isn't on Exaclair's Rhodia list** (only its Clairefontaine and J. Herbin lists); it waits until an official source names it as a Rhodia retailer. Goldspot is on the same Exaclair list under Rhodia, is already a tracked shop, and lists Goalbooks; it is a candidate for the owner to approve separately (not added).
+- **Decision:** **Atlas only** in this PR. **Dromgoole's is excluded because it isn't on Exaclair's Rhodia list** (only its Clairefontaine and J. Herbin lists); it waits until an official source names it as a Rhodia retailer. Goldspot is on the same Exaclair list under Rhodia, is already a tracked shop, and lists Goalbooks; it was a candidate for the owner to approve separately; the owner approved it in t2232s9959 (see 2d).
 - **What we track at Atlas:** https://www.atlasstationers.com/products/rhodia-softcover-goalbook, checked per color variant. Atlas's page says: numbered 5mm dot grid pages, undated annual and monthly pages, "Fauz leather soft cover", glued spine that lies flat, 90g ivory paper, two ribbon markers, back pocket, elastic closure. Its spec table says "Size N/A", so our label gives **no size**. (The page also gives two different page counts, 244 and 224, so we quote neither.)
   - 13 standard colors tracked: Iris, Anise, Black, Midnight, Orange, Peacock, Poppy, Purple, Rosewood, Sage, Sapphire, Silver, Turquoise.
   - Left out: Gold, Copper and Titane. They share Atlas's listing, but another retailer sells those colors as Rhodiarama Goalbooks in a different size, and Atlas's page doesn't settle it.
 - **Robots:** Atlas's robots.txt disallows only sorted/filtered collection URLs; product pages and `.js` reads are allowed (checked Nov 29, 2026).
+
+### 2d. Rhodia: Goldspot added (Nov 29, 2026, owner t2232s9959)
+
+- **Asked by:** owner **t2232s9959**: "Add Goldspot and fix the ink card wording, then show me before merging".
+- **Why Goldspot qualifies:** it is named under **Rhodia** on Exaclair's "Shop Online" retailer list (https://exaclair2.com/featured/shop_online.php; same old-saved-copy caveat as 2c). It was already a tracked shop. Its robots.txt (checked Nov 29, 2026) disallows only admin, cart, checkout, orders, account and similar paths; product pages and `.js` reads are allowed.
+- **Same edition and size as Atlas, matched by Exaclair SKU:** Atlas's variant SKUs (RHD-117741 … RHD-117808, from https://www.atlasstationers.com/products/rhodia-softcover-goalbook.js) match Goldspot's per-color product SKUs (R117741 … R117808). Goldspot titles every one "Rhodia Goalbook A5 Dot Grid Notebook in <color> - 5.75 x 8.25". Our label still gives no size, because the Atlas listing doesn't state one.
+- **12 Goldspot rows** (one product page per color, no variants): Iris, Anise, Black, Midnight, Orange, Peacock, Poppy, Purple, Sage, Sapphire Blue, Silver, Turquoise. **Rosewood** isn't on Goldspot (no page found), so Atlas alone covers it.
+- **Left out at Goldspot:**
+  - Rhodiarama Dotted Goalbook in Titane and Copper ("5.5 in x 8.25"), a different edition and size. Goldspot's Copper SKU R117812 is the same as Atlas's Copper (RHD-117812), which confirms that Atlas's metallic colors are the Rhodiarama edition and were right to leave out (2c).
+  - Standard A5 colors Atlas doesn't stock (Raspberry, Beige, Tangerine, Yellow, Lilac, Taupe, White): left out to keep the two shops exactly matched. They can be added later if the owner wants them.
+  - Cross pen + Goalbook gift sets (vendor "Goldspot Pens"): a bundle, not the notebook.
+- **Tracker check before the PR (Nov 29, 2026, ~11:10 PM ET):** `checker.check_store` on the 12 new rows returned real statuses for all of them (11 in stock, Midnight sold out), with no "Couldn't check".
+- **Dot grid copy:** the sentence is built from live stock, so after the first checker run it reads "We check Rhodia at 2 independent shops, not on the brand's own site."
 
 ## 3. Limited inks added after Inkvent (Nov 29, 2026; merged Nov 29, 10:45 PM ET)
 
@@ -74,6 +88,7 @@ Owner messages are quoted exactly as written (all Nov 29, 2026, ET):
   3. Sailor Compass Dipton Sheen inks, 3 colors, limited, 20ml: Dromgoole's, Pen Boutique.
   4. Robert Oster Holiday Season limited inks, 4 standard and 4 Shake 'n' Shimmy: Cult Pens.
 - **Why we don't say "limited" for Diamine 160th:** the shops' pages call it "160th Anniversary" but none says "limited", so neither do we. Sailor and Robert Oster lines say "limited" because the shops' own titles do.
+- **Homepage ink card fixed (Nov 29, 2026, owner t2232s9959):** the card read "Diamine Inkvent, Sailor Manyo and other limited inks, at shops on each brand's own dealer list.", which implied the Diamine 160th Anniversary inks are limited. It now reads "Diamine Inkvent, Sailor Manyo, Diamine 160th Anniversary and more, at shops on each brand's own dealer list." Each name matches a line in `inks.json` and in live `data/inks/stock.json` (Diamine Inkvent Calendar 2026 and Teal Edition; Sailor Manyo Takenoko, Kaki, Aka-Mai and 5th Anniversary; Diamine 160th Anniversary inks). "Dealer list" holds because `inks.json` tracks only shop+brand pairs on each brand's dealer list.
 - **No false restocks:** a new listing's first check is a first observation and writes no change event, so it cannot trigger a drop alert. Verified after the merge: none of the 51 ink rows or 5 new Hobonichi rows appeared in `data/changes.json` or `data/inks/changes.json`.
 
 ## 4. Take Note: Original A6 (Japanese) removed (Nov 29, 2026)
