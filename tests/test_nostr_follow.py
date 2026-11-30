@@ -22,6 +22,14 @@ class NostrFollowTests(unittest.TestCase):
         self.assertEqual(len(site.SOCIALS), 8)
         self.assertIn("Facebook, Reddit and Nostr for restock", doc)
 
+    def test_nostr_icon_is_the_cc0_ostrich_in_site_colors(self):
+        doc = site.build_follow()[1]
+        self.assertTrue(site.SOCIAL_GLYPHS["Nostr"].startswith("M210.8 199.4c0 3.1-2.5 5.7-5.7 5.7h-68"))
+        self.assertIn('<svg viewBox="51 46 161 161" width="22" height="22" aria-hidden="true" focusable="false">'
+                      f'<path fill="currentColor" d="{site.SOCIAL_GLYPHS["Nostr"]}"/></svg>', doc)
+        self.assertNotIn("M5 3h3.2l7.6", doc)
+        self.assertEqual(doc.count('viewBox="0 0 24 24"'), len(site.SOCIALS) - 1)
+
     def test_sameas_lists_nostr_once(self):
         same = site.organization()["sameAs"]
         self.assertEqual(same.count(NJUMP), 1)
