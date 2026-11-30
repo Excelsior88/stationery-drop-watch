@@ -1481,7 +1481,7 @@ def trust_strip(prods):
     # Clip sits beside the cards, about their height on a wide screen. The file is a scaled copy of the approved art, with no caption.
     return f'''<div class="trust-with-clip">
   {facts}
-  <img class="clip" src="assets/brand/clip.webp" width="360" height="539" alt="Clip, the Stationery Drop Watch paper clip, checking stock" loading="lazy" decoding="async">
+  <img class="clip" src="assets/brand/clip.webp" width="360" height="539" sizes="(max-width:700px) 84px, 67px" alt="Clip, the Stationery Drop Watch paper clip, checking stock" loading="lazy" decoding="async">
 </div>'''
 
 def find_bar():
@@ -4895,7 +4895,8 @@ def _local_img_dim(src):
 # Cloudflare Images transformations (zone setting turned on Nov 30, 2026). Each local raster <img> keeps its original
 # file as src (no-srcset fallback; og:image/twitter:image are meta tags and never touched) and gets a srcset of
 # /cdn-cgi/image/ widths, so phones download a smaller AVIF/WebP. onerror=redirect sends the browser to the original file
-# if a transformation ever fails. SVGs, external images and density (1x/2x) srcsets are left alone.
+# if a transformation ever fails. SVGs and external images are left alone. Density (1x/2x) pairs such as the footer
+# badges keep their densities and are resized from the largest file to the shown width (Nov 30 follow-up).
 CF_IMG_WIDTHS = (160, 240, 320, 480, 640, 800, 960, 1200, 1600)
 CF_IMG_OPTS = "quality=75,format=auto,fit=scale-down,onerror=redirect"
 CF_IMG_MAX_SLOT = 1140  # .wrap is 1180px wide with 20px padding each side
@@ -4924,7 +4925,7 @@ def _cf_img_tag(m):
         return tag
     old_srcset = _cf_attr(tag, "srcset")
     if old_srcset and re.search(r"\s\d+(?:\.\d+)?x\s*(?:,|$)", old_srcset):
-        return tag  # 1x/2x badge pairs: already sized by hand
+        return _cf_density_tag(tag, src, old_srcset)
     # A hand-made w srcset (300/600, 900/1800 files) keeps its breakpoints; the largest local file is the source.
     old = [(u, int(w)) for u, w in re.findall(r"(\S+)\s+(\d+)w", old_srcset or "")]
     source = src
@@ -4945,8 +4946,80 @@ def _cf_img_tag(m):
     tag = re.sub(r'\s(?:srcset|sizes)="[^"]*"', "", tag)
     return tag.replace(f' src="{src}"', f' src="{src}" srcset="{srcset}" sizes="{sizes}"', 1)
 
+def _cf_density_tag(tag, src, old_srcset):
+    """1x/2x pair (footer badges): same densities, each resized from the largest local file to width x density."""
+    old = [(u, float(d)) for u, d in re.findall(r"(\S+)\s+(\d+(?:\.\d+)?)x", old_srcset)]
+    shown = _cf_attr(tag, "width")
+    if not old or not shown or not shown.isdigit() or not all(_CF_IMG_SRC.match(u) for u, _ in old):
+        return tag
+    source = max(old, key=lambda c: c[1])[0]
+    natural = _cf_img_width(source)
+    if not natural:
+        return tag
+    densities = sorted({d for _, d in old})
+    if densities[-1] < 3 and natural > int(shown) * densities[-1]:
+        densities.append(3.0)  # 3x phones get the extra pixels the largest file has
+    parts = [f"{cf_image_url(source, min(natural, round(int(shown) * d)))} {d:g}x" for d in densities]
+    return tag.replace(f' srcset="{old_srcset}"', f' srcset="{", ".join(parts)}"', 1)
+
+_CF_PICTURE = re.compile(r"<picture>.*?</picture>", re.S)
+_CF_SOURCE = re.compile(r"<source\b[^>]*>")
+
+def _cf_source_srcset(old_srcset, shown):
+    """A <source> srcset of local raster files, re-pointed at /cdn-cgi/image/ (w or x descriptors), or None."""
+    w_old = [(u, int(w)) for u, w in re.findall(r"(\S+)\s+(\d+)w", old_srcset)]
+    x_old = [(u, float(d)) for u, d in re.findall(r"(\S+)\s+(\d+(?:\.\d+)?)x", old_srcset)]
+    cands = w_old or x_old
+    if not cands or (w_old and x_old) or not all(_CF_IMG_SRC.match(u) for u, _ in cands):
+        return None
+    source = max(cands, key=lambda c: c[1])[0]
+    natural = _cf_img_width(source)
+    if not natural:
+        return None
+    if w_old:
+        widths = sorted({w for w in CF_IMG_WIDTHS if w < natural} | {w for _, w in w_old if w < natural} | {natural})
+        return ", ".join(f"{cf_image_url(source, w)} {w}w" for w in widths)
+    if not shown or not shown.isdigit():
+        return None
+    densities = sorted({d for _, d in x_old})
+    if densities[-1] < 3 and natural > int(shown) * densities[-1]:
+        densities.append(3.0)
+    return ", ".join(f"{cf_image_url(source, min(natural, round(int(shown) * d)))} {d:g}x" for d in densities)
+
+def _cf_picture(m):
+    """<picture> sources (the WebP footer badges) win over the <img> srcset, so they are re-pointed too."""
+    block = m.group(0)
+    img = _CF_IMG_TAG.search(block)
+    shown = _cf_attr(img.group(0), "width") if img else None
+    def fix(sm):
+        tag = sm.group(0)
+        old = _cf_attr(tag, "srcset")
+        new = _cf_source_srcset(old, shown) if old else None
+        return tag.replace(f' srcset="{old}"', f' srcset="{new}"', 1) if new else tag
+    return _CF_SOURCE.sub(fix, block)
+
 def cf_images(doc):
+    doc = _CF_PICTURE.sub(_cf_picture, doc)
     return _CF_IMG_TAG.sub(_cf_img_tag, doc)
+
+# Rendered widths of /shop "See inside" figures and collection tiles, measured in Chrome at 320-1440px (Nov 30, 2026).
+# A shop card is one column with the cover above the text to 600px, cover beside the text to 760px, two cards per row to
+# 1180px, then fixed. Used only as srcset `sizes` hints, so a later CSS change can only make a download a bit off, never
+# break an image.
+INSIDE_FULL_SIZES = ("(max-width:600px) calc(100vw - 58px), (max-width:760px) calc(100vw - 240px), "
+                     "(max-width:1180px) calc(50vw - 229px), 361px")
+INSIDE_HALF_SIZES = ("(max-width:600px) calc(50vw - 33px), (max-width:760px) calc(50vw - 124px), "
+                     "(max-width:1180px) calc(25vw - 119px), 177px")
+INSIDE_SAMPLE_REST_SIZES = ("(max-width:600px) calc(100vw - 58px), (max-width:760px) calc(50vw - 124px), "
+                            "(max-width:1180px) calc(25vw - 119px), 177px")
+COLLECTION_TILE_SIZES = "(max-width:760px) calc((100vw - 64px) / 2), (max-width:1180px) calc(25vw - 35px), 260px"
+
+def inside_sizes(grid, n):
+    """`sizes` for figure n of an .inside-grid (style.css: .spreads and .inserts are one column; otherwise the first
+    figure spans both columns, and .samples drops to one column at 600px)."""
+    if n == 0 or " spreads" in grid or " inserts" in grid:
+        return INSIDE_FULL_SIZES
+    return INSIDE_SAMPLE_REST_SIZES if " samples" in grid else INSIDE_HALF_SIZES
 
 SHOP_INSIDE = {
     "B0HRTLMZ1M": [("january-month-pages", "January calendar and Goals & Priorities pages"),
@@ -5197,7 +5270,7 @@ def made_by_us_markup(item, body, disclaimer):
     sheet = " sheet" if item.get("img_class") == "sheet" else ""
     return f"""<aside class="card made-by-us" id="made-by-us-{E(item['id'])}" aria-label="Made by us">
   <a class="made-by-us-thumb shop-img{sheet}" href="{E(url)}" rel="noopener" target="_blank">
-    <img src="{E(img)}" alt="{E(item['alt'])}"{dims} loading="lazy" decoding="async">
+    <img src="{E(img)}" alt="{E(item['alt'])}"{dims} sizes="(max-width:600px) 160px, 120px" loading="lazy" decoding="async">
   </a>
   <div class="made-by-us-body">
     <p class="eyebrow">Made by us</p>
@@ -5321,19 +5394,19 @@ def build_shop():
         if inside:
             if inside in SHOP_SAMPLES:
                 sample = SHOP_SAMPLES[inside]
+                grid = "inside-grid" + sample["class"]
                 figs = "".join(
                     f'<figure><a class="inside-zoom" href="{E(s["src"])}" target="_blank" rel="noopener">'
-                    f'<img src="{E(s["src"])}" alt="{E(s["alt"])}" width="{s["w"]}" height="{s["h"]}" loading="lazy" decoding="async"></a>'
+                    f'<img src="{E(s["src"])}" alt="{E(s["alt"])}" width="{s["w"]}" height="{s["h"]}" sizes="{inside_sizes(grid, n)}" loading="lazy" decoding="async"></a>'
                     f'<figcaption>{E(s["caption"])} <a href="{E(s["src"])}" target="_blank" rel="noopener">Larger view</a></figcaption></figure>'
-                    for s in sample["items"])
-                grid = "inside-grid" + sample["class"]
+                    for n, s in enumerate(sample["items"]))
                 lead = f'<p class="muted small">{E(sample["note"])}</p>' if sample.get("note") else ""
             else:
-                figs = "".join(f'<figure><img src="/assets/shop/inside/{inside}-{f}.jpg" alt="{E(title)}: {E(cap)}" width="{_inside_dim(inside, f)[0]}" height="{_inside_dim(inside, f)[1]}" loading="lazy" decoding="async"><figcaption>{E(cap)}</figcaption></figure>'
-                               for f, cap in SHOP_INSIDE[inside])
                 # Amazon ASIN interiors are two landscape page images and stack in one column,
                 # whether or not a list price is on the card. Etsy womens/mens keys stay 2-up.
                 grid = "inside-grid" + (" spreads" if inside.startswith("B0") else "")
+                figs = "".join(f'<figure><img src="/assets/shop/inside/{inside}-{f}.jpg" alt="{E(title)}: {E(cap)}" width="{_inside_dim(inside, f)[0]}" height="{_inside_dim(inside, f)[1]}" sizes="{inside_sizes(grid, n)}" loading="lazy" decoding="async"><figcaption>{E(cap)}</figcaption></figure>'
+                               for n, (f, cap) in enumerate(SHOP_INSIDE[inside]))
                 lead = ""
             ins = f'<details class="shop-inside"><summary>See inside</summary>{lead}<div class="{grid}">{figs}</div></details>'
         if templates:
@@ -5375,7 +5448,7 @@ def build_shop():
             links = "".join(
                 f'<a href="{E(t["url"])}" rel="noopener" target="_blank">'
                 f'<img src="{E(t["src"])}" srcset="{E(t["src300"])} 300w, {E(t["src"])} 600w" '
-                f'sizes="(max-width:760px) calc((100vw - 64px) / 2), 220px" '
+                f'sizes="{COLLECTION_TILE_SIZES}" '
                 f'alt="{E(t["alt"])}" width="{t["w"]}" height="{t["h"]}" loading="lazy" decoding="async"></a>'
                 for t in thumbs)
             thumb_html = f'<div class="collection-grid">{links}</div>'
