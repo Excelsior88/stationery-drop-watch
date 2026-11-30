@@ -12,6 +12,8 @@ Owner messages are quoted exactly as written (all Nov 29, 2026, ET):
 - **t2230u:** asked for a line offering not to track Moleskine at all if they prefer.
 - **t2231u:** the owner sent the Moleskine email (see 2a).
 - **t2232s9959** (widget answer): "Add Goldspot and fix the ink card wording, then show me before merging"
+- **t2234u:** "go ahead and merge, but should we leave things out?" (merge PR #143)
+- **t2235u:** asked to add the 7 other standard Goldspot Goalbook colors in a follow-up PR.
 
 ---
 
@@ -74,10 +76,26 @@ Owner messages are quoted exactly as written (all Nov 29, 2026, ET):
 - **12 Goldspot rows** (one product page per color, no variants): Iris, Anise, Black, Midnight, Orange, Peacock, Poppy, Purple, Sage, Sapphire Blue, Silver, Turquoise. **Rosewood** isn't on Goldspot (no page found), so Atlas alone covers it.
 - **Left out at Goldspot:**
   - Rhodiarama Dotted Goalbook in Titane and Copper ("5.5 in x 8.25"), a different edition and size. Goldspot's Copper SKU R117812 is the same as Atlas's Copper (RHD-117812), which confirms that Atlas's metallic colors are the Rhodiarama edition and were right to leave out (2c).
-  - Standard A5 colors Atlas doesn't stock (Raspberry, Beige, Tangerine, Yellow, Lilac, Taupe, White): left out to keep the two shops exactly matched. They can be added later if the owner wants them.
+  - Standard A5 colors Atlas doesn't stock (Raspberry, Beige, Tangerine, Yellow, Lilac, Taupe, White): left out of PR #143 to keep the two shops exactly matched. Added later (see 2e).
   - Cross pen + Goalbook gift sets (vendor "Goldspot Pens"): a bundle, not the notebook.
 - **Tracker check before the PR (Nov 29, 2026, ~11:10 PM ET):** `checker.check_store` on the 12 new rows returned real statuses for all of them (11 in stock, Midnight sold out), with no "Couldn't check".
 - **Dot grid copy:** the sentence is built from live stock, so after the first checker run it reads "We check Rhodia at 2 independent shops, not on the brand's own site."
+
+### 2e. Rhodia: the 7 other standard Goldspot colors added (Nov 29, 2026, owner t2234u / t2235u)
+
+- **Asked by:** owner **t2234u**: "go ahead and merge, but should we leave things out?" (PR #143 merged as `091d52e335a03e078c0c8af97c32b845ad8c1c5d`, 11:11 PM ET). Then **t2235u** asked for the follow-up: add the 7 other colors.
+- **Why:** full coverage. Once a shop is verified for a product, we track every color it sells of that exact edition, not a subset. The colors were left out of #143 only because Atlas doesn't sell them. That was a matching choice, not an edition difference.
+- **Same edition, by SKU and size:**
+  - Goldspot's per-product SKUs: Raspberry R117752, Beige R117745, Tangerine R117754, Yellow R117756, Lilac R117751, Taupe R117744, White R117815.
+  - Exaclair's 2026 Rhodia catalog puts all seven in its "Dot Grid Goalbook" table (Softcover, 6 x 8¼" (A5), 90g ivory, 240 pages), the same table as the 12 colors matched to Atlas (https://exaclairretailers.com/uploaded/catalogs/EX2026-consumers/Exaclair_2026_Rhodia.pdf). That file sits behind a bot challenge, so we read it from a search-index copy (Nov 29, 2026).
+  - All seven Goldspot titles read "Rhodia Goalbook A5 Dot Grid Notebook in <color> - 5.75 x 8.25". Each carries Goldspot's `book-size_A5` tag (White: `book-size-a5`) and sits in the same color group as the other 12.
+- **Caveats:**
+  - Goldspot's Taupe description says "5 1/2” x 8 3/4”" and 224 pages, while its title says 5.75 x 8.25. Hyatt's, another Exaclair-listed Rhodia retailer, titles Taupe (UPC 3037921177440) "5.75X8.25 Dot Grid".
+  - European shops call White 117815C a "Rhodiarama Goalbook". So do some shops for standard colors such as Taupe (Rhodiarama is the European name for the softcover line). Its specs match the standard Goalbook: A5, 240 pages, 90g ivory, 5mm dot grid.
+  - Page counts vary by source (224 numbered dot pages, 240 pages in total), so our label still gives no size or page count.
+- **Still left out:** Rhodiarama Titane and Copper (Goldspot titles them 5.5 x 8.25), the Cross pen gift sets, and Rosewood (no Goldspot page). Note: Exaclair's 2026 catalog lists Gold, Copper and Titane (117811C/117812C/117814C) in the same Goalbook table at 6 x 8¼". Goldspot's own titles give a different size, so they stay out unless the owner decides otherwise.
+- **Tracker check before the PR (Nov 29, 2026, ~11:30 PM ET):** `checker.check_store` on all 19 Goldspot Goalbook rows returned real statuses: 16 in stock, Midnight and Tangerine sold out. No "Couldn't check".
+- **No false restocks:** the new rows' first check is a first observation and writes no change event.
 
 ## 3. Limited inks added after Inkvent (Nov 29, 2026; merged Nov 29, 10:45 PM ET)
 
