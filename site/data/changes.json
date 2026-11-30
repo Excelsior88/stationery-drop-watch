@@ -3022,5 +3022,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-11-30T03:45:20+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-11-30T03:50:14+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "A5 cover · Yumi Kitagishi: White Cat Village",
+  "url": "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-yumi-kitagishi-white-cat-village-4580812709071",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
