@@ -3121,5 +3121,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-11-30T15:48:35+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Shirt Fabric: Graph Plaid",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-shirt-fabric-graph-plaid",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-11-30T15:51:23+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks Mega · Bow & Tie: Candy Dream",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-bow-tie-candy-dream-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
