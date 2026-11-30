@@ -3175,5 +3175,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-11-30T18:51:06+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-moomin-a-day-in-the-life-of-snufkin",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
