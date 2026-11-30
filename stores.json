@@ -6926,6 +6926,22 @@
      "type": "HON",
      "url": "https://www.greenstarpaperie.com/products/hobonichi-techo-hon-2027-a6-slash-navy",
      "source_title": "Hobonichi Techo HON 2027 - A6 - Slash Navy"
+    },
+    {
+     "canonical": "weeks-mega-sea-glass",
+     "label": "Weeks Mega · Colors: Sea Glass",
+     "type": "Weeks Mega",
+     "url": "https://www.greenstarpaperie.com/products/hobonichi-techo-2027-weeks-mega?variant=44373540929716",
+     "source_title": "Hobonichi Techo 2027 Weeks MEGA · Sea Glass",
+     "variant_id": 44373540929716
+    },
+    {
+     "canonical": "weeks-mega-pink-sapphire",
+     "label": "Weeks Mega · Colors: Pink Sapphire",
+     "type": "Weeks Mega",
+     "url": "https://www.greenstarpaperie.com/products/hobonichi-techo-2027-weeks-mega?variant=44373540962484",
+     "source_title": "Hobonichi Techo 2027 Weeks MEGA · Pink Sapphire",
+     "variant_id": 44373540962484
     }
    ]
   },
@@ -7360,13 +7376,6 @@
      "source_title": "Hobonichi Techo 2027 English Cousin Book [A5 size/Daily/Jan start/Mon start]"
     },
     {
-     "canonical": "original-a6-jp",
-     "label": "Original A6 book (Japanese)",
-     "type": "Book",
-     "url": "https://takenotestore.ca/products/hobonichi-techo-2027-japanese-original-book-a6-size-daily-jan-start-mon-start",
-     "source_title": "Hobonichi Techo 2027 Japanese Original Book [A6 size/Daily/Jan start/Mon start]"
-    },
-    {
      "canonical": "planner-a6-en",
      "label": "Planner A6 book (English)",
      "type": "Book",
@@ -7733,6 +7742,30 @@
      "type": "Book",
      "url": "https://www.presentandcorrect.com/products/hobonichi-techo-2027-planner-book",
      "source_title": "Hobonichi Techo 2027 Planner Book"
+    },
+    {
+     "canonical": "weeks-mega-canaria-yellow",
+     "label": "Weeks Mega · Colors: Canaria Yellow",
+     "type": "Weeks Mega",
+     "url": "https://www.presentandcorrect.com/products/linen-bound-hobonichi-week-2027?variant=56419423945083",
+     "source_title": "Mega Hobonichi Weeks 2027 · Canary Yellow",
+     "variant_id": 56419423945083
+    },
+    {
+     "canonical": "weeks-mega-sea-glass",
+     "label": "Weeks Mega · Colors: Sea Glass",
+     "type": "Weeks Mega",
+     "url": "https://www.presentandcorrect.com/products/linen-bound-hobonichi-week-2027?variant=56419423977851",
+     "source_title": "Mega Hobonichi Weeks 2027 · Sea Glass Blue",
+     "variant_id": 56419423977851
+    },
+    {
+     "canonical": "weeks-mega-midnight-blue",
+     "label": "Weeks Mega · Colors: Midnight Blue",
+     "type": "Weeks Mega",
+     "url": "https://www.presentandcorrect.com/products/linen-bound-hobonichi-week-2027?variant=56419424010619",
+     "source_title": "Mega Hobonichi Weeks 2027 · Midnight Blue",
+     "variant_id": 56419424010619
     }
    ]
   },
