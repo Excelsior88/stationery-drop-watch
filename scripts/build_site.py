@@ -686,7 +686,7 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
     # The site is served at the domain root, so make every local link root-relative ("assets/x" -> "/assets/x").
     # "index.html" becomes "/" and directory links stay "/about/" so internal links match the canonical URLs.
     doc = LOCAL_LINK.sub(lambda m: f'{m.group(1)}="/{pretty(m.group(2))}"', doc)
-    return doc
+    return cf_images(doc)
 
 NEWSLETTER = "dropwatch"  # Buttondown username (kept for the cutover fallback; signups now go to Kit)
 KIT_FORM_ID = "10225471"  # Kit form "Never miss a stationery restock" (data-uid ada05fa216)
@@ -4891,6 +4891,62 @@ def _local_img_dim(src):
             return im.size
     except Exception:
         return None
+
+# Cloudflare Images transformations (zone setting turned on Nov 30, 2026). Each local raster <img> keeps its original
+# file as src (no-srcset fallback; og:image/twitter:image are meta tags and never touched) and gets a srcset of
+# /cdn-cgi/image/ widths, so phones download a smaller AVIF/WebP. onerror=redirect sends the browser to the original file
+# if a transformation ever fails. SVGs, external images and density (1x/2x) srcsets are left alone.
+CF_IMG_WIDTHS = (160, 240, 320, 480, 640, 800, 960, 1200, 1600)
+CF_IMG_OPTS = "quality=75,format=auto,fit=scale-down,onerror=redirect"
+CF_IMG_MAX_SLOT = 1140  # .wrap is 1180px wide with 20px padding each side
+_CF_IMG_TAG = re.compile(r"<img\b[^>]*>")
+_CF_IMG_SRC = re.compile(r'^/assets/[^"?#]+\.(?:jpe?g|png|webp)(?:\?[^"#]*)?$', re.I)
+_CF_IMG_SIZE_CACHE = {}
+
+def _cf_attr(tag, name):
+    m = re.search(r'\s' + name + r'="([^"]*)"', tag)
+    return m.group(1) if m else None
+
+def _cf_img_width(src):
+    """Pixel width of the original file under site/, or None if it is not there."""
+    if src not in _CF_IMG_SIZE_CACHE:
+        dim = _local_img_dim(src)
+        _CF_IMG_SIZE_CACHE[src] = dim[0] if dim else None
+    return _CF_IMG_SIZE_CACHE[src]
+
+def cf_image_url(src, width):
+    return f"/cdn-cgi/image/width={width},{CF_IMG_OPTS}{src}"
+
+def _cf_img_tag(m):
+    tag = m.group(0)
+    src = _cf_attr(tag, "src")
+    if not src or not _CF_IMG_SRC.match(src):
+        return tag
+    old_srcset = _cf_attr(tag, "srcset")
+    if old_srcset and re.search(r"\s\d+(?:\.\d+)?x\s*(?:,|$)", old_srcset):
+        return tag  # 1x/2x badge pairs: already sized by hand
+    # A hand-made w srcset (300/600, 900/1800 files) keeps its breakpoints; the largest local file is the source.
+    old = [(u, int(w)) for u, w in re.findall(r"(\S+)\s+(\d+)w", old_srcset or "")]
+    source = src
+    if old and all(_CF_IMG_SRC.match(u) for u, _ in old):
+        source = max(old, key=lambda c: c[1])[0]
+    natural = _cf_img_width(source)
+    if not natural and source != src:
+        source, natural = src, _cf_img_width(src)
+    if not natural:
+        return tag
+    widths = sorted({w for w in CF_IMG_WIDTHS if w < natural} | {w for _, w in old if w < natural} | {natural})
+    srcset = ", ".join(f"{cf_image_url(source, w)} {w}w" for w in widths)
+    sizes = _cf_attr(tag, "sizes")
+    if not sizes:
+        shown = _cf_attr(tag, "width")
+        slot = min(int(shown) if shown and shown.isdigit() else natural, natural, CF_IMG_MAX_SLOT)
+        sizes = f"(max-width:{slot}px) 100vw, {slot}px"
+    tag = re.sub(r'\s(?:srcset|sizes)="[^"]*"', "", tag)
+    return tag.replace(f' src="{src}"', f' src="{src}" srcset="{srcset}" sizes="{sizes}"', 1)
+
+def cf_images(doc):
+    return _CF_IMG_TAG.sub(_cf_img_tag, doc)
 
 SHOP_INSIDE = {
     "B0HRTLMZ1M": [("january-month-pages", "January calendar and Goals & Priorities pages"),
