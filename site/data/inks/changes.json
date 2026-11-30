@@ -97,5 +97,16 @@
   "from": "preorder",
   "to": "sold_out",
   "ink_id": "diamine-inkvent-2026"
+ },
+ {
+  "at": "2026-11-30T01:23:21+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Ruby Taffeta",
+  "url": "https://www.gouletpens.com/products/diamine-ruby-taffeta-50ml-bottled-ink",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
