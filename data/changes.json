@@ -3211,5 +3211,14 @@
   "url": "https://goldspot.com/products/rhodia-goalbook-a5-size-dot-grid-turquoise-cover-journal",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-11-30T21:51:15+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-moomin-a-day-in-the-life-of-snufkin",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
