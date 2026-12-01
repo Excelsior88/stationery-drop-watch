@@ -1,4 +1,4 @@
-"""Christmas 2026 last-order guide (built Nov 29, 2026; needs the owner's yes before it goes live)."""
+"""Christmas 2026 last-order guide (built Nov 29, 2026; owner yes t2169u; go-live recheck Dec 1, 2026)."""
 import html as htmllib
 import json
 import re
@@ -21,6 +21,7 @@ POSTED = (
     "Baum-kuchen",
     "Blesket Canada",
     "Kinokuniya USA",
+    "Minimaru",
 )
 SOURCES = (
     "https://www.gouletpens.com/policies/shipping-policy",
@@ -31,6 +32,7 @@ SOURCES = (
     "https://www.baum-kuchen.net/",
     "https://blesket.com/pages/stationery-store-near-toronto",
     "https://usa.kinokuniya.com/",
+    "https://minimaru.com/pages/sending-gifts-for-christmas",
     "https://www.usps.com/holiday/holiday-shipping-dates.htm",
     "https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm",
     "https://assets.ups.com/adobe/assets/urn:aaid:aem:e8548535-8096-4fa9-9cef-2b81aef7c26c/original/as/year-end-holiday-schedule-us-en.pdf",
@@ -110,7 +112,10 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         self.assertIn("December 14", text)  # M.Lovewell / Lovenotebooks standard / Laywine's
         self.assertIn("December 7", text)  # Baum / Goulet FedEx Economy
         self.assertIn("December 3", text)  # Kinokuniya
-        self.assertIn("December 15", text)  # Blesket too
+        self.assertIn("Order by Friday, December 18 to receive an online order before Christmas", text)  # Blesket moved from Dec 15 (Dec 1 recheck)
+        self.assertNotIn("Order by Tuesday, December 15 to receive an online order", text)
+        self.assertIn("Order by Wednesday, December 2 with Parcel Post", text)  # Minimaru, New Zealand
+        self.assertIn("Order by Tuesday, December 15 with Parcel Post, or Wednesday, December 16 with Express Post, to Victoria", text)
         self.assertIn("not a US cutoff", text)
         self.assertIn("Christmas delivery is not guaranteed", text)
         self.assertIn("November 30, 2026", text)  # Laywine's Standard to Canada territories
@@ -121,8 +126,8 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         text = visible(html)
         posted_ids = set(site.XMAS_POSTED_IDS)
         names = site.tracked_shop_names()
-        self.assertEqual(len(posted_ids), 8)
-        self.assertEqual(len(names) - 8, 26)
+        self.assertEqual(len(posted_ids), 9)
+        self.assertEqual(len(names) - 9, 25)
         for sid, name in names.items():
             if sid in posted_ids:
                 continue
@@ -191,7 +196,7 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         html = doc()
         # Posted dates are a normal open section, not a fold.
         self.assertIn("<h2>Shops that have posted 2026 dates</h2>", html)
-        self.assertNotIn("Show 8 shops with posted dates", html)
+        self.assertNotIn("Show 9 shops with posted dates", html)
         shops = re.search(r'<section class="card" id="shops">.*?</section>', html, re.S).group(0)
         self.assertNotIn("<details", shops)
         self.assertIn('<div class="table-wrap"><table class="stock">', shops)
@@ -209,16 +214,16 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         html = doc()
         self.assertIn(
             '<p class="eyebrow">Guide · Christmas delivery 2026 · checked '
-            '<time class="time-instant" datetime="2026-11-29T00:07:00-05:00">Nov 29, 12:07 AM ET</time>'
-            ', 8 shops have posted a cutoff</p>',
+            '<time class="time-instant" datetime="2026-12-01T08:10:00-05:00">Dec 1, 8:10 AM ET</time>'
+            ', 9 shops have posted a cutoff</p>',
             html,
         )
         self.assertNotIn("&lt;time", html)
         lede = re.search(r'<p class="lede">(.*?)</p>', html, re.S).group(1)
         # Plain text (no time tag): local-time.js would otherwise rewrite a time tag and repeat the date.
-        self.assertIn("around 12:07 AM ET", lede)
+        self.assertIn("around 8:10 AM ET", lede)
         self.assertNotIn("<time", lede)
-        self.assertNotIn("at Nov 29", lede)
+        self.assertNotIn("at Dec 1", lede)
 
     def test_cutoff_rows_use_parallel_order_by_wording(self):
         html = doc()
