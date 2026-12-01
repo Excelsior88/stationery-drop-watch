@@ -69,11 +69,33 @@ reset(); turnstileHostname = "stationery-drop-watch.pages.dev"; r = await post(b
 // already active: no form add, no tag changes
 reset(); state = "active"; r = await post(base); assert.equal(r.status, 200); assert.equal(calls.length, 2);
 
-// unsubscribed before: Kit's API can't re-confirm them, so point to Kit's own form and change nothing
-reset(); state = "cancelled"; r = await post(base); j = await r.json(); assert.equal(r.status, 200); assert.equal(j.ok, false); assert.match(j.rejoin, /kit\.com/); assert.equal(calls.length, 2);
+// unsubscribed before: change nothing, and give the same reply as a new or active address (no "you unsubscribed" leak).
+// The shared reply sets rejoin: true; the page script turns that into a link to the Kit signup page.
+reset(); r = await post(base); const okNew = await r.json();
+reset(); state = "active"; r = await post(base); const okActive = await r.json();
+reset(); state = "cancelled"; r = await post(base); j = await r.json(); assert.equal(r.status, 200); assert.equal(calls.length, 2);
+assert.deepEqual(j, okNew); assert.deepEqual(j, okActive); assert.equal(j.ok, true);
+assert.equal(j.rejoin, true); assert.doesNotMatch(j.message, /This address unsubscribed/);
+assert.equal(j.message, "Almost done! New here? Check your inbox for a confirmation email and click the link in it (check spam if it doesn't show up).");
+assert.doesNotMatch(j.message, /https?:|kit\.com/);  // no raw URL in the text; the page script adds the link
+// errors never carry the rejoin flag
+reset(); r = await post(base, { origin: "null" }); j = await r.json(); assert.equal(j.rejoin, undefined);
+// no-JS success page has the same short reply plus a real rejoin link
+reset(); state = "cancelled"; r = await post(base, { accept: "text/html" }); { const t = await r.text();
+  assert.match(t, /Unsubscribed before\? <a href="https:\/\/stationery-drop-watch\.kit\.com\/ada05fa216" target="_blank" rel="noopener">Rejoin here<\/a>\./);
+  assert.match(t, /Almost done! New here\?/); }
 
 // cross-origin refused
 reset(); r = await post(base, { origin: "https://evil.example" }); assert.equal(r.status, 403); assert.equal(calls.length, 0);
+// Origin "null", blank or junk: the friendly 403 (JSON when asked), never an uncaught 500; Kit and Turnstile not called.
+for (const bad of ["null", "", " ", "not a url", "https://"]) {
+  reset(); r = await post(base, { origin: bad }); j = await r.json();
+  assert.equal(r.status, 403, `origin ${JSON.stringify(bad)}`); assert.equal(j.ok, false); assert.match(j.message, /didn't come from our site/); assert.equal(calls.length, 0);
+}
+reset(); r = await post(base, { origin: "null", accept: "text/html" }); assert.equal(r.status, 403); assert.match(await r.text(), /We couldn't sign you up/);
+// same-origin and no Origin header still work
+reset(); r = await post(base, { origin: "https://stationerydropwatch.com" }); assert.equal(r.status, 200);
+reset(); r = await post(base); assert.equal(r.status, 200);
 
 // no-JS fallback returns branded HTML
 reset(); r = await post(base, { accept: "text/html" });

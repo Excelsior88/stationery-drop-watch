@@ -61,5 +61,5 @@ After each production Cloudflare deploy, pages whose content changed are sent to
 ## Hosting (GitHub Pages)
 
 `.github/workflows/check-and-deploy.yml` runs about every 30 minutes (cron `17,47 * * * *`, plus on push and on demand): checker -> build -> commit `data/` only when a status changed -> deploy `site/` to Pages.
-Custom domain: `stationerydropwatch.com` (set in the repo's Pages settings; `build_site.py` also writes `site/CNAME`). Local links are root-relative (`/assets/...`), so the site must be served from a domain root. The old `https://excelsior88.github.io/stationery-drop-watch/` URL redirects to the domain.
+Custom domain: `stationerydropwatch.com` (set in Cloudflare Pages and in the repo's Pages settings; no `site/CNAME` file is shipped). Local links are root-relative (`/assets/...`), so the site must be served from a domain root. The old `https://excelsior88.github.io/stationery-drop-watch/` URL redirects to the domain.
 First-time publish: `gh auth login`, then `scripts/publish.sh`.

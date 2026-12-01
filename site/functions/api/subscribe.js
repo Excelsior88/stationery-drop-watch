@@ -11,12 +11,15 @@ const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"
 const KIT_HOSTED_FORM = "https://stationery-drop-watch.kit.com/ada05fa216";
 
 const MSG = {
-  ok: "Almost done. Check your inbox for a confirmation email from Stationery Drop Watch and click the link in it. You aren't on the list until you click it. If you are already on the list, nothing changes: use the \"Update your profile\" link in any of our emails to change what you get.",
+  // One reply for new, already-subscribed and previously unsubscribed addresses, so the form never tells anyone
+  // whether an address is (or was) on the list. Only a new address gets Kit's confirmation email, hence "New here?".
+  // The rejoin link is not in this text: the page script adds "Unsubscribed before? Rejoin here." as a real link to
+  // its own copy of the Kit signup URL when the reply has rejoin: true (the no-JS page adds the same link).
+  ok: "Almost done! New here? Check your inbox for a confirmation email and click the link in it (check spam if it doesn't show up).",
   email: "That email address doesn't look right. Please check it and try again.",
   tags: "Pick at least one tracker so we know what to email you about.",
   check: "The anti-spam check didn't pass. Please reload the page and try again. It needs JavaScript and a browser that can run Cloudflare Turnstile.",
   origin: "That request didn't come from our site.",
-  rejoin: "This address unsubscribed from our emails before. To rejoin, please sign up on our Kit signup page and confirm from there (Kit only lets people who unsubscribed rejoin through its own form).",
   upstream: "We couldn't add you just now. Please try again in a few minutes.",
   method: "Use the signup form on the site.",
 };
@@ -31,9 +34,9 @@ function wantsJson(request) {
 function reply(request, status, ok, message, extra = {}) {
   const headers = { "cache-control": "no-store", "x-robots-tag": "noindex" };
   if (wantsJson(request)) {
-    return new Response(JSON.stringify({ ok, message, ...extra }), { status, headers: { ...headers, "content-type": "application/json; charset=utf-8" } });
+    return new Response(JSON.stringify({ ok, message, ...(ok ? { rejoin: true } : {}), ...extra }), { status, headers: { ...headers, "content-type": "application/json; charset=utf-8" } });
   }
-  const fallback = ok ? "" : `<p>If this keeps happening you can also sign up on <a href="${KIT_HOSTED_FORM}">our Kit signup page</a>, or email us at <a href="mailto:admin@stationerydropwatch.com">admin@stationerydropwatch.com</a>.</p>`;
+  const fallback = ok ? `<p>Unsubscribed before? <a href="${KIT_HOSTED_FORM}" target="_blank" rel="noopener">Rejoin here</a>.</p>` : `<p>If this keeps happening you can also sign up on <a href="${KIT_HOSTED_FORM}">our Kit signup page</a>, or email us at <a href="mailto:admin@stationerydropwatch.com">admin@stationerydropwatch.com</a>.</p>`;
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${ok ? "Check your email" : "Signup problem"} | Stationery Drop Watch</title>
 <style>body{margin:0;background:#fbf6ec;color:#2a2420;font:17px/1.55 Georgia,"Times New Roman",serif}main{max-width:560px;margin:12vh auto;padding:0 20px}h1{font-size:1.7rem;margin:0 0 .4em}a{color:#a8452e}.brand{font-size:1rem;margin-bottom:1.5rem}.btn{display:inline-block;margin-top:.8rem;padding:.55em 1.1em;background:#a8452e;color:#fff;border-radius:8px;text-decoration:none}</style></head>
 <body><main><p class="brand"><a href="/">Stationery Drop Watch</a></p><h1>${ok ? "Check your email" : "We couldn't sign you up"}</h1><p>${esc(message)}</p>${fallback}<a class="btn" href="/">Back to the site</a></main></body></html>`;
@@ -68,8 +71,15 @@ export async function onRequest(context) {
     if (request.method === "GET" || request.method === "HEAD") return Response.redirect(new URL("/#alerts", request.url).toString(), 303);
     return reply(request, 405, false, MSG.method);
   }
+  // Same-origin check. A missing Origin header passes (no-JS form posts from older browsers). Anything else must parse as
+  // this site's origin: "null" (sandboxed frames, some privacy browsers), a blank value or junk gets the friendly 403,
+  // not an uncaught URL error (that was a 500, audit Nov 29, 2026).
   const origin = request.headers.get("origin");
-  if (origin && new URL(origin).host !== new URL(request.url).host) return reply(request, 403, false, MSG.origin);
+  if (origin !== null) {
+    let host = "";
+    try { host = new URL(origin).host; } catch (_) { host = ""; }
+    if (!host || host !== new URL(request.url).host) return reply(request, 403, false, MSG.origin);
+  }
 
   let body;
   try { body = await readBody(request); } catch (_) { return reply(request, 400, false, MSG.email); }
@@ -99,9 +109,9 @@ export async function onRequest(context) {
       return created.status === 422 ? reply(request, 400, false, MSG.email) : reply(request, 502, false, MSG.upstream);
     }
     const sub = created.data.subscriber;
-    // Already confirmed (or unsubscribed): leave their tags and state alone (anyone could type this address). The note in MSG.ok covers it.
-    if (sub.state === "cancelled") return reply(request, 200, false, MSG.rejoin, { rejoin: KIT_HOSTED_FORM });
-    if (sub.state !== "inactive") return reply(request, 200, true, MSG.ok);  // active, bounced, complained: nothing to do
+    // Already confirmed, unsubscribed ("cancelled"), bounced or complained: leave their tags and state alone (anyone could
+    // type this address) and give the same reply as a new signup. MSG.ok carries the rejoin path for unsubscribed readers.
+    if (sub.state !== "inactive") return reply(request, 200, true, MSG.ok);
     const added = await kit(env, `/forms/${KIT_FORM_ID}/subscribers/${sub.id}`, { referrer: "https://stationerydropwatch.com/" });
     if (added.status !== 200 && added.status !== 201) return reply(request, 502, false, MSG.upstream);
     for (const t of tags) {

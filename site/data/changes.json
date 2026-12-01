@@ -2932,5 +2932,356 @@
   "url": "https://www.dromgooles.com/products/hobonichi-a6-techo-cover-only-akiko-miyakoshi-an-airport-at-night",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-11-29T08:10:19+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Cousin A5 book (English)",
+  "url": "https://takenotestore.ca/products/hobonichi-techo-2027-english-cousin-book-a5-size-daily-jan-start-mon-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-29T11:50:53+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Colors: Midnight Blue",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-colours-midnight-blue-4580812709750",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-29T15:48:45+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "Weeks · Moomin: At the Table",
+  "url": "https://www.thejournalshop.com/products/hobonichi-2027-weeks-moomin-at-the-table",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-29T17:18:38+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "HON A6 · Slash (Navy)",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-hon-2027-a6-slash-navy-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-29T17:20:59+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Leuchtturm1917 · Bullet Journal Edition 2",
+  "url": "https://www.dromgooles.com/products/leuchtturm1917-bullet-journal-edition-2-a5-hardcover-dotted-notebook-purple",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-29T18:19:06+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "A6 cover · TRAGEN: Black",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-a6-original-cover-only-tragen-black",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-29T22:18:00+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://laywines.com/products/hobonichi-a6-cover-yoshie-watanabe-petit-bloom",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-29T22:50:34+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-yumi-kitagishi-white-cat-wallpaper",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-30T01:21:09+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Colors: Pink Sapphire",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-colours-pink-sapphire-4580812709712",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-30T03:17:50+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-30T03:45:20+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-11-30T03:50:14+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "A5 cover · Yumi Kitagishi: White Cat Village",
+  "url": "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-yumi-kitagishi-white-cat-village-4580812709071",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-30T07:17:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-30T08:17:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-11-30T09:21:16+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · V&A: Leicester",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-v-a-series-leicester-4580812709873",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-30T10:18:02+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-yumi-kitagishi-white-cat-wallpaper",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-30T11:47:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-30T12:47:42+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-11-30T15:48:35+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Shirt Fabric: Graph Plaid",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-shirt-fabric-graph-plaid",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-11-30T15:51:23+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks Mega · Bow & Tie: Candy Dream",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-bow-tie-candy-dream-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-30T16:21:30+00:00",
+  "store_id": "leuchtturm-us",
+  "store": "Leuchtturm1917 (official)",
+  "label": "Bullet Journal Edition 2 · Purple26",
+  "url": "https://www.leuchtturm1917.us/products/bullet-journal-edition-2?variant=48501811151093",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-30T16:47:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-30T16:47:58+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-yumi-kitagishi-white-cat-wallpaper",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-11-30T17:47:39+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-11-30T18:51:06+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-moomin-a-day-in-the-life-of-snufkin",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-30T19:17:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-30T20:17:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-11-30T20:21:52+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://goldspot.com/products/rhodia-goalbook-a5-size-dot-grid-turquoise-cover-journal",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-11-30T21:51:15+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-moomin-a-day-in-the-life-of-snufkin",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-11-30T23:17:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-01T00:51:23+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Liberty Fabrics: Floral Remedy",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-liberty-fabrics-floral-remedy-4580812709934",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-01T01:20:03+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "A5 cover · Colors: Misty Cedar",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-a5-cousin-cover-colors-misty-cedar",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-01T01:18:04+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-yumi-kitagishi-white-cat-wallpaper",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-01T04:18:45+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Shirt Fabric: Graph Plaid",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-shirt-fabric-graph-plaid",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-01T07:47:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_moominsnufkin/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-01T09:17:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_moominsnufkin/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-01T10:17:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_moominsnufkin/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-01T11:17:50+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_moominsnufkin/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-01T12:17:42+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_moominsnufkin/",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]

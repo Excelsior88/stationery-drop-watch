@@ -175,6 +175,15 @@ HOBO_SHOPS = {s["id"] for s in stores["stores"] if not s.get("brand") and not s.
 # plus one page per other section below. A listing's section is its own "section", its canonical's "section",
 # or (older dot grid entries) a canonical with a "brand" or a store entry with a "brand".
 DOTGRID_SHOPS = [s for s in stores["stores"] if s.get("brand")]
+# Dot grid brands we track only at independent shops, never on the brand's own site (no maker store row).
+# Rhodia: owner t2227u, Nov 29, 2026. Retailer pages only; see docs/decisions/brand-terms-rhodia-moleskine-2026-11-29.md.
+RETAILER_ONLY_DOTGRID_BRANDS = {"rhodia": "Rhodia"}
+
+def retailer_only_dotgrid_brands():
+    """(brand id, display name) for retailer-only brands that have at least one listing in stores.json."""
+    canons = {c["id"]: c.get("brand") for c in stores["canonical"]}
+    used = {canons.get(p.get("canonical")) for s in stores["stores"] if not s.get("link_only") for p in s.get("products") or []}
+    return [(b, n) for b, n in RETAILER_ONLY_DOTGRID_BRANDS.items() if b in used]
 SECTIONS = {  # non-Hobonichi sections in nav/footer order; each has one page (the GROUPS entry with that section)
     # Slugs stay on the published URLs. Visible names describe what the page tracks.
     # /dot-grid-journal-restock-tracker/ covers all four dot-grid makers. It used to live at
@@ -292,19 +301,24 @@ def names_and(n):
 
 def dotgrid_names():
     """Store names as shown in shop lists, including an (official) mark when present.
-    Only shops we check: a link-only maker store (Notebook Therapy since Nov 23, 2026) is left out."""
-    return names_and([s["name"] for s in DOTGRID_SHOPS if not s.get("link_only")])
+    Only shops we check: a link-only maker store (Notebook Therapy since Nov 23, 2026) is left out.
+    Retailer-only brands (Rhodia) follow as "Rhodia (at independent shops)", never "(official)":
+    we check them only at verified retailers (owner t2238s9987, Nov 29, 2026)."""
+    return names_and([s["name"] for s in DOTGRID_SHOPS if not s.get("link_only")]
+                     + [f"{n} (at independent shops)" for _b, n in retailer_only_dotgrid_brands()])
 
 def bare_shop_name(name):
     """Store name without a trailing (official) mark, for brand lists in prose."""
     return re.sub(r"\s+\(official\)$", "", name, flags=re.I).rstrip()
 
 def dotgrid_brand_names():
-    return names_and([bare_shop_name(s["name"]) for s in DOTGRID_SHOPS])
+    return names_and([bare_shop_name(s["name"]) for s in DOTGRID_SHOPS] + [n for _b, n in retailer_only_dotgrid_brands()])
 
 def dotgrid_checked_brand_names():
-    """Brands whose own store we check. A link-only maker (Notebook Therapy since Nov 23, 2026) is left out."""
-    return names_and([bare_shop_name(s["name"]) for s in DOTGRID_SHOPS if not s.get("link_only")])
+    """Brands we check: makers whose own store we check, plus retailer-only brands (Rhodia) checked at independent shops.
+    A link-only maker (Notebook Therapy since Nov 23, 2026) is left out."""
+    return names_and([bare_shop_name(s["name"]) for s in DOTGRID_SHOPS if not s.get("link_only")]
+                     + [n for _b, n in retailer_only_dotgrid_brands()])
 
 def dotgrid_link_only_clause():
     """'Notebook Therapy is listed as a link only: we don't check its stock.' or '' when every maker is checked."""
@@ -331,6 +345,11 @@ def _dotgrid_coverage():
             n = len(independents)
             counts[s["id"]] = n
             mixed.append(f"{name} at its official US store and {n} independent {'shop' if n == 1 else 'shops'}")
+    canon_brand = {c["id"]: c.get("brand") for c in stores["canonical"]}
+    for b, name in retailer_only_dotgrid_brands():
+        shops = {p["store_id"] for p in listings if canon_brand.get(p.get("canonical")) == b}
+        if shops:  # no maker store: never "on each maker's own store" or "official"
+            counts[b] = len(shops)
     return only, mixed, counts
 
 def leuchtturm_independent_count():
@@ -340,19 +359,33 @@ def dotgrid_meta_desc():
     """Tracker meta/og description, kept within DESC_LIMIT so it is not cut mid-phrase."""
     n = leuchtturm_independent_count()
     shops = "shop" if n == 1 else "shops"
+    counts = _dotgrid_coverage()[2]
+    extra = "".join(f", {counts[b]} for {name}" for b, name in retailer_only_dotgrid_brands() if counts.get(b))
+    if extra:  # shorter wording so the retailer-only brand still fits in DESC_LIMIT
+        return f"Are {dotgrid_checked_brand_names()} in stock? Official stores, {n} independent {shops} for Leuchtturm1917{extra}."
     return (
         f"Are {dotgrid_checked_brand_names()} in stock right now? Official stores, "
         f"plus {n} independent {shops} for Leuchtturm1917."
     )
 
+def dotgrid_retailer_only_sentence():
+    """'We check Rhodia at 1 independent shop, not on the brand's own site.' or '' (no retailer-only listings yet)."""
+    counts = _dotgrid_coverage()[2]
+    parts = [f"{name} at {counts[b]} independent {'shop' if counts[b] == 1 else 'shops'}"
+             for b, name in retailer_only_dotgrid_brands() if counts.get(b)]
+    if not parts:
+        return ""
+    return f"We check {names_and(parts)}, not on the brand's own site."
+
 def dotgrid_where_checked():
     """Which shops we check for each dot-grid brand, from the live stock file."""
     only, mixed, _counts = _dotgrid_coverage()
+    extra = (" " + dotgrid_retailer_only_sentence()) if dotgrid_retailer_only_sentence() else ""
     if only and mixed:
-        return f"We check {names_and(only)} on each maker's own store, and {names_and(mixed)}."
+        return f"We check {names_and(only)} on each maker's own store, and {names_and(mixed)}.{extra}"
     if mixed:
-        return f"We check {names_and(mixed)}."
-    return f"We check {names_and(only) or dotgrid_brand_names()} on each maker's own store."
+        return f"We check {names_and(mixed)}.{extra}"
+    return f"We check {names_and(only) or dotgrid_brand_names()} on each maker's own store.{extra}"
 
 def shop_names(sec):
     return dotgrid_names() if sec == "dotgrid" else names_and([s["name"] for s in section_shops(sec)])
@@ -510,7 +543,7 @@ def seo_desc(text):
         cut += "."
     return cut
 
-# Public URL of the site (GitHub Pages custom domain, see site/CNAME). Used for canonical/OG URLs, JSON-LD and sitemap.xml.
+# Public URL of the site (custom domain on Cloudflare Pages and in the repo's GitHub Pages settings). Used for canonical/OG URLs, JSON-LD and sitemap.xml.
 BASE = "https://stationerydropwatch.com/"
 CNAME = "stationerydropwatch.com"
 OG_IMAGE = BASE + "assets/brand/og-image.png"  # 1200x630, made by scripts/brand/make_og.py (site-wide default card)
@@ -547,6 +580,16 @@ def url_for(fname):
     return BASE + pretty(fname)
 
 PUBLIC_EMAIL = "admin@stationerydropwatch.com"
+# The LLC's business mailbox (owner, Nov 30, 2026). Public on Contact, Privacy and Terms. Never a home address.
+MAILING_ADDRESS_LINES = ("Stationery Drop Watch LLC", "14943 E 9 Mile Rd", "Unit #244", "Eastpointe, MI 48021")
+
+def mailing_address_block():
+    """The postal address, one line per row (Contact page)."""
+    return "<br>".join(E(x) for x in MAILING_ADDRESS_LINES)
+
+def mailing_address_inline():
+    """The postal address on one line (Privacy, Terms)."""
+    return E(", ".join(MAILING_ADDRESS_LINES))
 # One sentence, on every page footer and on About and Contact.
 INDEPENDENT_NOTE = (
     "Stationery Drop Watch is an independent site. "
@@ -641,7 +684,7 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
 </div></header>
 <main id="content" class="wrap">{body}</main>
 <footer class="foot"><div class="wrap">
-  <p class="foot-brand"><strong>Stationery Drop Watch</strong> checks {N_STORES} shops {CHECK_FREQ}.</p>
+  <p class="foot-brand"><img class="foot-mark" src="assets/brand/sdw-mark-footer.png" alt="" width="74" height="34" loading="lazy" decoding="async"><strong>Stationery Drop Watch</strong> checks {N_STORES} shops {CHECK_FREQ}.</p>
   <p class="muted foot-legal">&copy; {dt.datetime.now(ET).year} Stationery Drop Watch LLC. All rights reserved.</p>
   <nav class="foot-nav" aria-label="Footer">{foot_nav}</nav>
   <p class="muted">Statuses come straight from each store's public product data at the time shown. Always confirm on the store's page before you plan around it.</p>
@@ -654,7 +697,7 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
     # The site is served at the domain root, so make every local link root-relative ("assets/x" -> "/assets/x").
     # "index.html" becomes "/" and directory links stay "/about/" so internal links match the canonical URLs.
     doc = LOCAL_LINK.sub(lambda m: f'{m.group(1)}="/{pretty(m.group(2))}"', doc)
-    return doc
+    return cf_images(doc)
 
 NEWSLETTER = "dropwatch"  # Buttondown username (kept for the cutover fallback; signups now go to Kit)
 KIT_FORM_ID = "10225471"  # Kit form "Never miss a stationery restock" (data-uid ada05fa216)
@@ -727,7 +770,7 @@ def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE
     <input id="{eid}" type="email" name="email_address" placeholder="you@example.com" required autocomplete="email">
     <fieldset class="strip-trackers"><legend>Email me about</legend>{boxes}</fieldset>
     <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="flexible"></div>
+    <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="compact"></div>
     <button type="submit">Notify me</button>
     <p class="signup-status" role="status" aria-live="polite" hidden></p>
   </form>
@@ -1449,7 +1492,7 @@ def trust_strip(prods):
     # Clip sits beside the cards, about their height on a wide screen. The file is a scaled copy of the approved art, with no caption.
     return f'''<div class="trust-with-clip">
   {facts}
-  <img class="clip" src="assets/brand/clip.webp" width="360" height="539" alt="Clip, the Stationery Drop Watch paper clip, checking stock" loading="lazy" decoding="async">
+  <img class="clip" src="assets/brand/clip.webp" width="360" height="539" sizes="(max-width:700px) 84px, 67px" alt="Clip, the Stationery Drop Watch paper clip, checking stock" loading="lazy" decoding="async">
 </div>'''
 
 def find_bar():
@@ -1459,7 +1502,7 @@ def find_bar():
   <form class="find-form" id="find-form" action="/hobonichi-restock-tracker/" method="get" role="search" aria-label="Find my item">
     <label id="find-label" for="find-q">Find my item</label>
     <div class="find-row">
-      <span class="find-field"><input id="find-q" type="search" name="q" placeholder="Planner, dot grid, ink, Lamy pen, guide or shop" autocomplete="off" enterkeyhint="search" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list" aria-haspopup="listbox" aria-keyshortcuts="/ Control+K Meta+K"><kbd class="find-kbd" aria-hidden="true">/</kbd></span>
+      <span class="find-field"><input id="find-q" type="search" name="q" placeholder="Planner, dot grid, ink, pen…" autocomplete="off" enterkeyhint="search" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list" aria-haspopup="listbox" aria-keyshortcuts="/ Control+K Meta+K"><kbd class="find-kbd" aria-hidden="true">/</kbd></span>
       <button type="submit">Search</button>
     </div>
     <p id="find-count" class="find-count" role="status" aria-live="polite"></p>
@@ -1702,7 +1745,7 @@ def build_privacy():
 <p>When you follow a link to a shop we track, or to Amazon, Etsy, or Teachers Pay Teachers for our own planners, journals, and printables, that site has its own privacy policy. This site doesn't set cookies to credit those visits.</p>
 <p>We don't use affiliate links on Stationery Drop Watch.</p>
 <h2>Contact</h2>
-<p>This site is operated by Stationery Drop Watch LLC.</p>
+<p>This site is operated by Stationery Drop Watch LLC. Our mailing address is {mailing_address_inline()}.</p>
 <p>Questions, or want your email address removed? Email {mailto_email()}.</p>
 <p>How the site may be used, including our ban on reselling, is covered in our <a href="terms/">Terms of Use</a>.</p>
 </article>"""
@@ -1836,7 +1879,7 @@ def build_terms():
 <li><strong>Entire agreement.</strong> These terms, together with our <a href="privacy/">Privacy</a> page, are the entire agreement between you and us about the Service.</li>
 </ul>
 {terms_heading(21)}
-<p>Questions about these terms? Email {mailto_email()}, or visit our <a href="contact/">Contact</a> page.</p>
+<p>Questions about these terms? Email {mailto_email()}, or visit our <a href="contact/">Contact</a> page. Mail can be sent to {mailing_address_inline()}.</p>
 </article>"""
     return page(fname, "Terms of Use", "The terms for using Stationery Drop Watch, a free restock tracker: information only, no reselling or bot buying, no guarantee of stock, and Michigan law.", body, ld=(crumbs_ld((fname, "Terms of Use")),))
 
@@ -1932,7 +1975,7 @@ def build_for_shops():
 
 <h2>How our checker behaves on your site</h2>
 <ul>
-<li><strong>It says who it is.</strong> Every request identifies itself with this User-Agent, including a link back to us and an email address:<br><code>{E(CHECKER_UA)}</code></li>
+<li><strong>It says who it is.</strong> Every request identifies itself with this User-Agent, including a link back to us and an email address:<br><!--email_off--><code>{E(CHECKER_UA)}</code><!--/email_off--></li>
 <li><strong>It follows your robots.txt.</strong> It reads your robots.txt before checking. If you add a group for <code>{robots_name}</code>, that group is followed ahead of the general <code>*</code> rules.</li>
 <li><strong>It goes slowly.</strong> It makes one request at a time to your shop and waits at least {CHECKER_DELAY} seconds between requests.</li>
 <li><strong>It asks only for what we track.</strong> In each check that's about one request per product page we track, plus a small request for your store's currency setting. Two listings on the same product page share one request. For limited inks we also read your shop's own pre-order and coming-soon lists, and once a day your public product list, to spot new limited inks.</li>
@@ -2124,12 +2167,15 @@ def build_tpt_page():
 <p class="muted">Each card links to the product's own Teachers Pay Teachers page. Titles, grades, formats and page counts are copied from those pages. For current price and availability, check the Teachers Pay Teachers page. You can also <a href="{E(TPT_STORE)}" rel="noopener" target="_blank">see the whole store on Teachers Pay Teachers</a>, or go back to <a href="shop/">our shop</a>.</p>
 {sections}
 </article>"""
-    def prod_ld(p):
-        return {"@type": "Product", "name": p["title"], "url": p["url"],
+    # Plain ListItems, not Product: the page shows no prices (see TPT_PRODUCTS), and a Product without
+    # offers/review/aggregateRating is an "invalid item" in Google Search Console (audit Nov 29, 2026).
+    # Prices are not copied into markup that the visible page does not show.
+    def item_ld(i, p):
+        return {"@type": "ListItem", "position": i + 1, "name": p["title"], "url": p["url"],
                 "image": BASE + asset(p["slug"], 600), "description": p["desc"]}
     items_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Stationery Drop Watch on Teachers Pay Teachers",
                 "numberOfItems": n,
-                "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": prod_ld(p)} for i, p in enumerate(TPT_PRODUCTS)]}
+                "itemListElement": [item_ld(i, p) for i, p in enumerate(TPT_PRODUCTS)]}
     title = "Teachers Pay Teachers resources: Level Up! and Cute Pastel"
     desc = f"All {n} classroom printables in our Teachers Pay Teachers store: Level Up! planner and sets for grades 2-5, and Cute Pastel visual supports for PreK-2."
     return fname, page(fname, title, desc, body, ld=(crumbs_ld(("shop/", "Shop"), (fname, "Teachers Pay Teachers")), items_ld))
@@ -2171,6 +2217,7 @@ def build_contact():
 <h1>Contact</h1>
 <p class="lede">Stationery Drop Watch checks planner, journal and limited-edition ink stock at official stores and independent shops, and writes down what each shop last reported.</p>
 <p>Stationery Drop Watch LLC is run by Andrew Robinson and can be reached at {shown}. Questions, corrections, or a shop we should track are welcome.</p>
+<p>Mail can be sent to:<br>{mailing_address_block()}</p>
 <p class="small"><a href="about/">About</a> explains how the checks work. <a href="privacy/">Privacy</a> explains the email list.</p>
 </article>"""
     desc = ("How to reach Stationery Drop Watch with questions, corrections, or a shop to add to the stock trackers. "
@@ -2282,7 +2329,7 @@ def listing_group_id(l):
 
 # Dot grid product groups follow the maker, not whichever other shop happens to list a Leuchtturm notebook.
 # Archer and Olive stays together at the top, including the refill notebooks.
-DOTGRID_BRAND_ORDER = ("archerandolive", "leuchtturm1917", "scribblesthatmatter", "notebooktherapy")
+DOTGRID_BRAND_ORDER = ("archerandolive", "leuchtturm1917", "scribblesthatmatter", "rhodia", "notebooktherapy")
 
 def dotgrid_group_key(cid):
     base = cid.split("|", 1)[0]
@@ -4137,6 +4184,12 @@ GIFT_SALE_ENDS = dt.date(2026, 12, 1)  # last day of the Etsy Cyber sale named i
 def gift_today():
     return dt.datetime.now(ET).date()
 
+def etsy_sale_running():
+    """True while the Etsy sale named in ETSY_PRICE[1] is on (through GIFT_SALE_ENDS, US Eastern).
+    Every checker run rebuilds the site, so /shop and the gift guide drop the sale line on their own
+    with the first build after the last sale day (audit Nov 29, 2026: /shop had no end-date check)."""
+    return gift_today() <= GIFT_SALE_ENDS and "% off" in ETSY_PRICE[1]
+
 def etsy_item_price(item):
     """Regular price shown for an Etsy printable: the item's own price, or the shared ETSY_PRICE."""
     return item.get("price", ETSY_PRICE[0])
@@ -4150,7 +4203,7 @@ def gift_sale_note():
     (each checker run rebuilds the page, so it comes off on Dec 2 by itself), when /shop drops the
     sale line, or when a shared-price printable isn't on that sale."""
     items = gift_shared_price_listings()
-    if not items or gift_today() > GIFT_SALE_ENDS or "% off" not in ETSY_PRICE[1]:
+    if not items or not etsy_sale_running():
         return ""
     if not all(e.get("sale_confirmed", True) for e in items):
         return ""
@@ -5082,6 +5135,135 @@ def _local_img_dim(src):
     except Exception:
         return None
 
+# Cloudflare Images transformations (zone setting turned on Nov 30, 2026). Each local raster <img> keeps its original
+# file as src (no-srcset fallback; og:image/twitter:image are meta tags and never touched) and gets a srcset of
+# /cdn-cgi/image/ widths, so phones download a smaller AVIF/WebP. onerror=redirect sends the browser to the original file
+# if a transformation ever fails. SVGs and external images are left alone. Density (1x/2x) pairs such as the footer
+# badges keep their densities and are resized from the largest file to the shown width (Nov 30 follow-up).
+CF_IMG_WIDTHS = (160, 240, 320, 480, 640, 800, 960, 1200, 1600)
+CF_IMG_OPTS = "quality=75,format=auto,fit=scale-down,onerror=redirect"
+CF_IMG_MAX_SLOT = 1140  # .wrap is 1180px wide with 20px padding each side
+_CF_IMG_TAG = re.compile(r"<img\b[^>]*>")
+_CF_IMG_SRC = re.compile(r'^/assets/[^"?#]+\.(?:jpe?g|png|webp)(?:\?[^"#]*)?$', re.I)
+_CF_IMG_SIZE_CACHE = {}
+
+def _cf_attr(tag, name):
+    m = re.search(r'\s' + name + r'="([^"]*)"', tag)
+    return m.group(1) if m else None
+
+def _cf_img_width(src):
+    """Pixel width of the original file under site/, or None if it is not there."""
+    if src not in _CF_IMG_SIZE_CACHE:
+        dim = _local_img_dim(src)
+        _CF_IMG_SIZE_CACHE[src] = dim[0] if dim else None
+    return _CF_IMG_SIZE_CACHE[src]
+
+def cf_image_url(src, width):
+    return f"/cdn-cgi/image/width={width},{CF_IMG_OPTS}{src}"
+
+def _cf_img_tag(m):
+    tag = m.group(0)
+    src = _cf_attr(tag, "src")
+    if not src or not _CF_IMG_SRC.match(src):
+        return tag
+    old_srcset = _cf_attr(tag, "srcset")
+    if old_srcset and re.search(r"\s\d+(?:\.\d+)?x\s*(?:,|$)", old_srcset):
+        return _cf_density_tag(tag, src, old_srcset)
+    # A hand-made w srcset (300/600, 900/1800 files) keeps its breakpoints; the largest local file is the source.
+    old = [(u, int(w)) for u, w in re.findall(r"(\S+)\s+(\d+)w", old_srcset or "")]
+    source = src
+    if old and all(_CF_IMG_SRC.match(u) for u, _ in old):
+        source = max(old, key=lambda c: c[1])[0]
+    natural = _cf_img_width(source)
+    if not natural and source != src:
+        source, natural = src, _cf_img_width(src)
+    if not natural:
+        return tag
+    widths = sorted({w for w in CF_IMG_WIDTHS if w < natural} | {w for _, w in old if w < natural} | {natural})
+    srcset = ", ".join(f"{cf_image_url(source, w)} {w}w" for w in widths)
+    sizes = _cf_attr(tag, "sizes")
+    if not sizes:
+        shown = _cf_attr(tag, "width")
+        slot = min(int(shown) if shown and shown.isdigit() else natural, natural, CF_IMG_MAX_SLOT)
+        sizes = f"(max-width:{slot}px) 100vw, {slot}px"
+    tag = re.sub(r'\s(?:srcset|sizes)="[^"]*"', "", tag)
+    return tag.replace(f' src="{src}"', f' src="{src}" srcset="{srcset}" sizes="{sizes}"', 1)
+
+def _cf_density_tag(tag, src, old_srcset):
+    """1x/2x pair (footer badges): same densities, each resized from the largest local file to width x density."""
+    old = [(u, float(d)) for u, d in re.findall(r"(\S+)\s+(\d+(?:\.\d+)?)x", old_srcset)]
+    shown = _cf_attr(tag, "width")
+    if not old or not shown or not shown.isdigit() or not all(_CF_IMG_SRC.match(u) for u, _ in old):
+        return tag
+    source = max(old, key=lambda c: c[1])[0]
+    natural = _cf_img_width(source)
+    if not natural:
+        return tag
+    densities = sorted({d for _, d in old})
+    if densities[-1] < 3 and natural > int(shown) * densities[-1]:
+        densities.append(3.0)  # 3x phones get the extra pixels the largest file has
+    parts = [f"{cf_image_url(source, min(natural, round(int(shown) * d)))} {d:g}x" for d in densities]
+    return tag.replace(f' srcset="{old_srcset}"', f' srcset="{", ".join(parts)}"', 1)
+
+_CF_PICTURE = re.compile(r"<picture>.*?</picture>", re.S)
+_CF_SOURCE = re.compile(r"<source\b[^>]*>")
+
+def _cf_source_srcset(old_srcset, shown):
+    """A <source> srcset of local raster files, re-pointed at /cdn-cgi/image/ (w or x descriptors), or None."""
+    w_old = [(u, int(w)) for u, w in re.findall(r"(\S+)\s+(\d+)w", old_srcset)]
+    x_old = [(u, float(d)) for u, d in re.findall(r"(\S+)\s+(\d+(?:\.\d+)?)x", old_srcset)]
+    cands = w_old or x_old
+    if not cands or (w_old and x_old) or not all(_CF_IMG_SRC.match(u) for u, _ in cands):
+        return None
+    source = max(cands, key=lambda c: c[1])[0]
+    natural = _cf_img_width(source)
+    if not natural:
+        return None
+    if w_old:
+        widths = sorted({w for w in CF_IMG_WIDTHS if w < natural} | {w for _, w in w_old if w < natural} | {natural})
+        return ", ".join(f"{cf_image_url(source, w)} {w}w" for w in widths)
+    if not shown or not shown.isdigit():
+        return None
+    densities = sorted({d for _, d in x_old})
+    if densities[-1] < 3 and natural > int(shown) * densities[-1]:
+        densities.append(3.0)
+    return ", ".join(f"{cf_image_url(source, min(natural, round(int(shown) * d)))} {d:g}x" for d in densities)
+
+def _cf_picture(m):
+    """<picture> sources (the WebP footer badges) win over the <img> srcset, so they are re-pointed too."""
+    block = m.group(0)
+    img = _CF_IMG_TAG.search(block)
+    shown = _cf_attr(img.group(0), "width") if img else None
+    def fix(sm):
+        tag = sm.group(0)
+        old = _cf_attr(tag, "srcset")
+        new = _cf_source_srcset(old, shown) if old else None
+        return tag.replace(f' srcset="{old}"', f' srcset="{new}"', 1) if new else tag
+    return _CF_SOURCE.sub(fix, block)
+
+def cf_images(doc):
+    doc = _CF_PICTURE.sub(_cf_picture, doc)
+    return _CF_IMG_TAG.sub(_cf_img_tag, doc)
+
+# Rendered widths of /shop "See inside" figures and collection tiles, measured in Chrome at 320-1440px (Nov 30, 2026).
+# A shop card is one column with the cover above the text to 600px, cover beside the text to 760px, two cards per row to
+# 1180px, then fixed. Used only as srcset `sizes` hints, so a later CSS change can only make a download a bit off, never
+# break an image.
+INSIDE_FULL_SIZES = ("(max-width:600px) calc(100vw - 58px), (max-width:760px) calc(100vw - 240px), "
+                     "(max-width:1180px) calc(50vw - 229px), 361px")
+INSIDE_HALF_SIZES = ("(max-width:600px) calc(50vw - 33px), (max-width:760px) calc(50vw - 124px), "
+                     "(max-width:1180px) calc(25vw - 119px), 177px")
+INSIDE_SAMPLE_REST_SIZES = ("(max-width:600px) calc(100vw - 58px), (max-width:760px) calc(50vw - 124px), "
+                            "(max-width:1180px) calc(25vw - 119px), 177px")
+COLLECTION_TILE_SIZES = "(max-width:760px) calc((100vw - 64px) / 2), (max-width:1180px) calc(25vw - 35px), 260px"
+
+def inside_sizes(grid, n):
+    """`sizes` for figure n of an .inside-grid (style.css: .spreads and .inserts are one column; otherwise the first
+    figure spans both columns, and .samples drops to one column at 600px)."""
+    if n == 0 or " spreads" in grid or " inserts" in grid:
+        return INSIDE_FULL_SIZES
+    return INSIDE_SAMPLE_REST_SIZES if " samples" in grid else INSIDE_HALF_SIZES
+
 SHOP_INSIDE = {
     "B0HRTLMZ1M": [("january-month-pages", "January calendar and Goals & Priorities pages"),
                    ("weekly-spread-dec28-2026-jan3-2027", "Weekly spread, Dec 28, 2026 to Jan 3, 2027")],
@@ -5266,7 +5448,7 @@ PRINT_DROP_LASTMOD = "2026-11-26"
 PRINT_DROP_COPY = {
     "eyebrow": "New from us · Free beta",
     "title": "The Print Drop",
-    "body": ("A little studio for planner pages you make yourself and print at home. "
+    "body": ("A little studio for custom planner pages you make yourself and print at home. "
              "Pick your size and a theme, add stickers, washi tape and templates, "
              "then download a print-ready PDF."),
     "note": "The free studio is open in beta. A Stationery Drop Watch creation.",
@@ -5331,7 +5513,7 @@ def made_by_us_markup(item, body, disclaimer):
     sheet = " sheet" if item.get("img_class") == "sheet" else ""
     return f"""<aside class="card made-by-us" id="made-by-us-{E(item['id'])}" aria-label="Made by us">
   <a class="made-by-us-thumb shop-img{sheet}" href="{E(url)}" rel="noopener" target="_blank">
-    <img src="{E(img)}" alt="{E(item['alt'])}"{dims} loading="lazy" decoding="async">
+    <img src="{E(img)}" alt="{E(item['alt'])}"{dims} sizes="(max-width:600px) 160px, 120px" loading="lazy" decoding="async">
   </a>
   <div class="made-by-us-body">
     <p class="eyebrow">Made by us</p>
@@ -5410,8 +5592,10 @@ def guard_release(fname, doc):
         url = etsy_listing_url(item)
         if card.count(url) < 2 or "Etsy listing not published yet" in card or "not a live listing" in card:
             raise SystemExit(f"{fname}: published Soft Days card has the wrong listing state")
-        if item.get("sale_confirmed", True) and (ETSY_PRICE[1] not in card or "Regular price" in card):
+        if item.get("sale_confirmed", True) and etsy_sale_running() and (ETSY_PRICE[1] not in card or "Regular price" in card):
             raise SystemExit(f"{fname}: Soft Days must use the shared sale note, not a standalone intro price")
+        if not etsy_sale_running() and ETSY_PRICE[1] in card:
+            raise SystemExit(f"{fname}: Soft Days still shows the Etsy sale line after the sale ended")
     else:
         if "etsy.com" in card or "not a live listing" not in card or "Etsy listing not published yet" not in card:
             raise SystemExit(f"{fname}: preview Soft Days card is not gated")
@@ -5453,19 +5637,19 @@ def build_shop():
         if inside:
             if inside in SHOP_SAMPLES:
                 sample = SHOP_SAMPLES[inside]
+                grid = "inside-grid" + sample["class"]
                 figs = "".join(
                     f'<figure><a class="inside-zoom" href="{E(s["src"])}" target="_blank" rel="noopener">'
-                    f'<img src="{E(s["src"])}" alt="{E(s["alt"])}" width="{s["w"]}" height="{s["h"]}" loading="lazy" decoding="async"></a>'
+                    f'<img src="{E(s["src"])}" alt="{E(s["alt"])}" width="{s["w"]}" height="{s["h"]}" sizes="{inside_sizes(grid, n)}" loading="lazy" decoding="async"></a>'
                     f'<figcaption>{E(s["caption"])} <a href="{E(s["src"])}" target="_blank" rel="noopener">Larger view</a></figcaption></figure>'
-                    for s in sample["items"])
-                grid = "inside-grid" + sample["class"]
+                    for n, s in enumerate(sample["items"]))
                 lead = f'<p class="muted small">{E(sample["note"])}</p>' if sample.get("note") else ""
             else:
-                figs = "".join(f'<figure><img src="/assets/shop/inside/{inside}-{f}.jpg" alt="{E(title)}: {E(cap)}" width="{_inside_dim(inside, f)[0]}" height="{_inside_dim(inside, f)[1]}" loading="lazy" decoding="async"><figcaption>{E(cap)}</figcaption></figure>'
-                               for f, cap in SHOP_INSIDE[inside])
                 # Amazon ASIN interiors are two landscape page images and stack in one column,
                 # whether or not a list price is on the card. Etsy womens/mens keys stay 2-up.
                 grid = "inside-grid" + (" spreads" if inside.startswith("B0") else "")
+                figs = "".join(f'<figure><img src="/assets/shop/inside/{inside}-{f}.jpg" alt="{E(title)}: {E(cap)}" width="{_inside_dim(inside, f)[0]}" height="{_inside_dim(inside, f)[1]}" sizes="{inside_sizes(grid, n)}" loading="lazy" decoding="async"><figcaption>{E(cap)}</figcaption></figure>'
+                               for n, (f, cap) in enumerate(SHOP_INSIDE[inside]))
                 lead = ""
             ins = f'<details class="shop-inside"><summary>See inside</summary>{lead}<div class="{grid}">{figs}</div></details>'
         if templates:
@@ -5507,7 +5691,7 @@ def build_shop():
             links = "".join(
                 f'<a href="{E(t["url"])}" rel="noopener" target="_blank">'
                 f'<img src="{E(t["src"])}" srcset="{E(t["src300"])} 300w, {E(t["src"])} 600w" '
-                f'sizes="(max-width:760px) calc((100vw - 64px) / 2), 220px" '
+                f'sizes="{COLLECTION_TILE_SIZES}" '
                 f'alt="{E(t["alt"])}" width="{t["w"]}" height="{t["h"]}" loading="lazy" decoding="async"></a>'
                 for t in thumbs)
             thumb_html = f'<div class="collection-grid">{links}</div>'
@@ -5533,7 +5717,7 @@ def build_shop():
     def etsy_price_html(item):
         price = item.get("price", ETSY_PRICE[0])
         url = etsy_listing_url(item)
-        if item.get("sale_confirmed", True) and url:
+        if item.get("sale_confirmed", True) and url and etsy_sale_running():
             note = item.get("sale_note", ETSY_PRICE[1])
             return f'<p class="shop-price"><strong>{E(price)}</strong> <span class="muted small">{E(note)}</span></p>'
         return f'<p class="shop-price"><strong>{E(price)}</strong> <span class="muted small">Regular price</span></p>'
@@ -5603,11 +5787,19 @@ SOCIAL_GLYPHS = {
     "Pinterest": "M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z",
     "Facebook": "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z",
     "Reddit": "M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z",
+    # Simple Icons has no Nostr mark. This is the community Nostr icon (ostrich), CC0, from
+    # https://github.com/mbarulli/nostr-logo (SVG/nostr-icon-black-transparent.svg @ 234544f9), recolored via
+    # currentColor like the others (owner t2332u, Nov 30, 2026). Drawn on a 256 grid; see SOCIAL_VIEWBOX.
+    "Nostr": "M210.8 199.4c0 3.1-2.5 5.7-5.7 5.7h-68c-3.1 0-5.7-2.5-5.7-5.7v-15.5c.3-19 2.3-37.2 6.5-45.5 2.5-5 6.7-7.7 11.5-9.1 9.1-2.7 24.9-.9 31.7-1.2 0 0 20.4.8 20.4-10.7s-9.1-8.6-9.1-8.6c-10 .3-17.7-.4-22.6-2.4-8.3-3.3-8.6-9.2-8.6-11.2-.4-23.1-34.5-25.9-64.5-20.1-32.8 6.2.4 53.3.4 116.1v8.4c0 3.1-2.6 5.6-5.7 5.6H57.7c-3.1 0-5.7-2.5-5.7-5.7v-144c0-3.1 2.5-5.7 5.7-5.7h31.7c3.1 0 5.7 2.5 5.7 5.7 0 4.7 5.2 7.2 9 4.5 11.4-8.2 26-12.5 42.4-12.5 36.6 0 64.4 21.4 64.4 68.7v83.2ZM150 99.3c0-6.7-5.4-12.1-12.1-12.1s-12.1 5.4-12.1 12.1 5.4 12.1 12.1 12.1S150 106 150 99.3Z",
 }
+
+# Glyphs not drawn on Simple Icons' 24-unit grid. The Nostr box is cropped to the mark's own bounds so it
+# fills the circle like the other marks.
+SOCIAL_VIEWBOX = {"Nostr": "51 46 161 161"}
 
 def social_icon(name):
     """The platform's own mark, one color, inside the existing cream circle."""
-    return (f'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">'
+    return (f'<svg viewBox="{SOCIAL_VIEWBOX.get(name, "0 0 24 24")}" width="22" height="22" aria-hidden="true" focusable="false">'
             f'<path fill="currentColor" d="{SOCIAL_GLYPHS[name]}"/></svg>')
 
 SOCIALS = [  # (platform, handle, url, note)
@@ -5618,6 +5810,7 @@ SOCIALS = [  # (platform, handle, url, note)
     ("Pinterest", "@stationerydropwatch", "https://www.pinterest.com/stationerydropwatch/", "Planner pins and guides to save for later."),
     ("Facebook", "Stationery Drop Watch", "https://www.facebook.com/stationerydropwatch", "Restock alerts and planner news on our Page."),
     ("Reddit", "u/stationerydropwatch", "https://www.reddit.com/user/stationerydropwatch/", "Where we join planner conversations."),
+    ("Nostr", "stationerydropwatch@stationerydropwatch.com", "https://njump.me/npub1mwksj2uvfrt5rgc9z9cl9rpwu4azzvvy07es2jnsrwg0lcpask3q9x8ahv", "Restock alerts and planner news."),
 ]
 
 SOLDOUT_SLUG = "sold-out-everywhere"
@@ -5694,7 +5887,7 @@ def build_sold_out():
 def build_follow():
     fname = "follow/"
     rows = "".join(f"""<li class="follow-card"><span class="follow-ico">{social_icon(n)}</span>
-  <div class="follow-text"><h2 class="h3">{E(n)}</h2><p class="muted small">{E(h)}</p><p class="small">{E(note)}</p></div>
+  <div class="follow-text"><h2 class="h3">{E(n)}</h2><p class="muted small">{"<!--email_off-->" + E(h) + "<!--/email_off-->" if n == "Nostr" else E(h)}</p><p class="small">{E(note)}</p></div>
   <a class="btn" href="{E(u)}" rel="noopener" target="_blank">Follow on {E(n)}</a></li>""" for n, h, u, note in SOCIALS)
     body = f"""
 <article class="prose follow">
@@ -5706,7 +5899,7 @@ def build_follow():
 <ul class="follow-list">{rows}</ul>
 </article>"""
     return fname, page(fname, "Follow us",
-                       "Follow Stationery Drop Watch on X, Instagram, Threads, Bluesky, Pinterest, Facebook and Reddit for restock alerts and planner news. Pick one.",
+                       "Follow Stationery Drop Watch on X, Instagram, Threads, Bluesky, Pinterest, Facebook, Reddit and Nostr for restock alerts and planner news. Pick one.",
                        body, ld=(crumbs_ld((fname, "Follow us")),))
 
 _NONE_CLAIM = re.compile(r"none of the [^<.]*?(had it|in stock|on preorder)|didn't have it in stock|(?<![\w])0 of \d+ (checked )?listings are in stock", re.I)
@@ -5720,7 +5913,7 @@ def check_none_claim(fname, doc):
 # --- Limited-edition fountain pen ink tracker ----------------------------------------------------------
 # Rows come from data/inks/stock.json (scripts/ink_tracker.py), filtered to owner-approved inks in inks.json.
 # Only shop + brand pairs on each brand's own dealer list are tracked. Ink restock emails go to the Kit 'inks' tag.
-INK_HUB_LINE = "Diamine Inkvent, Sailor Manyo and other limited inks, at shops on each brand's own dealer list."
+INK_HUB_LINE = "Diamine Inkvent, Sailor Manyo, Diamine 160th Anniversary and more, at shops on each brand's own dealer list."  # owner t2232s9959: don't imply Diamine 160th is limited
 INK_FAQ_TRACK = ("On a separate limited inks page, we track limited-edition fountain pen inks from Diamine, Sailor and Robert Oster, "
                  "only at shops on each brand's own dealer list. Ink restocks show on that page, and you can get them by email.")
 INK_DEALER_LABEL = {"diamine": "Diamine's retailer list", "sailor": "Sailor's dealer list", "robert-oster": "Robert Oster's where-to-buy page"}
@@ -6523,12 +6716,14 @@ def main():
         (SITE / old / "index.html").write_text(redirect_page(new))
     (SITE / "sitemap.xml").write_text(build_sitemap())
     (SITE / "robots.txt").write_text(ROBOTS)
-    (SITE / "CNAME").write_text(CNAME + "\n")
+    # No site/CNAME: Cloudflare Pages ignores it, GitHub Pages uses the workflow build type (custom domain lives in the
+    # repo's Pages settings), and the file was only a public leftover (audit Nov 29, 2026).
+    (SITE / "CNAME").unlink(missing_ok=True)
     for html_path in SITE.rglob("*.html"):
         guard_release(str(html_path.relative_to(SITE)), html_path.read_text())
     state = "preview" if shop_preview() else ("listed" if any(e.get("kind") == "insert" and etsy_listing_url(e) for e in SHOP_ETSY) else "gated")
     print("shop release gate:", state)
-    print("built", sorted(str(p.relative_to(SITE)) for p in SITE.rglob("*.html")), "+ sitemap.xml, robots.txt, CNAME")
+    print("built", sorted(str(p.relative_to(SITE)) for p in SITE.rglob("*.html")), "+ sitemap.xml, robots.txt")
 
 if __name__ == "__main__":
     main()

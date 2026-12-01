@@ -31,7 +31,7 @@ class TptStoreUpdateNov27(unittest.TestCase):
             if data.get("@type") == "ItemList":
                 items = data
         self.assertEqual(items.get("numberOfItems"), 19)
-        names = [el["item"]["name"] for el in items["itemListElement"]]
+        names = [el["name"] for el in items["itemListElement"]]  # plain ListItems since Nov 29 (no Product items)
         self.assertEqual(len(names), 19)
         self.assertIn("Level Up! Bundle | Video Game Planner, Goals, Review, Behavior & Reading Log", names)
         self.assertIn("Cute Pastel Classroom Jobs Chart | Editable Job Cards with Pictures + Name Clips", names)
@@ -93,8 +93,8 @@ class TptStoreUpdateNov27(unittest.TestCase):
         srcsets = re.findall(r'srcset="([^"]*assets/tpt/[^"]*)"', self.doc)
         self.assertEqual(len(srcsets), 19)
         for val in srcsets:
-            for part in val.split(","):
-                url = part.strip().split()[0]
+            for part in re.split(r",\s+", val):  # Cloudflare Images option lists contain bare commas
+                url = re.sub(r"^/cdn-cgi/image/[^/]+", "", part.strip().split()[0])  # Cloudflare Images (Nov 30)
                 self.assertTrue(url.startswith("/assets/tpt/"), val)
 
     def test_every_catalog_cover_has_300_and_600_webp(self):

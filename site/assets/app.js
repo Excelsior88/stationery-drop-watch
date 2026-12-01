@@ -455,6 +455,14 @@
       const status = form.querySelector(".signup-status");
       const btn = form.querySelector("button[type=submit]");
       const say = (msg, ok) => { status.textContent = msg; status.hidden = false; status.dataset.state = ok ? "ok" : "error"; };
+      // Kit only lets people who unsubscribed rejoin through its own form. The link is built here from this fixed URL,
+      // never from the server reply; the reply only says whether to show it (rejoin: true on every success).
+      const KIT_REJOIN = "https://stationery-drop-watch.kit.com/ada05fa216";
+      const addRejoin = () => {
+        const a = document.createElement("a");
+        a.href = KIT_REJOIN; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Rejoin here";
+        status.append(" Unsubscribed before? ", a, ".");
+      };
       const tokenOf = () => (form.querySelector("[name=cf-turnstile-response]") || {}).value || "";
       form.addEventListener("submit", async e => {
         e.preventDefault();
@@ -466,6 +474,7 @@
           const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
           const data = await res.json().catch(() => ({}));
           say(data.message || "Something went wrong. Please try again.", !!data.ok);
+          if (data.ok && data.rejoin === true) addRejoin();
           if (data.ok) form.querySelector("input[type=email]").value = "";
         } catch (_) { say("We couldn't reach the server. Please try again.", false); }
         if (window.turnstile) { try { window.turnstile.reset(); } catch (_) {} }

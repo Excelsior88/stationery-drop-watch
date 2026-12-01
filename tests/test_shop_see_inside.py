@@ -3,9 +3,11 @@
 The four existing Amazon previews and the two adult PDF previews stay on their
 old jpg paths. Cover files are thumbs. Soft Days interiors are the three inserts.
 """
+import datetime as dt
 import hashlib
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import scripts.build_site as site
 
@@ -22,9 +24,12 @@ def card(doc, title):
 class ShopSeeInsideTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.shop_name, cls.shop = site.build_shop()
-        site.guard_release("shop/index.html", cls.shop)
-        cls.home = site.build_index()
+        # A day inside the Etsy sale, so the sale-line checks below don't depend on the run date.
+        # tests/test_audit_fixes_nov29.py covers the line coming off after GIFT_SALE_ENDS.
+        with mock.patch.object(site, "gift_today", lambda: dt.date(2026, 11, 29)):
+            cls.shop_name, cls.shop = site.build_shop()
+            site.guard_release("shop/index.html", cls.shop)
+            cls.home = site.build_index()
 
     def test_preview_bytes_match_the_audit_prefix(self):
         # Prefixes are enough to catch a swapped or recompressed file. The full

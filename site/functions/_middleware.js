@@ -19,6 +19,27 @@ const GONE = [
 ];
 const GONE_PATHS = new Set(GONE.flatMap(p => ["/" + p, "/" + p + "/", "/" + p + "/index.html"]));
 
+// NIP-05 (Nostr handle stationerydropwatch@stationerydropwatch.com; owner t2320u, Nov 30, 2026).
+// Served here, not as a static file: the Pages artifact drops dot-folders, and the "/*" rule in cloudflare/_headers
+// detaches Access-Control-Allow-Origin, which Nostr clients need to read this file from the browser.
+// Functions never receive _headers, so the CORS header below is the only one that applies.
+// The key is the account's public key (hex form of npub1mwksj2uvfrt5rgc9z9cl9rpwu4azzvvy07es2jnsrwg0lcpask3q9x8ahv).
+const NOSTR_PATH = "/.well-known/nostr.json";
+const NOSTR_NAMES = { stationerydropwatch: "dbad092b8c48d741a3051171f28c2ee57a2131847fb3054a701b90ffe03d85a2" };
+
+function nostrJson(request) {
+  const headers = {
+    "content-type": "application/json; charset=utf-8",
+    "access-control-allow-origin": "*",
+    "cache-control": "public, max-age=3600",
+  };
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: { ...headers, "access-control-allow-methods": "GET, HEAD, OPTIONS" } });
+  }
+  const body = request.method === "HEAD" ? null : JSON.stringify({ names: NOSTR_NAMES });
+  return new Response(body, { status: 200, headers });
+}
+
 async function notFoundPage(context, status) {
   const assetUrl = new URL(context.request.url);
   assetUrl.pathname = "/404.html";
@@ -31,6 +52,7 @@ async function notFoundPage(context, status) {
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  if (url.pathname === NOSTR_PATH) return nostrJson(context.request);
   if (NOT_FOUND.has(url.pathname)) return notFoundPage(context, 404);
   if (GONE_PATHS.has(url.pathname)) return notFoundPage(context, 410);
   return context.next();

@@ -2,7 +2,7 @@
 
 The header wrapper is a div. The desktop bar and the mobile menu are separate
 nav landmarks, so a page never nests one nav inside another. Signup widgets
-use Turnstile's flexible size. cloudflare/_headers adds a report-only content
+use Turnstile's compact size (150 px wide, so it fits a 320 px phone). cloudflare/_headers adds a report-only content
 security policy, a permissions policy, and a 30-day font cache.
 """
 import base64
@@ -85,11 +85,11 @@ class HeaderLandmarkTests(unittest.TestCase):
 
 
 class TurnstileWidgetTests(unittest.TestCase):
-    def test_every_widget_is_flexible(self):
+    def test_every_widget_is_compact(self):
         doc = site.signup()
         widgets = re.findall(r'<div class="cf-turnstile"[^>]*>', doc)
         self.assertEqual(len(widgets), 1)
-        self.assertIn('data-size="flexible"', widgets[0])
+        self.assertIn('data-size="compact"', widgets[0])
         saw = False
         for path, page in sample_pages():
             found = re.findall(r'<div class="cf-turnstile"[^>]*>', page)
@@ -97,7 +97,7 @@ class TurnstileWidgetTests(unittest.TestCase):
                 self.assertTrue(found, path)
             if found:
                 saw = True
-            self.assertTrue(all('data-size="flexible"' in w for w in found), (path, found))
+            self.assertTrue(all('data-size="compact"' in w for w in found), (path, found))
         self.assertTrue(saw)
 
 
