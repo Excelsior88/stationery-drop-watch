@@ -3238,5 +3238,23 @@
   "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-liberty-fabrics-floral-remedy-4580812709934",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-01T01:20:03+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "A5 cover · Colors: Misty Cedar",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-a5-cousin-cover-colors-misty-cedar",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-01T01:18:04+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-yumi-kitagishi-white-cat-wallpaper",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
