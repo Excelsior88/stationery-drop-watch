@@ -1,0 +1,247 @@
+"""Christmas 2026 last-order guide (built Nov 29, 2026; owner yes t2169u; go-live recheck Dec 1, 2026)."""
+import html as htmllib
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_site as site
+
+SLUG = "last-day-to-order-for-christmas-delivery-2026"
+BANNED = re.compile(r"designphil|midori|traveler|pen heaven|appelboom|oblation|pen chalet|amazon\.|amzn\.|[?&]tag=", re.I)
+POSTED = (
+    "The Goulet Pen Company",
+    "Yoseka Stationery",
+    "Laywine's",
+    "M.Lovewell",
+    "Lovenotebooks",
+    "Baum-kuchen",
+    "Blesket Canada",
+    "Kinokuniya USA",
+    "Minimaru",
+)
+SOURCES = (
+    "https://www.gouletpens.com/policies/shipping-policy",
+    "https://yosekastationery.com/blogs/news/2026-yoseka-holiday-schedule",
+    "https://laywines.com/pages/copy-of-holiday-2025-shipping-deadlines",
+    "https://www.mlovewell.com/policies/shipping-policy",
+    "https://lovenotebooks.com/pages/holiday-shipping-calendar",
+    "https://www.baum-kuchen.net/",
+    "https://blesket.com/pages/stationery-store-near-toronto",
+    "https://usa.kinokuniya.com/",
+    "https://minimaru.com/pages/sending-gifts-for-christmas",
+    "https://www.usps.com/holiday/holiday-shipping-dates.htm",
+    "https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm",
+    "https://assets.ups.com/adobe/assets/urn:aaid:aem:e8548535-8096-4fa9-9cef-2b81aef7c26c/original/as/year-end-holiday-schedule-us-en.pdf",
+    "https://www.fedex.com/content/dam/fedex/us-united-states/services/2026_Peak_Last_Day_to_ship.pdf",
+    "https://www.fedex.com/en-us/holiday/last-days-to-ship.html",
+)
+
+
+def doc():
+    fname, html = site.build_christmas_cutoffs()
+    assert fname == SLUG + "/"
+    return html
+
+
+def visible(html):
+    main = re.search(r"<main.*?</main>", html, re.S).group(0)
+    return htmllib.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>", "", main, flags=re.S)))
+
+
+class ChristmasCutoffGuideTests(unittest.TestCase):
+    def test_slug_and_listing_everywhere(self):
+        self.assertIn((SLUG + "/", "Christmas delivery order dates (2026)"), site.GUIDES)
+        self.assertEqual(len(site.GUIDES), 8)
+        self.assertIn(SLUG + "/", site.GUIDE_BLURBS)
+        _, idx = site.build_guides_index()
+        self.assertIn("8 guides", idx)
+        self.assertIn(f'href="/{SLUG}/"', idx)
+        start = idx.index('<ul class="guide-list">')
+        self.assertEqual(idx[start:idx.index("</ul>", start)].count("<li>"), len(site.GUIDES))
+        self.assertIn(f"/{SLUG}/", site.build_sitemap())
+        items = site.search_index()["items"]
+        self.assertTrue(any(i["id"] == "guide-" + SLUG and i["u"] == f"/{SLUG}/" for i in items))
+
+    def test_meta_and_typography(self):
+        html = doc()
+        desc = re.search(r'<meta name="description" content="([^"]*)"', html).group(1)
+        self.assertLessEqual(len(htmllib.unescape(desc)), 155)
+        self.assertGreaterEqual(len(htmllib.unescape(desc)), 110)
+        self.assertIn(f'<link rel="canonical" href="https://stationerydropwatch.com/{SLUG}/">', html)
+        text = visible(html) + htmllib.unescape(desc)
+        self.assertNotIn("\u2014", html)  # no em dashes anywhere on the page
+        self.assertNotIn("\u2013", text)  # nor en dashes in the visible text
+        self.assertNotIn(" bullet journal", text.lower())
+        self.assertNotRegex(html, BANNED)
+        article = re.search(r"<article.*?</article>", html, re.S).group(0)
+        self.assertNotIn("Stationery Drop Watch LLC", article)
+        self.assertIn("Guides", html)
+        self.assertIn('aria-current=page', re.search(r'<nav class="site-nav site-nav-bar" aria-label="Main">(.*?)</nav>', html).group(1))
+        self.assertIn('href="/guides/"', html)
+
+    def test_json_ld_parses(self):
+        html = doc()
+        blocks = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+        kinds = {b["@type"] for b in blocks}
+        self.assertTrue({"Article", "FAQPage", "BreadcrumbList"} <= kinds)
+        art = next(b for b in blocks if b["@type"] == "Article")
+        self.assertEqual(art["datePublished"], "2026-12-01")
+        self.assertGreaterEqual(art["dateModified"], art["datePublished"])
+        self.assertEqual(art["headline"], "Last day to order stationery for Christmas delivery, shop by shop (2026)")
+
+    def test_posted_shops_and_sources(self):
+        html = doc()
+        text = visible(html)
+        for name in POSTED:
+            self.assertIn(name, text)
+        for url in SOURCES:
+            self.assertIn(url, html)
+        self.assertNotIn("2026-holiday-reminders", html)  # that Yoseka URL is the 2025 post
+        self.assertIn("Carrier ship-by dates (not shop dates)", text)
+        self.assertIn("posted a 2026 cutoff yet", text.lower())
+        self.assertNotIn("as the shop published it", text.lower())
+        self.assertNotIn("the post does not name", text.lower())
+        self.assertIn("Last day to order", html)
+        # dates we actually read
+        self.assertIn("December 15", text)  # Goulet Standard US
+        self.assertIn("December 16", text)  # Yoseka / Lovenotebooks priority
+        self.assertIn("December 14", text)  # M.Lovewell / Lovenotebooks standard / Laywine's
+        self.assertIn("December 7", text)  # Baum / Goulet FedEx Economy
+        self.assertIn("December 3", text)  # Kinokuniya
+        self.assertIn("Order by Friday, December 18 to receive an online order before Christmas", text)  # Blesket moved from Dec 15 (Dec 1 recheck)
+        self.assertNotIn("Order by Tuesday, December 15 to receive an online order", text)
+        self.assertIn("Order by Wednesday, December 2 with Parcel Post", text)  # Minimaru, New Zealand
+        self.assertIn("Order by Tuesday, December 15 with Parcel Post, or Wednesday, December 16 with Express Post, to Victoria", text)
+        self.assertIn("not a US cutoff", text)
+        self.assertIn("Christmas delivery is not guaranteed", text)
+        self.assertIn("November 30, 2026", text)  # Laywine's Standard to Canada territories
+        self.assertIn("has passed", text.lower())  # that territories date, static for Dec 1 go-live
+
+    def test_not_posted_lists_the_other_tracked_shops(self):
+        html = doc()
+        text = visible(html)
+        posted_ids = set(site.XMAS_POSTED_IDS)
+        names = site.tracked_shop_names()
+        self.assertEqual(len(posted_ids), 9)
+        self.assertEqual(len(names) - 9, 25)
+        for sid, name in names.items():
+            if sid in posted_ids:
+                continue
+            self.assertIn(name, text)
+        # do not treat a leftover older schedule, or a Cult Pens partner estimate, as a shop cutoff
+        self.assertNotIn("JetPens", "".join(n for n in POSTED))
+        self.assertIn("JetPens", text)
+
+    def test_does_not_invent_cutoffs(self):
+        html = doc()
+        text = visible(html)
+        # JetPens must appear only as not posted, never with a made-up date
+        not_posted = text[text.index("shops that haven't posted yet"):]
+        self.assertIn("JetPens", not_posted)
+        self.assertNotIn("order by about Dec", text.lower())
+        self.assertNotIn("Designphil", text)
+        self.assertNotIn("MIDORI", text)
+        self.assertNotIn("Traveler's", text)
+        self.assertNotIn("Travellers", text)
+
+    def test_country_badges_match_stores_and_sit_under_shop_names(self):
+        html = doc()
+        names = site.tracked_shop_names()
+        self.assertEqual(len(names), 34)
+        article = re.search(r"<article.*?</article>", html, re.S).group(0)
+        for sid, name in names.items():
+            self.assertIn(sid, site.REGION)
+            self.assertIn(site.REGION[sid], site.REGION_NAME)
+            tag = site.region_tag(sid)
+            self.assertTrue(tag)
+            # Same helper markup the trackers use, on the line under the shop name.
+            self.assertIn(f"{site.E(name)}<br>{tag.lstrip()}", article)
+            self.assertIn(f'data-store="{sid}"', article)
+            self.assertIn(f'data-country="{site.REGION[sid]}"', article)
+        # Display names already strip a trailing country (Leuchtturm1917 US); the badge carries it.
+        self.assertIn("Leuchtturm1917 (official)<br>" + site.region_tag("leuchtturm-us").lstrip(), article)
+        self.assertIn("Country tags show where each shop is based, not where it ships", article)
+        # Both shop tables use the tracker table classes.
+        self.assertGreaterEqual(article.count('<div class="table-wrap"><table class="stock">'), 2)
+        # No guessed country codes: every badge in the article is from REGION.
+        codes = set(re.findall(r'<span class="region"[^>]*>([A-Z]{2})</span>', article))
+        self.assertTrue(codes <= set(site.REGION_NAME))
+        self.assertTrue(codes <= {site.REGION[sid] for sid in names})
+
+    def test_phone_table_wrap_is_scoped_to_this_guide(self):
+        html = doc()
+        article = re.search(r"<article[^>]*>", html).group(0)
+        self.assertIn('class="prose guide xmas-cutoffs"', article)
+        css = (ROOT / "site/assets/style.css").read_text()
+        start = css.index("/* Christmas cutoff guide only")
+        block = css[start:]
+        self.assertIn("@media (max-width:640px)", block)
+        self.assertIn("article.xmas-cutoffs", block)
+        self.assertIn("overflow-wrap:break-word", block)
+        self.assertIn("word-break:normal", block)
+        self.assertIn("hyphens:none", block)
+        # Site-wide tracker rules stay as they were.
+        self.assertIn("table.stock{table-layout:fixed}", css)
+        self.assertIn(".stock td,.stock th{overflow-wrap:anywhere}", css)
+        # Other pages do not get the hook.
+        self.assertNotIn("xmas-cutoffs", site.build_hobo_tracker())
+        self.assertNotIn("xmas-cutoffs", site.build_gift_guide()[1])
+        self.assertNotIn("xmas-cutoffs", site.build_guides_index()[1])
+
+    def test_posted_shops_are_open_then_not_posted_fold_then_carriers(self):
+        html = doc()
+        # Posted dates are a normal open section, not a fold.
+        self.assertIn("<h2>Shops that have posted 2026 dates</h2>", html)
+        self.assertNotIn("Show 9 shops with posted dates", html)
+        shops = re.search(r'<section class="card" id="shops">.*?</section>', html, re.S).group(0)
+        self.assertNotIn("<details", shops)
+        self.assertIn('<div class="table-wrap"><table class="stock">', shops)
+        # Only the not-posted list is a native details/summary, loaded collapsed, no JS.
+        folds = re.findall(r'<details class="guide-fold"(.*?)>', html)
+        self.assertEqual(len(folds), 1)
+        self.assertTrue(all("open" not in attrs for attrs in folds))
+        self.assertIn(f"Show {len(site.tracked_shop_names()) - len(site.XMAS_POSTED_IDS)} shops that haven't posted yet", html)
+        # After the quick answer: posted shops, then the not-posted fold, then carrier dates.
+        self.assertLess(html.index('id="quick"'), html.index('id="shops"'))
+        self.assertLess(html.index('id="shops"'), html.index('id="not-posted"'))
+        self.assertLess(html.index('id="not-posted"'), html.index('id="carriers"'))
+
+    def test_eyebrow_renders_the_checked_time_tag(self):
+        html = doc()
+        self.assertIn(
+            '<p class="eyebrow">Guide · Christmas delivery 2026 · checked '
+            '<time class="time-instant" datetime="2026-12-01T08:10:00-05:00">Dec 1, 8:10 AM ET</time>'
+            ', 9 shops have posted a cutoff</p>',
+            html,
+        )
+        self.assertNotIn("&lt;time", html)
+        lede = re.search(r'<p class="lede">(.*?)</p>', html, re.S).group(1)
+        # Plain text (no time tag): local-time.js would otherwise rewrite a time tag and repeat the date.
+        self.assertIn("around 8:10 AM ET", lede)
+        self.assertNotIn("<time", lede)
+        self.assertNotIn("at Dec 1", lede)
+
+    def test_cutoff_rows_use_parallel_order_by_wording(self):
+        html = doc()
+        article = re.search(r"<article.*?</article>", html, re.S).group(0)
+        # Lead with the date; same wording for missing method / international cutoff.
+        for sid in site.XMAS_POSTED_IDS:
+            cell = re.search(rf'data-store="{sid}"[^>]*>.*?<td>.*?</td><td>(.*?)</td>', article, re.S).group(1)
+            self.assertTrue(re.search(r"Order by |Order ASAP", cell), sid)
+            if sid in ("yoseka", "mlovewell", "lovenotebooks", "baum", "blesket", "kinousa"):
+                if "Shipping method is not stated" not in cell and sid != "lovenotebooks":
+                    # Lovenotebooks names standard/priority/express, so it should not use the missing-method line.
+                    self.assertIn("Shipping method is not stated", cell, sid)
+            if sid in ("yoseka", "mlovewell", "lovenotebooks", "baum"):
+                self.assertIn("An international cutoff is not posted", cell, sid)
+            if sid == "laywines":
+                self.assertIn("The Standard cutoff to Canada territories, Monday, November 30, 2026, has passed.", cell)
+                self.assertIn("Order by Monday, December 14, 2026 with Standard to the rest of Canada", cell)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -495,6 +495,7 @@ TITLE_OVERRIDES = {
     "Hobonichi Techo vs Cousin vs Weeks (2027): sizes, layouts, who each suits": "Hobonichi Techo vs Cousin vs Weeks",
     "Best dot grid journals compared: Archer and Olive vs Leuchtturm1917 vs Scribbles That Matter vs Notebook Therapy": "Best dot grid journals compared",
     "Hobonichi Techo January-start vs April-start: which one should you buy?": "Hobonichi Techo January-start vs April-start",
+    "Last day to order stationery for Christmas delivery, shop by shop (2026)": "Last order dates for Christmas 2026",
 }
 DESC_OVERRIDES = {
     "Dot grid journals compared: paper weight (gsm), pages, size and features for Archer and Olive, Leuchtturm1917, Scribbles That Matter and Notebook Therapy, from each maker's page, plus live stock.":
@@ -623,7 +624,7 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
     if len(raw_desc) > DESC_LIMIT:  # the template ran long, so seo_desc() will cut it on a word
         seo_warn("description", fname, raw_desc, DESC_LIMIT)
     desc = seo_desc(desc)
-    guide_page = fname in ("where-to-buy-hobonichi-2027/", "hobonichi-techo-vs-cousin-vs-weeks/", "hobonichi-january-start-vs-april-start/", "best-dot-grid-journals/", GIFT_SLUG + "/", INKVENT_SLUG + "/")  # guides sit under Guides (the calendar keeps its own nav item)
+    guide_page = fname in ("where-to-buy-hobonichi-2027/", "hobonichi-techo-vs-cousin-vs-weeks/", "hobonichi-january-start-vs-april-start/", "best-dot-grid-journals/", GIFT_SLUG + "/", INKVENT_SLUG + "/", XMAS_SLUG + "/")  # guides sit under Guides (the calendar keeps its own nav item)
     # Hobonichi product pages sit under the tracker. The Techo vs Cousin vs Weeks guide
     # starts with hobonichi-techo-, but it is a guide, so only Guides is current.
     hobo_page = fname.startswith(("hobonichi-techo-", "hobonichi-weeks-")) and not guide_page
@@ -3369,7 +3370,7 @@ def build_sitemap():
     urls += [(url_for(f), d) for f, d in STATIC_LASTMOD.items()]
     urls += [(url_for(slug + "/"), TAKEDOWN_DATE) for slug in (TN_SLUG,)]  # the indexed takedown notices
     hobo_mod = latest(*[p.get("status_since") for p in hobo_products()], GUIDES_LASTMOD)
-    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED)), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-11-12"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], CONTENT_LASTMOD))]
+    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED)), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-11-12"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], CONTENT_LASTMOD))]
     def w3c(iso):
         """Every sitemap lastmod is a full W3C datetime, including dates that were stored as YYYY-MM-DD."""
         if len(iso) == 10:
@@ -3438,8 +3439,12 @@ DG_GUIDE_SLUG = "best-dot-grid-journals"
 HOBO_GUIDES = [(WTB_SLUG + "/", "Where to buy the Techo 2027"), (VS_SLUG + "/", "Techo vs Cousin vs Weeks"), (JAN_APR_SLUG + "/", "January-start vs April-start"), ("hobonichi-2027/", "2027 launch & restock calendar")]
 INKVENT_SLUG = "where-to-buy-diamine-inkvent-2026"
 INKVENT_PUBLISHED = "2026-11-28"  # planned live date; move it if the PR merges later
+XMAS_SLUG = "last-day-to-order-for-christmas-delivery-2026"
+XMAS_PUBLISHED = "2026-12-01"  # planned live date; move it if the PR merges later
+XMAS_CHECKED = "2026-12-01T08:10:00-05:00"  # go-live recheck: every shop and carrier page was reopened around this instant (ET); first read Nov 29, 12:07 AM ET
 GUIDES = HOBO_GUIDES + [(DG_GUIDE_SLUG + "/", "Best dot grid journals compared"),
                         ("holiday-stationery-gift-guide-2026/", "Holiday gift guide 2026"),
+                        (XMAS_SLUG + "/", "Christmas delivery order dates (2026)"),
                         (INKVENT_SLUG + "/", "Where to buy Diamine Inkvent 2026")]  # footer, /guides/, 404, related block; Hobonichi pages use HOBO_GUIDES
 GUIDES_LASTMOD = "2026-10-29"
 GIFT_PUBLISHED = "2026-11-20"  # PR #52 merged Fri Nov 20, 2026, 9:13 AM ET
@@ -3450,6 +3455,7 @@ GUIDE_BLURBS = {WTB_SLUG + "/": "Which shops have each 2027 Original A6, Cousin 
                 "hobonichi-2027/": "When the 2027 planners launched, the October wave, and when restocks usually land, with sources.",
                 DG_GUIDE_SLUG + "/": "Archer and Olive vs Leuchtturm1917 vs Scribbles That Matter vs Notebook Therapy: paper gsm, pages, size and features from each maker's own page, with live stock where we check it.",
                 "holiday-stationery-gift-guide-2026/": "Hobonichi, Leuchtturm1917, Archer and Olive and other dot grid gifts, each with live stock from our last check, plus planners and printables we make.",
+                XMAS_SLUG + "/": "Last-order dates from nine shops that have published a 2026 Christmas cutoff, the rest marked not posted yet, plus USPS, UPS and FedEx ship-by dates.",
                 INKVENT_SLUG + "/": "Which shops have Diamine's 2026 Inkvent calendar and last year's Teal Edition 50 ml bottles right now, with what's inside, prices and pen-care notes."}  # last copy change on the guide pages (sitemap lastmod floor)
 H_SRC = {  # official Hobonichi pages used for product facts
     "orig": ("https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_jan_en/", "English Original Book A6 (2027), specifications"),
@@ -4575,6 +4581,244 @@ def build_inkvent():
     check_none_claim(fname, doc)
     return fname, doc
 
+
+# Shops that published a 2026 Christmas last-order date, in the table order on the guide.
+# Quotes and URLs were read from each shop's own page at XMAS_CHECKED. Do not infer a missing date.
+XMAS_POSTED_IDS = ("goulet", "yoseka", "laywines", "mlovewell", "lovenotebooks", "baum", "blesket", "kinousa", "minimaru")
+
+
+def tracked_shop_names():
+    """Display names for every shop we list: checked stock, link-only, and not-checked (JetPens)."""
+    names = {}
+    for row in stock["products"]:
+        names[row["store_id"]] = row["store"]
+    for row in stock.get("link_only") or []:
+        names[row["id"]] = row["name"]
+    for row in stock.get("not_checked") or []:
+        names[row["id"]] = row["name"]
+    return names
+
+
+def build_christmas_cutoffs():
+    """Last day to order for Christmas delivery (2026): only dates each shop published, plus carrier dates."""
+    fname = XMAS_SLUG + "/"
+    checked = time_tag(XMAS_CHECKED)
+    names = tracked_shop_names()
+    missing = [sid for sid in XMAS_POSTED_IDS if sid not in names]
+    if missing:
+        raise SystemExit(f"Christmas cutoff guide: posted shop id not in stock data: {missing}")
+    not_posted = sorted(((sid, name) for sid, name in names.items() if sid not in XMAS_POSTED_IDS),
+                        key=lambda item: item[1].casefold())
+    n_posted = len(XMAS_POSTED_IDS)
+    n_waiting = len(not_posted)
+    missing_region = [sid for sid in names if not region_tag(sid)]
+    if missing_region:
+        raise SystemExit(f"Christmas cutoff guide: no country tag in stores.json for {missing_region}")
+
+    def shop_name_cell(sid):
+        """Shop name with the same country badge the trackers use, on the line under the name."""
+        return f'{E(names[sid])}<br>{region_tag(sid).lstrip()}'
+
+    def src(n, label):
+        return f'<a href="#src-xmas-{n}">{E(label)}</a>'
+
+    rows = [
+        ("goulet",
+         "<strong>United States.</strong> Order by Tuesday, December 15 with Standard; by Monday, December 21 with FedEx 2Day; "
+         "by Tuesday, December 22 with FedEx Overnight.<br>"
+         "<strong>International.</strong> Order ASAP with Standard International; order by Monday, December 7 with FedEx Economy; "
+         "by Friday, December 11 with FedEx Priority.<br>"
+         '<span class="muted small">FedEx processing: orders in by 11 AM ET ship the same business day.</span>',
+         src(1, "[1]")),
+        ("yoseka",
+         "Order by Wednesday, December 16, so the shop can ship in time for the holidays. "
+         "Shipping method is not stated. An international cutoff is not posted. "
+         "Online shipping pauses from December 25 to January 1 and resumes on January 2.",
+         src(2, "[2]")),
+        ("laywines",
+         "The Standard cutoff to Canada territories, Monday, November 30, 2026, has passed. "
+         "Order by Monday, December 14, 2026 with Standard to the rest of Canada, "
+         "and with Standard International outside Canada; Thursday, December 17, 2026 with Standard to Toronto, the GTA, Montreal, Calgary and Vancouver.<br>"
+         "Order by Saturday, December 19, 2026 with Expedited, and Tuesday, December 22, 2026 with Express, to Canada excluding territories. "
+         "GTA same-day: order by 11:00 a.m. (ET) on Thursday, December 24, 2026.<br>"
+         '<span class="muted small">Dates are guidelines only, for delivery by Friday, December 25, 2026. A US-destination table is not posted.</span>',
+         src(3, "[3]")),
+        ("mlovewell",
+         "Order by Monday, December 14 to get it by Friday, December 25. "
+         "Shipping method is not stated. An international cutoff is not posted (the shop ships to Canada, Australia and the UK). "
+         "Delivery times are not guaranteed, and there may be shipping delays through January 2027.",
+         src(4, "[4]")),
+        ("lovenotebooks",
+         "Order by Monday, December 14 with standard shipping; Wednesday, December 16 with priority shipping; "
+         "Friday, December 18 with express shipping, for domestic USA shipments to arrive before Christmas. "
+         "An international cutoff is not posted. Engraving adds three weeks. "
+         "The calendar does not print the year; its page was last updated October 10, 2026.",
+         src(5, "[5]")),
+        ("baum",
+         "Order by Monday, December 7 to receive your package before Thursday, December 24, so it can be picked up by the "
+         "shipping carriers before their holiday delivery cutoff. "
+         "Shipping method is not stated. An international cutoff is not posted. "
+         "The announcement does not print the year; it was on the shop's homepage when we read it.",
+         src(6, "[6]")),
+        ("blesket",
+         "Order by Friday, December 18 to receive an online order before Christmas. Store pickup is available until "
+         "Wednesday, December 23. The store is closed from Thursday, December 24, 2026 to Monday, January 4, 2027. "
+         "Shipping method is not stated. This is a Canada online cutoff, not a US cutoff.",
+         src(7, "[7]")),
+        ("kinousa",
+         "Order by Thursday, December 3. Shipping method is not stated. Christmas delivery is not guaranteed. "
+         "The banner does not print the year.",
+         src(8, "[8]")),
+        ("minimaru",
+         "<strong>Australia.</strong> Order by Tuesday, December 15 with Parcel Post, or Wednesday, December 16 with Express Post, to Victoria; "
+         "Monday, December 14 with Parcel Post, or Wednesday, December 16 with Express Post, to NSW, ACT, Qld, SA and Tas; "
+         "Friday, December 11 with Parcel Post, or Tuesday, December 15 with Express Post, to Western Australia; "
+         "Wednesday, December 9 with Parcel Post, or Tuesday, December 15 with Express Post, to the Northern Territory.<br>"
+         "<strong>New Zealand.</strong> Order by Wednesday, December 2 with Parcel Post. Express Post is not available.<br>"
+         '<span class="muted small">Dates are for metro areas; outside a metro area, order a few days earlier. '
+         "Lord Howe, Norfolk, Christmas and Cocos Islands have earlier cutoffs, so contact the shop first. "
+         "A cutoff for other countries is not posted.</span>",
+         src(9, "[9]")),
+    ]
+    table = (
+        '<div class="table-wrap"><table class="stock">'
+        "<thead><tr><th>Shop</th><th>Last day to order</th><th>Source</th></tr></thead><tbody>"
+        + "".join(
+            f'<tr data-store="{E(sid)}" data-country="{E(REGION[sid])}"><td>{shop_name_cell(sid)}</td><td>{cell}</td><td>{source}</td></tr>'
+            for sid, cell, source in rows)
+        + "</tbody></table></div>"
+    )
+    waiting = (
+        '<div class="table-wrap"><table class="stock">'
+        "<thead><tr><th>Shop</th></tr></thead><tbody>"
+        + "".join(
+            f'<tr data-store="{E(sid)}" data-country="{E(REGION[sid])}"><td>{shop_name_cell(sid)}</td></tr>'
+            for sid, _name in not_posted)
+        + "</tbody></table></div>"
+    )
+    faq = [
+        ("How current are these dates?",
+         "We opened each shop's page and each carrier's page on Tuesday, Dec 1, 2026, around 8:10 AM ET. "
+         "A shop can change a cutoff after we read it, so confirm on the shop's page before you order."),
+        ("Why do so many shops say not posted yet?",
+         "We only list a date when the shop itself published a 2026 Christmas or holiday order cutoff. "
+         "A page that still shows an older year, or a general shipping-time estimate, is not a 2026 cutoff. "
+         "Some shops may post a date later."),
+        ("Do these dates guarantee delivery by Christmas?",
+         "No. Several shops say the dates are guidelines, or that Christmas delivery is not guaranteed. "
+         "Carriers also say their dates can change."),
+        ("What about international orders?",
+         "Only some shops published a separate international cutoff. If a shop did not, we say that in the table. "
+         "Laywine's is a Canadian shop and posts Canada and international dates, not a US table. "
+         "Blesket's cutoff is for Canada online orders. "
+         "Minimaru is an Australian shop and posts Australia and New Zealand dates, not a US table."),
+        ("Are the USPS, UPS and FedEx dates the shops' dates?",
+         "No. Those are recommended send-by or last-ship dates from the carriers' own 2026 pages. "
+         "They are here as context, not as a substitute for a shop's cutoff."),
+    ]
+    faq_html = "".join(
+        f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
+    desc = ("Nine shops have published 2026 Christmas order dates. "
+            "The rest of our tracked shops have not posted yet. Plus USPS, UPS and FedEx ship-by dates.")
+    guide_updated(build_christmas_cutoffs)  # records the template date that guide_modified() and the sitemap read
+    published = XMAS_PUBLISHED
+    modified = max(published, guide_modified(build_christmas_cutoffs))
+    title = "Last day to order stationery for Christmas delivery, shop by shop (2026)"
+    body = f"""
+<article class="prose guide xmas-cutoffs">
+{crumbs(("guides/", "Guides"), (fname, "Christmas delivery order dates (2026)"))}
+<p class="eyebrow">Guide · Christmas delivery 2026 · checked {checked}, {n_posted} shops have posted a cutoff</p>
+<h1>{title}</h1>
+<p class="lede">Some stationery shops have posted a last day to order if you want a Christmas delivery in 2026. This page lists only those dates, taken from each shop's own page, plus recommended ship-by dates from USPS, UPS and FedEx. We last opened every source on Tuesday, Dec 1, 2026, around 8:10 AM ET. Dates can change, so confirm on the shop's page before you order.</p>
+{signup()}
+<section class="card" id="quick">
+  <h2>Quick answer</h2>
+  <ul>
+    <li><strong>{n_posted} shops we list</strong> have published a 2026 Christmas or holiday order cutoff. The other {n_waiting} have not posted one yet.</li>
+    <li>The shop dates are what each shop's own page said when we read them. They are not a delivery guarantee.</li>
+    <li>USPS, UPS and FedEx dates in the carrier section come from the carriers' own 2026 pages. They are not shop cutoffs.</li>
+  </ul>
+</section>
+<section class="card" id="shops">
+  <h2>Shops that have posted 2026 dates</h2>
+  <p>Open the source link to read the shop's full wording.</p>
+  {region_legend(list(XMAS_POSTED_IDS))}
+  {table}
+</section>
+<section class="card" id="not-posted">
+  <details class="guide-fold">
+    <summary>Show {n_waiting} shops that haven't posted yet</summary>
+    <div class="guide-fold-body">
+      <p>We looked for a 2026 holiday or Christmas last-order date on each of these shops, and none had posted a 2026 cutoff yet. A few still show an older year's schedule, or a shipping estimate that is not the shop's own last-order date. Those are not listed as 2026 cutoffs.</p>
+      {region_legend([sid for sid, _name in not_posted])}
+      {waiting}
+    </div>
+  </details>
+</section>
+<section class="card" id="carriers">
+  <h2>Carrier ship-by dates (not shop dates)</h2>
+  <p>These dates come from the carriers, not from the stationery shops. A shop may close its order window earlier so it can pack and hand the package off in time. Customs can add time to international shipments. The carriers say dates can change; confirm on their pages.</p>
+  <h3>USPS</h3>
+  <p>Recommended send-by dates for expected delivery before December 25, 2026, from USPS {src(10, "[10]")} {src(11, "[11]")}:</p>
+  <ul>
+    <li><strong>Contiguous United States.</strong> USPS Ground Advantage and First-Class Mail: Thursday, Dec. 17. Priority Mail: Friday, Dec. 18. Priority Mail Express: Saturday, Dec. 19.</li>
+    <li><strong>Alaska, Hawaii, Puerto Rico and U.S. territories.</strong> Ground Advantage (10 or more days): check your ZIP code on the USPS page. First-Class Mail: Dec. 17. Priority Mail: Dec. 18. Priority Mail Express: Dec. 19.</li>
+    <li><strong>International (the regions listed on the USPS page).</strong> First-Class Package International Service and Priority Mail International: Wednesday, Dec. 9. Priority Mail Express International: Wednesday, Dec. 16.</li>
+    <li>USPS also publishes recommended dates for military APO, FPO and DPO addresses on the same page.</li>
+  </ul>
+  <h3>UPS</h3>
+  <p>Last days to ship for December 24 delivery, from UPS's 2026 Year-End Holiday Schedule {src(12, "[12]")}:</p>
+  <ul>
+    <li><strong>U.S. domestic.</strong> Ground: check ups.com/ctc. 3 Day Select: Dec. 21. 2nd Day Air: Dec. 22. Next Day Air: Dec. 23.</li>
+    <li><strong>U.S. to Canada.</strong> Standard: check the UPS time-in-transit tool. Worldwide Expedited: Dec. 22. Express: Dec. 23.</li>
+    <li><strong>U.S. to Mexico.</strong> Standard: check the time-in-transit tool. Expedited: Dec. 21. Express: Dec. 22.</li>
+    <li>For other international destinations, UPS points to its time-in-transit tool.</li>
+  </ul>
+  <h3>FedEx</h3>
+  <p>Last days to ship for arrival by December 24, 2026, from FedEx {src(13, "[13]")} {src(14, "[14]")}. Dates are subject to change. International dates do not include customs time:</p>
+  <ul>
+    <li><strong>U.S. domestic express and overnight.</strong> SameDay: Dec. 24. First Overnight, Priority Overnight and Standard Overnight Extra Hours: Dec. 23. 2Day and 2Day A.M.: Dec. 22. Express Saver: Dec. 21.</li>
+    <li><strong>FedEx Ground and Home Delivery, by transit time.</strong> 5-day: Dec. 17. 4-day: Dec. 18. 3-day: Dec. 21. 2-day: Dec. 22. 1-day: Dec. 23. Saturday, Dec. 19 and Sunday, Dec. 20 are blank on the Ground row of the 2026 chart.</li>
+    <li><strong>Freight.</strong> 1Day Freight: Dec. 23. 2Day Freight: Dec. 22. 3Day Freight: Dec. 21.</li>
+    <li><strong>U.S. to Canada.</strong> International Next Flight, First and Priority: Dec. 23. Priority Distribution: Dec. 22. Economy and Connect Plus: Dec. 21.</li>
+    <li><strong>U.S. to Mexico.</strong> International Next Flight, First and Priority: Dec. 22. Other listed services: Dec. 21.</li>
+    <li>U.S. to Puerto Rico follows a similar pattern to Canada on the FedEx chart. For other international destinations, FedEx points to its rate tool.</li>
+  </ul>
+</section>
+
+<section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
+<h2>Sources</h2>
+<ol class="sources">
+  <li id="src-xmas-1"><a href="https://www.gouletpens.com/policies/shipping-policy" rel="noopener" target="_blank">Holiday 2026 Shipping Deadlines</a>, The Goulet Pen Company shipping policy. US and international last-order dates and the 11 AM ET FedEx same-day processing note, read {checked}.</li>
+  <li id="src-xmas-2"><a href="https://yosekastationery.com/blogs/news/2026-yoseka-holiday-schedule" rel="noopener" target="_blank">2026 Yoseka Holiday Schedule</a>, Yoseka Stationery (published Nov 23, 2026). December 16 order-by date and the December 25 to January 1 shipping pause, read {checked}.</li>
+  <li id="src-xmas-3"><a href="https://laywines.com/pages/copy-of-holiday-2025-shipping-deadlines" rel="noopener" target="_blank">Holiday 2026 Hours &amp; Shipping</a>, Laywine's. Canada, international and expedited guideline dates for delivery by 25 December 2026, read {checked}.</li>
+  <li id="src-xmas-4"><a href="https://www.mlovewell.com/policies/shipping-policy" rel="noopener" target="_blank">Shipping policy</a>, M.Lovewell. "Order by December 14 to get it by December 25," read {checked}.</li>
+  <li id="src-xmas-5"><a href="https://lovenotebooks.com/pages/holiday-shipping-calendar" rel="noopener" target="_blank">Holiday shipping calendar</a>, Lovenotebooks. Domestic USA standard, priority and express last-order dates, read {checked}. The calendar does not print the year; the page's sitemap lastmod was October 10, 2026.</li>
+  <li id="src-xmas-6"><a href="https://www.baum-kuchen.net/" rel="noopener" target="_blank">Baum-kuchen homepage</a>. Homepage announcement bar with the December 7 order-by date for delivery before December 24, read {checked}. The bar does not print the year.</li>
+  <li id="src-xmas-7"><a href="https://blesket.com/pages/stationery-store-near-toronto" rel="noopener" target="_blank">Stationery store near Toronto</a>, Blesket Canada. Friday, December 18 online order-by date, December 23 store pickup, and the December 24, 2026 to January 4, 2027 closure, read {checked}.</li>
+  <li id="src-xmas-8"><a href="https://usa.kinokuniya.com/" rel="noopener" target="_blank">Kinokuniya USA homepage</a>. Homepage banner asking customers to place orders by Thursday, December 3, and stating that Christmas delivery is not guaranteed, read {checked}. The banner does not print the year.</li>
+  <li id="src-xmas-9"><a href="https://minimaru.com/pages/sending-gifts-for-christmas" rel="noopener" target="_blank">Christmas order-by dates</a>, Minimaru. Australia and New Zealand Parcel Post and Express Post last-order dates by region, read {checked}. The page shows the weekday and date without a year; its date tags carry 2026 (for example 2026-12-15), and the page was updated Nov 28, 2026.</li>
+  <li id="src-xmas-10"><a href="https://www.usps.com/holiday/holiday-shipping-dates.htm" rel="noopener" target="_blank">2026 Holiday Shipping Dates</a>, USPS. Recommended send-by dates for expected delivery before December 25, 2026, read {checked}.</li>
+  <li id="src-xmas-11"><a href="https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm" rel="noopener" target="_blank">USPS recommends 2026 holiday mailing and shipping dates</a>, USPS newsroom, Sept. 22, 2026, read {checked}.</li>
+  <li id="src-xmas-12"><a href="https://assets.ups.com/adobe/assets/urn:aaid:aem:e8548535-8096-4fa9-9cef-2b81aef7c26c/original/as/year-end-holiday-schedule-us-en.pdf" rel="noopener" target="_blank">2026 Year-End Holiday Schedule</a> (PDF), UPS. Last days to ship for December 24 delivery, read {checked}.</li>
+  <li id="src-xmas-13"><a href="https://www.fedex.com/content/dam/fedex/us-united-states/services/2026_Peak_Last_Day_to_ship.pdf" rel="noopener" target="_blank">2026 Peak last day to ship</a> (PDF), FedEx. Arrival by December 24, 2026, read {checked}.</li>
+  <li id="src-xmas-14"><a href="https://www.fedex.com/en-us/holiday/last-days-to-ship.html" rel="noopener" target="_blank">Last days to ship</a>, FedEx, read {checked}.</li>
+</ol>
+{related_block(fname)}
+</article>"""
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": title,
+           "datePublished": published, "dateModified": modified, "url": url_for(fname), "image": OG_IMAGE,
+           "author": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE},
+           "publisher": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "assets/brand/icon-512.png"}}}
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+    doc = page(fname, title, desc, body,
+               ld=(crumbs_ld(("guides/", "Guides"), (fname, "Christmas delivery order dates (2026)")), art, faq_ld),
+               og_type="article")
+    check_none_claim(fname, doc)
+    return fname, doc
+
+
 LAMY_SEE_ALSO_TAIL = "Lamy's special and limited edition pens, when each was first listed, and the authorized shops that sell them."
 
 
@@ -4602,7 +4846,7 @@ def build_guides_index():
     lst = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": t, "url": url_for(h)} for i, (h, t) in enumerate(GUIDES)]}
     return fname, page(fname, "Stationery buying guides",
-                       "Guides on where to buy Hobonichi 2027 and Diamine Inkvent, Techo vs Cousin vs Weeks, the launch calendar, dot grid journals and holiday gifts.",
+                       "Guides on Hobonichi 2027, Diamine Inkvent, Techo vs Cousin vs Weeks, the launch calendar, dot grid journals, holiday gifts and Christmas order dates.",
                        body, ld=(crumbs_ld((fname, "Guides")), lst))
 
 # Soft Days listing confirmed by the owner on 2026-11-06.
@@ -6467,7 +6711,7 @@ def main():
         fname, doc = build_lamy()
         (SITE / fname).mkdir(parents=True, exist_ok=True)
         (SITE / fname / "index.html").write_text(doc)
-    for build in (build_where_to_buy, build_vs, build_january_april, build_dotgrid_guide, build_gift_guide, build_inkvent, build_guides_index, build_shop, build_follow, build_contact, build_sold_out):
+    for build in (build_where_to_buy, build_vs, build_january_april, build_dotgrid_guide, build_gift_guide, build_inkvent, build_christmas_cutoffs, build_guides_index, build_shop, build_follow, build_contact, build_sold_out):
         fname, doc = build()
         (SITE / fname).mkdir(parents=True, exist_ok=True)
         (SITE / fname / "index.html").write_text(doc)

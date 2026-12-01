@@ -1,4 +1,8 @@
 {
+ "build_christmas_cutoffs": {
+  "date": "2026-12-01",
+  "hash": "d2d510c18633a27b"
+ },
  "build_dotgrid_guide": {
   "date": "2026-11-28",
   "hash": "cae37e679a1b18be"

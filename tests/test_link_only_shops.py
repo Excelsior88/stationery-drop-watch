@@ -157,9 +157,14 @@ class NoRequestTests(unittest.TestCase):
                  ROOT / "build_stores.py", ROOT / "infra" / "checker-trigger" / "worker.js", *ROOT.glob(".github/workflows/*.yml")]
         hits = {f.name: [l.strip() for l in f.read_text().splitlines() if pat.search(l)] for f in files}
         hits = {k: v for k, v in hits.items() if v}
-        # Only the www->apex mapping (a string table, never fetched) and the copy sentences in build_site.py.
-        self.assertEqual(set(hits), {"checker.py", "build_stores.py"}, hits)
+        # The www->apex mapping (a string table, never fetched) in checker.py / build_stores.py,
+        # plus public hrefs in build_site.py (the Christmas cutoff guide sources for Blesket and
+        # Kinokuniya USA). Those lines are links on a page, not requests.
+        self.assertEqual(set(hits), {"checker.py", "build_stores.py", "build_site.py"}, hits)
         self.assertEqual([l for l in hits["checker.py"] if "APEX" not in l and "www.milligram.com" not in l], [])
+        for line in hits["build_site.py"]:
+            self.assertIn("href=", line)
+            self.assertNotRegex(line, r"requests\.|urlopen|httpx|GuardedSession|fetch\(")
         self.assertTrue(all("GuardedSession" in (ROOT / "build_stores.py").read_text() for _ in [0]))
         for f in [*ROOT.glob(".github/workflows/*.yml"), ROOT / "infra" / "checker-trigger" / "worker.js"]:
             self.assertNotRegex(f.read_text(), pat, f.name)
