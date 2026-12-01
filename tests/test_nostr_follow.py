@@ -16,7 +16,7 @@ class NostrFollowTests(unittest.TestCase):
     def test_follow_page_has_nostr_card(self):
         doc = site.build_follow()[1]
         self.assertIn('<h2 class="h3">Nostr</h2>', doc)
-        self.assertIn(f'<p class="muted small">{HANDLE}</p>', doc)
+        self.assertIn(f'<p class="muted small"><!--email_off-->{HANDLE}<!--/email_off--></p>', doc)
         self.assertIn(f'<a class="btn" href="{NJUMP}" rel="noopener" target="_blank">Follow on Nostr</a>', doc)
         self.assertIn(f"{len(site.SOCIALS)} apps", doc)
         self.assertEqual(len(site.SOCIALS), 8)

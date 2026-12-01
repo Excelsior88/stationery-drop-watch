@@ -5655,7 +5655,7 @@ def build_sold_out():
 def build_follow():
     fname = "follow/"
     rows = "".join(f"""<li class="follow-card"><span class="follow-ico">{social_icon(n)}</span>
-  <div class="follow-text"><h2 class="h3">{E(n)}</h2><p class="muted small">{E(h)}</p><p class="small">{E(note)}</p></div>
+  <div class="follow-text"><h2 class="h3">{E(n)}</h2><p class="muted small">{"<!--email_off-->" + E(h) + "<!--/email_off-->" if n == "Nostr" else E(h)}</p><p class="small">{E(note)}</p></div>
   <a class="btn" href="{E(u)}" rel="noopener" target="_blank">Follow on {E(n)}</a></li>""" for n, h, u, note in SOCIALS)
     body = f"""
 <article class="prose follow">
