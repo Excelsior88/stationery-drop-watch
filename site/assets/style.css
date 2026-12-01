@@ -588,6 +588,8 @@ table.stock.compare thead th{vertical-align:top}
 .trust-with-clip .trust{flex:1 1 auto;min-width:0}
 .clip{height:100px;width:auto;flex:none;display:block}
 .foot-brand{margin:0}.foot-brand strong{font-family:var(--serif);font-weight:600}
+/* v3.1 SDW mark beside the brand name (owner t2394u, Dec 1 2026). Footer only; header logo and favicon unchanged. */
+.foot-mark{display:inline-block;width:74px;height:34px;vertical-align:middle;margin:0 8px 0 0}
 .foot-nav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 14px;margin:0}
 .foot-nav a,.foot-follow a{position:relative;display:inline-flex;align-items:center;padding:0;background:none;border-radius:0;color:var(--ink-2);font-family:var(--sans);font-size:inherit;text-decoration:none}
 .foot-nav a::before,.foot-follow a::before{content:"";position:absolute;left:50%;top:50%;width:100%;min-width:44px;height:44px;transform:translate(-50%,-50%)}
