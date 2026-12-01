@@ -16,7 +16,7 @@ class TermsPageTests(unittest.TestCase):
         return html.unescape(re.sub(r"<[^>]+>", "", self.doc))
 
     def test_terms_page_uses_the_privacy_template(self):
-        self.assertIn('<p class="eyebrow">Terms · updated Nov 23, 2026</p>', self.doc)
+        self.assertIn('<p class="eyebrow">Terms · updated Dec 1, 2026</p>', self.doc)
         self.assertIn("<h1>Terms of Use</h1>", self.doc)
         self.assertIn('<article class="prose">', self.doc)
         self.assertIn('class="foot"', self.doc)

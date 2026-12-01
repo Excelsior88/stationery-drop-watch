@@ -582,6 +582,20 @@ def url_for(fname):
 PUBLIC_EMAIL = "admin@stationerydropwatch.com"
 # The LLC's business mailbox (owner, Nov 30, 2026). Public on Contact, Privacy and Terms. Never a home address.
 MAILING_ADDRESS_LINES = ("Stationery Drop Watch LLC", "14943 E 9 Mile Rd", "Unit #244", "Eastpointe, MI 48021")
+# Designated DMCA agent as filed with the U.S. Copyright Office (Dec 1, 2026).
+# Five lines are shown verbatim. The phone number is the filed value, revealed
+# by a no-JS <details> control (owner yes, Dec 1, 2026 3:16 PM ET).
+DMCA_AGENT_EMAIL = "andrew@stationerydropwatch.com"
+DMCA_PHONE = "313-650-9486"
+DMCA_PHONE_SUMMARY = "Click here for number"
+DMCA_AGENT_LINES = (
+    "Designated Agent: Andrew F Robinson",
+    "Stationery Drop Watch LLC",
+    "14943 E 9 Mile Rd, Unit #244",
+    "Eastpointe, MI 48021",
+    "Phone: 313-650-9486",
+    "Email: andrew@stationerydropwatch.com",
+)
 
 def mailing_address_block():
     """The postal address, one line per row (Contact page)."""
@@ -590,6 +604,30 @@ def mailing_address_block():
 def mailing_address_inline():
     """The postal address on one line (Privacy, Terms)."""
     return E(", ".join(MAILING_ADDRESS_LINES))
+
+def mailto_dmca_email():
+    """The designated-agent address as a mailto link. Same Cloudflare email_off comments as admin@."""
+    return f'<!--email_off--><a href="mailto:{E(DMCA_AGENT_EMAIL)}">{E(DMCA_AGENT_EMAIL)}</a><!--/email_off-->'
+
+def dmca_phone_control():
+    """No-JS disclosure for the filed phone number. Works under CSP (no inline style or script)."""
+    return (
+        f'<details class="dmca-phone"><summary>{E(DMCA_PHONE_SUMMARY)}</summary>'
+        f'<span class="dmca-phone-number">{E(DMCA_PHONE)}</span></details>'
+    )
+
+def dmca_agent_block():
+    """The filing block: five lines verbatim, phone number inside a details control, email as a mailto link.
+    A div, not a p, because details is not valid inside a paragraph."""
+    rows = []
+    for line in DMCA_AGENT_LINES:
+        if line == f"Email: {DMCA_AGENT_EMAIL}":
+            rows.append("Email: " + mailto_dmca_email())
+        elif line == f"Phone: {DMCA_PHONE}":
+            rows.append("Phone: " + dmca_phone_control())
+        else:
+            rows.append(E(line))
+    return '<div class="dmca-agent">' + "".join(f"<div>{row}</div>\n" for row in rows) + "</div>"
 # One sentence, on every page footer and on About and Contact.
 INDEPENDENT_NOTE = (
     "Stationery Drop Watch is an independent site. "
@@ -1763,7 +1801,7 @@ TERMS_SECTIONS = (
     ("email-restock-alerts", "Email restock alerts"),
     ("our-content", "Our content"),
     ("feedback-and-suggestions", "Feedback and suggestions"),
-    ("copyright-and-trademark", "Copyright and trademark concerns"),
+    ("copyright-and-dmca", "Copyright and DMCA"),
     ("for-shops-and-brands", "For shops and brands"),
     ("disclaimer-of-warranties", "Disclaimer of warranties"),
     ("limitation-of-liability", "Limitation of liability"),
@@ -1788,10 +1826,10 @@ def terms_jump_menu():
     return ('<details class="terms-jump"><summary>Jump to a section</summary>'
             f'<ol>{items}</ol></details>')
 
-TERMS_UPDATED = "Nov 23, 2026"
+TERMS_UPDATED = "Dec 1, 2026"
 
 def build_terms():
-    """Terms of Use: same template as Privacy. Owner-approved text (Nov 23, 2026), not legal advice."""
+    """Terms of Use: same template as Privacy. Owner-approved text (Nov 23, 2026), plus DMCA agent block (Dec 1, 2026). Not legal advice."""
     fname = "terms/"
     body = f"""
 <article class="prose">
@@ -1842,7 +1880,9 @@ def build_terms():
 {terms_heading(10)}
 <p>We welcome questions, corrections, and suggestions for shops to track. If you send us feedback or ideas, you agree that we may use them to improve the Service without any obligation or payment to you. Please do not send anything confidential.</p>
 {terms_heading(11)}
-<p>If you believe something on the site uses your copyrighted work or trademark without permission, email {mailto_email()} with a description of the work, where it appears on our site, and how to reach you. We review every request in good faith.</p>
+<p>If you believe something on the site uses your trademark without permission, email {mailto_email()} with a description of the mark, where it appears on our site, and how to reach you. We review every request in good faith.</p>
+<p>If you believe material on this site infringes your copyright, send a written notice to our designated agent below. Under 17 U.S.C. 512(c)(3), that notice must substantially include: a physical or electronic signature of a person authorized to act for the copyright owner; identification of the copyrighted work claimed to have been infringed, or a representative list if more than one work on this site is covered; identification of the material claimed to be infringing, and information reasonably sufficient to let us find it; information reasonably sufficient to contact you, such as your address, telephone number, and email address; a statement that you have a good faith belief that use of the material in the manner complained of is not authorized by the copyright owner, its agent, or the law; and a statement that the information in the notice is accurate, and under penalty of perjury, that you are authorized to act on behalf of the owner of an exclusive right that is allegedly infringed.</p>
+{dmca_agent_block()}
 {terms_heading(12)}
 <p>Any shop or brand can ask us at any time to remove its products or shop from our trackers, or to switch to link only, by emailing {mailto_email()}. We will honor every such request as promptly as possible.</p>
 <section class="terms-callout">
@@ -3356,7 +3396,7 @@ def hobo_design_nav():
     return (f'<details class="design-fold" id="by-product"><summary>Design pages ({len(links)})</summary>'
             f'<ul class="link-list">{"".join(links)}</ul></details>')
 
-STATIC_LASTMOD = {"hobonichi-2027/": "2026-11-27", "about/": "2026-11-22", "privacy/": "2026-11-28", "terms/": "2026-11-23", "transparency/": "2026-11-25", TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
+STATIC_LASTMOD = {"hobonichi-2027/": "2026-11-27", "about/": "2026-11-22", "privacy/": "2026-11-28", "terms/": "2026-12-01", "transparency/": "2026-11-25", TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
 
 def build_sitemap():
     home_mod = latest(*[p.get("status_since") for p in stock["products"]], *[c["at"] for c in changes], CONTENT_LASTMOD)
