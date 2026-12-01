@@ -3229,5 +3229,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-01T00:51:23+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Liberty Fabrics: Floral Remedy",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-liberty-fabrics-floral-remedy-4580812709934",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
