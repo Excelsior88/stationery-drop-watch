@@ -803,6 +803,16 @@ table.stock.compare thead th{vertical-align:top}
 .terms-callout h2{margin-top:.85em}
 .terms-callout strong{font-weight:700;color:var(--ink)}
 @media (max-width:640px){.terms-jump ol{columns:1}}
+/* DMCA agent phone: native details/summary, no JS. Matches body typography; overrides the global details margin. */
+.prose .dmca-agent{margin:1em 0}
+.prose .dmca-agent>div{margin:0}
+@media (min-width:1200px){.prose .dmca-agent{font-size:1.125rem}}
+.dmca-phone{display:inline;margin:0;padding:0;font:inherit;color:inherit}
+.dmca-phone>summary{display:inline;cursor:pointer;list-style:none;font:inherit;font-weight:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px}
+.dmca-phone>summary::-webkit-details-marker,.dmca-phone>summary::marker{display:none;content:""}
+.dmca-phone>summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.dmca-phone:not([open])>.dmca-phone-number{display:none}
+.dmca-phone[open]>.dmca-phone-number{display:block;font:inherit;color:inherit}
 
 .print-drop-compact{display:flex;align-items:center;gap:14px;padding:12px 16px;margin:0 0 16px}
 .print-drop-compact .print-drop-thumb{flex:0 0 auto;display:block;line-height:0}

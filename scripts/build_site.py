@@ -583,8 +583,11 @@ PUBLIC_EMAIL = "admin@stationerydropwatch.com"
 # The LLC's business mailbox (owner, Nov 30, 2026). Public on Contact, Privacy and Terms. Never a home address.
 MAILING_ADDRESS_LINES = ("Stationery Drop Watch LLC", "14943 E 9 Mile Rd", "Unit #244", "Eastpointe, MI 48021")
 # Designated DMCA agent as filed with the U.S. Copyright Office (Dec 1, 2026).
-# These six lines must match the filing exactly.
+# Five lines are shown verbatim. The phone number is the filed value, revealed
+# by a no-JS <details> control (owner yes, Dec 1, 2026 3:16 PM ET).
 DMCA_AGENT_EMAIL = "andrew@stationerydropwatch.com"
+DMCA_PHONE = "313-650-9486"
+DMCA_PHONE_SUMMARY = "Click here for number"
 DMCA_AGENT_LINES = (
     "Designated Agent: Andrew F Robinson",
     "Stationery Drop Watch LLC",
@@ -606,15 +609,25 @@ def mailto_dmca_email():
     """The designated-agent address as a mailto link. Same Cloudflare email_off comments as admin@."""
     return f'<!--email_off--><a href="mailto:{E(DMCA_AGENT_EMAIL)}">{E(DMCA_AGENT_EMAIL)}</a><!--/email_off-->'
 
+def dmca_phone_control():
+    """No-JS disclosure for the filed phone number. Works under CSP (no inline style or script)."""
+    return (
+        f'<details class="dmca-phone"><summary>{E(DMCA_PHONE_SUMMARY)}</summary>'
+        f'<span class="dmca-phone-number">{E(DMCA_PHONE)}</span></details>'
+    )
+
 def dmca_agent_block():
-    """The six filing lines, visible text byte-for-byte, with the email as a mailto link."""
+    """The filing block: five lines verbatim, phone number inside a details control, email as a mailto link.
+    A div, not a p, because details is not valid inside a paragraph."""
     rows = []
     for line in DMCA_AGENT_LINES:
         if line == f"Email: {DMCA_AGENT_EMAIL}":
             rows.append("Email: " + mailto_dmca_email())
+        elif line == f"Phone: {DMCA_PHONE}":
+            rows.append("Phone: " + dmca_phone_control())
         else:
             rows.append(E(line))
-    return "<p>" + "<br>\n".join(rows) + "</p>"
+    return '<div class="dmca-agent">' + "".join(f"<div>{row}</div>\n" for row in rows) + "</div>"
 # One sentence, on every page footer and on About and Contact.
 INDEPENDENT_NOTE = (
     "Stationery Drop Watch is an independent site. "
