@@ -119,5 +119,16 @@
   "from": "sold_out",
   "to": "in_stock",
   "ink_id": "diamine-inkvent-2026"
+ },
+ {
+  "at": "2026-12-01T14:23:38+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Fir & Fog",
+  "url": "https://www.gouletpens.com/products/diamine-fire-fog-50ml-bottled-ink",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
