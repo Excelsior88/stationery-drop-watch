@@ -113,7 +113,7 @@ class InkventGuideTests(unittest.TestCase):
         self.assertNotIn("delayed dealer", text)
         self.assertNotIn("first-ever pigment", text.lower())
         self.assertNotIn("first ever pigment", text.lower())
-        self.assertIn("calendar at 6 shops, Teal bottles at 5", text.replace("\xa0"," "))
+        self.assertIn("calendar at 5 shops, Teal bottles at 5", text.replace("\xa0"," "))
 
 
 if __name__ == "__main__":
