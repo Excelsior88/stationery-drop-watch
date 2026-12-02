@@ -46,13 +46,17 @@ class AuditPolishTests(unittest.TestCase):
         )
 
     def test_follow_page_centers_a_lone_last_card(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_site as site
         self.assertIn(
             ".follow-list>li:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc((100% - 16px) / 2)}",
             CSS,
         )
-        # Seven follow cards, so the last one is odd and should be centered on desktop.
-        n = FOLLOW.count('class="follow-card"')
-        self.assertEqual(n, 7)
+        # Card count comes from SOCIALS; an odd last card is centered on desktop.
+        n = site.build_follow()[1].count('class="follow-card"')
+        self.assertEqual(n, len(site.SOCIALS))
+        self.assertEqual(n % 2, 1)
 
     def test_homepage_sold_out_everywhere_stays_together(self):
         self.assertIn('class="nobr" href="/sold-out-everywhere/"', HOME)

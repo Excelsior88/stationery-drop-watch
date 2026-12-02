@@ -19,8 +19,8 @@ class NostrFollowTests(unittest.TestCase):
         self.assertIn(f'<p class="muted small"><!--email_off-->{HANDLE}<!--/email_off--></p>', doc)
         self.assertIn(f'<a class="btn" href="{NJUMP}" rel="noopener" target="_blank">Follow on Nostr</a>', doc)
         self.assertIn(f"{len(site.SOCIALS)} apps", doc)
-        self.assertEqual(len(site.SOCIALS), 8)
-        self.assertIn("Facebook, Reddit and Nostr for restock", doc)
+        self.assertEqual(len(site.SOCIALS), 9)
+        self.assertIn("Threads, TikTok, Bluesky, Pinterest, Facebook, Reddit and Nostr for restock", doc)
 
     def test_nostr_icon_is_the_cc0_ostrich_in_site_colors(self):
         doc = site.build_follow()[1]
