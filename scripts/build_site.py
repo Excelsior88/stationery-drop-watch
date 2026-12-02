@@ -4219,17 +4219,6 @@ def gift_price(key):
         return f'<span class="muted">{STATUS["unknown"]}</span>'
     return '<span class="muted">No price: not in stock or on preorder</span>'
 
-GIFT_SALE_ENDS = dt.date(2026, 12, 1)  # last day of the Etsy Cyber sale named in ETSY_PRICE[1]
-
-def gift_today():
-    return dt.datetime.now(ET).date()
-
-def etsy_sale_running():
-    """True while the Etsy sale named in ETSY_PRICE[1] is on (through GIFT_SALE_ENDS, US Eastern).
-    Every checker run rebuilds the site, so /shop and the gift guide drop the sale line on their own
-    with the first build after the last sale day (audit Nov 29, 2026: /shop had no end-date check)."""
-    return gift_today() <= GIFT_SALE_ENDS and "% off" in ETSY_PRICE[1]
-
 def etsy_item_price(item):
     """Regular price shown for an Etsy printable: the item's own price, or the shared ETSY_PRICE."""
     return item.get("price", ETSY_PRICE[0])
@@ -4238,32 +4227,19 @@ def gift_shared_price_listings():
     """Etsy printables that use the shared ETSY_PRICE, not a different regular price."""
     return [e for e in etsy_listings() if etsy_item_price(e) == ETSY_PRICE[0]]
 
-def gift_sale_note():
-    """The Etsy sale line used on every printables price-table row. Empty once the sale has ended
-    (each checker run rebuilds the page, so it comes off on Dec 2 by itself), when /shop drops the
-    sale line, or when a shared-price printable isn't on that sale."""
-    items = gift_shared_price_listings()
-    if not items or not etsy_sale_running():
-        return ""
-    if not all(e.get("sale_confirmed", True) for e in items):
-        return ""
-    return ETSY_PRICE[1]
-
 def gift_printable_rows():
     """Price-table rows for our Etsy printables, using each listing's data-source price.
     Shared-price printables share one 'Our printables' row. A printable at a different
-    regular price gets its own row. Both rows use the same sale line, which drops after Dec 1."""
+    regular price gets its own row."""
     items = etsy_listings()
     if not items:
         return []
     rows = []
-    sale = gift_sale_note()
-    sale_suffix = f", {E(sale)}" if sale else ""
     if gift_shared_price_listings():
         rows.append(
             '<tr><td><a href="shop/">Our printables</a></td>'
             '<td><span class="muted small">Instant download</span></td>'
-            f'<td><strong>{E(ETSY_PRICE[0])}</strong> each on Etsy{sale_suffix}</td></tr>'
+            f'<td><strong>{E(ETSY_PRICE[0])}</strong> each on Etsy</td></tr>'
         )
     seen = set()
     for e in items:
@@ -4278,7 +4254,7 @@ def gift_printable_rows():
         rows.append(
             f'<tr><td><a href="{E(href)}">{E(e["title"])}</a></td>'
             '<td><span class="muted small">Instant download</span></td>'
-            f'<td><strong>{E(price)}</strong> on Etsy{sale_suffix}</td></tr>'
+            f'<td><strong>{E(price)}</strong> on Etsy</td></tr>'
         )
     return rows
 
@@ -4890,10 +4866,9 @@ def build_guides_index():
                        body, ld=(crumbs_ld((fname, "Guides")), lst))
 
 # Soft Days listing confirmed by the owner on 2026-11-06.
-# Public permalink is the url below. The shopwide sale applies, so the card uses the
-# same price line as the other Etsy printables: regular $6.99 plus "25% off all listings, Cyber sale
-# Nov 23 to Dec 1". Do not print the intro amount (it would read as the lasting price),
-# the sale code, an AI-disclosure line, or fee records.
+# Public permalink is the url below. The card uses the same regular-price line as the
+# other Etsy printables ($6.99, labeled Regular price). Do not print a discount,
+# a sale code, an AI-disclosure line, or fee records.
 # Fit: an earlier card said the inserts were tested in a Hobonichi Weeks Mega. The
 # 2026-11-08 source for these files says the 85 x 175 mm trim was not physically tested.
 # That test claim is removed. Do not add a Traveler's notebook fit claim.
@@ -4916,7 +4891,7 @@ SHOP_ETSY = [
          details=["US Letter 8.5 x 11 in, no A4", "168 pages, Monday start, 53 weeks", "Reading Quest Log, Trophy Room, Coin Bank",
                   "Printable PDF. The paperback is a separate book on this page.",
                   "Personal-use edition on Etsy. The classroom-license editions are on Teachers Pay Teachers."]),
-    dict(id="soft-days", kind="insert", gated=True, sale_confirmed=True, price="$6.99",
+    dict(id="soft-days", kind="insert", gated=True, price="$6.99",
          title="Soft Days Narrow Planner Inserts",
          img="assets/shop/soft-days-narrow-inserts-900.webp", img_class="sheet", img_w=900, img_h=675,
          url="https://www.etsy.com/listing/4611293526/soft-days-narrow-planner-inserts",
@@ -4941,7 +4916,7 @@ SHOP_ETSY = [
                     "Monthly Reset", "Order Tracker", "Stationery Inventory", "Brain Dump", "Dot Grid", "Lined Notes"],
          templates_label="16 templates",
          inside="soft-days"),
-    dict(id="lines-grid", kind="insert", sale_confirmed=True, price="$6.99",
+    dict(id="lines-grid", kind="insert", price="$6.99",
          title="Lines for the Grid Page",
          img="assets/shop/lines-for-the-grid-page.webp", img_class="sheet", img_w=2000, img_h=2000,
          url="https://www.etsy.com/listing/4614089507/lines-for-the-grid-page-printable-tip-in",
@@ -4961,9 +4936,9 @@ SHOP_ETSY = [
                     "Weekly overlay", "Half lined", "Dot grid (5 mm)"],
          templates_label="13 layouts",
          inside="lines-grid"),
-    # Listed 2026-11-13. Same card as the other Etsy tip-ins: regular $6.99 and the shared
-    # launch-sale note. Do not print the sale price or the sale code.
-    dict(id="holiday-planner", kind="insert", sale_confirmed=True, price="$6.99",
+    # Listed 2026-11-13. Same card as the other Etsy tip-ins: regular $6.99.
+    # Do not print a discount or a sale code.
+    dict(id="holiday-planner", kind="insert", price="$6.99",
          title="The Holiday Planner Pages",
          img="assets/shop/holiday-planner-pages-600.webp", img_class="sheet", img_w=600, img_h=600,  # 2000px original kept beside it
          url="https://www.etsy.com/listing/4616108634/holiday-planner-printable-tip-ins-gift",
@@ -4984,9 +4959,9 @@ SHOP_ETSY = [
                     "Party & Menu Planner", "Baking & Meal Prep Timeline", "December Countdown & Bucket List"],
          templates_label="7 trackers & planners",
          inside="holiday-planner"),
-    # Listed 2026-11-18. Same card as the other Etsy tip-ins: regular price and the shared
-    # launch-sale note. Do not print the sale price or the sale code.
-    dict(id="happy-mail", kind="insert", sale_confirmed=True, price="$5.99",
+    # Listed 2026-11-18. Same card as the other Etsy tip-ins: regular price.
+    # Do not print a discount or a sale code.
+    dict(id="happy-mail", kind="insert", price="$5.99",
          title="Happy Mail & Washi Club",
          img="assets/shop/happy-mail-washi-club.webp", img_class="sheet", img_w=2000, img_h=2000,
          url="https://www.etsy.com/listing/4620269140/happy-mail-washi-club-printable-tip-ins",
@@ -5007,7 +4982,7 @@ SHOP_ETSY = [
          templates=["Washi Swatch Club", "Happy Mail Tracker", "Snapshot Memories", "Color Palette Lab"],
          templates_label="4 tip-ins",
          inside="happy-mail"),
-    dict(id="seasonal-dashboards", kind="insert", sale_confirmed=True, price="$6.99",
+    dict(id="seasonal-dashboards", kind="insert", price="$6.99",
          title="Seasonal Reset Dashboards & Slip Pocket",
          img="assets/shop/seasonal-reset-dashboards.webp", img_class="sheet", img_w=2000, img_h=2000,
          url="https://www.etsy.com/listing/4620269960/seasonal-reset-dashboard-printable",
@@ -5029,9 +5004,9 @@ SHOP_ETSY = [
          templates=["Spring", "Summer", "Autumn", "Winter", "Slip pocket"],
          templates_label="4 dashboards & slip pocket",
          inside="seasonal-dashboards"),
-    # Listed 2026-11-22. Same card as the other Etsy tip-ins: regular price and the shared
-    # sale note. Fit wording is from the listing description (FITS line).
-    dict(id="spin-lift-unfold", kind="insert", sale_confirmed=True, price="$7.99",
+    # Listed 2026-11-22. Same card as the other Etsy tip-ins: regular price.
+    # Fit wording is from the listing description (FITS line).
+    dict(id="spin-lift-unfold", kind="insert", price="$7.99",
          title="Spin, Lift & Unfold Interactive Tip-Ins",
          img="assets/shop/spin-lift-unfold.webp", img_class="sheet", img_w=1800, img_h=1350,
          url="https://www.etsy.com/listing/4623478927/interactive-planner-tip-ins-printable",
@@ -5053,7 +5028,7 @@ SHOP_ETSY = [
                     "Overheard & Ephemera", "Future-Self Accordion"],
          templates_label="5 interactive tip-ins",
          inside="spin-lift-unfold"),
-    dict(id="a5-cozy", kind="insert", sale_confirmed=True, price="$6.99",
+    dict(id="a5-cozy", kind="insert", price="$6.99",
          title="A5 Cozy Planner Inserts",
          img="assets/shop/a5-cozy-planner-inserts.webp", img_class="sheet", img_w=1800, img_h=1350,
          url="https://www.etsy.com/listing/4623487808/a5-planner-inserts-printable-cozy",
@@ -5163,7 +5138,8 @@ SHOP_ALSO = {
         "url": "https://www.amazon.com/dp/B0HQ5TLDK3",
     },
 }
-ETSY_PRICE = ("$6.99", "25% off all listings, Cyber sale Nov 23 to Dec 1")
+# Shared regular price for Etsy printables that don't set their own.
+ETSY_PRICE = ("$6.99",)
 # Interior previews, web-sized into assets/shop/inside/: our own Etsy listing images (etsy/printables/*/listing-images)
 # and, for the Amazon books, interior spreads Kiln exported from the print files (keyed by ASIN). (file stem, caption)
 def _inside_dim(inside, stem):
@@ -5644,10 +5620,11 @@ def guard_release(fname, doc):
         url = etsy_listing_url(item)
         if card.count(url) < 2 or "Etsy listing not published yet" in card or "not a live listing" in card:
             raise SystemExit(f"{fname}: published Soft Days card has the wrong listing state")
-        if item.get("sale_confirmed", True) and etsy_sale_running() and (ETSY_PRICE[1] not in card or "Regular price" in card):
-            raise SystemExit(f"{fname}: Soft Days must use the shared sale note, not a standalone intro price")
-        if not etsy_sale_running() and ETSY_PRICE[1] in card:
-            raise SystemExit(f"{fname}: Soft Days still shows the Etsy sale line after the sale ended")
+        price = item.get("price", ETSY_PRICE[0])
+        if f"<strong>{price}</strong>" not in card or "Regular price" not in card:
+            raise SystemExit(f"{fname}: Soft Days must show its regular price")
+        if "Cyber" in card or "% off" in card:
+            raise SystemExit(f"{fname}: Soft Days still shows an Etsy sale line")
     else:
         if "etsy.com" in card or "not a live listing" not in card or "Etsy listing not published yet" not in card:
             raise SystemExit(f"{fname}: preview Soft Days card is not gated")
@@ -5768,10 +5745,6 @@ def build_shop():
                   for a in SHOP_ORDER)
     def etsy_price_html(item):
         price = item.get("price", ETSY_PRICE[0])
-        url = etsy_listing_url(item)
-        if item.get("sale_confirmed", True) and url and etsy_sale_running():
-            note = item.get("sale_note", ETSY_PRICE[1])
-            return f'<p class="shop-price"><strong>{E(price)}</strong> <span class="muted small">{E(note)}</span></p>'
         return f'<p class="shop-price"><strong>{E(price)}</strong> <span class="muted small">Regular price</span></p>'
     def etsy_card(item):
         url = etsy_listing_url(item)
@@ -5782,7 +5755,7 @@ def build_shop():
             sub = item.get("sub_unpublished", sub)
             btn = "Etsy listing not published yet"
             note = ("Preview only, not a live listing. No public Etsy URL is set, so this card is left out of the public site. "
-                    "The price shown is the approved regular price, US$6.99. sale eligibility is not confirmed.")
+                    "The price shown is the approved regular price, US$6.99.")
         return card(item["img"], item["alt"], item["title"], sub, item["blurb"],
                     item.get("details", ["US Letter 8.5 x 11 in", "172 pages"]), url, btn, False, etsy_price_html(item),
                     item.get("inside"), img_class=item.get("img_class", ""),

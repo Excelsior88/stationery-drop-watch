@@ -1,18 +1,16 @@
 """Fixes from the Nov 29, 2026 site audit (owner yes t2180u).
 
-- /shop drops the Etsy sale line after GIFT_SALE_ENDS (US Eastern), like the gift guide.
+- /shop shows each Etsy card's regular price, with no discount line.
 - The Print Drop card says "custom planner pages".
 - The two dead Blesket Leuchtturm links are gone; Blesket stays link-only with its other links.
 - The Teachers Pay Teachers ItemList has no Product items (the page shows no prices).
 - The /for-shops User-Agent keeps its email literal (Cloudflare email obfuscation off).
 - No site/CNAME; TpT images and the favicon get the one-day cache.
 """
-import datetime as dt
 import json
 import re
 import unittest
 from pathlib import Path
-from unittest import mock
 
 import scripts.build_site as site
 
@@ -23,48 +21,28 @@ DEAD_BLESKET = (
 )
 
 
-def shop_on(day):
-    with mock.patch.object(site, "gift_today", lambda: day):
-        fname, doc = site.build_shop()
-        site.guard_release(fname + "index.html", doc)
-        return doc
+def shop_doc():
+    fname, doc = site.build_shop()
+    site.guard_release(fname + "index.html", doc)
+    return doc
 
 
-class ShopSaleLineEnds(unittest.TestCase):
-    def test_shown_through_the_last_sale_day(self):
-        for day in (dt.date(2026, 11, 29), site.GIFT_SALE_ENDS):
-            doc = shop_on(day)
-            self.assertIn(site.ETSY_PRICE[1], doc, day)
-
-    def test_gone_the_day_after(self):
-        for day in (site.GIFT_SALE_ENDS + dt.timedelta(days=1), dt.date(2027, 1, 15)):
-            doc = shop_on(day)
-            self.assertNotIn(site.ETSY_PRICE[1], doc, day)
-            self.assertNotIn("Cyber sale", doc, day)
-            self.assertNotIn("% off", doc, day)
-            # every published Etsy card still shows its own regular price
-            for item in site.etsy_listings():
-                if site.etsy_listing_url(item):
-                    self.assertIn(f"<strong>{item.get('price', site.ETSY_PRICE[0])}</strong> "
-                                  f'<span class="muted small">Regular price</span>', doc)
-
-    def test_shop_and_gift_guide_use_the_same_window(self):
-        for day, running in ((site.GIFT_SALE_ENDS, True), (site.GIFT_SALE_ENDS + dt.timedelta(days=1), False)):
-            with mock.patch.object(site, "gift_today", lambda: day):
-                self.assertEqual(site.etsy_sale_running(), running)
-                self.assertEqual(bool(site.gift_sale_note()), running)
-
-    def test_the_date_is_us_eastern(self):
-        # 03:30 UTC on Dec 2 is still Dec 1 in New York: the line stays until Eastern midnight.
-        late = dt.datetime(2026, 12, 2, 3, 30, tzinfo=dt.timezone.utc)
-        self.assertEqual(late.astimezone(site.ET).date(), site.GIFT_SALE_ENDS)
+class ShopPriceLine(unittest.TestCase):
+    def test_etsy_cards_show_regular_price(self):
+        doc = shop_doc()
+        self.assertNotIn("Cyber", doc)
+        self.assertNotIn("% off", doc)
+        for item in site.etsy_listings():
+            if site.etsy_listing_url(item):
+                self.assertIn(f"<strong>{item.get('price', site.ETSY_PRICE[0])}</strong> "
+                              f'<span class="muted small">Regular price</span>', doc)
 
 
 class PrintDropWording(unittest.TestCase):
     def test_card_says_custom_planner_pages(self):
         self.assertIn("custom planner pages", site.PRINT_DROP_COPY["body"])
         home = site.build_index()
-        shop = shop_on(dt.date(2026, 11, 29))
+        shop = shop_doc()
         for doc in (home, shop):
             self.assertIn("A little studio for custom planner pages you make yourself and print at home.", doc)
 
