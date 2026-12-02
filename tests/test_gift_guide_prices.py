@@ -2,10 +2,9 @@
 
 The checker records a Shopify listing's price only when the shop sells in USD (its /meta.json says so).
 The guide shows the lowest recorded price among shops that had the pick in stock or on preorder, and
-says so plainly when there is no price. The Etsy sale line follows ETSY_PRICE and ends after Dec 1.
+says so plainly when there is no price. Etsy printables show their regular price.
 """
 import copy
-import datetime as dt
 import html
 import re
 import unittest
@@ -132,50 +131,35 @@ def price_rows(doc):
     return [text(r) for r in table.split("<tr>")[1:]]
 
 
-class EtsySaleLine(unittest.TestCase):
-    def html(self, day, etsy_price=None, listings=None):
-        with mock.patch.object(site, "gift_today", lambda: day), \
-             mock.patch.object(site, "ETSY_PRICE", etsy_price or site.ETSY_PRICE):
-            if listings is not None:
-                with mock.patch.object(site, "etsy_listings", lambda: listings):
-                    return site.build_gift_guide()[1]
-            return site.build_gift_guide()[1]
+class EtsyPrintableRows(unittest.TestCase):
+    def html(self, listings=None):
+        if listings is not None:
+            with mock.patch.object(site, "etsy_listings", lambda: listings):
+                return site.build_gift_guide()[1]
+        return site.build_gift_guide()[1]
 
-    def doc(self, day, etsy_price=None, listings=None):
-        return text(self.html(day, etsy_price, listings))
-
-    def test_shown_through_dec_1_and_gone_on_dec_2(self):
+    def test_rows_show_regular_prices_without_a_discount_line(self):
         happy = next(e for e in site.etsy_listings() if e.get("id") == "happy-mail")
         shared = f"{site.ETSY_PRICE[0]} each on Etsy"
         other = f"{happy['price']} on Etsy"
-        for day in (dt.date(2026, 11, 20), dt.date(2026, 12, 1)):
-            rows = price_rows(self.html(day))
-            printable = next(r for r in rows if "Our printables" in r)
-            happy_row = next(r for r in rows if happy["title"] in r)
-            self.assertIn(f"{shared}, {site.ETSY_PRICE[1]}", printable)
-            self.assertIn(f"{other}, {site.ETSY_PRICE[1]}", happy_row)
-        dec_html = self.html(dt.date(2026, 12, 2))
-        dec_rows = price_rows(dec_html)
-        printable = next(r for r in dec_rows if "Our printables" in r)
-        happy_row = next(r for r in dec_rows if happy["title"] in r)
+        doc = self.html()
+        rows = price_rows(doc)
+        printable = next(r for r in rows if "Our printables" in r)
+        happy_row = next(r for r in rows if happy["title"] in r)
         self.assertIn(shared, printable)
         self.assertIn(other, happy_row)
         self.assertNotIn("% off", printable)
         self.assertNotIn("% off", happy_row)
-        self.assertNotIn("% off", text(dec_html))
+        self.assertNotIn("% off", text(doc))
+        self.assertNotIn("Cyber", text(doc))
 
-    def test_mixed_price_rows_share_the_sale_line(self):
-        """Happy Mail is $5.99 in shop data; both printable rows get the same sale wording, then drop it."""
+    def test_mixed_price_rows_keep_their_own_prices(self):
+        """Happy Mail is $5.99 in shop data, so it gets its own row beside the shared $6.99 row."""
         happy = next(e for e in site.etsy_listings() if e.get("id") == "happy-mail")
         self.assertEqual(site.etsy_item_price(happy), "$5.99")
-        rows = price_rows(self.html(dt.date(2026, 12, 1)))
+        rows = price_rows(self.html())
         shared = next(r for r in rows if "Our printables" in r)
         other = next(r for r in rows if happy["title"] in r)
-        self.assertIn(f"{site.ETSY_PRICE[0]} each on Etsy, {site.ETSY_PRICE[1]}", shared)
-        self.assertIn(f"{happy['price']} on Etsy, {site.ETSY_PRICE[1]}", other)
-        dec_rows = price_rows(self.html(dt.date(2026, 12, 2)))
-        shared = next(r for r in dec_rows if "Our printables" in r)
-        other = next(r for r in dec_rows if happy["title"] in r)
         self.assertIn(f"{site.ETSY_PRICE[0]} each on Etsy", shared)
         self.assertIn(f"{happy['price']} on Etsy", other)
         self.assertNotIn("% off", shared)
@@ -185,17 +169,13 @@ class EtsySaleLine(unittest.TestCase):
         items = [dict(e) for e in site.etsy_listings()]
         happy = next(e for e in items if e.get("id") == "happy-mail")
         happy["price"] = "$4.50"
-        rows = price_rows(self.html(dt.date(2026, 12, 1), listings=items))
+        rows = price_rows(self.html(listings=items))
         other = next(r for r in rows if happy["title"] in r)
-        self.assertIn(f"$4.50 on Etsy, {site.ETSY_PRICE[1]}", other)
         shared = next(r for r in rows if "Our printables" in r)
-        self.assertIn(f"{site.ETSY_PRICE[0]} each on Etsy, {site.ETSY_PRICE[1]}", shared)
-        dec = next(r for r in price_rows(self.html(dt.date(2026, 12, 2), listings=items)) if happy["title"] in r)
-        self.assertIn("$4.50 on Etsy", dec)
-        self.assertNotIn("% off", dec)
-
-    def test_follows_the_shop_sale_line(self):
-        self.assertNotIn("% off", self.doc(dt.date(2026, 11, 20), ("$6.99", "Regular price")))
+        self.assertIn("$4.50 on Etsy", other)
+        self.assertIn(f"{site.ETSY_PRICE[0]} each on Etsy", shared)
+        self.assertNotIn("% off", other)
+        self.assertNotIn("% off", shared)
 
 
 if __name__ == "__main__":

@@ -10,9 +10,8 @@ import unittest
 import scripts.build_site as site
 
 
-BANNED = ("$6.99", "20% off", "Oct 31", "Nov 30", "GSM", "fountain", "lay-flat",
+BANNED = ("$6.99", "20% off", "% off", "Cyber", "Oct 31", "Nov 30", "GSM", "fountain", "lay-flat",
           "lay flat", "layflat", "Traveler", "Traveller")
-SALE_NOTE = site.ETSY_PRICE[1]
 
 
 def card(doc, item_id):
@@ -74,7 +73,6 @@ class MadeByUsCardTests(unittest.TestCase):
         assert_plain_etsy(self, html, self.lines["url"])
         for banned in BANNED:
             self.assertNotIn(banned, html)
-        self.assertNotIn(SALE_NOTE, html)
 
     def test_holiday_card_sits_below_stock_with_shop_facts(self):
         html = after_stock(self, self.hobo_doc, "holiday-planner")
@@ -91,7 +89,6 @@ class MadeByUsCardTests(unittest.TestCase):
         assert_plain_etsy(self, html, self.holiday["url"])
         for banned in BANNED:
             self.assertNotIn(banned, html)
-        self.assertNotIn(SALE_NOTE, html)
         # These pages are for A6, A5, and Weeks sizes we already make. No other formats.
         self.assertNotIn("8.5", html)
         self.assertNotIn("Letter", html)

@@ -3,11 +3,9 @@
 The four existing Amazon previews and the two adult PDF previews stay on their
 old jpg paths. Cover files are thumbs. Soft Days interiors are the three inserts.
 """
-import datetime as dt
 import hashlib
 import unittest
 from pathlib import Path
-from unittest import mock
 
 import scripts.build_site as site
 
@@ -24,12 +22,9 @@ def card(doc, title):
 class ShopSeeInsideTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        # A day inside the Etsy sale, so the sale-line checks below don't depend on the run date.
-        # tests/test_audit_fixes_nov29.py covers the line coming off after GIFT_SALE_ENDS.
-        with mock.patch.object(site, "gift_today", lambda: dt.date(2026, 11, 29)):
-            cls.shop_name, cls.shop = site.build_shop()
-            site.guard_release("shop/index.html", cls.shop)
-            cls.home = site.build_index()
+        cls.shop_name, cls.shop = site.build_shop()
+        site.guard_release("shop/index.html", cls.shop)
+        cls.home = site.build_index()
 
     def test_preview_bytes_match_the_audit_prefix(self):
         # Prefixes are enough to catch a swapped or recompressed file. The full
@@ -281,12 +276,12 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertIn("Level Up! My 2027 Planner", self.shop)
         self.assertIn("Paperback", card(self.shop, "Level Up! My 2027 Planner"))
         self.assertIn("Front cover of the Level Up! 2027 printable planner", self.shop)
-        self.assertIn("25% off all listings, Cyber sale Nov 23 to Dec 1", card(self.shop, "Level Up! My 2027 Kids Planner"))
+        self.assertIn("Regular price", card(self.shop, "Level Up! My 2027 Kids Planner"))
         self.assertEqual(site.shop_lastmod(), "2026-11-26")
         grid = card(self.shop, "Lines for the Grid Page")
         self.assertIn("https://www.etsy.com/listing/4614089507/lines-for-the-grid-page-printable-tip-in", grid)
         self.assertIn("$6.99", grid)
-        self.assertIn("25% off all listings, Cyber sale Nov 23 to Dec 1", grid)
+        self.assertIn("Regular price", grid)
         self.assertIn("not affiliated", grid.lower())
         self.assertIn("dot grid (5 mm)", grid.lower())
         self.assertIn("lines-grid-layouts.webp", grid)
@@ -315,7 +310,7 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertIn("holiday-planner-pages-600.webp", holiday.split("<details", 1)[0])
         self.assertNotIn("holiday-planner-layouts.webp", holiday.split("<details", 1)[0])
         self.assertIn("$6.99", holiday)
-        self.assertIn("25% off all listings, Cyber sale Nov 23 to Dec 1", holiday)
+        self.assertIn("Regular price", holiday)
         self.assertNotIn("launch20", holiday.lower())
         self.assertNotIn("$5.59", holiday)
         self.assertIn("View on Etsy", holiday)
@@ -367,7 +362,7 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertNotIn("happy-mail-washi-club-included.webp", happy.split("<details", 1)[0])
         self.assertIn("$5.99", happy)
         self.assertNotIn("$4.79", happy)
-        self.assertIn("25% off all listings, Cyber sale Nov 23 to Dec 1", happy)
+        self.assertIn("Regular price", happy)
         self.assertNotIn("launch20", happy.lower())
         self.assertIn("View on Etsy", happy)
         self.assertIn('class="inside-grid samples inserts"', happy)
@@ -403,7 +398,7 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertNotIn("seasonal-reset-dashboards-included.webp", seasonal.split("<details", 1)[0])
         self.assertIn("$6.99", seasonal)
         self.assertNotIn("$5.59", seasonal)
-        self.assertIn("25% off all listings, Cyber sale Nov 23 to Dec 1", seasonal)
+        self.assertIn("Regular price", seasonal)
         self.assertNotIn("launch20", seasonal.lower())
         self.assertIn("View on Etsy", seasonal)
         self.assertIn('class="inside-grid samples inserts"', seasonal)
@@ -482,7 +477,8 @@ class ShopSeeInsideTests(unittest.TestCase):
         for title in etsy_titles:
             html = card(etsy_section, title)
             visible = assert_collapsed_details(html, etsy_section, title, "instant download from Etsy", "View on Etsy")
-            self.assertIn("25% off all listings, Cyber sale Nov 23 to Dec 1", visible)
+            self.assertIn("Regular price", visible)
+            self.assertNotIn("% off", visible)
         for title in amazon_titles:
             html = card(amazon_section, title)
             visible = assert_collapsed_details(html, amazon_section, title, "on Amazon", "View on Amazon")
