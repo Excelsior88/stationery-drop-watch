@@ -22,6 +22,7 @@ POSTED = (
     "Blesket Canada",
     "Kinokuniya USA",
     "Minimaru",
+    "The Paper Mouse",
 )
 SOURCES = (
     "https://www.gouletpens.com/policies/shipping-policy",
@@ -33,6 +34,7 @@ SOURCES = (
     "https://blesket.com/pages/stationery-store-near-toronto",
     "https://usa.kinokuniya.com/",
     "https://minimaru.com/pages/sending-gifts-for-christmas",
+    "https://www.thepapermouse.com/policies/shipping-policy",
     "https://www.usps.com/holiday/holiday-shipping-dates.htm",
     "https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm",
     "https://assets.ups.com/adobe/assets/urn:aaid:aem:e8548535-8096-4fa9-9cef-2b81aef7c26c/original/as/year-end-holiday-schedule-us-en.pdf",
@@ -123,15 +125,17 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         self.assertIn("Kinokuniya USA's last day to order for Christmas delivery is Thursday, Dec 3.", text)
         self.assertNotIn("copy-of-holiday-2025-shipping-deadlines", html)
         self.assertIn("https://laywines.com/pages/holiday-2026-hours-and-shipping-deadlines", html)
-        self.assertIn("This newsroom URL returned HTTP 404", html)
+        self.assertIn("loaded again with the same dates on Dec 3", html)
+        self.assertIn("Order by Wednesday, December 16 with Standard Shipping; Thursday, December 17 with USPS Priority Mail", text)  # The Paper Mouse, added Dec 3 morning refresh
+        self.assertIn("Order by 2 pm on Thursday, December 24", text)
 
     def test_not_posted_lists_the_other_tracked_shops(self):
         html = doc()
         text = visible(html)
         posted_ids = set(site.XMAS_POSTED_IDS)
         names = site.tracked_shop_names()
-        self.assertEqual(len(posted_ids), 9)
-        self.assertEqual(len(names) - 9, 25)
+        self.assertEqual(len(posted_ids), 10)
+        self.assertEqual(len(names) - 10, 24)
         for sid, name in names.items():
             if sid in posted_ids:
                 continue
@@ -218,14 +222,14 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         html = doc()
         self.assertIn(
             '<p class="eyebrow">Guide · Christmas delivery 2026 · checked '
-            '<time class="time-instant" datetime="2026-12-02T22:18:00-05:00">Dec 2, 10:18 PM ET</time>'
-            ', 9 shops have posted a cutoff</p>',
+            '<time class="time-instant" datetime="2026-12-03T07:15:00-05:00">Dec 3, 7:15 AM ET</time>'
+            ', 10 shops have posted a cutoff</p>',
             html,
         )
         self.assertNotIn("&lt;time", html)
         lede = re.search(r'<p class="lede">(.*?)</p>', html, re.S).group(1)
         # Plain text (no time tag): local-time.js would otherwise rewrite a time tag and repeat the date.
-        self.assertIn("around 10:18 PM ET", lede)
+        self.assertIn("around 7:15 AM ET", lede)
         self.assertNotIn("<time", lede)
         self.assertNotIn("at Dec 1", lede)
 
