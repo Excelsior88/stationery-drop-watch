@@ -725,6 +725,7 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
   <p class="foot-brand"><img class="foot-mark" src="assets/brand/sdw-mark-footer.png" alt="" width="74" height="34" loading="lazy" decoding="async"><strong>Stationery Drop Watch</strong> checks {N_STORES} shops {CHECK_FREQ}.</p>
   <p class="muted foot-legal">&copy; {dt.datetime.now(ET).year} Stationery Drop Watch LLC. All rights reserved.</p>
   <nav class="foot-nav" aria-label="Footer">{foot_nav}</nav>
+  {bookish_footer()}
   <p class="muted">Statuses come straight from each store's public product data at the time shown. Always confirm on the store's page before you plan around it.</p>
   <p class="muted">{independent_note()}</p>
   <p class="foot-badge"><a href="https://www.saashub.com/stationery-drop-watch?utm_source=badge&utm_campaign=badge&utm_content=stationery-drop-watch&badge_variant=color&badge_kind=approved" target="_blank" rel="noopener"><img class="badge-saashub" src="/assets/badges/saashub_v2_150x50.png" srcset="/assets/badges/saashub_v2_150x50.png 1x, /assets/badges/saashub_v2_300x100.png 2x" alt="Stationery Drop Watch on SaaSHub" width="150" height="63" loading="lazy"></a> <a href="/privacy/"><picture><source type="image/webp" srcset="/assets/badges/zero-cookies-badge_v1_300x126.webp 1x, /assets/badges/zero-cookies-badge_v1_600x252.webp 2x"><img class="badge-zero-cookies" src="/assets/badges/zero-cookies-badge_v1_300x126.png" srcset="/assets/badges/zero-cookies-badge_v1_300x126.png 1x, /assets/badges/zero-cookies-badge_v1_600x252.png 2x" alt="Zero cookies: this site sets no cookies" width="150" height="63" loading="lazy"></picture></a> <picture><source type="image/webp" srcset="/assets/badges/made-in-hamtramck_v2_300x100.webp 300w, /assets/badges/made-in-hamtramck_v2_900x300.webp 900w" sizes="150px"><img class="badge-hamtramck" src="/assets/badges/made-in-hamtramck_v2_300x100.png" srcset="/assets/badges/made-in-hamtramck_v2_300x100.png 300w, /assets/badges/made-in-hamtramck_v2_900x300.png 900w" sizes="150px" alt="Made in Hamtramck, MI" width="150" height="63" loading="lazy"></picture></p>
@@ -5447,6 +5448,8 @@ def shop_cta_line():
     return "2027 planners and journals we make, printed on Amazon and printable on Etsy"
 
 def shop_lastmod():
+    if BOOKISH_URL:
+        return BOOKISH_LASTMOD  # Dec 2: Bookish Sticker Co family banner on /shop and in the footer
     if PRINT_DROP_URL:
         return PRINT_DROP_LASTMOD  # Nov 26: The Print Drop card
     if any(e.get("id") in {"spin-lift-unfold", "a5-cozy"} and etsy_listing_url(e) for e in SHOP_ETSY):
@@ -5514,6 +5517,49 @@ def print_drop_compact():
   </a>
   <p class="print-drop-line"><span class="eyebrow">Made by us</span> <strong>The Print Drop</strong>: a free beta tool for making custom planner pages you print at home. <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">{E(c['strip_link'])}</a></p>
 </aside>"""
+
+# The Bookish Sticker Co: the founder's partner's sticker and printable shop.
+# Every phrase in the body and tagline comes from https://bookishstickerco.com/,
+# fetched Dec 2, 2026. The family/partner disclosure is required so this is not
+# read as a paid or neutral recommendation. Never use the partner's personal name.
+BOOKISH_URL = "https://bookishstickerco.com/?utm_source=stationerydropwatch&utm_medium=referral&utm_campaign=crosslink"
+BOOKISH_ICON = "/assets/shop/bookish-sticker-co-logo.webp"
+BOOKISH_LASTMOD = "2026-12-02"
+BOOKISH_COPY = {
+    "eyebrow": "From our family",
+    "title": "The Bookish Sticker Co",
+    "body": ("Bookish stickers and printable reading trackers. "
+             "Your favorite stories, stuck with you."),
+    "note": "Run by the founder's partner. Not a Stationery Drop Watch shop, and not a paid recommendation.",
+    "button": "Visit The Bookish Sticker Co",
+    "thumb_alt": "The Bookish Sticker Co lavender and silver open-book logo",
+}
+
+
+def bookish_card():
+    """A /shop banner pointing visitors to The Bookish Sticker Co. One referral link, no affiliate params."""
+    c = BOOKISH_COPY
+    return f"""<aside class="card bookish-card" id="bookish-sticker-co" aria-labelledby="bookish-h">
+  <a class="bookish-thumb" href="{E(BOOKISH_URL)}" rel="noopener" target="_blank" tabindex="-1" aria-hidden="true">
+    <img src="{BOOKISH_ICON}" alt="{E(c['thumb_alt'])}" width="120" height="120" loading="lazy" decoding="async">
+  </a>
+  <div class="bookish-body">
+    <p class="eyebrow">{E(c['eyebrow'])}</p>
+    <h2 id="bookish-h">{E(c['title'])}</h2>
+    <p>{E(c['body'])}</p>
+    <p class="muted small">{E(c['note'])}</p>
+    <a class="btn" href="{E(BOOKISH_URL)}" rel="noopener" target="_blank">{E(c['button'])}</a>
+  </div>
+</aside>"""
+
+
+def bookish_footer():
+    """One footer line on every shared-footer page. Uses 'From our family' as the
+    disclosure so Contact can keep its existing rule of not using the word partner."""
+    c = BOOKISH_COPY
+    return (f'<p class="muted foot-family">{E(c["eyebrow"])}: '
+            f'<a href="{E(BOOKISH_URL)}" rel="noopener" target="_blank">{E(c["title"])}</a>. '
+            f"{E('Not a paid recommendation.')}</p>")
 
 HOLIDAY_CARD_ENDS = dt.date(2026, 12, 31)  # last day the Hobonichi tracker shows The Holiday Planner Pages
 
@@ -5793,6 +5839,7 @@ def build_shop():
 {print_drop_card()}
 <h2>Printed planners and journals on Amazon</h2>
 <ul class="shop-list">{amz}</ul>
+{bookish_card()}
 <h2>Printable PDFs on Etsy</h2>
 {etsy_intro}<ul class="shop-list">{etsy}</ul>
 <h2 id="classroom-printables">Classroom printables on Teachers Pay Teachers</h2>

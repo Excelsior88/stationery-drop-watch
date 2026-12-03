@@ -598,6 +598,9 @@ table.stock.compare thead th{vertical-align:top}
 .foot-nav a{color:var(--accent-2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .foot-nav a:hover{color:var(--ink);text-decoration-thickness:2px}
 .foot-nav a:focus-visible{color:var(--ink);text-decoration-thickness:2px;outline:2px solid var(--ink);outline-offset:2px;border-radius:2px}
+.foot-family a{color:var(--accent-2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-family:var(--sans)}
+.foot-family a:hover{color:var(--ink);text-decoration-thickness:2px}
+.foot-family a:focus-visible{color:var(--ink);text-decoration-thickness:2px;outline:2px solid var(--ink);outline-offset:2px;border-radius:2px}
 .foot-follow{margin:0}
 .foot-badge{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .foot-badge a{display:inline-block;line-height:0;max-width:100%}
@@ -649,6 +652,20 @@ table.stock.compare thead th{vertical-align:top}
   .print-drop-card .print-drop-thumb{margin:0 auto}
   .print-drop-card .print-drop-thumb img{width:96px;height:96px;border-radius:21px}
   .print-drop-card .btn{display:block;text-align:center}
+}
+/* Bookish Sticker Co family banner on /shop, between the Amazon and Etsy listings. Same layout as The Print Drop card. */
+.bookish-card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center;margin:28px 0 8px}
+.bookish-card .bookish-thumb{display:block;line-height:0;max-width:100%}
+.bookish-card .bookish-thumb img{width:120px;height:120px;display:block;border-radius:50%;background:#fff}
+.bookish-card .bookish-body{min-width:0}
+.bookish-card h2{font-size:1.45rem;margin:0 0 .3em}
+.bookish-card .bookish-body p{margin:.25em 0 .55em}
+.bookish-card .btn{margin-top:.15em}
+@media(max-width:600px){
+  .bookish-card{grid-template-columns:1fr;gap:12px;padding:16px 18px;margin:24px 0 4px}
+  .bookish-card .bookish-thumb{margin:0 auto}
+  .bookish-card .bookish-thumb img{width:96px;height:96px}
+  .bookish-card .btn{display:block;text-align:center}
 }
 /* Gift guide: the note in the traveler section about why Traveler's Company and MIDORI aren't in it */
 .gift-note{margin:0 0 16px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px}
