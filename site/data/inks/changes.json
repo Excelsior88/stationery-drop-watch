@@ -152,5 +152,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-03T20:54:19+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Sailor x Pentel 2026 Advent Calendar, Keep the Sparkle",
+  "url": "https://www.dromgooles.com/products/sailor-2026-advent-calendar-set-keep-the-sparkle-limited-edition",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "sailor-advent-2026"
  }
 ]
