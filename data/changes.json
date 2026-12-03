@@ -3571,5 +3571,14 @@
   "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871985012897",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-03T18:21:52+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://goldspot.com/products/rhodia-goalbook-a5-size-dot-grid-raspberry-cover-journal",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
