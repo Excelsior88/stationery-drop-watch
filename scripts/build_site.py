@@ -5483,7 +5483,7 @@ def shop_lastmod():
 # Every phrase below comes from https://theprintdrop.com/ or its beta studio,
 # read Nov 26, 2026. No prices, Pro features or monthly-drop promises.
 PRINT_DROP_URL = "https://theprintdrop.com/"
-PRINT_DROP_ICON = "/assets/brand/the-print-drop-icon.svg"
+PRINT_DROP_ICON = "/assets/brand/the-print-drop-icon.svg?v=pip160"
 PRINT_DROP_LASTMOD = "2026-11-26"
 PRINT_DROP_COPY = {
     "eyebrow": "New from us · Free beta",
