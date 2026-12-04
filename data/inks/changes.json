@@ -174,5 +174,16 @@
   "from": "sold_out",
   "to": "in_stock",
   "ink_id": "diamine-inkvent-2026"
+ },
+ {
+  "at": "2026-12-04T17:24:21+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Athol Violet",
+  "url": "https://www.dromgooles.com/products/diamine-athol-violet-75ml-bottled-ink-160th-anniversary",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "diamine-160th-anniversary"
  }
 ]
