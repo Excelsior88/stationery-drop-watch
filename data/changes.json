@@ -3715,5 +3715,32 @@
   "url": "https://www.atlasstationers.com/products/hobonichi-techo-weeks-colors-canaria-yellow",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-04T18:49:34+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "A6 cover · Glow: Chianti",
+  "url": "https://www.penboutique.com/products/hobonichi-japanese-2027-book-cover-tragen-bitter-plaid-a6-1",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-04T18:51:39+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://goldspot.com/products/rhodia-goalbook-dot-grid-notebook-in-peacock-5-75-x-8-25",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-04T18:51:50+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://goldspot.com/products/rhodia-goalbook-a5-size-dot-grid-sapphire-blue-cover-journal",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
