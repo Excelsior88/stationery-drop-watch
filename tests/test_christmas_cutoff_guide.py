@@ -23,6 +23,7 @@ POSTED = (
     "Kinokuniya USA",
     "Minimaru",
     "The Paper Mouse",
+    "Milligram",
 )
 SOURCES = (
     "https://www.gouletpens.com/policies/shipping-policy",
@@ -35,6 +36,7 @@ SOURCES = (
     "https://usa.kinokuniya.com/",
     "https://minimaru.com/pages/sending-gifts-for-christmas",
     "https://www.thepapermouse.com/policies/shipping-policy",
+    "https://milligram.com/pages/shipping",
     "https://www.usps.com/holiday/holiday-shipping-dates.htm",
     "https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm",
     "https://assets.ups.com/adobe/assets/urn:aaid:aem:e8548535-8096-4fa9-9cef-2b81aef7c26c/original/as/year-end-holiday-schedule-us-en.pdf",
@@ -122,7 +124,10 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         self.assertIn("Christmas delivery is not guaranteed", text)
         self.assertIn("November 30, 2026", text)  # Laywine's Standard to Canada territories
         self.assertIn("has passed", text.lower())  # Laywine's territories Nov 30, and Minimaru NZ Parcel Post Dec 2
-        self.assertIn("Kinokuniya USA's last day to order for Christmas delivery is Thursday, Dec 3.", text)
+        self.assertIn("Kinokuniya USA's last day to order for Christmas delivery, Thursday, Dec 3, has passed.", text)
+        self.assertIn("The order-by date, Thursday, December 3, has passed.", text)  # Kinokuniya USA row, Dec 4 morning refresh
+        self.assertIn("Order by Tuesday, December 15 with Standard Shipping, or Friday, December 18 with Express Shipping, to VIC, NSW, QLD and SA", text)  # Milligram, added Dec 4
+        self.assertIn("Order by Monday, December 14 with Express Shipping", text)
         self.assertNotIn("copy-of-holiday-2025-shipping-deadlines", html)
         self.assertIn("https://laywines.com/pages/holiday-2026-hours-and-shipping-deadlines", html)
         self.assertIn("loaded again with the same dates on Dec 3", html)
@@ -134,8 +139,8 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         text = visible(html)
         posted_ids = set(site.XMAS_POSTED_IDS)
         names = site.tracked_shop_names()
-        self.assertEqual(len(posted_ids), 10)
-        self.assertEqual(len(names) - 10, 24)
+        self.assertEqual(len(posted_ids), 11)
+        self.assertEqual(len(names) - 11, 23)
         for sid, name in names.items():
             if sid in posted_ids:
                 continue
@@ -222,14 +227,14 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         html = doc()
         self.assertIn(
             '<p class="eyebrow">Guide · Christmas delivery 2026 · checked '
-            '<time class="time-instant" datetime="2026-12-03T07:15:00-05:00">Dec 3, 7:15 AM ET</time>'
-            ', 10 shops have posted a cutoff</p>',
+            '<time class="time-instant" datetime="2026-12-04T07:17:00-05:00">Dec 4, 7:17 AM ET</time>'
+            ', 11 shops have posted a cutoff</p>',
             html,
         )
         self.assertNotIn("&lt;time", html)
         lede = re.search(r'<p class="lede">(.*?)</p>', html, re.S).group(1)
         # Plain text (no time tag): local-time.js would otherwise rewrite a time tag and repeat the date.
-        self.assertIn("around 7:15 AM ET", lede)
+        self.assertIn("around 7:17 AM ET", lede)
         self.assertNotIn("<time", lede)
         self.assertNotIn("at Dec 1", lede)
 
@@ -239,7 +244,10 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         # Lead with the date; same wording for missing method / international cutoff.
         for sid in site.XMAS_POSTED_IDS:
             cell = re.search(rf'data-store="{sid}"[^>]*>.*?<td>.*?</td><td>(.*?)</td>', article, re.S).group(1)
-            self.assertTrue(re.search(r"Order by |Order ASAP", cell), sid)
+            # A shop whose only cutoff has passed (Kinokuniya USA from Dec 4) leads with the passed date instead.
+            self.assertTrue(re.search(r"Order by |Order ASAP|, has passed\.", cell), sid)
+            if sid == "kinousa":
+                self.assertTrue(cell.startswith("The order-by date, Thursday, December 3, has passed."), cell)
             if sid in ("yoseka", "mlovewell", "lovenotebooks", "baum", "blesket", "kinousa"):
                 if "Shipping method is not stated" not in cell and sid != "lovenotebooks":
                     # Lovenotebooks names standard/priority/express, so it should not use the missing-method line.
