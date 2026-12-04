@@ -3715,5 +3715,23 @@
   "url": "https://goldspot.com/products/rhodia-goalbook-a5-size-dot-grid-sapphire-blue-cover-journal",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-04T23:49:55+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "A5 cover · Akiko Miyakoshi: An Airport at Night",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-a5-cover-akiko-miyakoshi-an-airport-at-night",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-04T23:50:37+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Colors: Pink Sapphire",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-colors-pink-sapphire",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
