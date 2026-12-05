@@ -168,6 +168,7 @@ button:hover,.btn:hover{background:var(--accent-2);color:#fff}
 .signup-strip .strip-note{margin:6px 0 0;font-size:.8rem;color:var(--ink-2)}
 .signup-strip .strip-agree{margin:8px 0 0;font:400 .8rem/1.45 var(--sans);color:var(--ink-2);overflow-wrap:break-word}
 .signup-strip-bottom{margin:28px 0 8px}
+.tip-line{font-size:1rem;line-height:1.5}
 @media (max-width:420px){.signup-strip button{flex:1 1 100%}}
 
 
