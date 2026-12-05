@@ -218,5 +218,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-05T11:53:10+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Diamine Inkvent Calendar 2026 (Burgundy Edition)",
+  "url": "https://www.penboutique.com/products/diamine-inkvent-inks-2026-calendar-burgundy-edition",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "diamine-inkvent-2026"
  }
 ]
