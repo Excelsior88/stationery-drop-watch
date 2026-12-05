@@ -240,5 +240,27 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-05T20:23:55+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Blue Flame",
+  "url": "https://www.penboutique.com/products/sailor-compass-dipton-bottle-ink-sheen-blue-flame",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "sailor-compass-dipton-sheen"
+ },
+ {
+  "at": "2026-12-05T20:24:00+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Ripe Fig",
+  "url": "https://www.penboutique.com/products/sailor-compass-dipton-bottle-ink-sheen-ripe-fig",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "sailor-compass-dipton-sheen"
  }
 ]
