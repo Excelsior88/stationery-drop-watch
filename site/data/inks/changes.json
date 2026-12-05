@@ -229,5 +229,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-inkvent-2026"
+ },
+ {
+  "at": "2026-12-05T14:23:58+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Celestial Skies",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-shimmer-bottled-ink-in-celestial-skies-50-ml",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
