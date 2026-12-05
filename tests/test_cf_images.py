@@ -64,14 +64,14 @@ class CfImagesUnit(unittest.TestCase):
         self.assertNotIn(" 3x", saas)  # the 300px file has no pixels for 3x
 
     def test_picture_webp_sources_are_resized_too(self):
-        out = site.cf_images('<picture><source type="image/webp" srcset="/assets/badges/made-in-hamtramck_v2_300x100.webp 300w, '
-                             '/assets/badges/made-in-hamtramck_v2_900x300.webp 900w" sizes="150px">'
-                             '<img src="/assets/badges/made-in-hamtramck_v2_300x100.png" alt="" width="150" height="63"></picture>')
+        out = site.cf_images('<picture><source type="image/webp" srcset="/assets/badges/zero-cookies-badge_v1_300x126.webp 300w, '
+                             '/assets/badges/zero-cookies-badge_v1_600x252.webp 600w" sizes="150px">'
+                             '<img src="/assets/badges/zero-cookies-badge_v1_300x126.png" alt="" width="150" height="63"></picture>')
         src = re.search(r"<source\b[^>]*>", out).group(0)
         self.assertIn('type="image/webp"', src)
         self.assertIn('sizes="150px"', src)
-        self.assertIn("width=160,quality=75,format=auto,fit=scale-down,onerror=redirect/assets/badges/made-in-hamtramck_v2_900x300.webp 160w", src)
-        self.assertIn("made-in-hamtramck_v2_900x300.webp 900w", src)
+        self.assertIn("width=160,quality=75,format=auto,fit=scale-down,onerror=redirect/assets/badges/zero-cookies-badge_v1_600x252.webp 160w", src)
+        self.assertIn("zero-cookies-badge_v1_600x252.webp 600w", src)
         logo = '<picture><source media="(max-width:340px)" srcset="/assets/brand/icon.svg"><img src="/assets/brand/logo.svg" alt=""></picture>'
         self.assertEqual(site.cf_images(logo), logo)
 
