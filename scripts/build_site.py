@@ -630,6 +630,9 @@ def dmca_agent_block():
     return '<div class="dmca-agent">' + "".join(f"<div>{row}</div>\n" for row in rows) + "</div>"
 # Kit tip page (owner approved the footer link, card t2550s11366, 2026-12-05).
 TIP_URL = "https://stationery-drop-watch.kit.com/products/keep-drop-watch-free"
+TIP_LINK = f'<a href="{TIP_URL}">tip to keep it free</a>'
+TIP_LINE = f'<p class="muted small tip-line">Drop Watch is free. If it\'s helped you, you can {TIP_LINK}.</p>'
+TIP_ABOUT = f'<p>Running Drop Watch costs money, but it stays free for everyone. If it\'s helped you, you can {TIP_LINK}.</p>'
 
 # One sentence, on every page footer and on About and Contact.
 INDEPENDENT_NOTE = (
@@ -803,6 +806,8 @@ def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE
     eid = "email-top" if placement == "top" else "email-bottom"
     extra = " signup-strip-bottom" if placement == "bottom" else ""
     kicker_html = f'<p class="strip-kicker">{E(kicker)}</p>\n  ' if kicker else ""
+    # Owner approved, card t2552s11381, 2026-12-05: one tip line directly below the top sign-up box (not the bottom repeat).
+    tip = f"\n{TIP_LINE}" if placement == "top" else ""
     boxes = "".join(
         f'<label class="strip-check"><input type="checkbox" name="tags[]" value="{tid}" id="{sid}-tag-{slug}"'
         f'{" checked" if (preselect is None or preselect == slug) else ""}> {E(name)}</label>'
@@ -819,7 +824,7 @@ def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE
   </form>
   <p class="strip-note">{E(note)} Emails are sent via <a href="https://kit.com" target="_blank" rel="noopener">Kit</a>.</p>
   <p class="strip-agree">By signing up, you agree to our <a href="terms/">Terms</a> (personal use only, no reselling or bots) and <a href="privacy/">Privacy notice</a>.</p>
-</section>"""
+</section>{tip}"""
 
 def crumbs(*trail):
     """Breadcrumb for every non-home page: Home > ... > this page. trail = (href, label) pairs; the last one is this page."""
@@ -2244,6 +2249,7 @@ def build_about():
 <p>A small script visits the public product pages of {n_checked} stores {CHECK_FREQ}, at a polite pace and following each store's robots.txt. It reads whether each listing can be bought right now. On a sold-out Hobonichi Store row, a short note passes on what Hobonichi's own store data says: a restock is planned, a restock is undecided, or sales have ended. Each brand family has its own section, never mixed: the <a href="{HOBO_TRACKER}">Hobonichi tracker</a> (the official store and independent shops){"".join(f', <a href="{SECTIONS[k]["slug"]}/">{E(SECTIONS[k]["name"])}</a> ({E(shop_names(k))})' for k in LIVE)}{f', and <a href="{INK_SLUG}/">limited-edition fountain pen inks</a> (Diamine, Sailor and Robert Oster, only at shops on each brand\'s own dealer list)' if INK_LIVE else ''}.{f' Separately, our <a href="{LAMY_SLUG}/">Lamy release calendar</a> lists Lamy&#x27;s special and limited edition pens, when each was first listed, and the authorized shops that sell them. It is not a tracker, and we don&#x27;t check stock on those links.' if LAMY_LIVE else ''} When a sold-out Hobonichi or dot grid listing becomes available again, it shows up in <a href="index.html#restocked">Recent restocks</a>. Restocks from all three trackers (Hobonichi, dot grid journals and limited-edition inks) also go out by email to the people who picked that tracker. Ink restocks show on the inks page.</p>
 <p>We only show what the stores report. If a check fails, we say so instead of guessing.</p>
 <p>Clip, the paper clip with the magnifying glass on our <a href="index.html">home page</a>, is the site's mascot.</p>
+{TIP_ABOUT}
 <h2>Contact</h2>
 <p>Questions, corrections, or a shop we should track? Email {mailto_email()}. The <a href="contact/">contact page</a> is there too.</p>
 </article>"""
