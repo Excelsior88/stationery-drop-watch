@@ -630,7 +630,7 @@ def dmca_agent_block():
     return '<div class="dmca-agent">' + "".join(f"<div>{row}</div>\n" for row in rows) + "</div>"
 # Kit tip page (owner approved the footer link, card t2550s11366, 2026-12-05).
 TIP_URL = "https://stationery-drop-watch.kit.com/products/keep-drop-watch-free"
-TIP_LINK = f'<a href="{TIP_URL}">tip to keep it free</a>'
+TIP_LINK = f'<a href="{TIP_URL}">tip to help keep it free</a>'
 TIP_LINE = f'<p class="muted tip-line">Drop Watch is free. If it\'s helped you, you can {TIP_LINK}.</p>'
 TIP_ABOUT = f'<p>Running Drop Watch costs money, but it stays free for everyone. If it\'s helped you, you can {TIP_LINK}.</p>'
 
