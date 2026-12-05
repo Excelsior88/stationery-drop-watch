@@ -262,5 +262,16 @@
   "from": "sold_out",
   "to": "in_stock",
   "ink_id": "sailor-compass-dipton-sheen"
+ },
+ {
+  "at": "2026-12-05T21:15:43+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Santa's Hangover",
+  "url": "https://cultpens.com/products/robert-oster-holiday-season-limited-edition-ink?variant=43185196630259",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "robert-oster-holiday-season"
  }
 ]
