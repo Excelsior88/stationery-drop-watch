@@ -3895,5 +3895,23 @@
   "url": "https://goldspot.com/products/rhodia-goalbook-dot-grid-notebook-in-sage-5-75-x-8-25",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-05T19:47:43+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Poppy Red",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-05T19:48:09+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · Colors: Pink Sapphire",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-colors-pink-sapphire-english",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
