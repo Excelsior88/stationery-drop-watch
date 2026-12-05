@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 URL = "https://stationery-drop-watch.kit.com/products/keep-drop-watch-free"
-LINK = f'<a href="{URL}">tip to keep it free</a>'
+LINK = f'<a href="{URL}">tip to help keep it free</a>'
 LINE = f'<p class="muted tip-line">Drop Watch is free. If it\'s helped you, you can {LINK}.</p>'
 ABOUT = f"<p>Running Drop Watch costs money, but it stays free for everyone. If it's helped you, you can {LINK}.</p>"
 FOOT = f'<a href="{URL}">Tip Drop Watch</a>'
