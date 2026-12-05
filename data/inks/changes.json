@@ -207,5 +207,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-05T07:23:46+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Mittens",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-pigment-bottled-ink-in-mittens-50-ml",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
