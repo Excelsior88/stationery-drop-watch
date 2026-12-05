@@ -3877,5 +3877,23 @@
   "url": "https://www.thepapermouse.com/products/leuchtturm1917-a5-bullet-journal-edition-2-black",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-05T19:21:31+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://goldspot.com/products/rhodia-goalbook-dot-grid-notebook-in-midnight-5-75-x-8-25",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-05T19:21:44+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://goldspot.com/products/rhodia-goalbook-dot-grid-notebook-in-sage-5-75-x-8-25",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
