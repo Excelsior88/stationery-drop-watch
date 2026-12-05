@@ -51,27 +51,27 @@ class CfImagesUnit(unittest.TestCase):
             self.assertEqual(site.cf_images(tag), tag)
 
     def test_density_pair_resized_from_largest_file(self):
-        out = site.cf_images('<img class="badge-zero-cookies" src="/assets/badges/zero-cookies-badge_v1_300x126.png" '
-                             'srcset="/assets/badges/zero-cookies-badge_v1_300x126.png 1x, /assets/badges/zero-cookies-badge_v1_600x252.png 2x" '
+        out = site.cf_images('<img src="/assets/tpt/level-up-classroom-quest-kit-300.webp" '
+                             'srcset="/assets/tpt/level-up-classroom-quest-kit-300.webp 1x, /assets/tpt/level-up-classroom-quest-kit-600.webp 2x" '
                              'alt="" width="150" height="63">')
-        self.assertIn('src="/assets/badges/zero-cookies-badge_v1_300x126.png"', out)
-        self.assertIn("width=150,quality=75,format=auto,fit=scale-down,onerror=redirect/assets/badges/zero-cookies-badge_v1_600x252.png 1x", out)
-        self.assertIn("width=300,quality=75,format=auto,fit=scale-down,onerror=redirect/assets/badges/zero-cookies-badge_v1_600x252.png 2x", out)
-        self.assertIn("width=450,quality=75,format=auto,fit=scale-down,onerror=redirect/assets/badges/zero-cookies-badge_v1_600x252.png 3x", out)
+        self.assertIn('src="/assets/tpt/level-up-classroom-quest-kit-300.webp"', out)
+        self.assertIn("width=150,quality=75,format=auto,fit=scale-down,onerror=redirect/assets/tpt/level-up-classroom-quest-kit-600.webp 1x", out)
+        self.assertIn("width=300,quality=75,format=auto,fit=scale-down,onerror=redirect/assets/tpt/level-up-classroom-quest-kit-600.webp 2x", out)
+        self.assertIn("width=450,quality=75,format=auto,fit=scale-down,onerror=redirect/assets/tpt/level-up-classroom-quest-kit-600.webp 3x", out)
         self.assertNotIn("sizes=", out)
         saas = site.cf_images('<img src="/assets/badges/saashub_v2_150x50.png" srcset="/assets/badges/saashub_v2_150x50.png 1x, '
                               '/assets/badges/saashub_v2_300x100.png 2x" alt="" width="150" height="63">')
         self.assertNotIn(" 3x", saas)  # the 300px file has no pixels for 3x
 
     def test_picture_webp_sources_are_resized_too(self):
-        out = site.cf_images('<picture><source type="image/webp" srcset="/assets/badges/zero-cookies-badge_v1_300x126.webp 300w, '
-                             '/assets/badges/zero-cookies-badge_v1_600x252.webp 600w" sizes="150px">'
-                             '<img src="/assets/badges/zero-cookies-badge_v1_300x126.png" alt="" width="150" height="63"></picture>')
+        out = site.cf_images('<picture><source type="image/webp" srcset="/assets/tpt/level-up-classroom-quest-kit-300.webp 300w, '
+                             '/assets/tpt/level-up-classroom-quest-kit-600.webp 600w" sizes="150px">'
+                             '<img src="/assets/tpt/level-up-classroom-quest-kit-300.webp" alt="" width="150" height="63"></picture>')
         src = re.search(r"<source\b[^>]*>", out).group(0)
         self.assertIn('type="image/webp"', src)
         self.assertIn('sizes="150px"', src)
-        self.assertIn("width=160,quality=75,format=auto,fit=scale-down,onerror=redirect/assets/badges/zero-cookies-badge_v1_600x252.webp 160w", src)
-        self.assertIn("zero-cookies-badge_v1_600x252.webp 600w", src)
+        self.assertIn("width=160,quality=75,format=auto,fit=scale-down,onerror=redirect/assets/tpt/level-up-classroom-quest-kit-600.webp 160w", src)
+        self.assertIn("level-up-classroom-quest-kit-600.webp 600w", src)
         logo = '<picture><source media="(max-width:340px)" srcset="/assets/brand/icon.svg"><img src="/assets/brand/logo.svg" alt=""></picture>'
         self.assertEqual(site.cf_images(logo), logo)
 
