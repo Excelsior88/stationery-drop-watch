@@ -13,18 +13,17 @@ SHA = {
     "saashub_v2_300x100.png": "e5b17df4053540a62d614d185a794bc89b761895afc204545b72458e513c233b",
     "zero-cookies-badge_v1_300x126.png": "ce991564143c2e78cc75588762b01c282c96f041fcbc701ca91563b273eec132",
     "zero-cookies-badge_v1_600x252.png": "9f54d9a76b4ac3b54e5e787a30645fdff13d023a1427e88110f6efbef0660854",
-    "made-in-hamtramck_v2_150x50.png": "1d1885ca474992dd9bb2e8f2a9278382e5b492c37c403419b613ad191d1d3031",
-    "made-in-hamtramck_v2_300x100.png": "d318be99adeb3ed971a8656a766510e95b790fe2ab30d753f50ceb03a59e21c9",
-    "made-in-hamtramck_v2_900x300.png": "8af5e36f5e7a2df2453581a44ba8f710e1a5cc70ab958593d8c93c9910659f50",
+    # Andrew's own "Designed in Hamtramck, Michigan" FT-D pill (Dec 5, 2026), padded to SaaSHub's 3:1.
+    "hamtramck-pill_v1_150x50.png": "85d0b3933a190121c0e6cce71de5f79fec18dc66c58bd79bc3069bf1390d70f1",
+    "hamtramck-pill_v1_300x100.png": "e535beb0b66dee6122520abb9a3d1fb5c22b48ec28a58fd758af3ef5ae4865e6",
 }
 SIZE = {
     "saashub_v2_150x50.png": (150, 50),
     "saashub_v2_300x100.png": (300, 100),
     "zero-cookies-badge_v1_300x126.png": (300, 126),
     "zero-cookies-badge_v1_600x252.png": (600, 252),
-    "made-in-hamtramck_v2_150x50.png": (150, 50),
-    "made-in-hamtramck_v2_300x100.png": (300, 100),
-    "made-in-hamtramck_v2_900x300.png": (900, 300),
+    "hamtramck-pill_v1_150x50.png": (150, 50),
+    "hamtramck-pill_v1_300x100.png": (300, 100),
 }
 
 
@@ -55,7 +54,7 @@ class FooterMatchedBadgeTests(unittest.TestCase):
         footer = src[start:src.find("</p>", start)]
         saas = footer.find("saashub_v2_150x50.png")
         zero = footer.find("zero-cookies-badge_v1_300x126.png")
-        ham = footer.find("made-in-hamtramck_v2_300x100.png")
+        ham = footer.find("hamtramck-pill_v1_150x50.png")
         self.assertTrue(0 <= saas < zero < ham)
 
         self.assertIn(
@@ -84,12 +83,15 @@ class FooterMatchedBadgeTests(unittest.TestCase):
             footer,
         )
 
-        self.assertIn('alt="Made in Hamtramck, MI"', footer)
+        self.assertIn('alt="Designed in Hamtramck, Michigan"', footer)
         self.assertIn(
-            'srcset="/assets/badges/made-in-hamtramck_v2_300x100.png 300w, /assets/badges/made-in-hamtramck_v2_900x300.png 900w"',
+            'srcset="/assets/badges/hamtramck-pill_v1_150x50.png 1x, /assets/badges/hamtramck-pill_v1_300x100.png 2x"',
             footer,
         )
-        self.assertIn('sizes="150px"', footer)
+        # The old "Made in Hamtramck" badge is gone everywhere in the template.
+        self.assertNotIn("made-in-hamtramck", src)
+        self.assertNotIn("Made in Hamtramck", src)
+        self.assertFalse(list(BADGES.glob("made-in-hamtramck*")))
         ham_img = footer.find("<img", footer.find("badge-hamtramck"))
         self.assertNotIn("<a ", footer[footer.find("</a>", zero_img):ham_img])
 
