@@ -3751,5 +3751,23 @@
   "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-a5-cover-mina-perhonen-felice-blue",
   "from": "coming_soon",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-05T01:49:59+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "A5 cover · Colors: Chiffon Greige",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-cousin-cover-2027-colors-chiffon-greige-a5",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-05T01:50:04+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "A5 cover · Colors: Mango Latte",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-cousin-cover-2027-colors-mango-latte-a5",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
