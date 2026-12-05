@@ -196,5 +196,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-05T05:23:40+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Fir & Fog",
+  "url": "https://www.dromgooles.com/products/diamine-fir-fog-50ml-bottled-ink-chameleon-teal-edition",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
