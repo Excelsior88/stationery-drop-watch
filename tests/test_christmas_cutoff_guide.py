@@ -227,14 +227,14 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         html = doc()
         self.assertIn(
             '<p class="eyebrow">Guide · Christmas delivery 2026 · checked '
-            '<time class="time-instant" datetime="2026-12-04T07:17:00-05:00">Dec 4, 7:17 AM ET</time>'
+            '<time class="time-instant" datetime="2026-12-05T07:15:00-05:00">Dec 5, 7:15 AM ET</time>'
             ', 11 shops have posted a cutoff</p>',
             html,
         )
         self.assertNotIn("&lt;time", html)
         lede = re.search(r'<p class="lede">(.*?)</p>', html, re.S).group(1)
         # Plain text (no time tag): local-time.js would otherwise rewrite a time tag and repeat the date.
-        self.assertIn("around 7:17 AM ET", lede)
+        self.assertIn("around 7:15 AM ET", lede)
         self.assertNotIn("<time", lede)
         self.assertNotIn("at Dec 1", lede)
 
