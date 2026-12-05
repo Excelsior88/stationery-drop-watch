@@ -3877,5 +3877,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-05T16:19:39+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "A5 cover · Yumi Kitagishi: White Cat Village",
+  "url": "https://www.penboutique.com/products/yumi-kitagishi-hobonichi-white-cat-village-cousin-a5-cover",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-05T16:20:54+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks Mega · Colors: Pink Sapphire",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-mega-colors-pink-sapphire",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
