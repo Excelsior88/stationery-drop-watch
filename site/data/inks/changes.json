@@ -185,5 +185,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-160th-anniversary"
+ },
+ {
+  "at": "2026-12-05T04:23:29+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Nostalgia",
+  "url": "https://www.dromgooles.com/products/diamine-nostalgia-50ml-bottled-ink-chameleon-teal-edition",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
