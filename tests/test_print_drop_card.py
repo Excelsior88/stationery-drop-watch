@@ -31,7 +31,7 @@ class PrintDropCardTests(unittest.TestCase):
             self.assertEqual(doc.count('id="the-print-drop"'), 1, name)
             html = card(doc)
             self.assertIn("The Print Drop", html)
-            self.assertIn("Make custom printable planner pages", html)
+            self.assertIn("Make custom planner pages", html)
             self.assertIn("open in beta", html)
 
     def test_links_are_plain_theprintdrop(self):
