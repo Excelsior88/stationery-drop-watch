@@ -628,6 +628,9 @@ def dmca_agent_block():
         else:
             rows.append(E(line))
     return '<div class="dmca-agent">' + "".join(f"<div>{row}</div>\n" for row in rows) + "</div>"
+# Kit tip page (owner approved the footer link, card t2550s11366, 2026-12-05).
+TIP_URL = "https://stationery-drop-watch.kit.com/products/keep-drop-watch-free"
+
 # One sentence, on every page footer and on About and Contact.
 INDEPENDENT_NOTE = (
     "Stationery Drop Watch is an independent site. "
@@ -688,7 +691,8 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
     foot_items = list(NAV_TRACKERS) + ([(LAMY_SLUG + "/", LAMY_NAV)] if LAMY_LIVE else []) + [
         ("guides/", "Guides"), ("hobonichi-2027/", "2027 calendar"), ("sold-out-everywhere/", "Sold out everywhere"), ("shop/", "Shop"),
         ("follow/", "Follow us"),
-        ("about/", "About"), ("/#good-to-know", "FAQ"), ("contact/", "Contact"), ("privacy/", "Privacy"), ("terms/", "Terms"), ("transparency/", "Transparency"), ("for-shops/", "For shops and brands")]
+        ("about/", "About"), ("/#good-to-know", "FAQ"), ("contact/", "Contact"), ("privacy/", "Privacy"), ("terms/", "Terms"), ("transparency/", "Transparency"), ("for-shops/", "For shops and brands"),
+        (TIP_URL, "Tip Drop Watch")]  # owner approved, card t2550s11366, 2026-12-05
     foot_nav = "".join(f'<a href="{h}">{E(t)}</a>' for h, t in foot_items)
     ld_html = "".join(jsonld(x) for x in ld)
     doc = f"""<!doctype html>
