@@ -3823,5 +3823,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspsapphire/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-05T15:17:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Poppy Red",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-05T15:21:41+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Winter Train · A5 dot grid · ships now",
+  "url": "https://www.archerandolive.com/products/winter-train-notebook?variant=49699372433563",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
