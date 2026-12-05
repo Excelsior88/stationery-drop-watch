@@ -3742,5 +3742,14 @@
   "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-a5-cover-mina-perhonen-felice-blue",
   "from": "in_stock",
   "to": "coming_soon"
+ },
+ {
+  "at": "2026-12-05T01:20:00+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "A5 cover · minä perhonen: felice (Blue)",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-a5-cover-mina-perhonen-felice-blue",
+  "from": "coming_soon",
+  "to": "sold_out"
  }
 ]
