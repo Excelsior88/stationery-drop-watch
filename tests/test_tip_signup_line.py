@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 URL = "https://stationery-drop-watch.kit.com/products/keep-drop-watch-free"
 LINK = f'<a href="{URL}">tip to keep it free</a>'
-LINE = f'<p class="muted small tip-line">Drop Watch is free. If it\'s helped you, you can {LINK}.</p>'
+LINE = f'<p class="muted tip-line">Drop Watch is free. If it\'s helped you, you can {LINK}.</p>'
 ABOUT = f"<p>Running Drop Watch costs money, but it stays free for everyone. If it's helped you, you can {LINK}.</p>"
 FOOT = f'<a href="{URL}">Tip Drop Watch</a>'
 
@@ -35,10 +35,17 @@ class TipSignupLine(unittest.TestCase):
         self.assertEqual(html.count(ABOUT), 1)
         self.assertLess(html.index(ABOUT), html.index("<h2>Contact</h2>"))
 
-    def test_uses_existing_classes_only(self):
+    def test_line_is_body_size_and_muted(self):
+        # Owner asked for a bit bigger (msg t2553u, 2026-12-05): 1rem instead of .small (.88rem).
         css = (SITE / "assets" / "style.css").read_text(encoding="utf-8")
-        self.assertIn(".muted{color:var(--ink-2)} .small{font-size:.88rem}", css)
-        self.assertNotIn("tip-line", css)
+        self.assertIn(".muted{color:var(--ink-2)}", css)
+        self.assertIn(".tip-line{font-size:1rem;line-height:1.5}", css)
+        self.assertNotIn("small tip-line", LINE)
+
+    def test_css_link_has_current_version(self):
+        import hashlib
+        v = hashlib.md5((SITE / "assets" / "style.css").read_bytes()).hexdigest()[:8]
+        self.assertIn(f'assets/style.css?v={v}"', (SITE / "index.html").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
