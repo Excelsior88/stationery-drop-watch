@@ -5511,12 +5511,11 @@ PRINT_DROP_COPY = {
              "Pick your size and a theme, add stickers, washi tape and templates, "
              "then download a print-ready PDF."),
     "note": "The free studio is open in beta. A Stationery Drop Watch creation.",
-    "button": "Make custom printable planner pages",
-    # Descriptive link text (SEO, Nov 28): The Print Drop wants to rank for
-    # "custom printable planner pages" and "printable planner inserts".
-    # "free printable planner maker" and "inserts" are both on its landing page.
-    "strip_link": "Make printable planner inserts",
-    "thumb_alt": "The Print Drop, a free printable planner page maker",
+    # Owner rule (2026-11-27, applied site-wide Dec 5, 2026): on this site The Print Drop
+    # is always "a tool for making custom planner pages". One phrase, no variants.
+    "button": "Make custom planner pages",
+    "strip_link": "Make custom planner pages",
+    "thumb_alt": "The Print Drop, a free tool for making custom planner pages",
 }
 
 def print_drop_card(heading="h2"):
