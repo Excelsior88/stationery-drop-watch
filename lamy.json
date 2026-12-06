@@ -1,6 +1,6 @@
 {
  "about": "Lamy special and limited edition release calendar (/lamy-special-edition-release-calendar/). Built by scripts/build_site.py. Nothing here is fetched automatically: pens, dates, sources and shop URLs are entered by hand after opening each page. Stock status shows only when the existing checker already reports that exact URL in data/stock.json; otherwise no status. Only shops in 'shops' may be linked; each needs authorization evidence. No Amazon or affiliate links.",
- "verified": "2026-12-03",
+ "verified": "2026-12-06",
  "latest_max": 20,
  "older_max": 50,
  "lamy_us_store": {
@@ -117,6 +117,162 @@
      "store_id": "goulet",
      "url": "https://www.gouletpens.com/products/lamy-scala-fountain-pen-pearl-limited-edition",
      "listed": "2026-10-15"
+    }
+   ]
+  },
+  {
+   "id": "logo-m-neon-orange",
+   "name": "LAMY logo M+ neon orange",
+   "line": "LAMY logo M+",
+   "kind": "Special edition",
+   "qty": "",
+   "desc": "Ballpoint with a shiny neon orange plastic body, polished steel fittings and an M 16 giant refill. One of six colors in this special edition.",
+   "official_date": null,
+   "first_listed": "2026-09-15",
+   "first_listed_store": "goldspot",
+   "lamy_us_url": null,
+   "sources": [
+    [
+     "Lamy US logo M+ page",
+     "https://www.lamy.com/en-us/p/lamy-logo-m-ballpoint-pen"
+    ],
+    [
+     "Lamy post on LinkedIn",
+     "https://www.linkedin.com/posts/c-josef-lamy-gmbh_der-september-hat-viele-farben-sonne-oder-activity-7505603765979320320-Vy0Q"
+    ]
+   ],
+   "listings": [
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/lamy-logo-m-ballpoint-pen-in-neon-orange",
+     "listed": "2026-09-15"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/lamy-logo-m-ballpoint-pen-neon-orange",
+     "listed": "2026-09-15"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/lamy-logo-lx-ballpoint-pen-special-edition",
+     "listed": "2026-09-16"
+    }
+   ]
+  },
+  {
+   "id": "logo-m-dark-dusk",
+   "name": "LAMY logo M+ dark dusk",
+   "line": "LAMY logo M+",
+   "kind": "Special edition",
+   "qty": "",
+   "desc": "Ballpoint with a shiny deep blue plastic body, polished steel fittings and an M 16 giant refill. One of six colors in this special edition.",
+   "official_date": null,
+   "first_listed": "2026-09-15",
+   "first_listed_store": "goldspot",
+   "lamy_us_url": null,
+   "sources": [
+    [
+     "Lamy US logo M+ page",
+     "https://www.lamy.com/en-us/p/lamy-logo-m-ballpoint-pen"
+    ],
+    [
+     "Lamy post on LinkedIn",
+     "https://www.linkedin.com/posts/c-josef-lamy-gmbh_der-september-hat-viele-farben-sonne-oder-activity-7505603765979320320-Vy0Q"
+    ]
+   ],
+   "listings": [
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/lamy-logo-m-ballpoint-pen-in-dark-dusk",
+     "listed": "2026-09-15"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/lamy-logo-m-ballpoint-pen-dark-dusk",
+     "listed": "2026-09-15"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/lamy-logo-m-plus-ballpoint-pen-dark-dusk-special-edition",
+     "listed": "2026-09-16"
+    }
+   ]
+  },
+  {
+   "id": "logo-m-aubergine",
+   "name": "LAMY logo M+ aubergine",
+   "line": "LAMY logo M+",
+   "kind": "Special edition",
+   "qty": "",
+   "desc": "Ballpoint with a shiny deep purple plastic body, polished steel fittings and an M 16 giant refill. One of six colors in this special edition.",
+   "official_date": null,
+   "first_listed": "2026-09-15",
+   "first_listed_store": "goldspot",
+   "lamy_us_url": null,
+   "sources": [
+    [
+     "Lamy US logo M+ page",
+     "https://www.lamy.com/en-us/p/lamy-logo-m-ballpoint-pen"
+    ],
+    [
+     "Lamy post on LinkedIn",
+     "https://www.linkedin.com/posts/c-josef-lamy-gmbh_der-september-hat-viele-farben-sonne-oder-activity-7505603765979320320-Vy0Q"
+    ]
+   ],
+   "listings": [
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/lamy-logo-m-ballpoint-pen-in-aubergine",
+     "listed": "2026-09-15"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/lamy-logo-m-ballpoint-pen-aubergine",
+     "listed": "2026-09-15"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/lamy-logo-m-ballpoint-pen-aubergine-special-edition",
+     "listed": "2026-09-16"
+    }
+   ]
+  },
+  {
+   "id": "logo-m-anthracite",
+   "name": "LAMY logo M+ anthracite",
+   "line": "LAMY logo M+",
+   "kind": "Special edition",
+   "qty": "",
+   "desc": "Ballpoint with a shiny dark grey plastic body, polished steel fittings and an M 16 giant refill. One of six colors in this special edition.",
+   "official_date": null,
+   "first_listed": "2026-09-15",
+   "first_listed_store": "goldspot",
+   "lamy_us_url": null,
+   "sources": [
+    [
+     "Lamy US logo M+ page",
+     "https://www.lamy.com/en-us/p/lamy-logo-m-ballpoint-pen"
+    ],
+    [
+     "Lamy post on LinkedIn",
+     "https://www.linkedin.com/posts/c-josef-lamy-gmbh_der-september-hat-viele-farben-sonne-oder-activity-7505603765979320320-Vy0Q"
+    ]
+   ],
+   "listings": [
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/lamy-logo-m-ballpoint-pen-in-anthracite",
+     "listed": "2026-09-15"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/lamy-logo-m-ballpoint-pen-anthracite",
+     "listed": "2026-09-15"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/lamy-logo-m-plus-ballpoint-pen-anthracite",
+     "listed": "2026-09-16"
     }
    ]
   },
@@ -568,6 +724,213 @@
      "store_id": "yoseka",
      "url": "https://yosekastationery.com/products/lamy-al-star-fountain-pen-flamingo-special-edition-2026",
      "listed": "2026-02-12"
+    }
+   ]
+  },
+  {
+   "id": "nexx-multi-red",
+   "name": "LAMY nexx multi-red",
+   "line": "LAMY nexx",
+   "kind": "Special edition",
+   "qty": "",
+   "desc": "Dark red aluminum body with a dark red cap and grip and a bright red clip. Steel nib, takes LAMY T 10 cartridges.",
+   "official_date": null,
+   "first_listed": "2026-01-27",
+   "first_listed_store": "goldspot",
+   "lamy_us_url": null,
+   "sources": [
+    [
+     "Lamy US nexx page",
+     "https://www.lamy.com/en-us/p/lamy-nexx-fountain-pen"
+    ],
+    [
+     "Lamy US post on LinkedIn",
+     "https://www.linkedin.com/posts/lamyus_lamy-lamynexx-newin-activity-7423007912865738753-5bJD"
+    ]
+   ],
+   "listings": [
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/lamy-nexx-fountain-pen-in-multi-red-medium-special-edition",
+     "listed": "2026-01-27"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/lamy-nexx-fountain-pen-multi-red",
+     "listed": "2026-02-04"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/lamy-nexx-fountain-pen-multired",
+     "listed": "2026-03-03"
+    }
+   ]
+  },
+  {
+   "id": "nexx-multi-blue",
+   "name": "LAMY nexx multi-blue",
+   "line": "LAMY nexx",
+   "kind": "Special edition",
+   "qty": "",
+   "desc": "Blue aluminum body with a darker blue cap and grip and a teal clip. Steel nib, takes LAMY T 10 cartridges.",
+   "official_date": null,
+   "first_listed": "2026-01-27",
+   "first_listed_store": "goldspot",
+   "lamy_us_url": null,
+   "sources": [
+    [
+     "Lamy US nexx page",
+     "https://www.lamy.com/en-us/p/lamy-nexx-fountain-pen"
+    ],
+    [
+     "Lamy US post on LinkedIn",
+     "https://www.linkedin.com/posts/lamyus_lamy-lamynexx-newin-activity-7423007912865738753-5bJD"
+    ]
+   ],
+   "listings": [
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/lamy-nexx-fountain-pen-in-multi-blue-medium-special-edition",
+     "listed": "2026-01-27"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/lamy-nexx-fountain-pen-multi-blue-special-edition",
+     "listed": "2026-02-04"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/lamy-nexx-fountain-pen-multiblue",
+     "listed": "2026-03-03"
+    }
+   ]
+  },
+  {
+   "id": "noto-teal",
+   "name": "LAMY noto teal",
+   "line": "LAMY noto",
+   "kind": "Special edition",
+   "qty": "",
+   "desc": "Teal matte triangular ballpoint with the integrated clip, designed by Naoto Fukasawa. Medium black M 16 refill.",
+   "official_date": null,
+   "first_listed": "2026-01-14",
+   "first_listed_store": "goldspot",
+   "lamy_us_url": null,
+   "sources": [
+    [
+     "Lamy US noto page",
+     "https://www.lamy.com/en-us/p/lamy-noto-ballpoint-pen"
+    ]
+   ],
+   "listings": [
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/lamy-noto-ballpoint-pen-in-teal",
+     "listed": "2026-01-14"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/lamy-noto-ballpoint-pen-metallic-matt-teal-special-edition",
+     "listed": "2026-02-04"
+    },
+    {
+     "store_id": "yoseka",
+     "url": "https://yosekastationery.com/products/lamy-noto-ballpoint-pen-teal-special-edition",
+     "listed": "2026-02-12"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/lamy-noto-ballpoint-pen-teal-1",
+     "listed": "2026-02-23"
+    }
+   ]
+  },
+  {
+   "id": "noto-all-black",
+   "name": "LAMY noto all-black",
+   "line": "LAMY noto",
+   "kind": "Special edition",
+   "qty": "",
+   "desc": "All-black matte triangular ballpoint with the integrated clip, designed by Naoto Fukasawa. Medium black M 16 refill.",
+   "official_date": null,
+   "first_listed": "2026-01-14",
+   "first_listed_store": "goldspot",
+   "lamy_us_url": null,
+   "sources": [
+    [
+     "Lamy UK noto page",
+     "https://www.lamy.com/en-gb/p/lamy-noto-ballpoint-pen"
+    ]
+   ],
+   "listings": [
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/lamy-noto-ballpoint-pen-in-all-black",
+     "listed": "2026-01-14"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/lamy-noto-ballpoint-pen-all-metallic-matt-black-special-edition",
+     "listed": "2026-02-04"
+    },
+    {
+     "store_id": "yoseka",
+     "url": "https://yosekastationery.com/products/lamy-noto-ballpoint-pen-all-black-special-edition",
+     "listed": "2026-02-12"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/lamy-noto-ballpoint-pen-black-1",
+     "listed": "2026-02-23"
+    }
+   ]
+  },
+  {
+   "id": "cp1-aquamarine",
+   "name": "LAMY cp1 aquamarine",
+   "line": "LAMY cp1",
+   "kind": "Special edition",
+   "qty": "",
+   "desc": "Slim cylindrical metal body in matte aquamarine lacquer with a spring-loaded stainless steel clip. Fountain pen, ballpoint, rollerball and mechanical pencil.",
+   "official_date": null,
+   "first_listed": "2025-11-10",
+   "first_listed_store": "goldspot",
+   "lamy_us_url": null,
+   "sources": [
+    [
+     "Lamy US cp1 page",
+     "https://www.lamy.com/en-us/p/lamy-cp1-ballpoint-pen"
+    ],
+    [
+     "Goulet product page",
+     "https://www.gouletpens.com/products/lamy-cp1-fountain-pen-aquamarine"
+    ]
+   ],
+   "listings": [
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/lamy-cp1-fountain-pen-in-aquamarine",
+     "listed": "2025-11-10"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/lamy-cp1-fountain-pen-aquamarine",
+     "listed": "2025-11-11"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/lamy-cp1-founatin-pen-aquamarine",
+     "listed": "2025-11-25"
+    },
+    {
+     "store_id": "dromgooles",
+     "url": "https://www.dromgooles.com/products/lamy-cp1-ballpoint-aquamarine",
+     "listed": "2026-01-05"
+    },
+    {
+     "store_id": "yoseka",
+     "url": "https://yosekastationery.com/products/lamy-cp1-fountain-pen-aquamarine-special-edition",
+     "listed": "2026-02-24"
     }
    ]
   }

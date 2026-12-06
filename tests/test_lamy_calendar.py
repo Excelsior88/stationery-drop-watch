@@ -91,10 +91,11 @@ class PageTests(unittest.TestCase):
             self.assertNotIn("in stock</span>", self.doc)
             self.assertNotIn('id="lamy-instock"', self.doc)
 
-    def test_eleven_2026_pens_with_first_listed_dates_and_empty_upcoming(self):
-        self.assertEqual(self.doc.count('<article class="lamy-entry"'), 11)
+    def test_twenty_pens_with_first_listed_dates_and_empty_upcoming(self):
+        # 11 pens from Nov 24, 2026 plus 9 added Dec 6, 2026 (nexx, cp1, noto, logo M+ special editions)
+        self.assertEqual(self.doc.count('<article class="lamy-entry"'), 20)
         self.assertIn("No upcoming Lamy special or limited editions are confirmed right now.", self.doc)
-        self.assertEqual(self.doc.count('<span class="lbl">First listed</span>'), 11)
+        self.assertEqual(self.doc.count('<span class="lbl">First listed</span>'), 20)
 
     def test_validate_rejects_unauthorized_shop_and_amazon(self):
         bad = json.loads(json.dumps(self.cfg))
