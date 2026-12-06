@@ -1,6 +1,31 @@
 {
- "run_at": "2026-12-05T19:22:56+00:00",
- "date": "2026-12-05",
- "finds": [],
- "note": ""
+ "run_at": "2026-12-06T19:22:41+00:00",
+ "date": "2026-12-06",
+ "finds": [
+  {
+   "id": "find-penboutique-sailor-bottled-ink-2025-pen-show-20ml-north-america-exclusive",
+   "status": "pending",
+   "store_id": "penboutique",
+   "brand": "sailor",
+   "url": "https://www.penboutique.com/products/sailor-bottled-ink-2025-pen-show-20ml-north-america-exclusive",
+   "title": "Sailor Bottled Ink - 2025 Pen Show - 20ml (North America Exclusive)",
+   "found_at": "2026-12-06T19:22:41+00:00",
+   "upcoming": null,
+   "published_at": "2026-12-05T16:48:17-05:00",
+   "baseline": false
+  },
+  {
+   "id": "find-penboutique-sailor-bottled-ink-2026-pen-show-20ml-north-america-exclusive",
+   "status": "pending",
+   "store_id": "penboutique",
+   "brand": "sailor",
+   "url": "https://www.penboutique.com/products/sailor-bottled-ink-2026-pen-show-20ml-north-america-exclusive",
+   "title": "Sailor Bottled Ink - 2026 Pen Show - 20ml (North America Exclusive)",
+   "found_at": "2026-12-06T19:22:41+00:00",
+   "upcoming": null,
+   "published_at": "2026-12-05T16:48:15-05:00",
+   "baseline": false
+  }
+ ],
+ "note": "Ink tracker: 2 new limited ink listings found. They're being checked but stay off the site until you approve them.\n- Sailor at Pen Boutique: Sailor Bottled Ink - 2025 Pen Show - 20ml (North America Exclusive) https://www.penboutique.com/products/sailor-bottled-ink-2025-pen-show-20ml-north-america-exclusive\n- Sailor at Pen Boutique: Sailor Bottled Ink - 2026 Pen Show - 20ml (North America Exclusive) https://www.penboutique.com/products/sailor-bottled-ink-2026-pen-show-20ml-north-america-exclusive"
 }
