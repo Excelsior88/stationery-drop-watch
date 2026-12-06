@@ -284,5 +284,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-06T06:53:51+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Overcast",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-standard-bottled-ink-in-overcast-50-ml",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
