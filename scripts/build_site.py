@@ -2049,13 +2049,19 @@ def build_for_shops():
     return fname, page(fname, title, desc, body, ld=(crumbs_ld((fname, title)),))
 
 # Teachers Pay Teachers products page (/shop/teachers-pay-teachers/). Titles, grades, formats, page counts and
-# bundle membership are copied from each product's own TpT page (checked Nov 27, 2026, 19 products).
-# Page counts are the ones the TpT description states. The Complete Classroom Bundle Highlights field
-# still showed 148 pages on that date; the description, cover and itemized list state 191 pages across 8 resources.
+# bundle membership are copied from each product's own TpT page (checked Dec 5, 2026, 23 products).
+# Page counts are the ones the TpT Pages field and description state. On Dec 5 the Complete Classroom Bundle
+# grew to 12 resources and 273 pages (Pages field, description and cover agree), and four Cute Pastel sets were added.
 # No prices or availability anywhere on the page.
 TPT_PAGE_PATH = "shop/teachers-pay-teachers/"
-TPT_PAGE_DATE = "2026-11-27"
+TPT_PAGE_DATE = "2026-12-05"
 TPT_PRODUCTS = [
+    dict(line='cp', bundle=False, slug='cute-pastel-birthday-display',
+         title='Cute Pastel Birthday Display & Student of the Week | Month Cards, Crowns',
+         url='https://www.teacherspayteachers.com/Product/Cute-Pastel-Birthday-Display-Student-of-the-Week-Month-Cards-Crowns-18645360',
+         grades='PreK-2', fmt='PDF and PNG images', count='24 pages',
+         desc='A birthday board and Student of the Week set: 2 header banners, 12 month cards with pictures, 30 write-on name pieces, birthday crowns, badges and certificates, plus Student of the Week banners, a poster, All About Me pages and 12 classmate compliment cards.',
+         member_of=['Cute Pastel Complete Classroom Bundle']),
     dict(line='cp', bundle=False, slug='cute-pastel-calm-down-corner-kit',
          title='Cute Pastel Calm Down Corner Kit | Kawaii Breathing Cards + Calm Choices SEL',
          url='https://www.teacherspayteachers.com/Product/Cute-Pastel-Calm-Down-Corner-Kit-Kawaii-Breathing-Cards-Calm-Choices-SEL-18381516',
@@ -2074,12 +2080,24 @@ TPT_PRODUCTS = [
          grades='PreK-2', fmt='PDF and editable PowerPoint', count='27 pages',
          desc='Picture-and-word labels for supply bins, centers, cubbies and teacher toolboxes, with 45 supply labels, 14 center signs and 16 cubby and name labels. Every label page comes as a print-ready PDF and as an editable file.',
          member_of=['Cute Pastel Complete Classroom Bundle', 'Cute Pastel Routines & Visuals Mini Bundle']),
+    dict(line='cp', bundle=False, slug='cute-pastel-classroom-rules-voice-levels',
+         title='Cute Pastel Classroom Rules & Voice Level Posters | Editable Chart + Pointers',
+         url='https://www.teacherspayteachers.com/Product/Cute-Pastel-Classroom-Rules-Voice-Level-Posters-Editable-Chart-Pointers-18645314',
+         grades='PreK-2', fmt='PDF, PNG images and editable PowerPoint', count='25 pages',
+         desc='Class rules and voice levels in one matching set: 4 class rules posters, a write-in poster with rule picture cards, 6 single-rule posters, and a Voice Level Chart from 0 (Silent) to 4 (Outside Voice) with arrow and clothespin pointers.',
+         member_of=['Cute Pastel Complete Classroom Bundle']),
     dict(line='cp', bundle=True, slug='cute-pastel-complete-classroom-bundle',
          title='Cute Pastel Complete Classroom Bundle | Visual Schedule, Labels, SEL & Behavior',
          url='https://www.teacherspayteachers.com/Product/Cute-Pastel-Complete-Classroom-Bundle-Visual-Schedule-Labels-SEL-Behavior-18381628',
-         grades='PreK-2', fmt='', count='191 pages across 8 resources',
-         desc='Eight matching Cute Pastel sets for a PreK-2 classroom: Visual Schedule Cards, First / Then & Now / Next Boards, Classroom Labels, Emotions & Feelings Check-In, Token Boards & Reward Charts, the Calm-Down Corner Kit, Classroom Jobs Chart and Morning Meeting Kit.',
+         grades='PreK-2', fmt='', count='273 pages across 12 resources',
+         desc='Twelve matching Cute Pastel sets for a PreK-2 classroom: Visual Schedule Cards, First / Then & Now / Next Boards, Classroom Labels, Emotions & Feelings Check-In, Token Boards & Reward Charts, the Calm-Down Corner Kit, Classroom Jobs Chart, Morning Meeting Kit, Classroom Rules & Voice Level Posters, Desk Name Plates & Name Tags, Birthday Display & Student of the Week and Hall Passes & Bathroom Sign-Out.',
          member_of=[]),
+    dict(line='cp', bundle=False, slug='cute-pastel-desk-name-plates',
+         title='Cute Pastel Desk Name Plates & Name Tags | Editable + Fillable, Cubby Tags',
+         url='https://www.teacherspayteachers.com/Product/Cute-Pastel-Desk-Name-Plates-Name-Tags-Editable-Fillable-Cubby-Tags-18645342',
+         grades='PreK-2', fmt='PDF, fillable PDF, PNG images and editable PowerPoint', count='18 pages',
+         desc='Matching desk name plates, name tags and cubby tags, each with a picture and a roomy name box: 21 desk plates (including primary-lines and alphabet and number line styles), 24 name tags and 36 cubby and locker tags.',
+         member_of=['Cute Pastel Complete Classroom Bundle']),
     dict(line='cp', bundle=True, slug='cute-pastel-feelings-behavior-mini-bundle',
          title='Cute Pastel Feelings & Behavior Mini Bundle | Emotions, Calm Corner & Tokens',
          url='https://www.teacherspayteachers.com/Product/Cute-Pastel-Feelings-Behavior-Mini-Bundle-Emotions-Calm-Corner-Tokens-18381659',
@@ -2098,6 +2116,12 @@ TPT_PRODUCTS = [
          grades='PreK-2', fmt='PDF', count='37 pages',
          desc='First / Then and Now / Next boards with bold labels, a clear arrow and drop zones that show what comes next. Includes 12 boards, 3 reward boards, desk strips and 32 reward and behavior cards.',
          member_of=['Cute Pastel Complete Classroom Bundle', 'Cute Pastel Routines & Visuals Mini Bundle']),
+    dict(line='cp', bundle=False, slug='cute-pastel-hall-passes',
+         title='Cute Pastel Hall Passes & Bathroom Sign-Out | Lanyard Passes, Logs, Hand Signals',
+         url='https://www.teacherspayteachers.com/Product/Cute-Pastel-Hall-Passes-Bathroom-Sign-Out-Lanyard-Passes-Logs-Hand-Signals-18645384',
+         grades='K-3', fmt='PDF, PNG images and editable PowerPoint', count='15 pages',
+         desc='Picture passes and sign-out tools: 8 lanyard passes and 9 mini passes with matching backs, bathroom and hall pass sign-out logs where students circle where they went, an Out of the Room sign, and hand signal and Using the Hall Pass posters.',
+         member_of=['Cute Pastel Complete Classroom Bundle']),
     dict(line='cp', bundle=False, slug='cute-pastel-morning-meeting-kit',
          title='Cute Pastel Morning Meeting Kit | Calendar, Weather, Feelings + Greeting Cards',
          url='https://www.teacherspayteachers.com/Product/Cute-Pastel-Morning-Meeting-Kit-Calendar-Weather-Feelings-Greeting-Cards-18536267',
@@ -2142,8 +2166,8 @@ TPT_PRODUCTS = [
          member_of=['Level Up! Bundle']),
     dict(line='lu', bundle=True, slug='level-up-bundle',
          title='Level Up! Bundle | Video Game Planner, Goals, Review, Behavior & Reading Log',
-         url='https://www.teacherspayteachers.com/Product/Level-Up-Bundle-Video-Game-Planner-Goals-Review-Classroom-Kit-18365866',
-         grades='2-5', fmt='PDF', count='',
+         url='https://www.teacherspayteachers.com/Product/Level-Up-Bundle-Video-Game-Planner-Goals-Review-Behavior-Reading-Log-18365866',
+         grades='2-5', fmt='PDF', count='284 pages across 6 resources',
          desc='The complete Level Up! set in one download: the 2027 Student Planner, Goal Setting Quest Pack, End of Year & Summer Review Packet, Classroom Quest Kit, Behavior & Reward System and XP Reading Log, all in the same original pixel-art video game world.',
          member_of=[]),
     dict(line='lu', bundle=False, slug='level-up-classroom-quest-kit',
@@ -2172,7 +2196,7 @@ TPT_PRODUCTS = [
          member_of=['Level Up! Bundle']),
 ]
 TPT_LINES = (("lu", "Level Up!", "Pixel-art, video-game classroom printables for grades 2-5. Original pixel art, no characters from real games."),
-             ("cp", "Cute Pastel", "Kawaii picture supports for PreK-2 and special education: visual schedules, First / Then boards, labels, classroom jobs, morning meeting, feelings and calm-down tools, and token boards."))
+             ("cp", "Cute Pastel", "Kawaii picture supports for PreK-2 and special education: visual schedules, First / Then boards, labels, classroom jobs, morning meeting, feelings and calm-down tools, token boards, class rules and voice levels, name plates, birthday displays and hall passes."))
 
 
 
