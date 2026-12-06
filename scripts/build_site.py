@@ -3614,6 +3614,7 @@ def _shop_table(ls, links=()):
 <tbody>{"".join(rows)}</tbody></table></div>'''
 
 def build_where_to_buy():
+    guide_updated(build_where_to_buy)  # template date behind dateModified; stock rebuilds do not move it (audit 2026-12-05)
     fname = WTB_SLUG + "/"
     hobo = hobo_products()
     groups = [g for g in GROUPS if g_sec(g) == "hobonichi"]
@@ -3708,7 +3709,7 @@ def build_where_to_buy():
 {related_block(fname)}
 </article>"""
     art = {"@context": "https://schema.org", "@type": "Article", "headline": "Where to buy the Hobonichi Techo 2027",
-           "datePublished": "2026-10-29", "dateModified": "2026-10-29", "url": url_for(fname), "image": OG_IMAGE,
+           "datePublished": "2026-10-29", "dateModified": guide_modified(build_where_to_buy), "url": url_for(fname), "image": OG_IMAGE,
            "author": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE},
            "publisher": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "assets/brand/icon-512.png"}}}
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -4777,6 +4778,7 @@ def build_christmas_cutoffs():
   <h2>Quick answer</h2>
   <ul>
     <li><strong>{n_posted} shops we list</strong> have published a 2026 Christmas or holiday order cutoff. The other {n_waiting} have not posted one yet.</li>
+    <li>This guide covers all {n_posted + n_waiting} shops we list. We stock-check {N_STORES} of them, and the rest are listed as links, so {n_posted} posted plus {n_waiting} not yet adds up to {n_posted + n_waiting}.</li>
     <li>Kinokuniya USA's last day to order for Christmas delivery, Thursday, Dec 3, has passed. The earliest shop date still ahead is Monday, Dec 7 (Baum-kuchen, and Goulet's FedEx Economy international option).</li>
     <li>The shop dates are what each shop's own page said when we read them. They are not a delivery guarantee.</li>
     <li>USPS, UPS and FedEx dates in the carrier section come from the carriers' own 2026 pages. They are not shop cutoffs.</li>
