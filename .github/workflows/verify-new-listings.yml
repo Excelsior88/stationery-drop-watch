@@ -1,0 +1,30 @@
+name: Verify new listings are live
+
+# Gate: any product URL a pull request ADDS to stores.json must answer 200 on its Shopify .js (or its page, for 1101.com)
+# when it is added. Dead URLs added on Nov 23, 2026 sat as "Couldn't check" for up to 12 days. Timeouts, 403/429/5xx and
+# robots.txt blocks are warnings, not failures; a 404/410 or a non-product 200 fails the check. Link-only shops are never requested.
+on:
+  pull_request:
+    paths:
+      - "stores.json"
+      - "scripts/verify_new_listings.py"
+      - "scripts/checker.py"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Verify listings added by this pull request
+        run: python scripts/verify_new_listings.py --base-ref "origin/${{ github.base_ref }}"

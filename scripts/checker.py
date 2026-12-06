@@ -411,6 +411,174 @@ def classify_html(html):
     if "InStock" in m or "LimitedAvailability" in m: return "in_stock"
     return "sold_out"
 
+# ---- gone listings (dead links) --------------------------------------------------------------------
+# A Shopify listing whose page AND .js both answer 404/410 is "gone": the shop took the product down or the URL was
+# never right (Nov 23, 2026: 7 rows sat as "Couldn't check" for 5 to 12 days before anyone looked). A gone row keeps
+# status "unknown", so every visitor-facing page keeps its existing "Couldn't check" wording and no restock email,
+# recap or change event can treat it as news. It only gains three internal fields:
+#   gone (true) · first_seen_gone (first run that saw it gone) · gone_confirmed (true from the 2nd gone run in a row)
+# A confirmed gone row is recorded in data/dead-links.json (never published) with candidate replacement URLs found in
+# the same shop's own product feed. Candidates are suggestions for the owner to approve; nothing is ever swapped.
+GONE_CODES = (404, 410)
+DEAD_LINKS_FILE = ROOT / "data" / "dead-links.json"
+CANDIDATE_MAX = 5
+CANDIDATE_PAGES = 10          # product-feed pages (250 products each) read per shop when looking for candidates
+CANDIDATE_RECHECK_HOURS = 24  # a standing alert re-searches the shop's feed at most once a day
+
+def note_gone(old, rec):
+    """Finish one row's gone fields from this run's internal gone_now flag and the previous row. Always removes the flag."""
+    now_gone = rec.pop("gone_now", False)
+    for k in ("gone", "first_seen_gone", "gone_confirmed"):
+        rec.pop(k, None)
+    if not now_gone or rec.get("status") != "unknown":
+        return rec
+    was = bool(old and old.get("gone"))
+    rec["gone"] = True
+    rec["first_seen_gone"] = old.get("first_seen_gone") or old.get("checked_at") or rec["checked_at"] if was else rec["checked_at"]
+    rec["gone_confirmed"] = was   # 2 or more gone runs in a row
+    return rec
+
+_JAN_RX = re.compile(r"(?<!\d)(\d{13})(?!\d)")
+_EDITION = {"eng": "en", "english": "en", "jpn": "jp", "japanese": "jp"}
+
+def _tokens(text):
+    return re.findall(r"[a-z0-9]+", (text or "").lower().replace("&", " and "))
+
+def listing_jan(url, title=""):
+    """The 13-digit JAN/EAN at the end of a Minimaru-style handle, or None."""
+    m = _JAN_RX.findall(urlparse(url).path)
+    return m[-1] if m else None
+
+def listing_design(label):
+    """The design part of a tracker label ('Weeks · Liberty Fabrics: Floral Remedy' -> 'floral remedy')."""
+    part = re.split(r"[:·]", label or "")[-1]
+    return " ".join(_tokens(part))
+
+def mismatch_flags(source_title, cand_title):
+    """Reasons a candidate may not be the same product (edition or size differ). Empty list: nothing visibly differs."""
+    a, b = set(_tokens(source_title)), set(_tokens(cand_title))
+    flags = []
+    ea, eb = {_EDITION[t] for t in a if t in _EDITION}, {_EDITION[t] for t in b if t in _EDITION}
+    if ea and eb and ea != eb: flags.append("edition differs")
+    sa, sb = {t for t in a if t in ("a5", "a6", "mega")}, {t for t in b if t in ("a5", "a6", "mega")}
+    if sa != sb: flags.append("size differs")
+    for kind in ("weeks", "cover"):
+        if (kind in a) != (kind in b): flags.append("product type differs"); break
+    return flags
+
+def shopify_catalog(store, host=None, pages=CANDIDATE_PAGES):
+    """Product dicts from the shop's own public feed: its tracked collections first, then /products.json. Polite (Host)."""
+    base = store["url"].rstrip("/"); h = host or Host(base); seen, out = set(), []
+    for feed in [f"/collections/{c}/products.json" for c in store.get("cols", [])] + ["/products.json"]:
+        for page in range(1, pages + 1):
+            try:
+                r = h.get(f"{base}{feed}?limit=250&page={page}")
+                ps = r.json().get("products", []) if r.ok else []
+            except Exception:
+                break
+            for p in ps:
+                if p.get("handle") not in seen:
+                    seen.add(p.get("handle")); out.append(p)
+            if len(ps) < 250: break
+        if out and feed != "/products.json":
+            break          # a tracked collection answered: that is the right neighbourhood, skip the whole-store feed
+    return out
+
+def find_candidates(store, row, catalog, limit=CANDIDATE_MAX):
+    """Suggested replacement URLs for one gone row, best first. Pure: `catalog` is a list of Shopify product dicts.
+    A JAN/SKU/barcode match is strongest; otherwise every word of the design name must be in the title or handle.
+    Candidates that are already tracked at this shop, or are the dead URL, are left out. Never auto-applied."""
+    base = store["url"].rstrip("/")
+    jan = listing_jan(row["url"])
+    design = listing_design(row.get("label"))
+    dtoks = set(design.split())
+    tracked = {canonical_stock_url(p["url"]).split("?")[0] for p in store.get("products", [])}
+    src = row.get("title") or row.get("label") or ""
+    stoks = set(_tokens(src))
+    found = []
+    for p in catalog:
+        url = f"{base}/products/{p.get('handle')}"
+        if url == row["url"].split("?")[0] or url in tracked:
+            continue
+        ids = {str(v.get(k) or "").strip() for v in p.get("variants", []) for k in ("sku", "barcode")}
+        title = re.sub(r"<[^>]+>", "", p.get("title") or "")
+        ttoks = set(_tokens(title + " " + (p.get("handle") or "")))
+        if jan and jan in ids:
+            how = "JAN/SKU match"
+        elif dtoks and dtoks <= ttoks:
+            how = "design name match"
+        else:
+            continue
+        score = len(stoks & set(_tokens(title))) / max(1, len(stoks | set(_tokens(title))))
+        found.append(dict(url=url, title=title, available=any(v.get("available") for v in p.get("variants", [])),
+                          matched_on=how, flags=mismatch_flags(src, title), _s=(how == "JAN/SKU match", -len(mismatch_flags(src, title)), score)))
+    found.sort(key=lambda c: c["_s"], reverse=True)
+    for c in found: c.pop("_s")
+    return found[:limit]
+
+def update_dead_links(doc, results, stores, at, catalog_for=None, recheck_hours=CANDIDATE_RECHECK_HOURS):
+    """Pure-ish: the next data/dead-links.json document.
+    A row confirmed gone (2 gone runs in a row) opens an entry and a pending "gone" event for the CEO; its candidates come
+    from the shop's own feed (catalog_for(store) -> product list; searched at most once per recheck_hours). An entry whose
+    row is no longer gone (back, or removed from stores.json) is marked cleared with a "cleared" event.
+    Link-only shops never appear: they are never requested. Nothing is emailed or posted from here."""
+    doc = json.loads(json.dumps(doc or {}))
+    doc.setdefault("_note", "Not published. Written by scripts/checker.py. events[].review: pending until the CEO has told the owner; "
+                            "candidates are suggestions only and are never applied without the owner's yes.")
+    entries, events = doc.setdefault("listings", {}), doc.setdefault("events", [])
+    by_store = {s["id"]: s for s in stores}
+    gone = {r["url"]: r for r in results if r.get("gone_confirmed") and r.get("store_id") in by_store}
+    checked = {r["url"] for r in results}
+    catalogs = {}
+    def cands(store, row):
+        if store.get("platform") != "shopify" or catalog_for is None: return []
+        if store["id"] not in catalogs:
+            try: catalogs[store["id"]] = catalog_for(store)
+            except Exception: catalogs[store["id"]] = []
+        return find_candidates(store, row, catalogs[store["id"]])
+    for url, r in gone.items():
+        store = by_store[r["store_id"]]; cur = entries.get(url)
+        if cur and cur.get("status") == "gone":
+            cur.update(last_seen_gone=at, error=r.get("error"))
+            try: age = (dt.datetime.fromisoformat(at) - dt.datetime.fromisoformat(cur["candidates_checked_at"])).total_seconds() / 3600
+            except Exception: age = recheck_hours + 1
+            if age >= recheck_hours:
+                cur.update(candidates=cands(store, r), candidates_checked_at=at)
+            continue
+        entries[url] = {"url": url, "store_id": r["store_id"], "store": r["store"], "canonical": r.get("canonical"), "label": r["label"],
+                        "source_title": r.get("title"), "status": "gone", "first_seen_gone": r["first_seen_gone"], "confirmed_at": at,
+                        "last_seen_gone": at, "error": r.get("error"), "cleared_at": None,
+                        "candidates": cands(store, r), "candidates_checked_at": at}
+        events.append({"at": at, "kind": "gone", "store_id": r["store_id"], "store": r["store"], "label": r["label"], "url": url,
+                       "first_seen_gone": r["first_seen_gone"], "candidates": [c["url"] for c in entries[url]["candidates"]], "review": "pending"})
+    for url, cur in entries.items():
+        if cur.get("status") == "gone" and url not in gone:
+            why = "listing no longer gone" if url in checked else "listing removed from stores.json"
+            cur.update(status="cleared", cleared_at=at, cleared_because=why)
+            events.append({"at": at, "kind": "cleared", "store_id": cur.get("store_id"), "store": cur.get("store"), "label": cur.get("label"),
+                           "url": url, "because": why, "review": "pending"})
+    return doc
+
+def write_dead_links(stores, results, at, path=None, catalog_for=shopify_catalog):
+    path = path or DEAD_LINKS_FILE
+    try:
+        old = json.loads(path.read_text()) if path.exists() else {}
+        new = update_dead_links(old, results, stores, at, catalog_for=catalog_for)
+        if new != old or not path.exists():
+            if new.get("listings") or path.exists():
+                path.write_text(json.dumps(new, indent=1, ensure_ascii=False) + "\n")
+        for e in new["events"][len(old.get("events", [])):]:
+            if e["kind"] == "gone":
+                n = len(e["candidates"])
+                print(f"::warning::dead link: {e['store']} \"{e['label']}\" returned 404 on its page and .js for 2+ runs since {e['first_seen_gone']} "
+                      f"({e['url']}); {n} candidate replacement{'s' if n != 1 else ''} in data/dead-links.json")
+            else:
+                print(f"::notice::dead link cleared: {e['store']} \"{e['label']}\" ({e['because']})")
+        open_n = sum(1 for v in new.get("listings", {}).values() if v.get("status") == "gone")
+        if open_n: print(f"{open_n} listing(s) confirmed gone (404): see data/dead-links.json")
+    except Exception as exc:  # never let the record stop a stock check
+        print(f"dead-links record skipped: {type(exc).__name__}: {exc}")
+
 def check_shopify_store(store):
     base = store["url"].rstrip("/"); h = Host(base); out = []
     currency = shop_currency(h, base)  # prices are recorded only for USD shops
@@ -437,11 +605,16 @@ def check_shopify_store(store):
                     rec["error"] = f"variant {vid} no longer on this product"
             elif vid:
                 rec["error"] = f"HTTP {r.status_code} on .js"  # page markup can't say which size is in stock
+                if r.status_code in GONE_CODES:
+                    r2 = h.get(p["url"].split("?")[0]); rec["checked_at"] = now()
+                    if r2.status_code in GONE_CODES: rec["gone_now"] = True
             else:
                 r2 = h.get(p["url"]); rec["checked_at"] = now()
                 st = classify_html(r2.text) if r2.ok else None
                 if st: rec.update(status=st, method="html schema.org")
-                else: rec["error"] = f"HTTP {r.status_code} on .js, HTTP {r2.status_code} on page, no availability markup"
+                else:
+                    rec["error"] = f"HTTP {r.status_code} on .js, HTTP {r2.status_code} on page, no availability markup"
+                    if r.status_code in GONE_CODES and r2.status_code in GONE_CODES: rec["gone_now"] = True
         except Exception as e:
             rec["checked_at"] = now(); rec["error"] = f"{type(e).__name__}: {e}"[:200]
         out.append(rec)
@@ -539,6 +712,7 @@ def main():
             prev[canonical_stock_url(old["url"])] = old
     changes = json.loads(changes_f.read_text()) if changes_f.exists() else []
     for r in results:
+        note_gone(prev.get(canonical_stock_url(r["url"])), r)
         note_transition(prev.get(canonical_stock_url(r["url"])), r, changes)
     summary = {k: sum(1 for r in results if r["status"] == k) for k in ("in_stock", "preorder", "coming_soon", "sold_out", "unknown")}
     blocked = [dict(id=s["id"], name=s["name"], url=s["url"], reason=s.get("note")) for s in cfg["stores"] if s["platform"] not in ("shopify", "hobonichi")]
@@ -549,6 +723,7 @@ def main():
     changes = [c for c in changes if c.get("store_id") not in lo]  # self-heals if a stale copy brings old link-only events back
     changes_f.write_text(json.dumps(changes, indent=1, ensure_ascii=False))
     write_robots_blocks(cfg["stores"], results, now())
+    write_dead_links(cfg["stores"], results, now())
     ok = len(results) - summary["unknown"]
     print(f"checked {len(results)} products: {ok} classified, {summary['unknown']} failed -> {summary}")
     for r in results:
