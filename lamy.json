@@ -121,6 +121,84 @@
    ]
   },
   {
+   "id": "logo-m-neon-yellow",
+   "name": "LAMY logo M+ neon yellow",
+   "line": "LAMY logo M+",
+   "kind": "Special edition",
+   "qty": "",
+   "desc": "Ballpoint with a shiny neon yellow plastic body, polished steel fittings and an M 16 giant refill. One of six colors in this special edition.",
+   "official_date": null,
+   "first_listed": "2026-09-15",
+   "first_listed_store": "goldspot",
+   "lamy_us_url": null,
+   "sources": [
+    [
+     "Lamy US logo M+ page",
+     "https://www.lamy.com/en-us/p/lamy-logo-m-ballpoint-pen"
+    ],
+    [
+     "Lamy post on LinkedIn",
+     "https://www.linkedin.com/posts/c-josef-lamy-gmbh_der-september-hat-viele-farben-sonne-oder-activity-7505603765979320320-Vy0Q"
+    ]
+   ],
+   "listings": [
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/lamy-logo-m-ballpoint-pen-in-neon-yellow",
+     "listed": "2026-09-15"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/lamy-logo-m-ballpoint-pen-neon-yellow",
+     "listed": "2026-09-15"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/lamy-logo-m-plus-ballpoint-pen-neon-yellow",
+     "listed": "2026-09-16"
+    }
+   ]
+  },
+  {
+   "id": "logo-m-neon-pink",
+   "name": "LAMY logo M+ neon pink",
+   "line": "LAMY logo M+",
+   "kind": "Special edition",
+   "qty": "",
+   "desc": "Ballpoint with a shiny neon pink plastic body, polished steel fittings and an M 16 giant refill. One of six colors in this special edition.",
+   "official_date": null,
+   "first_listed": "2026-09-15",
+   "first_listed_store": "goldspot",
+   "lamy_us_url": null,
+   "sources": [
+    [
+     "Lamy US logo M+ page",
+     "https://www.lamy.com/en-us/p/lamy-logo-m-ballpoint-pen"
+    ],
+    [
+     "Lamy post on LinkedIn",
+     "https://www.linkedin.com/posts/c-josef-lamy-gmbh_der-september-hat-viele-farben-sonne-oder-activity-7505603765979320320-Vy0Q"
+    ]
+   ],
+   "listings": [
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/lamy-logo-m-ballpoint-pen-in-neon-pink",
+     "listed": "2026-09-15"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/lamy-logo-m-ballpoint-pen-neon-pink",
+     "listed": "2026-09-15"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/lamy-logo-m-plus-neon-pink-special-edition",
+     "listed": "2026-09-16"
+    }
+   ]
+  },
+  {
    "id": "logo-m-neon-orange",
    "name": "LAMY logo M+ neon orange",
    "line": "LAMY logo M+",
