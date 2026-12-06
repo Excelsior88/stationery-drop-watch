@@ -273,5 +273,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "robert-oster-holiday-season"
+ },
+ {
+  "at": "2026-12-06T03:23:31+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Brrr",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-pigment-shimmer-bottled-ink-in-brrr-50-ml",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
