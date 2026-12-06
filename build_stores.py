@@ -81,4 +81,11 @@ for s in STORES:
             if r.ok:
                 s["products"].append(dict(canonical=cid,label=label,type=typ,url=f"{base}/products/{h}",source_title=r.json().get("title"))); break
     out.append(s); print(s["id"],len(P),len(s["products"]),flush=True)
+# Never write a listing that is not live (Nov 23, 2026: dead Minimaru URLs were committed and sat as "Couldn't check" for days).
+from verify_new_listings import verify_listings, failures
+_pairs=[(s_, p_) for s_ in out for p_ in s_.get("products", []) if s_.get("platform") in ("shopify","hobonichi") and not s_.get("link_only")]
+_bad=failures(verify_listings(_pairs))
+if _bad:
+    for sid, url, res, detail in _bad: print("NOT LIVE", sid, url, detail)
+    sys.exit("build_stores: refusing to write stores.json with listings that are not live")
 json.dump({"generated":time.strftime("%Y-%m-%dT%H:%M:%S%z"),"canonical":[dict(id=a,label=b,type=c) for a,b,c,_ in CANON],"stores":out},open("stores.json","w"),indent=1,ensure_ascii=False)
