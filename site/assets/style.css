@@ -169,6 +169,8 @@ button:hover,.btn:hover{background:var(--accent-2);color:#fff}
 .signup-strip .strip-agree{margin:8px 0 0;font:400 .8rem/1.45 var(--sans);color:var(--ink-2);overflow-wrap:break-word}
 .signup-strip-bottom{margin:28px 0 8px}
 .tip-line{font-size:1rem;line-height:1.5}
+/* Owner-approved 1rem (PR #166): keep it 1rem inside .prose/.faq too, where p is 1.125rem at 1200px+. */
+p.muted.tip-line{font-size:1rem}
 @media (max-width:420px){.signup-strip button{flex:1 1 100%}}
 
 
