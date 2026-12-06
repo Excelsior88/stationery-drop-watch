@@ -4030,5 +4030,23 @@
   "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-colours-midnight-blue-january-start",
   "from": "preorder",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-06T18:49:30+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "A6 cover · Akiko Miyakoshi: An Airport at Night",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-a6-original-cover-akiko-miyakoshi-an-airport-at-night",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-06T18:47:44+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Cousin A5 book (English)",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-english-cousin-book-a5-daily",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
