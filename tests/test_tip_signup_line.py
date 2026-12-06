@@ -41,6 +41,8 @@ class TipSignupLine(unittest.TestCase):
         self.assertIn(".muted{color:var(--ink-2)}", css)
         self.assertIn(".tip-line{font-size:1rem;line-height:1.5}", css)
         self.assertNotIn("small tip-line", LINE)
+        # .prose p / .faq p are 1.125rem at 1200px+; this keeps the approved 1rem there too (audit 2026-12-05).
+        self.assertIn("p.muted.tip-line{font-size:1rem}", css)
 
     def test_css_link_has_current_version(self):
         import hashlib
