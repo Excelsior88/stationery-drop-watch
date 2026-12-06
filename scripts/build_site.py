@@ -4335,6 +4335,7 @@ def build_gift_guide():
                 ("Our Habit & Mood Tracker Journal, A5 or 6x9 paperback",
                  AMAZON_LIST_PRICES.get("B0HSTYDQ8K") if AMAZON_LIST_PRICES.get("B0HSTYDQ8K") == AMAZON_LIST_PRICES.get("B0HQ5TLDK3") else None),
                 ("Our Reading Journal", AMAZON_LIST_PRICES.get("B0HQ5X3C7D")),
+                ("Our Dump First, Sort Later journal", AMAZON_LIST_PRICES.get("B0HV12KYY5")),
                 ("Level Up! My 2027 Planner, paperback", AMAZON_LIST_PRICES.get("B0HQW8273V"))]
     own = [f'<tr><td><a href="shop/">{E(n)}</a></td><td><span class="muted small">Ours; not stock-checked</span></td><td>'
            + (f'<strong>{E(lp)}</strong> <span class="muted small">Amazon list price</span>' if lp else '<span class="muted">See price on Amazon</span>') + '</td></tr>'
@@ -4421,7 +4422,7 @@ def build_gift_guide():
 <ul class="picks">
   <li><strong>2027 Planners, Blush and for Men:</strong> the A5 editions are under <a href="#journaling">For someone new to journaling</a>. For Men also comes as an {gift_own("B0HP9PXSR1", "8.5 × 11 Sunday-start paperback")}.</li>
   <li><strong>Level Up! My 2027 Planner,</strong> for a child aged 7 to 11: a kids planner that plays like a video game, with a Reading Quest Log, Trophy Room and Coin Bank; 8.5 × 11 in. {gift_own("B0HQW8273V", "Paperback on Amazon")}{lu_etsy}</li>
-  <li><strong>Undated journals:</strong> {gift_own("B0HSTYDQ8K", "Habit & Mood Tracker Journal")} (A5, 168 pages; also available in {gift_own("B0HQ5TLDK3", "6 × 9 in")}, 166 pages) · {gift_own("B0HQ5X3C7D", "Reading Journal")} (7 × 10 in, 152 pages).</li>
+  <li><strong>Undated journals:</strong> {gift_own("B0HSTYDQ8K", "Habit & Mood Tracker Journal")} (A5, 168 pages; also available in {gift_own("B0HQ5TLDK3", "6 × 9 in")}, 166 pages) · {gift_own("B0HQ5X3C7D", "Reading Journal")} (7 × 10 in, 152 pages) · {gift_own("B0HV12KYY5", "Dump First, Sort Later")}, a brain dump and task journal (A5, 194 pages).</li>
 </ul>
 
 <section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
@@ -5167,12 +5168,14 @@ SHOP_TPT = [
 # on 2026-11-16 (11:48 AM ET). Owner approved showing it in the same format as the other cards.
 # B0HSTYDQ8K (Habit & Mood Tracker Journal, A5 paperback) was $14.99 in the buy box on its Amazon page
 # on 2026-11-25 (about 10:55 AM ET), the same as the 6x9 edition it replaces on /shop.
+# B0HV12KYY5 (Dump First, Sort Later, A5 paperback) was $14.99 in the buy box (In Stock, sold by Amazon.com)
+# on its Amazon page on 2026-12-05 (about 10:20 PM ET).
 AMAZON_LIST_PRICES = {"B0HPBDNS7F": "$19.99", "B0HQ5TLDK3": "$14.99", "B0HQ5X3C7D": "$16.99",
                       "B0HP9PXSR1": "$14.99", "B0HRTLMZ1M": "$14.99", "B0HRTTCH4D": "$14.99",
-                      "B0HQW8273V": "$19.99", "B0HSTYDQ8K": "$14.99"}
+                      "B0HQW8273V": "$19.99", "B0HSTYDQ8K": "$14.99", "B0HV12KYY5": "$14.99"}
 SHOP_LABELS = {"B0HRTLMZ1M": "2027 Planner, Blush", "B0HSTYDQ8K": "Habit & Mood Tracker Journal", "B0HQ5X3C7D": "Reading Journal",
-               "B0HRTTCH4D": "2027 Planner for Men", "B0HQW8273V": "Level Up! My 2027 Planner"}
-SHOP_ORDER = ("B0HRTLMZ1M", "B0HSTYDQ8K", "B0HQ5X3C7D", "B0HRTTCH4D", "B0HQW8273V")
+               "B0HV12KYY5": "Dump First, Sort Later", "B0HRTTCH4D": "2027 Planner for Men", "B0HQW8273V": "Level Up! My 2027 Planner"}
+SHOP_ORDER = ("B0HRTLMZ1M", "B0HSTYDQ8K", "B0HQ5X3C7D", "B0HV12KYY5", "B0HRTTCH4D", "B0HQW8273V")
 # Optional note under the detail bullets. The 8.5x11 planners and the 6x9 Habit & Mood Tracker
 # remain linked notes on the A5 cards, not featured cards of their own. Link text matches the
 # owner-approved phrasing ("Also available in 6x9" is the owner's wording, Nov 25).
@@ -5360,6 +5363,8 @@ SHOP_INSIDE = {
                    ("weekly-checkin-spread-p8-9", "Weekly check-in, pages 8-9")],
     "B0HQ5X3C7D": [("genre-tracker-books-read-log-spread-p12-13", "Genre tracker and books-read log, pages 12-13"),
                    ("book-review-spread-p24-25", "Book review pages, pages 24-25")],
+    "B0HV12KYY5": [("brain-dump-and-triage-spread-p6-7", "Brain dump and gentle triage, pages 6-7"),
+                   ("sensory-check-and-idea-parking-spread-p166-167", "Sensory check and idea parking lot, pages 166-167")],
     "B0HP9PXSR1": [("monthly-calendar-goals-spread-p6-7", "January calendar and Goals & Priorities, pages 6-7"),
                    ("weekly-spread-p12-13", "Weekly spread, Jan 3 to 9, pages 12-13")],
     "womens": [("04-weekly-spread-dec27-jan2", "Weekly spread, Dec 27 to Jan 2"), ("05-monthly-calendar-january", "Monthly calendar, January"),
