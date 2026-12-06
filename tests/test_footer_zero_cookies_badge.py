@@ -14,17 +14,17 @@ SHA = {
     # Zero cookies v2 (Dec 5, 2026): resized to SaaSHub's 150x50 / 300x100, owner-approved.
     "zero-cookies-badge_v2_150x50@1x.png": "ecdda1289fee680b606a9ddf1de6ef66a0f7f43dbee34dbe8e479921e3a78eb9",
     "zero-cookies-badge_v2_300x100@2x.png": "466c2b8d5d2dfe37fc5e0c3c103c3afbacbde97e6d66f7a3c6e6ab0126a147b2",
-    # Andrew's own "Designed in Hamtramck, Michigan" FT-D pill (Dec 5, 2026), padded to SaaSHub's 3:1.
-    "hamtramck-pill_v1_150x50.png": "85d0b3933a190121c0e6cce71de5f79fec18dc66c58bd79bc3069bf1390d70f1",
-    "hamtramck-pill_v1_300x100.png": "e535beb0b66dee6122520abb9a3d1fb5c22b48ec28a58fd758af3ef5ae4865e6",
+    # Andrew's own "Designed in Hamtramck, Michigan" FT-D pill, bold version (Dec 5, 2026), padded to SaaSHub's 3:1.
+    "sdw-hamtramck_FT-D_compact-pill_150x50@1x_bold.png": "862cb14f97b838859db82a6fae783557eab2a10a41a91a885666f49923ff286f",
+    "sdw-hamtramck_FT-D_compact-pill_300x100@2x_bold.png": "914375309b3c8be729f52e59e1759221bddc8a5b7343af9e018955d0b4edaf2e",
 }
 SIZE = {
     "saashub_v2_150x50.png": (150, 50),
     "saashub_v2_300x100.png": (300, 100),
     "zero-cookies-badge_v2_150x50@1x.png": (150, 50),
     "zero-cookies-badge_v2_300x100@2x.png": (300, 100),
-    "hamtramck-pill_v1_150x50.png": (150, 50),
-    "hamtramck-pill_v1_300x100.png": (300, 100),
+    "sdw-hamtramck_FT-D_compact-pill_150x50@1x_bold.png": (150, 50),
+    "sdw-hamtramck_FT-D_compact-pill_300x100@2x_bold.png": (300, 100),
 }
 
 
@@ -55,7 +55,7 @@ class FooterMatchedBadgeTests(unittest.TestCase):
         footer = src[start:src.find("</p>", start)]
         saas = footer.find("saashub_v2_150x50.png")
         zero = footer.find("zero-cookies-badge_v2_150x50@1x.png")
-        ham = footer.find("hamtramck-pill_v1_150x50.png")
+        ham = footer.find("sdw-hamtramck_FT-D_compact-pill_150x50@1x_bold.png")
         self.assertTrue(0 <= saas < zero < ham)
 
         self.assertIn(
@@ -86,13 +86,16 @@ class FooterMatchedBadgeTests(unittest.TestCase):
 
         self.assertIn('alt="Designed in Hamtramck, Michigan"', footer)
         self.assertIn(
-            'srcset="/assets/badges/hamtramck-pill_v1_150x50.png 1x, /assets/badges/hamtramck-pill_v1_300x100.png 2x"',
+            'srcset="/assets/badges/sdw-hamtramck_FT-D_compact-pill_150x50@1x_bold.png 1x, /assets/badges/sdw-hamtramck_FT-D_compact-pill_300x100@2x_bold.png 2x"',
             footer,
         )
         # The old "Made in Hamtramck" badge is gone everywhere in the template.
         self.assertNotIn("made-in-hamtramck", src)
         self.assertNotIn("Made in Hamtramck", src)
         self.assertFalse(list(BADGES.glob("made-in-hamtramck*")))
+        # Bold pill only (owner, Dec 5 6:58 PM ET); the non-bold v1 pill files are gone.
+        self.assertNotIn("hamtramck-pill_v1", src)
+        self.assertFalse(list(BADGES.glob("hamtramck-pill_v1*")))
         # The old 300x126 zero-cookies badge (and its WebP <picture>) is gone; all three badges are 3:1 files.
         self.assertNotIn("zero-cookies-badge_v1", src)
         self.assertFalse(list(BADGES.glob("zero-cookies-badge_v1*")))
