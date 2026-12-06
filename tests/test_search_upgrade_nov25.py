@@ -41,7 +41,7 @@ class SearchIndexAdditions(unittest.TestCase):
         up, new, old = site.lamy_split(site.LAMY_CFG["pens"], site.lamy_today())
         shown = up + new + old
         self.assertEqual(len(self.pens), len(shown))
-        self.assertEqual(len(self.pens), 11)
+        self.assertEqual(len(self.pens), 20)  # 11 + 9 added Dec 6, 2026
         for p, item in zip(shown, self.pens):
             self.assertEqual(item["t"], "p")
             self.assertEqual(item["n"], p["name"])

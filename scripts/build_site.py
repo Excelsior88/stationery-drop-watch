@@ -6406,8 +6406,8 @@ def build_lamy(today=None):
              "numberOfItems": len(shown), "itemListElement": [
                  {"@type": "ListItem", "position": i + 1, "name": p["name"], "url": url_for(fname) + "#pen-" + p["id"]}
                  for i, p in enumerate(shown)]}
-    desc = ("Lamy special and limited edition pens: new safari, AL-star, studio, scala and LAMY 2000 editions, "
-            "when each came out, and authorized shops that sell them.")
+    desc = ("Lamy special and limited edition pens from safari, AL-star, studio, scala, LAMY 2000, nexx, cp1, noto and logo M+, "
+            "with dates and authorized shops.")
     return fname, page(fname, "Lamy special and limited edition release calendar", desc, body,
                        ld=(crumbs_ld((fname, LAMY_NAV)), items))
 
