@@ -1,7 +1,7 @@
 {
  "build_christmas_cutoffs": {
   "date": "2026-12-05",
-  "hash": "3cc87fe1b12e0786"
+  "hash": "9f0316b9ce3e79cb"
  },
  "build_dotgrid_guide": {
   "date": "2026-11-28",
@@ -30,5 +30,9 @@
  "build_vs": {
   "date": "2026-11-22",
   "hash": "72fe18955a5c52d5"
+ },
+ "build_where_to_buy": {
+  "date": "2026-11-23",
+  "hash": "8361940b371eb1aa"
  }
 }

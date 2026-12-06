@@ -119,7 +119,7 @@ class SeoHeadTests(unittest.TestCase):
     def test_guide_article_dates_come_from_the_first_publish(self):
         where = site.build_where_to_buy()[1]
         vs = site.build_vs()[1]
-        for doc, modified in ((where, "2026-10-29"), (vs, site.guide_modified(site.build_vs))):
+        for doc, modified in ((where, site.guide_modified(site.build_where_to_buy)), (vs, site.guide_modified(site.build_vs))):  # WTB: last real template change (Nov 23), audit 2026-12-05
             art = next(json.loads(html.unescape(b.replace("<\\/", "</")))
                        for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', doc)
                        if '"Article"' in b)
