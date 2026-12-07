@@ -311,10 +311,10 @@ class ApexHistoryTests(unittest.TestCase):
         self.assertEqual(checker.note_transition(gap, back, []), [])
         self.assertEqual(back["status_since"], OLD)
         self.assertNotIn("status_held", back)
-        # A different status after the gap still is not a drop, and the new status starts its own clock.
+        # A different status after the gap is judged against the held status, and starts its own clock.
         live = dict(back, status="in_stock", checked_at="2026-12-01T02:00:00+00:00")
-        missed = checker.note_transition(gap, live, [])
-        self.assertEqual(missed, [])
+        caught = checker.note_transition(gap, live, [])
+        self.assertEqual([(c["from"], c["to"]) for c in caught], [("sold_out", "in_stock")])
         self.assertEqual(live["status_since"], live["checked_at"])
         # A real flip with no unknown in between is still logged.
         flip = dict(back, status="in_stock", checked_at="2026-12-02T00:00:00+00:00")
