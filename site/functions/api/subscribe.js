@@ -26,13 +26,20 @@ const MSG = {
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+// Pages does not copy cloudflare/_headers onto Functions. That site policy blocks this page's inline <style>.
+// These headers are only for this response: no scripts, inline CSS allowed, HSTS at the site max-age.
+const SECURITY = {
+  "Content-Security-Policy": "default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+};
+
 function wantsJson(request) {
   const a = request.headers.get("accept") || "";
   return a.includes("application/json") || new URL(request.url).searchParams.get("json") === "1";
 }
 
 function reply(request, status, ok, message, extra = {}) {
-  const headers = { "cache-control": "no-store", "x-robots-tag": "noindex" };
+  const headers = { "cache-control": "no-store", "x-robots-tag": "noindex", ...SECURITY };
   if (wantsJson(request)) {
     return new Response(JSON.stringify({ ok, message, ...(ok ? { rejoin: true } : {}), ...extra }), { status, headers: { ...headers, "content-type": "application/json; charset=utf-8" } });
   }
@@ -68,7 +75,9 @@ async function kit(env, path, body) {
 export async function onRequest(context) {
   const { request, env } = context;
   if (request.method !== "POST") {
-    if (request.method === "GET" || request.method === "HEAD") return Response.redirect(new URL("/#alerts", request.url).toString(), 303);
+    if (request.method === "GET" || request.method === "HEAD") {
+      return new Response(null, { status: 303, headers: { ...SECURITY, location: new URL("/#alerts", request.url).toString() } });
+    }
     return reply(request, 405, false, MSG.method);
   }
   // Same-origin check. A missing Origin header passes (no-JS form posts from older browsers). Anything else must parse as

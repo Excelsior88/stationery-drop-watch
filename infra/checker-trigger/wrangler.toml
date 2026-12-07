@@ -1,0 +1,12 @@
+name = "dropwatch-checker-trigger"
+main = "worker.js"
+compatibility_date = "2026-11-03"
+
+[observability]
+enabled = true
+
+[triggers]
+crons = ["17,47 * * * *"]
+
+# Secret binding GITHUB_TOKEN (secret_text). Do not put a value in this file.
+# From this directory: npx wrangler secret put GITHUB_TOKEN

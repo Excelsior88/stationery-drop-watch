@@ -102,7 +102,7 @@ class FetchCacheTests(unittest.TestCase):
         self.assertEqual(by_url[store["products"][2]["url"]]["status"], "in_stock")
         self.assertEqual([r["url"] for r in rows], [p["url"] for p in store["products"]])
 
-    def test_a_failed_fetch_is_not_retried(self):
+    def test_a_failed_fetch_is_retried_once_then_cached(self):
         calls = []
 
         class Session:
@@ -122,8 +122,90 @@ class FetchCacheTests(unittest.TestCase):
                  ]}
         with patch.object(checker, "GuardedSession", Session), patch.object(checker, "DELAY", 0):
             rows = checker.check_shopify_store(store)
+        # robots.txt is not retried. The host's one retry is /meta.json (the first
+        # connection error). The product URL is fetched once, then served from cache.
+        self.assertEqual(sum(u.endswith("/robots.txt") for u in calls), 1)
+        self.assertEqual(sum(u.endswith("/meta.json") for u in calls), 2)
         self.assertEqual(sum(u.endswith("/weeks.js") for u in calls), 1)
         self.assertTrue(all(r["status"] == "unknown" and "TimeoutError" in r["error"] for r in rows))
+
+    def test_only_the_first_connection_error_on_a_host_is_retried(self):
+        calls = []
+
+        class Session:
+            def __init__(self):
+                self.headers = {}
+
+            def get(self, url, timeout=None):
+                calls.append(url)
+                if url.endswith("/robots.txt"):
+                    return _Resp(text="User-agent: *\nAllow: /\n", ctype="text/plain")
+                if url.endswith("/meta.json"):
+                    return _Resp({"currency": "USD"})
+                raise ConnectionError("reset")
+
+        store = {"id": "baum", "name": "Baum-kuchen", "platform": "shopify",
+                 "url": "https://www.baum-kuchen.net/", "products": [
+                     {"label": "A", "type": "Weeks", "url": "https://www.baum-kuchen.net/products/weeks", "variant_id": 1},
+                     {"label": "B", "type": "Cousin", "url": "https://www.baum-kuchen.net/products/cousin", "variant_id": 2},
+                 ]}
+        with patch.object(checker, "GuardedSession", Session), patch.object(checker, "DELAY", 0):
+            rows = checker.check_shopify_store(store)
+        self.assertEqual(sum(u.endswith("/weeks.js") for u in calls), 2)
+        self.assertEqual(sum(u.endswith("/cousin.js") for u in calls), 1)
+        self.assertTrue(all(r["status"] == "unknown" for r in rows))
+
+    def test_robots_txt_failure_is_not_retried(self):
+        calls = []
+
+        class Session:
+            def __init__(self):
+                self.headers = {}
+
+            def get(self, url, timeout=None):
+                calls.append(url)
+                raise TimeoutError("hung")
+
+        store = {"id": "baum", "name": "Baum-kuchen", "platform": "shopify",
+                 "url": "https://www.baum-kuchen.net/", "products": [
+                     {"label": "A", "type": "Weeks", "url": "https://www.baum-kuchen.net/products/weeks", "variant_id": 1},
+                 ]}
+        with patch.object(checker, "GuardedSession", Session), patch.object(checker, "DELAY", 0):
+            rows = checker.check_shopify_store(store)
+        self.assertEqual(sum(u.endswith("/robots.txt") for u in calls), 1)
+        self.assertEqual(sum(u.endswith("/weeks.js") for u in calls), 1)
+        self.assertEqual(rows[0]["status"], "unknown")
+
+    def test_http_4xx_and_5xx_are_not_retried(self):
+        calls = []
+
+        class Session:
+            def __init__(self):
+                self.headers = {}
+
+            def get(self, url, timeout=None):
+                calls.append(url)
+                if url.endswith("/robots.txt"):
+                    return _Resp(text="User-agent: *\nAllow: /\n", ctype="text/plain")
+                if url.endswith("/meta.json"):
+                    return _Resp({"currency": "USD"})
+                if url.endswith("/gone.js") or url.endswith("/gone"):
+                    return _Resp(text="missing", ok=False, status=404, ctype="text/html")
+                if url.endswith("/down.js"):
+                    return _Resp(text="down", ok=False, status=503, ctype="text/html")
+                raise ConnectionError("reset")
+
+        store = {"id": "baum", "name": "Baum-kuchen", "platform": "shopify",
+                 "url": "https://www.baum-kuchen.net/", "products": [
+                     {"label": "Gone", "type": "Weeks", "url": "https://www.baum-kuchen.net/products/gone", "variant_id": 1},
+                     {"label": "Down", "type": "Weeks", "url": "https://www.baum-kuchen.net/products/down", "variant_id": 2},
+                     {"label": "Live", "type": "Weeks", "url": "https://www.baum-kuchen.net/products/live", "variant_id": 3},
+                 ]}
+        with patch.object(checker, "GuardedSession", Session), patch.object(checker, "DELAY", 0):
+            checker.check_shopify_store(store)
+        self.assertEqual(sum(u.endswith("/gone.js") for u in calls), 1)
+        self.assertEqual(sum(u.endswith("/down.js") for u in calls), 1)
+        self.assertEqual(sum(u.endswith("/live.js") for u in calls), 2)
 
 
 class RobotsTests(unittest.TestCase):
@@ -216,6 +298,29 @@ class ApexHistoryTests(unittest.TestCase):
         self.assertEqual(changes[0]["from"], "in_stock")
         self.assertEqual(changes[0]["to"], "sold_out")
         self.assertEqual(changes[0]["url"], apex)
+
+    def test_an_unknown_gap_keeps_since_when_the_same_status_returns(self):
+        old = {"status": "sold_out", "status_since": OLD, "first_seen": OLD, "store_id": "atlas"}
+        gap = {"status": "unknown", "checked_at": "2026-12-01T00:00:00+00:00", "store_id": "atlas",
+               "store": "Atlas", "label": "Weeks", "url": "https://example.test/weeks"}
+        self.assertEqual(checker.note_transition(old, gap, []), [])
+        self.assertEqual(gap["status_since"], OLD)
+        self.assertEqual(gap["status_held"], "sold_out")
+        back = dict(gap, status="sold_out", checked_at="2026-12-01T01:00:00+00:00")
+        back.pop("status_held")
+        self.assertEqual(checker.note_transition(gap, back, []), [])
+        self.assertEqual(back["status_since"], OLD)
+        self.assertNotIn("status_held", back)
+        # A different status after the gap still is not a drop, and the new status starts its own clock.
+        live = dict(back, status="in_stock", checked_at="2026-12-01T02:00:00+00:00")
+        missed = checker.note_transition(gap, live, [])
+        self.assertEqual(missed, [])
+        self.assertEqual(live["status_since"], live["checked_at"])
+        # A real flip with no unknown in between is still logged.
+        flip = dict(back, status="in_stock", checked_at="2026-12-02T00:00:00+00:00")
+        logged = checker.note_transition(back, flip, [])
+        self.assertEqual([(c["from"], c["to"]) for c in logged], [("sold_out", "in_stock")])
+        self.assertEqual(flip["status_since"], flip["checked_at"])
 
     def test_other_www_hosts_are_left_alone(self):
         url = "https://www.penboutique.com/products/hobonichi-hon-a6-2027-english-slash-navy"

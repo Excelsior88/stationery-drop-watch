@@ -284,6 +284,9 @@ class Host:
     The cache is keyed by the normalized URL. Two listings that share a
     Shopify .js endpoint (or any other exact fetch URL) hit the network once.
     A cache hit does not wait out the host delay and does not retry an error.
+    A connection error is tried once more, then that host does not retry again
+    this run. robots.txt is not retried. An HTTP response, including 4xx and
+    5xx, is not a failed attempt and is not retried.
     """
     def __init__(self, base):
         if (urlparse(base).hostname or "").lower() in LINK_ONLY_HOSTS:
@@ -293,8 +296,9 @@ class Host:
         self.s.headers["User-Agent"] = UA
         self.last = 0.0
         self.cache = {}
+        self.retry_spent = False  # one connection-error retry per host per run
         try:
-            r = self.get(f"{base}/robots.txt", check_robots=False)
+            r = self.get(f"{base}/robots.txt", check_robots=False, retry=False)
             lines = r.text.splitlines() if r.ok else []
         except Exception:
             lines = []
@@ -304,7 +308,7 @@ class Host:
     def allowed(self, url):
         return self.robots.allowed(UA, url)
 
-    def get(self, url, check_robots=True):
+    def get(self, url, check_robots=True, retry=True):
         key = normalize_fetch_url(url)
         if key in self.cache:
             hit = self.cache[key]
@@ -314,18 +318,34 @@ class Host:
         if check_robots and not self.allowed(url):
             note_robots_block(self, url)
             raise PermissionError(ROBOTS_DISALLOWED)
-        wait = self.last + DELAY - time.time()
-        if wait > 0:
-            time.sleep(wait)
-        try:
-            resp = self.s.get(url, timeout=TIMEOUT)
-        except Exception as exc:
-            self.cache[key] = exc
+        # may_retry is fixed for this call. Spending it on the first failure
+        # still lets this call try once more, and stops every later call.
+        may_retry = bool(retry) and not self.retry_spent
+        last_exc = None
+        for attempt in (0, 1):
+            wait = self.last + DELAY - time.time()
+            if wait > 0:
+                time.sleep(wait)
+            try:
+                resp = self.s.get(url, timeout=TIMEOUT)
+            except LinkOnlyHostError as exc:
+                self.cache[key] = exc
+                self.last = time.time()
+                raise
+            except Exception as exc:
+                self.last = time.time()
+                last_exc = exc
+                if attempt == 0 and may_retry:
+                    self.retry_spent = True
+                    continue
+                self.retry_spent = True
+                self.cache[key] = exc
+                raise
+            # 4xx and 5xx come back as a response. They are not retried.
+            self.cache[key] = resp
             self.last = time.time()
-            raise
-        self.cache[key] = resp
-        self.last = time.time()
-        return resp
+            return resp
+        raise last_exc
 
 def _sold_out_tag(tag):
     return re.sub(r"[\s_]+", "-", str(tag).strip().lower()) in _SOLD_OUT_TAGS
@@ -675,6 +695,8 @@ def note_transition(old, rec, changes):
 
     A first observation only sets first_seen. A later real status change is appended
     with no product, cover, or Weeks filter. Unknown reads do not become events.
+    An unknown gap keeps the earlier status_since, and keeps it when the same
+    status comes back. A different status after the gap still does not alert.
     """
     if rec.get("store_id") in link_only_ids():
         return changes  # link-only shops never log restock events (owner t1866u, Nov 23, 2026)
@@ -690,6 +712,13 @@ def note_transition(old, rec, changes):
                             **{"from": old["status"], "to": rec["status"]}))
     elif old and rec["status"] == "unknown" and old["status"] != "unknown":
         rec["status_since"] = old.get("status_since")  # transient failure: don't reset the clock
+        rec["status_held"] = old["status"]  # the status that clock belongs to, for when the fetch works again
+    elif old and rec["status"] == "unknown" and old.get("status_held"):
+        rec["status_held"] = old["status_held"]
+    elif old and old.get("status") == "unknown" and rec["status"] != "unknown" and old.get("status_held") == rec["status"]:
+        rec["status_since"] = old.get("status_since") or rec["checked_at"]
+    if rec.get("status") != "unknown":
+        rec.pop("status_held", None)
     return changes
 
 

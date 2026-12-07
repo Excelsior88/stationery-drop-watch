@@ -98,8 +98,9 @@ def status_badge(st):
                 f'<span class="badge link_only">{LINK_LABEL}</span></span>')
     return f'<span class="badge {E(st)}">{STATUS.get(st, LINK_LABEL)}</span>'
 LINK_HINT = "Check stock at the shop"
-# One switch for the shop totals ("We check 27 shops"). False (Nov 23, 2026, owner t1796u) counts only shops the checker
-# actually requests, so link-only shops are never in "N shops". They still show on the trackers with their "Link only" label.
+# One switch for the shop totals. False (Nov 23, 2026, owner t1796u) counts only shops the checker
+# actually requests, so link-only shops are never in "N shops" (N_STORES, from data/stock.json and the ink rows).
+# They still show on the trackers with their "Link only" label.
 COUNT_LINK_ONLY_IN_SHOP_TOTALS = False
 
 # Limited-edition ink tracker (scripts/ink_tracker.py). Its rows live in data/inks/, apart from stock.json, so
@@ -543,7 +544,7 @@ def seo_desc(text):
         cut += "."
     return cut
 
-# Public URL of the site (custom domain on Cloudflare Pages and in the repo's GitHub Pages settings). Used for canonical/OG URLs, JSON-LD and sitemap.xml.
+# Public URL of the site (custom domain on Cloudflare Pages). Used for canonical/OG URLs, JSON-LD and sitemap.xml.
 BASE = "https://stationerydropwatch.com/"
 CNAME = "stationerydropwatch.com"
 OG_IMAGE = BASE + "assets/brand/og-image.png"  # 1200x630, made by scripts/brand/make_og.py (site-wide default card)
@@ -1198,9 +1199,10 @@ def tracker_rows(prods, out_everywhere=None, links=()):
     rows = []
     for p in prods:
         famn, fam = listing_family(p)
+        # at/since/variant counts are not drawn (the noscript and app.js use the fields below). Leaving them
+        # out keeps the tracker JSON from repeating timestamps the table does not show.
         rows.append(dict(g=product_key(p), p=p["label"], gn=canon.get(p.get("canonical") or "", p["label"]), c=p.get("canonical") or "", t=p["type"], s=p["store"], sid=p["store_id"], rg=REGION.get(p["store_id"], ""), st=p["status"],
-                 u=safe_href(p["url"], p.get("store_id", "")), at=p["checked_at"], since=p.get("status_since"), title=p.get("title") or "",
-                 **{k: p[f] for k, f in (("va", "available_variants"), ("tv", "total_variants")) if p.get(f) is not None},  # left out when a shop doesn't report variants, so pack_rows can pack (no nulls)
+                 u=safe_href(p["url"], p.get("store_id", "")), title=p.get("title") or "",
                  sz=listing_size(p), lg=listing_language(p), famn=famn, fam=fam, fo=fam_index.get(fam, 99)))
         note = official_note(p)
         if note:
@@ -2676,12 +2678,17 @@ def build_group(g, oe=None):
 {group_signup(g, buy, placement="bottom")}
 </div>"""
     fname = g["slug"] + "/"
-    items = {"@context": "https://schema.org", "@type": "ItemList", "name": g["h1"] + ": listings we track",
-             "numberOfItems": len(ls), "itemListElement": [
-                 {"@type": "ListItem", "position": i + 1, "name": f"{l.get('title') or l['label']} at {l['store']}", "url": l["url"]}
-                 for i, l in enumerate(sorted(ls, key=lambda l: (l.get("canonical") or "~", l["store"])))]}
+    # Weeks repeats every listing name and URL in the tables. A second ItemList of the same pairs
+    # was most of the page's embedded JSON. Other family pages keep the list.
+    ld = [crumbs_ld(*hub_trail(g), (fname, g["short"]))]
+    if g["slug"] != "hobonichi-weeks-2027":
+        ld.append({"@context": "https://schema.org", "@type": "ItemList", "name": g["h1"] + ": listings we track",
+                   "numberOfItems": len(ls), "itemListElement": [
+                       {"@type": "ListItem", "position": i + 1, "name": f"{l.get('title') or l['label']} at {l['store']}", "url": l["url"]}
+                       for i, l in enumerate(sorted(ls, key=lambda l: (l.get("canonical") or "~", l["store"])))]})
+    ld.append(faq_ld)
     title = group_seo_title(g)
-    return fname, page(fname, title, g["desc"].format(shops=shops, nshops=nshops(shops)), body, ld=(crumbs_ld(*hub_trail(g), (fname, g["short"])), items, faq_ld),
+    return fname, page(fname, title, g["desc"].format(shops=shops, nshops=nshops(shops)), body, ld=tuple(ld),
                        og_image=g.get("og_image", OG_IMAGE), og_alt=g.get("og_alt", OG_ALT))
 
 def group_lastmod(g):
@@ -3483,7 +3490,7 @@ Sitemap: {BASE}sitemap.xml
 """
 
 def build_404():
-    """GitHub Pages serves this for any unknown path, so every link is root-relative (see _page)."""
+    """Cloudflare Pages serves this for any unknown path, so every link is root-relative (see _page)."""
     hobo = "".join(f'<li><a href="{g["slug"]}/">{E(g["short"])}</a></li>' for g in GROUPS if g_sec(g) == "hobonichi")
     body = f"""
 <article class="prose notfound">
@@ -6467,8 +6474,9 @@ def build_takedown_notice(slug, noindex=False):
 # Kept: everything the drop-alert routine reads from the LIVE file (status, status_since, checked_at, url,
 # label, type, store_id, store, canonical, title, first_seen, price fields, official_note, and "method",
 # which the alert gate uses to spot a variant row whose URL lost its ?variant= id). Dropped: the checker's
-# per-row error text and its variant counts. The full file stays in data/ for the build, tests and checker.
-PUBLIC_STOCK_DROP = ("error", "available_variants", "total_variants")
+# per-row error text, its variant counts, and status_held (the pre-gap status, only while a row is unknown).
+# The full file stays in data/ for the build, tests and checker.
+PUBLIC_STOCK_DROP = ("error", "available_variants", "total_variants", "status_held")
 
 def public_stock(raw):
     out = {k: v for k, v in raw.items() if k != "products"}
@@ -6848,8 +6856,7 @@ def main():
         (SITE / old / "index.html").write_text(redirect_page(new))
     (SITE / "sitemap.xml").write_text(build_sitemap())
     (SITE / "robots.txt").write_text(ROBOTS)
-    # No site/CNAME: Cloudflare Pages ignores it, GitHub Pages uses the workflow build type (custom domain lives in the
-    # repo's Pages settings), and the file was only a public leftover (audit Nov 29, 2026).
+    # No site/CNAME: Cloudflare Pages ignores it, and the file was only a public leftover (audit Nov 29, 2026).
     (SITE / "CNAME").unlink(missing_ok=True)
     for html_path in SITE.rglob("*.html"):
         guard_release(str(html_path.relative_to(SITE)), html_path.read_text())

@@ -126,10 +126,16 @@ class CloudflareHeadersTests(unittest.TestCase):
         self.assertIn(f"'sha256-{digest}'", csp_line)
         self.assertIn('onsubmit="return false"', (ROOT / "scripts" / "build_site.py").read_text())
 
-    def test_subscribe_fallback_is_not_given_this_policy(self):
+    def test_subscribe_fallback_has_its_own_csp_and_hsts(self):
         src = (ROOT / "site/functions/api/subscribe.js").read_text()
         self.assertIn("<style>", src)
-        self.assertNotIn("Content-Security-Policy", src)
+        # Not the site policy: style-src 'self' would block the fallback page's inline <style>.
+        self.assertNotIn("style-src 'self'", src)
+        self.assertIn("style-src 'unsafe-inline'", src)
+        self.assertIn("Content-Security-Policy", src)
+        self.assertIn("Strict-Transport-Security", src)
+        self.assertIn("max-age=31536000; includeSubDomains", src)
+        self.assertNotIn("preload", src)
 
 
 if __name__ == "__main__":
