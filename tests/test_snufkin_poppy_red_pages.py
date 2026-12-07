@@ -130,6 +130,18 @@ class SnufkinPoppyRedTests(unittest.TestCase):
             self.assertNotRegex(html, BANNED)
             self.assertNotIn("noindex", html)  # the live pages are indexable like the other design pages once merged
 
+    def test_snufkin_title_keeps_moomin_within_the_limit(self):
+        sn = self.design["moomin-a-day-in-the-life-of-snufkin"]
+        title = site.design_seo_title(sn)
+        self.assertEqual(title, "Hobonichi Weeks 2027 Moomin Snufkin restock tracker")
+        self.assertLessEqual(len(title), site.TITLE_LIMIT)
+        _, html = site.build_design(sn)
+        self.assertIn(f"<title>{title}", html)
+        self.assertIn(f'<meta property="og:title" content="{title}', html)
+        self.assertIn("Hobonichi Weeks 2027 Moomin: A Day in the Life of Snufkin restock tracker</h1>", html)
+        self.assertEqual(site.design_seo_title(self.design["poppy-red"]), "Hobonichi Weeks Mega 2027 Colors: Poppy Red restock tracker")
+        self.assertEqual(sum(1 for d in site.DESIGNS if d.get("title_name")), 1)
+
     def test_restock_log_is_only_on_these_two_pages(self):
         flagged = sorted(d["slug"] for d in site.DESIGNS if d.get("restock_log"))
         self.assertEqual(flagged, ["moomin-a-day-in-the-life-of-snufkin", "poppy-red"])

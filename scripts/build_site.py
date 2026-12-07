@@ -2521,7 +2521,9 @@ def design_seo_title(d):
     pat = DESIGN_TITLE_PATTERNS.get(d["parent"], "{name} restock tracker")
     name = d["name"]
     short = name
-    if ": " in name:  # keep a leading size ("A5 Bow & Tie: …" -> "A5 …") so A5 and A6 pages stay distinct
+    if d.get("title_name"):  # owner-picked wording for the search title only; the h1 keeps d["full"]
+        name = short = d["title_name"]
+    elif ": " in name:  # keep a leading size ("A5 Bow & Tie: …" -> "A5 …") so A5 and A6 pages stay distinct
         head, rest = name.split(": ", 1)
         size = re.match(r"(A\d|B\d)\b", head)
         short = (size.group(1) + " " if size else "") + rest
@@ -2724,6 +2726,8 @@ DESIGNS = [
     # Dec 7, 2026 (owner card t2727s12159, "Yes, build preview pages for both"): the two most-restocked items without a page.
     dict(parent="hobonichi-weeks-2027", slug="moomin-a-day-in-the-life-of-snufkin", name="Moomin: A Day in the Life of Snufkin", full="Hobonichi Weeks 2027 Moomin: A Day in the Life of Snufkin",
          match=lambda p: p.get("canonical") == "weeks-moomin-snufkin", restock_log=True,
+         # Owner card t2728s12171 (Dec 7, 2026): keep "Moomin" in the title. The full name runs past TITLE_LIMIT.
+         title_name="Moomin Snufkin",
          why="Most restocks of any item in changes.json (17 by Dec 7, 2026): 16 at the Hobonichi Online Store and 1 at Dromgoole's."),
     dict(parent="hobonichi-weeks-mega-2027", slug="poppy-red", name="Colors: Poppy Red", full="Hobonichi Weeks Mega 2027 Colors: Poppy Red",
          match=lambda p: p.get("canonical") == "weeks-mega-poppy-red", restock_log=True,
