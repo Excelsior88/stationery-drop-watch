@@ -3209,6 +3209,20 @@
      "type": "Book",
      "url": "https://www.penboutique.com/products/hobonichi-techo-2027-japanese-cousin-avec-refill-books-a5-daily-6-month-x-2-book-set-january-start-monday-start",
      "source_title": "Hobonichi Techo 2027 Japanese Cousin Avec Refill Books - A5 (Daily 6-month x 2 book set - January Start - Monday Start)"
+    },
+    {
+     "canonical": "weeks-moomin-snufkin",
+     "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+     "type": "Weeks",
+     "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-moomin-a-day-in-the-life-of-snufkin",
+     "source_title": "Hobonichi 2027 Light Hardcover Book - Moomin: A Day in the Life of Snufkin - Tall & Slim (Weeks - January Start)"
+    },
+    {
+     "canonical": "weeks-mega-poppy-red",
+     "label": "Weeks Mega · Colors: Poppy Red",
+     "type": "Weeks Mega",
+     "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-mega-poppy-red",
+     "source_title": "Hobonichi 2027 Mega Light Hard Cover English Book - Colors: Poppy Red - Tall & Slim (Weeks - January Start)"
     }
    ]
   },
@@ -5930,6 +5944,20 @@
      "type": "Book",
      "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-original-avec-books-japanese-a5",
      "source_title": "2027 Hobonichi Techo Original Avec Books Japanese A5"
+    },
+    {
+     "canonical": "weeks-moomin-snufkin",
+     "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+     "type": "Weeks",
+     "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-english-weeks-moomin-a-day-in-the-life-of-snufkin",
+     "source_title": "2027 Hobonichi Techo English Weeks - Moomin: A Day in the Life of Snufkin"
+    },
+    {
+     "canonical": "weeks-mega-poppy-red",
+     "label": "Weeks Mega · Colors: Poppy Red",
+     "type": "Weeks Mega",
+     "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-english-mega-weeks-colors-poppy-red",
+     "source_title": "2027 Hobonichi Techo English MEGA Weeks - Colors: Poppy Red"
     }
    ]
   },
