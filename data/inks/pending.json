@@ -1,7 +1,7 @@
 [
  {
   "id": "find-penboutique-sailor-bottled-ink-2025-pen-show-20ml-north-america-exclusive",
-  "status": "pending",
+  "status": "approved",
   "store_id": "penboutique",
   "brand": "sailor",
   "url": "https://www.penboutique.com/products/sailor-bottled-ink-2025-pen-show-20ml-north-america-exclusive",
@@ -9,11 +9,12 @@
   "found_at": "2026-12-06T19:22:41+00:00",
   "upcoming": null,
   "published_at": "2026-12-05T16:48:17-05:00",
-  "baseline": false
+  "baseline": false,
+  "approved_into": "sailor-pen-show-2025"
  },
  {
   "id": "find-penboutique-sailor-bottled-ink-2026-pen-show-20ml-north-america-exclusive",
-  "status": "pending",
+  "status": "approved",
   "store_id": "penboutique",
   "brand": "sailor",
   "url": "https://www.penboutique.com/products/sailor-bottled-ink-2026-pen-show-20ml-north-america-exclusive",
@@ -21,6 +22,7 @@
   "found_at": "2026-12-06T19:22:41+00:00",
   "upcoming": null,
   "published_at": "2026-12-05T16:48:15-05:00",
-  "baseline": false
+  "baseline": false,
+  "approved_into": "sailor-pen-show-2026"
  }
 ]
