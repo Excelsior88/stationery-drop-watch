@@ -4129,5 +4129,23 @@
   "url": "https://yosekastationery.com/products/hobonichi-original-cover-2027-mina-perhonen-felice-blue-a6",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-07T19:49:31+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "A6 cover · Akiko Miyakoshi: An Airport at Night",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-a6-original-planner-cover-akiko-miyakoshi-an-airport-at-night",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-07T19:51:34+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://goldspot.com/products/rhodia-goalbook-dot-grid-notebook-in-peacock-5-75-x-8-25",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
