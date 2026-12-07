@@ -690,33 +690,57 @@ def check_hobonichi(store):
         out.append(rec)
     return out
 
+REAL_STATUSES = ("in_stock", "sold_out", "preorder", "coming_soon")  # everything a check can read except "unknown"
+
+
+def last_real_status(old):
+    """The last status a check actually read for this row, or None.
+
+    A failed check ("unknown") keeps the status it interrupted in status_held, through any number of failed checks
+    in a row. Rows with no real read yet (brand new, or unknown since before status_held existed) have none.
+    """
+    if not old:
+        return None
+    if old.get("status") != "unknown":
+        return old.get("status")  # a read status, judged exactly as before
+    held = old.get("status_held")
+    return held if held in REAL_STATUSES else None
+
+
 def note_transition(old, rec, changes):
     """Record one listing against its previous row.
 
     A first observation only sets first_seen. A later real status change is appended
     with no product, cover, or Weeks filter. Unknown reads do not become events.
-    An unknown gap keeps the earlier status_since, and keeps it when the same
-    status comes back. A different status after the gap still does not alert.
+    Changes are judged against the last real status, so failed checks in between do not
+    hide one: sold_out, unknown, unknown, in_stock logs sold_out -> in_stock, exactly like
+    sold_out -> in_stock. The same status coming back after a gap is not a change, and
+    keeps the earlier status_since. A row with no real read yet never logs a change,
+    and neither does a row coming back from gone.
     """
     if rec.get("store_id") in link_only_ids():
         return changes  # link-only shops never log restock events (owner t1866u, Nov 23, 2026)
     rec["first_seen"] = old.get("first_seen", rec["checked_at"]) if old else rec["checked_at"]
     rec["status_since"] = old.get("status_since") if old and old["status"] == rec["status"] else rec["checked_at"]
-    if old and rec["status"] != "unknown" and old["status"] not in ("unknown", rec["status"]):
+    prior = last_real_status(old)
+    if rec["status"] == "unknown":
+        if prior:
+            rec["status_since"] = old.get("status_since")  # transient failure: don't reset the clock
+            if not rec.get("gone"):
+                # Remember the status that clock belongs to. A gone row (the shop's page is missing, see note_gone)
+                # is not a transient failure: it drops the held status, so coming back is never announced.
+                rec["status_held"] = prior
+    elif prior and prior != rec["status"]:
         # Every real status change is logged. coming_soon -> sold_out is one of
         # those changes. It is not a restock: alerts and the restock feed only
         # take a flip to in_stock or preorder (see new_in_stock.fresh_in_stock
-        # and build_site.is_restock_event).
+        # and build_site.is_restock_event). "from" is always a real status, never unknown.
+        # status_since is this check's time (set above), which the drop-alert gate matches against "at".
         changes.append(dict(at=rec["checked_at"], store_id=rec["store_id"], store=rec["store"], label=rec["label"],
                             url=rec["url"], **({"section": rec["section"]} if rec.get("section") else {}),
-                            **{"from": old["status"], "to": rec["status"]}))
-    elif old and rec["status"] == "unknown" and old["status"] != "unknown":
-        rec["status_since"] = old.get("status_since")  # transient failure: don't reset the clock
-        rec["status_held"] = old["status"]  # the status that clock belongs to, for when the fetch works again
-    elif old and rec["status"] == "unknown" and old.get("status_held"):
-        rec["status_held"] = old["status_held"]
-    elif old and old.get("status") == "unknown" and rec["status"] != "unknown" and old.get("status_held") == rec["status"]:
-        rec["status_since"] = old.get("status_since") or rec["checked_at"]
+                            **{"from": prior, "to": rec["status"]}))
+    elif prior and old["status"] == "unknown":
+        rec["status_since"] = old.get("status_since") or rec["checked_at"]  # same status back after a gap
     if rec.get("status") != "unknown":
         rec.pop("status_held", None)
     return changes
