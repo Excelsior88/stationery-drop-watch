@@ -4066,5 +4066,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_tiecandy/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-07T02:48:04+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-yumi-kitagishi-white-cat-wallpaper",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
