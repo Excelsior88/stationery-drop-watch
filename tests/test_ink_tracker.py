@@ -230,5 +230,20 @@ class AddedNov27Tests(unittest.TestCase):
                     self.assertIn(f"variant={l['variant_id']}", l["url"])
 
 
+class AddedDec7Tests(unittest.TestCase):
+    """Sailor Pen Show 2025 and 2026 inks at Pen Boutique (owner yes, card t2727s12147, Dec 7, 2026)."""
+    def test_pen_show_inks_approved_from_pending(self):
+        inks = {i["id"]: i for i in json.loads((ROOT / "inks.json").read_text())["inks"]}
+        pending = {f["id"]: f for f in json.loads((ROOT / "data" / "inks" / "pending.json").read_text())}
+        for year in ("2025", "2026"):
+            ink = inks[f"sailor-pen-show-{year}"]
+            self.assertEqual(ink["brand"], "sailor")
+            self.assertEqual(ink["kind"], "Bottled ink, 20ml")
+            url = f"https://www.penboutique.com/products/sailor-bottled-ink-{year}-pen-show-20ml-north-america-exclusive"
+            self.assertEqual([(l["store_id"], l["url"]) for l in ink["listings"]], [("penboutique", url)])
+            find = pending[f"find-penboutique-sailor-bottled-ink-{year}-pen-show-20ml-north-america-exclusive"]
+            self.assertEqual((find["status"], find["approved_into"]), ("approved", ink["id"]))
+
+
 if __name__ == "__main__":
     unittest.main()

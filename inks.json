@@ -1518,6 +1518,36 @@
      "variant_title": "Tinseltown"
     }
    ]
+  },
+  {
+   "id": "sailor-pen-show-2025",
+   "brand": "sailor",
+   "name": "Sailor Pen Show ink: 2025 (North America exclusive)",
+   "kind": "Bottled ink, 20ml",
+   "added": "2026-12-07",
+   "note": "Pen Boutique lists the Pen Show inks as a North America exclusive.",
+   "listings": [
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/sailor-bottled-ink-2025-pen-show-20ml-north-america-exclusive",
+     "source_title": "Sailor Bottled Ink - 2025 Pen Show - 20ml (North America Exclusive)"
+    }
+   ]
+  },
+  {
+   "id": "sailor-pen-show-2026",
+   "brand": "sailor",
+   "name": "Sailor Pen Show ink: 2026 (North America exclusive)",
+   "kind": "Bottled ink, 20ml",
+   "added": "2026-12-07",
+   "note": "Pen Boutique lists the Pen Show inks as a North America exclusive.",
+   "listings": [
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/sailor-bottled-ink-2026-pen-show-20ml-north-america-exclusive",
+     "source_title": "Sailor Bottled Ink - 2026 Pen Show - 20ml (North America Exclusive)"
+    }
+   ]
   }
  ]
 }
