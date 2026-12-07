@@ -1,6 +1,6 @@
 {
  "about": "Lamy special and limited edition release calendar (/lamy-special-edition-release-calendar/). Built by scripts/build_site.py. Nothing here is fetched automatically: pens, dates, sources and shop URLs are entered by hand after opening each page. Stock status shows only when the existing checker already reports that exact URL in data/stock.json; otherwise no status. Only shops in 'shops' may be linked; each needs authorization evidence. No Amazon or affiliate links.",
- "verified": "2026-12-06",
+ "verified": "2026-12-07",
  "latest_max": 20,
  "older_max": 50,
  "lamy_us_store": {
