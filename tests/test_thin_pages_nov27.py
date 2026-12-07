@@ -87,7 +87,7 @@ class MergeTests(unittest.TestCase):
                 self.assertNotIn(f'id="{sid}"', doc, slug)
 
     def test_sitemap_count(self):
-        self.assertEqual(self.sitemap.count("<loc>"), 94)  # (Nov 29: +1 Christmas cutoff guide)
+        self.assertEqual(self.sitemap.count("<loc>"), 96)  # (Dec 7: +2 Weeks design pages, Snufkin and Mega Poppy Red) (Nov 29: +1 Christmas cutoff guide)
 
     def test_tracker_rows_point_merged_designs_at_the_parent(self):
         hob = (ROOT / "site/hobonichi-restock-tracker/index.html").read_text()
