@@ -10,8 +10,8 @@ https://:version.:project.pages.dev/*
 # serves HTTPS; every other name is a DNS-only mail record). Not on the preload list: that is hard to undo and needs the owner's yes.
 # Security headers for the live site. Cloudflare Pages already sends X-Content-Type-Options: nosniff and
 # Referrer-Policy: strict-origin-when-cross-origin (checked live Nov 22, 2026), so they are not repeated here.
-# Pages Functions (including /api/subscribe) do not receive these headers. That fallback page uses an inline <style>,
-# which this policy would block; leave the function response alone (Functions never get these headers).
+# Pages Functions (including /api/subscribe) do not receive these headers. The subscribe function sets its own
+# Content-Security-Policy (its fallback page uses an inline <style>, which this policy would block) and HSTS.
 # CSP is enforced (it was report-only until Nov 25, 2026). Origins below are the ones pages, site/assets/app.js, and site/assets/style.css actually load,
 # plus Cloudflare's edge-injected Web Analytics beacon:
 # same-origin documents, styles, fonts, images, and the signup fetch, Turnstile's script and challenge frame

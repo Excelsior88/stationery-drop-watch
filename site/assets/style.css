@@ -28,7 +28,7 @@ body{margin:0;color:var(--ink);font:16px/1.6 var(--sans);
   background-color:var(--paper);
   background-image:radial-gradient(circle at 1px 1px,rgba(120,100,70,.18) 1px,transparent 1.2px);
   background-size:18px 18px}
-a{color:var(--accent-2)} a:hover{color:var(--accent)}
+a{color:var(--accent)} a:hover{color:var(--accent-2)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 h1,h2,h3,h4{font-family:var(--serif);line-height:1.2;color:var(--ink);font-weight:600}
 h1{font-size:clamp(2rem,4.5vw,3.1rem);margin:.2em 0 .3em;letter-spacing:-.01em}
@@ -391,6 +391,12 @@ div.site-nav{display:flex;flex-wrap:wrap;gap:4px}
   .signup-strip input[type=email]{flex:1 1 auto}
   .site-nav{flex-wrap:nowrap}.nav-trackers,.nav-rest{display:contents}
 }
+/* .site-nav matches the wrapper and the bar, so margin:-12px was applied twice and the bar
+   crossed the viewport (left edge at -4px) from 901px through the 1180px column. One margin
+   stays on the wrapper here. Wider than that, the centered column absorbs the second offset. */
+@media (min-width:901px) and (max-width:1200px){
+  nav.site-nav-bar{margin-left:0;margin-right:0}
+}
 /* Pre-launch audit fixes */
 h1{text-wrap:wrap}h2{text-wrap:balance}
 .follow-card h2.h3{font-size:1.17em;margin:0}
@@ -415,27 +421,6 @@ nav a:focus-visible,button:focus-visible,.btn:focus-visible,.btn-ghost:focus-vis
 .region{display:inline-block;margin-left:.35em;padding:0 .35em;border:1px solid currentColor;border-radius:3px;font-size:.7rem;line-height:1.4;letter-spacing:.04em;color:#6b6259;vertical-align:.1em;font-weight:600}
 .sub.variant{color:#4a423b}
 .card-filter{margin:0 0 1rem}
-
-/* Traveler's size guide: headline and intro use the same column as the sections.
-   The comparison table scrolls inside its frame instead of widening the page. */
-.tn-size > h1,.tn-size > .lede,.tn-size > .eyebrow{max-width:none}
-.tn-size .table-wrap{display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.tn-size table.compare{width:100%;min-width:44rem}
-.tn-size table.compare td{min-width:12rem;overflow-wrap:break-word}
-.tn-size table.compare thead th:first-child{position:sticky;left:0;z-index:3;background:var(--paper-2)}
-.tn-size table.compare th[scope=row]{position:sticky;left:0;z-index:2;background:var(--paper);box-shadow:1px 0 0 var(--line)}
-@media (max-width:700px){
-  .tn-size table.compare th[scope=row]{white-space:normal;width:6.6rem;min-width:6.6rem;max-width:6.6rem}
-  .tn-size table.compare td{min-width:13rem}
-}
-.tn-size caption.sr{caption-side:top}
-/* Narrow-screen only: hint that the size table scrolls sideways. Hidden on desktop. */
-.table-scroll-hint{display:none}
-@media (max-width:760px){
-  .tn-size .table-scroll{min-width:0;max-width:100%}
-  .tn-size .table-scroll-hint{display:block;margin:0 0 8px;font-size:.8rem;font-weight:500;color:var(--ink-2)}
-}
-
 
 /* Homepage hero, tracker cards, and the monitoring strip. Existing palette and Newsreader only. */
 :root{--mast:7.5rem}
@@ -517,12 +502,10 @@ button.group-toggle[hidden]{display:none}
 .group-fold>.group-sec,.group-fold>.group-body,.group-fold>ul.link-list{padding:0 24px 18px}
 .fmt-head{display:flex;flex-direction:column;align-items:center;gap:6px}
 .fmt-art{display:flex;align-items:flex-end;justify-content:center;width:100%;height:85px}
-.tn-size .fmt-art{height:92px}
 .fmt-icon{display:block;flex:none}
 table.stock.compare thead th{vertical-align:top}
 @media (max-width:700px){
   .fmt-art{height:calc(85px * .7)}
-  .tn-size .fmt-art{height:calc(92px * .7)}
   .fmt-icon{width:calc(var(--iw) * .7);height:calc(var(--ih) * .7)}
 }
 .card>.group-fold>summary{padding:12px 0 12px 1.4em}

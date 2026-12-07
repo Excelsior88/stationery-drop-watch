@@ -25,7 +25,7 @@ class PublicStockTests(unittest.TestCase):
         for row in self.pub["products"]:
             for k in site.PUBLIC_STOCK_DROP:
                 self.assertNotIn(k, row)
-        self.assertEqual(set(site.PUBLIC_STOCK_DROP), {"error", "available_variants", "total_variants"})
+        self.assertEqual(set(site.PUBLIC_STOCK_DROP), {"error", "available_variants", "total_variants", "status_held"})
         self.assertEqual({k for k in self.pub if k != "products"}, {k for k in self.raw if k != "products"})
 
     def test_keeps_every_field_the_alert_routine_reads(self):
