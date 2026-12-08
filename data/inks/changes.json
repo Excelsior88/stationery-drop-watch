@@ -317,5 +317,27 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-08T14:25:06+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Fir & Fog",
+  "url": "https://www.gouletpens.com/products/diamine-fire-fog-50ml-bottled-ink",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-08T14:25:27+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Gala",
+  "url": "https://www.gouletpens.com/products/diamine-gala-50ml-bottled-ink",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
