@@ -3679,6 +3679,15 @@ def _names(xs):
     xs = list(xs)
     return ", ".join(xs[:-1]) + " and " + xs[-1] if len(xs) > 1 else "".join(xs)
 
+_EDITION_SUFFIX = re.compile(r" \((?:English|Japanese) edition\)$")
+
+def _shop_item_name(l, canon):
+    """Design name for one shop row. A row that is one edition of a two-edition official listing keeps its edition
+    label, so the English and Japanese lines at the same shop never read the same (Dec 8, 2026)."""
+    name = canon.get(l.get("canonical") or "") or l.get("title") or l["label"]
+    m = _EDITION_SUFFIX.search(l.get("label") or "")
+    return name + m.group(0) if m and not name.endswith(m.group(0)) else name
+
 def _shop_table(ls, links=()):
     rank = {s["id"]: i for i, s in enumerate(stores["stores"])}
     canon = {c["id"]: c["label"] for c in stores["canonical"]}
@@ -3689,7 +3698,7 @@ def _shop_table(ls, links=()):
     rows = []
     for sid in sorted(by, key=lambda s: (min(order[l["status"]] for l in by[s]), rank.get(s, 99))):
         items = "".join(
-            f'<li><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(canon.get(l.get("canonical") or "") or l.get("title") or l["label"])}</a> '
+            f'<li><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(_shop_item_name(l, canon))}</a> '
             f'{status_badge(l["status"])}</li>'
             for l in sorted(by[sid], key=lambda l: (order[l["status"]], l["label"])))
         rows.append(f'<tr><td>{E(by[sid][0]["store"])}{region_tag(sid)}</td><td><ul class="wtb-items">{items}</ul></td></tr>')

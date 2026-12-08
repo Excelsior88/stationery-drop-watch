@@ -79,7 +79,7 @@ class TrackerDataFileTests(unittest.TestCase):
         self.assertIsNotNone(m)
         rows = json.loads(site.TRACKER_DATA_FILES[m.group(1)])
         self.assertGreater(len(rows["r"] if isinstance(rows, dict) else rows), 500)
-        self.assertLess(len(doc.encode()), 600_000)  # was about 1 MB with the rows inline
+        self.assertLess(len(doc.encode()), 640_000)  # was about 1 MB with the rows inline; 600_000 until the 48 Japanese-edition rows (Dec 8, 2026)
         noscript = re.search(r'<div id="rows" class="tracker-groups"><noscript>(.*?)</noscript></div>', doc, re.S).group(1)
         text = html.unescape(re.sub(r"<[^>]+>", " ", noscript))
         for status in ("Sold out", "In stock"):

@@ -806,12 +806,21 @@
     },
     {
      "canonical": "weeks-midnight-blue",
-     "label": "Weeks · Colors: Midnight Blue",
+     "label": "Weeks · Colors: Midnight Blue (English edition)",
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/",
      "source_key": "wb27_colorsmblue",
-     "source_title": "Midnight Blue",
+     "source_title": "Midnight Blue (English edition)",
      "sale_key_suffix": "_me"
+    },
+    {
+     "canonical": "weeks-midnight-blue",
+     "label": "Weeks · Colors: Midnight Blue (Japanese edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/#japanese-edition",
+     "source_key": "wb27_colorsmblue",
+     "source_title": "Midnight Blue (Japanese edition)",
+     "sale_key_suffix": "_m"
     },
     {
      "canonical": "weeks-moomin-table",
@@ -823,21 +832,39 @@
     },
     {
      "canonical": "weeks-white-cat",
-     "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper",
+     "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper (English edition)",
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kitagishi/",
      "source_key": "wb27_kitagishi",
-     "source_title": "White Cat Wallpaper",
+     "source_title": "White Cat Wallpaper (English edition)",
+     "sale_key_suffix": "_me"
+    },
+    {
+     "canonical": "weeks-white-cat",
+     "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper (Japanese edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kitagishi/#japanese-edition",
+     "source_key": "wb27_kitagishi",
+     "source_title": "White Cat Wallpaper (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-mega-candy-dream",
+     "label": "Weeks Mega · Bow & Tie: Candy Dream (English edition)",
+     "type": "Weeks Mega",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_tiecandy/",
+     "source_key": "wb27_m_tiecandy",
+     "source_title": "Candy Dream (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-mega-candy-dream",
-     "label": "Weeks Mega · Bow & Tie: Candy Dream",
+     "label": "Weeks Mega · Bow & Tie: Candy Dream (Japanese edition)",
      "type": "Weeks Mega",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_tiecandy/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_tiecandy/#japanese-edition",
      "source_key": "wb27_m_tiecandy",
-     "source_title": "Candy Dream",
-     "sale_key_suffix": "_me"
+     "source_title": "Candy Dream (Japanese edition)",
+     "sale_key_suffix": "_m"
     },
     {
      "canonical": "cover-a6-moomin",
@@ -857,147 +884,291 @@
     },
     {
      "canonical": "weeks-starlight",
-     "label": "Weeks · tanakadaisuke: Starlight",
+     "label": "Weeks · tanakadaisuke: Starlight (English edition)",
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tdaisuke/",
      "source_key": "wb27_tdaisuke",
-     "source_title": "tanakadaisuke: Starlight",
+     "source_title": "tanakadaisuke: Starlight (English edition)",
      "sale_key_suffix": "_me"
     },
     {
+     "canonical": "weeks-starlight",
+     "label": "Weeks · tanakadaisuke: Starlight (Japanese edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tdaisuke/#japanese-edition",
+     "source_key": "wb27_tdaisuke",
+     "source_title": "tanakadaisuke: Starlight (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
      "canonical": "weeks-pink-sapphire",
-     "label": "Weeks · Colors: Pink Sapphire",
+     "label": "Weeks · Colors: Pink Sapphire (English edition)",
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorspsapphire/",
-     "source_title": "Pink Sapphire",
+     "source_title": "Pink Sapphire (English edition)",
      "source_key": "wb27_colorspsapphire",
      "sale_key_suffix": "_me"
     },
     {
+     "canonical": "weeks-pink-sapphire",
+     "label": "Weeks · Colors: Pink Sapphire (Japanese edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorspsapphire/#japanese-edition",
+     "source_key": "wb27_colorspsapphire",
+     "source_title": "Pink Sapphire (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
      "canonical": "weeks-sea-glass",
-     "label": "Weeks · Colors: Sea Glass",
+     "label": "Weeks · Colors: Sea Glass (English edition)",
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorssglass/",
-     "source_title": "Sea Glass",
+     "source_title": "Sea Glass (English edition)",
      "source_key": "wb27_colorssglass",
      "sale_key_suffix": "_me"
     },
     {
+     "canonical": "weeks-sea-glass",
+     "label": "Weeks · Colors: Sea Glass (Japanese edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorssglass/#japanese-edition",
+     "source_key": "wb27_colorssglass",
+     "source_title": "Sea Glass (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
      "canonical": "weeks-va-welcome",
-     "label": "Weeks · V&A: Welcome to the V&A",
+     "label": "Weeks · V&A: Welcome to the V&A (English edition)",
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_vawelcome/",
-     "source_title": "Welcome to the V&A",
+     "source_title": "Welcome to the V&A (English edition)",
      "source_key": "wb27_vawelcome",
      "sale_key_suffix": "_me"
     },
     {
+     "canonical": "weeks-va-welcome",
+     "label": "Weeks · V&A: Welcome to the V&A (Japanese edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_vawelcome/#japanese-edition",
+     "source_key": "wb27_vawelcome",
+     "source_title": "Welcome to the V&A (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
      "canonical": "weeks-va-leicester",
-     "label": "Weeks · V&A: Leicester",
+     "label": "Weeks · V&A: Leicester (English edition)",
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_valeicester/",
-     "source_title": "Leicester",
+     "source_title": "Leicester (English edition)",
      "source_key": "wb27_valeicester",
      "sale_key_suffix": "_me"
     },
     {
+     "canonical": "weeks-va-leicester",
+     "label": "Weeks · V&A: Leicester (Japanese edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_valeicester/#japanese-edition",
+     "source_key": "wb27_valeicester",
+     "source_title": "Leicester (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
      "canonical": "weeks-mega-midnight-blue",
-     "label": "Weeks Mega · Colors: Midnight Blue",
+     "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
      "type": "Weeks Mega",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
-     "source_title": "Midnight Blue",
+     "source_title": "Midnight Blue (English edition)",
      "source_key": "wb27_m_colorsmblue",
      "sale_key_suffix": "_me"
     },
     {
+     "canonical": "weeks-mega-midnight-blue",
+     "label": "Weeks Mega · Colors: Midnight Blue (Japanese edition)",
+     "type": "Weeks Mega",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/#japanese-edition",
+     "source_key": "wb27_m_colorsmblue",
+     "source_title": "Midnight Blue (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
      "canonical": "weeks-shirt-graph-plaid",
-     "label": "Weeks · Shirt Fabric: Graph Plaid",
+     "label": "Weeks · Shirt Fabric: Graph Plaid (English edition)",
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/",
-     "source_title": "Graph Plaid",
+     "source_title": "Graph Plaid (English edition)",
      "source_key": "wb27_shirtfplaid",
      "sale_key_suffix": "_me"
     },
     {
+     "canonical": "weeks-shirt-graph-plaid",
+     "label": "Weeks · Shirt Fabric: Graph Plaid (Japanese edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/#japanese-edition",
+     "source_key": "wb27_shirtfplaid",
+     "source_title": "Graph Plaid (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
      "canonical": "weeks-paper-frosty-jade",
-     "label": "Weeks · Paper Series: Frosty Jade",
+     "label": "Weeks · Paper Series: Frosty Jade (English edition)",
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_paperfjade/",
-     "source_title": "Frosty Jade",
+     "source_title": "Frosty Jade (English edition)",
      "source_key": "wb27_paperfjade",
      "sale_key_suffix": "_me"
     },
     {
+     "canonical": "weeks-paper-frosty-jade",
+     "label": "Weeks · Paper Series: Frosty Jade (Japanese edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_paperfjade/#japanese-edition",
+     "source_key": "wb27_paperfjade",
+     "source_title": "Frosty Jade (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
      "canonical": "weeks-floral-remedy",
-     "label": "Weeks · Liberty Fabrics: Floral Remedy",
+     "label": "Weeks · Liberty Fabrics: Floral Remedy (English edition)",
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_libertyfloral/",
-     "source_title": "Floral Remedy",
+     "source_title": "Floral Remedy (English edition)",
      "source_key": "wb27_libertyfloral",
      "sale_key_suffix": "_me"
     },
     {
+     "canonical": "weeks-floral-remedy",
+     "label": "Weeks · Liberty Fabrics: Floral Remedy (Japanese edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_libertyfloral/#japanese-edition",
+     "source_key": "wb27_libertyfloral",
+     "source_title": "Floral Remedy (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
      "canonical": "weeks-once-in-spring",
-     "label": "Weeks · Akiko Miyakoshi: Once, in Spring",
+     "label": "Weeks · Akiko Miyakoshi: Once, in Spring (English edition)",
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
-     "source_title": "Akiko Miyakoshi: Once, in Spring",
+     "source_title": "Akiko Miyakoshi: Once, in Spring (English edition)",
      "source_key": "wb27_miyakoshi",
      "sale_key_suffix": "_me"
     },
     {
+     "canonical": "weeks-once-in-spring",
+     "label": "Weeks · Akiko Miyakoshi: Once, in Spring (Japanese edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/#japanese-edition",
+     "source_key": "wb27_miyakoshi",
+     "source_title": "Akiko Miyakoshi: Once, in Spring (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
      "canonical": "weeks-meteor-shower",
-     "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest",
+     "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest (English edition)",
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kubota/",
-     "source_title": "Hiroko Kubota: Meteor Shower in the Light Blue Forest",
+     "source_title": "Hiroko Kubota: Meteor Shower in the Light Blue Forest (English edition)",
      "source_key": "wb27_kubota",
      "sale_key_suffix": "_me"
     },
     {
+     "canonical": "weeks-meteor-shower",
+     "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest (Japanese edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kubota/#japanese-edition",
+     "source_key": "wb27_kubota",
+     "source_title": "Hiroko Kubota: Meteor Shower in the Light Blue Forest (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
      "canonical": "hon-a5-slash-navy",
-     "label": "HON A5 · Slash (Navy)",
+     "label": "HON A5 · Slash (Navy) (English edition)",
      "type": "HON",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_slashnv/",
-     "source_title": "Slash (Navy)",
+     "source_title": "Slash (Navy) (English edition)",
      "source_key": "cb27_hon_slashnv",
      "sale_key_suffix": "_me"
     },
     {
+     "canonical": "hon-a5-slash-navy",
+     "label": "HON A5 · Slash (Navy) (Japanese edition)",
+     "type": "HON",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_slashnv/#japanese-edition",
+     "source_key": "cb27_hon_slashnv",
+     "source_title": "Slash (Navy) (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
      "canonical": "hon-a6-slash-navy",
-     "label": "HON A6 · Slash (Navy)",
+     "label": "HON A6 · Slash (Navy) (English edition)",
      "type": "HON",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_slashnv/",
-     "source_title": "Slash (Navy)",
+     "source_title": "Slash (Navy) (English edition)",
      "source_key": "ob27_hon_slashnv",
      "sale_key_suffix": "_me"
     },
     {
+     "canonical": "hon-a6-slash-navy",
+     "label": "HON A6 · Slash (Navy) (Japanese edition)",
+     "type": "HON",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_slashnv/#japanese-edition",
+     "source_key": "ob27_hon_slashnv",
+     "source_title": "Slash (Navy) (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
      "canonical": "hon-a5-sheep",
-     "label": "HON A5 · Bow & Tie: Sheep Sheep Sheep",
+     "label": "HON A5 · Bow & Tie: Sheep Sheep Sheep (English edition)",
      "type": "HON",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_tiesheep/",
-     "source_title": "Bow & Tie: Sheep Sheep Sheep",
+     "source_title": "Bow & Tie: Sheep Sheep Sheep (English edition)",
      "source_key": "cb27_hon_tiesheep",
      "sale_key_suffix": "_me"
     },
     {
+     "canonical": "hon-a5-sheep",
+     "label": "HON A5 · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+     "type": "HON",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_tiesheep/#japanese-edition",
+     "source_key": "cb27_hon_tiesheep",
+     "source_title": "Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
      "canonical": "hon-a6-sheep",
-     "label": "HON A6 · Bow & Tie: Sheep Sheep Sheep",
+     "label": "HON A6 · Bow & Tie: Sheep Sheep Sheep (English edition)",
      "type": "HON",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_tiesheep/",
-     "source_title": "Bow & Tie: Sheep Sheep Sheep",
+     "source_title": "Bow & Tie: Sheep Sheep Sheep (English edition)",
      "source_key": "ob27_hon_tiesheep",
      "sale_key_suffix": "_me"
     },
     {
+     "canonical": "hon-a6-sheep",
+     "label": "HON A6 · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+     "type": "HON",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_tiesheep/#japanese-edition",
+     "source_key": "ob27_hon_tiesheep",
+     "source_title": "Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
      "canonical": "weeks-canaria-yellow",
-     "label": "Weeks · Colors: Canaria Yellow",
+     "label": "Weeks · Colors: Canaria Yellow (English edition)",
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorscyellow/",
      "source_key": "wb27_colorscyellow",
-     "source_title": "Canaria Yellow",
+     "source_title": "Canaria Yellow (English edition)",
      "sale_key_suffix": "_me"
+    },
+    {
+     "canonical": "weeks-canaria-yellow",
+     "label": "Weeks · Colors: Canaria Yellow (Japanese edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorscyellow/#japanese-edition",
+     "source_key": "wb27_colorscyellow",
+     "source_title": "Canaria Yellow (Japanese edition)",
+     "sale_key_suffix": "_m"
     },
     {
      "canonical": "cover-a6-white-cat-house",
@@ -1049,66 +1220,129 @@
     },
     {
      "canonical": "weeks-sheep",
-     "label": "Weeks · Bow & Tie: Sheep Sheep Sheep",
+     "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (English edition)",
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/",
      "source_key": "wb27_tiesheep",
-     "source_title": "Bow & Tie: Sheep Sheep Sheep",
+     "source_title": "Bow & Tie: Sheep Sheep Sheep (English edition)",
+     "sale_key_suffix": "_me"
+    },
+    {
+     "canonical": "weeks-sheep",
+     "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/#japanese-edition",
+     "source_key": "wb27_tiesheep",
+     "source_title": "Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-leather-forest",
+     "label": "Weeks · Leather: Forest Green (English edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_classicfgreen/",
+     "source_key": "wb27_classicfgreen",
+     "source_title": "Leather: Forest Green (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-leather-forest",
-     "label": "Weeks · Leather: Forest Green",
+     "label": "Weeks · Leather: Forest Green (Japanese edition)",
      "type": "Weeks",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_classicfgreen/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_classicfgreen/#japanese-edition",
      "source_key": "wb27_classicfgreen",
-     "source_title": "Leather: Forest Green",
+     "source_title": "Leather: Forest Green (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-mega-canaria-yellow",
+     "label": "Weeks Mega · Colors: Canaria Yellow (English edition)",
+     "type": "Weeks Mega",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorscyellow/",
+     "source_key": "wb27_m_colorscyellow",
+     "source_title": "Colors: Canaria Yellow (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-mega-canaria-yellow",
-     "label": "Weeks Mega · Colors: Canaria Yellow",
+     "label": "Weeks Mega · Colors: Canaria Yellow (Japanese edition)",
      "type": "Weeks Mega",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorscyellow/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorscyellow/#japanese-edition",
      "source_key": "wb27_m_colorscyellow",
-     "source_title": "Colors: Canaria Yellow",
+     "source_title": "Colors: Canaria Yellow (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-mega-poppy-red",
+     "label": "Weeks Mega · Colors: Poppy Red (English edition)",
+     "type": "Weeks Mega",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
+     "source_key": "wb27_m_colorspred",
+     "source_title": "Colors: Poppy Red (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-mega-poppy-red",
-     "label": "Weeks Mega · Colors: Poppy Red",
+     "label": "Weeks Mega · Colors: Poppy Red (Japanese edition)",
      "type": "Weeks Mega",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/#japanese-edition",
      "source_key": "wb27_m_colorspred",
-     "source_title": "Colors: Poppy Red",
+     "source_title": "Colors: Poppy Red (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-mega-pink-sapphire",
+     "label": "Weeks Mega · Colors: Pink Sapphire (English edition)",
+     "type": "Weeks Mega",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspsapphire/",
+     "source_key": "wb27_m_colorspsapphire",
+     "source_title": "Colors: Pink Sapphire (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-mega-pink-sapphire",
-     "label": "Weeks Mega · Colors: Pink Sapphire",
+     "label": "Weeks Mega · Colors: Pink Sapphire (Japanese edition)",
      "type": "Weeks Mega",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspsapphire/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspsapphire/#japanese-edition",
      "source_key": "wb27_m_colorspsapphire",
-     "source_title": "Colors: Pink Sapphire",
+     "source_title": "Colors: Pink Sapphire (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-mega-sea-glass",
+     "label": "Weeks Mega · Colors: Sea Glass (English edition)",
+     "type": "Weeks Mega",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorssglass/",
+     "source_key": "wb27_m_colorssglass",
+     "source_title": "Colors: Sea Glass (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-mega-sea-glass",
-     "label": "Weeks Mega · Colors: Sea Glass",
+     "label": "Weeks Mega · Colors: Sea Glass (Japanese edition)",
      "type": "Weeks Mega",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorssglass/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorssglass/#japanese-edition",
      "source_key": "wb27_m_colorssglass",
-     "source_title": "Colors: Sea Glass",
+     "source_title": "Colors: Sea Glass (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-mega-sheep",
+     "label": "Weeks Mega · Bow & Tie: Sheep Sheep Sheep (English edition)",
+     "type": "Weeks Mega",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_tiesheep/",
+     "source_key": "wb27_m_tiesheep",
+     "source_title": "Bow & Tie: Sheep Sheep Sheep (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-mega-sheep",
-     "label": "Weeks Mega · Bow & Tie: Sheep Sheep Sheep",
+     "label": "Weeks Mega · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
      "type": "Weeks Mega",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_tiesheep/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_tiesheep/#japanese-edition",
      "source_key": "wb27_m_tiesheep",
-     "source_title": "Bow & Tie: Sheep Sheep Sheep",
-     "sale_key_suffix": "_me"
+     "source_title": "Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+     "sale_key_suffix": "_m"
     },
     {
      "canonical": "cover-a6-akiko-miyakoshi-airport",
@@ -1312,201 +1546,399 @@
     },
     {
      "canonical": "weeks-leather-noble-silver",
-     "label": "Weeks · Leather: Noble Silver",
+     "label": "Weeks · Leather: Noble Silver (English edition)",
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_classicsilver/",
      "source_key": "wb27_classicsilver",
-     "source_title": "Leather: Noble Silver",
+     "source_title": "Leather: Noble Silver (English edition)",
+     "sale_key_suffix": "_me"
+    },
+    {
+     "canonical": "weeks-leather-noble-silver",
+     "label": "Weeks · Leather: Noble Silver (Japanese edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_classicsilver/#japanese-edition",
+     "source_key": "wb27_classicsilver",
+     "source_title": "Leather: Noble Silver (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-poppy-red",
+     "label": "Weeks · Colors: Poppy Red (English edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorspred/",
+     "source_key": "wb27_colorspred",
+     "source_title": "Colors: Poppy Red (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-poppy-red",
-     "label": "Weeks · Colors: Poppy Red",
+     "label": "Weeks · Colors: Poppy Red (Japanese edition)",
      "type": "Weeks",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorspred/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorspred/#japanese-edition",
      "source_key": "wb27_colorspred",
-     "source_title": "Colors: Poppy Red",
+     "source_title": "Colors: Poppy Red (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-lionni-frederick",
+     "label": "Weeks · Leo Lionni: Frederick (Poet) (English edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_lionni/",
+     "source_key": "wb27_lionni",
+     "source_title": "Leo Lionni: Frederick (Poet) (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-lionni-frederick",
-     "label": "Weeks · Leo Lionni: Frederick (Poet)",
+     "label": "Weeks · Leo Lionni: Frederick (Poet) (Japanese edition)",
      "type": "Weeks",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_lionni/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_lionni/#japanese-edition",
      "source_key": "wb27_lionni",
-     "source_title": "Leo Lionni: Frederick (Poet)",
+     "source_title": "Leo Lionni: Frederick (Poet) (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-mother-mr-saturn",
+     "label": "Weeks · MOTHER: Mr. Saturn Pattern (English edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_mother/",
+     "source_key": "wb27_mother",
+     "source_title": "MOTHER: Mr. Saturn Pattern (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-mother-mr-saturn",
-     "label": "Weeks · MOTHER: Mr. Saturn Pattern",
+     "label": "Weeks · MOTHER: Mr. Saturn Pattern (Japanese edition)",
      "type": "Weeks",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_mother/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_mother/#japanese-edition",
      "source_key": "wb27_mother",
-     "source_title": "MOTHER: Mr. Saturn Pattern",
+     "source_title": "MOTHER: Mr. Saturn Pattern (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-natal-lucky-swallow",
+     "label": "Weeks · Natal Design: Lucky Swallow (English edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_natal/",
+     "source_key": "wb27_natal",
+     "source_title": "Natal Design: Lucky Swallow (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-natal-lucky-swallow",
-     "label": "Weeks · Natal Design: Lucky Swallow",
+     "label": "Weeks · Natal Design: Lucky Swallow (Japanese edition)",
      "type": "Weeks",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_natal/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_natal/#japanese-edition",
      "source_key": "wb27_natal",
-     "source_title": "Natal Design: Lucky Swallow",
+     "source_title": "Natal Design: Lucky Swallow (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-one-piece-merry",
+     "label": "Weeks · ONE PIECE magazine: Very Very Merry! (English edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_opmmerry/",
+     "source_key": "wb27_opmmerry",
+     "source_title": "ONE PIECE magazine: Very Very Merry! (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-one-piece-merry",
-     "label": "Weeks · ONE PIECE magazine: Very Very Merry!",
+     "label": "Weeks · ONE PIECE magazine: Very Very Merry! (Japanese edition)",
      "type": "Weeks",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_opmmerry/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_opmmerry/#japanese-edition",
      "source_key": "wb27_opmmerry",
-     "source_title": "ONE PIECE magazine: Very Very Merry!",
+     "source_title": "ONE PIECE magazine: Very Very Merry! (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-paper-black-argyle",
+     "label": "Weeks · Paper Series: Black Argyle (English edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_paperbargyle/",
+     "source_key": "wb27_paperbargyle",
+     "source_title": "Paper Series: Black Argyle (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-paper-black-argyle",
-     "label": "Weeks · Paper Series: Black Argyle",
+     "label": "Weeks · Paper Series: Black Argyle (Japanese edition)",
      "type": "Weeks",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_paperbargyle/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_paperbargyle/#japanese-edition",
      "source_key": "wb27_paperbargyle",
-     "source_title": "Paper Series: Black Argyle",
+     "source_title": "Paper Series: Black Argyle (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-smooth-cafe-au-lait",
+     "label": "Weeks · Smooth: Café au Lait (English edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+     "source_key": "wb27_smoothcafe",
+     "source_title": "Smooth: Café au Lait (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-smooth-cafe-au-lait",
-     "label": "Weeks · Smooth: Café au Lait",
+     "label": "Weeks · Smooth: Café au Lait (Japanese edition)",
      "type": "Weeks",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/#japanese-edition",
      "source_key": "wb27_smoothcafe",
-     "source_title": "Smooth: Café au Lait",
+     "source_title": "Smooth: Café au Lait (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-smooth-lavender-milk",
+     "label": "Weeks · Smooth: Lavender Milk (English edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothlavender/",
+     "source_key": "wb27_smoothlavender",
+     "source_title": "Smooth: Lavender Milk (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-smooth-lavender-milk",
-     "label": "Weeks · Smooth: Lavender Milk",
+     "label": "Weeks · Smooth: Lavender Milk (Japanese edition)",
      "type": "Weeks",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothlavender/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothlavender/#japanese-edition",
      "source_key": "wb27_smoothlavender",
-     "source_title": "Smooth: Lavender Milk",
+     "source_title": "Smooth: Lavender Milk (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-puppet-sunsun-banana",
+     "label": "Weeks · PUPPET SUNSUN: Banana (English edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_sunsun/",
+     "source_key": "wb27_sunsun",
+     "source_title": "PUPPET SUNSUN: Banana (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-puppet-sunsun-banana",
-     "label": "Weeks · PUPPET SUNSUN: Banana",
+     "label": "Weeks · PUPPET SUNSUN: Banana (Japanese edition)",
      "type": "Weeks",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_sunsun/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_sunsun/#japanese-edition",
      "source_key": "wb27_sunsun",
-     "source_title": "PUPPET SUNSUN: Banana",
+     "source_title": "PUPPET SUNSUN: Banana (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-candy-dream",
+     "label": "Weeks · Bow & Tie: Candy Dream (English edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
+     "source_key": "wb27_tiecandy",
+     "source_title": "Bow & Tie: Candy Dream (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-candy-dream",
-     "label": "Weeks · Bow & Tie: Candy Dream",
+     "label": "Weeks · Bow & Tie: Candy Dream (Japanese edition)",
      "type": "Weeks",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/#japanese-edition",
      "source_key": "wb27_tiecandy",
-     "source_title": "Bow & Tie: Candy Dream",
+     "source_title": "Bow & Tie: Candy Dream (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-watanabe-petit-bloom",
+     "label": "Weeks · Yoshie Watanabe: Petit Bloom (English edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_watanabe/",
+     "source_key": "wb27_watanabe",
+     "source_title": "Yoshie Watanabe: Petit Bloom (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-watanabe-petit-bloom",
-     "label": "Weeks · Yoshie Watanabe: Petit Bloom",
+     "label": "Weeks · Yoshie Watanabe: Petit Bloom (Japanese edition)",
      "type": "Weeks",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_watanabe/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_watanabe/#japanese-edition",
      "source_key": "wb27_watanabe",
-     "source_title": "Yoshie Watanabe: Petit Bloom",
+     "source_title": "Yoshie Watanabe: Petit Bloom (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-white-line-black",
+     "label": "Weeks · White Line: Black (English edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+     "source_key": "wb27_whitelinebk",
+     "source_title": "White Line: Black (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-white-line-black",
-     "label": "Weeks · White Line: Black",
+     "label": "Weeks · White Line: Black (Japanese edition)",
      "type": "Weeks",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/#japanese-edition",
      "source_key": "wb27_whitelinebk",
-     "source_title": "White Line: Black",
+     "source_title": "White Line: Black (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-white-line-ivory",
+     "label": "Weeks · White Line: Ivory (English edition)",
+     "type": "Weeks",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelineiv/",
+     "source_key": "wb27_whitelineiv",
+     "source_title": "White Line: Ivory (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-white-line-ivory",
-     "label": "Weeks · White Line: Ivory",
+     "label": "Weeks · White Line: Ivory (Japanese edition)",
      "type": "Weeks",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelineiv/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelineiv/#japanese-edition",
      "source_key": "wb27_whitelineiv",
-     "source_title": "White Line: Ivory",
+     "source_title": "White Line: Ivory (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-mega-sneaker-lime-green",
+     "label": "Weeks Mega · Sneaker: Lime Green (English edition)",
+     "type": "Weeks Mega",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakerlgreen/",
+     "source_key": "wb27_m_sneakerlgreen",
+     "source_title": "Sneaker: Lime Green (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-mega-sneaker-lime-green",
-     "label": "Weeks Mega · Sneaker: Lime Green",
+     "label": "Weeks Mega · Sneaker: Lime Green (Japanese edition)",
      "type": "Weeks Mega",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakerlgreen/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakerlgreen/#japanese-edition",
      "source_key": "wb27_m_sneakerlgreen",
-     "source_title": "Sneaker: Lime Green",
+     "source_title": "Sneaker: Lime Green (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "weeks-mega-sneaker-mandarin-orange",
+     "label": "Weeks Mega · Sneaker: Mandarin Orange (English edition)",
+     "type": "Weeks Mega",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakermorange/",
+     "source_key": "wb27_m_sneakermorange",
+     "source_title": "Sneaker: Mandarin Orange (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-mega-sneaker-mandarin-orange",
-     "label": "Weeks Mega · Sneaker: Mandarin Orange",
+     "label": "Weeks Mega · Sneaker: Mandarin Orange (Japanese edition)",
      "type": "Weeks Mega",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakermorange/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakermorange/#japanese-edition",
      "source_key": "wb27_m_sneakermorange",
-     "source_title": "Sneaker: Mandarin Orange",
+     "source_title": "Sneaker: Mandarin Orange (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "hon-a5-kitagishi-tea-room",
+     "label": "HON A5 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room (English edition)",
+     "type": "HON",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kitagishi/",
+     "source_key": "cb27_hon_kitagishi",
+     "source_title": "Yumi Kitagishi: White Cat and Rabbit’s Tea Room (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "hon-a5-kitagishi-tea-room",
-     "label": "HON A5 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room",
+     "label": "HON A5 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room (Japanese edition)",
      "type": "HON",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kitagishi/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kitagishi/#japanese-edition",
      "source_key": "cb27_hon_kitagishi",
-     "source_title": "Yumi Kitagishi: White Cat and Rabbit’s Tea Room",
+     "source_title": "Yumi Kitagishi: White Cat and Rabbit’s Tea Room (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "hon-a5-kubota-string-telephone",
+     "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full (English edition)",
+     "type": "HON",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/",
+     "source_key": "cb27_hon_kubota",
+     "source_title": "Hiroko Kubota: String Telephone Until the Moon is Full (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "hon-a5-kubota-string-telephone",
-     "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full",
+     "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full (Japanese edition)",
      "type": "HON",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/#japanese-edition",
      "source_key": "cb27_hon_kubota",
-     "source_title": "Hiroko Kubota: String Telephone Until the Moon is Full",
+     "source_title": "Hiroko Kubota: String Telephone Until the Moon is Full (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "hon-a5-va-vine",
+     "label": "HON A5 · V&A Series: Vine (English edition)",
+     "type": "HON",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_vavine/",
+     "source_key": "cb27_hon_vavine",
+     "source_title": "V&A Series: Vine (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "hon-a5-va-vine",
-     "label": "HON A5 · V&A Series: Vine",
+     "label": "HON A5 · V&A Series: Vine (Japanese edition)",
      "type": "HON",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_vavine/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_vavine/#japanese-edition",
      "source_key": "cb27_hon_vavine",
-     "source_title": "V&A Series: Vine",
+     "source_title": "V&A Series: Vine (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "hon-a6-kitagishi-tea-room",
+     "label": "HON A6 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room (English edition)",
+     "type": "HON",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_kitagishi/",
+     "source_key": "ob27_hon_kitagishi",
+     "source_title": "Yumi Kitagishi: White Cat and Rabbit’s Tea Room (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "hon-a6-kitagishi-tea-room",
-     "label": "HON A6 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room",
+     "label": "HON A6 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room (Japanese edition)",
      "type": "HON",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_kitagishi/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_kitagishi/#japanese-edition",
      "source_key": "ob27_hon_kitagishi",
-     "source_title": "Yumi Kitagishi: White Cat and Rabbit’s Tea Room",
+     "source_title": "Yumi Kitagishi: White Cat and Rabbit’s Tea Room (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "hon-a6-kubota-string-telephone",
+     "label": "HON A6 · Hiroko Kubota: String Telephone Until the Moon is Full (English edition)",
+     "type": "HON",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_kubota/",
+     "source_key": "ob27_hon_kubota",
+     "source_title": "Hiroko Kubota: String Telephone Until the Moon is Full (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "hon-a6-kubota-string-telephone",
-     "label": "HON A6 · Hiroko Kubota: String Telephone Until the Moon is Full",
+     "label": "HON A6 · Hiroko Kubota: String Telephone Until the Moon is Full (Japanese edition)",
      "type": "HON",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_kubota/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_kubota/#japanese-edition",
      "source_key": "ob27_hon_kubota",
-     "source_title": "Hiroko Kubota: String Telephone Until the Moon is Full",
+     "source_title": "Hiroko Kubota: String Telephone Until the Moon is Full (Japanese edition)",
+     "sale_key_suffix": "_m"
+    },
+    {
+     "canonical": "hon-a6-va-vine",
+     "label": "HON A6 · V&A Series: Vine (English edition)",
+     "type": "HON",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_vavine/",
+     "source_key": "ob27_hon_vavine",
+     "source_title": "V&A Series: Vine (English edition)",
      "sale_key_suffix": "_me"
     },
     {
      "canonical": "hon-a6-va-vine",
-     "label": "HON A6 · V&A Series: Vine",
+     "label": "HON A6 · V&A Series: Vine (Japanese edition)",
      "type": "HON",
-     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_vavine/",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_vavine/#japanese-edition",
      "source_key": "ob27_hon_vavine",
-     "source_title": "V&A Series: Vine",
-     "sale_key_suffix": "_me"
+     "source_title": "V&A Series: Vine (Japanese edition)",
+     "sale_key_suffix": "_m"
     }
    ]
   },
