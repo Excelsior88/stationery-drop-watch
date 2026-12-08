@@ -129,8 +129,8 @@ class PrivacyPageTests(unittest.TestCase):
         cls.text = text_of(cls.doc)
 
     def test_dated_and_in_the_sitemap(self):
-        self.assertIn("updated Nov 28, 2026", self.text)
-        self.assertEqual(site.STATIC_LASTMOD["privacy/"], "2026-11-28")
+        self.assertIn("updated Dec 8, 2026", self.text)  # Dec 8: Buttondown move finished, old list deleted
+        self.assertEqual(site.STATIC_LASTMOD["privacy/"], "2026-12-08")
 
     def test_new_sections_exist(self):
         for heading in ("Email you send us", "How long we keep it", "If you are in the EU, UK or similar places",
@@ -157,8 +157,7 @@ class PrivacyPageTests(unittest.TestCase):
         self.assertIn("COPPA", self.text)
 
     def test_retention_matches_what_the_site_already_says(self):
-        self.assertIn("After December 8, 2026, when the move from Buttondown to Kit finishes, we will delete the old Buttondown subscriber list.", self.text)
-        self.assertIn("is deleted after December 8, 2026", self.text)
+        self.assertNotIn("buttondown", self.text.lower())  # Dec 8: move to Kit finished, old list deleted
         self.assertIn("until you unsubscribe", self.text)
         self.assertIn("for 7 days", self.text)
         self.assertIn("previous six months", self.text)

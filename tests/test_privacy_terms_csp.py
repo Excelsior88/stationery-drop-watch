@@ -70,7 +70,7 @@ class PrivacyCopyTests(unittest.TestCase):
         self.text = visible(self.doc)
 
     def test_hosting_analytics_and_required_disclosures(self):
-        self.assertIn("updated Nov 28, 2026", self.text)
+        self.assertIn("updated Dec 8, 2026", self.text)
         self.assertIn("The site is hosted on Cloudflare Pages.", self.text)
         self.assertNotIn("GitHub Pages", self.text)
         self.assertNotIn("backup copy", self.text)
@@ -85,7 +85,7 @@ class PrivacyCopyTests(unittest.TestCase):
         self.assertIn("clean out inactive addresses", self.text)
         self.assertIn("email delivery stats", self.text)
         self.assertIn("sets no cookies and runs no ad trackers", self.text)
-        self.assertIn("After December 8, 2026, when the move from Buttondown to Kit finishes, we will delete the old Buttondown subscriber list.", self.text)
+        self.assertNotIn("Buttondown", self.text)  # Dec 8: move to Kit finished, old list deleted
         self.assertIn("Clicking unsubscribe stops future alerts by placing your address on a suppression list so we don't re-email you, whereas emailing admin@stationerydropwatch.com permanently deletes your record.", self.text)
         self.assertIn("We never sell, rent, or share subscriber emails.", self.text)
         self.assertIn("Alerts run on your consent", self.text)
