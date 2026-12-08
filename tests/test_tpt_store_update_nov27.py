@@ -97,8 +97,9 @@ class TptStoreUpdateNov27(unittest.TestCase):
         # The bundle is unchanged: still 6 resources, 284 pages.
         self.assertIn("284 pages across 6 resources", self.doc)
         self.assertNotIn(url, self.shop)
-        # Owner yes Dec 7, 2026: the bundle is no longer "complete" now that this planner is outside it.
-        self.assertIn("The Level Up! set in one download", self.doc)
+        # Owner yes Dec 7, 2026: the bundle is "Six Level Up! resources" (matches TpT), not "complete", now that this planner is outside it.
+        self.assertIn("Six Level Up! resources in one download", self.doc)
+        self.assertNotIn("The Level Up! set in one download", self.doc)
         self.assertNotIn("complete Level Up!", self.doc)
 
     def test_catalog_still_omits_prices(self):
