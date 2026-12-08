@@ -306,5 +306,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-08T04:53:16+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Nostalgia",
+  "url": "https://www.gouletpens.com/products/diamine-nostalgia-50ml-bottled-ink",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
