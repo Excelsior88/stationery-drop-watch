@@ -38,13 +38,8 @@ class KitSignup(unittest.TestCase):
             self.assertNotIn("don't cover inks", low, name)
             self.assertNotIn("emails don't cover", low, name)
             if name == "privacy":
-                # Buttondown appears only in the one paragraph about the move to Kit (dual-send through Dec 7, 2026).
-                m = re.search(r"<p>before november 22, 2026, signups went to .*?</p>", low)
-                self.assertIsNotNone(m)
-                self.assertIn("through december 7, 2026", m.group(0))
-                self.assertIn("kit only", m.group(0))
-                rest = low[:m.start()] + low[m.end():]
-                self.assertNotIn("buttondown", rest.replace("buttondown-archive", ""), name)
+                # Dec 8, 2026: the move to Kit is finished and the old list is deleted, so no Buttondown text remains.
+                self.assertNotIn("buttondown", low, name)
 
 
 class InkPageSignupTests(unittest.TestCase):
