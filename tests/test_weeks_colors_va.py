@@ -141,7 +141,7 @@ class WeeksColorsVaTests(unittest.TestCase):
         found = {cid: {} for cid in URLS}
         for store in self.cfg["stores"]:
             for cid, urls in URLS.items():
-                hits = [p for p in store["products"] if p.get("canonical") == cid]
+                hits = [p for p in store["products"] if p.get("canonical") == cid and p.get("sale_key_suffix") != "_m"]  # Japanese-edition rows: test_japanese_edition_rows
                 if hits:
                     self.assertEqual(len(hits), 1, store["id"] + " " + cid)
                     found[cid][store["id"]] = hits[0]

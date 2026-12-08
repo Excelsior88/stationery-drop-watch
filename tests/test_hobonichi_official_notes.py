@@ -114,7 +114,7 @@ class RenderTests(unittest.TestCase):
         data = copy.deepcopy(site.stock)
         hit = False
         for p in data["products"]:
-            if p["store_id"] == "1101" and p.get("canonical") == "weeks-starlight":
+            if p["store_id"] == "1101" and p.get("canonical") == "weeks-starlight" and p["url"] == STARLIGHT_URL:
                 p["status"] = "sold_out"
                 p.pop("official_note", None)
                 if note:

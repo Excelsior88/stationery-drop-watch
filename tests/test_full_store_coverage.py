@@ -57,7 +57,7 @@ class FullStoreCoverageTests(unittest.TestCase):
         self.assertEqual(sea["status"], "sold_out")
 
     def test_official_keys_and_blocked_stores(self):
-        official = {p["source_key"]: p for s in self.cfg["stores"] if s["id"] == "1101" for p in s["products"]}
+        official = {p["source_key"]: p for s in self.cfg["stores"] if s["id"] == "1101" for p in s["products"] if p.get("sale_key_suffix") != "_m"}
         self.assertEqual(official["oc27_minafelice"]["canonical"], "cover-a6-mina-felice")
         self.assertEqual(official["oc27_minafelice"]["url"], FELICE)
         self.assertEqual(official["wb27_classicfgreen"]["canonical"], "weeks-leather-forest")

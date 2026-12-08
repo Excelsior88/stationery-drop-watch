@@ -82,7 +82,7 @@ class Catalog(unittest.TestCase):
         cls.st = {s["id"]: s for s in cls.cfg["stores"]}
 
     def test_new_official_rows_are_english_only(self):
-        rows = [p for p in self.st["1101"]["products"] if p.get("source_key") in NEW_HOBO]
+        rows = [p for p in self.st["1101"]["products"] if p.get("source_key") in NEW_HOBO and p.get("sale_key_suffix") != "_m"]
         self.assertEqual({p["source_key"] for p in rows}, NEW_HOBO)
         for p in rows:
             self.assertEqual(p.get("sale_key_suffix"), "_me", p["source_key"])
@@ -91,7 +91,7 @@ class Catalog(unittest.TestCase):
     def test_existing_two_edition_official_rows_are_english_only(self):
         """Dec 7, 2026 (owner t2759s12308): every official Weeks, Weeks Mega and HON row whose page sells both an
         ENG (_me) and a JPN (_m) edition reads the English key only. Cover, Book and English-only rows are unchanged."""
-        rows = {p["source_key"]: p for p in self.st["1101"]["products"]}
+        rows = {p["source_key"]: p for p in self.st["1101"]["products"] if p.get("sale_key_suffix") != "_m"}  # English or single rows
         for key in ("wb27_colorsmblue", "wb27_tdaisuke", "wb27_kubota", "wb27_m_tiecandy", "wb27_m_colorspred",
                     "cb27_hon_slashnv", "ob27_hon_tiesheep", "wb27_tiesheep", "wb27_classicfgreen"):
             self.assertEqual(rows[key].get("sale_key_suffix"), "_me", key)

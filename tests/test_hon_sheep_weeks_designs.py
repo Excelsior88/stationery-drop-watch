@@ -106,7 +106,7 @@ class HonSheepWeeksDesignsTests(unittest.TestCase):
     def _hits(self, cid):
         found = {}
         for store in self.cfg["stores"]:
-            hits = [p for p in store["products"] if p.get("canonical") == cid]
+            hits = [p for p in store["products"] if p.get("canonical") == cid and p.get("sale_key_suffix") != "_m"]  # Japanese-edition rows: test_japanese_edition_rows
             if hits:
                 found[store["id"]] = hits
         return found
@@ -119,7 +119,7 @@ class HonSheepWeeksDesignsTests(unittest.TestCase):
         self.assertEqual(by_id["hon-a6-sheep"]["type"], "HON")
         self.assertEqual(by_id["weeks-once-in-spring"]["label"], "Weeks · Akiko Miyakoshi: Once, in Spring")
         self.assertEqual(by_id["weeks-meteor-shower"]["label"], "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest")
-        official = {p["source_key"]: p for s in self.cfg["stores"] if s["id"] == "1101" for p in s["products"]}
+        official = {p["source_key"]: p for s in self.cfg["stores"] if s["id"] == "1101" for p in s["products"] if p.get("sale_key_suffix") != "_m"}
         self.assertEqual(official["cb27_hon_tiesheep"]["canonical"], "hon-a5-sheep")
         self.assertEqual(official["ob27_hon_tiesheep"]["canonical"], "hon-a6-sheep")
         self.assertEqual(official["wb27_miyakoshi"]["canonical"], "weeks-once-in-spring")

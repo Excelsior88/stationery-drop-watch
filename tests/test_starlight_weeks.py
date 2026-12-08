@@ -79,7 +79,7 @@ class StarlightWeeksTests(unittest.TestCase):
         self.assertEqual(canon["label"], "Weeks · tanakadaisuke: Starlight")
         found = {}
         for store in self.cfg["stores"]:
-            hits = [p for p in store["products"] if p.get("canonical") == "weeks-starlight"]
+            hits = [p for p in store["products"] if p.get("canonical") == "weeks-starlight" and p.get("sale_key_suffix") != "_m"]  # Japanese-edition rows: test_japanese_edition_rows
             if hits:
                 self.assertEqual(len(hits), 1, store["id"])
                 found[store["id"]] = hits[0]

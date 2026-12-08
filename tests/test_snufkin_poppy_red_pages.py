@@ -70,7 +70,7 @@ class SnufkinPoppyRedTests(unittest.TestCase):
     def rows(self, canonical):
         out = {}
         for s in self.cfg["stores"]:
-            hits = [p for p in s["products"] if p.get("canonical") == canonical]
+            hits = [p for p in s["products"] if p.get("canonical") == canonical and p.get("sale_key_suffix") != "_m"]  # Japanese-edition rows: test_japanese_edition_rows
             if hits:
                 self.assertEqual(len(hits), 1, s["id"])
                 out[s["id"]] = hits[0]
