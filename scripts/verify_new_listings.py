@@ -21,6 +21,7 @@ import json
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -106,16 +107,41 @@ def verify_listing(store, product, host, sleep=time.sleep):
 
 
 def verify_listings(pairs, host_factory=checker.Host, sleep=time.sleep):
-    """[(store_id, url, result, detail)] for (store, product) pairs. One Host per shop."""
-    hosts, out = {}, []
-    for store, product in pairs:
+    """[(store_id, url, result, detail)] for (store, product) pairs, in input order. One Host per shop.
+
+    Shops are checked in parallel (one worker per shop, as checker.py does), so each shop still sees one request
+    every 2.5 s but a large pull request no longer takes 2.5 s x every URL."""
+    pairs = list(pairs)
+    hosts = {}
+    for store, _ in pairs:
+        base = checker.store_host_base(store)
+        if base not in hosts:
+            try:
+                hosts[base] = host_factory(base)
+            except checker.LinkOnlyHostError:
+                hosts[base] = None
+
+    def one(store, product):
+        host = hosts.get(checker.store_host_base(store))
         try:
-            base = checker.store_host_base(store)
-            host = hosts.get(base) or hosts.setdefault(base, host_factory(base))
+            if host is None:
+                raise checker.LinkOnlyHostError(store["id"])
             res, detail = verify_listing(store, product, host, sleep)
         except checker.LinkOnlyHostError as e:
             res, detail = "unverified", f"link-only: {e}"
-        out.append((store["id"], product["url"], res, detail))
+        return (store["id"], product["url"], res, detail)
+
+    by_base = {}
+    for i, (store, product) in enumerate(pairs):
+        by_base.setdefault(checker.store_host_base(store), []).append((i, store, product))
+    out = [None] * len(pairs)
+
+    def run_base(items):
+        for i, store, product in items:
+            out[i] = one(store, product)
+
+    with ThreadPoolExecutor(max_workers=max(1, min(12, len(by_base)))) as ex:
+        list(ex.map(run_base, by_base.values()))
     return out
 
 
