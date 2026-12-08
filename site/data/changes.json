@@ -4660,5 +4660,32 @@
   "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-mega-sneaker-lime-green",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-08T20:17:43+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Sea Glass (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorssglass/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-08T20:20:53+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Bow & Tie: Candy Dream",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-light-hard-cover-english-book-bow-tie-candy-dream-tall-slim-weeks-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-08T20:23:29+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "A5 cover · Yumi Kitagishi: White Cat Village",
+  "url": "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-yumi-kitagishi-white-cat-village-4580812709071",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
