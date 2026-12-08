@@ -88,6 +88,20 @@ class Catalog(unittest.TestCase):
             self.assertEqual(p.get("sale_key_suffix"), "_me", p["source_key"])
             self.assertEqual(p["url"], f"https://www.1101.com/store/techo/en/2027/pc/detail_cover/{p['source_key']}/")
 
+    def test_existing_two_edition_official_rows_are_english_only(self):
+        """Dec 7, 2026 (owner t2759s12308): every official Weeks, Weeks Mega and HON row whose page sells both an
+        ENG (_me) and a JPN (_m) edition reads the English key only. Cover, Book and English-only rows are unchanged."""
+        rows = {p["source_key"]: p for p in self.st["1101"]["products"]}
+        for key in ("wb27_colorsmblue", "wb27_tdaisuke", "wb27_kubota", "wb27_m_tiecandy", "wb27_m_colorspred",
+                    "cb27_hon_slashnv", "ob27_hon_tiesheep", "wb27_tiesheep", "wb27_classicfgreen"):
+            self.assertEqual(rows[key].get("sale_key_suffix"), "_me", key)
+        suffixed = [k for k, p in rows.items() if p.get("sale_key_suffix")]
+        self.assertEqual(len(suffixed), 48)
+        for key in suffixed:
+            self.assertRegex(key, r"^(wb27_|cb27_hon_|ob27_hon_)")
+        for key in ("wb27_moomintable", "wb27_moominsnufkin", "ob27_jan", "ob27_jan_en", "cb27_avec"):
+            self.assertNotIn("sale_key_suffix", rows[key], key)
+
     def test_new_designs_only_at_checked_shops(self):
         new = {p["canonical"] for p in self.st["1101"]["products"] if p.get("source_key") in NEW_HOBO}
         for s in self.cfg["stores"]:

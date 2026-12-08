@@ -71,3 +71,13 @@ Left out:
 - All listing, shop and status counts come from data, so they update themselves.
 
 No new design pages were added. New rows show on the existing Weeks, Weeks Mega, HON, Archer and Olive, dot grid and limited inks pages.
+
+## 4. English-only fix for the existing official-store rows (owner t2759s12308, Dec 7, 2026)
+
+The 26 existing official-store Weeks, Weeks Mega and HON rows whose page sells both editions now carry `"sale_key_suffix": "_me"` (total 48 rows with the field). Each page lists `_me` as `[ENG / Jan Start]` and `_m` as `[JPN / Jan Start]`. Left unchanged: the two English-only rows (Moomin: At the Table, Snufkin, `_me` only), Books (`ob27_jan`, `ob27_jan_en`, `cb27_jan_en`, `pb27_jan`, `ob27_op`, `cb27_avec`) and every Cover row.
+
+Local check against the live feed (Dec 7, 2026, ~11:58 PM ET): 16 rows move from in stock to sold out because only the Japanese edition was available (Midnight Blue, Pink Sapphire, V&A Leicester, Shirt Fabric Graph Plaid, Paper Series Frosty Jade, Miyakoshi, Kubota Meteor Shower, Canaria Yellow, Leather Forest Green, Mega Candy Dream, Mega Canaria Yellow, Mega Sea Glass, HON A5 and A6 Slash (Navy)). The rest keep their status.
+
+## 5. Verify workflow
+
+`verify_new_listings.py` now checks shops in parallel (one worker per shop, still 2.5 s between requests to the same shop), and the job limit is 30 minutes. The first run of this PR (419 URLs, one at a time) hit the old 15-minute limit.

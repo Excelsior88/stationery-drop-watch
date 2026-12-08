@@ -810,7 +810,8 @@
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/",
      "source_key": "wb27_colorsmblue",
-     "source_title": "Midnight Blue"
+     "source_title": "Midnight Blue",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-moomin-table",
@@ -826,7 +827,8 @@
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kitagishi/",
      "source_key": "wb27_kitagishi",
-     "source_title": "White Cat Wallpaper"
+     "source_title": "White Cat Wallpaper",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-mega-candy-dream",
@@ -834,7 +836,8 @@
      "type": "Weeks Mega",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_tiecandy/",
      "source_key": "wb27_m_tiecandy",
-     "source_title": "Candy Dream"
+     "source_title": "Candy Dream",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "cover-a6-moomin",
@@ -858,7 +861,8 @@
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tdaisuke/",
      "source_key": "wb27_tdaisuke",
-     "source_title": "tanakadaisuke: Starlight"
+     "source_title": "tanakadaisuke: Starlight",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-pink-sapphire",
@@ -866,7 +870,8 @@
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorspsapphire/",
      "source_title": "Pink Sapphire",
-     "source_key": "wb27_colorspsapphire"
+     "source_key": "wb27_colorspsapphire",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-sea-glass",
@@ -874,7 +879,8 @@
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorssglass/",
      "source_title": "Sea Glass",
-     "source_key": "wb27_colorssglass"
+     "source_key": "wb27_colorssglass",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-va-welcome",
@@ -882,7 +888,8 @@
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_vawelcome/",
      "source_title": "Welcome to the V&A",
-     "source_key": "wb27_vawelcome"
+     "source_key": "wb27_vawelcome",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-va-leicester",
@@ -890,7 +897,8 @@
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_valeicester/",
      "source_title": "Leicester",
-     "source_key": "wb27_valeicester"
+     "source_key": "wb27_valeicester",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-mega-midnight-blue",
@@ -898,7 +906,8 @@
      "type": "Weeks Mega",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
      "source_title": "Midnight Blue",
-     "source_key": "wb27_m_colorsmblue"
+     "source_key": "wb27_m_colorsmblue",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-shirt-graph-plaid",
@@ -906,7 +915,8 @@
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/",
      "source_title": "Graph Plaid",
-     "source_key": "wb27_shirtfplaid"
+     "source_key": "wb27_shirtfplaid",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-paper-frosty-jade",
@@ -914,7 +924,8 @@
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_paperfjade/",
      "source_title": "Frosty Jade",
-     "source_key": "wb27_paperfjade"
+     "source_key": "wb27_paperfjade",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-floral-remedy",
@@ -922,7 +933,8 @@
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_libertyfloral/",
      "source_title": "Floral Remedy",
-     "source_key": "wb27_libertyfloral"
+     "source_key": "wb27_libertyfloral",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-once-in-spring",
@@ -930,7 +942,8 @@
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
      "source_title": "Akiko Miyakoshi: Once, in Spring",
-     "source_key": "wb27_miyakoshi"
+     "source_key": "wb27_miyakoshi",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-meteor-shower",
@@ -938,7 +951,8 @@
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kubota/",
      "source_title": "Hiroko Kubota: Meteor Shower in the Light Blue Forest",
-     "source_key": "wb27_kubota"
+     "source_key": "wb27_kubota",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "hon-a5-slash-navy",
@@ -946,7 +960,8 @@
      "type": "HON",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_slashnv/",
      "source_title": "Slash (Navy)",
-     "source_key": "cb27_hon_slashnv"
+     "source_key": "cb27_hon_slashnv",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "hon-a6-slash-navy",
@@ -954,7 +969,8 @@
      "type": "HON",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_slashnv/",
      "source_title": "Slash (Navy)",
-     "source_key": "ob27_hon_slashnv"
+     "source_key": "ob27_hon_slashnv",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "hon-a5-sheep",
@@ -962,7 +978,8 @@
      "type": "HON",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_tiesheep/",
      "source_title": "Bow & Tie: Sheep Sheep Sheep",
-     "source_key": "cb27_hon_tiesheep"
+     "source_key": "cb27_hon_tiesheep",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "hon-a6-sheep",
@@ -970,7 +987,8 @@
      "type": "HON",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_tiesheep/",
      "source_title": "Bow & Tie: Sheep Sheep Sheep",
-     "source_key": "ob27_hon_tiesheep"
+     "source_key": "ob27_hon_tiesheep",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-canaria-yellow",
@@ -978,7 +996,8 @@
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorscyellow/",
      "source_key": "wb27_colorscyellow",
-     "source_title": "Canaria Yellow"
+     "source_title": "Canaria Yellow",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "cover-a6-white-cat-house",
@@ -1034,7 +1053,8 @@
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/",
      "source_key": "wb27_tiesheep",
-     "source_title": "Bow & Tie: Sheep Sheep Sheep"
+     "source_title": "Bow & Tie: Sheep Sheep Sheep",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-leather-forest",
@@ -1042,7 +1062,8 @@
      "type": "Weeks",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_classicfgreen/",
      "source_key": "wb27_classicfgreen",
-     "source_title": "Leather: Forest Green"
+     "source_title": "Leather: Forest Green",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-mega-canaria-yellow",
@@ -1050,7 +1071,8 @@
      "type": "Weeks Mega",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorscyellow/",
      "source_key": "wb27_m_colorscyellow",
-     "source_title": "Colors: Canaria Yellow"
+     "source_title": "Colors: Canaria Yellow",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-mega-poppy-red",
@@ -1058,7 +1080,8 @@
      "type": "Weeks Mega",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
      "source_key": "wb27_m_colorspred",
-     "source_title": "Colors: Poppy Red"
+     "source_title": "Colors: Poppy Red",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-mega-pink-sapphire",
@@ -1066,7 +1089,8 @@
      "type": "Weeks Mega",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspsapphire/",
      "source_key": "wb27_m_colorspsapphire",
-     "source_title": "Colors: Pink Sapphire"
+     "source_title": "Colors: Pink Sapphire",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-mega-sea-glass",
@@ -1074,7 +1098,8 @@
      "type": "Weeks Mega",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorssglass/",
      "source_key": "wb27_m_colorssglass",
-     "source_title": "Colors: Sea Glass"
+     "source_title": "Colors: Sea Glass",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "weeks-mega-sheep",
@@ -1082,7 +1107,8 @@
      "type": "Weeks Mega",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_tiesheep/",
      "source_key": "wb27_m_tiesheep",
-     "source_title": "Bow & Tie: Sheep Sheep Sheep"
+     "source_title": "Bow & Tie: Sheep Sheep Sheep",
+     "sale_key_suffix": "_me"
     },
     {
      "canonical": "cover-a6-akiko-miyakoshi-airport",
