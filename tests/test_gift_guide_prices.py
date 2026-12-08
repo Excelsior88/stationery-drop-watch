@@ -154,9 +154,9 @@ class EtsyPrintableRows(unittest.TestCase):
         self.assertNotIn("Cyber", text(doc))
 
     def test_mixed_price_rows_keep_their_own_prices(self):
-        """Happy Mail is $5.99 in shop data, so it gets its own row beside the shared $6.99 row."""
+        """Happy Mail is $4.99 in shop data, so it gets its own row beside the shared $6.99 row."""
         happy = next(e for e in site.etsy_listings() if e.get("id") == "happy-mail")
-        self.assertEqual(site.etsy_item_price(happy), "$5.99")
+        self.assertEqual(site.etsy_item_price(happy), "$4.99")
         rows = price_rows(self.html())
         shared = next(r for r in rows if "Our printables" in r)
         other = next(r for r in rows if happy["title"] in r)

@@ -4991,7 +4991,7 @@ def build_guides_index():
 
 # Soft Days listing confirmed by the owner on 2026-11-06.
 # Public permalink is the url below. The card uses the same regular-price line as the
-# other Etsy printables ($6.99, labeled Regular price). Do not print a discount,
+# other Etsy printables (own price: $3.99 as of 2026-12-08, labeled Regular price). Do not print a discount,
 # a sale code, an AI-disclosure line, or fee records.
 # Fit: an earlier card said the inserts were tested in a Hobonichi Weeks Mega. The
 # 2026-11-08 source for these files says the 85 x 175 mm trim was not physically tested.
@@ -5015,7 +5015,7 @@ SHOP_ETSY = [
          details=["US Letter 8.5 x 11 in, no A4", "168 pages, Monday start, 53 weeks", "Reading Quest Log, Trophy Room, Coin Bank",
                   "Printable PDF. The paperback is a separate book on this page.",
                   "Personal-use edition on Etsy. The classroom-license editions are on Teachers Pay Teachers."]),
-    dict(id="soft-days", kind="insert", gated=True, price="$6.99",
+    dict(id="soft-days", kind="insert", gated=True, price="$3.99",
          title="Soft Days Narrow Planner Inserts",
          img="assets/shop/soft-days-narrow-inserts-900.webp", img_class="sheet", img_w=900, img_h=675,
          url="https://www.etsy.com/listing/4611293526/soft-days-narrow-planner-inserts",
@@ -5040,7 +5040,7 @@ SHOP_ETSY = [
                     "Monthly Reset", "Order Tracker", "Stationery Inventory", "Brain Dump", "Dot Grid", "Lined Notes"],
          templates_label="16 templates",
          inside="soft-days"),
-    dict(id="lines-grid", kind="insert", price="$6.99",
+    dict(id="lines-grid", kind="insert", price="$3.99",
          title="Lines for the Grid Page",
          img="assets/shop/lines-for-the-grid-page.webp", img_class="sheet", img_w=2000, img_h=2000,
          url="https://www.etsy.com/listing/4614089507/lines-for-the-grid-page-printable-tip-in",
@@ -5060,9 +5060,9 @@ SHOP_ETSY = [
                     "Weekly overlay", "Half lined", "Dot grid (5 mm)"],
          templates_label="13 layouts",
          inside="lines-grid"),
-    # Listed 2026-11-13. Same card as the other Etsy tip-ins: regular $6.99.
+    # Listed 2026-11-13. Regular price $4.99 (Etsy, checked 2026-12-08).
     # Do not print a discount or a sale code.
-    dict(id="holiday-planner", kind="insert", price="$6.99",
+    dict(id="holiday-planner", kind="insert", price="$4.99",
          title="The Holiday Planner Pages",
          img="assets/shop/holiday-planner-pages-600.webp", img_class="sheet", img_w=600, img_h=600,  # 2000px original kept beside it
          url="https://www.etsy.com/listing/4616108634/holiday-planner-printable-tip-ins-gift",
@@ -5085,7 +5085,7 @@ SHOP_ETSY = [
          inside="holiday-planner"),
     # Listed 2026-11-18. Same card as the other Etsy tip-ins: regular price.
     # Do not print a discount or a sale code.
-    dict(id="happy-mail", kind="insert", price="$5.99",
+    dict(id="happy-mail", kind="insert", price="$4.99",
          title="Happy Mail & Washi Club",
          img="assets/shop/happy-mail-washi-club.webp", img_class="sheet", img_w=2000, img_h=2000,
          url="https://www.etsy.com/listing/4620269140/happy-mail-washi-club-printable-tip-ins",
@@ -5778,7 +5778,7 @@ def guard_release(fname, doc):
     card = doc[start:end + len("</div></li>")]
     text = html.unescape(card)
     for needed in ("Not a Hobonichi product", "not affiliated", "personal use", "85 × 175 mm",
-                   "16 designs", "$6.99", "actual size (100%)", "25 mm"):
+                   "16 designs", "$3.99", "actual size (100%)", "25 mm"):
         if needed not in text:
             raise SystemExit(f"{fname}: Soft Days card is missing {needed!r}")
     for banned in ("tested in a hobonichi weeks mega", "traveler", "unverified", "perfect fit",
