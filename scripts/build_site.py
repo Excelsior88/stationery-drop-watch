@@ -2184,7 +2184,7 @@ TPT_PRODUCTS = [
          title='Level Up! Bundle | Video Game Planner, Goals, Review, Behavior & Reading Log',
          url='https://www.teacherspayteachers.com/Product/Level-Up-Bundle-Video-Game-Planner-Goals-Review-Behavior-Reading-Log-18365866',
          grades='2-5', fmt='PDF', count='284 pages across 6 resources',
-         desc='The Level Up! set in one download: the 2027 Student Planner, Goal Setting Quest Pack, End of Year & Summer Review Packet, Classroom Quest Kit, Behavior & Reward System and XP Reading Log, all in the same original pixel-art video game world.',
+         desc='Six Level Up! resources in one download: the 2027 Student Planner, Goal Setting Quest Pack, End of Year & Summer Review Packet, Classroom Quest Kit, Behavior & Reward System and XP Reading Log, all in the same original pixel-art video game world.',
          member_of=[]),
     dict(line='lu', bundle=False, slug='level-up-classroom-quest-kit',
          title='Level Up! Classroom Quest Kit | Video Game Reading Log, XP Chart & Brag Tags',
