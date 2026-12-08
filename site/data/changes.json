@@ -4192,5 +4192,32 @@
   "url": "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-colours-chiffon-greige-4580812709033",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-08T02:17:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_moominsnufkin/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-08T02:20:44+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Cousin A5 book (English)",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-english-cousin-book-a5-size-daily-jan-start-mon-start-4580812710428",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-08T02:21:10+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Colors: Sea Glass",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-colours-sea-glass-4580812709743",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]

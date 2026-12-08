@@ -295,5 +295,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-08T02:23:25+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Dream Catcher",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-extreme-sheen-bottled-ink-in-dream-catcher-50-ml",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
