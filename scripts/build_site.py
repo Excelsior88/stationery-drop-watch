@@ -2055,12 +2055,13 @@ def build_for_shops():
     return fname, page(fname, title, desc, body, ld=(crumbs_ld((fname, title)),))
 
 # Teachers Pay Teachers products page (/shop/teachers-pay-teachers/). Titles, grades, formats, page counts and
-# bundle membership are copied from each product's own TpT page (checked Dec 5, 2026, 23 products).
+# bundle membership are copied from each product's own TpT page (checked Dec 5, 2026, 23 products;
+# Dec 7, 2026: added the Level Up! 2027-2028 School Year Planner, checked on its TpT page, 24 products).
 # Page counts are the ones the TpT Pages field and description state. On Dec 5 the Complete Classroom Bundle
 # grew to 12 resources and 273 pages (Pages field, description and cover agree), and four Cute Pastel sets were added.
 # No prices or availability anywhere on the page.
 TPT_PAGE_PATH = "shop/teachers-pay-teachers/"
-TPT_PAGE_DATE = "2026-12-05"
+TPT_PAGE_DATE = "2026-12-07"
 TPT_PRODUCTS = [
     dict(line='cp', bundle=False, slug='cute-pastel-birthday-display',
          title='Cute Pastel Birthday Display & Student of the Week | Month Cards, Crowns',
@@ -2164,6 +2165,15 @@ TPT_PRODUCTS = [
          grades='2-5', fmt='PDF', count='170 pages',
          desc='A printable planner for 2027 where every month is a new Level with its own world, Main Quests, Side Quests and a Boss Battle. Dated 2027, Monday start; students plan their week, color their habits and earn XP up to Level 12.',
          member_of=['Level Up! Bundle']),
+    # Added Dec 7, 2026 (lead from Slate, the TpT bot; title, grades, PDF, 215 pages, dates and the
+    # not-in-the-bundle status checked on the live TpT page Dec 7, 8:20 PM ET). Not in the Level Up! Bundle,
+    # which stays 6 resources. v= busts caches for the new cover files.
+    dict(line='lu', bundle=False, slug='level-up-2027-2028-school-year-planner', v=1,
+         title='Level Up! 2027-2028 School Year Planner | Video Game Theme Planner Grades 2-5',
+         url='https://www.teacherspayteachers.com/Product/Level-Up-2027-2028-School-Year-Planner-Video-Game-Theme-Planner-Grades-2-5-18677931',
+         grades='2-5', fmt='PDF', count='215 pages',
+         desc='A dated school-year planner where every month is a Level with its own world. 70 weeks from Mon May 31, 2027 to Sun Oct 1, 2028, Monday start: summer 2027, the 2027-2028 school year and summer 2028. Students plan their school week, keep track of homework, train for tests with Boss Battle Prep, color one square on the XP Map each week and earn a badge as each level is finished.',
+         member_of=[]),
     dict(line='lu', bundle=False, slug='level-up-behavior-reward-system',
          title='Level Up! Behavior & Reward System | Video Game XP Chart, Badges & Coupons',
          url='https://www.teacherspayteachers.com/Product/Level-Up-Behavior-Reward-System-Video-Game-XP-Chart-Badges-Coupons-18536327',
@@ -2174,7 +2184,7 @@ TPT_PRODUCTS = [
          title='Level Up! Bundle | Video Game Planner, Goals, Review, Behavior & Reading Log',
          url='https://www.teacherspayteachers.com/Product/Level-Up-Bundle-Video-Game-Planner-Goals-Review-Behavior-Reading-Log-18365866',
          grades='2-5', fmt='PDF', count='284 pages across 6 resources',
-         desc='The complete Level Up! set in one download: the 2027 Student Planner, Goal Setting Quest Pack, End of Year & Summer Review Packet, Classroom Quest Kit, Behavior & Reward System and XP Reading Log, all in the same original pixel-art video game world.',
+         desc='The Level Up! set in one download: the 2027 Student Planner, Goal Setting Quest Pack, End of Year & Summer Review Packet, Classroom Quest Kit, Behavior & Reward System and XP Reading Log, all in the same original pixel-art video game world.',
          member_of=[]),
     dict(line='lu', bundle=False, slug='level-up-classroom-quest-kit',
          title='Level Up! Classroom Quest Kit | Video Game Reading Log, XP Chart & Brag Tags',
@@ -2209,8 +2219,8 @@ TPT_LINES = (("lu", "Level Up!", "Pixel-art, video-game classroom printables for
 def build_tpt_page():
     """Low-prominence index of every product in our Teachers Pay Teachers store, with cover cards and plain TpT links."""
     fname = TPT_PAGE_PATH
-    def asset(slug, w):
-        return f"assets/tpt/{slug}-{w}.webp"
+    def asset(slug, w, v=None):
+        return f"assets/tpt/{slug}-{w}.webp" + (f"?v={v}" if v else "")
     def card(p):
         facts = [f"Grades {p['grades']}"]
         if p["fmt"]:
@@ -2223,7 +2233,7 @@ def build_tpt_page():
             mem = '<p class="small"><b>Part of:</b> ' + "; ".join(E(m) for m in p["member_of"]) + ".</p>"
         kind = "Bundle" if p["bundle"] else "Resource"
         return (f'<li><article class="shop-card" id="{p["slug"]}">'
-                f'<div class="shop-img"><img src="{asset(p["slug"], 600)}" srcset="/{asset(p["slug"], 300)} 300w, /{asset(p["slug"], 600)} 600w" sizes="(max-width:600px) 240px, 150px" '
+                f'<div class="shop-img"><img src="{asset(p["slug"], 600, p.get("v"))}" srcset="/{asset(p["slug"], 300, p.get("v"))} 300w, /{asset(p["slug"], 600, p.get("v"))} 600w" sizes="(max-width:600px) 240px, 150px" '
                 f'width="600" height="600" alt="Cover image of {E(p["title"])}" loading="lazy" decoding="async"></div>'
                 f'<div><p class="eyebrow">{kind}</p><h3>{E(p["title"])}</h3><ul>{fl}</ul>'
                 f'<p>{E(p["desc"])}</p>{mem}'
@@ -2252,12 +2262,12 @@ def build_tpt_page():
     # Prices are not copied into markup that the visible page does not show.
     def item_ld(i, p):
         return {"@type": "ListItem", "position": i + 1, "name": p["title"], "url": p["url"],
-                "image": BASE + asset(p["slug"], 600), "description": p["desc"]}
+                "image": BASE + asset(p["slug"], 600, p.get("v")), "description": p["desc"]}
     items_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Stationery Drop Watch on Teachers Pay Teachers",
                 "numberOfItems": n,
                 "itemListElement": [item_ld(i, p) for i, p in enumerate(TPT_PRODUCTS)]}
     title = "Teachers Pay Teachers resources: Level Up! and Cute Pastel"
-    desc = f"All {n} classroom printables in our Teachers Pay Teachers store: Level Up! planner and sets for grades 2-5, and Cute Pastel visual supports for PreK-2."
+    desc = f"All {n} classroom printables in our Teachers Pay Teachers store: Level Up! planners and sets for grades 2-5, and Cute Pastel visual supports for PreK-2."
     return fname, page(fname, title, desc, body, ld=(crumbs_ld(("shop/", "Shop"), (fname, "Teachers Pay Teachers")), items_ld))
 
 def build_about():

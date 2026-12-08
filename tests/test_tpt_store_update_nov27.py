@@ -1,4 +1,4 @@
-"""TpT catalog on /shop/teachers-pay-teachers/ matches the live store (Nov 27, 2026; refreshed Dec 5, 2026: 23 listings, 12-set Complete Classroom Bundle)."""
+"""TpT catalog on /shop/teachers-pay-teachers/ matches the live store (Nov 27, 2026; refreshed Dec 5, 2026: 23 listings, 12-set Complete Classroom Bundle; Dec 7, 2026: 24 listings with the Level Up! 2027-2028 School Year Planner)."""
 import json
 from pathlib import Path
 import re
@@ -17,23 +17,24 @@ class TptStoreUpdateNov27(unittest.TestCase):
         cls.doc = html_of(site.build_tpt_page())
         cls.shop = html_of(site.build_shop())
 
-    def test_catalog_has_twenty_three_live_resources(self):
-        self.assertEqual(len(site.TPT_PRODUCTS), 23)
-        self.assertIn("All 23 printable classroom resources", self.doc)
-        self.assertIn("All 23 classroom printables", self.doc)
+    def test_catalog_has_twenty_four_live_resources(self):
+        self.assertEqual(len(site.TPT_PRODUCTS), 24)
+        self.assertIn("All 24 printable classroom resources", self.doc)
+        self.assertIn("All 24 classroom printables", self.doc)
+        self.assertNotIn("All 23 printable classroom resources", self.doc)
         self.assertNotIn("All 19 printable classroom resources", self.doc)
         self.assertNotIn("All 15 printable classroom resources", self.doc)
         self.assertNotIn("All 15 classroom printables", self.doc)
 
-    def test_structured_data_lists_all_twenty_three(self):
+    def test_structured_data_lists_all_twenty_four(self):
         items = []
         for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.doc):
             data = json.loads(raw)
             if data.get("@type") == "ItemList":
                 items = data
-        self.assertEqual(items.get("numberOfItems"), 23)
+        self.assertEqual(items.get("numberOfItems"), 24)
         names = [el["name"] for el in items["itemListElement"]]  # plain ListItems since Nov 29 (no Product items)
-        self.assertEqual(len(names), 23)
+        self.assertEqual(len(names), 24)
         self.assertIn("Level Up! Bundle | Video Game Planner, Goals, Review, Behavior & Reading Log", names)
         self.assertIn("Cute Pastel Classroom Jobs Chart | Editable Job Cards with Pictures + Name Clips", names)
         self.assertIn("Cute Pastel Morning Meeting Kit | Calendar, Weather, Feelings + Greeting Cards", names)
@@ -85,6 +86,21 @@ class TptStoreUpdateNov27(unittest.TestCase):
             self.assertNotIn("?", url)
             self.assertNotIn(url, self.shop)
 
+    def test_dec7_school_year_planner_is_listed_but_not_in_the_bundle(self):
+        url = "https://www.teacherspayteachers.com/Product/Level-Up-2027-2028-School-Year-Planner-Video-Game-Theme-Planner-Grades-2-5-18677931"
+        p = next(x for x in site.TPT_PRODUCTS if x["url"] == url)
+        self.assertEqual((p["line"], p["bundle"], p["member_of"]), ("lu", False, []))
+        self.assertEqual((p["grades"], p["fmt"], p["count"]), ("2-5", "PDF", "215 pages"))
+        self.assertIn("<h3>Level Up! 2027-2028 School Year Planner | Video Game Theme Planner Grades 2-5</h3>", self.doc)
+        self.assertIn(f'href="{url}"', self.doc)
+        self.assertIn("/assets/tpt/level-up-2027-2028-school-year-planner-600.webp?v=1", self.doc)
+        # The bundle is unchanged: still 6 resources, 284 pages.
+        self.assertIn("284 pages across 6 resources", self.doc)
+        self.assertNotIn(url, self.shop)
+        # Owner yes Dec 7, 2026: the bundle is no longer "complete" now that this planner is outside it.
+        self.assertIn("The Level Up! set in one download", self.doc)
+        self.assertNotIn("complete Level Up!", self.doc)
+
     def test_catalog_still_omits_prices(self):
         # Prices belong on TpT, not on this page.
         self.assertNotRegex(self.doc, r"\$\d")
@@ -101,7 +117,7 @@ class TptStoreUpdateNov27(unittest.TestCase):
         # A leading slash on only the first srcset URL left the 600w candidate page-relative,
         # so retina phones requested /shop/teachers-pay-teachers/assets/tpt/... and got a 404.
         srcsets = re.findall(r'srcset="([^"]*assets/tpt/[^"]*)"', self.doc)
-        self.assertEqual(len(srcsets), 23)
+        self.assertEqual(len(srcsets), 24)
         for val in srcsets:
             for part in re.split(r",\s+", val):  # Cloudflare Images option lists contain bare commas
                 url = re.sub(r"^/cdn-cgi/image/[^/]+", "", part.strip().split()[0])  # Cloudflare Images (Nov 30)
@@ -111,7 +127,7 @@ class TptStoreUpdateNov27(unittest.TestCase):
         from PIL import Image
         root = Path(__file__).resolve().parent.parent
         slugs = [p["slug"] for p in site.TPT_PRODUCTS]
-        self.assertEqual(len(slugs), 23)
+        self.assertEqual(len(slugs), 24)
         for slug in slugs:
             for size in (300, 600):
                 path = root / f"site/assets/tpt/{slug}-{size}.webp"
