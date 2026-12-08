@@ -677,7 +677,11 @@ def check_hobonichi(store):
                    available_variants=None, total_variants=None, title=p.get("source_title"), error=err)
         it = feed.get(p["source_key"])
         if it is not None:
-            sales = list((it.get("sales") or {}).values())
+            sales_by_key = it.get("sales") or {}
+            suffix = p.get("sale_key_suffix")  # e.g. "_me": read only the English-edition sale keys for this row
+            if suffix:
+                sales_by_key = {k: v for k, v in sales_by_key.items() if k.endswith(suffix)}
+            sales = list(sales_by_key.values())
             live = [s for s in sales if not s.get("soldout") and not s.get("unreleased")]
             rec["available_variants"], rec["total_variants"] = len(live), len(sales)
             if it.get("soldout") or (sales and all(s.get("soldout") for s in sales)): rec["status"] = "sold_out"
@@ -687,6 +691,8 @@ def check_hobonichi(store):
             if note: rec["official_note"] = note
         elif not err:
             rec["error"] = "item key not in feed"
+        if it is not None and p.get("sale_key_suffix") and not rec["total_variants"] and not err:
+            rec["status"], rec["error"] = "unknown", f"no {p['sale_key_suffix']} sale key in feed"
         out.append(rec)
     return out
 

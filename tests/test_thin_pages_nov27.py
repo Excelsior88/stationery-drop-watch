@@ -96,7 +96,7 @@ class MergeTests(unittest.TestCase):
         rows = packed if isinstance(packed, list) else [
             {k: (packed["d"][k][v] if k in packed["d"] else v) for k, v in zip(packed["k"], vals) if v is not None}
             for vals in packed["r"]]
-        puppet = [r for r in rows if "puppet" in (r.get("c") or "")]
+        puppet = [r for r in rows if (r.get("c") or "").startswith("cover-") and "puppet" in r["c"]]  # the merged PUPPET SUNSUN covers, not the Weeks book
         self.assertTrue(puppet)
         for r in puppet:
             self.assertEqual((r["dp"], r["dpl"]), (f"/{COVERS}/", "Covers page"), r["u"])

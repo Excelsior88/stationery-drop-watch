@@ -114,7 +114,8 @@ class ConfigTests(unittest.TestCase):
         ink.validate(self.cfg, self.shops)
         verified = {"diamine": {"atlas", "dromgooles", "goldspot", "penboutique", "goulet", "cultpens"},
                     "sailor": {"yoseka", "goulet", "dromgooles", "penboutique", "wonder", "cultpens"},
-                    "robert-oster": {"atlas", "goulet", "blesket", "cultpens"}}
+                    "robert-oster": {"atlas", "goulet", "blesket", "cultpens"},
+                    "herbin": {"goulet", "penboutique", "atlas", "goldspot", "dromgooles"}}  # Dec 7, 2026 (Exaclair list)
         self.assertEqual({b: set(v["shops"]) for b, v in self.cfg["brands"].items()}, verified)
 
     def test_no_banned_brands_or_shops(self):

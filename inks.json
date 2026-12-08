@@ -37,6 +37,18 @@
     "blesket",
     "cultpens"
    ]
+  },
+  "herbin": {
+   "name": "Jacques Herbin",
+   "vendor_rx": "\\b(jacques|j\\.?)\\s*herbin\\b",
+   "dealer_list": "https://exaclair2.com/featured/shop_online.php",
+   "shops": [
+    "goulet",
+    "penboutique",
+    "atlas",
+    "goldspot",
+    "dromgooles"
+   ]
   }
  },
  "coming_soon_collections": {
@@ -1546,6 +1558,305 @@
      "store_id": "penboutique",
      "url": "https://www.penboutique.com/products/sailor-bottled-ink-2026-pen-show-20ml-north-america-exclusive",
      "source_title": "Sailor Bottled Ink - 2026 Pen Show - 20ml (North America Exclusive)"
+    }
+   ]
+  },
+  {
+   "id": "herbin-1670-anniversary",
+   "brand": "herbin",
+   "name": "Jacques Herbin 1670 Anniversary inks (50ml)",
+   "kind": "Single bottles, 50ml",
+   "added": "2026-12-07",
+   "display": "colors",
+   "note": "The shimmering 1670 Anniversary inks from Jacques Herbin, one 50ml bottle at a time.",
+   "listings": [
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/jacques-herbin-1670-terre-du-maroc-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Terre du Maroc - 50ml Bottled Ink",
+     "color": "Terre du Maroc"
+    },
+    {
+     "store_id": "dromgooles",
+     "url": "https://www.dromgooles.com/products/j-herbin-1670-terre-du-maroc-50ml-bottled-ink",
+     "source_title": "J. Herbin 1670 Terre Du Maroc 50ml Bottled Ink",
+     "color": "Terre du Maroc"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-terre-du-maroc-50-ml",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Terre du Maroc - 50 mL",
+     "color": "Terre du Maroc"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/jacques-herbin-1670-terre-du-maroc-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Terre du Maroc - 50ml Bottled Ink",
+     "color": "Terre du Maroc"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/jacques-herbin-1670-terre-du-maroc-ink",
+     "source_title": "J. Herbin 1670 Anniversary Ink - Terre du Maroc - 50ml",
+     "color": "Terre du Maroc"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/herbin-1670-ink-violet-imperial-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Violet Imperial - 50ml Bottled Ink",
+     "color": "Violet Impérial"
+    },
+    {
+     "store_id": "dromgooles",
+     "url": "https://www.dromgooles.com/products/j-herbin-1670-violet-imperial-50ml-bottled-ink",
+     "source_title": "J. Herbin 1670 Violet Imperial 50ml Bottled Ink",
+     "color": "Violet Impérial"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/j-herbin-violet-imperial-1670-bottled-fountain-pen-ink",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Violet Imperial - 50 mL",
+     "color": "Violet Impérial"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/jacques-herbin-1670-violet-imperial-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Violet Imperial - 50ml Bottled Ink",
+     "color": "Violet Impérial"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-violet-imperial-50ml",
+     "source_title": "J. Herbin 1670 Anniversary Ink - Violet Impérial - 50ml",
+     "color": "Violet Impérial"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/jacques-herbin-1670-turquoise-de-perse-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Turquoise de Perse - 50ml Bottled Ink",
+     "color": "Turquoise de Perse"
+    },
+    {
+     "store_id": "dromgooles",
+     "url": "https://www.dromgooles.com/products/j-herbin-1670-turquoise-de-perse-turquoise-50ml-bottled-ink",
+     "source_title": "J. Herbin 1670 Turquoise de Perse (Turquoise) 50ml Bottled Ink",
+     "color": "Turquoise de Perse"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/j-herbin-1670-turquoise-de-perse-bottled-ink-50-ml",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Turquoise de Perse - 50 mL",
+     "color": "Turquoise de Perse"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/jacques-herbin-1670-turquoise-de-perse-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Turquoise de Perse - 50ml Bottled Ink",
+     "color": "Turquoise de Perse"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-turquoise-de-perse",
+     "source_title": "J. Herbin 1670 Anniversary Ink - Turquoise de Perse",
+     "color": "Turquoise de Perse"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/jacques-herbin-1670-opale-nocturne-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Opale Nocturne - 50ml Bottled Ink",
+     "color": "Opale Nocturne"
+    },
+    {
+     "store_id": "dromgooles",
+     "url": "https://www.dromgooles.com/products/j-herbin-1670-opale-nocturne-night-opal-50ml-bottled-ink",
+     "source_title": "J. Herbin 1670 Opale Nocturne (Night Opal) 50ml Bottled Ink",
+     "color": "Opale Nocturne"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-opale-nocturne?variant=51301976866955",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Opale Nocturne",
+     "color": "Opale Nocturne",
+     "variant_id": 51301976866955,
+     "variant_title": "50ml"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/jacques-herbin-1670-opale-nocturne-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Opale Nocturne - 50ml Bottled Ink",
+     "color": "Opale Nocturne"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-opale-nocturne",
+     "source_title": "J. Herbin 1670 Anniversary Ink - Opale Nocturne",
+     "color": "Opale Nocturne"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/jacques-herbin-1670-ink-fuchsia-de-magellan-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Fuchsia de Magellan - 50ml Bottled Ink",
+     "color": "Fuchsia de Magellan"
+    },
+    {
+     "store_id": "dromgooles",
+     "url": "https://www.dromgooles.com/products/j-herbin-1670-fuchsia-de-magellan-pink-50ml-bottled-ink",
+     "source_title": "J. Herbin 1670 Fuchsia de Magellan (Pink) 50ml Bottled Ink",
+     "color": "Fuchsia de Magellan"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/j-herbin-fuchsia-de-magellan-1670-bottled-ink-bottled-fountain-pen-ink",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Fuchsia de Magellan - 50 mL",
+     "color": "Fuchsia de Magellan"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/jacques-herbin-1670-fuchsia-de-magellan-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Fuchsia de Magellan - 50ml Bottled Ink",
+     "color": "Fuchsia de Magellan"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-fuchsia-de-magellan",
+     "source_title": "J. Herbin 1670 Anniversary Ink - Fuchsia de Magellan",
+     "color": "Fuchsia de Magellan"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/herbin-1670-ink-rouge-hematite-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Rouge Hematite - 50ml Bottled Ink",
+     "color": "Rouge Hématite"
+    },
+    {
+     "store_id": "dromgooles",
+     "url": "https://www.dromgooles.com/products/j-herbin-1670-rouge-hematite-red-hematite-50ml-bottled-ink",
+     "source_title": "J. Herbin 1670 Rouge Hematite (Red Hematite) 50ml Bottled Ink",
+     "color": "Rouge Hématite"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-rouge-hematite?variant=51328082018443",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Rouge Hematite",
+     "color": "Rouge Hématite",
+     "variant_id": 51328082018443,
+     "variant_title": "50ml"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/jacques-herbin-1670-rouge-hematite-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Rouge Hematite - 50ml Bottled Ink",
+     "color": "Rouge Hématite"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-fuchsia-de-magellan-50ml",
+     "source_title": "J. Herbin 1670 Anniversary Ink - Rouge Hematite - 50ml",
+     "color": "Rouge Hématite"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/herbin-1670-ink-emerald-of-chivor-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Emerald of Chivor - 50ml Bottled Ink",
+     "color": "Emerald of Chivor"
+    },
+    {
+     "store_id": "dromgooles",
+     "url": "https://www.dromgooles.com/products/j-herbin-1670-emeraude-de-chivor-emerald-of-chivor-50ml-bottled-ink",
+     "source_title": "J. Herbin 1670 Emeraude de Chivor (Emerald of Chivor) 50ml Bottled Ink",
+     "color": "Emerald of Chivor"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/j-herbin-emerald-of-chivor-anniversary-ink-50-ml-bottle",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Emerald of Chivor - 50 mL",
+     "color": "Emerald of Chivor"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/jacques-herbin-1670-emerald-chivor-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Emerald of Chivor - 50ml Bottled Ink",
+     "color": "Emerald of Chivor"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-emerald-ink-bottle",
+     "source_title": "J. Herbin 1670  Anniversary Ink -  Emeraude de Chivor",
+     "color": "Emerald of Chivor"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/herbin-1670-ink-caroube-de-chypre-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Caroube de Chypre - 50ml Bottled Ink",
+     "color": "Caroube de Chypre"
+    },
+    {
+     "store_id": "dromgooles",
+     "url": "https://www.dromgooles.com/products/j-herbin-1670-caroube-de-chypre-carob-from-cyprus-50ml-bottled-ink",
+     "source_title": "J. Herbin 1670 Caroube De Chypre (Carob from Cyprus) 50ml Bottled Ink",
+     "color": "Caroube de Chypre"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/j-herbin-caroube-de-chypre-fountain-pen-ink-bottle",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Caroube de Chypre - 50 mL",
+     "color": "Caroube de Chypre"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/jacques-herbin-1670-caroube-de-chypre-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Caroube de Chypre - 50ml Bottled Ink",
+     "color": "Caroube de Chypre"
+    },
+    {
+     "store_id": "dromgooles",
+     "url": "https://www.dromgooles.com/products/j-herbin-1670-gris-orage-stormy-grey-50ml-bottled-ink",
+     "source_title": "J. Herbin 1670 Gris Orage (Stormy Grey) 50ml Bottled Ink",
+     "color": "Stormy Grey"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/j-herbin-stormy-grey-fountain-pen-ink-bottle",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Stormy Grey - 50 mL",
+     "color": "Stormy Grey"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/jacques-herbin-1670-stormy-grey-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Stormy Grey - 50ml Bottled Ink",
+     "color": "Stormy Grey"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1670-340th-anniversary-stormy-grey-ink-bottle",
+     "source_title": "J. Herbin 1670\" 340th Anniversary Stormy Grey Ink Bottle\"",
+     "color": "Stormy Grey"
+    },
+    {
+     "store_id": "dromgooles",
+     "url": "https://www.dromgooles.com/products/j-herbin-1670-bleu-ocean-blue-ocean-50ml-bottled-ink",
+     "source_title": "J. Herbin 1670 Bleu Ocean (Blue Ocean) 50ml Bottled Ink",
+     "color": "Bleu Océan"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-bleu-ocean?variant=51328068550795",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Bleu Ocean",
+     "color": "Bleu Océan",
+     "variant_id": 51328068550795,
+     "variant_title": "50ml"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/jacques-herbin-1670-bleu-ocean-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Bleu Ocean - 50ml Bottled Ink",
+     "color": "Bleu Océan"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/herbin-1670-ink-vert-atlantide-50ml-bottled-ink-1",
+     "source_title": "Jacques Herbin 1670 Vert Atlantide - 50ml Bottled Ink",
+     "color": "Vert Atlantide"
     }
    ]
   }
