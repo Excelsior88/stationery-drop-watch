@@ -4624,5 +4624,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorssglass/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-08T17:17:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Candy Dream (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-08T17:19:10+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "A6 cover · mina perhonen: felice (Blue)",
+  "url": "https://yosekastationery.com/products/hobonichi-original-cover-2027-mina-perhonen-felice-blue-a6",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
