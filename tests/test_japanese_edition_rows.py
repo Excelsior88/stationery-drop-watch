@@ -126,6 +126,12 @@ class ShopTable(unittest.TestCase):
         self.assertEqual(site._shop_item_name({"canonical": "weeks-midnight-blue", "label": "Weeks · Colors: Midnight Blue"}, canon),
                          "Weeks · Colors: Midnight Blue")
 
+    def test_hon_intro_describes_both_official_lines(self):
+        import scripts.build_site as site
+        g = next(g for g in site.GROUPS if g["slug"] == "hobonichi-techo-2027-hon")
+        self.assertIn("separate English edition line and Japanese edition line", g["intro"])
+        self.assertNotIn("English edition only", g["intro"])
+
 
 if __name__ == "__main__":
     unittest.main()

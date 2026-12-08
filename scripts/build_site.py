@@ -2356,7 +2356,7 @@ GROUPS = [
          desc="Is the Hobonichi Techo 2027 HON in stock? Live status for each tracked A5 and A6 HON book at {shops} shops, with a link to each listing. Check each shop's page.",
          intro="The HON is Hobonichi's book with the cover attached. Slash (Navy), Bow & Tie: Sheep Sheep Sheep, Yumi Kitagishi: White Cat and Rabbit’s Tea Room, "
                "Hiroko Kubota: String Telephone Until the Moon is Full and V&A Series: Vine are tracked here in A5 and in A6. "
-               "Hobonichi's own page for each size includes the English and Japanese books. For the last three designs, the Hobonichi Store row reads the English edition only. "
+               "Hobonichi's own page for each size sells the English and Japanese books, so the Hobonichi Store has a separate English edition line and Japanese edition line for each. "
                "A shop row names the language that shop sells."),
     dict(slug="hobonichi-techo-2027-covers", short="Covers", product="Hobonichi Techo 2027 cover",
          match=lambda p: p["type"] == "Cover",
