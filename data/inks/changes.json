@@ -350,5 +350,16 @@
   "from": "sold_out",
   "to": "in_stock",
   "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-08T16:25:28+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Molten Basalt",
+  "url": "https://www.gouletpens.com/products/diamine-molten-basalt-50ml-bottled-ink",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
