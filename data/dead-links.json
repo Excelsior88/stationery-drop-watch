@@ -11,7 +11,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-09T02:53:35+00:00",
    "confirmed_at": "2026-12-09T03:31:14+00:00",
-   "last_seen_gone": "2026-12-09T03:31:14+00:00",
+   "last_seen_gone": "2026-12-09T03:54:38+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
