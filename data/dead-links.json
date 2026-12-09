@@ -1,0 +1,34 @@
+{
+ "_note": "Not published. Written by scripts/checker.py. events[].review: pending until the CEO has told the owner; candidates are suggestions only and are never applied without the owner's yes.",
+ "listings": {
+  "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-v-a-series-blackthorn-4580812709156": {
+   "url": "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-v-a-series-blackthorn-4580812709156",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "canonical": "cover-a5-va-blackthorn",
+   "label": "A5 cover · V&A Series: Blackthorn",
+   "source_title": "Hobonichi Techo A5 Cousins Planner Cover - V&A Series: Blackthorn",
+   "status": "gone",
+   "first_seen_gone": "2026-12-09T02:53:35+00:00",
+   "confirmed_at": "2026-12-09T03:31:14+00:00",
+   "last_seen_gone": "2026-12-09T03:31:14+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-09T03:31:14+00:00"
+  }
+ },
+ "events": [
+  {
+   "at": "2026-12-09T03:31:14+00:00",
+   "kind": "gone",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "label": "A5 cover · V&A Series: Blackthorn",
+   "url": "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-v-a-series-blackthorn-4580812709156",
+   "first_seen_gone": "2026-12-09T02:53:35+00:00",
+   "candidates": [],
+   "review": "pending"
+  }
+ ]
+}
