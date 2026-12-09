@@ -3913,6 +3913,8 @@ def build_january_april():
     faq = [
         ("When does the April-start Hobonichi go on sale?",
          "February 1, 2027 at 11:00 AM Japan time on the official Hobonichi Store (9:00 PM ET on January 31). Other shops start at their own opening hours. Hobonichi has not published the Spring 2027 cover and book lineup yet."),
+        ("When will the Hobonichi Techo 2028 go on sale?",
+         "Hobonichi says it plans to move its sales date from September 1 to August 1, starting with the Hobonichi Techo 2028 lineup going on sale in 2027. The April-start Spring edition stays on February 1. Hobonichi hasn't announced the 2028 lineup schedule yet."),
         ("Is there an English April-start Hobonichi?",
          "No. April-start editions are Japanese only."),
         ("Is there an April-start Weeks Mega or Day-Free?",
@@ -3925,6 +3927,7 @@ def build_january_april():
         ("https://www.1101.com/store/techo/en/faq/articles/4889935445534.html", "sale schedule"),
         ("https://www.1101.com/store/techo/en/faq/articles/4889951953566.html", "Sunday-start editions"),
         ("https://www.1101.com/store/techo/en/2027/pc/shopping_guide/", "Hobonichi Techo 2027 shopping guide"),
+        ("https://www.1101.com/store/techo/en/information/#JUw3PAxKW2", "Notice Regarding a Change in Release Date of the Hobonichi Techo 2028 (updated October 20, 2026)"),
     ]
     src_items = "".join(
         f'<li><a href="{u}" rel="noopener" target="_blank">{E(t)}</a>, Hobonichi (official).</li>' for u, t in sources)
@@ -3986,7 +3989,7 @@ def build_january_april():
 <section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
 
 <h2>Sources</h2>
-<p class="muted small">Help-center pages read Nov 7, 2026. The 2027 shopping guide is the source for this year's February 1 launch.</p>
+<p class="muted small">Help-center pages read Nov 7, 2026. The 2027 shopping guide is the source for this year's February 1 launch. The 2028 release-date notice was read Dec 8, 2026.</p>
 <ol class="sources">{src_items}</ol>
 {design_links_block()}
 {related_block(fname)}

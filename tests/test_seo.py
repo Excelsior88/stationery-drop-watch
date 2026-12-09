@@ -182,7 +182,7 @@ class SeoHeadTests(unittest.TestCase):
         self.assertNotIn("Our planners and journals", doc)
         self.assertNotIn('<details class="faq-item" open', doc)
         questions = re.findall(r'<details class="faq-item"><summary>(.*?)</summary><p>(.*?)</p></details>', doc)
-        self.assertEqual(len(questions), 3)
+        self.assertEqual(len(questions), 4)
         blocks = [json.loads(html.unescape(b.replace("<\\/", "</")))
                   for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', doc)]
         art = next(b for b in blocks if b.get("@type") == "Article")
