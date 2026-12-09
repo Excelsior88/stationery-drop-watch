@@ -372,5 +372,16 @@
   "from": "sold_out",
   "to": "in_stock",
   "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-09T22:24:57+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Sailor x Pentel 2026 Advent Calendar, Keep the Sparkle",
+  "url": "https://www.penboutique.com/products/sailor-pentel-2026-advent-calendar-keep-the-sparkle",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "sailor-advent-2026"
  }
 ]
