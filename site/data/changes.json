@@ -5065,5 +5065,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-09T21:49:32+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-a6-original-planner-cover-yoshie-watanabe-petit-bloom",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
