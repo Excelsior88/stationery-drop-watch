@@ -4849,5 +4849,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothlavender/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-09T02:47:48+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Weeks Mega · Colors: Midnight Blue",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-weeks-mega-colors-midnight-blue",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
