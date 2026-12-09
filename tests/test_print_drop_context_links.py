@@ -1,4 +1,4 @@
-"""In-context links to The Print Drop on /about/ and /follow/ (owner yes Dec 8, 2026, 9:08 PM ET)."""
+"""In-context links to The Print Drop on /about/, /follow/ and the Weeks tracker (Dec 8, 2026)."""
 import re
 import unittest
 
@@ -23,9 +23,14 @@ class PrintDropContextLinkTests(unittest.TestCase):
         self.assertIn("custom planner pages", card)
         self.assertEqual(re.findall(r'href="([^"]+)"', card), [site.PRINT_DROP_URL])
 
-    def test_weeks_free_insert_line_is_held(self):
-        # The Weeks free-insert line is not approved yet (held on site/weeks-free-insert-line).
-        self.assertNotIn("Want a free weekly insert?", weeks())
+    def test_weeks_line_only_on_weeks(self):
+        doc = weeks()
+        self.assertIn("Want a free weekly insert?", doc)
+        for size, url in site.PRINT_DROP_SLIM_WEEKLY:
+            self.assertIn(f'href="{url}"', doc)
+            self.assertIn(f"{size} slim weekly inserts", doc)
+        mega = next(site.build_group(g, None)[1] for g in site.GROUPS if g["slug"] == "hobonichi-weeks-mega-2027")
+        self.assertNotIn("Want a free weekly insert?", mega)
 
     def test_no_nofollow(self):
         for doc in (site.build_about(), site.build_follow()[1], weeks()):

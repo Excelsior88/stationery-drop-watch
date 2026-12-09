@@ -31,7 +31,9 @@ class PrintDropCompactTests(unittest.TestCase):
         for name, fn in PAGES.items():
             doc = fn()
             strip = re.search(r'<aside class="card print-drop-compact".*?</aside>', doc, re.S).group(0)
-            self.assertEqual(re.findall(r'href="([^"]+)"', strip), [site.PRINT_DROP_URL] * 2, name)
+            # The Weeks strip adds a second line linking the two free slim weekly insert size pages.
+            extra = [u for _, u in site.PRINT_DROP_SLIM_WEEKLY] if name == "hobonichi-weeks-2027/" else []
+            self.assertEqual(re.findall(r'href="([^"]+)"', strip), [site.PRINT_DROP_URL] * 2 + extra, name)
             low = strip.lower()
             for bad in ("teacherspayteachers", "tpt", "amazon", "designphil", "affiliate"):
                 self.assertNotIn(bad, low, name)
