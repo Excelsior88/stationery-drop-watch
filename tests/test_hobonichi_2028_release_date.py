@@ -23,5 +23,18 @@ class Hobonichi2028ReleaseDate(unittest.TestCase):
         self.assertIn("September 1, 2026 at 11:00 AM Japan time (August 31, 2026 at 10:00 PM ET / 9:00 PM CT)", CAL)
 
 
+class JanuaryAprilGuideFaq(unittest.TestCase):
+    DOC = (ROOT / "site" / "hobonichi-january-start-vs-april-start" / "index.html").read_text()
+
+    def test_2028_faq_matches_official_notice(self):
+        self.assertIn("When will the Hobonichi Techo 2028 go on sale?", self.DOC)
+        self.assertIn("plans to move its sales date from September 1 to August 1", self.DOC)
+        self.assertIn("The April-start Spring edition stays on February 1.", self.DOC)
+        self.assertIn("https://www.1101.com/store/techo/en/information/#JUw3PAxKW2", self.DOC)
+
+    def test_existing_spring_faq_untouched(self):
+        self.assertIn("February 1, 2027 at 11:00 AM Japan time on the official Hobonichi Store", self.DOC)
+
+
 if __name__ == "__main__":
     unittest.main()
