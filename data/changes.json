@@ -5011,5 +5011,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-09T12:24:20+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · Natal Design: Lucky Swallow",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-natal-design-lucky-swallow-january-start",
+  "from": "preorder",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-09T12:21:43+00:00",
+  "store_id": "greenstar",
+  "store": "Greenstar Paperie",
+  "label": "Weeks · Paper Series: Frosty Jade",
+  "url": "https://www.greenstarpaperie.com/products/hobonichi-techo-2027-weeks-paper-series?variant=44373546107060",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
