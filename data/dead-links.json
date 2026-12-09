@@ -17,6 +17,22 @@
    "candidates": [],
    "candidates_checked_at": "2026-12-09T03:31:14+00:00",
    "cleared_because": "listing removed from stores.json"
+  },
+  "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-colours-blue-parasol-4580812708753": {
+   "url": "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-colours-blue-parasol-4580812708753",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "canonical": "cover-a6-colors-blue-parasol",
+   "label": "A6 cover · Colors: Blue Parasol",
+   "source_title": "Hobonichi Techo A6 Original Planner Cover - Colours: Blue Parasol",
+   "status": "gone",
+   "first_seen_gone": "2026-12-09T03:53:08+00:00",
+   "confirmed_at": "2026-12-09T04:08:17+00:00",
+   "last_seen_gone": "2026-12-09T04:08:17+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-09T04:08:17+00:00"
   }
  },
  "events": [
@@ -39,6 +55,17 @@
    "label": "A5 cover · V&A Series: Blackthorn",
    "url": "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-v-a-series-blackthorn-4580812709156",
    "because": "listing removed from stores.json",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-09T04:08:17+00:00",
+   "kind": "gone",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "label": "A6 cover · Colors: Blue Parasol",
+   "url": "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-colours-blue-parasol-4580812708753",
+   "first_seen_gone": "2026-12-09T03:53:08+00:00",
+   "candidates": [],
    "review": "pending"
   }
  ]
