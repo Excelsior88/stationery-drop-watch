@@ -176,10 +176,16 @@ class BaumExactVariantTests(unittest.TestCase):
         self.assertIn("do not guarantee a purchase", cal)
         for note in ("Official store notes a restock is planned", "Restock undecided at official store", "Sales ended at official store"):
             self.assertIn(note, cal)
+        # Dec 8: Hobonichi ended the January-start store-exclusive bonus at the online store (notice of Sept 29, 2026).
         self.assertEqual(cal.count("Plain Old Acorn Charm"), 1)
         self.assertEqual(cal.count("3-Color Jetstream Ballpoint Pen"), 1)
-        self.assertEqual(cal.count("Tokyo Station Branch, Tobichi Tokyo/Kyoto, Hobono Eki AKAGI"), 1)
-        self.assertEqual(cal.count("Avec Book 2 alone do not qualify"), 1)
+        self.assertIn("has ended at the Hobonichi Online Store", cal)
+        self.assertIn("information/#wQD2SxMBpY", cal)
+        self.assertNotIn("Want the 2027 store-exclusive bonus?", cal)
+        self.assertNotIn("Avec Book 2 alone do not qualify", cal)
+        # Dec 8: EU paper-products suspension (notice of Dec 1, 2026).
+        self.assertIn("9:00 PM ET on December 14", cal)
+        self.assertIn("information/#JvVidWHMnG", cal)
         self.assertIn('href="#ordering-direct">Ordering direct from Hobonichi</a> above', cal)
         self.assertIn("The 11:00 AM Japan time official Hobonichi Store online release time.", cal)
         self.assertIn("The annual February 1 April-start schedule, and each retail store opening at its own hours.", cal)

@@ -1680,7 +1680,7 @@ def build_hobonichi():
   <li><time>Aug 31, 2026 · 10 PM ET</time><div><h3 class="tl">Official online launch (January-start planners)</h3><p>September 1, 2026 at 11:00 AM Japan time (August 31, 2026 at 10:00 PM ET / 9:00 PM CT) is the official Hobonichi Store's online launch time <a href="#s-1101">[Hobonichi]</a> <a href="#s-faq-release">[Hobonichi, release time]</a>. Indie shops split online and in-store times. Hobonichi's FAQ says each retail store opens at its own store hours <a href="#s-faq-schedule">[Hobonichi, sale schedule]</a>.<br>Paper Mouse opened online Aug 31 at 10 PM ET and in-store Sep 1 at 11 AM ET <a href="#s-papermouse">[Paper Mouse]</a>.<br>Atlas opened online Aug 31 at 9 PM CT, with retail expected the week of September 7. Atlas warned that popular styles and collaborations "often sell out within minutes." <a href="#s-atlas">[Atlas]</a></p></div></li>
   <li><time>Sep 30 – Oct 1, 2026</time><div><h3 class="tl">Second fall wave</h3><p>Hobonichi notes that some products begin sales on October 1 <a href="#s-1101">[Hobonichi]</a>.<br>One Piece sales began October 1, 2026 at 11:00 AM Japan time (September 30, 2026 at 10:00 PM ET). One Piece 2027 editions are January-start and Monday-start only <a href="#s-hon">[Hobonichi]</a>.<br>Paper Mouse, a US shop, listed the Weeksdays 2027 desk calendar in this wave, plus a large restock of earlier sell-outs (as preorders at some shops) <a href="#s-papermouse">[Paper Mouse]</a>.</p></div></li>
   <li><time>Early–mid Oct 2026</time><div><h3 class="tl">First restocks land at indie shops</h3><p>Atlas expected its first restock in early October. Paper Mouse's shipment arrived October 15 and preorders began shipping. <a href="#s-atlas">[Atlas]</a> <a href="#s-papermouse">[Paper Mouse]</a></p></div></li>
-  <li><time>Feb 1, 2027</time><div><h3 class="tl">Spring launch (April-start planners)</h3><p>The official Hobonichi Store launches April-start planners on February 1, 2027 at 11:00 AM Japan time (January 31, 2027 at 9:00 PM ET) <a href="#s-1101">[Hobonichi]</a>. Other shops start at their own opening hours. Hobonichi has not published the Spring 2027 cover and book lineup yet.</p></div></li>
+  <li><time>Feb 1, 2027</time><div><h3 class="tl">Spring launch (April-start planners)</h3><p>The official Hobonichi Store launches April-start planners on February 1, 2027 at 11:00 AM Japan time (January 31, 2027 at 9:00 PM ET) <a href="#s-1101">[Hobonichi]</a>. Other shops start at their own opening hours. Hobonichi has not published the Spring 2027 cover and book lineup yet. Hobonichi says Spring 2027 paper products, including Techo books, cannot be shipped to the EU and won't be sold through Amazon or retailers there <a href="#s-eu">[Hobonichi]</a>.</p></div></li>
   <li><time>Aug 1, 2027</time><div><h3 class="tl">Planned launch: Hobonichi Techo 2028</h3><p>Hobonichi says it plans to move its sales date from September 1 to August 1, starting with the Hobonichi Techo 2028 lineup going on sale in 2027. It hasn't announced the 2028 lineup or the launch time yet. <a href="#s-2028-date">[Hobonichi]</a></p></div></li>
 </ol>
 """ + signup() + """
@@ -1712,7 +1712,8 @@ def build_hobonichi():
     <li>Normal dispatch is 1–3 business days, and up to 10 business days after a new release. Restocked items may take longer. Check the product page <a href="#s-1101">[Hobonichi]</a>.</li>
     <li>Combined orders ship together once the latest item is ready <a href="#s-1101">[Hobonichi]</a>.</li>
     <li>International orders ship from Japan via FedEx. Customs and import fees vary by country, and Hobonichi cannot estimate them in advance <a href="#s-1101">[Hobonichi]</a>.</li>
-    <li>The 2027 store-exclusive bonus is a Plain Old Acorn Charm and a 3-Color Jetstream Ballpoint Pen. It comes with an eligible Techo book bought from the official Hobonichi Store website or an official Hobonichi physical store (Tokyo Station Branch, Tobichi Tokyo/Kyoto, Hobono Eki AKAGI), while supplies last. Cover-only purchases and Avec Book 2 alone do not qualify <a href="#s-hon">[Hobonichi]</a>.</li>
+    <li>EU customers: Hobonichi says it will temporarily suspend sales of 2027 paper products (Techo books, HON, Weeks, notebooks, memo pads, sticky notes, stickers) to the EU, including Northern Ireland, on its official site starting 11:00 AM JST on December 15, 2026 (9:00 PM ET on December 14). The suspension is scheduled to last until early to mid-January 2027, and the resumption date may change. Standalone covers are not affected <a href="#s-eu">[Hobonichi]</a>.</li>
+    <li>Hobonichi's January-start store-exclusive bonus (a Plain Old Acorn Charm and a 3-Color Jetstream Ballpoint Pen) has ended at the Hobonichi Online Store. On Sept 29, 2026 Hobonichi said both items 'have both reached the prepared quantity for the January-start version and are no longer available through the Hobonichi Online Store' <a href="#s-exclusive-end">[Hobonichi]</a>. Its notice doesn't say whether its physical stores still have them.</li>
   </ul>
 </section>
 
@@ -1720,7 +1721,7 @@ def build_hobonichi():
 <ul>
   <li>Check several shops. When one store sells out, another often still has stock. That's the whole point of the <a href=\"""" + HOBO_TRACKER + """#tracker">tracker</a>.</li>
   <li>Live stock by product: """ + " · ".join(f'<a href="{g["slug"]}/">{E(g["short"])}</a>' for g in GROUPS if not g.get("aux")) + """.</li>
-  <li>Want the 2027 store-exclusive bonus? Check eligibility, shipping times, and customs notes in <a href="#ordering-direct">Ordering direct from Hobonichi</a> above.</li>
+  <li>Shipping times and customs notes are in <a href="#ordering-direct">Ordering direct from Hobonichi</a> above.</li>
   <li>Which shops have it right now: <a href="where-to-buy-hobonichi-2027/">where to buy the Hobonichi Techo 2027</a>. Choosing a size: <a href="hobonichi-techo-vs-cousin-vs-weeks/">Techo vs Cousin vs Weeks</a>.</li>
   <li><a href="#alerts">Sign up for alerts</a> (above) for free restock emails for Hobonichi, dot grid journals and limited-edition inks. You can unsubscribe anytime.</li>
 </ul>
@@ -1729,7 +1730,9 @@ def build_hobonichi():
 <ol class="sources">
   <li id="s-1101"><a href="https://www.1101.com/store/techo/en/2027/pc/shopping_guide/" rel="noopener" target="_blank">Hobonichi Techo 2027 shopping guide</a>, Hobonichi (official). Official online launch time, the February 1, 2027 Spring launch, and shipping.</li>
   <li id="s-2028-date"><a href="https://www.1101.com/store/techo/en/information/#JUw3PAxKW2" rel="noopener" target="_blank">Notice Regarding a Change in Release Date of the Hobonichi Techo 2028</a>, Hobonichi (official, updated October 20, 2026). The planned August 1 sales date, starting with the 2028 lineup.</li>
-  <li id="s-hon"><a href="https://www.1101.com/store/techo/en/magazine/hon/" rel="noopener" target="_blank">Hobonichi 2027 lineup page</a>, Hobonichi (official). One Piece sale time, which books have an April-start, and the store-exclusive bonus.</li>
+  <li id="s-hon"><a href="https://www.1101.com/store/techo/en/magazine/hon/" rel="noopener" target="_blank">Hobonichi 2027 lineup page</a>, Hobonichi (official). One Piece sale time and which books have an April-start.</li>
+  <li id="s-exclusive-end"><a href="https://www.1101.com/store/techo/en/information/#wQD2SxMBpY" rel="noopener" target="_blank">Notice Regarding the End of the 2027 Hobonichi Store Exclusive</a>, Hobonichi (official, September 29, 2026). The January-start bonus items are no longer available through the Hobonichi Online Store.</li>
+  <li id="s-eu"><a href="https://www.1101.com/store/techo/en/information/#JvVidWHMnG" rel="noopener" target="_blank">Important Notice for Customers Shipping to the EU: Regarding the Purchase of Paper Products</a>, Hobonichi (official, December 1, 2026). The EU sales suspension for 2027 paper products and the Spring 2027 EU shipping limits.</li>
   <li id="s-faq-april"><a href="https://www.1101.com/store/techo/en/faq/articles/4889929315230.html" rel="noopener" target="_blank">April-start editions</a>, Hobonichi FAQ (official). Which 2027 books come in April-start.</li>
   <li id="s-faq-spring"><a href="https://www.1101.com/store/techo/en/faq/articles/4889951964190.html" rel="noopener" target="_blank">Spring lineup guidance</a>, Hobonichi FAQ (official). How April-start overlaps with sold-out January-start items.</li>
   <li id="s-faq-restock"><a href="https://www.1101.com/store/techo/en/faq/articles/4889935437854.html" rel="noopener" target="_blank">Restock notices</a>, Hobonichi FAQ (official). Product-page restock decisions, and which items restock emails cover.</li>
@@ -3928,6 +3931,7 @@ def build_january_april():
         ("https://www.1101.com/store/techo/en/faq/articles/4889951953566.html", "Sunday-start editions"),
         ("https://www.1101.com/store/techo/en/2027/pc/shopping_guide/", "Hobonichi Techo 2027 shopping guide"),
         ("https://www.1101.com/store/techo/en/information/#JUw3PAxKW2", "Notice Regarding a Change in Release Date of the Hobonichi Techo 2028 (updated October 20, 2026)"),
+        ("https://www.1101.com/store/techo/en/information/#JvVidWHMnG", "Important Notice for Customers Shipping to the EU: Regarding the Purchase of Paper Products (December 1, 2026)"),
     ]
     src_items = "".join(
         f'<li><a href="{u}" rel="noopener" target="_blank">{E(t)}</a>, Hobonichi (official).</li>' for u, t in sources)
@@ -3965,6 +3969,7 @@ def build_january_april():
 
 <h2>Is the Spring lineup the same as January's?</h2>
 <p>Not exactly. Hobonichi says many January-start products are offered again in April-start, and <strong>"even if an item sells out in the January-start edition, it may be restocked for the April-start release."</strong> Some products are Spring-only, and the lineup can change depending on fabric availability.</p>
+<p>Hobonichi says Spring 2027 paper products, including Techo books, cannot be shipped to the EU and won't be sold through Amazon or retailers there <a href="https://www.1101.com/store/techo/en/information/#JvVidWHMnG" rel="noopener" target="_blank">[Hobonichi]</a>.</p>
 <p>So if a cover you wanted sold out in the fall, the Spring release is worth watching. Hobonichi doesn't promise it will come back.</p>
 
 <h2>The Sunday-start option</h2>
@@ -3989,7 +3994,7 @@ def build_january_april():
 <section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
 
 <h2>Sources</h2>
-<p class="muted small">Help-center pages read Nov 7, 2026. The 2027 shopping guide is the source for this year's February 1 launch. The 2028 release-date notice was read Dec 8, 2026.</p>
+<p class="muted small">Help-center pages read Nov 7, 2026. The 2027 shopping guide is the source for this year's February 1 launch. The 2028 release-date notice and the EU notice were read Dec 8, 2026.</p>
 <ol class="sources">{src_items}</ol>
 {design_links_block()}
 {related_block(fname)}
@@ -4594,6 +4599,7 @@ def build_inkvent():
         tiers.setdefault(c, []).append(t)
     tier_line = "; ".join(tier(ts, c) for c, ts in sorted(tiers.items()))
     gbp_lo, gbp_hi = min(gbp.values()), max(gbp.values())
+    gbp_read = f' (read {d["cultpens_teal_gbp_read"]})' if d.get("cultpens_teal_gbp_read") else ""
     n_goulet = len(teal_by.get("goulet", []))
     goulet_line = f" We found {n_goulet} of the 25 at {E(names['goulet'])}." if 0 < n_goulet < 25 else ""
     soon_line = (f" {E(names_and(teal_soon))} lists all 25 as not yet on sale." if len(teal_soon) == 1 else
@@ -4664,7 +4670,7 @@ def build_inkvent():
 <section class="card" id="teal">
   <h2>Teal Edition 50 ml bottles</h2>
   <p>Diamine sells the 25 inks from its 2025 Inkvent calendar, the Teal Edition, as 50 ml bottles <a href="#src-teal">[3]</a>. {E(teal_cal_line)} Diamine's own shop listed these 50 ml bottles on Nov 4, 2026. If that timing holds, the 2026 calendar colors could appear as 50 ml bottles around fall 2027; Diamine hasn't announced it.</p>
-  <p>At the US shops we check, prices run from $18 to $25 by finish, as of {asof}: {E(tier_line)}. Cult Pens lists the same inks in pounds, from {E(_inkvent_money("GBP", gbp_lo))} to {E(_inkvent_money("GBP", gbp_hi))} a bottle.{goulet_line}</p>
+  <p>At the US shops we check, prices run from $18 to $25 by finish, as of {asof}: {E(tier_line)}. Cult Pens lists the same inks in pounds, from {E(_inkvent_money("GBP", gbp_lo))} to {E(_inkvent_money("GBP", gbp_hi))} a bottle{gbp_read}.{goulet_line}</p>
   {teal_table}
 </section>
 <section class="card" id="care">
