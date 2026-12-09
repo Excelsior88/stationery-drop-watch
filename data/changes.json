@@ -4975,5 +4975,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-09T06:17:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks cover · beautiful people: Nothing to Hide (Yellow)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wc27_bpeople/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-09T06:22:17+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Shirt Fabric: Graph Plaid",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-shirt-fabric-graph-plaid-4580812709941",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
