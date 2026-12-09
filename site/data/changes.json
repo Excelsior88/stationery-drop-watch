@@ -3510,15 +3510,6 @@
   "to": "sold_out"
  },
  {
-  "at": "2026-12-03T04:48:51+00:00",
-  "store_id": "minimaru",
-  "store": "Minimaru",
-  "label": "A6 cover · Colors: Blue Parasol",
-  "url": "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-colours-blue-parasol-4580812708753",
-  "from": "sold_out",
-  "to": "in_stock"
- },
- {
   "at": "2026-12-03T16:50:42+00:00",
   "store_id": "atlas",
   "store": "Atlas Stationers",
@@ -3614,15 +3605,6 @@
   "store": "The Paper Mouse",
   "label": "A5 cover · tanakadaisuke: White Handkerchief Diary",
   "url": "https://www.thepapermouse.com/products/hobonichi-techo-a5-cousin-cover-tanakadaisuke-white-handkerchief-diary",
-  "from": "in_stock",
-  "to": "sold_out"
- },
- {
-  "at": "2026-12-04T06:52:19+00:00",
-  "store_id": "minimaru",
-  "store": "Minimaru",
-  "label": "A6 cover · Colors: Blue Parasol",
-  "url": "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-colours-blue-parasol-4580812708753",
   "from": "in_stock",
   "to": "sold_out"
  },
@@ -4894,5 +4876,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-09T04:29:23+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Candy Dream (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
