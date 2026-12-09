@@ -4912,5 +4912,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-09T03:51:28+00:00",
+  "store_id": "colorswatch",
+  "store": "ColorSwatch",
+  "label": "Weeks · Colors: Pink Sapphire",
+  "url": "https://mycolorswatch.com/products/hobonichi-techo-weeks-2027-colors-pink-sapphire",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-09T03:51:39+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Original A6 book (English)",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-english-original-book-a6-size-daily-jan-start-mon-start-4580812710381",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
