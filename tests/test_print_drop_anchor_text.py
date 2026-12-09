@@ -1,4 +1,5 @@
-"""Every link from this site to The Print Drop uses descriptive text and points at the landing page."""
+"""Every link from this site to The Print Drop uses descriptive text and points at the landing page,
+or (Weeks tracker only) at one of its slim weekly insert size pages."""
 import pathlib
 import re
 import unittest
@@ -20,13 +21,18 @@ class PrintDropAnchorTextTests(unittest.TestCase):
                 if not href or "printdrop" not in href.group(1):
                     continue
                 found += 1
-                self.assertEqual(href.group(1), site.PRINT_DROP_URL, page)
+                sizes = {u for _, u in site.PRINT_DROP_SLIM_WEEKLY}
+                self.assertIn(href.group(1), {site.PRINT_DROP_URL} | sizes, page)
                 text = re.sub(r"<[^>]+>", "", inner).strip()
                 alt = re.search(r'alt="([^"]*)"', inner)
                 label = text or (alt.group(1) if alt else "")
                 self.assertTrue(label, f"{page}: empty link text")
                 self.assertNotIn(label.lower(), GENERIC, page)
-                self.assertIn("planner", label.lower(), page)
+                if href.group(1) in sizes:
+                    self.assertEqual(page.relative_to(SITE).as_posix(), "hobonichi-weeks-2027/index.html")
+                    self.assertIn("slim weekly inserts", label, page)
+                else:
+                    self.assertIn("planner", label.lower(), page)
         self.assertGreater(found, 0)
 
     def test_copy_keeps_custom_planner_pages(self):

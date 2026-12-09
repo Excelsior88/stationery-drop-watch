@@ -2685,7 +2685,7 @@ def build_group(g, oe=None):
 <div class="layout solo">
   <div class="main-col">
     <section class="card"><h2>Recent restocks</h2>{restock_html}</section>
-    {print_drop_compact()}
+    {print_drop_compact(print_drop_weekly_line() if g["slug"] == "hobonichi-weeks-2027" else "")}
     <div id="tracker"{' class="card-filtered"' if ext else ''}>
     {shop_nav}{card_filter or group_toggle_html()}{design_nav}{''.join(parts)}
     <p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p>
@@ -5643,14 +5643,26 @@ def print_drop_card(heading="h2"):
   </div>
 </aside>"""
 
-def print_drop_compact():
-    """One-line 'Made by us' strip for The Print Drop, placed above the listings. Same one link target as the full card."""
+# Size pages on theprintdrop.com/inserts/ (landing 1.2.9, live Dec 8, 2026). Sizes read off each live page Dec 8, 2026.
+PRINT_DROP_INSERTS = PRINT_DROP_URL + "inserts/"
+PRINT_DROP_SLIM_WEEKLY = (("85 × 175 mm", PRINT_DROP_INSERTS + "slim-weekly-85"),
+                          ("88 × 180 mm", PRINT_DROP_INSERTS + "slim-weekly-88"))
+
+def print_drop_weekly_line():
+    """Weeks tracker only: the free slim weekly insert sizes on The Print Drop. Generic sizes, no fit claim."""
+    a, b = (f'<a href="{u}" rel="noopener" target="_blank">{E(size)} slim weekly inserts</a>' for size, u in PRINT_DROP_SLIM_WEEKLY)
+    return f"Want a free weekly insert? Print one at The Print Drop: {a} or {b}. Measure your planner first."
+
+def print_drop_compact(extra=""):
+    """One-line 'Made by us' strip for The Print Drop, placed above the listings. Same one link target as the full card.
+    extra: an optional second line (HTML) shown under the first, e.g. print_drop_weekly_line() on the Weeks tracker."""
     c = PRINT_DROP_COPY
+    more = f'<span class="print-drop-more">{extra}</span>' if extra else ""
     return f"""<aside class="card print-drop-compact" id="the-print-drop" aria-label="Made by us">
   <a class="print-drop-thumb" href="{PRINT_DROP_URL}" rel="noopener" target="_blank" tabindex="-1" aria-hidden="true">
     <img src="{PRINT_DROP_ICON}" alt="{E(c['thumb_alt'])}" width="56" height="56" loading="lazy" decoding="async">
   </a>
-  <p class="print-drop-line"><span class="eyebrow">Made by us</span> <strong>The Print Drop</strong>: a free beta tool for making custom planner pages you print at home. <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">{E(c['strip_link'])}</a></p>
+  <p class="print-drop-line"><span class="eyebrow">Made by us</span> <strong>The Print Drop</strong>: a free beta tool for making custom planner pages you print at home. <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">{E(c['strip_link'])}</a>{more}</p>
 </aside>"""
 
 # The Bookish Sticker Co: the founder's partner's sticker and printable shop.
