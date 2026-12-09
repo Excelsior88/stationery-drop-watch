@@ -4948,5 +4948,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-09T04:43:57+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "HON A5 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-hon-2027-a5-yumi-kitagishi-white-cat-and-rabbit-s-tea-room-english",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
