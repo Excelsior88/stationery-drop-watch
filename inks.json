@@ -1857,8 +1857,319 @@
      "url": "https://www.atlasstationers.com/products/herbin-1670-ink-vert-atlantide-50ml-bottled-ink-1",
      "source_title": "Jacques Herbin 1670 Vert Atlantide - 50ml Bottled Ink",
      "color": "Vert Atlantide"
+    },
+    {
+     "store_id": "dromgooles",
+     "url": "https://www.dromgooles.com/products/j-herbin-terre-de-feu-30ml-bottled-ink-10",
+     "source_title": "Jacques Herbin 350th Anniversary Vert Atlantide 50ml Bottled Ink",
+     "color": "Vert Atlantide"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/jacques-herbin-350-vert-atlantide-50ml-bottled-ink",
+     "source_title": "Jacques Herbin 350 Vert Atlantide - 50ml Bottled Ink",
+     "color": "Vert Atlantide"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-ink-bottle-350-vert-atlantide",
+     "source_title": "J. Herbin 350 Vert Atlantide - 50ml Bottled Ink",
+     "color": "Vert Atlantide"
     }
    ]
+  },
+  {
+   "id": "herbin-1670-anniversary-15ml",
+   "brand": "herbin",
+   "name": "Jacques Herbin 1670 Anniversary inks (15ml)",
+   "kind": "Single bottles, 15ml",
+   "added": "2026-12-09",
+   "listings": [
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-rouge-hematite?variant=51328081985675",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Rouge Hematite",
+     "color": "Rouge Hématite",
+     "variant_id": 51328081985675,
+     "variant_title": "15ml"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-bleu-ocean?variant=51328068518027",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Bleu Ocean",
+     "color": "Bleu Océan",
+     "variant_id": 51328068518027,
+     "variant_title": "15ml"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-opale-nocturne?variant=51301976834187",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Opale Nocturne",
+     "color": "Opale Nocturne",
+     "variant_id": 51301976834187,
+     "variant_title": "15ml"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-gris-orage-15-ml",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Gris Orage - 15 mL",
+     "color": "Stormy Grey"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-violet-imperial-15-ml",
+     "source_title": "J. Herbin 1670 Anniversary Bottled Ink in Violet Imperial - 15 mL",
+     "color": "Violet Impérial"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-fuchsia-de-magellan-15-ml",
+     "source_title": "J. Herbin 1670 Anniversary Bottled Ink in Fuchsia de Magellan - 15 mL",
+     "color": "Fuchsia de Magellan"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-caroube-de-chypre-15-ml",
+     "source_title": "J. Herbin 1670 Anniversary Bottled Ink in Caroube de Chypre - 15 mL",
+     "color": "Caroube de Chypre"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-emerald-of-chivor-15-ml",
+     "source_title": "J. Herbin 1670 Anniversary Bottled Ink in Emerald of Chivor - 15 mL",
+     "color": "Emerald of Chivor"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-turquoise-de-perse-15-ml",
+     "source_title": "J. Herbin 1670 Anniversary Bottled Ink in Turquoise de Perse - 15 mL",
+     "color": "Turquoise de Perse"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/j-herbin-350th-anniversary-bottled-fountain-pen-ink-in-vert-atlantide-15-ml",
+     "source_title": "J. Herbin 350th Anniversary Bottled Fountain Pen Ink in Vert Atlantide - 15 ml",
+     "color": "Vert Atlantide"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/jacques-herbin-350-vert-atlantide-15ml-bottled-ink",
+     "source_title": "Jacques Herbin 350 Vert Atlantide - 15ml Bottled Ink",
+     "color": "Vert Atlantide"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/jacques-herbin-1670-turquoise-de-perse-15ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Turquoise de Perse - 15ml Bottled Ink",
+     "color": "Turquoise de Perse"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/jacques-herbin-1670-rouge-hematite-15ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Rouge Hematite - 15ml Bottled Ink",
+     "color": "Rouge Hématite"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/jacques-herbin-1670-emerald-of-chivor-15ml-bottled-ink",
+     "source_title": "Jacques Herbin 1670 Emerald of Chivor - 15ml Bottled Ink",
+     "color": "Emerald of Chivor"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-350-anniversary-ink-vert-atlantide-15ml",
+     "source_title": "J. Herbin 350 Anniversary Ink - Vert Atlantide - 15ml",
+     "color": "Vert Atlantide"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-opale-nocturne-15ml",
+     "source_title": "J. Herbin 1670 Anniversary Ink - Opale Nocturne  - 15ml",
+     "color": "Opale Nocturne"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-turquoise-de-perse-15ml",
+     "source_title": "J. Herbin 1670 Anniversary Ink - Turquoise de Perse - 15ml",
+     "color": "Turquoise de Perse"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-violet-imperial-15ml",
+     "source_title": "J. Herbin 1670 Anniversary Ink - Violet Imperial - 15ml",
+     "color": "Violet Impérial"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-fuchsia-de-magellan-15ml",
+     "source_title": "J. Herbin 1670 Anniversary Ink - Fuchsia de Magellan - 15ml",
+     "color": "Fuchsia de Magellan"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-rouge-hematite-15ml",
+     "source_title": "J. Herbin 1670 Anniversary Ink - Rouge Hematite - 15ml",
+     "color": "Rouge Hématite"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-blue-ocean-15ml",
+     "source_title": "J. Herbin 1670 Anniversary Ink - Blue Ocean - 15ml",
+     "color": "Bleu Océan"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-gris-orage-15ml",
+     "source_title": "J. Herbin 1670 Anniversary Ink - Gris Orage - 15ml",
+     "color": "Stormy Grey"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-emerald-of-chivor-15ml",
+     "source_title": "J. Herbin 1670 Anniversary Ink - Emerald of Chivor - 15ml",
+     "color": "Emerald of Chivor"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-caroube-de-chypre-15ml",
+     "source_title": "J. Herbin 1670 Anniversary Ink - Caroube de Chypre - 15ml",
+     "color": "Caroube de Chypre"
+    },
+    {
+     "store_id": "dromgooles",
+     "url": "https://www.dromgooles.com/products/jacques-herbin-350th-anniversary-vert-atlantide-deep-green-15ml-bottled-ink",
+     "source_title": "Jacques Herbin 350th Anniversary Vert Atlantide (Deep Green) 15ml Bottled Ink",
+     "color": "Vert Atlantide"
+    }
+   ],
+   "display": "colors",
+   "note": "The shimmering 1670 Anniversary inks from Jacques Herbin, including the 350th Anniversary Vert Atlantide, in 15ml bottles."
+  },
+  {
+   "id": "herbin-1798",
+   "brand": "herbin",
+   "name": "Jacques Herbin 1798 inks (50ml)",
+   "kind": "Single bottles, 50ml",
+   "added": "2026-12-09",
+   "listings": [
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/j-herbin-1798-bottled-fountain-pen-ink-in-aurore-de-laponie-50-ml",
+     "source_title": "J. Herbin 1798 Bottled Fountain Pen Ink in Aurore de Laponie - 50 mL",
+     "color": "Aurore de Laponie"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/j-herbin-1798-amethyste-de-loural-bottled-fountain-pen-ink",
+     "source_title": "Jacques Herbin 1798 Bottled Fountain Pen Ink in Amethyste de L'Oural - 50 mL",
+     "color": "Améthyste de l'Oural"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/jacques-herbin-1798-aurore-de-laponie-ink",
+     "source_title": "J. Herbin 1798 Anniversary Bottled Ink - Aurore de Laponie - 50ml",
+     "color": "Aurore de Laponie"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1798-anniversary-bottled-ink-amethyste-de-loural-50ml",
+     "source_title": "J. Herbin 1798 Anniversary Bottled Ink - Amethyste de L'Oural - 50ml",
+     "color": "Améthyste de l'Oural"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1798-cornaline-d-egypte-orange-red-egypt-ink-bottle",
+     "source_title": "J. Herbin 1798 Cornaline d'Egypte (Orange/Red Egypt) Ink Bottle 50 ML",
+     "color": "Cornaline d'Égypte"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1798-anniversary-bottled-ink-kyanite-du-nepal",
+     "source_title": "J. Herbin 1798 Anniversary Bottled Ink - Kyanite du Népal",
+     "color": "Kyanite du Népal"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1798-anniversary-bottled-ink-diamant-bleu",
+     "source_title": "J. Herbin 1798 Anniversary Bottled Ink - Diamant Bleu",
+     "color": "Diamant Bleu"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/jacques-herbin-1798-bottled-fountain-pen-ink-in-cornaline-degypte?variant=51484871491723",
+     "source_title": "Jacques Herbin 1798 Bottled Fountain Pen Ink in Cornaline d'Egypte",
+     "color": "Cornaline d'Égypte",
+     "variant_id": 51484871491723,
+     "variant_title": "50ml"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/jacques-herbin-1798-bottled-fountain-pen-ink-in-kyanite-du-nepal?variant=51484866674827",
+     "source_title": "Jacques Herbin 1798 Bottled Fountain Pen Ink in Kyanite du Nepal",
+     "color": "Kyanite du Népal",
+     "variant_id": 51484866674827,
+     "variant_title": "50ml"
+    }
+   ],
+   "display": "colors",
+   "note": "Jacques Herbin's shimmering 1798 inks, one 50ml bottle at a time."
+  },
+  {
+   "id": "herbin-1798-15ml",
+   "brand": "herbin",
+   "name": "Jacques Herbin 1798 inks (15ml)",
+   "kind": "Single bottles, 15ml",
+   "added": "2026-12-09",
+   "listings": [
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/jacques-herbin-1798-bottled-fountain-pen-ink-in-cornaline-degypte?variant=51484871458955",
+     "source_title": "Jacques Herbin 1798 Bottled Fountain Pen Ink in Cornaline d'Egypte",
+     "color": "Cornaline d'Égypte",
+     "variant_id": 51484871458955,
+     "variant_title": "15ml"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/jacques-herbin-1798-bottled-fountain-pen-ink-in-kyanite-du-nepal?variant=51484866642059",
+     "source_title": "Jacques Herbin 1798 Bottled Fountain Pen Ink in Kyanite du Nepal",
+     "color": "Kyanite du Népal",
+     "variant_id": 51484866642059,
+     "variant_title": "15ml"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/j-herbin-1798-bottled-fountain-pen-ink-in-amethyste-de-loural-15-ml",
+     "source_title": "J. Herbin 1798 Bottled Fountain Pen Ink in Amethyste de L'Oural - 15 mL",
+     "color": "Améthyste de l'Oural"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1798-anniversary-bottled-ink-amethyste-de-loural-15ml",
+     "source_title": "J. Herbin 1798 Anniversary Bottled Ink - Amethyste de L'Oural - 15ml",
+     "color": "Améthyste de l'Oural"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1798-anniversary-bottled-ink-cornaline-degypte-15ml",
+     "source_title": "J. Herbin 1798 Anniversary Bottled Ink - Cornaline d'Egypte - 15ml",
+     "color": "Cornaline d'Égypte"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1798-anniversary-bottled-ink-kyanite-du-nepal-15ml",
+     "source_title": "J. Herbin 1798 Anniversary Bottled Ink - Kyanite du Népal - 15ml",
+     "color": "Kyanite du Népal"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/j-herbin-1798-anniversary-bottled-ink-diamant-bleu-15ml",
+     "source_title": "J. Herbin 1798 Anniversary Bottled Ink - Diamant Bleu - 15ml",
+     "color": "Diamant Bleu"
+    }
+   ],
+   "display": "colors",
+   "note": "Jacques Herbin's shimmering 1798 inks in 15ml bottles."
   }
  ]
 }
