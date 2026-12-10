@@ -5551,5 +5551,23 @@
   "url": "https://www.archerandolive.com/products/keeper-of-the-bees-in-soft-teal-notebook?variant=47636131643547",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-10T20:20:50+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "Weeks · Natal Design: Lucky Swallow",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-natal-design-lucky-swallow",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-10T20:21:16+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "Weeks · White Line: Black",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-white-line-black-order-starts-aug-31st-10pm-et",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
