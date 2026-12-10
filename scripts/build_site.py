@@ -4036,6 +4036,7 @@ def build_japanese_edition():
     u_cb_jp = HB + "2027/pc/detail_cover/cb27_jan"
     u_cb_en = HB + "2027/pc/detail_cover/cb27_jan_en"
     u_wk = HB + "2027/pc/detail_cover/wb27_whitelinebk"
+    u_cavec = HB + "2027/pc/detail_cover/cb27_avec/"
     r_all = "https://www.reddit.com/r/hobonichi/comments/1vyag29/any_nonjapanese_speakers_use_a_japanese_version/"
     r_acc = "https://www.reddit.com/r/hobonichi/comments/1ux4jp0/accidentally_ordered_the_japanese_version/"
     r_use = "https://www.reddit.com/r/hobonichi/comments/wzs50o/if_youre_using_the_japanese_version/"
@@ -4073,6 +4074,7 @@ def build_japanese_edition():
         (u_cb_jp, "Japanese Cousin book page, 2027 January-start", "specifications"),
         (u_cb_en, "English Cousin book page, 2027 January-start", "specifications"),
         (u_wk, "Weeks book page, 2027 January-start (English and Japanese)", "specifications"),
+        (u_cavec, "Japanese Cousin Avec book page, 2027 January-start", "language: Japanese"),
     ]
     opinion = [
         (r_all, "Reddit: Any non-Japanese speakers use a Japanese version?", "r/hobonichi"),
@@ -4148,6 +4150,9 @@ def build_japanese_edition():
 
 <h2>What's easy and what's hard if you don't read Japanese</h2>
 <p>Hobonichi's pages say what's in Japanese: the daily quotes, the seasonal start-of-month pages, holiday labels, the old lunar calendar and rokuyo, and the Japanese back-of-book pages. Hobonichi doesn't say how the weekday and month labels are written. Here's what users say, and it's opinion, not Hobonichi's word.</p>
+<aside class="card" id="our-experience">
+<p><strong>Our experience:</strong> the person who built Drop Watch and his partner both use a Japanese-edition Cousin Avec, which comes only in Japanese {a(u_cavec, "[Hobonichi]")}, and they love it. Note that Avec is a January-start book. Hobonichi doesn't make an April-start Avec {a(u_faq, "[Hobonichi]")}.</p>
+</aside>
 <h3>What users say is easy</h3>
 <ul>
   <li>One user with a Japanese April-start book says the month is in numbers and so is the date, so you still know where you are {a(r_all, "[Reddit]")}.</li>
