@@ -5299,5 +5299,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorspred/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-10T05:17:43+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
