@@ -5416,5 +5416,41 @@
   "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-natal-design-lucky-swallow",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-10T17:18:11+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · Colors: Pink Sapphire",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-colors-pink-sapphire-english",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-10T17:19:22+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks Mega · Colors: Pink Sapphire",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-mega-planner-colors-pink-sapphire-english",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-10T17:21:14+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · White Line: Black",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-white-line-black-english",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-10T17:20:55+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "Weeks · Natal Design: Lucky Swallow",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-natal-design-lucky-swallow",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
