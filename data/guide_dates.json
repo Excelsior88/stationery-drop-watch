@@ -20,8 +20,12 @@
   "hash": "d9e944bfaab1670d"
  },
  "build_january_april": {
-  "date": "2026-12-08",
-  "hash": "6aa5f001fa57a62e"
+  "date": "2026-12-10",
+  "hash": "4daca0847eeb4ee9"
+ },
+ "build_japanese_edition": {
+  "date": "2026-12-10",
+  "hash": "51f2b2df3fa9cf09"
  },
  "build_tn_sizes": {
   "date": "2026-11-16",
