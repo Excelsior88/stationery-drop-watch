@@ -5443,5 +5443,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorspred/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-10T16:17:42+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Poppy Red (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorspred/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-10T16:21:45+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks Mega · Colors: Sea Glass",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-mega-colors-sea-glass",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
