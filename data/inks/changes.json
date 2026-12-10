@@ -429,5 +429,17 @@
   "to": "in_stock",
   "ink_id": "find-goldspot-j-herbin-1670-anniversary-ink-gift-set",
   "hidden": true
+ },
+ {
+  "at": "2026-12-10T13:27:05+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Jacques Herbin 1670 Anniversary Ink Gift Set - Set of 5",
+  "url": "https://goldspot.com/products/j-herbin-1670-anniversary-ink-gift-set",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "find-goldspot-j-herbin-1670-anniversary-ink-gift-set",
+  "hidden": true
  }
 ]
