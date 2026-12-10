@@ -4022,8 +4022,8 @@ def build_japanese_edition():
     fname = JP_SLUG + "/"
     headline = "Using a Japanese-edition Hobonichi if you don't read Japanese"
     title = "Japanese-edition Hobonichi if you don't read Japanese"
-    desc = ("Thinking about an April-start Hobonichi? The Original, Cousin and Weeks come only in Japanese. "
-            "What matches the English edition, what doesn't, and how non-readers cope.")
+    desc = ("Thinking about an April-start Hobonichi? The Original, Cousin and Weeks are Japanese only. "
+            "What matches the English edition, and how non-readers cope.")
     HB = "https://www.1101.com/store/techo/en/"
     u_faq = HB + "faq/articles/4889929315230.html"
     u_sun = HB + "faq/articles/4889951953566.html"
