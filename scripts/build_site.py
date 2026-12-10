@@ -670,6 +670,8 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
         seo_warn("description", fname, raw_desc, DESC_LIMIT)
     desc = seo_desc(desc)
     guide_page = fname in ("where-to-buy-hobonichi-2027/", "hobonichi-techo-vs-cousin-vs-weeks/", "hobonichi-january-start-vs-april-start/", JP_SLUG + "/", "best-dot-grid-journals/", GIFT_SLUG + "/", INKVENT_SLUG + "/", XMAS_SLUG + "/")  # guides sit under Guides (the calendar keeps its own nav item)
+    if guide_page and og_type == "website":  # every guide is an article for link previews (SEO sweep Dec 10, 2026)
+        og_type = "article"
     # Hobonichi product pages sit under the tracker. The Techo vs Cousin vs Weeks guide
     # starts with hobonichi-techo-, but it is a guide, so only Guides is current.
     hobo_page = fname.startswith(("hobonichi-techo-", "hobonichi-weeks-")) and not guide_page
@@ -1745,7 +1747,12 @@ def build_hobonichi():
 </article>"""
     return page("hobonichi-2027/", "Hobonichi Techo 2027 launch & restock calendar · Stationery Drop Watch",
                 "When will Hobonichi Techo 2027 restock? Launch dates, the October wave, and when restocks usually land, with sources.",
-                body, ld=(crumbs_ld(("guides/", "Guides"), ("hobonichi-2027/", "2027 calendar")),))
+                body, ld=(crumbs_ld(("guides/", "Guides"), ("hobonichi-2027/", "2027 calendar")),
+                          {"@context": "https://schema.org", "@type": "Article", "headline": "Hobonichi Techo 2027 launch & restock calendar",  # the visible H1
+                           "datePublished": "2026-10-25", "dateModified": guide_modified(build_hobonichi), "url": url_for("hobonichi-2027/"), "image": OG_IMAGE,  # published: first commit of the page
+                           "author": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE},
+                           "publisher": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "assets/brand/icon-512.png"}}}),
+                og_type="article")
 
 def related_block(current):
     """Same closing card on every guide: the other guides, then the live restock pages."""
@@ -4733,7 +4740,7 @@ def build_gift_guide():
 {related_block(fname)}
 </article>"""
     upd = guide_modified(build_gift_guide)
-    art = {"@context": "https://schema.org", "@type": "Article", "headline": title,
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": "Stationery gifts that are actually in stock",  # the visible H1
            "datePublished": GIFT_PUBLISHED, "dateModified": upd, "url": url_for(fname), "image": OG_IMAGE,
            "author": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE},
            "publisher": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "assets/brand/icon-512.png"}}}
