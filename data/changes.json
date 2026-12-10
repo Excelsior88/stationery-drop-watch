@@ -5569,5 +5569,14 @@
   "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-white-line-black-order-starts-aug-31st-10pm-et",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-10T21:18:00+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Moomin: At the Table",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-moomin-at-the-table-english-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
