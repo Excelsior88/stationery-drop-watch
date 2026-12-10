@@ -126,7 +126,8 @@ class SeoHeadTests(unittest.TestCase):
             self.assertEqual(art["datePublished"], "2026-10-29")
             self.assertEqual(art["dateModified"], modified)  # vs guide: the visible "updated" day (Nov 22, 2026)
             if doc is where:  # a fixed date, never the stock run's day (the vs date comes from guide_dates.json)
-                self.assertNotIn(site.stock["run_finished"][:10], art["dateModified"])
+                recorded = json.loads((ROOT / "data/guide_dates.json").read_text())["build_where_to_buy"]["date"]
+                self.assertEqual(art["dateModified"], recorded)  # the template's recorded date (it can equal the stock day when the template changed that day)
         dot = site.build_group(next(g for g in site.GROUPS if g["slug"] == "dot-grid-journal-restock-tracker"), {})[1]
         self.assertIn('href="/hobonichi-restock-tracker/">Hobonichi tracker</a>', dot)
 

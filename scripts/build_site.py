@@ -3602,8 +3602,8 @@ GUIDE_BLURBS = {WTB_SLUG + "/": "Which shops have each 2027 Original A6, Cousin 
                 "hobonichi-2027/": "When the 2027 planners launched, the October wave, and when restocks usually land, with sources.",
                 DG_GUIDE_SLUG + "/": "Archer and Olive vs Leuchtturm1917 vs Scribbles That Matter vs Notebook Therapy: paper gsm, pages, size and features from each maker's own page, with live stock where we check it.",
                 "holiday-stationery-gift-guide-2026/": "Hobonichi, Leuchtturm1917, Archer and Olive and other dot grid gifts, each with live stock from our last check, plus planners and printables we make.",
-                XMAS_SLUG + "/": "Kinokuniya USA's and Baum-kuchen's dates have passed; the next shop date is Friday, Dec 11. Last-order dates from twelve shops that have published a 2026 Christmas cutoff, the rest marked not posted yet, plus USPS, UPS and FedEx ship-by dates.",
-                INKVENT_SLUG + "/": "Which shops have Diamine's 2026 Inkvent calendar and last year's Teal Edition 50 ml bottles right now, with what's inside, prices and pen-care notes."}  # last copy change on the guide pages (sitemap lastmod floor)
+                XMAS_SLUG + "/": "Last-order dates from twelve shops that have published a 2026 Christmas cutoff, the rest marked not posted yet, plus USPS, UPS and FedEx ship-by dates.",
+                INKVENT_SLUG + "/": "Which shops have Diamine's 2026 Inkvent calendar and last year's Teal Edition 50 ml bottles right now, with what's inside and pen-care notes."}  # last copy change on the guide pages (sitemap lastmod floor)
 H_SRC = {  # official Hobonichi pages used for product facts
     "orig": ("https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_jan_en/", "English Original Book A6 (2027), specifications"),
     "cousin": ("https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_jan_en/", "English Cousin Book A5 (2027), specifications"),
@@ -3781,7 +3781,7 @@ def build_where_to_buy():
 <p class="lede">Which shops have the 2027 Original A6, Cousin A5, Weeks, Weeks Mega, and A6 and A5 covers right now, edition by edition. Every status below is what the shop's own product data said at our last check, {last}.</p>
 {signup()}
     <section class="card" id="quick">
-      <h2>Quick answer</h2>
+      <h2>Where can you buy the Hobonichi Techo 2027 right now?</h2>
       <ul>{"".join(quick)}</ul>
       <p class="muted small">"Not yet on sale" means a preview page is up but the shop isn't taking orders. "Couldn't check" means our check failed, so we don't know. Always confirm on the shop's page before you buy. We don't show prices; check the shop.</p>
     </section>
@@ -3790,7 +3790,7 @@ def build_where_to_buy():
     <section class="card"><h2>{unchecked_head}</h2>
       <p class="muted small">{unchecked_blurb}</p>
       <ul>{not_checked}</ul></section>
-    <section class="card" id="tips"><h2>Tips for catching a restock</h2>
+    <section class="card" id="tips"><h2>How do you catch a Hobonichi restock?</h2>
       <ul>
         <li><strong>Check more than one shop.</strong> When one store sells out, another often still has it.{tip_split} The <a href="{HOBO_TRACKER}#tracker">full tracker</a> puts every shop side by side.</li>
         <li><strong>Watch for preorders.</strong> Restocks don't always show up as "in stock". At the October 1 wave, some shops took preorders for earlier sell-outs. We count preorders as available. <a href="hobonichi-2027/">See the 2027 calendar</a>.</li>
@@ -3869,21 +3869,21 @@ def build_vs():
 <p class="lede">The three most popular Hobonichi books differ in size, layout and how much you carry. Here's an honest side-by-side from Hobonichi's own 2027 specifications, with live stock for each.</p>
 {signup()}
 
-<h2>The short version</h2>
+<h2>Which Hobonichi should you get: Original, Cousin or Weeks?</h2>
 <ul>
   <li><strong>Original (A6)</strong>: one page per day in a paperback-size book. The classic. {s("g_orig")}</li>
   <li><strong>Cousin (A5)</strong>: one page per day with twice the page size, plus vertical weekly pages. Hobonichi says many people use it as a desk planner. {s("g_cousin")}</li>
   <li><strong>Weeks</strong>: a slim, wallet-size weekly planner with a memo page beside every week and extra memo pages at the back. Lightest of the three. {s("g_weeks")}</li>
 </ul>
 
-<h2>Side by side</h2>
+<h2>How do the Original, Cousin and Weeks compare?</h2>
 <p class="muted small">2027 English, January-start books. Specs from Hobonichi's product pages {s("orig", "Original")} {s("cousin", "Cousin")} {s("weeks", "Weeks")} {s("mega", "Weeks Mega")}; Hobonichi says specifications may vary slightly.</p>
 <div class="table-wrap"><table class="stock compare">
 <thead><tr><th></th><th>{_fmt_head(book_icon("a6"), "Original (A6)")}</th><th>{_fmt_head(book_icon("a5"), "Cousin (A5)")}</th><th>{_fmt_head(book_icon("weeks"), "Weeks")}</th></tr></thead>
 <tbody>{rows_html}</tbody></table></div>
 <p class="muted small">Stock counts are what each shop's product data said at our last check, {time_tag(stock['run_finished'])}.</p>
 
-<h2>Who each one suits</h2>
+<h2>Who is each Hobonichi for?</h2>
 <h3>Original (A6): a page a day you can carry</h3>
 <p>Pick the Original if you want daily room to write, plan, sketch or paste in tickets, but still want something you can carry every day. Each day gets a full page with a to-do list and a 24-hour timetable {s("g_orig")}. The trade-off: there are no weekly pages, so week-at-a-glance planning happens on the monthly calendars. You'll also want a cover, since the book is designed to go in one.</p>
 <p><a href="hobonichi-techo-2027-original-a6/">Live Original A6 stock</a> · <a href="hobonichi-techo-2027-covers/">A6 covers</a></p>
@@ -3894,7 +3894,7 @@ def build_vs():
 <p>Pick Weeks if you plan by the week and mostly want your schedule and short notes with you. It's slim and light, and each weekly spread pairs the week with a grid memo page {s("g_weeks")}. Weeks books come as a light hardcover in many designs, so you don't need a separate cover {s("weeks", "Weeks")}. The trade-off: there's no daily page, so it isn't for long daily entries. If you want more blank pages, Weeks Mega has about three times the memo pages (219 in English) at the same height and width {s("mega", "Weeks Mega")}.</p>
 <p><a href="hobonichi-weeks-2027/">Live Weeks stock</a> · <a href="hobonichi-weeks-mega-2027/">Weeks Mega</a></p>
 
-<h2>Where to buy</h2>
+<h2>Where can you buy the Original, Cousin and Weeks?</h2>
 <p>Stock changes fast, and one shop is often sold out while another has it. See <a href="{WTB_SLUG}/">where to buy the Hobonichi Techo 2027</a> for every shop we track, edition by edition, or <a href="#alerts">sign up above</a> for free restock emails for the trackers you pick. You can unsubscribe anytime.</p>
 
 <section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
@@ -3952,13 +3952,13 @@ def build_january_april():
 <p class="lede">Hobonichi offers January-start planners and April-start editions called "Spring". Not every book comes in both versions. Which one suits you depends on when you want to begin planning and which book you want.</p>
 {signup()}
 
-<h2>The short answer</h2>
+<h2>Should you get a January-start or April-start Hobonichi?</h2>
 <ul>
   <li><strong>Choose January-start</strong> if you want an English edition, the Planner, Avec, HON, Day-Free, Weeks Mega or a 5-Year Techo. None of these comes in an April-start edition.</li>
   <li><strong>Choose April-start</strong> if your year turns over in spring (school, a fiscal year, a new job) and you're happy with a <a href="{JP_SLUG}/">Japanese-edition Original (A6), Cousin (A5) or Weeks</a>.</li>
 </ul>
 
-<h2>Which books come in April-start</h2>
+<h2>Which books come in April-start, and which don't?</h2>
 <p>Hobonichi's help center says the <strong>Original (A6), Cousin (A5) and Weeks</strong> have April-start editions, <strong>all in Japanese</strong>.</p>
 <p>The help center says there are <strong>no April-start editions</strong> of:</p>
 <ul>
@@ -3972,7 +3972,7 @@ def build_january_april():
   <li>some special editions (it names the One Piece Original and the Moomin Weeks)</li>
 </ul>
 
-<h2>"April-start" doesn't mean it goes on sale in April</h2>
+<h2>When does the April-start edition go on sale? (Not in April)</h2>
 <p>Hobonichi's help center says the April-start Spring edition <strong>"goes on sale every year on February 1st"</strong>, starting at <strong>11:00 AM Japan time</strong> on the Hobonichi Store (9:00 PM Eastern on January 31). Other shops start selling when they open.</p>
 <p>The <a href="https://www.1101.com/store/techo/en/2027/pc/shopping_guide/" rel="noopener" target="_blank">2027 shopping guide</a> confirms this year's official Hobonichi Store launch: February 1, 2027 at 11:00 AM Japan time (January 31, 2027 at 9:00 PM ET). Hobonichi has not published the Spring 2027 cover and book lineup yet. See the <a href="hobonichi-2027/">2027 calendar</a>.</p>
 
@@ -3981,10 +3981,10 @@ def build_january_april():
 <p>Hobonichi says Spring 2027 paper products, including Techo books, cannot be shipped to the EU and won't be sold through Amazon or retailers there <a href="https://www.1101.com/store/techo/en/information/#JvVidWHMnG" rel="noopener" target="_blank">[Hobonichi]</a>.</p>
 <p>So if a cover you wanted sold out in the fall, the Spring release is worth watching. Hobonichi doesn't promise it will come back.</p>
 
-<h2>The Sunday-start option</h2>
+<h2>Which Hobonichi has a Sunday-start option?</h2>
 <p>According to Hobonichi, the Sunday-start option is available only for the <strong>Japanese Original (A6)</strong>, in both January-start and April-start editions.</p>
 
-<h2>How to decide</h2>
+<h2>How do you choose between January-start and April-start?</h2>
 <ol>
   <li><strong>When does your year start?</strong> If it's January, choose January-start. If it's April (school, work, a fiscal year), choose Spring.</li>
   <li><strong>Do you need English?</strong> Then it's January-start only.</li>
@@ -4357,7 +4357,7 @@ def build_dotgrid_guide():
 <p class="lede">Four popular dot grid journals, side by side: paper weight, pages, size and what comes in the book. Every spec is from the maker's own product page, and stock is live from our tracker.</p>
 {signup()}
 
-<h2>The short version</h2>
+<h2>Which dot grid journal should you pick?</h2>
 <ul>
   <li><strong>Archer and Olive</strong>: thick 160gsm paper in many sizes and designs. {s("ao")}</li>
   <li><strong>Leuchtturm1917</strong>: the most pages (251 in A5), with numbered pages, a table of contents and two page markers. Thinner 80 g/m² paper, or 120 gsm in the 120G edition. {s("lt")} {s("lt120")}</li>
@@ -4366,14 +4366,14 @@ def build_dotgrid_guide():
 </ul>
 
 {print_drop_compact()}
-<h2>Side by side</h2>
+<h2>How do the four dot grid journals compare?</h2>
 <p class="muted small">A5 dot grid versions (the Tsuki comes in one size), from each maker's US product page as of {specs_asof}. Numbers in brackets point to the sources below. Where a page doesn't list something, we say so instead of guessing. We don't show prices, because they change and differ by edition.</p>
 <div class="table-wrap"><table class="stock compare">
 <thead><tr><th></th>{"".join(f"<th>{E(h)}</th>" for h, _, _ in DG_COLS)}</tr></thead>
 <tbody>{rows_html}</tbody></table></div>
 <p class="muted small">Stock in each column is what that maker's own shop said at our last check, {asof}. Each count covers every dot grid listing we track at that shop. Other shops that sell the same notebooks are on the <a href="{DOTGRID_SLUG}/">dot grid tracker</a>. {'Across the four makers' if not unchecked_makers else 'Across the ' + {1: 'one maker', 2: 'two makers', 3: 'three makers'}.get(len(checked_makers), f'{len(checked_makers)} makers') + ' we check'}: {E(dg_total)}. Across every shop: {E(dg_all)}.</p>
 
-<h2>Who each one suits</h2>
+<h2>Who is each dot grid journal for?</h2>
 <h3>Archer and Olive: for markers, paint and lots of size choices</h3>
 <p>Pick Archer and Olive if you want thick paper and a specific size. Its notebooks use 160gsm paper, and the A5 has 192 pages {s("ao")}. Sizes run from Pocket to Letter, including B5, B6, square and a TN size {s("ao")}. Some designs also offer kraft (150gsm) or ivory dot grid paper {s("ao2")}. The product page doesn't mention page numbers, an index or bookmarks, so plan to set those up yourself.</p>
 <p><a href="{DOTGRID_SLUG}/#{jump['archerolive']}">Live Archer and Olive stock</a></p>
@@ -4387,7 +4387,7 @@ def build_dotgrid_guide():
 <p>Pick the Tsuki 160GSM if you want thick 160 GSM paper in a book you'll finish sooner. It's 135 × 195 mm with 128 pages, gilded edges, a 5 mm light grey dot grid, a back pocket with a sticker sheet and an elastic band {s("nt")}. The product page doesn't mention page numbers, an index or bookmarks. Notebook Therapy also releases limited-edition Tsuki designs, which we list too.</p>
 {nt_link}
 
-<h2>Where to buy</h2>
+<h2>Where can you buy them?</h2>
 <p>All four sell direct, and sizes and colors sell out often. {where_buy} <a href="#alerts">Sign up above</a> for free restock emails for the trackers you pick. You can unsubscribe anytime. More guides are on the <a href="guides/">guides page</a>.</p>
 
 <section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
@@ -4411,12 +4411,10 @@ def build_dotgrid_guide():
 
 # --- Holiday gift guide ------------------------------------------------------------------------
 # Every availability line on this page is rendered from data/stock.json at build time (each checker
-# run rebuilds it), the same way the Where to Buy guide counts shops. Prices come from the same run:
-# the checker records each Shopify listing's price (price_cents) when the shop sells in USD, and the
-# table shows the lowest one among shops that had the pick in stock or on preorder. No price is ever
-# typed in here; a pick with no recorded price says so. Our own Amazon books show list price only
-# (AMAZON_LIST_PRICES) and printables the shared ETSY_PRICE line, the way /shop does. Printables and
-# our own books are not in stock.json, so they get no availability claim.
+# run rebuilds it), the same way the Where to Buy guide counts shops. This guide shows no prices
+# (owner decision Dec 10, 2026; tests/test_guides_no_prices.py guards it). The checker still records price_cents
+# in stock.json, but nothing on this page renders it. Printables and our own books are not in stock.json,
+# so they get no availability claim.
 GIFT_SLUG = "holiday-stationery-gift-guide-2026"
 # key -> (canonical, label filter or None, live page, short name). The live page is the item's design
 # page when one exists, otherwise its tracker page.
@@ -4533,62 +4531,24 @@ def gift_stock_line(key, live_text=None):
     cls, badge, _ = st
     return f'<span class="small"><span class="badge {cls}">{E(badge)}</span> {link}</span>'
 
-def _usd(cents):
-    return f"${cents / 100:,.2f}"
-
-def gift_price(key):
-    """Price cell for one pick, from this build's stock.json: the lowest USD price at the shops that had
-    it in stock or on preorder at the last check. Never a fixed number; missing prices say so."""
-    ls = gift_listings(key)
-    if not ls:
-        return '<span class="muted">Not tracked now</span>'
-    buy = [l for l in ls if l["status"] in BUYABLE]
-    # One price per listing: a product whose variants are priced differently (sizes, sets) is left
-    # unpriced rather than showing a price that might be another size's.
-    priced = [l for l in buy if l.get("currency") == "USD" and isinstance(l.get("price_cents"), int)
-              and l["price_cents"] > 0 and "price_max_cents" not in l]
-    if priced:
-        lo = min(l["price_cents"] for l in priced)
-        hi = max(l["price_cents"] for l in priced)
-        at_lo = sorted({l["store"] for l in priced if l["price_cents"] == lo})
-        shops = _names(at_lo) if len(at_lo) <= 2 else f"{at_lo[0]} +{len(at_lo) - 1} more"
-        more = len({l["store"] for l in buy} - {l["store"] for l in priced})
-        tail = f' <span class="muted small">· {more} unpriced</span>' if more else ""
-        if hi == lo:
-            return f'<strong>{_usd(lo)}</strong> at {E(shops)}{tail}'
-        return f'<strong>{_usd(lo)}</strong> to {_usd(hi)} <span class="muted small">lowest at {E(shops)}</span>{tail}'
-    if buy:
-        return '<span class="muted">See price at the shop</span>'
-    if all(l["status"] == "unknown" for l in ls):
-        return f'<span class="muted">{STATUS["unknown"]}</span>'
-    return '<span class="muted">No price: not in stock or on preorder</span>'
-
-def etsy_item_price(item):
-    """Regular price shown for an Etsy printable: the item's own price, or the shared ETSY_PRICE."""
-    return item.get("price", ETSY_PRICE[0])
-
-def gift_shared_price_listings():
-    """Etsy printables that use the shared ETSY_PRICE, not a different regular price."""
-    return [e for e in etsy_listings() if etsy_item_price(e) == ETSY_PRICE[0]]
-
 def gift_printable_rows():
-    """Price-table rows for our Etsy printables, using each listing's data-source price.
-    Shared-price printables share one 'Our printables' row. A printable at a different
-    regular price gets its own row."""
+    """Table rows for our Etsy printables. Shared-price printables share one 'Our printables' row; a printable
+    at a different regular price gets its own row. No price is shown on this guide, so prices only decide
+    which rows exist."""
     items = etsy_listings()
     if not items:
         return []
+    shared_price = ETSY_PRICE[0]
     rows = []
-    if gift_shared_price_listings():
+    if any(e.get("price", shared_price) == shared_price for e in items):
         rows.append(
             '<tr><td><a href="shop/">Our printables</a></td>'
-            '<td><span class="muted small">Instant download</span></td>'
-            f'<td><strong>{E(ETSY_PRICE[0])}</strong> each on Etsy</td></tr>'
+            '<td><span class="muted small">Instant download on Etsy</span></td></tr>'
         )
     seen = set()
     for e in items:
-        price = etsy_item_price(e)
-        if price == ETSY_PRICE[0]:
+        price = e.get("price", shared_price)
+        if price == shared_price:
             continue
         key = (e.get("id") or e.get("title"), price)
         if key in seen:
@@ -4597,8 +4557,7 @@ def gift_printable_rows():
         href = f"shop/#{e['id']}" if e.get("id") else "shop/"
         rows.append(
             f'<tr><td><a href="{E(href)}">{E(e["title"])}</a></td>'
-            '<td><span class="muted small">Instant download</span></td>'
-            f'<td><strong>{E(price)}</strong> on Etsy</td></tr>'
+            '<td><span class="muted small">Instant download on Etsy</span></td></tr>'
         )
     return rows
 
@@ -4619,14 +4578,14 @@ def gift_note_html():
             f'<a href="{TN_SLUG}/">Read the full story</a>.</p></aside>')
 
 def gift_own(asin, label):
-    """Our own Amazon book: plain link (data-own-product), no availability claim. Its list price is in the table."""
+    """Our own Amazon book: plain link (data-own-product), no availability claim."""
     return f'<a href="https://www.amazon.com/dp/{E(asin)}" data-own-product rel="noopener" target="_blank">{E(label)}</a>'
 
 def build_gift_guide():
     fname = GIFT_SLUG + "/"
     title = "Stationery gifts that are actually in stock: holiday gift guide 2026"
     desc = ("Planner and journal gifts you can still buy: Hobonichi Weeks, Techo books and covers, Leuchtturm1917, "
-            "Archer and Olive, with live stock and prices.")
+            "Archer and Olive, with live stock.")
     missing = [k for k in GIFT_PICKS if not gift_listings(k)]
     if missing:
         print("gift guide: no tracked listings for", ", ".join(missing), "(rendered with no availability claim)")
@@ -4636,26 +4595,20 @@ def build_gift_guide():
     asof = time_tag(stock["run_finished"])
     glance = []
     for k, (_, _, live, name) in GIFT_PICKS.items():
-        glance.append(f'<tr><td><a href="{live}">{E(name)}</a></td><td>{gift_glance(k)}</td><td>{gift_price(k)}</td></tr>')
-    # Our own products: the list prices /shop shows (we set them), and the shared Etsy price line.
-    own_rows = [("Our 2027 Planner, Blush or for Men, A5 paperback",
-                 AMAZON_LIST_PRICES.get("B0HRTLMZ1M") if AMAZON_LIST_PRICES.get("B0HRTLMZ1M") == AMAZON_LIST_PRICES.get("B0HRTTCH4D") else None),
-                ("Our Habit & Mood Tracker Journal, A5 or 6x9 paperback",
-                 AMAZON_LIST_PRICES.get("B0HSTYDQ8K") if AMAZON_LIST_PRICES.get("B0HSTYDQ8K") == AMAZON_LIST_PRICES.get("B0HQ5TLDK3") else None),
-                ("Our Reading Journal", AMAZON_LIST_PRICES.get("B0HQ5X3C7D")),
-                ("Our Dump First, Sort Later journal", AMAZON_LIST_PRICES.get("B0HV12KYY5")),
-                ("Level Up! My 2027 Planner, paperback", AMAZON_LIST_PRICES.get("B0HQW8273V"))]
-    own = [f'<tr><td><a href="shop/">{E(n)}</a></td><td><span class="muted small">Ours; not stock-checked</span></td><td>'
-           + (f'<strong>{E(lp)}</strong> <span class="muted small">Amazon list price</span>' if lp else '<span class="muted">See price on Amazon</span>') + '</td></tr>'
-           for n, lp in own_rows]
+        glance.append(f'<tr><td><a href="{live}">{E(name)}</a></td><td>{gift_glance(k)}</td></tr>')
+    # Our own products (no prices on this guide).
+    own_rows = ["Our 2027 Planner, Blush or for Men, A5 paperback",
+                "Our Habit & Mood Tracker Journal, A5 or 6x9 paperback",
+                "Our Reading Journal",
+                "Our Dump First, Sort Later journal",
+                "Level Up! My 2027 Planner, paperback"]
+    own = [f'<tr><td><a href="shop/">{E(n)}</a></td><td><span class="muted small">Ours; not stock-checked</span></td></tr>'
+           for n in own_rows]
     own.extend(gift_printable_rows())
     faq = [
         ("Will these still be in stock when I click?",
-         f"Not guaranteed. Stock and prices are from our last check, which runs {CHECK_FREQ}; each pick's restock page shows every shop we track. "
+         f"Not guaranteed. Stock is from our last check, which runs {CHECK_FREQ}; each pick's restock page shows every shop we track. "
          "If something sells out, sign up for restock emails and we'll tell you when it comes back."),
-        ("Are the prices current?",
-         "Stock is checked live at every shop we track. Tracked rows link you to the shop for the current price. "
-         "Amazon and Etsy prices are the listed prices for our own books and printables."),
     ]
     faq_html = "".join(f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
     src_items = "".join(f'<li id="src-{k}"><a href="{u}"{"" if u == "shop/" else " rel=\"noopener\" target=\"_blank\""}>{E(t)}</a>, {E(b)}.</li>'
@@ -4672,13 +4625,13 @@ def build_gift_guide():
 {crumbs(("guides/", "Guides"), (fname, "Holiday gift guide"))}
 {eyebrow("Guide", "Gifts", guide_updated(build_gift_guide))}
 <h1>Stationery gifts that are actually in stock</h1>
-<p class="lede">Every stock line and price below is from our last check, {asof}, and each pick links to its live restock page. Specs come from the maker's or the shop's own product page.</p>
+<p class="lede">Every stock line below is from our last check, {asof}, and each pick links to its live restock page. Specs come from the maker's or the shop's own product page.</p>
 {signup(label="Get an email when these gifts restock", note=LIST_LINE)}
 
-<h2 id="prices">Every pick: stock and price</h2>
-<p class="small"><strong>Stock checked {asof}.</strong> We check stock live at every shop we track, and the counts are those shops. Each tracked row links you to the shop for the current price. Amazon and Etsy prices are the listed prices for our own books and printables.</p>
+<h2 id="prices">Every pick: stock</h2>
+<p class="small"><strong>Stock checked {asof}.</strong> We check stock live at every shop we track, and the counts are those shops.</p>
 <div class="table-wrap"><table class="stock gift-table">
-<thead><tr><th>Gift</th><th>Stock</th><th>Price</th></tr></thead>
+<thead><tr><th>Gift</th><th>Stock</th></tr></thead>
 <tbody>{"".join(glance)}{"".join(own)}</tbody></table></div>
 
 <h2 id="hobonichi">For the Hobonichi fan</h2>
@@ -4726,7 +4679,7 @@ def build_gift_guide():
 </ul>
 
 <h2 id="we-make">Planners and journals we make</h2>
-<p class="small">List prices for our books are in the table above. {s("shop")}</p>
+<p class="small">{s("shop")}</p>
 <ul class="picks">
   <li><strong>2027 Planners, Blush and for Men:</strong> the A5 editions are under <a href="#journaling">For someone new to journaling</a>. For Men also comes as an {gift_own("B0HP9PXSR1", "8.5 × 11 Sunday-start paperback")}.</li>
   <li><strong>Level Up! My 2027 Planner,</strong> for a child aged 7 to 11: a kids planner that plays like a video game, with a Reading Quest Log, Trophy Room and Coin Bank; 8.5 × 11 in. {gift_own("B0HQW8273V", "Paperback on Amazon")}{lu_etsy}</li>
@@ -4753,16 +4706,12 @@ def build_gift_guide():
 
 
 # --- Where to buy Diamine Inkvent 2026 (guide) ---------------------------------------------------------
-# Statuses come from the ink rows (data/inks/stock.json, rebuilt about every 30 minutes). Prices, ink types and
-# Diamine's own page facts are a hand-entered snapshot in content/inkvent_2026.json with its as-of time; the checker
-# does not track prices, so they change only when that file is edited. Shops are only those on Diamine's retailer list.
+# Statuses come from the ink rows (data/inks/stock.json, rebuilt about every 30 minutes). Ink types and
+# Diamine's own page facts are a hand-entered snapshot in content/inkvent_2026.json. This guide shows no prices
+# (owner decision Dec 10, 2026; tests/test_guides_no_prices.py guards it), so that file holds none. Shops are only those on Diamine's retailer list.
 INKVENT_DATA = json.loads((ROOT / "content/inkvent_2026.json").read_text())
 INKVENT_CAL = "diamine-inkvent-2026"
 INKVENT_TEAL = "diamine-inkvent-teal-singles"
-def _inkvent_money(cur, cents):
-    sym = {"USD": "$", "GBP": "£"}[cur]
-    return f"{sym}{cents / 100:,.2f}".replace(".00", "") if cur == "USD" and cents % 100 == 0 else f"{sym}{cents / 100:,.2f}"
-
 def _inkvent_norm(name):
     return re.sub(r"[^a-z]", "", name.lower())
 
@@ -4780,7 +4729,6 @@ def build_inkvent():
     cal = [r for r in INK_ROWS if r["ink_id"] == INKVENT_CAL]
     teal = [r for r in INK_ROWS if r["ink_id"] == INKVENT_TEAL]
     last = time_tag(INK_STOCK["run_finished"])
-    asof = time_tag(d["prices_as_of"])
     diamine_read = time_tag(d["diamine_read_at"])
     cal_order, cal_by = _inkvent_shop_order(cal)
     teal_order, teal_by = _inkvent_shop_order(teal)
@@ -4789,25 +4737,15 @@ def build_inkvent():
     teal_soon = [teal_by[x][0]["store"] for x in teal_order if all(r["status"] == "coming_soon" for r in teal_by[x])]
     n_cal, n_teal = len(cal_by), len(teal_by)
     n_teal_buy = sum(r["status"] in BUYABLE for r in teal)
-    # Shop table for the calendar: live status plus the snapshot price.
-    def price_cell(sid):
-        pr = d["calendar_prices"].get(sid)
-        if not pr:
-            return '<span class="muted small">See the shop</span>'
-        out = f'<strong>{E(_inkvent_money(pr["currency"], pr["cents"]))}</strong>'
-        if pr.get("was_cents"):
-            out += f' <span class="muted small">(marked down from {E(_inkvent_money(pr["currency"], pr["was_cents"]))})</span>'
-        return out
+    # Shop table for the calendar: live status.
     cal_rows = "".join(
         f'<tr><td>{E(cal_by[sid][0]["store"])}{region_tag(sid)}</td>'
-        f'<td><a href="{E(cal_by[sid][0]["url"])}" rel="noopener" target="_blank">2026 calendar, Burgundy Edition</a> {status_badge(cal_by[sid][0]["status"])}</td>'
-        f'<td>{price_cell(sid)}</td></tr>' for sid in cal_order)
-    cal_table = (f'<div class="table-wrap"><table class="stock"><thead><tr><th>Shop</th><th>Listing · status at last check</th><th>Price on {fmt_et(d["prices_as_of"]).split(",")[0]}</th></tr></thead>'
+        f'<td><a href="{E(cal_by[sid][0]["url"])}" rel="noopener" target="_blank">2026 calendar, Burgundy Edition</a> {status_badge(cal_by[sid][0]["status"])}</td></tr>' for sid in cal_order)
+    cal_table = (f'<div class="table-wrap"><table class="stock"><thead><tr><th>Shop</th><th>Listing · status at last check</th></tr></thead>'
                  f'<tbody>{cal_rows}</tbody></table></div>') if cal_rows else '<p class="muted">We aren\'t checking this calendar right now.</p>'
     # Teal table: one row per ink, one column per shop.
     names = {x["id"]: x["name"] for x in stores["stores"]}
     by_cell = {(_inkvent_norm(r.get("color") or r["label"]), r["store_id"]): r for r in teal}
-    usd, gbp = d["teal_price_by_type_usd_cents"], d["teal_price_by_type_gbp_cents"]
     head = "".join(f'<th>{E(names[sid])}{region_tag(sid)}</th>' for sid in teal_order)
     body = []
     for ink in d["teal_inks"]:
@@ -4817,20 +4755,10 @@ def build_inkvent():
             cells.append('<td><span class="muted small">Not listed</span></td>' if not r else
                          f'<td><a href="{E(r["url"])}" rel="noopener" target="_blank" aria-label="{E(ink["name"])} at {E(r["store"])}">'
                          f'<span class="badge {E(r["status"])}">{E(STATUS[r["status"]])}</span></a></td>')
-        price = _inkvent_money("USD", usd[ink["type"]])
-        body.append(f'<tr><td>{E(ink["name"])}</td><td>{E(ink["type"])}</td><td>{E(price)}</td>{"".join(cells)}</tr>')
-    teal_table = (f'<div class="table-wrap"><table class="stock ink-colors"><thead><tr><th>Ink</th><th>Type</th><th>US price</th>{head}</tr></thead>'
+        body.append(f'<tr><td>{E(ink["name"])}</td><td>{E(ink["type"])}</td>{"".join(cells)}</tr>')
+    teal_table = (f'<div class="table-wrap"><table class="stock ink-colors"><thead><tr><th>Ink</th><th>Type</th>{head}</tr></thead>'
                   f'<tbody>{"".join(body)}</tbody></table></div>'
                   '<p class="muted small">Open a status to go straight to that shop\'s listing. The type is the one in Diamine\'s product title.</p>') if teal_order else '<p class="muted">We aren\'t checking these bottles right now.</p>'
-    # Price tiers, from the same snapshot.
-    def tier(types, cents):
-        return f'{_inkvent_money("USD", cents)} for {names_and([t.lower() for t in types])}'
-    tiers = {}
-    for t, c in usd.items():
-        tiers.setdefault(c, []).append(t)
-    tier_line = "; ".join(tier(ts, c) for c, ts in sorted(tiers.items()))
-    gbp_lo, gbp_hi = min(gbp.values()), max(gbp.values())
-    gbp_read = f' (read {d["cultpens_teal_gbp_read"]})' if d.get("cultpens_teal_gbp_read") else ""
     n_goulet = len(teal_by.get("goulet", []))
     goulet_line = f" We found {n_goulet} of the 25 at {E(names['goulet'])}." if 0 < n_goulet < 25 else ""
     soon_line = (f" {E(names_and(teal_soon))} lists all 25 as not yet on sale." if len(teal_soon) == 1 else
@@ -4867,7 +4795,7 @@ def build_inkvent():
     checked_at = fmt_et(INK_STOCK["run_finished"])
     faq_html = "".join(
         f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a).replace(E(checked_at), time_tag(INK_STOCK["run_finished"]), 1)}</p></details>' for q, a in faq)
-    desc = (f"Where to buy the Diamine Inkvent 2026 calendar ({n_cal} shops) and Teal 50 ml bottles ({n_teal} shops): live stock, what's inside, prices and pen care.")
+    desc = (f"Where to buy the Diamine Inkvent 2026 calendar ({n_cal} shops) and Teal 50 ml bottles ({n_teal} shops): live stock, what's inside and pen care.")
     guide_updated(build_inkvent)  # records the template date that guide_modified() and the sitemap read
     published = INKVENT_PUBLISHED
     modified = max(published, guide_modified(build_inkvent))
@@ -4876,10 +4804,10 @@ def build_inkvent():
 {crumbs(("guides/", "Guides"), (fname, "Where to buy Diamine Inkvent 2026"))}
 {eyebrow("Guide", "Diamine Inkvent 2026", f"calendar at {n_cal} shops, Teal bottles at {n_teal}")}
 <h1>Where to buy Diamine Inkvent 2026</h1>
-<p class="lede">Which shops have Diamine's 2026 Inkvent calendar, the Burgundy Edition, and the 50 ml Teal Edition bottles from last year's calendar. Every status below is what the shop's own product data said at our last ink check, {last}. Prices are a snapshot from {asof}.</p>
+<p class="lede">Which shops have Diamine's 2026 Inkvent calendar, the Burgundy Edition, and the 50 ml Teal Edition bottles from last year's calendar. Every status below is what the shop's own product data said at our last ink check, {last}.</p>
 {signup_for(section="inks")}
 <section class="card" id="quick">
-  <h2>Quick answer</h2>
+  <h2>Where can you buy the Diamine Inkvent 2026 calendar?</h2>
   <ul>{"".join(quick)}</ul>
   <p class="muted small">"Not yet on sale" means the shop has a page up but isn't taking orders. "Couldn't check" means our check failed, so we don't know. Always confirm on the shop's page before you buy.</p>
 </section>
@@ -4893,15 +4821,14 @@ def build_inkvent():
     <li>Eleven ink types: standard, sheen, extreme sheen, scented, shimmer, shimmer and sheen, shimmer and scent, chameleon, pigment, pigment shimmer and pigment chameleon.</li>
     <li>Diamine says all of its pigment inks, shimmer and chameleon versions included, are permanent, waterproof and lightfast. Its page says this about pigment inks only.</li>
     <li>Diamine's page doesn't say which day each door opens. Dromgoole's and Pen Boutique both say the 30 ml bottle is for Christmas Day <a href="#src-shops">[7]</a>.</li>
-    <li>Diamine's own UK shop listed it on Oct 26, 2026, and lists it at £{E(d["diamine_calendar_gbp_ex_vat"])} ex VAT, excluded from discounts (read {diamine_read}). <a href="{E(d["diamine_calendar_url"])}" rel="noopener" target="_blank">Diamine's listing</a>.</li>
+    <li>Diamine's own UK shop listed it on Oct 26, 2026, and lists it as excluded from discounts (read {diamine_read}). <a href="{E(d["diamine_calendar_url"])}" rel="noopener" target="_blank">Diamine's listing</a>.</li>
   </ul>
   {cal_table}
-  <p class="muted small">Prices are what each shop's product data listed on the date shown. They can change, so check the shop for tax, shipping and your total.</p>
 </section>
 <section class="card" id="teal">
   <h2>Teal Edition 50 ml bottles</h2>
   <p>Diamine sells the 25 inks from its 2025 Inkvent calendar, the Teal Edition, as 50 ml bottles <a href="#src-teal">[3]</a>. {E(teal_cal_line)} Diamine's own shop listed these 50 ml bottles on Nov 4, 2026. If that timing holds, the 2026 calendar colors could appear as 50 ml bottles around fall 2027; Diamine hasn't announced it.</p>
-  <p>At the US shops we check, prices run from $18 to $25 by finish, as of {asof}: {E(tier_line)}. Cult Pens lists the same inks in pounds, from {E(_inkvent_money("GBP", gbp_lo))} to {E(_inkvent_money("GBP", gbp_hi))} a bottle{gbp_read}.{goulet_line}</p>
+  {f'<p>{goulet_line.strip()}</p>' if goulet_line else ""}
   {teal_table}
 </section>
 <section class="card" id="care">
@@ -4909,7 +4836,7 @@ def build_inkvent():
   <p>The 2026 calendar includes pigment, shimmer and chameleon inks. Goldspot's listing for a Teal Edition pigment bottle (Mittens) says regular cleaning is required <a href="#src-goldspot">[4]</a>. Cult Pens says Diamine inks, including the shimmer and sheen ones, are safe in fountain pens, and suggests rinsing the pen after use <a href="#src-cultpens">[5]</a>. Dromgoole's says specialty inks with shimmer or other effects work best with broader nibs, and should be shaken gently before filling <a href="#src-drom">[6]</a>.</p>
 </section>
 <section class="card" id="tips">
-  <h2>Tips for catching a restock</h2>
+  <h2>How do you catch an Inkvent restock?</h2>
   <ul>
     <li><strong>Check more than one shop.</strong> When one shop sells out, another often still has it.{tip_split} The <a href="{INK_SLUG}/#ink-{INKVENT_CAL}">ink tracker</a> shows every shop side by side.</li>
     <li><strong>Watch for preorders.</strong>{" Cult Pens' calendar listing is on preorder at our last check." if pbuy_cal else ""} We count preorders as available. A preorder isn't a delivery date, so read the shop's page.</li>
@@ -4922,13 +4849,13 @@ def build_inkvent():
 <section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
 <h2>Sources</h2>
 <ol class="sources">
-  <li id="src-diamine"><a href="{E(d["diamine_calendar_url"])}" rel="noopener" target="_blank">Diamine Inkvent Calendar 2026, Burgundy Edition</a>, Diamine (maker). Contents, ink types, pigment ink claim, price, read {diamine_read}.</li>
+  <li id="src-diamine"><a href="{E(d["diamine_calendar_url"])}" rel="noopener" target="_blank">Diamine Inkvent Calendar 2026, Burgundy Edition</a>, Diamine (maker). Contents, ink types, pigment ink claim, read {diamine_read}.</li>
   <li id="src-list"><a href="{E(d["diamine_retailers_url"])}" rel="noopener" target="_blank">Diamine retailers</a>, Diamine (maker). Our six shops are all on it.</li>
   <li id="src-teal"><a href="{E(d["diamine_teal_calendar_url"])}" rel="noopener" target="_blank">Diamine Inkvent Calendar 2025, Teal Edition</a> and Diamine's 50 ml Teal Edition bottle pages, Diamine (maker). Ink names and types as named in each product title; all 25 of the 50 ml bottles were listed on Nov 4, 2026; read {diamine_read}.</li>
   <li id="src-goldspot"><a href="{E(d["goldspot_mittens_url"])}" rel="noopener" target="_blank">Diamine Inkvent Teal Edition pigment bottled ink, Mittens</a>, Goldspot Pens (a shop we check). "Maintenance: Regular cleaning required"; read {time_tag(d["care_read_at"])}.</li>
   <li id="src-cultpens"><a href="{E(d["cultpens_teal_url"])}" rel="noopener" target="_blank">Diamine Inkvent Teal Edition 50 ml ink</a>, Cult Pens (a shop we check). Safe in fountain pens, including shimmer and sheen; rinse after use; read {time_tag(d["care_read_at"])}.</li>
   <li id="src-drom"><a href="{E(d["dromgooles_mittens_url"])}" rel="noopener" target="_blank">Diamine Mittens 50 ml, Teal Edition</a>, Dromgoole's (a shop we check). Broader nibs and a gentle shake before filling for specialty inks; read {time_tag(d["care_read_at"])}.</li>
-  <li id="src-shops">Shop listings for the 2026 calendar at Dromgoole's and Pen Boutique (Christmas Day for the 30 ml bottle). Stock and prices: each shop's public product data, read by our checker; see <a href="about/">how it works</a>.</li>
+  <li id="src-shops">Shop listings for the 2026 calendar at Dromgoole's and Pen Boutique (Christmas Day for the 30 ml bottle). Stock: each shop's public product data, read by our checker; see <a href="about/">how it works</a>.</li>
 </ol>
 {related_block(fname)}
 </article>"""
@@ -5115,7 +5042,7 @@ def build_christmas_cutoffs():
 <p class="lede">Some stationery shops have posted a last day to order if you want a Christmas delivery in 2026. This page lists only those dates, taken from each shop's own page, plus recommended ship-by dates from USPS, UPS and FedEx. We last opened every source on Thursday, Dec 10, 2026, around 7:20 AM ET. Dates can change, so confirm on the shop's page before you order.</p>
 {signup()}
 <section class="card" id="quick">
-  <h2>Quick answer</h2>
+  <h2>When is the last day to order stationery for Christmas delivery?</h2>
   <ul>
     <li><strong>{n_posted} shops we list</strong> have published a 2026 Christmas or holiday order cutoff. The other {n_waiting} have not posted one yet.</li>
     <li>This guide covers all {n_posted + n_waiting} shops we list. We stock-check {N_STORES} of them, and the rest are listed as links, so {n_posted} posted plus {n_waiting} not yet adds up to {n_posted + n_waiting}.</li>
@@ -5125,7 +5052,7 @@ def build_christmas_cutoffs():
   </ul>
 </section>
 <section class="card" id="shops">
-  <h2>Shops that have posted 2026 dates</h2>
+  <h2>Which shops have posted a 2026 Christmas order date?</h2>
   <p>Open the source link to read the shop's full wording.</p>
   {region_legend(list(XMAS_POSTED_IDS))}
   {table}
@@ -5141,7 +5068,7 @@ def build_christmas_cutoffs():
   </details>
 </section>
 <section class="card" id="carriers">
-  <h2>Carrier ship-by dates (not shop dates)</h2>
+  <h2>When do USPS, UPS and FedEx say to ship? (Carrier dates, not shop dates)</h2>
   <p>These dates come from the carriers, not from the stationery shops. A shop may close its order window earlier so it can pack and hand the package off in time. Customs can add time to international shipments. The carriers say dates can change; confirm on their pages.</p>
   <h3>USPS</h3>
   <p>Recommended send-by dates for expected delivery before December 25, 2026, from USPS {src(13, "[13]")} {src(14, "[14]")}:</p>

@@ -107,7 +107,7 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         for url in SOURCES:
             self.assertIn(url, html)
         self.assertNotIn("2026-holiday-reminders", html)  # that Yoseka URL is the 2025 post
-        self.assertIn("Carrier ship-by dates (not shop dates)", text)
+        self.assertIn("When do USPS, UPS and FedEx say to ship? (Carrier dates, not shop dates)", text)
         self.assertIn("posted a 2026 cutoff yet", text.lower())
         self.assertNotIn("as the shop published it", text.lower())
         self.assertNotIn("the post does not name", text.lower())
@@ -212,7 +212,7 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
     def test_posted_shops_are_open_then_not_posted_fold_then_carriers(self):
         html = doc()
         # Posted dates are a normal open section, not a fold.
-        self.assertIn("<h2>Shops that have posted 2026 dates</h2>", html)
+        self.assertIn("<h2>Which shops have posted a 2026 Christmas order date?</h2>", html)
         self.assertNotIn("Show 9 shops with posted dates", html)
         shops = re.search(r'<section class="card" id="shops">.*?</section>', html, re.S).group(0)
         self.assertNotIn("<details", shops)
