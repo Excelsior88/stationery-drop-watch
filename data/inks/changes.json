@@ -441,5 +441,16 @@
   "to": "sold_out",
   "ink_id": "find-goldspot-j-herbin-1670-anniversary-ink-gift-set",
   "hidden": true
+ },
+ {
+  "at": "2026-12-10T14:24:57+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Diamine Inkvent Calendar 2026 (Burgundy Edition)",
+  "url": "https://www.atlasstationers.com/products/diamine-2026-inkvent-calendar-set-of-25-inks",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-2026"
  }
 ]
