@@ -21,6 +21,12 @@ class JapaneseEditionGuideTests(unittest.TestCase):
         self.assertIn('href="/hobonichi-japanese-edition-for-english-speakers/"', site.build_guides_index()[1])
         self.assertIn('href="/hobonichi-japanese-edition-for-english-speakers/"', site.build_index())
 
+    def test_title_and_h1(self):
+        self.assertIn("<h1>Using an April-start Japanese-edition Hobonichi if you don&#x27;t read Japanese</h1>", self.doc)
+        title = re.search(r"<title>(.*?)</title>", self.doc).group(1)
+        self.assertLessEqual(len(title.replace("&#x27;", "'")), site.TITLE_LIMIT)
+        self.assertIn("April-start", title)
+
     def test_not_published_note_and_stamp(self):
         self.assertIn("Spring 2027 details not published yet", self.text)
         self.assertIn("2027 January-start", self.text)

@@ -3575,7 +3575,7 @@ JAN_APR_PUBLISHED = "2026-11-12"  # owner-approved publication date
 JAN_APR_MODIFIED = "2026-11-19"  # official 2027 Spring launch date added from the shopping guide
 DG_GUIDE_SLUG = "best-dot-grid-journals"
 JP_SLUG = "hobonichi-japanese-edition-for-english-speakers"
-HOBO_GUIDES = [(WTB_SLUG + "/", "Where to buy the Techo 2027"), (VS_SLUG + "/", "Techo vs Cousin vs Weeks"), (JAN_APR_SLUG + "/", "January-start vs April-start"), (JP_SLUG + "/", "Japanese-edition Hobonichi for English speakers"), ("hobonichi-2027/", "2027 launch & restock calendar")]
+HOBO_GUIDES = [(WTB_SLUG + "/", "Where to buy the Techo 2027"), (VS_SLUG + "/", "Techo vs Cousin vs Weeks"), (JAN_APR_SLUG + "/", "January-start vs April-start"), (JP_SLUG + "/", "April-start Japanese-edition Hobonichi"), ("hobonichi-2027/", "2027 launch & restock calendar")]
 INKVENT_SLUG = "where-to-buy-diamine-inkvent-2026"
 INKVENT_PUBLISHED = "2026-11-28"  # planned live date; move it if the PR merges later
 XMAS_SLUG = "last-day-to-order-for-christmas-delivery-2026"
@@ -4020,8 +4020,8 @@ def build_japanese_edition():
     """Guide for English speakers who want an April-start Hobonichi (Japanese editions only).
     Every spec is from Hobonichi's 2027 January-start pages (no Spring 2027 pages exist yet). Opinions are labeled as what users say."""
     fname = JP_SLUG + "/"
-    headline = "Using a Japanese-edition Hobonichi if you don't read Japanese"
-    title = "Japanese-edition Hobonichi if you don't read Japanese"
+    headline = "Using an April-start Japanese-edition Hobonichi if you don't read Japanese"
+    title = "April-start Japanese Hobonichi if you don't read Japanese"
     desc = ("Thinking about an April-start Hobonichi? The Original, Cousin and Weeks are Japanese only. "
             "What matches the English edition, and how non-readers cope.")
     HB = "https://www.1101.com/store/techo/en/"
