@@ -1123,50 +1123,50 @@
  },
  "shops": {
   "atlas": {
-   "last_ok": "2026-12-08T22:28:13+00:00",
-   "products_scanned": 8788,
+   "last_ok": "2026-12-10T01:34:45+00:00",
+   "products_scanned": 8802,
    "candidates": 114,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "dromgooles": {
-   "last_ok": "2026-12-08T22:28:13+00:00",
-   "products_scanned": 11434,
+   "last_ok": "2026-12-10T01:34:45+00:00",
+   "products_scanned": 11436,
    "candidates": 39,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "goldspot": {
-   "last_ok": "2026-12-08T22:28:13+00:00",
-   "products_scanned": 8077,
+   "last_ok": "2026-12-10T01:34:45+00:00",
+   "products_scanned": 8078,
    "candidates": 196,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "penboutique": {
-   "last_ok": "2026-12-08T22:28:13+00:00",
-   "products_scanned": 11336,
+   "last_ok": "2026-12-10T01:34:45+00:00",
+   "products_scanned": 11338,
    "candidates": 605,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "goulet": {
-   "last_ok": "2026-12-08T22:28:13+00:00",
-   "products_scanned": 3533,
+   "last_ok": "2026-12-10T01:34:45+00:00",
+   "products_scanned": 3541,
    "candidates": 32,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "cultpens": {
-   "last_ok": "2026-12-08T22:28:13+00:00",
-   "products_scanned": 11103,
+   "last_ok": "2026-12-10T01:34:45+00:00",
+   "products_scanned": 11097,
    "candidates": 52,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "yoseka": {
-   "last_ok": "2026-12-08T22:28:13+00:00",
-   "products_scanned": 15814,
+   "last_ok": "2026-12-10T01:34:45+00:00",
+   "products_scanned": 15833,
    "candidates": 17,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "wonder": {
-   "last_ok": "2026-12-08T22:28:13+00:00",
-   "products_scanned": 9907,
+   "last_ok": "2026-12-10T01:34:45+00:00",
+   "products_scanned": 9948,
    "candidates": 11,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
@@ -1177,5 +1177,5 @@
    "baseline_at": "2026-11-22T03:27:08+00:00"
   }
  },
- "last_run": "2026-12-08T22:28:13+00:00"
+ "last_run": "2026-12-10T01:34:45+00:00"
 }
