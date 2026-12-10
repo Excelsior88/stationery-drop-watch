@@ -1,15 +1,15 @@
 {
  "build_christmas_cutoffs": {
   "date": "2026-12-10",
-  "hash": "11fa48c97a23e3a6"
+  "hash": "c5b835acbe285264"
  },
  "build_dotgrid_guide": {
-  "date": "2026-11-28",
-  "hash": "cae37e679a1b18be"
+  "date": "2026-12-10",
+  "hash": "3ce093d15a4e77b8"
  },
  "build_gift_guide": {
   "date": "2026-12-10",
-  "hash": "ab3f6023426d64a0"
+  "hash": "3db700d9f74e29db"
  },
  "build_hobonichi": {
   "date": "2026-12-10",
@@ -17,11 +17,11 @@
  },
  "build_inkvent": {
   "date": "2026-12-10",
-  "hash": "d9e944bfaab1670d"
+  "hash": "2ed07cc947b91e50"
  },
  "build_january_april": {
   "date": "2026-12-10",
-  "hash": "4daca0847eeb4ee9"
+  "hash": "96092f910d8d7e9a"
  },
  "build_japanese_edition": {
   "date": "2026-12-10",
@@ -32,11 +32,11 @@
   "hash": "ea4c9b1e001d912e"
  },
  "build_vs": {
-  "date": "2026-11-22",
-  "hash": "72fe18955a5c52d5"
+  "date": "2026-12-10",
+  "hash": "8c70519b87f2db06"
  },
  "build_where_to_buy": {
-  "date": "2026-11-23",
-  "hash": "8361940b371eb1aa"
+  "date": "2026-12-10",
+  "hash": "b9b1e9f09d524e43"
  }
 }

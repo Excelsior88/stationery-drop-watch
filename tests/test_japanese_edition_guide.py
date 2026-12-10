@@ -45,7 +45,7 @@ class JapaneseEditionGuideTests(unittest.TestCase):
         for q in types["FAQPage"]["mainEntity"]:  # every FAQ question in the schema is visible on the page
             self.assertIn(q["name"], self.doc.replace("&#x27;", "'"))
         _, jan = site.build_january_april()
-        body = jan[jan.find("<h2>The short answer</h2>"):jan.find("<h2>Which books come in April-start</h2>")]
+        body = jan[jan.find("<h2>Should you get a January-start or April-start Hobonichi?</h2>"):jan.find("<h2>Which books come in April-start, and which don't?</h2>")]
         self.assertIn('href="/hobonichi-japanese-edition-for-english-speakers/"', body)
 
     def test_launch_time_and_eu_limit(self):

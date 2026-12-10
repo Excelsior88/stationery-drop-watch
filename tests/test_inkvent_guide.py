@@ -82,14 +82,12 @@ class InkventGuideTests(unittest.TestCase):
         n_buy = sum(r["status"] in site.BUYABLE for r in cal)
         self.assertIn(f"<strong>{n_buy} of {len(cal)}</strong>" if n_buy else f"any of the {len(cal)} shops", html)
 
-    def test_teal_table_has_25_inks_and_prices_match_the_snapshot(self):
+    def test_teal_table_has_25_inks_in_every_shop_column(self):
         d = site.INKVENT_DATA
         self.assertEqual(len(d["teal_inks"]), 25)
-        self.assertTrue({i["type"] for i in d["teal_inks"]} <= set(d["teal_price_by_type_usd_cents"]))
         html = doc()
         self.assertEqual(html.count('<td><span class="muted small">Not listed</span></td>') + len(re.findall(r'aria-label="[^"]+ at [^"]+"', html)),
                          25 * len({r["store_id"] for r in site.INK_ROWS if r["ink_id"] == site.INKVENT_TEAL}))
-        self.assertIn(site.fmt_et(d["prices_as_of"]).replace("'", "&#x27;"), html)
 
     def test_pigment_and_pen_care_lines_are_sourced(self):
         html = doc()
@@ -106,7 +104,7 @@ class InkventGuideTests(unittest.TestCase):
         self.assertIn("fall 2027", text)
         self.assertIn("Nov 4, 2026", text)
         self.assertIn("hasn't announced", text)
-        self.assertIn("$18 to $25", text)
+        self.assertNotIn("$18 to $25", text)  # no prices on this guide (owner decision Dec 10, 2026)
         self.assertNotIn("June 12", text)
         self.assertNotIn("July 28", text)
         self.assertNotIn("sell out first", text)

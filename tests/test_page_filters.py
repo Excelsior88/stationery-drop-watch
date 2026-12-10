@@ -455,7 +455,7 @@ class PageFilterMarkupTests(unittest.TestCase):
         self.assertNotIn("<details", where[src:where.index("</ol>", src)])
         self.assertIn('id="tips"', where)
         vs = site.build_vs()[1]
-        article = vs[vs.index("<h2>Side by side</h2>"):vs.index("<h2>Sources</h2>")]
+        article = vs[vs.index("<h2>How do the Original, Cousin and Weeks compare?</h2>"):vs.index("<h2>Sources</h2>")]
         self.assertNotIn("group-fold", article)
         self.assertNotIn("group-fold", vs)
         self.assertIn("<h2>Sources</h2>", vs)

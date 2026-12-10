@@ -1,8 +1,7 @@
-"""Gift guide price column: every shop price comes from the checker's data for that run, never typed in.
+"""The checker still records Shopify prices (USD shops only); the holiday gift guide shows none of them.
 
-The checker records a Shopify listing's price only when the shop sells in USD (its /meta.json says so).
-The guide shows the lowest recorded price among shops that had the pick in stock or on preorder, and
-says so plainly when there is no price. Etsy printables show their regular price.
+Owner decision Dec 10, 2026: no prices on the gift guide. These tests pin both halves: the checker keeps
+recording price data, and the guide never renders it.
 """
 import copy
 import html
@@ -93,42 +92,35 @@ class CheckerRecordsPrices(unittest.TestCase):
             self.assertNotIn("currency", rec, cur)
 
 
-class GuidePriceColumn(unittest.TestCase):
+def stock_rows(doc):
+    """Visible text of each row of the stock table, from its heading to the next section."""
+    table = doc[doc.index('<h2 id="prices">'):doc.index('<h2 id="hobonichi">')]
+    return [text(r) for r in table.split("<tr>")[1:]]
+
+
+class GuideShowsNoPrices(unittest.TestCase):
+    """Owner decision Dec 10, 2026: the gift guide shows no prices, whatever the checker recorded."""
+
     def shops(self):
         return sorted({p["store_id"] for p in site.stock["products"] if p.get("canonical") == "weeks-moomin-table"})
 
-    def test_price_renders_from_data_and_follows_it(self):
-        a, b = self.shops()[:2]
-        name = next(p["store"] for p in site.stock["products"] if p["store_id"] == a)
-        r1 = row(render(fixture("weeks-moomin-table", prices={a: 3800, b: 4000})), MOOMIN)
-        self.assertIn(f"$38.00 to $40.00 lowest at {name}", r1)
-        r2 = row(render(fixture("weeks-moomin-table", prices={a: 3650})), MOOMIN)
-        self.assertIn(f"$36.50 at {name}", r2)
-        self.assertNotIn("$38.00", r2)
+    def test_recorded_prices_are_not_rendered(self):
+        data = fixture("weeks-moomin-table", prices={s: 3800 + i for i, s in enumerate(self.shops())})
+        doc = render(data)
+        self.assertNotRegex(text(doc), r"[$£€¥]\s?\d")
+        self.assertNotIn("38.00", doc)
+        self.assertIn(MOOMIN, row(doc, MOOMIN))
 
-    def test_sold_out_shops_do_not_set_the_price(self):
-        data = fixture("weeks-moomin-table", prices={s: 1000 + i for i, s in enumerate(self.shops())})
-        for p in data["products"]:
-            if p.get("canonical") == "weeks-moomin-table" and p["price_cents"] == 1000:
-                p["status"] = "sold_out"
-        self.assertNotIn("$10.00 ", row(render(data), MOOMIN))
-
-    def test_missing_prices_say_so(self):
-        self.assertIn("See price at the shop", row(render(fixture("weeks-moomin-table")), MOOMIN))
-        cad = fixture("weeks-moomin-table", prices={s: 3800 for s in self.shops()}, currency="CAD")
-        self.assertIn("See price at the shop", row(render(cad), MOOMIN))
-        self.assertIn("Couldn't check", row(render(fixture("weeks-moomin-table", "unknown")), MOOMIN))
-        self.assertIn("No price: not in stock", row(render(fixture("weeks-moomin-table", "sold_out", {self.shops()[0]: 3800})), MOOMIN))
+    def test_table_has_only_gift_and_stock_columns(self):
+        doc = render(fixture("weeks-moomin-table"))
+        table = doc[doc.index('<h2 id="prices">'):doc.index('<h2 id="hobonichi">')]
+        self.assertIn("<th>Gift</th><th>Stock</th></tr>", table)
+        self.assertNotIn("Price", table.replace('id="prices"', ""))
+        self.assertTrue(all(r.count("</td>") == 2 for r in table.split("<tr>")[2:]))
 
     def test_checked_time_is_shown(self):
         doc = render(fixture("weeks-moomin-table"))
         self.assertIn("Stock checked " + site.time_tag(site.stock["run_finished"]), doc)
-
-
-def price_rows(doc):
-    """Visible text of each price-table row, from the prices heading to the next section."""
-    table = doc[doc.index('<h2 id="prices">'):doc.index('<h2 id="hobonichi">')]
-    return [text(r) for r in table.split("<tr>")[1:]]
 
 
 class EtsyPrintableRows(unittest.TestCase):
@@ -138,44 +130,25 @@ class EtsyPrintableRows(unittest.TestCase):
                 return site.build_gift_guide()[1]
         return site.build_gift_guide()[1]
 
-    def test_rows_show_regular_prices_without_a_discount_line(self):
+    def test_printable_rows_exist_without_prices(self):
         happy = next(e for e in site.etsy_listings() if e.get("id") == "happy-mail")
-        shared = f"{site.ETSY_PRICE[0]} each on Etsy"
-        other = f"{happy['price']} on Etsy"
         doc = self.html()
-        rows = price_rows(doc)
+        rows = stock_rows(doc)
         printable = next(r for r in rows if "Our printables" in r)
         happy_row = next(r for r in rows if happy["title"] in r)
-        self.assertIn(shared, printable)
-        self.assertIn(other, happy_row)
-        self.assertNotIn("% off", printable)
-        self.assertNotIn("% off", happy_row)
+        for r in (printable, happy_row):
+            self.assertIn("Instant download on Etsy", r)
+            self.assertNotRegex(r, r"\d")
         self.assertNotIn("% off", text(doc))
         self.assertNotIn("Cyber", text(doc))
 
-    def test_mixed_price_rows_keep_their_own_prices(self):
-        """Happy Mail is $4.99 in shop data, so it gets its own row beside the shared $6.99 row."""
-        happy = next(e for e in site.etsy_listings() if e.get("id") == "happy-mail")
-        self.assertEqual(site.etsy_item_price(happy), "$4.99")
-        rows = price_rows(self.html())
-        shared = next(r for r in rows if "Our printables" in r)
-        other = next(r for r in rows if happy["title"] in r)
-        self.assertIn(f"{site.ETSY_PRICE[0]} each on Etsy", shared)
-        self.assertIn(f"{happy['price']} on Etsy", other)
-        self.assertNotIn("% off", shared)
-        self.assertNotIn("% off", other)
-
-    def test_off_price_row_follows_the_listing_data(self):
+    def test_a_different_listing_price_still_gets_its_own_row_with_no_price(self):
         items = [dict(e) for e in site.etsy_listings()]
         happy = next(e for e in items if e.get("id") == "happy-mail")
         happy["price"] = "$4.50"
-        rows = price_rows(self.html(listings=items))
-        other = next(r for r in rows if happy["title"] in r)
-        shared = next(r for r in rows if "Our printables" in r)
-        self.assertIn("$4.50 on Etsy", other)
-        self.assertIn(f"{site.ETSY_PRICE[0]} each on Etsy", shared)
-        self.assertNotIn("% off", other)
-        self.assertNotIn("% off", shared)
+        doc = self.html(listings=items)
+        self.assertNotIn("4.50", doc)
+        self.assertTrue(any(happy["title"] in r for r in stock_rows(doc)))
 
 
 if __name__ == "__main__":

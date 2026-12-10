@@ -1,61 +1,10 @@
 {
- "_note": "Hand-entered snapshot for /where-to-buy-diamine-inkvent-2026/. First read Nov 27, 2026, 8:36 to 8:53 PM ET, then every price, Diamine page fact, retailer-list entry, care line and link re-read from the shops' public product data (.js) and Diamine's own shop (products.json, /pages/retailers) on Nov 28, 2026 between 8:25 and 8:28 AM ET with no changes. Prices are not tracked by the checker; they only change when this file is edited. Statuses on the page are live from data/inks/stock.json. Cult Pens Teal GBP prices re-read from cultpens.com .js on Dec 8, 2026 ~11 PM ET (owner-approved update).",
- "prices_as_of": "2026-11-28T13:26:51+00:00",
+ "_note": "Hand-entered snapshot for /where-to-buy-diamine-inkvent-2026/. First read Nov 27, 2026, 8:36 to 8:53 PM ET, then every Diamine page fact, retailer-list entry, care line and link re-read from the shops' public product data (.js) and Diamine's own shop (products.json, /pages/retailers) on Nov 28, 2026 between 8:25 and 8:28 AM ET with no changes. This guide shows no prices (owner decision Dec 10, 2026), so none are stored here. Statuses on the page are live from data/inks/stock.json.",
  "diamine_read_at": "2026-11-28T13:26:00+00:00",
- "diamine_calendar_gbp_ex_vat": "82.58",
  "diamine_calendar_url": "https://www.diamineinks.co.uk/products/diamine-inkvent-calendar-2026-burgundy-edition",
  "diamine_teal_calendar_url": "https://www.diamineinks.co.uk/products/diamine-inkvent-calendar-2025-teal-edition",
  "diamine_teal_calendar_available": false,
  "diamine_retailers_url": "https://www.diamineinks.co.uk/pages/retailers",
- "calendar_prices": {
-  "dromgooles": {
-   "currency": "USD",
-   "cents": 13000
-  },
-  "cultpens": {
-   "currency": "GBP",
-   "cents": 8910,
-   "was_cents": 9900
-  },
-  "goldspot": {
-   "currency": "USD",
-   "cents": 13000
-  },
-  "penboutique": {
-   "currency": "USD",
-   "cents": 13000
-  },
-  "goulet": {
-   "currency": "USD",
-   "cents": 13000
-  },
-  "atlas": {
-   "currency": "USD",
-   "cents": 13000
-  }
- },
- "teal_price_by_type_usd_cents": {
-  "Standard": 1800,
-  "Sheen": 2000,
-  "Scent": 2000,
-  "Shimmer": 2400,
-  "Extreme Sheen": 2400,
-  "Chameleon": 2500,
-  "Pigment": 2200,
-  "Pigment Shimmer": 2400,
-  "Pigment Chameleon": 2500
- },
- "teal_price_by_type_gbp_cents": {
-  "Standard": 950,
-  "Sheen": 1100,
-  "Scent": 1100,
-  "Shimmer": 1300,
-  "Extreme Sheen": 1450,
-  "Chameleon": 1450,
-  "Pigment": 1450,
-  "Pigment Shimmer": 1450,
-  "Pigment Chameleon": 1450
- },
  "teal_inks": [
   {
    "name": "Ambience",
@@ -163,6 +112,5 @@
  "goldspot_mittens_url": "https://goldspot.com/products/diamine-inkvent-teal-edition-pigment-bottled-ink-in-mittens-50-ml",
  "cultpens_teal_url": "https://cultpens.com/products/diamine-inkvent-teal-edition-50ml-ink",
  "dromgooles_mittens_url": "https://www.dromgooles.com/products/diamine-mittens-50ml-bottled-ink-pigment-teal-edition",
- "care_read_at": "2026-11-28T13:27:00+00:00",
- "cultpens_teal_gbp_read": "Dec 8"
+ "care_read_at": "2026-11-28T13:27:00+00:00"
 }
