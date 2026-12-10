@@ -30,13 +30,13 @@ def visible(html):
 class InkventGuideTests(unittest.TestCase):
     def test_slug_and_listing_everywhere(self):
         self.assertIn((SLUG + "/", "Where to buy Diamine Inkvent 2026"), site.GUIDES)
-        self.assertEqual(len(site.GUIDES), 8)
+        self.assertEqual(len(site.GUIDES), 9)  # Dec 10: +1 Japanese-edition Hobonichi guide
         self.assertIn(SLUG + "/", site.GUIDE_BLURBS)
         _, idx = site.build_guides_index()
-        self.assertIn("8 guides", idx)
+        self.assertIn("9 guides", idx)
         self.assertIn(f'href="/{SLUG}/"', idx)
         start = idx.index('<ul class="guide-list">')
-        self.assertEqual(idx[start:idx.index("</ul>", start)].count("<li>"), len(site.GUIDES))  # the "8 guides" count matches the list
+        self.assertEqual(idx[start:idx.index("</ul>", start)].count("<li>"), len(site.GUIDES))  # the "9 guides" count matches the list
         self.assertIn(f"/{SLUG}/", site.build_sitemap())
         items = site.search_index()["items"]
         self.assertTrue(any(i["id"] == "guide-" + SLUG and i["u"] == f"/{SLUG}/" for i in items))

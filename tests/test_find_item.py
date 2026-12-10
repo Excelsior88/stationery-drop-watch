@@ -159,7 +159,7 @@ class SearchIndexTests(unittest.TestCase):
     def test_compact_and_written_by_the_build(self):
         raw = raw_index(self.idx)
         zipped = len(gzip.compress(raw, mtime=0))
-        self.assertLess(len(raw), 62000)  # 60000 until the 48 Japanese-edition official rows (Dec 8, 2026)
+        self.assertLess(len(raw), 64000)  # 62000 until the Japanese-edition guide (Dec 10, 2026); 60000 until the 48 Japanese-edition official rows (Dec 8, 2026)
         self.assertLess(zipped, 12000, zipped)
         try:
             import brotli

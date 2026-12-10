@@ -669,7 +669,7 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
     if len(raw_desc) > DESC_LIMIT:  # the template ran long, so seo_desc() will cut it on a word
         seo_warn("description", fname, raw_desc, DESC_LIMIT)
     desc = seo_desc(desc)
-    guide_page = fname in ("where-to-buy-hobonichi-2027/", "hobonichi-techo-vs-cousin-vs-weeks/", "hobonichi-january-start-vs-april-start/", "best-dot-grid-journals/", GIFT_SLUG + "/", INKVENT_SLUG + "/", XMAS_SLUG + "/")  # guides sit under Guides (the calendar keeps its own nav item)
+    guide_page = fname in ("where-to-buy-hobonichi-2027/", "hobonichi-techo-vs-cousin-vs-weeks/", "hobonichi-january-start-vs-april-start/", JP_SLUG + "/", "best-dot-grid-journals/", GIFT_SLUG + "/", INKVENT_SLUG + "/", XMAS_SLUG + "/")  # guides sit under Guides (the calendar keeps its own nav item)
     # Hobonichi product pages sit under the tracker. The Techo vs Cousin vs Weeks guide
     # starts with hobonichi-techo-, but it is a guide, so only Guides is current.
     hobo_page = fname.startswith(("hobonichi-techo-", "hobonichi-weeks-")) and not guide_page
@@ -3508,7 +3508,7 @@ def build_sitemap():
     urls += [(url_for(f), d) for f, d in STATIC_LASTMOD.items()]
     urls += [(url_for(slug + "/"), TAKEDOWN_DATE) for slug in (TN_SLUG,)]  # the indexed takedown notices
     hobo_mod = latest(*[p.get("status_since") for p in hobo_products()], GUIDES_LASTMOD)
-    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED)), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-12-08"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], CONTENT_LASTMOD))]
+    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(JP_SLUG + "/"), latest(JP_PUBLISHED, guide_modified(build_japanese_edition))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED)), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-12-08"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], CONTENT_LASTMOD))]
     def w3c(iso):
         """Every sitemap lastmod is a full W3C datetime, including dates that were stored as YYYY-MM-DD."""
         if len(iso) == 10:
@@ -3574,7 +3574,8 @@ JAN_APR_SLUG = "hobonichi-january-start-vs-april-start"
 JAN_APR_PUBLISHED = "2026-11-12"  # owner-approved publication date
 JAN_APR_MODIFIED = "2026-11-19"  # official 2027 Spring launch date added from the shopping guide
 DG_GUIDE_SLUG = "best-dot-grid-journals"
-HOBO_GUIDES = [(WTB_SLUG + "/", "Where to buy the Techo 2027"), (VS_SLUG + "/", "Techo vs Cousin vs Weeks"), (JAN_APR_SLUG + "/", "January-start vs April-start"), ("hobonichi-2027/", "2027 launch & restock calendar")]
+JP_SLUG = "hobonichi-japanese-edition-for-english-speakers"
+HOBO_GUIDES = [(WTB_SLUG + "/", "Where to buy the Techo 2027"), (VS_SLUG + "/", "Techo vs Cousin vs Weeks"), (JAN_APR_SLUG + "/", "January-start vs April-start"), (JP_SLUG + "/", "Japanese-edition Hobonichi for English speakers"), ("hobonichi-2027/", "2027 launch & restock calendar")]
 INKVENT_SLUG = "where-to-buy-diamine-inkvent-2026"
 INKVENT_PUBLISHED = "2026-11-28"  # planned live date; move it if the PR merges later
 XMAS_SLUG = "last-day-to-order-for-christmas-delivery-2026"
@@ -3590,6 +3591,7 @@ DG_GUIDE_LASTMOD = "2026-11-20"  # STM Pro sizes, Leuchtturm formats, and TN wor
 GUIDE_BLURBS = {WTB_SLUG + "/": "Which shops have each 2027 Original A6, Cousin A5, Weeks and Weeks Mega in stock right now, checked about every 30 minutes, plus tips for catching a restock.",
                 VS_SLUG + "/": "Size, weight, daily vs weekly layout and pages for the three most popular Hobonichi books, from Hobonichi's own specs, and who each one suits.",
                 JAN_APR_SLUG + "/": "Hobonichi's April-start (Spring) techo comes in fewer versions than the January-start edition and goes on sale on February 1.",
+                JP_SLUG + "/": "April-start Hobonichi books come only in Japanese. What matches the English edition, what doesn't, and how people who don't read Japanese cope, from Hobonichi's own pages.",
                 "hobonichi-2027/": "When the 2027 planners launched, the October wave, and when restocks usually land, with sources.",
                 DG_GUIDE_SLUG + "/": "Archer and Olive vs Leuchtturm1917 vs Scribbles That Matter vs Notebook Therapy: paper gsm, pages, size and features from each maker's own page, with live stock where we check it.",
                 "holiday-stationery-gift-guide-2026/": "Hobonichi, Leuchtturm1917, Archer and Olive and other dot grid gifts, each with live stock from our last check, plus planners and printables we make.",
@@ -4008,6 +4010,230 @@ def build_january_april():
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
     return fname, page(fname, title, desc, body,
                        ld=(crumbs_ld(("guides/", "Guides"), (fname, "January-start vs April-start")), art, faq_ld))
+
+
+JP_PUBLISHED = "2026-12-10"  # planned live date (owner approves the page first); move it if the PR merges later
+JP_CHECKED = "December 10, 2026"  # day every cited Hobonichi page was reopened for this guide
+
+
+def build_japanese_edition():
+    """Guide for English speakers who want an April-start Hobonichi (Japanese editions only).
+    Every spec is from Hobonichi's 2027 January-start pages (no Spring 2027 pages exist yet). Opinions are labeled as what users say."""
+    fname = JP_SLUG + "/"
+    headline = "Using a Japanese-edition Hobonichi if you don't read Japanese"
+    title = "Japanese-edition Hobonichi if you don't read Japanese"
+    desc = ("Hobonichi's April-start Original, Cousin and Weeks come only in Japanese. "
+            "What matches the English edition, what doesn't, and how non-readers cope.")
+    HB = "https://www.1101.com/store/techo/en/"
+    u_faq = HB + "faq/articles/4889929315230.html"
+    u_sun = HB + "faq/articles/4889951953566.html"
+    u_sale = HB + "faq/articles/4889935445534.html"
+    u_help = "https://help.1101.com/hc/en-us/articles/4889951964190-Are-the-Jan-start-and-April-start-techo-lineup-the-same"
+    u_eu = "https://help.1101.com/hc/en-us/articles/5845229409054"
+    u_shop = HB + "2027/pc/shopping_guide/"
+    u_orig = HB + "2027/all_about/original"
+    u_weeks_tg = HB + "2027/all_about/weeks"
+    u_ob_jp = HB + "2027/pc/detail_cover/ob27_jan"
+    u_ob_en = HB + "2027/pc/detail_cover/ob27_jan_en"
+    u_cb_jp = HB + "2027/pc/detail_cover/cb27_jan"
+    u_cb_en = HB + "2027/pc/detail_cover/cb27_jan_en"
+    u_wk = HB + "2027/pc/detail_cover/wb27_whitelinebk"
+    r_all = "https://www.reddit.com/r/hobonichi/comments/1vyag29/any_nonjapanese_speakers_use_a_japanese_version/"
+    r_acc = "https://www.reddit.com/r/hobonichi/comments/1ux4jp0/accidentally_ordered_the_japanese_version/"
+    r_use = "https://www.reddit.com/r/hobonichi/comments/wzs50o/if_youre_using_the_japanese_version/"
+    r_wk = "https://www.reddit.com/r/hobonichi/comments/1iugfti/is_using_japanese_weeks_hard_if_you_only_know_a/"
+    y_vid = "https://www.youtube.com/watch?v=OCr6N6NjOGo"
+    b_wad = "https://www.wellappointeddesk.com/2024/02/mid-year-replacement-hobonichi-april-start/"
+
+    def a(u, t):
+        return f'<a href="{u}" rel="noopener" target="_blank">{E(t)}</a>'
+
+    faq = [
+        ("Is there an English April-start Hobonichi?",
+         "No. Hobonichi's help page lists no April-start edition of the English Original, English Cousin or English Weeks. "
+         "The April-start Original (A6), Cousin (A5) and Weeks come only in Japanese."),
+        ("Do I need to read Japanese to use one?",
+         "Hobonichi doesn't say. Its specs show the daily quotes, holiday labels, old lunar calendar and many back pages are in Japanese. "
+         "Many users who don't read Japanese say they use these books without trouble. That's their opinion, not Hobonichi's."),
+        ("When does the April-start Hobonichi go on sale?",
+         "Hobonichi's 2027 shopping guide says February 1, 2027 at 11:00 AM Japan time on the Hobonichi Store. "
+         "That is 9:00 PM Eastern on January 31, 2027. Other shops start when they open."),
+        ("What will the Spring 2027 books cost?",
+         "Hobonichi hasn't published Spring 2027 prices. For reference, its January-start 2027 Japanese Original is ¥2,860 and the Cousin is ¥4,620, both including tax. Spring prices could differ."),
+        ("Can I buy the Spring 2027 books in the EU?",
+         "Not from Hobonichi. Its December 1, 2026 notice says paper products in the Spring 2027 lineup, including techo books, cannot be shipped to the EU region. "
+         "It also says they won't be sold through Amazon or at retail stores in the EU."),
+        ("Is there a Sunday-start April edition?",
+         "Hobonichi's help page on Sunday-start books lists a Japanese Original (A6) April-start edition. That page was last updated August 20, 2025, "
+         "and Hobonichi hasn't published the Spring 2027 product pages, so check them when they appear. The Cousin and Weeks start on Monday."),
+    ]
+    faq_html = "".join(f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(ans)}</p></details>' for q, ans in faq)
+
+    official = [
+        (u_faq, "Is there a Hobonichi Techo that begins in April?", "help page, updated Aug 28, 2026"),
+        (u_help, "Are the Jan-start and April-start techo lineup the same?", "help center"),
+        (u_sun, "What are the types of techo that begin starting Sunday?", "help page, updated Aug 20, 2025"),
+        (u_sale, "When will the April-start edition go on sale?", "help page"),
+        (u_shop, "Hobonichi Techo 2027 shopping guide", "release dates, shipping, customs duties"),
+        (u_eu, "Notice for Customers Shipping to the EU: Regarding the Purchase of Paper Products", "December 1, 2026"),
+        (u_orig, "Original type guide, 2027", "daily quotes, holidays, month-opening pages"),
+        (u_weeks_tg, "Weeks type guide, 2027", "lists a Japanese-edition April-start Weeks"),
+        (u_ob_jp, "Japanese Original book page, 2027 January-start", "specifications"),
+        (u_ob_en, "English Original book page, 2027 January-start", "specifications"),
+        (u_cb_jp, "Japanese Cousin book page, 2027 January-start", "specifications"),
+        (u_cb_en, "English Cousin book page, 2027 January-start", "specifications"),
+        (u_wk, "Weeks book page, 2027 January-start (English and Japanese)", "specifications"),
+    ]
+    opinion = [
+        (r_all, "Reddit: Any non-Japanese speakers use a Japanese version?", "r/hobonichi"),
+        (r_acc, "Reddit: Accidentally ordered the Japanese version", "r/hobonichi"),
+        (r_use, "Reddit: If you're using the Japanese version", "r/hobonichi"),
+        (r_wk, "Reddit: Is using Japanese Weeks hard if you only know a little Japanese?", "r/hobonichi"),
+        (b_wad, "Mid-Year Replacement: Hobonichi April Start", "The Well-Appointed Desk, February 5, 2024"),
+        (y_vid, "krystalogue's Hobonichi Weeks setup video", "YouTube"),
+    ]
+    off_items = "".join(f'<li>{a(u, t)}, {E(n)}. Hobonichi (official).</li>' for u, t, n in official)
+    op_items = "".join(f'<li>{a(u, t)}, {E(n)}. User opinion.</li>' for u, t, n in opinion)
+
+    body = f"""
+<article class="prose guide">
+{crumbs(("guides/", "Guides"), (fname, "Japanese-edition Hobonichi"))}
+{eyebrow("Guide", "Hobonichi Techo", guide_updated(build_japanese_edition))}
+<h1>{E(headline)}</h1>
+<p class="lede">If you want a Hobonichi that starts in April, the Original (A6), Cousin (A5) and Weeks come only as Japanese editions. You can still use one. A few parts of the book will be in Japanese, and this guide shows which parts, what people do about them, and when and where to buy.</p>
+{signup()}
+
+<section class="card" id="not-published">
+<h2>Spring 2027 details not published yet</h2>
+<p>Hobonichi hasn't posted the Spring 2027 (April-start) product pages, prices, covers or specs. Every spec on this page is from Hobonichi's <strong>2027 January-start</strong> books, the closest official numbers we have. The April-start books may differ. Last checked against Hobonichi's pages on {JP_CHECKED}.</p>
+</section>
+
+<h2>The short answer</h2>
+<ul>
+  <li><strong>April-start comes only in Japanese.</strong> There is no English April-start Original, Cousin or Weeks.</li>
+  <li><strong>The basics match the English edition.</strong> On the January-start books, the Japanese and English editions have the same size, page count, paper and grid, and the Original and Cousin have the same price.</li>
+  <li><strong>The words differ.</strong> Daily quotes, holiday labels, the old lunar calendar and many back pages are in Japanese.</li>
+  <li><strong>Launch:</strong> February 1, 2027 at 11:00 AM Japan time, which is 9:00 PM Eastern on January 31.</li>
+</ul>
+
+<h2>Which formats come in April-start</h2>
+<p>Hobonichi's help page says the <strong>Original (A6), Cousin (A5) and Weeks</strong> all have April-start editions <strong>in Japanese</strong> {a(u_faq, "[Hobonichi]")}. Hobonichi's 2027 Weeks guide lists a Japanese-edition April-start Weeks {a(u_weeks_tg, "[Hobonichi]")}.</p>
+<p>Hobonichi's help page lists <strong>no April-start edition</strong> of these {a(u_faq, "[Hobonichi]")}:</p>
+<ul>
+  <li>English editions of the Original, Cousin and Weeks</li>
+  <li>the Planner</li>
+  <li>Avec (Original or Cousin)</li>
+  <li>Weeks Mega (English or Japanese)</li>
+  <li>HON (Japanese or English, A6 or A5)</li>
+  <li>Day-Free (A6 or A5)</li>
+  <li>the 5-Year Techo and Large 5-Year Techo</li>
+  <li>the One Piece Original and the Moomin Weeks Japanese special edition</li>
+</ul>
+<p>Hobonichi says many January-start products come back in April-start, some are Spring-only, and the lineup can change depending on fabric availability {a(u_help, "[Hobonichi]")}. For more on choosing between the two, see our <a href="{JAN_APR_SLUG}/">January-start vs April-start guide</a>.</p>
+
+<h2>What's the same and what's different</h2>
+<p class="muted small">These are Hobonichi's specs for the <strong>2027 January-start</strong> Japanese and English books. Spring 2027 specs aren't published yet. Hobonichi says specifications may vary slightly.</p>
+<h3>Original (A6)</h3>
+<p class="muted small">Sources: {a(u_ob_jp, "Japanese book page")}, {a(u_ob_en, "English book page")}, {a(u_orig, "type guide")}.</p>
+<div class="table-wrap"><table class="stock">
+<thead><tr><th></th><th>Japanese edition</th><th>English edition</th></tr></thead>
+<tbody>
+<tr><th scope="row">Price</th><td>¥2,860 including tax</td><td>¥2,860 including tax</td></tr>
+<tr><th scope="row">Size and weight</th><td>148 × 105 × 15 mm, about 195 g</td><td>Same</td></tr>
+<tr><th scope="row">Pages</th><td>464, with 377 daily pages</td><td>Same</td></tr>
+<tr><th scope="row">Paper and binding</th><td>Tomoe River paper, thread-stitched</td><td>Same</td></tr>
+<tr><th scope="row">Grid</th><td>3.7 mm (3.45 mm on monthly pages)</td><td>Same</td></tr>
+<tr><th scope="row">Week start</th><td>Monday or Sunday</td><td>Monday only</td></tr>
+<tr><th scope="row">Daily quotes</th><td>One per day, in Japanese</td><td>One per two-page spread, in English</td></tr>
+<tr><th scope="row">Holidays</th><td>Japanese holidays printed lightly on the pages</td><td>Not listed</td></tr>
+<tr><th scope="row">Old lunar date, rokuyo and solar terms</th><td>Listed</td><td>Not listed</td></tr>
+<tr><th scope="row">Start-of-month page</th><td>A seasonal compendium (foods in season, seasonal events)</td><td>A note-taking page called "Remember This"</td></tr>
+<tr><th scope="row">Memo pages</th><td>15</td><td>17</td></tr>
+<tr><th scope="row">Back-of-book pages that only this edition has</th><td>Solar Terms, Emergency Preparedness, Conversion Chart, Age Table, Useful Sign Language Phrases to Know</td><td>Hard-to-Translate Japanese Words, Words to Remember, 365 Days Check-Off Sheet, Looking Back at the Year 2027</td></tr>
+</tbody></table></div>
+<p>The layout is the same in both: a to-do list, a 24-hour timetable, a mini calendar and a different color for each month {a(u_orig, "[Hobonichi]")}. The Sunday-start option is for the Japanese Original only {a(u_ob_jp, "[Hobonichi]")} {a(u_sun, "[Hobonichi]")}.</p>
+
+<h3>Cousin (A5)</h3>
+<p class="muted small">Sources: {a(u_cb_jp, "Japanese book page")}, {a(u_cb_en, "English book page")}.</p>
+<ul>
+  <li><strong>The same in both:</strong> ¥4,620 including tax, 210 × 148 × 18 mm, about 445 g, 544 pages, Tomoe River paper, 3.7 mm grid, Monday start, 106 weekly pages and 6 memo pages.</li>
+  <li><strong>Japanese only:</strong> a quote on every daily page (the English edition has one per spread), Japanese holidays, the old lunar calendar, rokuyo and solar terms, and the Japanese back-of-book pages.</li>
+</ul>
+
+<h3>Weeks</h3>
+<p class="muted small">Source: {a(u_wk, "Weeks book page, which lists both editions")}.</p>
+<ul>
+  <li><strong>The same in both:</strong> 186 × 95 × 11 mm, about 133 g, 240 pages, Tomoe River paper, 3.55 mm grid, Monday start, 114 weekly pages and one quote per week.</li>
+  <li><strong>Different:</strong> the Japanese edition has 71 memo pages and lists rokuyo, solar terms and Japanese holidays. The English edition has 75 memo pages.</li>
+  <li>Hobonichi's Weeks page lists one price range, ¥2,860 to ¥2,970 including tax, for the English and Japanese editions together, so we don't compare Weeks prices.</li>
+</ul>
+
+<h2>What's easy and what's hard if you don't read Japanese</h2>
+<p>Hobonichi's pages say what's in Japanese: the daily quotes, the seasonal start-of-month pages, holiday labels, the old lunar calendar and rokuyo, and the Japanese back-of-book pages. Hobonichi doesn't say how the weekday and month labels are written. Here's what users say, and it's opinion, not Hobonichi's word.</p>
+<h3>What users say is easy</h3>
+<ul>
+  <li>One user with a Japanese April-start book says the month is in numbers and so is the date, so you still know where you are {a(r_all, "[Reddit]")}.</li>
+  <li>Several users say the Japanese Weeks shows the days and months in English too {a(r_wk, "[Reddit]")} {a(r_all, "[Reddit]")}. A blogger said the same about April-start books in 2024 {a(b_wad, "[The Well-Appointed Desk]")}.</li>
+  <li>Some users prefer not reading the quotes. They find English quotes distracting, and say they can scribble over the Japanese ones {a(r_acc, "[Reddit]")}.</li>
+</ul>
+<h3>What users say is harder</h3>
+<ul>
+  <li>Two users say the weekday on the A6's daily pages is shown in Japanese {a(r_use, "[Reddit]")} {a(r_all, "[Reddit]")}. One says they've learned to recognize most of the characters. The other calls it "seven kanji to memorise" and says that isn't a big deal.</li>
+  <li>Quotes and back-of-book pages can't be read without translating them {a(r_all, "[Reddit]")}.</li>
+  <li>One user calls the Japanese book "definitely usable" but says it feels like "only getting half the experience" {a(r_all, "[Reddit]")}.</li>
+</ul>
+<p>Reports differ on which labels are in English, and they differ by book. Check the Spring 2027 product pages when Hobonichi posts them.</p>
+
+<h2>Tips from people who use them</h2>
+<p class="muted small">None of these tips come from Hobonichi. Each is what users say, with a link to where they said it.</p>
+<ul>
+  <li><strong>Learn the seven weekday characters.</strong> A Reddit user posted this list: 月 Monday, 火 Tuesday, 水 Wednesday, 木 Thursday, 金 Friday, 土 Saturday, 日 Sunday {a(r_acc, "[Reddit]")}.</li>
+  <li><strong>Write English weekday letters under the characters.</strong> One user wrote "M T W R F Sa Su" under the Japanese character in an A6, a month or two at a time {a(r_use, "[Reddit]")}.</li>
+  <li><strong>Use the mini calendar.</strong> One user used the small monthly calendar at the bottom of the page to tell the weekday {a(r_use, "[Reddit]")}.</li>
+  <li><strong>Translate with your phone camera.</strong> Users name the Google Translate camera, Google Lens and DeepL for quotes and back pages {a(r_wk, "[Reddit]")} {a(r_all, "[Reddit]")}.</li>
+  <li><strong>Decorate the quote area.</strong> One user decorates the quote space with washi tape {a(r_all, "[Reddit]")}. Another scribbles over the Japanese quotes {a(r_acc, "[Reddit]")}.</li>
+  <li><strong>Cover the Japanese holiday list.</strong> A YouTuber with a Japanese Weeks covers it and writes in her own dates {a(y_vid, "[YouTube]")}.</li>
+  <li><strong>A caution on stickers.</strong> One user warned that putting stickers on every page made lumps in the book within about two weeks {a(r_use, "[Reddit]")}.</li>
+</ul>
+
+<h2>When and where to buy</h2>
+<ul>
+  <li><strong>Launch time:</strong> Hobonichi's 2027 shopping guide lists the April-start edition on sale February 1, 2027 at 11 AM Japan time {a(u_shop, "[Hobonichi]")}. Its help page says 11 AM JST on the Hobonichi Store {a(u_faq, "[Hobonichi]")}. That is <strong>9:00 PM Eastern on Sunday, January 31, 2027</strong>.</li>
+  <li><strong>Other shops:</strong> Hobonichi says sales at other stores begin at each store's opening hours {a(u_sale, "[Hobonichi]")}. We haven't found any shop listing Spring 2027 books yet, so we have no shop links for them.</li>
+  <li><strong>Shipping from the Hobonichi Store:</strong> international orders go by FedEx, to places FedEx serves. The shipping fee shows on the final confirmation screen before you pay. Most items ship within 1 to 3 business days of the order, and right after a new release it can take up to 10 business days {a(u_shop, "[Hobonichi]")}.</li>
+  <li><strong>Customs duties and import taxes:</strong> depending on your country, they're paid at checkout, paid to the carrier on delivery, or you pick one at checkout. The checkout page shows which applies {a(u_shop, "[Hobonichi]")}.</li>
+  <li><strong>Prices:</strong> Hobonichi's product pages list yen. For orders shipping outside Japan, the store shows prices in your local currency {a(u_shop, "[Hobonichi]")}.</li>
+  <li><strong>The EU limit:</strong> Hobonichi says paper products in the Spring 2027 lineup, including techo books, can't be shipped to the EU region, and won't be sold through Amazon or at retail stores in the EU {a(u_eu, "[Hobonichi]")}. The notice's EU region includes Northern Ireland. It doesn't mention Great Britain or other countries outside the EU.</li>
+</ul>
+<p>Our <a href="{WTB_SLUG}/">where-to-buy guide</a> covers the 2027 January-start books and the <a href="{HOBO_TRACKER}">Hobonichi restock tracker</a> shows live stock. For dates, see the <a href="hobonichi-2027/">2027 launch and restock calendar</a>.</p>
+
+<section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
+
+<h2>Related guides</h2>
+<ul>
+  <li><a href="{JAN_APR_SLUG}/">January-start vs April-start</a></li>
+  <li><a href="{VS_SLUG}/">Original vs Cousin vs Weeks</a></li>
+  <li><a href="{WTB_SLUG}/">Where to buy the Hobonichi Techo 2027</a></li>
+  <li><a href="hobonichi-2027/">2027 launch and restock calendar</a></li>
+</ul>
+
+<h2>Sources</h2>
+<p class="muted small">Hobonichi's pages were reopened on {JP_CHECKED}. Hobonichi hasn't published Spring 2027 product pages, so no source here covers Spring 2027 specs or prices.</p>
+<h3>From Hobonichi</h3>
+<ol class="sources">{off_items}</ol>
+<h3>User opinions</h3>
+<ol class="sources">{op_items}</ol>
+{design_links_block()}
+{related_block(fname)}
+</article>"""
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": headline,
+           "datePublished": JP_PUBLISHED, "dateModified": guide_modified(build_japanese_edition), "url": url_for(fname), "image": OG_IMAGE,
+           "author": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE},
+           "publisher": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "assets/brand/icon-512.png"}}}
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]}
+    return fname, page(fname, title, desc, body,
+                       ld=(crumbs_ld(("guides/", "Guides"), (fname, "Japanese-edition Hobonichi")), art, faq_ld))
 
 
 DG_SRC = {  # each maker's own product page; STM Pro sizes rechecked Nov 20, 2026. Every spec cites one of these.
@@ -6934,7 +7160,7 @@ def main():
         fname, doc = build_lamy()
         (SITE / fname).mkdir(parents=True, exist_ok=True)
         (SITE / fname / "index.html").write_text(doc)
-    for build in (build_where_to_buy, build_vs, build_january_april, build_dotgrid_guide, build_gift_guide, build_inkvent, build_christmas_cutoffs, build_guides_index, build_shop, build_follow, build_contact, build_sold_out):
+    for build in (build_where_to_buy, build_vs, build_january_april, build_japanese_edition, build_dotgrid_guide, build_gift_guide, build_inkvent, build_christmas_cutoffs, build_guides_index, build_shop, build_follow, build_contact, build_sold_out):
         fname, doc = build()
         (SITE / fname).mkdir(parents=True, exist_ok=True)
         (SITE / fname / "index.html").write_text(doc)
