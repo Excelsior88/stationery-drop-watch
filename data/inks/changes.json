@@ -474,5 +474,71 @@
   "from": "sold_out",
   "to": "in_stock",
   "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-10T20:03:37+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Nostalgia",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-chameleon-bottled-ink-in-nostalgia-50-ml",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-10T20:03:40+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Fir & Fog",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-chameleon-bottled-ink-in-fir-fog-50-ml",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-10T20:03:55+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Mittens",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-pigment-bottled-ink-in-mittens-50-ml",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-10T20:04:01+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Energy",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-sheen-bottled-ink-in-energy-50-ml",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-10T20:04:03+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Frostbite",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-shimmer-bottled-ink-in-frostbite-50-ml",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-10T20:04:14+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Gala",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-standard-bottled-ink-in-gala-50-ml",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]

@@ -5461,5 +5461,32 @@
   "url": "https://hunterpaperco.com/products/hobonichi-techo-a5-cousin-cover-glow-chianti",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-10T20:01:21+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://goldspot.com/products/rhodia-goalbook-a5-size-dot-grid-purple-cover-journal",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-10T20:01:44+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://goldspot.com/products/rhodia-goalbook-a5-size-dot-grid-lilac-cover-journal",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-10T20:02:34+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Keeper of the Bees in Soft Teal · TN dot grid",
+  "url": "https://www.archerandolive.com/products/keeper-of-the-bees-in-soft-teal-notebook?variant=47636131643547",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
