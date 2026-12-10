@@ -69,8 +69,21 @@ class JapaneseEditionGuideTests(unittest.TestCase):
             self.assertNotIn(host, self.doc)
 
     def test_checked_specs(self):
-        for needle in ("¥2,860", "¥4,620", "15", "17", "71", "75", "464", "544", "240"):
+        for needle in ("15", "17", "71", "75", "464", "544", "240"):
             self.assertIn(needle, self.text)
+
+    def test_no_prices(self):
+        """Owner t2894u ("Kill the prices"): no yen or other price amounts anywhere on the guide, in the text or the schema."""
+        for bad in ("¥", "yen", "JPY", "円", "What will the Spring 2027 books cost?"):
+            self.assertNotIn(bad, self.doc, bad)
+        self.assertIsNone(re.search(r"[$€£]\s?\d|\d,\d{3}\b", self.text))
+
+    def test_question_headings_and_faqs(self):
+        for h in ("Which Hobonichi books come in April-start?", "How is the Japanese edition different from the English edition?",
+                  "Can you use a Japanese Hobonichi if you don't read Japanese?", "How do people who don't read Japanese use one?",
+                  "When and where can you buy an April-start Hobonichi?"):
+            self.assertIn(h, self.text)
+        self.assertLess(self.doc.find("<h2>The short answer</h2>"), self.doc.find('id="not-published"'))
 
 
 if __name__ == "__main__":
