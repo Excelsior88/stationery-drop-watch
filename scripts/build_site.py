@@ -5439,6 +5439,15 @@ SHOP_ALSO = {
         "url": "https://www.amazon.com/dp/B0HQ5TLDK3",
     },
 }
+# Free companion printables on The Print Drop for our printed journals (owner approved this exact text Dec 10, 2026, 6:52 PM ET).
+# The tip-in page is live at theprintdrop.com/tip-ins/dump-first-sort-later (read Dec 10, 2026).
+SHOP_COMPANION = {
+    "B0HV12KYY5": {
+        "link_text": "Free companion printables",
+        "after": " made to fit this journal are available on The Print Drop, our free tool for making custom planner pages.",
+        "url": "https://theprintdrop.com/tip-ins/dump-first-sort-later",
+    },
+}
 # Shared regular price for Etsy printables that don't set their own.
 ETSY_PRICE = ("$6.99",)
 # Interior previews, web-sized into assets/shop/inside/: our own Etsy listing images (etsy/printables/*/listing-images)
@@ -6018,7 +6027,7 @@ def build_shop():
         return ""
     def card(img, alt, title, sub, blurb, details, href, btn, own, price, inside=None, *,
              img_class="", dims=None, note="", templates=None, templates_label="Templates", card_id="",
-             also=None, thumbs=None, sizes="", collapse_details=False):
+             also=None, companion=None, thumbs=None, sizes="", collapse_details=False):
         dl = "".join(f"<li>{E(d)}</li>" for d in details)
         attr = ' data-own-product' if own else ''
         ins = ""
@@ -6068,6 +6077,11 @@ def build_shop():
                 f'<a href="{E(own_amazon_link(also["url"]))}" data-own-product rel="noopener" target="_blank">'
                 f'{E(also["link_text"])}</a></p>'
             )
+        if companion:
+            also_html += (
+                f'<p class="muted small shop-companion"><a href="{E(companion["url"])}" rel="noopener" target="_blank">'
+                f'{E(companion["link_text"])}</a>{E(companion["after"])}</p>'
+            )
         idattr = f' id="{E(card_id)}"' if card_id else ""
         sub_html = f'<p class="muted small">{E(sub)}</p>' if sub else ""
         list_html = f'<ul class="small">{dl}</ul>' if details else ""
@@ -6100,7 +6114,7 @@ def build_shop():
                        books[a].get("blurb", ""), books[a].get("details", []), own_amazon_link(books[a]["url"]), "View on Amazon", True,
                        amz_price(a), a if a in SHOP_INSIDE or a in SHOP_SAMPLES else None,
                        dims=(books[a]["cover_w"], books[a]["cover_h"]) if books[a].get("cover_w") and books[a].get("cover_h") else None,
-                       also=SHOP_ALSO.get(a), collapse_details=True)
+                       also=SHOP_ALSO.get(a), companion=SHOP_COMPANION.get(a), collapse_details=True)
                   for a in SHOP_ORDER)
     def etsy_price_html(item):
         price = item.get("price", ETSY_PRICE[0])
