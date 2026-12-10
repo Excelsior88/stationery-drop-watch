@@ -22,13 +22,17 @@ class PrintDropAnchorTextTests(unittest.TestCase):
                     continue
                 found += 1
                 sizes = {u for _, u in site.PRINT_DROP_SLIM_WEEKLY}
-                self.assertIn(href.group(1), {site.PRINT_DROP_URL} | sizes, page)
+                companions = {c["url"] for c in site.SHOP_COMPANION.values()}
+                self.assertIn(href.group(1), {site.PRINT_DROP_URL} | sizes | companions, page)
                 text = re.sub(r"<[^>]+>", "", inner).strip()
                 alt = re.search(r'alt="([^"]*)"', inner)
                 label = text or (alt.group(1) if alt else "")
                 self.assertTrue(label, f"{page}: empty link text")
                 self.assertNotIn(label.lower(), GENERIC, page)
-                if href.group(1) in sizes:
+                if href.group(1) in companions:
+                    self.assertEqual(page.relative_to(SITE).as_posix(), "shop/index.html")
+                    self.assertIn("companion printables", label.lower(), page)
+                elif href.group(1) in sizes:
                     self.assertEqual(page.relative_to(SITE).as_posix(), "hobonichi-weeks-2027/index.html")
                     self.assertIn("slim weekly inserts", label, page)
                 else:
