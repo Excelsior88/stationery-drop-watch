@@ -394,5 +394,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "herbin-1670-anniversary"
+ },
+ {
+  "at": "2026-12-10T02:25:45+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Marie Rose",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-standard-bottled-ink-in-marie-rose-50-ml",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
