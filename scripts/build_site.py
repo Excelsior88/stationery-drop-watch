@@ -3948,7 +3948,7 @@ def build_january_april():
 <h2>The short answer</h2>
 <ul>
   <li><strong>Choose January-start</strong> if you want an English edition, the Planner, Avec, HON, Day-Free, Weeks Mega or a 5-Year Techo. None of these comes in an April-start edition.</li>
-  <li><strong>Choose April-start</strong> if your year turns over in spring (school, a fiscal year, a new job) and you're happy with a Japanese-edition Original (A6), Cousin (A5) or Weeks.</li>
+  <li><strong>Choose April-start</strong> if your year turns over in spring (school, a fiscal year, a new job) and you're happy with a <a href="{JP_SLUG}/">Japanese-edition Original (A6), Cousin (A5) or Weeks</a>.</li>
 </ul>
 
 <h2>Which books come in April-start</h2>
@@ -4224,7 +4224,7 @@ def build_japanese_edition():
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]}
     return fname, page(fname, title, desc, body,
-                       ld=(crumbs_ld(("guides/", "Guides"), (fname, "Japanese-edition Hobonichi")), art, faq_ld))
+                       ld=(crumbs_ld(("guides/", "Guides"), (fname, "Japanese-edition Hobonichi")), art, faq_ld), og_type="article")
 
 
 DG_SRC = {  # each maker's own product page; STM Pro sizes rechecked Nov 20, 2026. Every spec cites one of these.

@@ -32,6 +32,22 @@ class JapaneseEditionGuideTests(unittest.TestCase):
         self.assertIn("2027 January-start", self.text)
         self.assertRegex(self.text, r"updated [A-Z][a-z]{2} \d{1,2}, 20\d\d")
 
+    def test_seo_head_and_backlink(self):
+        import json
+        self.assertIn('<meta property="og:type" content="article">', self.doc)
+        self.assertIn('<link rel="canonical" href="https://stationerydropwatch.com/hobonichi-japanese-edition-for-english-speakers/">', self.doc)
+        self.assertNotIn('name="robots"', self.doc)
+        lds = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.doc, re.S)]
+        types = {d["@type"]: d for d in lds}
+        self.assertEqual({"BreadcrumbList", "Article", "FAQPage"}, set(types))
+        self.assertEqual(types["Article"]["datePublished"], "2026-12-10")
+        self.assertTrue(types["Article"]["dateModified"] >= "2026-12-10")
+        for q in types["FAQPage"]["mainEntity"]:  # every FAQ question in the schema is visible on the page
+            self.assertIn(q["name"], self.doc.replace("&#x27;", "'"))
+        _, jan = site.build_january_april()
+        body = jan[jan.find("<h2>The short answer</h2>"):jan.find("<h2>Which books come in April-start</h2>")]
+        self.assertIn('href="/hobonichi-japanese-edition-for-english-speakers/"', body)
+
     def test_launch_time_and_eu_limit(self):
         self.assertIn("February 1, 2027 at 11:00 AM Japan time", self.text)
         self.assertIn("9:00 PM Eastern on Sunday, January 31", self.text)
