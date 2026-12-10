@@ -4665,7 +4665,7 @@ def build_inkvent():
     <li>Diamine's own UK shop listed it on Oct 26, 2026, and lists it at £{E(d["diamine_calendar_gbp_ex_vat"])} ex VAT, excluded from discounts (read {diamine_read}). <a href="{E(d["diamine_calendar_url"])}" rel="noopener" target="_blank">Diamine's listing</a>.</li>
   </ul>
   {cal_table}
-  <p class="muted small">Prices are what each shop's product data listed on the date shown. They can change, and Cult Pens is a UK shop that lists in pounds, so check the shop for tax, shipping and your total.</p>
+  <p class="muted small">Prices are what each shop's product data listed on the date shown. They can change, so check the shop for tax, shipping and your total.</p>
 </section>
 <section class="card" id="teal">
   <h2>Teal Edition 50 ml bottles</h2>
