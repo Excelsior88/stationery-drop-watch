@@ -5439,12 +5439,12 @@ SHOP_ALSO = {
         "url": "https://www.amazon.com/dp/B0HQ5TLDK3",
     },
 }
-# Free companion printables on The Print Drop for our printed journals (owner, Dec 10, 2026).
+# Free companion printables on The Print Drop for our printed journals (owner approved this exact text Dec 10, 2026, 6:52 PM ET).
 # The tip-in page is live at theprintdrop.com/tip-ins/dump-first-sort-later (read Dec 10, 2026).
 SHOP_COMPANION = {
     "B0HV12KYY5": {
         "link_text": "Free companion printables",
-        "after": " made to fit this journal are available on The Print Drop.",
+        "after": " made to fit this journal are available on The Print Drop, our free tool for making custom planner pages.",
         "url": "https://theprintdrop.com/tip-ins/dump-first-sort-later",
     },
 }

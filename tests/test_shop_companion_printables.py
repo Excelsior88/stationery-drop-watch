@@ -6,7 +6,8 @@ import scripts.build_site as site
 
 URL = "https://theprintdrop.com/tip-ins/dump-first-sort-later"
 LINE = (f'<p class="muted small shop-companion"><a href="{URL}" rel="noopener" target="_blank">'
-        'Free companion printables</a> made to fit this journal are available on The Print Drop.</p>')
+        'Free companion printables</a> made to fit this journal are available on The Print Drop, '
+        'our free tool for making custom planner pages.</p>')
 
 
 def shop_cards():
