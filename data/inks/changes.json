@@ -383,5 +383,16 @@
   "from": "sold_out",
   "to": "in_stock",
   "ink_id": "sailor-advent-2026"
+ },
+ {
+  "at": "2026-12-10T01:56:38+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Rouge Hématite",
+  "url": "https://www.atlasstationers.com/products/herbin-1670-ink-rouge-hematite-50ml-bottled-ink",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "herbin-1670-anniversary"
  }
 ]
