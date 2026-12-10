@@ -416,5 +416,16 @@
   "from": "sold_out",
   "to": "in_stock",
   "ink_id": "diamine-inkvent-2026"
+ },
+ {
+  "at": "2026-12-10T19:24:48+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Diamine Inkvent Calendar 2026 (Burgundy Edition)",
+  "url": "https://goldspot.com/products/diamine-inkvent-calendar-2026-25-ink-gift-set-burgundy-edition",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-2026"
  }
 ]
