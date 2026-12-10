@@ -4022,7 +4022,7 @@ def build_japanese_edition():
     fname = JP_SLUG + "/"
     headline = "Using a Japanese-edition Hobonichi if you don't read Japanese"
     title = "Japanese-edition Hobonichi if you don't read Japanese"
-    desc = ("Hobonichi's April-start Original, Cousin and Weeks come only in Japanese. "
+    desc = ("Thinking about an April-start Hobonichi? The Original, Cousin and Weeks come only in Japanese. "
             "What matches the English edition, what doesn't, and how non-readers cope.")
     HB = "https://www.1101.com/store/techo/en/"
     u_faq = HB + "faq/articles/4889929315230.html"
@@ -4047,9 +4047,12 @@ def build_japanese_edition():
     def a(u, t):
         return f'<a href="{u}" rel="noopener" target="_blank">{E(t)}</a>'
 
+    BOTH = '<span class="badge preorder">Both January- and April-start</span>'
+    APR = '<span class="badge coming_soon">April-start only</span>'
+
     faq = [
         ("Do I need to read Japanese to use one?",
-         "Hobonichi doesn't say. Its specs show the daily quotes, holiday labels, old lunar calendar and many back pages are in Japanese. "
+         "Hobonichi doesn't say. Its specs for the January-start Japanese books show the daily quotes, holiday labels, old lunar calendar and many back pages are in Japanese. "
          "Many users who don't read Japanese say they use these books without trouble. That's their opinion, not Hobonichi's."),
         ("What will the Spring 2027 books cost?",
          "Hobonichi hasn't published Spring 2027 prices. For reference, its January-start 2027 Japanese Original is ¥2,860 and the Cousin is ¥4,620, both including tax. Spring prices could differ."),
@@ -4092,7 +4095,8 @@ def build_japanese_edition():
 {crumbs(("guides/", "Guides"), (fname, "Japanese-edition Hobonichi"))}
 {eyebrow("Guide", "Hobonichi Techo", guide_updated(build_japanese_edition))}
 <h1>{E(headline)}</h1>
-<p class="lede">If you want a Hobonichi that starts in April, the Original (A6), Cousin (A5) and Weeks come only as Japanese editions. You can still use one. A few parts of the book will be in Japanese, and this guide shows which parts, what people do about them, and when and where to buy.</p>
+<p class="lede">Thinking about an April-start Hobonichi? The April-start Original (A6), Cousin (A5) and Weeks come only as Japanese editions. You can still use one. A few parts of the book will be in Japanese, and this guide shows which parts, what people do about them, and when and where to buy.</p>
+<p class="muted small">How to read this page: {APR} marks what applies only to the Spring (April-start) books, such as the launch, the formats and the EU notice. {BOTH} marks what applies to the Japanese edition whichever month it starts, such as the Japanese-language parts and the tips. Hobonichi's Spring 2027 pages aren't out, so the specs come from its January-start Japanese pages.</p>
 {signup()}
 
 <section class="card" id="not-published">
@@ -4102,17 +4106,17 @@ def build_japanese_edition():
 
 <h2>The short answer</h2>
 <ul>
-  <li><strong>April-start comes only in Japanese.</strong> There is no English April-start Original, Cousin or Weeks.</li>
-  <li><strong>The basics match the English edition.</strong> On the January-start books, the Japanese and English editions have the same size, page count, paper and grid, and the Original and Cousin have the same price.</li>
-  <li><strong>The words differ.</strong> Daily quotes, holiday labels, the old lunar calendar and many back pages are in Japanese.</li>
-  <li><strong>Launch:</strong> February 1, 2027 at 11:00 AM Japan time, which is 9:00 PM Eastern on January 31.</li>
+  <li>{APR} <strong>April-start comes only in Japanese.</strong> There is no English April-start Original, Cousin or Weeks.</li>
+  <li>{APR} <strong>Launch:</strong> February 1, 2027 at 11:00 AM Japan time, which is 9:00 PM Eastern on January 31.</li>
+  <li>{BOTH} <strong>The basics match the English edition.</strong> On the January-start books, the Japanese and English editions have the same size, page count, paper and grid, and the Original and Cousin have the same price.</li>
+  <li>{BOTH} <strong>The words differ.</strong> Daily quotes, holiday labels, the old lunar calendar and many back pages are in Japanese.</li>
 </ul>
 
 <h2>Which formats come in April-start</h2>
-<p>Only the Japanese Original (A6), Cousin (A5) and Weeks come in April-start {a(u_faq, "[Hobonichi]")}. Our <a href="{JAN_APR_SLUG}/">January-start vs April-start guide</a> lists every book that doesn't.</p>
+<p>{APR} Only the Japanese Original (A6), Cousin (A5) and Weeks come in April-start {a(u_faq, "[Hobonichi]")}. Our <a href="{JAN_APR_SLUG}/">January-start vs April-start guide</a> lists every book that doesn't.</p>
 
 <h2>What's the same and what's different</h2>
-<p class="muted small">These are Hobonichi's specs for the <strong>2027 January-start</strong> Japanese and English books. Spring 2027 specs aren't published yet. Hobonichi says specifications may vary slightly.</p>
+<p class="muted small">{BOTH} These are Hobonichi's specs for the <strong>2027 January-start</strong> Japanese and English books. Spring 2027 specs aren't published yet. Hobonichi says specifications may vary slightly.</p>
 <h3>Original (A6)</h3>
 <p class="muted small">Sources: {a(u_ob_jp, "Japanese book page")}, {a(u_ob_en, "English book page")}, {a(u_orig, "type guide")}.</p>
 <div class="table-wrap"><table class="stock">
@@ -4149,7 +4153,7 @@ def build_japanese_edition():
 </ul>
 
 <h2>What's easy and what's hard if you don't read Japanese</h2>
-<p>Hobonichi's pages say what's in Japanese: the daily quotes, the seasonal start-of-month pages, holiday labels, the old lunar calendar and rokuyo, and the Japanese back-of-book pages. Hobonichi doesn't say how the weekday and month labels are written. Here's what users say, and it's opinion, not Hobonichi's word.</p>
+<p>{BOTH} Hobonichi's pages say what's in Japanese: the daily quotes, the seasonal start-of-month pages, holiday labels, the old lunar calendar and rokuyo, and the Japanese back-of-book pages. Hobonichi doesn't say how the weekday and month labels are written. Here's what users say, and it's opinion, not Hobonichi's word.</p>
 <aside class="card" id="our-experience">
 <p><strong>Our experience:</strong> the person who built Drop Watch and his partner both use a Cousin Avec, which comes only in Japanese {a(u_cavec, "[Hobonichi]")}, and they love it. Note that Avec is a January-start book. Hobonichi doesn't make an April-start Avec {a(u_faq, "[Hobonichi]")}.</p>
 </aside>
@@ -4168,7 +4172,7 @@ def build_japanese_edition():
 <p>Reports differ on which labels are in English, and they differ by book. Check the Spring 2027 product pages when Hobonichi posts them.</p>
 
 <h2>Tips from people who use them</h2>
-<p class="muted small">None of these tips come from Hobonichi. Each is what users say, with a link to where they said it.</p>
+<p class="muted small">{BOTH} None of these tips come from Hobonichi. Each is what users say, with a link to where they said it.</p>
 <ul>
   <li><strong>Learn the seven weekday characters.</strong> A Reddit user posted this list: 月 Monday, 火 Tuesday, 水 Wednesday, 木 Thursday, 金 Friday, 土 Saturday, 日 Sunday {a(r_acc, "[Reddit]")}.</li>
   <li><strong>Write English weekday letters under the characters.</strong> One user wrote "M T W R F Sa Su" under the Japanese character in an A6, a month or two at a time {a(r_use, "[Reddit]")}.</li>
@@ -4180,13 +4184,17 @@ def build_japanese_edition():
 </ul>
 
 <h2>When and where to buy</h2>
+<h3>April-start only</h3>
 <ul>
   <li><strong>Launch:</strong> February 1, 2027 at 11:00 AM Japan time on the Hobonichi Store (<strong>9:00 PM Eastern on Sunday, January 31</strong>) {a(u_shop, "[Hobonichi]")}.</li>
   <li><strong>Other shops:</strong> Hobonichi says sales at other stores begin at each store's opening hours {a(u_sale, "[Hobonichi]")}. We haven't found any shop listing Spring 2027 books yet, so we have no shop links for them.</li>
+  <li><strong>The EU limit:</strong> Hobonichi says Spring 2027 paper products, including techo books, can't be shipped to the EU region, which its notice says includes Northern Ireland {a(u_eu, "[Hobonichi]")}.</li>
+</ul>
+<h3>Good for both January- and April-start orders</h3>
+<ul>
   <li><strong>Shipping from the Hobonichi Store:</strong> international orders go by FedEx, to places FedEx serves. The shipping fee shows on the final confirmation screen before you pay. Most items ship within 1 to 3 business days of the order, and right after a new release it can take up to 10 business days {a(u_shop, "[Hobonichi]")}.</li>
   <li><strong>Customs duties and import taxes:</strong> depending on your country, they're paid at checkout, paid to the carrier on delivery, or you pick one at checkout. The checkout page shows which applies {a(u_shop, "[Hobonichi]")}.</li>
   <li><strong>Prices:</strong> Hobonichi's product pages list yen. For orders shipping outside Japan, the store shows prices in your local currency {a(u_shop, "[Hobonichi]")}.</li>
-  <li><strong>The EU limit:</strong> Hobonichi says Spring 2027 paper products, including techo books, can't be shipped to the EU region, which its notice says includes Northern Ireland {a(u_eu, "[Hobonichi]")}.</li>
 </ul>
 <p>Our <a href="{WTB_SLUG}/">where-to-buy guide</a> covers the 2027 January-start books and the <a href="{HOBO_TRACKER}">Hobonichi restock tracker</a> shows live stock. For dates, see the <a href="hobonichi-2027/">2027 launch and restock calendar</a>.</p>
 
