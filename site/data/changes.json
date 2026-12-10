@@ -5524,5 +5524,32 @@
   "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-natal-design-lucky-swallow",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-10T23:21:50+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Leuchtturm1917 · Bullet Journal Edition 2",
+  "url": "https://www.dromgooles.com/products/leuchtturm1917-bullet-journal-a5-hardcover-dotted-notebook-black",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-10T23:21:35+00:00",
+  "store_id": "colorswatch",
+  "store": "ColorSwatch",
+  "label": "Weeks · V&A: Welcome to the V&A",
+  "url": "https://mycolorswatch.com/products/hobonichi-techo-2027-weeks-v-a-series-welcome-to-the-v-and-a",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-10T23:22:32+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks Mega · Colors: Midnight Blue",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-mega-eng-colours-midnight-blue-4580812710091",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
