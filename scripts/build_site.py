@@ -4151,7 +4151,7 @@ def build_japanese_edition():
 <h2>What's easy and what's hard if you don't read Japanese</h2>
 <p>Hobonichi's pages say what's in Japanese: the daily quotes, the seasonal start-of-month pages, holiday labels, the old lunar calendar and rokuyo, and the Japanese back-of-book pages. Hobonichi doesn't say how the weekday and month labels are written. Here's what users say, and it's opinion, not Hobonichi's word.</p>
 <aside class="card" id="our-experience">
-<p><strong>Our experience:</strong> the person who built Drop Watch and his partner both use a Japanese-edition Cousin Avec, which comes only in Japanese {a(u_cavec, "[Hobonichi]")}, and they love it. Note that Avec is a January-start book. Hobonichi doesn't make an April-start Avec {a(u_faq, "[Hobonichi]")}.</p>
+<p><strong>Our experience:</strong> the person who built Drop Watch and his partner both use a Cousin Avec, which comes only in Japanese {a(u_cavec, "[Hobonichi]")}, and they love it. Note that Avec is a January-start book. Hobonichi doesn't make an April-start Avec {a(u_faq, "[Hobonichi]")}.</p>
 </aside>
 <h3>What users say is easy</h3>
 <ul>
