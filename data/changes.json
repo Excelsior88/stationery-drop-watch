@@ -5578,5 +5578,14 @@
   "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-moomin-at-the-table-english-january-start",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-10T22:20:51+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "Weeks · Natal Design: Lucky Swallow",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-natal-design-lucky-swallow",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
