@@ -5272,5 +5272,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorspred/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-10T04:15:50+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Colors: Pink Sapphire",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-colours-pink-sapphire-4580812709712",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
