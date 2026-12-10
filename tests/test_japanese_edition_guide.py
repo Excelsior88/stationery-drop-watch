@@ -28,7 +28,7 @@ class JapaneseEditionGuideTests(unittest.TestCase):
 
     def test_launch_time_and_eu_limit(self):
         self.assertIn("February 1, 2027 at 11:00 AM Japan time", self.text)
-        self.assertIn("9:00 PM Eastern on Sunday, January 31, 2027", self.text)
+        self.assertIn("9:00 PM Eastern on Sunday, January 31", self.text)
         self.assertIn("can't be shipped to the EU region", self.text)
         self.assertIn("https://help.1101.com/hc/en-us/articles/5845229409054", self.doc)
 

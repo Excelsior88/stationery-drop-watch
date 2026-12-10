@@ -4028,11 +4028,9 @@ def build_japanese_edition():
     u_faq = HB + "faq/articles/4889929315230.html"
     u_sun = HB + "faq/articles/4889951953566.html"
     u_sale = HB + "faq/articles/4889935445534.html"
-    u_help = "https://help.1101.com/hc/en-us/articles/4889951964190-Are-the-Jan-start-and-April-start-techo-lineup-the-same"
     u_eu = "https://help.1101.com/hc/en-us/articles/5845229409054"
     u_shop = HB + "2027/pc/shopping_guide/"
     u_orig = HB + "2027/all_about/original"
-    u_weeks_tg = HB + "2027/all_about/weeks"
     u_ob_jp = HB + "2027/pc/detail_cover/ob27_jan"
     u_ob_en = HB + "2027/pc/detail_cover/ob27_jan_en"
     u_cb_jp = HB + "2027/pc/detail_cover/cb27_jan"
@@ -4049,15 +4047,9 @@ def build_japanese_edition():
         return f'<a href="{u}" rel="noopener" target="_blank">{E(t)}</a>'
 
     faq = [
-        ("Is there an English April-start Hobonichi?",
-         "No. Hobonichi's help page lists no April-start edition of the English Original, English Cousin or English Weeks. "
-         "The April-start Original (A6), Cousin (A5) and Weeks come only in Japanese."),
         ("Do I need to read Japanese to use one?",
          "Hobonichi doesn't say. Its specs show the daily quotes, holiday labels, old lunar calendar and many back pages are in Japanese. "
          "Many users who don't read Japanese say they use these books without trouble. That's their opinion, not Hobonichi's."),
-        ("When does the April-start Hobonichi go on sale?",
-         "Hobonichi's 2027 shopping guide says February 1, 2027 at 11:00 AM Japan time on the Hobonichi Store. "
-         "That is 9:00 PM Eastern on January 31, 2027. Other shops start when they open."),
         ("What will the Spring 2027 books cost?",
          "Hobonichi hasn't published Spring 2027 prices. For reference, its January-start 2027 Japanese Original is ¥2,860 and the Cousin is ¥4,620, both including tax. Spring prices could differ."),
         ("Can I buy the Spring 2027 books in the EU?",
@@ -4071,13 +4063,11 @@ def build_japanese_edition():
 
     official = [
         (u_faq, "Is there a Hobonichi Techo that begins in April?", "help page, updated Aug 28, 2026"),
-        (u_help, "Are the Jan-start and April-start techo lineup the same?", "help center"),
         (u_sun, "What are the types of techo that begin starting Sunday?", "help page, updated Aug 20, 2025"),
         (u_sale, "When will the April-start edition go on sale?", "help page"),
         (u_shop, "Hobonichi Techo 2027 shopping guide", "release dates, shipping, customs duties"),
         (u_eu, "Notice for Customers Shipping to the EU: Regarding the Purchase of Paper Products", "December 1, 2026"),
         (u_orig, "Original type guide, 2027", "daily quotes, holidays, month-opening pages"),
-        (u_weeks_tg, "Weeks type guide, 2027", "lists a Japanese-edition April-start Weeks"),
         (u_ob_jp, "Japanese Original book page, 2027 January-start", "specifications"),
         (u_ob_en, "English Original book page, 2027 January-start", "specifications"),
         (u_cb_jp, "Japanese Cousin book page, 2027 January-start", "specifications"),
@@ -4117,19 +4107,7 @@ def build_japanese_edition():
 </ul>
 
 <h2>Which formats come in April-start</h2>
-<p>Hobonichi's help page says the <strong>Original (A6), Cousin (A5) and Weeks</strong> all have April-start editions <strong>in Japanese</strong> {a(u_faq, "[Hobonichi]")}. Hobonichi's 2027 Weeks guide lists a Japanese-edition April-start Weeks {a(u_weeks_tg, "[Hobonichi]")}.</p>
-<p>Hobonichi's help page lists <strong>no April-start edition</strong> of these {a(u_faq, "[Hobonichi]")}:</p>
-<ul>
-  <li>English editions of the Original, Cousin and Weeks</li>
-  <li>the Planner</li>
-  <li>Avec (Original or Cousin)</li>
-  <li>Weeks Mega (English or Japanese)</li>
-  <li>HON (Japanese or English, A6 or A5)</li>
-  <li>Day-Free (A6 or A5)</li>
-  <li>the 5-Year Techo and Large 5-Year Techo</li>
-  <li>the One Piece Original and the Moomin Weeks Japanese special edition</li>
-</ul>
-<p>Hobonichi says many January-start products come back in April-start, some are Spring-only, and the lineup can change depending on fabric availability {a(u_help, "[Hobonichi]")}. For more on choosing between the two, see our <a href="{JAN_APR_SLUG}/">January-start vs April-start guide</a>.</p>
+<p>Only the Japanese Original (A6), Cousin (A5) and Weeks come in April-start {a(u_faq, "[Hobonichi]")}. Our <a href="{JAN_APR_SLUG}/">January-start vs April-start guide</a> lists every book that doesn't.</p>
 
 <h2>What's the same and what's different</h2>
 <p class="muted small">These are Hobonichi's specs for the <strong>2027 January-start</strong> Japanese and English books. Spring 2027 specs aren't published yet. Hobonichi says specifications may vary slightly.</p>
@@ -4198,12 +4176,12 @@ def build_japanese_edition():
 
 <h2>When and where to buy</h2>
 <ul>
-  <li><strong>Launch time:</strong> Hobonichi's 2027 shopping guide lists the April-start edition on sale February 1, 2027 at 11 AM Japan time {a(u_shop, "[Hobonichi]")}. Its help page says 11 AM JST on the Hobonichi Store {a(u_faq, "[Hobonichi]")}. That is <strong>9:00 PM Eastern on Sunday, January 31, 2027</strong>.</li>
+  <li><strong>Launch:</strong> February 1, 2027 at 11:00 AM Japan time on the Hobonichi Store (<strong>9:00 PM Eastern on Sunday, January 31</strong>) {a(u_shop, "[Hobonichi]")}.</li>
   <li><strong>Other shops:</strong> Hobonichi says sales at other stores begin at each store's opening hours {a(u_sale, "[Hobonichi]")}. We haven't found any shop listing Spring 2027 books yet, so we have no shop links for them.</li>
   <li><strong>Shipping from the Hobonichi Store:</strong> international orders go by FedEx, to places FedEx serves. The shipping fee shows on the final confirmation screen before you pay. Most items ship within 1 to 3 business days of the order, and right after a new release it can take up to 10 business days {a(u_shop, "[Hobonichi]")}.</li>
   <li><strong>Customs duties and import taxes:</strong> depending on your country, they're paid at checkout, paid to the carrier on delivery, or you pick one at checkout. The checkout page shows which applies {a(u_shop, "[Hobonichi]")}.</li>
   <li><strong>Prices:</strong> Hobonichi's product pages list yen. For orders shipping outside Japan, the store shows prices in your local currency {a(u_shop, "[Hobonichi]")}.</li>
-  <li><strong>The EU limit:</strong> Hobonichi says paper products in the Spring 2027 lineup, including techo books, can't be shipped to the EU region, and won't be sold through Amazon or at retail stores in the EU {a(u_eu, "[Hobonichi]")}. The notice's EU region includes Northern Ireland. It doesn't mention Great Britain or other countries outside the EU.</li>
+  <li><strong>The EU limit:</strong> Hobonichi says Spring 2027 paper products, including techo books, can't be shipped to the EU region, which its notice says includes Northern Ireland {a(u_eu, "[Hobonichi]")}.</li>
 </ul>
 <p>Our <a href="{WTB_SLUG}/">where-to-buy guide</a> covers the 2027 January-start books and the <a href="{HOBO_TRACKER}">Hobonichi restock tracker</a> shows live stock. For dates, see the <a href="hobonichi-2027/">2027 launch and restock calendar</a>.</p>
 
