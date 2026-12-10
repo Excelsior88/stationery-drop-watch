@@ -11,7 +11,6 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_site as site  # noqa: E402
 
 SLUGS = [h.strip("/") for h, _ in site.GUIDES]
-DEFER_OG = {"hobonichi-january-start-vs-april-start"}  # TEMP until PR #206 merges
 
 PAGES = {s: (ROOT / "site" / s / "index.html").read_text() for s in SLUGS}
 
@@ -38,8 +37,7 @@ class GuidesSeoSweepTests(unittest.TestCase):
                 url = f"https://stationerydropwatch.com/{s}/"
                 self.assertIn(f'<link rel="canonical" href="{url}">', doc)
                 self.assertNotIn('name="robots"', doc)  # indexable
-                if s not in DEFER_OG:
-                    self.assertIn('<meta property="og:type" content="article">', doc)
+                self.assertIn('<meta property="og:type" content="article">', doc)
                 self.assertIn(f'<meta property="og:url" content="{url}">', doc)
                 self.assertIn('name="twitter:card" content="summary_large_image"', doc)
                 title = html.unescape(re.search(r"<title>(.*?)</title>", doc).group(1))
