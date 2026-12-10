@@ -5263,5 +5263,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorspred/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-10T03:47:44+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Poppy Red (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorspred/",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
