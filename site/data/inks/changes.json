@@ -427,5 +427,16 @@
   "from": "sold_out",
   "to": "in_stock",
   "ink_id": "diamine-inkvent-2026"
+ },
+ {
+  "at": "2026-12-10T19:52:30+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Blush",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-standard-bottled-ink-in-blush-50-ml",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
