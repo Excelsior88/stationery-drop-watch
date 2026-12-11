@@ -6325,5 +6325,32 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorssglass/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-11T19:47:43+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Slash (Navy) (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_slashnv/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-11T19:54:10+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Smooth: Café au Lait",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-smooth-cafe-au-lait",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-11T19:53:41+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Moonlit Garden · A5 white dot grid",
+  "url": "https://www.archerandolive.com/products/moonlit-garden-books?variant=48885089796251",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
