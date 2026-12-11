@@ -5632,5 +5632,23 @@
   "url": "https://www.thejournalshop.com/products/hobonichi-2027-weeks-mega-colors-canaria-yellow",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-11T01:48:09+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · Colors: Pink Sapphire",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-colors-pink-sapphire-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-11T01:49:15+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "Weeks Mega · Colors: Canaria Yellow",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-mega-2027-colors-canaria-yellow",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
