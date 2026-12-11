@@ -1768,9 +1768,11 @@
     },
     {
      "store_id": "goldspot",
-     "url": "https://goldspot.com/products/j-herbin-emerald-of-chivor-anniversary-ink-50-ml-bottle",
-     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Emerald of Chivor - 50 mL",
-     "color": "Emerald of Chivor"
+     "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-emerald-of-chivor?variant=51552731463819",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Emerald of Chivor",
+     "color": "Emerald of Chivor",
+     "variant_id": 51552731463819,
+     "variant_title": "50ml"
     },
     {
      "store_id": "goulet",
@@ -1935,9 +1937,11 @@
     },
     {
      "store_id": "goldspot",
-     "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-emerald-of-chivor-15-ml",
-     "source_title": "J. Herbin 1670 Anniversary Bottled Ink in Emerald of Chivor - 15 mL",
-     "color": "Emerald of Chivor"
+     "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-emerald-of-chivor?variant=51552731431051",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Emerald of Chivor",
+     "color": "Emerald of Chivor",
+     "variant_id": 51552731431051,
+     "variant_title": "15ml"
     },
     {
      "store_id": "goldspot",
