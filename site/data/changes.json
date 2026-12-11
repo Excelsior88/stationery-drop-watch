@@ -6127,5 +6127,23 @@
   "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-mother-mr-saturn-pattern",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-11T14:17:43+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Colors: Blue Parasol",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_colorsbparasol/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-11T14:17:43+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Yoshie Watanabe: Petit Bloom (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_watanabe/",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
