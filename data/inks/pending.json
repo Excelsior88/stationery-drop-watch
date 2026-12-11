@@ -1269,7 +1269,7 @@
  },
  {
   "id": "find-goldspot-jacques-herbin-1670-anniversary-bottled-ink-in-emerald-of-chivor",
-  "status": "pending",
+  "status": "approved",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-emerald-of-chivor",
@@ -1277,6 +1277,7 @@
   "found_at": "2026-12-11T04:30:10+00:00",
   "upcoming": null,
   "published_at": "2026-12-10T17:29:43-05:00",
-  "baseline": false
+  "baseline": false,
+  "approved_into": "herbin-1670-anniversary"
  }
 ]
