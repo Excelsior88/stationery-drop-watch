@@ -5650,5 +5650,113 @@
   "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-mega-2027-colors-canaria-yellow",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-11T02:17:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · V&A: Leicester (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_valeicester/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-11T02:17:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Paper Series: Frosty Jade (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_paperfjade/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-11T02:17:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Akiko Miyakoshi: An Airport at Night",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_miyakoshi/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-11T02:17:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · V&A Series: Strawberry Thief",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_vastrawberry/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-11T02:17:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · PUPPET SUNSUN: Wa!",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_sunsun/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-11T02:17:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-11T02:17:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Colors: Blue Parasol",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_colorsbparasol/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-11T02:17:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A5 cover · V&A Series: Blackthorn",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cc27_vablackthorn/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-11T02:17:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A5 cover · Akiko Miyakoshi: An Airport at Night",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cc27_miyakoshi/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-11T02:17:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A5 cover · PUPPET SUNSUN: S",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cc27_sunsun/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-11T02:17:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Candy Dream (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-11T02:17:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A5 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kitagishi/",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
