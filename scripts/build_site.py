@@ -4723,6 +4723,14 @@ def _inkvent_shop_order(rows):
         by.setdefault(r["store_id"], []).append(r)
     return sorted(by, key=lambda sid: (min(order[r["status"]] for r in by[sid]), rank.get(sid, 99))), by
 
+def _inkvent_could_not_check(n):
+    """Every listing came back unknown. Say the check failed; never that the shops were out of stock.
+    Same idea as the design pages (a failed check is not a sold-out guess). Dec 11, 2026: a runner IP
+    was HTTP 403'd, every Inkvent listing was unknown, and "none of the N shops had it" failed the build."""
+    if n == 1:
+        return "we couldn't check the shop this run, so availability is unknown"
+    return f"we couldn't check any of the {n} shops this run, so availability is unknown"
+
 def build_inkvent():
     fname = INKVENT_SLUG + "/"
     d = INKVENT_DATA
@@ -4736,6 +4744,9 @@ def build_inkvent():
     teal_buy = [teal_by[x][0]["store"] for x in teal_order if any(r["status"] in BUYABLE for r in teal_by[x])]
     teal_soon = [teal_by[x][0]["store"] for x in teal_order if all(r["status"] == "coming_soon" for r in teal_by[x])]
     n_cal, n_teal = len(cal_by), len(teal_by)
+    # Shops we actually read this run. status "unknown" is "Couldn't check", not a stock answer.
+    cal_checked = [sid for sid in cal_order if any(r["status"] != "unknown" for r in cal_by[sid])]
+    teal_all_unknown = bool(teal) and all(r["status"] == "unknown" for r in teal)
     n_teal_buy = sum(r["status"] in BUYABLE for r in teal)
     # Shop table for the calendar: live status.
     cal_rows = "".join(
@@ -4765,21 +4776,40 @@ def build_inkvent():
                  f" {E(names_and(teal_soon))} list all 25 as not yet on sale." if teal_soon else "")
     quick = []
     if cal_by:
-        if cal_buy:
+        if not cal_checked:
+            quick.append(f'<li><a href="#calendar">2026 Burgundy Edition calendar</a>: {_inkvent_could_not_check(n_cal)}.</li>')
+        elif cal_buy:
             quick.append(f'<li><a href="#calendar">2026 Burgundy Edition calendar</a>: in stock or on preorder at <strong>{len(cal_buy)} of {n_cal}</strong> shops we check ({E(names_and(cal_buy))}).</li>')
+        elif len(cal_checked) != n_cal:
+            quick.append(f'<li><a href="#calendar">2026 Burgundy Edition calendar</a>: none of the {len(cal_checked)} shops we could check had it in stock or on preorder.</li>')
         else:
             quick.append(f'<li><a href="#calendar">2026 Burgundy Edition calendar</a>: not in stock or on preorder at any of the {n_cal} shops we check right now.</li>')
     if teal_by:
-        quick.append(f'<li><a href="#teal">Teal Edition 50 ml bottles</a> (last year\'s colors): at least one in stock at <strong>{len(teal_buy)} of {n_teal}</strong> shops ({n_teal_buy} of {len(teal)} listings).{soon_line}</li>')
+        if teal_all_unknown:
+            quick.append(f'<li><a href="#teal">Teal Edition 50 ml bottles</a> (last year\'s colors): {_inkvent_could_not_check(n_teal)}.</li>')
+        else:
+            quick.append(f'<li><a href="#teal">Teal Edition 50 ml bottles</a> (last year\'s colors): at least one in stock at <strong>{len(teal_buy)} of {n_teal}</strong> shops ({n_teal_buy} of {len(teal)} listings).{soon_line}</li>')
     quick.append('<li>They are different inks. The 2026 calendar holds 25 colors Diamine says are all new to its range. The Teal bottles are the 25 colors from the 2025 calendar, sold one at a time <a href="#src-diamine">[1]</a> <a href="#src-teal">[3]</a>.</li>')
     care_href = "#care"
     teal_cal_line = ("Diamine's own listing for the 2025 Teal calendar showed sold out when we read it on " + fmt_et(d["diamine_read_at"]).split(",")[0] + ".") if not d["diamine_teal_calendar_available"] else ""
     pbuy_cal = cal_by.get("cultpens") and cal_by["cultpens"][0]["status"] == "preorder"
-    tip_split = (f" Right now the calendar is sold out at {sum(cal_by[x][0]['status'] == 'sold_out' for x in cal_by)} of {n_cal} shops and available at {len(cal_buy)}." if cal_by else "")
+    # Omit "sold out at 0 of N and available at 0" when no calendar shop could be checked.
+    tip_split = ""
+    if cal_checked:
+        sold_n = sum(cal_by[x][0]["status"] == "sold_out" for x in cal_by)
+        tip_split = f" Right now the calendar is sold out at {sold_n} of {n_cal} shops and available at {len(cal_buy)}."
+    if cal_by and not cal_checked:
+        cal_answer = _inkvent_could_not_check(n_cal) + "."
+    elif cal_buy:
+        cal_answer = f"{len(cal_buy)} of the {n_cal} shops we check had it in stock or on preorder: {names_and(cal_buy)}."
+    elif cal_by and len(cal_checked) != n_cal:
+        cal_answer = f"none of the {len(cal_checked)} shops we could check had it in stock or on preorder."
+    else:
+        cal_answer = f"none of the {n_cal} shops we check had it in stock or on preorder."
     faq = [
         ("Where can I buy the Diamine Inkvent 2026 calendar?",
          f"At the shops on Diamine's retailer list, or at Diamine's own UK shop. At our last check ({fmt_et(INK_STOCK['run_finished'])}), "
-         + (f"{len(cal_buy)} of the {n_cal} shops we check had it in stock or on preorder: {names_and(cal_buy)}." if cal_buy else f"none of the {n_cal} shops we check had it in stock or on preorder.")
+         + cal_answer
          + " The table above lists each shop."),
         ("What is in the Diamine Inkvent 2026 calendar?",
          "Diamine's page says 24 bottles of 12 ml ink, one 30 ml bottle, a swatch card set and a collectable pin. All 25 colors are new to Diamine's range, in standard, sheen, extreme sheen, scented, shimmer, shimmer and sheen, shimmer and scent, chameleon, pigment, pigment shimmer and pigment chameleon types."),
