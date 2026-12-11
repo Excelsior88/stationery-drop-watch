@@ -6298,5 +6298,23 @@
   "url": "https://www.atlasstationers.com/products/hobonichi-techo-weeks-white-line-black-1",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-11T18:47:43+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Sea Glass (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorssglass/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-11T18:48:59+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "A6 cover · Yumi Kitagishi: White Cat House",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-book-cover-yumi-kitagishi-white-cats-table-decorations-a6",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
