@@ -6352,5 +6352,32 @@
   "url": "https://www.archerandolive.com/products/moonlit-garden-books?variant=48885089796251",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-11T21:47:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Slash (Navy) (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_slashnv/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-11T21:51:17+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "HON A5 · Bow & Tie: Sheep Sheep Sheep",
+  "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-hon-a5-english-hardcover-planner-book-bow-tie-sheep-sheep-sheep",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-11T21:53:14+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Lotus Flower · A5 dot grid",
+  "url": "https://www.archerandolive.com/products/lotus-flower-a5-dot-grid-notebook?variant=50028393889947",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
