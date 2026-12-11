@@ -6325,5 +6325,23 @@
   "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-white-line-black-order-starts-aug-31st-10pm-et",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-11T16:47:50+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Sea Glass (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorssglass/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-11T16:47:50+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · beautiful people: Nothing to Hide (Green)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_bpeople/",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
