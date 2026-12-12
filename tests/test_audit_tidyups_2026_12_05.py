@@ -10,7 +10,7 @@ SITE = ROOT / "site"
 class AuditTidyups(unittest.TestCase):
     def test_cutoff_guide_explains_the_shop_total(self):
         html = (SITE / "last-day-to-order-for-christmas-delivery-2026" / "index.html").read_text(encoding="utf-8")
-        self.assertRegex(html, r"<li>This guide covers all (\d+) shops we list\. We stock-check 28 of them, and the rest are listed as links, so \d+ posted plus \d+ not yet adds up to \1\.</li>")
+        self.assertRegex(html, r"<li>This guide covers all (\d+) shops we list\. We stock-check 29 of them, and the rest are listed as links, so \d+ posted plus \d+ not yet adds up to \1\.</li>")
 
     def test_lamy_reviewed_date_follows_lamy_json(self):
         verified = json.loads((ROOT / "lamy.json").read_text())["verified"]
