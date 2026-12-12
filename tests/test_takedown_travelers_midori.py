@@ -76,7 +76,7 @@ class AlertTests(unittest.TestCase):
             self.assertNotIn(p.get("section"), site.TAKEDOWN_SECTIONS)
         for c in site.changes:
             self.assertNotIn(c.get("section"), site.TAKEDOWN_SECTIONS)
-        self.assertEqual(site.LIVE, ["dotgrid"])
+        self.assertEqual(site.LIVE, ["dotgrid", "everyday"])  # Everyday notebooks since Dec 12, 2026
         self.assertNotIn("travelers", site.SECTIONS)
         self.assertNotIn("midori", site.SECTIONS)
 

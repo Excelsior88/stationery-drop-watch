@@ -192,10 +192,23 @@ SECTIONS = {  # non-Hobonichi sections in nav/footer order; each has one page (t
     "dotgrid": dict(slug="dot-grid-journal-restock-tracker", nav="Dot grid journals", name="dot grid journals",
                     foot="Dot grid journaling", link="Dot grid journals", count="dot grid journals",
                     one="dot grid journal", amazon=None),
+    # Everyday notebooks (Dec 12, 2026, owner t3011u/t3018u): ruled, squared and blank notebooks, and later other everyday
+    # staples from partner shops. Dot grid stays on the dot grid page; this page never says "miscellaneous".
+    "everyday": dict(slug="everyday-notebooks", nav="Everyday notebooks", name="everyday notebooks",
+                     foot="Everyday notebooks", link="Everyday notebooks", count="everyday notebooks",
+                     one="everyday notebook", amazon=None),
 }
+EVERYDAY_SLUG = SECTIONS["everyday"]["slug"]
 
 def g_sec(g):
     return g.get("section", "hobonichi")
+
+def everyday_see_also(tag="p"):
+    """Cross-link from dot grid pages to Everyday notebooks, only once that page has listings."""
+    if "everyday" not in LIVE:
+        return ""
+    link = f'Looking for ruled, squared or blank? See <a href="{EVERYDAY_SLUG}/">Everyday notebooks</a>.'
+    return f'<p class="small">{link}</p>' if tag == "p" else link
 
 def hub_trail(g):
     """Breadcrumb steps above a tracker group. Hobonichi groups sit under the Hobonichi tracker hub;
@@ -785,6 +798,8 @@ SIGNUP_LABELS = {
     "hobonichi": "Get an email when Hobonichi items restock",
     "dotgrid": "Get an email when dot grid journals restock",
     "inks": "Get an email when limited-edition inks restock",
+    # No Kit tag for everyday notebooks yet: the page keeps the one-list label with every tracker ticked.
+    "everyday": ONE_LIST_LABEL,
 }
 
 def signup_for(subject=None, back=None, section=None, placement="top", compact=False):
@@ -1502,6 +1517,7 @@ def build_hobo_tracker():
 HUB_TRACKERS = {  # one line per tracker card on the hub homepage
     "hobonichi": ("Hobonichi Techo 2027", "Original A6, Cousin A5, the English Planner A6, HON, Weeks, Weeks Mega and covers, at the official store and independent shops."),
     "dotgrid": ("Dot grid journals", ""),  # short homepage blurb is filled in below; official-store detail stays on the hub
+    "everyday": ("Everyday notebooks", "Ruled, squared and blank Leuchtturm1917 Medium (A5) hardcovers, color by color, at the official store and independent shops."),
 }
 HUB_FAQ = ("How often do you check the shops?", "What do you track?",
            'What do "Not yet on sale" and "Couldn\'t check" mean?',
@@ -1523,6 +1539,12 @@ def hub_art(kind):
         body = (f'<rect x="51" y="6" width="58" height="52" rx="3" fill="#f4ecdc" stroke="{ink}" stroke-width="2"/>'
                 f'<path d="M51 14 h58" stroke="{accent}" stroke-width="6"/>'
                 f'<path d="M75 6 v11 l5-3 5 3 V6" fill="{sage}"/>{dots}')
+    elif kind == "everyday":
+        # A ruled notebook on the same center (80, 32): sage band, terracotta margin line, ink rules.
+        rules = "".join(f'<path d="M58 {y} h44" stroke="{ink}" stroke-width="1.4" stroke-linecap="round"/>' for y in range(24, 54, 6))
+        body = (f'<rect x="51" y="6" width="58" height="52" rx="3" fill="{paper}" stroke="{ink}" stroke-width="2"/>'
+                f'<path d="M51 14 h58" stroke="{sage}" stroke-width="6"/>'
+                f'<path d="M64 18 v36" stroke="{accent}" stroke-width="1.6"/>{rules}')
     elif kind == "inks":
         # An ink bottle on the same center (80, 32): terracotta cap, sage ink line.
         body = (f'<rect x="72" y="6" width="16" height="10" rx="2" fill="{accent}" stroke="{ink}" stroke-width="2"/>'
@@ -1640,7 +1662,7 @@ def build_index():
   <h1>Never miss a stationery restock.</h1>
   <p class="hero-shops">We check {N_STORES} shops for you</p>
   <p class="suggest">Know the moment your planner, journal or ink is back.</p>
-  <p class="lede">We check official stores and independent shops for sold-out Hobonichi planners, dot grid journals and limited-edition inks, and tell you when they come back.</p>
+  <p class="lede">We check official stores and independent shops for sold-out Hobonichi planners, dot grid journals, everyday notebooks and limited-edition inks, and tell you when they come back.</p>
   {signup(kicker=None)}
   {find_bar()}
   {trust_strip(prods + (INK_ROWS if INK_LIVE else []))}
@@ -1673,7 +1695,7 @@ def build_index():
                "description": f"Restock checks {CHECK_FREQ} for Hobonichi Techo 2027 planners and covers across the official store and independent shops, and, in separate sections, {non_hobonichi_phrase()}.",
                "publisher": organization()}
     return page("index.html", "Hobonichi, dot grid and ink restock tracker",
-                f"Live stock at {N_STORES} shops: Hobonichi Techo 2027, flagship dot grid journals and limited-edition inks, plus free restock emails for all three trackers.",
+                f"Live stock at {N_STORES} shops: Hobonichi Techo 2027, dot grid journals, everyday notebooks and limited-edition inks, plus free restock emails.",
                 body, ld=(site_ld, faq_ld))
 
 def build_hobonichi():
@@ -2395,6 +2417,7 @@ GROUPS = [
          title=f"Dot grid journal restock tracker: {dotgrid_checked_brand_names()}",
          desc=dotgrid_meta_desc(),
          og_image=OG_DOTGRID, og_alt=OG_DOTGRID_ALT,
+         after_lede=lambda: everyday_see_also(),
          intro="Popular dot grid journals and limited editions sell out, and every brand only posts its own restocks. "
                f"We track a focused set of flagship dot grid notebooks from {dotgrid_checked_brand_names()}, size by size and color by color, plus Archer and Olive's dot grid refills. {dotgrid_where_checked()} "
                + (dotgrid_link_only_clause() + " " if dotgrid_link_only_clause() else "") +
@@ -2417,6 +2440,26 @@ GROUPS = [
                "This page tracks Archer and Olive's dot grid notebooks and dot grid refills on the Archer and Olive store, size by size and color by color.",
          after_lede=lambda: f'<p class="small">Looking for Leuchtturm1917, Scribbles That Matter or Notebook Therapy too? '
                             f'See the <a href="{DOTGRID_SLUG}/">dot grid journal restock tracker</a>, which covers all four brands.</p>'),
+    # Everyday notebooks: ruled, squared and blank pages. One card per ruling (the canonical), colors and shops inside.
+    dict(slug=EVERYDAY_SLUG, short="Everyday notebooks", product="Everyday notebook", section="everyday",
+         h1="Everyday notebooks restock tracker", seo_title="Everyday notebooks restock tracker: ruled, squared, blank",
+         search_hint="Ruled, squared, Lilac…",
+         match=lambda p: section_of(p) == "everyday",
+         eyebrow="Everyday notebooks", unit="listings",
+         open_hint="Open a row to go straight to that exact ruling and color on the shop's site",
+         guide_q="Does each ruling and color sell out on its own?",
+         guide="Yes. Each ruling and cover color is its own listing or variant at the shop, and it sells out on its own. "
+               "We check the exact variant named in each row, so \"In stock\" means that ruling and color. "
+               f'Dot grid pages are on the <a href="{DOTGRID_SLUG}/">dot grid journal restock tracker</a>.',
+         title="Everyday notebooks restock tracker: ruled, squared, blank",
+         desc="Are ruled, squared and blank Leuchtturm1917 Medium (A5) hardcover notebooks in stock? Live status by color at {nshops}, checked about every 30 minutes.",
+         og_image=OG_DOTGRID, og_alt=OG_DOTGRID_ALT,
+         intro="Everyday notebooks are the ones you keep reaching for: ruled, squared and blank pages for notes, lists and sketches. "
+               "Popular cover colors still sell out, one color and one ruling at a time. "
+               "We track the Leuchtturm1917 Medium (A5) hardcover with ruled, squared and blank pages, color by color, "
+               "at Leuchtturm1917's own US store and independent shops. Dot grid notebooks have their own page.",
+         after_lede=lambda: f'<p class="small">Looking for dot grid? See the <a href="{DOTGRID_SLUG}/">dot grid journal restock tracker</a>, '
+                            f'including the <a href="{DOTGRID_SLUG}/leuchtturm1917-hardcover-a5-dotted/">Leuchtturm1917 Hardcover Medium (A5) dotted</a>.</p>'),
 ]
 for _g in GROUPS:  # one name per page: H1 is "<product> restock tracker" unless the group sets a wider h1
     _g.setdefault("h1", _g["product"] + " restock tracker")
@@ -3333,6 +3376,8 @@ def build_design(d, oe=None):
               + (f'<li><a href="{HOBO_TRACKER}#tracker">Hobonichi tracker (every listing)</a></li>' if sec == "hobonichi" else f'<li><a href="{parent["slug"]}/#tracker">Every listing on the {E(parent["short"])} page</a></li>'))
     intro = (f'{E(design_about(d))} This page shows its stock at every shop we track, checked {CHECK_FREQ}. '
              f'For every design, see the <a href="{parent["slug"]}/">{E(parent["short"])} restock page</a>.')
+    if d["slug"].startswith("leuchtturm1917-") and everyday_see_also():
+        intro += " " + everyday_see_also(tag="")
     eyebrow_html = eyebrow(ey, nshops(shops), f"checked {CHECK_FREQ}")
     facts_html = hero_facts(ls)
     restock_card = f'<section class="card"><h2>Recent restocks</h2>{restock_html}</section>'
@@ -3429,6 +3474,7 @@ FAQ = [
 
 FAQ_TRACKS = {  # one sentence per live section for "What do you track?"
     "dotgrid": "On a separate dot grid journals page, we track a focused set of flagship dot grid notebooks from {dg}, size by size and color by color, plus Archer and Olive's dot grid refills.{dg_lo}",
+    "everyday": "On a separate everyday notebooks page, we track the Leuchtturm1917 Medium (A5) hardcover with ruled, squared and blank pages, color by color.",
 }
 
 HOBO_NOTE_Q = "Where are launch dates and how restocks usually go?"
@@ -3576,7 +3622,7 @@ def build_404():
 </section>
 </article>"""
     return page("404.html", "Page not found",
-                "This page doesn't exist. The link may be old or mistyped. The Hobonichi, dot grid journal and limited-edition ink trackers are linked here. Pick one below.", body, noindex=True)
+                "This page doesn't exist. The link may be old or mistyped. Every restock tracker is linked here. Pick one below.", body, noindex=True)
 
 # --- SEO guides (Hobonichi section) -------------------------------------------------------------
 # Editorial pages. Every stock status on them comes from data/stock.json (rebuilt about every 30 minutes by the
@@ -6105,7 +6151,7 @@ def build_llms_txt():
     books = {b["id"]: b for b in json.loads((ROOT / "content/editor_picks.json").read_text())["books"]}
     L = ["# Stationery Drop Watch", "",
          f"> Stationery Drop Watch is a free restock tracker. It checks {N_STORES} shops {CHECK_FREQ} for Hobonichi Techo 2027, dot grid "
-         "journals and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't "
+         "journals, everyday notebooks (ruled, squared and blank) and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't "
          "resell Hobonichi or any other brand's products.", "",
          "This file lists no prices on purpose. Prices and availability change, so follow a product link to see the current price.", "",
          "## Our planners, journals and printables", "",
@@ -6126,7 +6172,8 @@ def build_llms_txt():
         L.append(f"- [{c['title']} on Teachers Pay Teachers]({c['url']}): {c['blurb']}")
     L.append(f"- [All {len(TPT_PRODUCTS)} Teachers Pay Teachers resources, listed on our site]({url_for(TPT_PAGE_PATH)})")
     L += ["", "## About the site", "",
-          f"- [Home]({BASE}): restock tracker for Hobonichi Techo 2027, dot grid journals and limited-edition inks.",
+          f"- [Home]({BASE}): restock tracker for Hobonichi Techo 2027, dot grid journals, everyday notebooks and limited-edition inks.",
+          f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): ruled, squared and blank Leuchtturm1917 Medium (A5) hardcover notebooks, color by color.",
           f"- [FAQ]({url_for('faq/')}): how the tracker works.",
           f"- [About]({url_for('about/')})", f"- [Terms]({url_for('terms/')}): the tracker and its data are for personal shopping only.", ""]
     return "\n".join(L)
@@ -6906,8 +6953,14 @@ def publish_ink_data():
 _SEARCH_TRACKERS = (
     ("h", "Hobonichi", "/" + HOBO_TRACKER),
     ("d", "Dot grid", "/" + DOTGRID_SLUG + "/"),
+    ("e", "Everyday notebooks", "/" + EVERYDAY_SLUG + "/"),
     ("i", "Limited inks", "/" + INK_SLUG + "/"),
 )
+_SEARCH_SECTION_KEY = {"dotgrid": "d", "everyday": "e"}
+
+def _search_key(row):
+    """Search bucket for a row: its section's tracker, Hobonichi by default."""
+    return _SEARCH_SECTION_KEY.get(section_of(row), "h")
 _SEARCH_WORD = re.compile(r"[a-z0-9]+")
 _SEARCH_STOP = {"a", "an", "the", "and", "of", "for", "to", "in", "on", "with", "or"}
 _SEARCH_BANNED = re.compile(r"midori|designphil|travell?er'?s\s+company", re.I)
@@ -7041,27 +7094,27 @@ def search_index():
     design_by = {design_fname(d): d for d in DESIGNS}
     track = {key: (label, url) for key, label, url in _SEARCH_TRACKERS}
 
-    checked_by = {"h": {}, "d": {}, "i": {}}
-    link_by = {"h": {}, "d": {}}
+    checked_by = {"h": {}, "d": {}, "e": {}, "i": {}}
+    link_by = {"h": {}, "d": {}, "e": {}}
 
     def stash(bucket, row, link=False):
         dest = link_by if link else checked_by
         dest[bucket].setdefault(row["store_id"], []).append(row)
 
     for row in stock["products"]:
-        stash("d" if section_of(row) == "dotgrid" else "h", row)
+        stash(_search_key(row), row)
     for row in LINK_ROWS:
-        stash("d" if section_of(row) == "dotgrid" else "h", row, link=True)
+        stash(_search_key(row), row, link=True)
     for row in INK_ROWS:
         stash("i", row)
 
     shop_ids = [s["id"] for s in stores["stores"]
-                if any(s["id"] in checked_by[key] or s["id"] in link_by.get(key, {}) for key in ("h", "d", "i"))]
+                if any(s["id"] in checked_by[key] or s["id"] in link_by.get(key, {}) for key in ("h", "d", "e", "i"))]
     shop_at = {sid: i for i, sid in enumerate(shop_ids)}
     shops = []
     for sid in shop_ids:
         pages = []
-        for key in ("h", "d", "i"):
+        for key in ("h", "d", "e", "i"):
             rows = checked_by[key].get(sid, [])
             links = link_by.get(key, {}).get(sid, [])
             if not rows and not links:
@@ -7112,7 +7165,7 @@ def search_index():
             summary = _search_summary(checked)
             url = f"/{group['slug']}/#{_search_anchor(cid)}"
         else:
-            key = "d" if section_of(sample) == "dotgrid" else "h"
+            key = _search_key(sample)
             summary = _search_summary(checked)
             url = f"{track[key][1]}?product={quote(cid)}#tracker"
         if design:
@@ -7135,7 +7188,7 @@ def search_index():
         blobs.extend(sorted({(p.get("label") or "") for p in checked + links}))
         extra = _search_extra(name, blobs)
         extra = " ".join(w for w in extra.split() if w != "bullet" and not _SEARCH_BANNED.search(w))
-        item = {"id": cid, "n": name, "t": "d" if section_of(sample) == "dotgrid" else "h",
+        item = {"id": cid, "n": name, "t": _search_key(sample),
                 "s": summary, "u": url, "sh": shop_refs(checked + links)}
         if extra:
             item["q"] = extra
@@ -7160,7 +7213,7 @@ def search_index():
             items.append(item)
 
     trackers = {key: {"l": track[key][0], "u": track[key][1]} for key in
-                [key for key, _, _ in _SEARCH_TRACKERS if key != "i" or INK_LIVE]}
+                [key for key, _, _ in _SEARCH_TRACKERS if (key != "i" or INK_LIVE) and (key != "e" or "everyday" in LIVE)]}
     lamy = lamy_search_item()
     if lamy:
         # Not a tracker: "p" only gives the result its tag ("Lamy releases") and the Enter-key page.
