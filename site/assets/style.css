@@ -168,6 +168,14 @@ button:hover,.btn:hover{background:var(--accent-2);color:#fff}
 .signup-strip .strip-note{margin:6px 0 0;font-size:.8rem;color:var(--ink-2)}
 .signup-strip .strip-agree{margin:8px 0 0;font:400 .8rem/1.45 var(--sans);color:var(--ink-2);overflow-wrap:break-word}
 .signup-strip-bottom{margin:28px 0 8px}
+/* Compact bar under a tracker intro and on the Spring 2027 guides. Same form, tighter rhythm. */
+.signup-strip.signup-bar{margin:8px 0 12px;padding:10px 12px}
+.signup-strip.signup-bar .strip-kicker{margin:0 0 2px;font:500 .84rem/1.25 var(--serif);color:var(--ink-2)}
+.signup-strip.signup-bar .strip-label{font:600 1rem/1.3 var(--serif);color:var(--ink)}
+.signup-strip.signup-bar .strip-note{margin:4px 0 0;font:400 .75rem/1.4 var(--sans);color:var(--ink-2)}
+.signup-strip.signup-bar .strip-agree{margin:4px 0 0;font:400 .75rem/1.4 var(--sans)}
+.signup-strip.signup-bar .strip-trackers{margin-top:0}
+.signup-strip.signup-bar .strip-check{margin-bottom:2px;font:400 .88rem var(--sans)}
 .tip-line{font-size:1rem;line-height:1.5}
 /* Owner-approved 1rem (PR #166): keep it 1rem inside .prose/.faq too, where p is 1.125rem at 1200px+. */
 p.muted.tip-line{font-size:1rem}

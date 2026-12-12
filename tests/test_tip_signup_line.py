@@ -23,7 +23,7 @@ class TipSignupLine(unittest.TestCase):
         for p in pages:
             html = p.read_text(encoding="utf-8")
             self.assertEqual(html.count(LINE), 1, p)
-            self.assertIsNotNone(re.search(r'<section class="signup-strip" id="alerts".*?</section>\n' + re.escape(LINE), html, flags=re.S), p)
+            self.assertIsNotNone(re.search(r'<section class="signup-strip(?: signup-bar)?" id="alerts".*?</section>\n' + re.escape(LINE), html, flags=re.S), p)
             self.assertEqual(html.count(FOOT), 1, p)
 
     def test_home_and_hobonichi_tracker_have_the_line(self):
