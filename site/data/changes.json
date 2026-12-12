@@ -6694,5 +6694,23 @@
   "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-yoshie-watanabe-petit-bloom",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-12T19:47:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kubota/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-12T19:53:40+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Moonlit Garden · B5 ivory dot grid",
+  "url": "https://www.archerandolive.com/products/moonlit-garden-books?variant=48399323168923",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
