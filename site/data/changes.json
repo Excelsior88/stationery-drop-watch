@@ -6730,5 +6730,42 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-12T21:17:52+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Candy Dream (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-12T21:19:26+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Hardcover Medium (A5) · squared · Fox Red",
+  "url": "https://www.penboutique.com/products/leuchtturm-1917-hardcover-notebook-a5-squared?variant=41880949358710",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-12T21:24:08+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Hardcover Medium (A5) · dotted · Stone Blue",
+  "url": "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-dotted-notebook-stone-blue",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-12T21:24:04+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks cover · Tragen: Bitter Plaid",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-cover-tragen-bitter-plaid",
+  "from": "preorder",
+  "to": "sold_out"
  }
 ]
