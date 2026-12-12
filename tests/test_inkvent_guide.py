@@ -68,7 +68,7 @@ class InkventGuideTests(unittest.TestCase):
         html = doc()
         top = html[html.index('id="alerts"'):html.index('id="quick"')]
         boxes = re.findall(r'<input type="checkbox"[^>]*id="alerts-tag-(\w[\w-]*)"([^>]*)>', top)
-        self.assertEqual([(s, " checked" in a) for s, a in boxes], [("hobonichi", False), ("dot-grid", False), ("inks", True)])
+        self.assertEqual([(s, " checked" in a) for s, a in boxes], [("hobonichi", False), ("dot-grid", False), ("inks", True), ("everyday-notebooks", False)])
 
     def test_every_shop_is_on_diamines_own_list_and_statuses_are_live(self):
         diamine_shops = set(site.INK_CFG["brands"]["diamine"]["shops"])

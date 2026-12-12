@@ -89,7 +89,8 @@
       });
     })();
     const order = { in_stock: 0, preorder: 1, coming_soon: 2, sold_out: 3, unknown: 4, link_only: 5 };
-    rows.sort((a, b) => (order[a.st] - order[b.st]) || a.s.localeCompare(b.s));
+    // Partner shops (pr: 1, stores.json partner_priority) come first within the same status, never ahead of a better one.
+    rows.sort((a, b) => (order[a.st] - order[b.st]) || ((b.pr || 0) - (a.pr || 0)) || a.s.localeCompare(b.s));
     const $ = id => document.getElementById(id);
     const f = {};
     ["product", "type", "store", "status", "q", "size", "lang", "country"].forEach(k => {

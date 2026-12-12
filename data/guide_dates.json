@@ -4,16 +4,16 @@
   "hash": "c9cb8c99574f1da3"
  },
  "build_dotgrid_guide": {
-  "date": "2026-12-10",
-  "hash": "3ce093d15a4e77b8"
+  "date": "2026-12-12",
+  "hash": "9240e5821d9af0ea"
  },
  "build_gift_guide": {
   "date": "2026-12-10",
   "hash": "3db700d9f74e29db"
  },
  "build_hobonichi": {
-  "date": "2026-12-11",
-  "hash": "e2e9fb7968eb1890"
+  "date": "2026-12-12",
+  "hash": "bc4228b1687a3d49"
  },
  "build_inkvent": {
   "date": "2026-12-11",
@@ -36,7 +36,7 @@
   "hash": "8c70519b87f2db06"
  },
  "build_where_to_buy": {
-  "date": "2026-12-10",
-  "hash": "b9b1e9f09d524e43"
+  "date": "2026-12-12",
+  "hash": "b3c8ea869922b6a4"
  }
 }

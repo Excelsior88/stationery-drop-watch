@@ -5,7 +5,7 @@
 // Secrets (Pages environment secrets, never committed): KIT_API_KEY, TURNSTILE_SECRET.
 const KIT_API = "https://api.kit.com/v4";
 const KIT_FORM_ID = "10225471";
-const TAGS = { "26280763": "Hobonichi", "26280764": "Dot grid journals", "26280765": "Limited-edition inks" };
+const TAGS = { "26280763": "Hobonichi", "26280764": "Dot grid journals", "26280765": "Limited-edition inks", "27283429": "Everyday notebooks" };
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 const KIT_HOSTED_FORM = "https://stationery-drop-watch.kit.com/ada05fa216";
