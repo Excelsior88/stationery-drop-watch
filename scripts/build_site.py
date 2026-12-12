@@ -2674,6 +2674,60 @@ def group_signup(g, buy, placement="top"):
     The top box is the compact bar under the intro. The bottom repeat stays the full box."""
     return signup_for(section=g_sec(g), placement=placement, compact=(placement == "top"))
 
+
+def dotgrid_brand_of(cid):
+    """Maker brand id for a dot grid canonical id ("" for an unbranded design)."""
+    base = cid.split("|", 1)[0]
+    for c in stores["canonical"]:
+        if c["id"] == base:
+            return c.get("brand") or ""
+    return ""
+
+def dotgrid_brand_name(brand):
+    """Display name for a dot grid brand: the maker store's bare name, a retailer-only brand's name, or a tidy fallback."""
+    for s in DOTGRID_SHOPS:
+        if s.get("brand") == brand:
+            return bare_shop_name(s["name"])
+    if brand in RETAILER_ONLY_DOTGRID_BRANDS:
+        return RETAILER_ONLY_DOTGRID_BRANDS[brand]
+    return brand.replace("-", " ").title() if brand else "Other designs"
+
+def brand_tally(ls):
+    """'14 of 19 in stock' for one brand's checked listings, plus preorders when there are any. Link-only rows are never counted.
+    Same counting as the Hobonichi tracker's family headers: only in_stock counts as in stock."""
+    checked = [l for l in ls if l["status"] != "link_only"]
+    n = len(checked)
+    if not n:
+        return "Link only, we don't check stock" if ls else "No listings"
+    unk = sum(l["status"] == "unknown" for l in checked)
+    if unk == n:
+        return f"couldn't check these {n} listings"
+    inn = sum(l["status"] == "in_stock" for l in checked)
+    pre = sum(l["status"] == "preorder" for l in checked)
+    out = f"{inn} of {n - unk} in stock"
+    if pre:
+        out += f" · {pre} preorder"
+    if unk:
+        out += f" · {unk} couldn't be checked"
+    return out
+
+def brand_dom_id(brand):
+    return "brand-" + (re.sub(r"[^a-z0-9]+", "-", brand.lower()).strip("-") or "other")
+
+def brand_accordions_html(buckets):
+    """One Hobonichi-style family block (details.fam-block) per brand, all closed on load, plus a row of jump links.
+    buckets: [(brand id, [listings], [product section html])]. assets/app.js keeps the counts in step with the filters."""
+    pills, blocks = [], []
+    for brand, ls, secs in buckets:
+        bid, name, tally = brand_dom_id(brand), dotgrid_brand_name(brand), brand_tally(ls)
+        pills.append(f'<a class="brand-pill" href="#{bid}" data-brand-jump="{bid}"><span class="brand-pill-name">{E(name)}</span>'
+                     f'<span class="brand-pill-count" data-brand-count>{E(tally)}</span></a>')
+        blocks.append(f'<details class="fam-block brand-accordion" id="{bid}">\n'
+                      f'  <summary><span class="fam-name">{E(name)}</span><span class="fam-meta" data-brand-count>{E(tally)}</span></summary>\n'
+                      f'  <div class="fam-products">{"".join(secs)}</div>\n</details>')
+    nav = f'<nav class="brand-jump" aria-label="Browse by brand"><span class="brand-jump-label">Brands</span>{"".join(pills)}</nav>'
+    return nav + "".join(blocks)
+
 def build_group(g, oe=None):
     ls = group_listings(g)
     canon = {c["id"]: c["label"] for c in stores["canonical"]}
@@ -2697,6 +2751,8 @@ def build_group(g, oe=None):
         order.sort(key=lambda cid: min(rank[l["store_id"]] for l in sections[cid]))
     parts = []
     seen_shop = set()
+    brand_mode = g["slug"] == DOTGRID_SLUG  # the four-brand dot grid tracker: one collapsible block per brand
+    brand_secs = {}
     for cid in order:
         sl = sections[cid]
         if cid in canon:
@@ -2728,6 +2784,24 @@ def build_group(g, oe=None):
             parts.append(f"""<h2 class="shop-head" id="shop-{E(sid)}"><span><a href="{E(st['url'])}" rel="noopener" target="_blank">{E(st['name'])}</a>{region_tag(sid)}</span>{feat}
   <span class="muted small">{E(count_line(sls).capitalize())}</span></h2>""")
         meta = f"{E(count_line(sl, g.get('unit', 'listings')).capitalize())} · {checked_line(sl)}"
+        if brand_mode:
+            # Brand accordions (owner t3040u/t3041u): each product is a Hobonichi-style compare block inside its brand's family block.
+            br = dotgrid_brand_of(cid)
+            bs = brand_secs.setdefault(br, ([], []))
+            bs[0].extend(sl)
+            bs[0].extend(link_sections.get(cid, []))
+            bs[1].append(f"""<section class="compare group-sec" id="{E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')}">
+  <header class="compare-head"><h3>{E(name)}</h3><p class="compare-tally">{meta}</p></header>
+  {sold_html}
+  <div class="table-wrap"><table class="stock">
+    <thead><tr><th>Shop</th><th>Status</th></tr></thead>
+    <tbody>{status_rows(sl)}{link_status_rows(link_sections.get(cid, []))}</tbody>
+  </table></div>
+  {link_note(link_sections.get(cid, []))}
+  {merged_note}
+  <p class="muted small">{g.get('open_hint', "Open a shop's name to go straight to its listing")}{tracker}{dp_link}</p>
+</section>""")
+            continue
         parts.append(f"""<details class="card group-fold">
   <summary><{hx} class="fam-name">{E(name)}</{hx}><span class="fam-meta">{meta}</span></summary>
   <section class="group-sec" id="{E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')}">
@@ -2741,6 +2815,9 @@ def build_group(g, oe=None):
   <p class="muted small">{g.get('open_hint', "Open a shop's name to go straight to its listing")}{tracker}{dp_link}</p>
   {"" if any("region-legend" in x for x in parts) else region_legend(l["store_id"] for l in ls)}
 </section></details>""")
+    if brand_mode:
+        buckets = [(br, v[0], v[1]) for br, v in sorted(brand_secs.items(), key=lambda kv: (DOTGRID_BRAND_ORDER.index(kv[0]) if kv[0] in DOTGRID_BRAND_ORDER else len(DOTGRID_BRAND_ORDER), kv[0]))]
+        parts = [brand_accordions_html(buckets), region_legend(l["store_id"] for l in ls)]
     urls = {l["url"] for l in ls}
     rs = sorted([c for c in changes if c["url"] in urls and is_restock_event(c)],
                 key=lambda c: c["at"], reverse=True)[:10]

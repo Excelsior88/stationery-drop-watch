@@ -541,6 +541,19 @@ table.stock.compare thead th{vertical-align:top}
   .compare-shops .badge{margin-top:2px}
 }
 .tracker-groups{min-width:0}
+/* Dot grid brand accordions (owner t3040u/t3041u): the Hobonichi family block (.fam-block) with a brand per block, plus a jump-link row. */
+.brand-jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
+nav.brand-jump{justify-content:flex-start;gap:8px}
+.brand-jump-label{font:600 .8rem/1.2 var(--sans);letter-spacing:.02em;color:var(--ink-2);margin-right:2px}
+a.brand-pill{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 .85rem/1.25 var(--sans);text-decoration:none;align-content:center}
+a.brand-pill:hover,a.brand-pill:focus-visible{border-color:var(--ink);background:var(--paper-2)}
+.brand-pill-count{font-weight:500;font-size:.78rem;color:var(--ink-2)}
+a.brand-pill.is-empty{opacity:.45;pointer-events:none}
+.brand-accordion>summary::before{transition:transform .2s ease,top .2s ease}
+.brand-accordion .compare:first-child{border-top:0}
+.brand-accordion>.fam-products{padding-bottom:6px}
+.brand-accordion .compare .table-wrap{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.brand-accordion>summary::before{transition:none}}
 @media (max-width:760px){
   .trust{grid-template-columns:1fr 1fr}
   .fam-block>summary,.group-fold>summary{flex-wrap:wrap}
