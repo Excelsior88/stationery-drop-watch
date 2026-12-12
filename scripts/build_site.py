@@ -492,18 +492,15 @@ BRAND_SHORT = " · Drop Watch"
 # pages are applied here, so the guide functions themselves stay byte-for-byte and the date does not move.
 TITLE_OVERRIDES = {
     "Stationery gifts that are actually in stock: holiday gift guide 2026": "Stationery gifts in stock: holiday gift guide 2026",
-    "Hobonichi Techo 2027 launch & restock calendar": "Hobonichi 2027 restock calendar: when stock comes back",
+    "Hobonichi Techo 2027 launch & restock calendar": "Hobonichi 2027 restocks and April-start release",
     "Hobonichi Techo vs Cousin vs Weeks (2027): sizes, layouts, who each suits": "Hobonichi Techo vs Cousin vs Weeks",
     "Best dot grid journals compared: Archer and Olive vs Leuchtturm1917 vs Scribbles That Matter vs Notebook Therapy": "Best dot grid journals compared",
-    "Hobonichi Techo January-start vs April-start: which one should you buy?": "Hobonichi Techo January-start vs April-start",
+    "Hobonichi Techo January-start vs April-start: which one should you buy?": "Hobonichi 2027 restocks: January-start vs April-start",
     "Last day to order stationery for Christmas delivery, shop by shop (2026)": "Last order dates for Christmas 2026",
 }
 DESC_OVERRIDES = {
     "Dot grid journals compared: paper weight (gsm), pages, size and features for Archer and Olive, Leuchtturm1917, Scribbles That Matter and Notebook Therapy, from each maker's page, plus live stock.":
     "Dot grid journals compared by paper, pages, size and features: Archer and Olive, Leuchtturm1917, Scribbles That Matter and Notebook Therapy.",
-    # Approved sentence is 170 characters. The meta tag keeps that opening through a finished sentence.
-    "Hobonichi's April-start (Spring) techo comes in fewer versions than the January-start edition and goes on sale on February 1. Here's how the two differ and how to choose.":
-    "Hobonichi's April-start (Spring) techo comes in fewer versions than the January-start edition and goes on sale on February 1. Here's how the two differ.",
 }
 
 def seo_title(base):
@@ -790,24 +787,28 @@ SIGNUP_LABELS = {
     "inks": "Get an email when limited-edition inks restock",
 }
 
-def signup_for(subject=None, back=None, section=None, placement="top"):
+def signup_for(subject=None, back=None, section=None, placement="top", compact=False):
     """Signup box for a product, design, or tracker page. Label is brand-level, never a single item.
-    subject and back stay on the signature so older callers still work; section picks the label."""
+    subject and back stay on the signature so older callers still work; section picks the label.
+    compact is the short bar under a tracker intro. The bottom repeat stays the full box."""
     label = SIGNUP_LABELS.get(section, ONE_LIST_LABEL)
     pre = {"hobonichi": "hobonichi", "dotgrid": "dot-grid", "inks": "inks"}.get(section)
-    return signup(label=label, note=LIST_LINE, placement=placement, kicker=TAGLINE, preselect=pre)
+    return signup(label=label, note=LIST_LINE, placement=placement, kicker=TAGLINE, preselect=pre, compact=compact)
 
-def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE, preselect=None):
-    """Kit's HTML form (form 10225471): a plain POST to app.kit.com/forms/<id>/subscriptions with email_address and one
+def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE, preselect=None, compact=False):
+    """Kit's HTML form (form 10225471): a plain POST to /api/subscribe with email_address and one
     tags[] checkbox per tracker, so it works without JavaScript. Kit's form is double opt-in. The top box is always
     id="alerts", so "#alerts" links work on every page. A bottom repeat uses id="alerts-bottom" and distinct field ids so
     the markup stays valid. Every box carries the TAGLINE kicker except the home hero, whose h1 already says it.
-    preselect is a tag slug to tick by default on a tracker page; otherwise every tracker is ticked."""
+    preselect is a tag slug to tick by default on a tracker page; otherwise every tracker is ticked.
+    compact adds signup-bar (tighter padding) and does not change fields or ids."""
     d_label, d_note = SIGNUP_COPY[kind]
     label, note = label or d_label, note or d_note
     sid = "alerts" if placement == "top" else "alerts-bottom"
     eid = "email-top" if placement == "top" else "email-bottom"
     extra = " signup-strip-bottom" if placement == "bottom" else ""
+    if compact:
+        extra += " signup-bar"
     kicker_html = f'<p class="strip-kicker">{E(kicker)}</p>\n  ' if kicker else ""
     # Owner approved, card t2552s11381, 2026-12-05: one tip line directly below the top sign-up box (not the bottom repeat).
     tip = f"\n{TIP_LINE}" if placement == "top" else ""
@@ -828,6 +829,12 @@ def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE
   <p class="strip-note">{E(note)} Emails are sent via <a href="https://kit.com" target="_blank" rel="noopener">Kit</a>.</p>
   <p class="strip-agree">By signing up, you agree to our <a href="terms/">Terms</a> (personal use only, no reselling or bots) and <a href="privacy/">Privacy notice</a>.</p>
 </section>{tip}"""
+
+def spring_signup():
+    """Above-the-fold Hobonichi callout on the 2027 calendar and the January vs April guide.
+    Same Kit form, action, and tags as every other box. Hobonichi is pre-ticked."""
+    return signup(label=SIGNUP_LABELS["hobonichi"], note=LIST_LINE, kicker="Spring 2027 restock alerts",
+                  preselect="hobonichi", compact=True)
 
 def crumbs(*trail):
     """Breadcrumb for every non-home page: Home > ... > this page. trail = (href, label) pairs; the last one is this page."""
@@ -1466,8 +1473,8 @@ def build_hobo_tracker():
   {eyebrow("Hobonichi Techo 2027", f"{len({p['store_id'] for p in prods})} Hobonichi shops", f"{N_STORES} across all trackers", f"checked {CHECK_FREQ}")}
   <h1>Hobonichi 2027 restock tracker</h1>
   <p class="lede">We check the official Hobonichi store and independent shops for sold-out Hobonichi planners and covers, and tell you when they come back.</p>
+  {signup_for(section="hobonichi", compact=True)}
   {hero_facts(prods)}
-  {signup_for(section="hobonichi")}
   {also_tracked(HOBO_TRACKER)}
 </section>
 
@@ -1675,7 +1682,7 @@ def build_hobonichi():
 """ + crumbs(("guides/", "Guides"), ("hobonichi-2027/", "2027 calendar")) + eyebrow("Guide", "Hobonichi Techo 2027", guide_updated(build_hobonichi)) + """
 <h1>Hobonichi Techo 2027 launch &amp; restock calendar</h1>
 <p class="lede">Hobonichi sells its planners in two big drops a year, and popular covers can sell out within minutes. Here's how the 2027 season has gone so far and when stock usually comes back.</p>
-
+""" + spring_signup() + """
 <h2 class="sr">2027 timeline</h2>
 <ol class="timeline">
   <li><time>Aug 25, 2026</time><div><h3 class="tl">Previews go up</h3><p>Shops post the 2027 lineup as "out of stock" or "coming soon" pages. They aren't sold out; they're just not on sale yet. <a href="#s-papermouse">[Paper Mouse]</a></p></div></li>
@@ -1685,7 +1692,6 @@ def build_hobonichi():
   <li><time>Feb 1, 2027</time><div><h3 class="tl">Spring launch (April-start planners)</h3><p>The official Hobonichi Store launches April-start planners on February 1, 2027 at 11:00 AM Japan time (January 31, 2027 at 9:00 PM ET) <a href="#s-1101">[Hobonichi]</a>. Other shops start at their own opening hours. Hobonichi has not published the Spring 2027 cover and book lineup yet. Hobonichi says Spring 2027 paper products, including Techo books, cannot be shipped to the EU and won't be sold through Amazon or retailers there <a href="#s-eu">[Hobonichi]</a>.</p></div></li>
   <li><time>Aug 1, 2027</time><div><h3 class="tl">Planned launch: Hobonichi Techo 2028</h3><p>Hobonichi says it plans to move its sales date from September 1 to August 1, starting with the Hobonichi Techo 2028 lineup going on sale in 2027. It hasn't announced the 2028 lineup or the launch time yet. <a href="#s-2028-date">[Hobonichi]</a></p></div></li>
 </ol>
-""" + signup() + """
 
 <h2>Which 2027 books have an April-start</h2>
 <p>April-start is only available for the Japanese Original (A6), the Japanese Cousin (A5), and the Japanese Weeks <a href="#s-faq-april">[Hobonichi]</a> <a href="#s-hon">[Hobonichi]</a>.</p>
@@ -1746,7 +1752,7 @@ def build_hobonichi():
 """ + design_links_block() + related_block("hobonichi-2027/") + """
 </article>"""
     return page("hobonichi-2027/", "Hobonichi Techo 2027 launch & restock calendar · Stationery Drop Watch",
-                "When will Hobonichi Techo 2027 restock? Launch dates, the October wave, and when restocks usually land, with sources.",
+                "When Hobonichi Techo 2027 restocks, and when the Spring April-start books go on sale on February 1. Launch dates and how stock usually returns.",
                 body, ld=(crumbs_ld(("guides/", "Guides"), ("hobonichi-2027/", "2027 calendar")),
                           {"@context": "https://schema.org", "@type": "Article", "headline": "Hobonichi Techo 2027 launch & restock calendar",  # the visible H1
                            "datePublished": "2026-10-25", "dateModified": guide_modified(build_hobonichi), "url": url_for("hobonichi-2027/"), "image": OG_IMAGE,  # published: first commit of the page
@@ -2582,8 +2588,9 @@ def design_seo_desc(d, shops):
     return cores[-1]
 
 def group_signup(g, buy, placement="top"):
-    """Section, product and design trackers use a brand-level label, never a single item."""
-    return signup_for(section=g_sec(g), placement=placement)
+    """Section, product and design trackers use a brand-level label, never a single item.
+    The top box is the compact bar under the intro. The bottom repeat stays the full box."""
+    return signup_for(section=g_sec(g), placement=placement, compact=(placement == "top"))
 
 def build_group(g, oe=None):
     ls = group_listings(g)
@@ -2685,8 +2692,8 @@ def build_group(g, oe=None):
   <h1>{E(g['h1'])}</h1>
   <p class="lede">{E(g['intro'])}</p>
   {g["after_lede"]() if g.get("after_lede") else ""}
-  {hero_facts(ls)}
   {group_signup(g, buy)}
+  {hero_facts(ls)}
   {also_tracked(g["slug"] + "/") if ext and not g.get("parent") else ""}
 </section>
 <div class="layout solo">
@@ -3362,8 +3369,8 @@ def build_design(d, oe=None):
   <h1>{E(h1)}</h1>
   <p class="lede">{intro}</p>
   {thanks}
+  {signup_for(section=sec, compact=True)}
   {facts_html}
-  {signup_for(section=sec)}
 </section>
 <div class="layout">
   <div class="main-col">
@@ -3920,8 +3927,8 @@ def build_january_april():
     """Owner-approved January-start vs April-start guide, published 2026-11-12. Body wording is the approved article."""
     fname = JAN_APR_SLUG + "/"
     title = "Hobonichi Techo January-start vs April-start: which one should you buy?"
-    desc = ("Hobonichi's April-start (Spring) techo comes in fewer versions than the January-start edition "
-            "and goes on sale on February 1. Here's how the two differ and how to choose.")
+    desc = ("Hobonichi's April-start (Spring) techo for 2027 goes on sale February 1, in fewer versions than January-start. "
+            "Sold-out covers may restock then.")
     faq = [
         ("When does the April-start Hobonichi go on sale?",
          "February 1, 2027 at 11:00 AM Japan time on the official Hobonichi Store (9:00 PM ET on January 31). Other shops start at their own opening hours. Hobonichi has not published the Spring 2027 cover and book lineup yet."),
@@ -3950,7 +3957,7 @@ def build_january_april():
 {eyebrow("Guide", "Hobonichi Techo", guide_updated(build_january_april))}
 <h1>Hobonichi Techo January-start vs April-start</h1>
 <p class="lede">Hobonichi offers January-start planners and April-start editions called "Spring". Not every book comes in both versions. Which one suits you depends on when you want to begin planning and which book you want.</p>
-{signup()}
+{spring_signup()}
 
 <h2>Should you get a January-start or April-start Hobonichi?</h2>
 <ul>
@@ -7083,6 +7090,70 @@ def search_index():
     }
 
 
+SLASH_REDIRECT_BEGIN = "# BEGIN trailing-slash 301s (generated by scripts/build_site.py)"
+SLASH_REDIRECT_END = "# END trailing-slash 301s"
+REDIRECTS_PATH = ROOT / "cloudflare" / "_redirects"
+
+def handwritten_redirects(text):
+    """The hand-written rules, without the generated trailing-slash block."""
+    if SLASH_REDIRECT_BEGIN in text:
+        text = text.split(SLASH_REDIRECT_BEGIN, 1)[0]
+    return text.rstrip() + "\n"
+
+def parse_redirect_rules(text):
+    rules = {}
+    for line in text.splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        src, dst, code = line.split()
+        rules[src] = (dst, code)
+    return rules
+
+def trailing_slash_pairs(site_dir=None, handwritten=None):
+    """301 each real page's slashless URL to its slash URL.
+
+    Cloudflare Pages already 308s a directory index the same way (auto-trailing-slash).
+    A 301 in the same direction replaces that hop. The reverse (slash to slashless) and a
+    splat (/* /:splat/) both loop with that 308, so neither is emitted. A path that already
+    301s somewhere else stays one hop and is left out. Redirect stubs (meta refresh) are
+    those paths, so they are skipped too."""
+    site_dir = SITE if site_dir is None else site_dir
+    if handwritten is None:
+        handwritten = handwritten_redirects(REDIRECTS_PATH.read_text(encoding="utf-8"))
+    taken = set(parse_redirect_rules(handwritten))
+    pairs = []
+    for index in sorted(site_dir.rglob("index.html")):
+        if 'http-equiv="refresh"' in index.read_text(encoding="utf-8")[:800]:
+            continue
+        rel = index.parent.relative_to(site_dir).as_posix()
+        if rel in (".", ""):
+            continue
+        src = "/" + rel
+        if src in taken:
+            continue
+        pairs.append((src, src + "/"))
+    return pairs
+
+def render_redirects(handwritten, pairs):
+    lines = [
+        SLASH_REDIRECT_BEGIN,
+        "# Pages 308s a directory URL with no slash to the slash form (auto-trailing-slash).",
+        "# These 301s point the same way, so they replace that hop and do not loop.",
+        "# Do not reverse them (slash to slashless) and do not use a splat: both loop with Pages.",
+        "# A path that already 301s somewhere else stays one hop and is not listed here.",
+    ]
+    lines.extend(f"{src}  {dst}  301" for src, dst in pairs)
+    lines.append(SLASH_REDIRECT_END)
+    return handwritten.rstrip() + "\n\n" + "\n".join(lines) + "\n"
+
+def sync_trailing_slash_redirects():
+    raw = REDIRECTS_PATH.read_text(encoding="utf-8")
+    hand = handwritten_redirects(raw)
+    text = render_redirects(hand, trailing_slash_pairs(handwritten=hand))
+    if text != raw:
+        REDIRECTS_PATH.write_text(text, encoding="utf-8")
+    return text
+
 def main():
     if shop_preview() and SITE.resolve() == (ROOT / "site").resolve():
         raise SystemExit("Refusing to write a shop preview into site/. Set DROPWATCH_SITE_OUT to another directory.")
@@ -7158,6 +7229,8 @@ def main():
     for html_path in SITE.rglob("*.html"):
         guard_release(str(html_path.relative_to(SITE)), html_path.read_text())
     state = "preview" if shop_preview() else ("listed" if any(e.get("kind") == "insert" and etsy_listing_url(e) for e in SHOP_ETSY) else "gated")
+    if not shop_preview() and SITE.resolve() == (ROOT / "site").resolve():
+        sync_trailing_slash_redirects()
     print("shop release gate:", state)
     print("built", sorted(str(p.relative_to(SITE)) for p in SITE.rglob("*.html")), "+ sitemap.xml, robots.txt")
 

@@ -26,6 +26,21 @@ class KitSignup(unittest.TestCase):
         self.assertIn("Limited-edition inks", doc)
         self.assertNotIn("bullet journal", doc.lower())
 
+    def test_tracker_bar_sits_under_the_intro_and_ids_stay_unique(self):
+        doc = site.build_hobo_tracker()
+        self.assertLess(doc.index('class="lede"'), doc.index('id="alerts"'))
+        self.assertLess(doc.index('id="alerts"'), doc.index('class="stats five"'))
+        self.assertLess(doc.index('class="stats five"'), doc.index('id="tracker"'))
+        self.assertIn('class="signup-strip signup-bar"', doc)
+        self.assertIn('class="signup-strip signup-strip-bottom"', doc)
+        ids = re.findall(r'\sid="([^"]+)"', doc)
+        self.assertEqual(len(ids), len(set(ids)))
+        design = site.build_design(next(d for d in site.DESIGNS if d["slug"] == "a5-slash-navy"))[1]
+        self.assertLess(design.index('class="lede"'), design.index('id="alerts"'))
+        self.assertLess(design.index('id="alerts"'), design.index('class="stats five"'))
+        ids = re.findall(r'\sid="([^"]+)"', design)
+        self.assertEqual(len(ids), len(set(ids)))
+
     def test_tracker_page_preselects_its_own(self):
         doc = site.signup_for(section="hobonichi")
         self.assertEqual(re.findall(r'value="(\d+)" id="[^"]*"( checked)?', doc),

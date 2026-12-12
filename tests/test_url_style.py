@@ -71,9 +71,33 @@ class SlashStyleTests(unittest.TestCase):
             self.assertNotIn(target, RULES, f"chain: {src} -> {dst} -> {RULES.get(target)}")
             # the target must be a built page (or the homepage)
             self.assertTrue(target == "/" or (SITE / target.strip("/") / "index.html").exists(), (src, dst))
-        # a slash-less source never points at its own slash form (Pages adds that 308 itself)
-        for src, (dst, _c) in RULES.items():
-            self.assertNotEqual(src + "/", dst)
+            # Never strip a trailing slash. Pages 308s the slashless form to the slash form;
+            # the reverse rule loops with that 308.
+            if src.endswith("/") and src != "/":
+                self.assertNotEqual(dst.rstrip("/"), src.rstrip("/"), src)
+        # Same-direction 301s (/about -> /about/) are allowed. They replace Pages' 308 and do not loop,
+        # because the slash form is the page that returns 200 and is not itself a redirect source.
+        for src, (dst, code) in RULES.items():
+            if dst == src + "/":
+                self.assertEqual(code, "301", src)
+                page = SITE / src.strip("/") / "index.html"
+                self.assertTrue(page.is_file(), src)
+                self.assertNotIn('http-equiv="refresh"', page.read_text()[:800], src)
+
+    def test_every_real_page_301s_its_slashless_url_to_the_slash_form(self):
+        hand = site.handwritten_redirects(REDIRECTS_FILE)
+        pairs = site.trailing_slash_pairs(handwritten=hand)
+        self.assertEqual(REDIRECTS_FILE, site.render_redirects(hand, pairs))
+        self.assertGreater(len(pairs), 40)
+        for src, dst in pairs:
+            self.assertEqual(RULES[src], (dst, "301"))
+            self.assertNotIn("*", src)
+        # the examples Search Console was indexing both ways
+        for name in ("about", "privacy", "hobonichi-2027"):
+            self.assertEqual(RULES[f"/{name}"], (f"/{name}/", "301"))
+        # a path that already 301s somewhere else stays one hop (not slash, then another hop)
+        self.assertNotEqual(RULES["/faq"][0], "/faq/")
+        self.assertNotIn("/*", RULES)
 
     def test_rules_file_matches_REDIRECTS(self):
         for old, new in site.REDIRECTS.items():
@@ -115,9 +139,10 @@ class DotGridMoveTests(unittest.TestCase):
             self.assertEqual(RULES[f"/{OLD}/{d['slug']}/"], (f"/{NEW}/{d['slug']}/", "301"))
             self.assertEqual(RULES[f"/{OLD}/{d['slug']}"], (f"/{NEW}/{d['slug']}/", "301"))
             self.assertTrue((SITE / NEW / d["slug"] / "index.html").exists(), d["slug"])
-        # the old URL itself keeps a page, so no rule may redirect it
+        # the old URL itself keeps a page, so no rule may send it somewhere else.
+        # The slashless form only 301s to that same page (trailing-slash canonical).
         self.assertNotIn(f"/{OLD}/", RULES)
-        self.assertNotIn(f"/{OLD}", RULES)
+        self.assertEqual(RULES[f"/{OLD}"], (f"/{OLD}/", "301"))
         self.assertEqual(RULES["/archer-and-olive-bullet-journal/"], (f"/{OLD}/", "301"))
 
     def test_no_internal_page_links_to_old_item_urls_or_names_the_old_tracker_as_the_tracker(self):

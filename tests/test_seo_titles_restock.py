@@ -36,7 +36,7 @@ class TrackerTitleTests(unittest.TestCase):
         self.assertIn("restock", t)
         self.assertIn("2027", t)
         cal = site.build_hobonichi()
-        self.assertEqual(title(cal), "Hobonichi 2027 restock calendar: when stock comes back")
+        self.assertEqual(title(cal), "Hobonichi 2027 restocks and April-start release · Drop Watch")
 
     def test_every_group_tracker_title_says_restock_and_2027_where_it_is_a_2027_product(self):
         for g in site.GROUPS:
@@ -82,20 +82,26 @@ class DescriptionTests(unittest.TestCase):
         self.assertIn(f"{n.group(1)} shops", html.unescape(re.sub(r"<[^>]+>", " ", doc)))  # same count the page shows
 
     def test_calendar_description(self):
-        self.assertEqual(desc(site.build_hobonichi()),
-                         "When will Hobonichi Techo 2027 restock? Launch dates, the October wave, and when restocks usually land, with sources.")
+        text = desc(site.build_hobonichi())
+        self.assertEqual(text,
+                         "When Hobonichi Techo 2027 restocks, and when the Spring April-start books go on sale on February 1. Launch dates and how stock usually returns.")
+        self.assertIn("April-start", text)
+        self.assertIn("Spring", text)
 
 
 class CalendarLayoutTests(unittest.TestCase):
-    def test_restock_heading_and_signup_after_timeline(self):
+    def test_restock_heading_and_signup_above_the_timeline(self):
         doc = site.build_hobonichi()
         self.assertIn("<h2>When will Hobonichi 2027 restock?</h2>", doc)
         self.assertNotIn("Will it come back?", doc)
-        timeline_end = doc.index("</ol>", doc.index('<ol class="timeline">'))
         signup_at = doc.index('id="alerts"')
-        self.assertGreater(signup_at, timeline_end)
+        self.assertLess(signup_at, doc.index('<ol class="timeline">'))
         self.assertLess(signup_at, doc.index("Which 2027 books have an April-start"))
         self.assertEqual(doc.count('id="alerts"'), 1)
+        self.assertIn("Spring 2027 restock alerts", doc)
+        self.assertIn('class="signup-strip signup-bar"', doc)
+        ids = re.findall(r'\sid="([^"]+)"', doc)
+        self.assertEqual(len(ids), len(set(ids)))
 
 
 class LinkOnlyDesignTests(unittest.TestCase):

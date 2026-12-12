@@ -233,8 +233,8 @@ class PageFilterMarkupTests(unittest.TestCase):
     def test_every_tracker_uses_the_same_section_order(self):
         markers = [
             ("hero", r'<section class="hero'),
+            ("signup", r'class="signup-strip'),
             ("stats", r'class="stats five"'),
-            ("signup", r'class="signup-strip"'),
             ("recent", r"<h2>Recent restocks</h2>"),
             ("list", r'id="tracker"'),
             ("good", r"<h2>Good to know</h2>"),
