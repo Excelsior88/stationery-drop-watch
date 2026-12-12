@@ -757,5 +757,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-inkvent-2026"
+ },
+ {
+  "at": "2026-12-12T18:56:44+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Diamant Bleu",
+  "url": "https://www.penboutique.com/products/j-herbin-1798-anniversary-bottled-ink-diamant-bleu-15ml",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "herbin-1798-15ml"
  }
 ]

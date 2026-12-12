@@ -6649,5 +6649,50 @@
   "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-mega-planner-colors-pink-sapphire-english",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-12T18:48:05+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Original A6 book (English)",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-2027-english-original-book-a6-size-daily-jan-start-mon-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-12T18:48:44+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-akiko-miyakoshi-once-in-spring",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-12T18:48:47+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-hiroko-kubota-meteor-shower-in-the-light-blue-forest",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-12T18:51:12+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Bow & Tie: Candy Dream",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-bow-tie-candy-dream",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-12T18:51:17+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-yoshie-watanabe-petit-bloom",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
