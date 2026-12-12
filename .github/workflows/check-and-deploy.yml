@@ -9,6 +9,14 @@ on:
         description: "Send a test in-stock ping to the drop-alert webhook (no real alert)"
         type: boolean
         default: false
+  # Code, templates, config, and assets. This path rebuilds site/ from the
+  # committed data files. It does not scrape, commit, or send drop alerts.
+  # data/** alone does not match, so a data-only commit cannot start it.
+  # The stock bot also commits site/, and that git push uses the checkout
+  # GITHUB_TOKEN. GitHub does not start on: push from a GITHUB_TOKEN push.
+  # The half-hour cron is infra/checker-trigger calling workflow_dispatch,
+  # not a push. This path does not push, so it cannot loop even if a later
+  # change gave the bot a PAT: one extra rebuild, then it stops.
   push:
     branches: [main]
     paths-ignore: ["data/**"]
@@ -18,14 +26,16 @@ permissions:
   pages: write       # configure-pages reads the Pages settings before the artifact upload
   # No id-token: write. Only the removed GitHub Pages deploy step needed an OIDC token (audit Nov 29, 2026).
 
-# One checker at a time on main. Do not cancel in-progress runs: they may
-# already be committing a stock update. Waiting is not enough on its own,
-# because checkout uses the SHA from when the run was triggered. A queued run
-# therefore resets to the latest origin/main before it reads the old data, and
-# if a push is still rejected it rebuilds on the new main instead of merging
-# data/stock.json (a JSON rebase conflict used to fail the run about once a day).
+# Checker runs (schedule and workflow_dispatch) share drop-watch and are not
+# cancelled: a queued run may already be committing a stock update. Waiting is
+# not enough on its own, because checkout uses the SHA from when the run was
+# triggered. A queued checker resets to the latest origin/main before it reads
+# the old data, and if a push is still rejected it rebuilds on the new main
+# instead of merging data/stock.json (a JSON rebase conflict used to fail the
+# run about once a day).
+# Push rebuilds use drop-watch-site so a code deploy does not wait for a scrape.
 concurrency:
-  group: drop-watch
+  group: "${{ github.event_name == 'push' && 'drop-watch-site' || 'drop-watch' }}"
   cancel-in-progress: false
 
 jobs:
@@ -49,14 +59,18 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
 
+      # Live checks only. A push renders the committed data files: it does not
+      # request shops, rewrite data/stock.json or data/changes.json, or alert.
       # Same polite checker as local: robots.txt respected, 2.5 s/host, one worker per host.
       - name: Run stock checker
+        if: github.event_name != 'push'
         run: python scripts/checker.py
 
       # Limited-edition inks: same polite fetcher, separate files (data/inks/). Real status changes to in_stock
       # also go to the drop-alert webhook (new_in_stock.py, tracker=inks); first observations never do. A failed
       # ink run must not stop the stock deploy; the page then shows the last committed ink check.
       - name: Run ink checker
+        if: github.event_name != 'push'
         continue-on-error: true
         run: python scripts/ink_tracker.py check
 
@@ -65,22 +79,35 @@ jobs:
       # unknown, prints ::warning:: and sets blocked=true. Later steps then stay skipped and this
       # job still exits 0, so the last good commit stays what is live. One shop failing stays under
       # both lines (scripts/mass_block_guard.py).
+      # A push has no live check. Set blocked=false here, without running the guard, so a
+      # skipped step cannot leave the output empty and a committed file cannot hold a code deploy.
       - name: Skip publish when most checks failed
         id: massblock
-        run: python scripts/mass_block_guard.py
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "push" ]; then
+            echo "blocked=false" >> "$GITHUB_OUTPUT"
+            echo "Push rebuild: mass-block guard not run."
+            exit 0
+          fi
+          python scripts/mass_block_guard.py
 
+      # Push and a clear scrape both build. A held scrape does not.
+      # build_site.py reads data/ and writes site/ only. Its own checks fail the job.
       - name: Build site
         if: success() && steps.massblock.outputs.blocked != 'true'
         run: python scripts/build_site.py
 
       # Find this run's new in_stock changes before the commit moves HEAD.
+      # Not on a push: nothing was checked, and a count must not reach the webhook.
       - name: Collect new in-stock changes
         id: fresh
-        if: success() && steps.massblock.outputs.blocked != 'true'
+        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true'
         run: echo "count=$(python scripts/new_in_stock.py /tmp/new_in_stock.json)" >> "$GITHUB_OUTPUT"
 
       - name: Commit data changes (skip timestamp-only updates)
-        if: success() && steps.massblock.outputs.blocked != 'true'
+        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true'
         run: |
           if python scripts/status_changed.py; then
             git config user.name  "drop-watch-bot"
@@ -128,9 +155,10 @@ jobs:
           fi
 
       # Ping the drop-alert webhook only when there's a new in-stock change (or a manual test).
+      # Never on a push: a skipped "Collect" step leaves count empty, and empty is not 0.
       # URL and key live in repo secrets; never in code. A failed ping never fails the run.
       - name: Ping drop-alert webhook
-        if: success() && steps.massblock.outputs.blocked != 'true' && (steps.fresh.outputs.count != '0' || inputs.test_ping)
+        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true' && (steps.fresh.outputs.count != '0' || inputs.test_ping)
         continue-on-error: true
         env:
           DROP_WEBHOOK_URL: ${{ secrets.DROP_WEBHOOK_URL }}
@@ -155,6 +183,37 @@ jobs:
         if: success() && steps.massblock.outputs.blocked != 'true'
         continue-on-error: true
         run: python scripts/indexnow.py fingerprint
+
+      # A code push can land while this scrape runs, and that push publishes the new
+      # templates immediately. If main moved, rebuild site/ on it with this run's
+      # stock files so this artifact does not put the old templates back on top.
+      # This is the last step before the upload. git clean drops untracked pages
+      # the first build left in site/. Nothing is committed. Fingerprints are
+      # rewritten so they match the templates just built; a failure there does
+      # not fail the deploy.
+      - name: Rebuild site if main moved during the check
+        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true'
+        run: |
+          git fetch --no-tags --depth=1 origin main
+          if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+            echo "Still on the latest main."
+            exit 0
+          fi
+          echo "Rebuilding on $(git rev-parse --short origin/main) without committing."
+          results=$(mktemp -d)
+          cp data/stock.json data/changes.json "$results/"
+          cp data/robots-blocks.json "$results/" 2>/dev/null || true
+          cp data/dead-links.json "$results/" 2>/dev/null || true
+          mkdir -p "$results/inks"
+          cp data/inks/stock.json data/inks/changes.json data/inks/retired.json "$results/inks/" 2>/dev/null || true
+          git reset --hard origin/main
+          git clean -fd -- site
+          cp "$results/stock.json" "$results/changes.json" data/
+          if [ -f "$results/robots-blocks.json" ]; then cp "$results/robots-blocks.json" data/; fi
+          if [ -f "$results/dead-links.json" ]; then cp "$results/dead-links.json" data/; fi
+          if ls "$results/inks/"*.json >/dev/null 2>&1; then mkdir -p data/inks && cp "$results/inks/"*.json data/inks/; fi
+          python scripts/build_site.py
+          python scripts/indexnow.py fingerprint || echo "::warning::IndexNow fingerprint failed after the rebuild; the deploy continues."
 
       # Site artifact for "Deploy to Cloudflare Pages" (download name: github-pages).
       # GitHub Pages is not published from this workflow. The old publish step only updated

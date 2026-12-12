@@ -176,6 +176,36 @@ class WorkflowGuardTests(unittest.TestCase):
             if uses.startswith("actions/configure-pages") or uses.startswith("actions/upload-pages-artifact"):
                 self.assertIn("steps.massblock.outputs.blocked != 'true'", step["if"])
 
+    def test_push_rebuilds_from_committed_data_without_a_scrape_or_alert(self):
+        text = (ROOT / ".github/workflows/check-and-deploy.yml").read_text()
+        wf = yaml.safe_load(text)
+        self.assertIn('paths-ignore: ["data/**"]', text)
+        self.assertIn("GITHUB_TOKEN", text)
+        self.assertIn("does not start on: push", text)
+        steps = wf["jobs"]["check"]["steps"]
+
+        def named(name):
+            return next(s for s in steps if s.get("name") == name)
+
+        scrape_only = (
+            "Run stock checker",
+            "Run ink checker",
+            "Collect new in-stock changes",
+            "Commit data changes (skip timestamp-only updates)",
+            "Ping drop-alert webhook",
+            "Rebuild site if main moved during the check",
+        )
+        for name in scrape_only:
+            self.assertIn("github.event_name != 'push'", named(name)["if"], name)
+        guard_run = named("Skip publish when most checks failed")["run"]
+        self.assertLess(guard_run.index('"$EVENT_NAME" = "push"'), guard_run.index("python scripts/mass_block_guard.py"))
+        self.assertIn("blocked=false", guard_run)
+        build_if = named("Build site")["if"]
+        self.assertIn("steps.massblock.outputs.blocked != 'true'", build_if)
+        self.assertNotIn("!= 'push'", build_if)
+        self.assertNotIn("git push", named("Build site").get("run", ""))
+        self.assertNotIn("git commit", text.split("name: Build site", 1)[1].split("name: Collect new in-stock", 1)[0])
+
     def test_deploy_leaves_the_live_site_when_no_artifact_was_uploaded(self):
         text = (ROOT / ".github/workflows/cloudflare-pages.yml").read_text()
         self.assertNotIn("continue-on-error", text)

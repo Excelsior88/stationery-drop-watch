@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Fail closed unless a Cloudflare deploy is the fresh site artifact from one successful checker run.
+"""Fail closed unless a Cloudflare deploy is the site artifact from one successful run on main.
 
 The only site that may be published is the artifact uploaded by that run. Checked-in
 data/ and site/ are not a deploy source. changes.json is a history log and is not availability.
+
+A scrape (schedule or workflow_dispatch) must have checked stock during that run.
+A push rebuilds the site from the stock file already committed on main, so that check
+is older than the run and is still accepted. A check time after the run is refused
+either way.
 """
 import json, os, shutil, sys, tarfile, datetime as dt
 from pathlib import Path
@@ -27,11 +32,13 @@ def _parse_time(value, label):
     return parsed.astimezone(dt.timezone.utc)
 
 
-def preflight(event_name, conclusion, branch, run_id, head_sha, run_started_at, run_updated_at, run_created_at=""):
+def preflight(event_name, conclusion, branch, run_id, head_sha, run_started_at, run_updated_at, run_created_at="", trigger_event=""):
     """Reject every trigger that is not a successful checker run on main.
 
     The run window starts at run_started_at. created_at is used only when GitHub omits
     run_started_at, and a missing window still refuses the deploy.
+    trigger_event is the event that started that run (push, schedule, workflow_dispatch).
+    accept() uses it. preflight only checks the run itself, so the value is unused here.
     """
     if event_name != "workflow_run":
         raise DeployRefused("refusing deploy: manual dispatch has no checker artifact")
@@ -79,14 +86,34 @@ def _require_site_files(out_dir):
             raise DeployRefused(f"refusing deploy: artifact has no {name}")
 
 
-def accept(tar_path, out_dir, event_name, conclusion, branch, run_id, head_sha, run_started_at, run_updated_at, run_created_at=""):
-    """Extract one artifact and require its stock check to have happened during that run.
+def _require_stock_time(stock_started, stock_finished, run_started, run_updated, trigger_event):
+    """A scrape's stock check must fall inside that run. A push ships the committed check."""
+    window_end = run_updated + SKEW
+    if trigger_event == "push":
+        if stock_started <= window_end and stock_finished <= window_end:
+            return
+        raise DeployRefused(
+            "refusing deploy: stock run_finished "
+            f"{stock_finished.isoformat()} is after this code deploy "
+            f"{run_started.isoformat()}..{run_updated.isoformat()}")
+    window_start = run_started - SKEW
+    if window_start <= stock_started <= window_end and window_start <= stock_finished <= window_end:
+        return
+    raise DeployRefused(
+        "refusing deploy: stock run_finished "
+        f"{stock_finished.isoformat()} is outside the checker run "
+        f"{run_started.isoformat()}..{run_updated.isoformat()}")
 
-    out_dir is created only after the archive is valid. A checked-in tree already sitting
-    there is refused, not published.
+
+def accept(tar_path, out_dir, event_name, conclusion, branch, run_id, head_sha, run_started_at, run_updated_at, run_created_at="", trigger_event=""):
+    """Extract one artifact and require its stock check to match that run.
+
+    A scrape must have checked stock during the run. A push (trigger_event) may
+    carry the older committed check. out_dir is created only after the archive
+    is valid. A checked-in tree already sitting there is refused, not published.
     """
     run_started, run_updated = preflight(
-        event_name, conclusion, branch, run_id, head_sha, run_started_at, run_updated_at, run_created_at)
+        event_name, conclusion, branch, run_id, head_sha, run_started_at, run_updated_at, run_created_at, trigger_event)
     tar_path, out_dir = Path(tar_path), Path(out_dir)
     if not tar_path.is_file() or tar_path.stat().st_size == 0:
         raise DeployRefused("refusing deploy: artifact is missing")
@@ -106,13 +133,7 @@ def accept(tar_path, out_dir, event_name, conclusion, branch, run_id, head_sha, 
             raise DeployRefused("refusing deploy: artifact is corrupt") from None
         _require_site_files(staging)
         stock_started, stock_finished = _load_stock(staging / "data" / "stock.json")
-        window_start = run_started - SKEW
-        window_end = run_updated + SKEW
-        if not (window_start <= stock_started <= window_end and window_start <= stock_finished <= window_end):
-            raise DeployRefused(
-                "refusing deploy: stock run_finished "
-                f"{stock_finished.isoformat()} is outside the checker run "
-                f"{run_started.isoformat()}..{run_updated.isoformat()}")
+        _require_stock_time(stock_started, stock_finished, run_started, run_updated, trigger_event)
     except Exception:
         shutil.rmtree(staging, ignore_errors=True)
         raise
@@ -132,6 +153,7 @@ def _from_env():
         os.environ.get("DEPLOY_RUN_STARTED_AT", ""),
         os.environ.get("DEPLOY_RUN_UPDATED_AT", ""),
         os.environ.get("DEPLOY_RUN_CREATED_AT", ""),
+        os.environ.get("DEPLOY_TRIGGER", ""),
     )
 
 
