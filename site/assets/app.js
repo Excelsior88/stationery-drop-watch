@@ -267,6 +267,9 @@
     const cards = wrap.classList.contains("group-sec") ? [wrap] : [...wrap.querySelectorAll(".group-sec")];
     const heads = [...wrap.querySelectorAll(".shop-head")];
     const empty = wrap.querySelector(".card-empty");
+    const brands = [...wrap.querySelectorAll("details.brand-accordion")];
+    brands.forEach(b => { const m = b.querySelector("summary [data-brand-count]"); b.dataset.fullTally = m ? m.textContent : ""; });
+    let preFilter = null;
     const qEl = form.querySelector("[data-filter=q]");
     const storeEl = form.querySelector("[data-filter=store]");
     const statusEl = form.querySelector("[data-filter=status]");
@@ -339,6 +342,29 @@
         }
         if (any) shown++;
       }
+      // Brand accordions (dot grid tracker): open the brands that have matching rows, hide the rest, keep the counts live.
+      if (brands.length) {
+        if (active && !preFilter) preFilter = brands.map(b => b.open);
+        brands.forEach((b, i) => {
+          const rowsIn = [...b.querySelectorAll("tbody tr")];
+          const vis = rowsIn.filter(tr => !tr.hidden && tr.getAttribute("data-status") !== "link_only");
+          const matches = rowsIn.filter(tr => !tr.hidden).length;
+          const inn = vis.filter(tr => tr.getAttribute("data-status") === "in_stock").length;
+          const total = b.querySelectorAll("tbody tr").length;
+          const text = !active ? b.dataset.fullTally : (inn + " in stock \u00b7 " + matches + " matching");
+          b.querySelectorAll("[data-brand-count]").forEach(el => { el.textContent = text; });
+          const pill = document.querySelector('[data-brand-jump="' + b.id + '"]');
+          if (pill) {
+            pill.querySelectorAll("[data-brand-count]").forEach(el => { el.textContent = text; });
+            pill.classList.toggle("is-empty", active && !matches);
+            if (active && !matches) pill.setAttribute("aria-disabled", "true"); else pill.removeAttribute("aria-disabled");
+          }
+          b.hidden = active && !matches;
+          if (active) b.open = matches > 0;
+          else if (preFilter) b.open = preFilter[i];
+        });
+        if (!active) preFilter = null;
+      }
       for (const h of heads) {
         let el = h.nextElementSibling, vis = false;
         while (el && !el.classList.contains("shop-head")) {
@@ -383,9 +409,23 @@
       if (langEl) langEl.value = "";
       if (countryEl) countryEl.value = "";
       document.querySelectorAll("details.group-fold").forEach(d => { d.open = false; });
+      brands.forEach(b => { b.open = false; });
+      preFilter = null;
       skipHash = true;
       schedule(true, 0);
     });
+    // Brand jump links: open that brand's block and scroll to it smoothly (instantly with reduced motion).
+    document.querySelectorAll("a[data-brand-jump]").forEach(a => a.addEventListener("click", ev => {
+      const b = document.getElementById(a.dataset.brandJump);
+      if (!b || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+      ev.preventDefault();
+      if (b.hidden) return;
+      b.open = true;
+      const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      b.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+      history.replaceState(null, "", location.pathname + location.search + "#" + b.id);
+      const sum = b.querySelector("summary"); if (sum) sum.focus({ preventScroll: true });
+    }));
     window.addEventListener("hashchange", () => {
       if (shopHash()) { filter(); const first = wrap.querySelector("details.group-fold:not([hidden])"); if (first) first.scrollIntoView({ block: "start" }); return; }
       openGroupHash(true);

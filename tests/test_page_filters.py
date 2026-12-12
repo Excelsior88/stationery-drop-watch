@@ -119,14 +119,15 @@ class PageFilterMarkupTests(unittest.TestCase):
             for d in ds:
                 self.assertIn(f'href="/{site.design_fname(d)}"', doc, name)
             # The old jump targets stay on the groups, so a #link still has somewhere to land.
-            for cid in re.findall(r'<section class="group-sec" id="([^"]+)"', doc):
+            for cid in re.findall(r'<section class="(?:compare )?group-sec" id="([^"]+)"', doc):
                 self.assertTrue(cid, name)
             self.assertNotIn('class="shop-head"', doc, name)
             if g["slug"] == "dot-grid-journal-restock-tracker":
                 self.assertIn("Leuchtturm1917 · Hardcover Medium (A5) dotted notebook", doc)
                 self.assertIn("Leuchtturm1917 · Bullet Journal Edition 2", doc)
                 self.assertIn("Leuchtturm1917 · Medium (A5) 120G dotted notebook", doc)
-                names = re.findall(r'<h2 class="fam-name">(.*?)</h2>', doc)
+                # Dec 12, 2026: products sit inside one collapsible brand block each (brand accordions), as compare-head h3s.
+                names = re.findall(r'<header class="compare-head"><h3>(.*?)</h3>', doc)
                 brands = []
                 for n in names:
                     if n.startswith("Archer and Olive"):
