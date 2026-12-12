@@ -767,3 +767,20 @@
   if (document.readyState !== "complete") window.addEventListener("load", openPenHash, { once: true });
   window.addEventListener("hashchange", openPenHash);
 })();
+
+// Header disclosures (Trackers dropdown, mobile Menu): close on an outside click or tap, and on Escape
+// (focus goes back to the summary). Both still open and close without JavaScript.
+(function () {
+  const sel = "details.nav-dropdown, details.nav-menu";
+  document.addEventListener("pointerdown", e => {
+    document.querySelectorAll(sel + "[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; });
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    document.querySelectorAll(sel + "[open]").forEach(d => {
+      const had = d.contains(document.activeElement);
+      d.open = false;
+      if (had) { const s = d.querySelector("summary"); if (s) s.focus(); }
+    });
+  });
+})();

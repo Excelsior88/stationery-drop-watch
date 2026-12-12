@@ -114,7 +114,9 @@ class PartnerOrderTests(unittest.TestCase):
         self.assertIn('id="shop-order"', doc)
         self.assertIn("Laywine&#x27;s", doc)
         self.assertIn("don&rsquo;t charge for this", doc)
-        self.assertIn("never puts a shop above one with a better status", doc)
+        # Dec 12, 2026 (owner t3027u): reworded from "it never puts a shop above one with a better status".
+        self.assertIn("in-stock shops always appear ahead of sold-out ones", doc)
+        self.assertNotIn("never puts a shop above", doc)
         for page in ("faq", "about", "transparency"):
             low = (ROOT / f"site/{page}/index.html").read_text().lower()
             self.assertNotIn("alphabetical", low, page)
