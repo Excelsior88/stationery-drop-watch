@@ -1,6 +1,6 @@
 # Stationery Drop Watch
 
-> Stationery Drop Watch is a free restock tracker. It checks 29 shops about every 30 minutes for Hobonichi Techo 2027, dot grid journals, everyday notebooks (ruled, squared and blank) and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't resell Hobonichi or any other brand's products.
+> Stationery Drop Watch is a free restock tracker. It checks 29 shops about every 30 minutes for Hobonichi Techo 2027, dot grid journals, everyday notebooks (ruled, squared and blank), Field Notes memo books and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't resell Hobonichi or any other brand's products.
 
 This file lists no prices on purpose. Prices and availability change, so follow a product link to see the current price.
 
@@ -43,8 +43,9 @@ This file lists no prices on purpose. Prices and availability change, so follow 
 
 ## About the site
 
-- [Home](https://stationerydropwatch.com/): restock tracker for Hobonichi Techo 2027, dot grid journals, everyday notebooks and limited-edition inks.
+- [Home](https://stationerydropwatch.com/): restock tracker for Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes and limited-edition inks.
 - [Everyday notebooks](https://stationerydropwatch.com/everyday-notebooks/): ruled, squared and blank Leuchtturm1917 Medium (A5) hardcover notebooks, color by color.
+- [Field Notes](https://stationerydropwatch.com/field-notes-restock-tracker/): Field Notes Quarterly and limited editions, special series and core memo books, pack by pack.
 - [FAQ](https://stationerydropwatch.com/faq/): how the tracker works.
 - [About](https://stationerydropwatch.com/about/)
 - [Terms](https://stationerydropwatch.com/terms/): the tracker and its data are for personal shopping only.

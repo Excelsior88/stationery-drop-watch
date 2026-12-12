@@ -41,7 +41,8 @@ class BoscPaperSupplyTests(unittest.TestCase):
         self.assertIn('data-store="bosc" data-status="in_stock"', page)
 
     def test_all_29_products_are_checked_per_variant(self):
-        rows = self.shop["products"]
+        # Field Notes rows (Dec 12, 2026) are covered by test_field_notes_dec12.py; these are the dot grid and Leuchtturm rows.
+        rows = [p for p in self.shop["products"] if p.get("section") != "fieldnotes"]
         self.assertEqual(len({p["url"].split("?")[0] for p in rows}), 29)
         self.assertEqual(len(rows), 47)
         for p in rows:
