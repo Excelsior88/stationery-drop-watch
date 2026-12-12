@@ -897,3 +897,8 @@ a.brand-pill.is-empty{opacity:.45;pointer-events:none}
 nav a{white-space:nowrap}
 /* Mobile Menu panel: a hairline between the trackers and the rest of the site. */
 @media (max-width:900px){.nav-menu .nav-rest{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}}
+
+/* Hub tracker cards, five of them (Field Notes added Dec 12, 2026): three across then two across on wide screens,
+   two across with the fifth card full width on tablets, one column on phones (the 560px rule above). */
+@media (min-width:900px){.hub-grid.five{grid-template-columns:repeat(6,minmax(0,1fr))}.hub-grid.five>li{grid-column:span 2}.hub-grid.five>li:nth-child(n+4){grid-column:span 3}}
+@media (min-width:561px) and (max-width:899px){.hub-grid.five>li:last-child{grid-column:1/-1}}

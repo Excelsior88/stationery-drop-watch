@@ -197,8 +197,16 @@ SECTIONS = {  # non-Hobonichi sections in nav/footer order; each has one page (t
     "everyday": dict(slug="everyday-notebooks", nav="Everyday notebooks", name="everyday notebooks",
                      foot="Everyday notebooks", link="Everyday notebooks", count="everyday notebooks",
                      one="everyday notebook", amazon=None),
+    # Field Notes (Dec 12, 2026, owner t3038u and t3041s13725): Quarterly and limited editions, special series and the
+    # core line at the 10 shops on Field Notes' own retail locator plus Bosc Paper Supply Co. Its own page, never mixed.
+    "fieldnotes": dict(slug="field-notes-restock-tracker", nav="Field Notes", name="Field Notes memo books",
+                       foot="Field Notes", link="Field Notes", count="Field Notes memo books",
+                       one="Field Notes", amazon=None),
 }
 EVERYDAY_SLUG = SECTIONS["everyday"]["slug"]
+FIELDNOTES_SLUG = SECTIONS["fieldnotes"]["slug"]
+# Field Notes category accordions, in page order (see fold_blocks_html). Each Field Notes canonical names its "fold".
+FIELDNOTES_FOLDS = (("quarterly", "Quarterly & Limited Editions"), ("series", "Special Series"), ("core", "Core Editions"))
 
 def g_sec(g):
     return g.get("section", "hobonichi")
@@ -1545,6 +1553,7 @@ HUB_TRACKERS = {  # one line per tracker card on the hub homepage
     "hobonichi": ("Hobonichi Techo 2027", "Original A6, Cousin A5, the English Planner A6, HON, Weeks, Weeks Mega and covers, at the official store and independent shops."),
     "dotgrid": ("Dot grid journals", ""),  # short homepage blurb is filled in below; official-store detail stays on the hub
     "everyday": ("Everyday notebooks", "Ruled, squared and blank Leuchtturm1917 Medium (A5) hardcovers, color by color, at the official store and independent shops."),
+    "fieldnotes": ("Field Notes", "Quarterly and limited editions, special series and core memo books, pack by pack, at independent shops."),
 }
 HUB_FAQ = ("How often do you check the shops?", "What do you track?",
            'What do "Not yet on sale" and "Couldn\'t check" mean?',
@@ -1572,6 +1581,14 @@ def hub_art(kind):
         body = (f'<rect x="51" y="6" width="58" height="52" rx="3" fill="{paper}" stroke="{ink}" stroke-width="2"/>'
                 f'<path d="M51 14 h58" stroke="{sage}" stroke-width="6"/>'
                 f'<path d="M64 18 v36" stroke="{accent}" stroke-width="1.6"/>{rules}')
+    elif kind == "fieldnotes":
+        # A kraft memo book on the same center (80, 32): two staples on the spine, an ink title band, sage rules.
+        rules = "".join(f'<path d="M64 {y} h32" stroke="{sage}" stroke-width="1.6" stroke-linecap="round"/>' for y in (38, 44, 50))
+        body = (f'<rect x="56" y="4" width="48" height="56" rx="3" fill="#e9d6b4" stroke="{ink}" stroke-width="2"/>'
+                f'<path d="M60 14 v6 M60 44 v6" stroke="{ink}" stroke-width="2.4" stroke-linecap="round"/>'
+                f'<rect x="64" y="14" width="32" height="12" rx="1.5" fill="{ink}"/>'
+                f'<path d="M68 20 h24" stroke="{paper}" stroke-width="2" stroke-linecap="round"/>'
+                f'<path d="M100 4 v14 l-4 -3 -4 3 V4" fill="{accent}"/>{rules}')
     elif kind == "inks":
         # An ink bottle on the same center (80, 32): terracotta cap, sage ink line.
         body = (f'<rect x="72" y="6" width="16" height="10" rx="2" fill="{accent}" stroke="{ink}" stroke-width="2"/>'
@@ -1689,7 +1706,7 @@ def build_index():
   <h1>Never miss a stationery restock.</h1>
   <p class="hero-shops">We check {N_STORES} shops for you</p>
   <p class="suggest">Know the moment your planner, journal or ink is back.</p>
-  <p class="lede">We check official stores and independent shops for sold-out Hobonichi planners, dot grid journals, everyday notebooks and limited-edition inks, and tell you when they come back.</p>
+  <p class="lede">We check official stores and independent shops for sold-out Hobonichi planners, dot grid journals, everyday notebooks, Field Notes and limited-edition inks, and tell you when they come back.</p>
   {signup(kicker=None)}
   {find_bar()}
   {trust_strip(prods + (INK_ROWS if INK_LIVE else []))}
@@ -1698,7 +1715,7 @@ def build_index():
 
 <section class="hub-trackers" id="trackers" aria-labelledby="trackers-h">
   <h2 id="trackers-h">Pick a tracker</h2>
-  <ul class="hub-grid">{"".join(cards)}</ul>
+  <ul class="hub-grid{' five' if len(cards) == 5 else ''}">{"".join(cards)}</ul>
 </section>
 
 <div class="hub-cols">
@@ -1722,7 +1739,7 @@ def build_index():
                "description": f"Restock checks {CHECK_FREQ} for Hobonichi Techo 2027 planners and covers across the official store and independent shops, and, in separate sections, {non_hobonichi_phrase()}.",
                "publisher": organization()}
     return page("index.html", "Hobonichi, dot grid and ink restock tracker",
-                f"Live stock at {N_STORES} shops: Hobonichi Techo 2027, dot grid journals, everyday notebooks and limited-edition inks, plus free restock emails.",
+                f"Live stock at {N_STORES} shops: Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes and limited-edition inks, plus free restock emails.",
                 body, ld=(site_ld, faq_ld))
 
 def build_hobonichi():
@@ -2364,7 +2381,7 @@ def build_about():
 <p>Stationery Drop Watch is operated by Stationery Drop Watch LLC, a Michigan limited liability company.</p>
 </section>
 <h2>How it works</h2>
-<p>A small script visits the public product pages of {n_checked} stores {CHECK_FREQ}, at a polite pace and following each store's robots.txt. It reads whether each listing can be bought right now. On a sold-out Hobonichi Store row, a short note passes on what Hobonichi's own store data says: a restock is planned, a restock is undecided, or sales have ended. Each brand family has its own section, never mixed: the <a href="{HOBO_TRACKER}">Hobonichi tracker</a> (the official store and independent shops){"".join(f', <a href="{SECTIONS[k]["slug"]}/">{E(SECTIONS[k]["name"])}</a> ({E(shop_names(k))})' for k in LIVE)}{f', and <a href="{INK_SLUG}/">limited-edition and anniversary fountain pen inks</a> (Diamine, Sailor, Robert Oster and Jacques Herbin, only at shops on each brand\'s own dealer list)' if INK_LIVE else ''}.{f' Separately, our <a href="{LAMY_SLUG}/">Lamy release calendar</a> lists Lamy&#x27;s special and limited edition pens, when each was first listed, and the authorized shops that sell them. It is not a tracker, and we don&#x27;t check stock on those links.' if LAMY_LIVE else ''} When a sold-out Hobonichi or dot grid listing becomes available again, it shows up in <a href="index.html#restocked">Recent restocks</a>. Restocks from all four trackers (Hobonichi, dot grid journals, limited-edition inks and everyday notebooks) also go out by email to the people who picked that tracker. Ink restocks show on the inks page.</p>
+<p>A small script visits the public product pages of {n_checked} stores {CHECK_FREQ}, at a polite pace and following each store's robots.txt. It reads whether each listing can be bought right now. On a sold-out Hobonichi Store row, a short note passes on what Hobonichi's own store data says: a restock is planned, a restock is undecided, or sales have ended. Each brand family has its own section, never mixed: the <a href="{HOBO_TRACKER}">Hobonichi tracker</a> (the official store and independent shops){"".join(f', <a href="{SECTIONS[k]["slug"]}/">{E(SECTIONS[k]["name"])}</a> ({E(shop_names(k))})' for k in LIVE)}{f', and <a href="{INK_SLUG}/">limited-edition and anniversary fountain pen inks</a> (Diamine, Sailor, Robert Oster and Jacques Herbin, only at shops on each brand\'s own dealer list)' if INK_LIVE else ''}.{f' Separately, our <a href="{LAMY_SLUG}/">Lamy release calendar</a> lists Lamy&#x27;s special and limited edition pens, when each was first listed, and the authorized shops that sell them. It is not a tracker, and we don&#x27;t check stock on those links.' if LAMY_LIVE else ''} When a sold-out Hobonichi or dot grid listing becomes available again, it shows up in <a href="index.html#restocked">Recent restocks</a>. Restocks from the Hobonichi, dot grid journal, limited-edition ink and everyday notebook trackers also go out by email to the people who picked that tracker. Ink restocks show on the inks page.</p>
 <p>We only show what the stores report. If a check fails, we say so instead of guessing.</p>
 <p>Clip, the paper clip with the magnifying glass on our <a href="index.html">home page</a>, is the site's mascot.</p>
 {TIP_ABOUT}
@@ -2499,6 +2516,24 @@ GROUPS = [
                "at Leuchtturm1917's own US store and independent shops. Dot grid notebooks have their own page.",
          after_lede=lambda: f'<p class="small">Looking for dot grid? See the <a href="{DOTGRID_SLUG}/">dot grid journal restock tracker</a>, '
                             f'including the <a href="{DOTGRID_SLUG}/leuchtturm1917-hardcover-a5-dotted/">Leuchtturm1917 Hardcover Medium (A5) dotted</a>.</p>'),
+    # Field Notes (owner t3038u, t3041s13725): one card per edition or product, grouped in category accordions.
+    dict(slug=FIELDNOTES_SLUG, short="Field Notes", product="Field Notes", section="fieldnotes",
+         h1="Field Notes restock tracker", seo_title="Field Notes restock tracker: Quarterly and limited editions",
+         search_hint="Paletas, Lucky, Pitch Black…",
+         match=lambda p: section_of(p) == "fieldnotes",
+         eyebrow="Field Notes", unit="listings", folds=FIELDNOTES_FOLDS,
+         open_hint="Open a shop's name to go straight to that exact edition or pack on the shop's site",
+         guide_q="Does each pack sell out on its own?",
+         guide="Yes. Each Quarterly Edition, pack and paper style is its own listing or variant at the shop, and it sells out on its own. "
+               "A shop can get more of an edition later, so one shop can restock while the others stay sold out. "
+               "We check the exact listing or variant named in each row, so \"In stock\" means that pack.",
+         title="Field Notes restock tracker: Quarterly and limited editions",
+         desc="Are Field Notes Quarterly Editions and memo books in stock? Live status pack by pack at {nshops}, checked about every 30 minutes.",
+         intro="Field Notes Quarterly Editions are limited runs, and the newest packs sell out one shop at a time. "
+               "We track Field Notes memo books, notebooks and planners, edition by edition and pack by pack: Quarterly and limited editions, "
+               "special series like National Parks and Explore America, and the core line from Original Kraft to Pitch Black, "
+               "at independent shops in the US, Canada and the UK.",
+         after_lede=lambda: f'<p class="small">Looking for other everyday notebooks? See <a href="{EVERYDAY_SLUG}/">Everyday notebooks</a>.</p>'),
 ]
 for _g in GROUPS:  # one name per page: H1 is "<product> restock tracker" unless the group sets a wider h1
     _g.setdefault("h1", _g["product"] + " restock tracker")
@@ -2548,6 +2583,57 @@ def status_rows(ls, oe=None):
         rows.append(f"""<tr data-store="{E(l['store_id'])}" data-status="{E(l['status'])}" data-size="{E(listing_size(l))}" data-lang="{E(listing_language(l))}" data-country="{E(REGION.get(l['store_id'], ''))}"><td><a href="{E(l['url'])}" rel="noopener" target="_blank">{E(l['store'])}</a>{region_tag(l['store_id'])} <span class="sub">{E(l.get('title') or l['label'])}</span></td>
   <td><span class="badge {E(l['status'])}">{E(STATUS[l['status']])}</span>{since_html}</td></tr>""")
     return "".join(rows)
+
+# Category accordions (Field Notes, owner t3041u: "similar to the Hobonichi tracker"): a group sets folds=((key, name), ...)
+# and each canonical in stores.json names its block with "fold". Every block is a Hobonichi-style family block
+# (details.fam-block), closed on load, with its in-stock count on the header and a jump link above the blocks.
+
+def fold_blocks_html(g, order, sections, link_sections, ls):
+    """Jump links plus one closed family block per category, each product a compare table inside it.
+    Products keep the page order (stores.json canonical order). A product with no "fold" goes in a last "More" block,
+    so nothing is ever dropped. Same markup as the dot grid brand accordions (brand_accordions_html), so the same
+    assets/app.js code and CSS keep the counts in step with the filters and open a block from its jump link."""
+    canon = {c["id"]: c for c in stores["canonical"]}
+    names = dict(g["folds"])
+    keys = [k for k, _ in g["folds"]]
+    by = {}
+    for cid in order:
+        k = canon.get(cid, {}).get("fold")
+        by.setdefault(k if k in names else "more", []).append(cid)
+    hint = g.get("open_hint", "Open a shop's name to go straight to its listing")
+    pills, blocks = [], []
+    for k in keys + (["more"] if "more" in by else []):
+        cids = by.get(k)
+        if not cids:
+            continue
+        name = names.get(k, "More")
+        fls = [l for cid in cids for l in sections[cid] + link_sections.get(cid, [])]
+        tally = brand_tally(fls)
+        fid = "fold-" + k
+        secs = []
+        for cid in cids:
+            sl, lk = sections[cid], link_sections.get(cid, [])
+            label = canon[cid]["label"] if cid in canon else (cid or "Other listings")
+            head = label.split(" · ", 1)[1] if " · " in label else label
+            meta = f"{E(count_line(sl, g.get('unit', 'listings')).capitalize())} · {checked_line(sl)}"
+            secs.append(f"""<section class="compare group-sec" id="{E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')}">
+  <header class="compare-head"><h3>{E(head)}</h3><p class="compare-tally">{meta}</p></header>
+  {sold_everywhere_html(sl)}
+  <div class="table-wrap"><table class="stock">
+    <thead><tr><th>Shop</th><th>Status</th></tr></thead>
+    <tbody>{status_rows(sl)}{link_status_rows(lk)}</tbody>
+  </table></div>
+  {link_note(lk)}
+  <p class="muted small">{hint}</p>
+</section>""")
+        pills.append(f'<a class="brand-pill" href="#{fid}" data-brand-jump="{fid}"><span class="brand-pill-name">{E(name)}</span>'
+                     f'<span class="brand-pill-count" data-brand-count>{E(tally)}</span></a>')
+        blocks.append(f"""<details class="fam-block brand-accordion" id="{fid}">
+  <summary><span class="fam-name">{E(name)}</span><span class="fam-meta" data-brand-count>{E(tally)}</span></summary>
+  <div class="fam-products">{"".join(secs)}</div>
+</details>""")
+    nav = f'<nav class="brand-jump" aria-label="Browse by category"><span class="brand-jump-label">Categories</span>{"".join(pills)}</nav>'
+    return nav + "".join(blocks) + region_legend(l["store_id"] for l in ls)
 
 def list_filter(ls, hint):
     """Search, store, and status for a shop list. The table stays in the HTML, so it works with no JavaScript."""
@@ -2749,6 +2835,9 @@ def build_group(g, oe=None):
     elif per_shop:  # shops in stores.json order (Archer and Olive first)
         rank = {s["id"]: i for i, s in enumerate(stores["stores"])}
         order.sort(key=lambda cid: min(rank[l["store_id"]] for l in sections[cid]))
+    folds_html = fold_blocks_html(g, order, sections, link_sections, ls) if g.get("folds") else ""
+    if folds_html:
+        order = []  # the category blocks hold every product, so the per-product loop below adds nothing
     parts = []
     seen_shop = set()
     brand_mode = g["slug"] == DOTGRID_SLUG  # the four-brand dot grid tracker: one collapsible block per brand
@@ -2860,7 +2949,7 @@ def build_group(g, oe=None):
     <section class="card"><h2>Recent restocks</h2>{restock_html}</section>
     {print_drop_compact(print_drop_weekly_line() if g["slug"] == "hobonichi-weeks-2027" else "")}
     <div id="tracker"{' class="card-filtered"' if ext else ''}>
-    {shop_nav}{card_filter or group_toggle_html()}{design_nav}{''.join(parts)}
+    {shop_nav}{card_filter or group_toggle_html()}{design_nav}{folds_html}{''.join(parts)}
     <p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p>
     </div>
     {dg_tracker}{lines_grid_card() if g.get("slug") == "hobonichi-weeks-2027" else ""}
@@ -3591,6 +3680,7 @@ FAQ = [
 FAQ_TRACKS = {  # one sentence per live section for "What do you track?"
     "dotgrid": "On a separate dot grid journals page, we track a focused set of flagship dot grid notebooks from {dg}, size by size and color by color, plus Archer and Olive's dot grid refills.{dg_lo}",
     "everyday": "On a separate everyday notebooks page, we track the Leuchtturm1917 Medium (A5) hardcover with ruled, squared and blank pages, color by color.",
+    "fieldnotes": "On a separate Field Notes page, we track Field Notes memo books, notebooks and planners pack by pack: Quarterly and limited editions, special series and the core line.",
 }
 
 HOBO_NOTE_Q = "Where are launch dates and how restocks usually go?"
@@ -6267,7 +6357,7 @@ def build_llms_txt():
     books = {b["id"]: b for b in json.loads((ROOT / "content/editor_picks.json").read_text())["books"]}
     L = ["# Stationery Drop Watch", "",
          f"> Stationery Drop Watch is a free restock tracker. It checks {N_STORES} shops {CHECK_FREQ} for Hobonichi Techo 2027, dot grid "
-         "journals, everyday notebooks (ruled, squared and blank) and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't "
+         "journals, everyday notebooks (ruled, squared and blank), Field Notes memo books and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't "
          "resell Hobonichi or any other brand's products.", "",
          "This file lists no prices on purpose. Prices and availability change, so follow a product link to see the current price.", "",
          "## Our planners, journals and printables", "",
@@ -6288,8 +6378,9 @@ def build_llms_txt():
         L.append(f"- [{c['title']} on Teachers Pay Teachers]({c['url']}): {c['blurb']}")
     L.append(f"- [All {len(TPT_PRODUCTS)} Teachers Pay Teachers resources, listed on our site]({url_for(TPT_PAGE_PATH)})")
     L += ["", "## About the site", "",
-          f"- [Home]({BASE}): restock tracker for Hobonichi Techo 2027, dot grid journals, everyday notebooks and limited-edition inks.",
+          f"- [Home]({BASE}): restock tracker for Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes and limited-edition inks.",
           f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): ruled, squared and blank Leuchtturm1917 Medium (A5) hardcover notebooks, color by color.",
+          *([f"- [Field Notes]({url_for(FIELDNOTES_SLUG + '/')}): Field Notes Quarterly and limited editions, special series and core memo books, pack by pack."] if "fieldnotes" in LIVE else []),
           f"- [FAQ]({url_for('faq/')}): how the tracker works.",
           f"- [About]({url_for('about/')})", f"- [Terms]({url_for('terms/')}): the tracker and its data are for personal shopping only.", ""]
     return "\n".join(L)
@@ -7070,9 +7161,10 @@ _SEARCH_TRACKERS = (
     ("h", "Hobonichi", "/" + HOBO_TRACKER),
     ("d", "Dot grid", "/" + DOTGRID_SLUG + "/"),
     ("e", "Everyday notebooks", "/" + EVERYDAY_SLUG + "/"),
+    ("f", "Field Notes", "/" + FIELDNOTES_SLUG + "/"),
     ("i", "Limited inks", "/" + INK_SLUG + "/"),
 )
-_SEARCH_SECTION_KEY = {"dotgrid": "d", "everyday": "e"}
+_SEARCH_SECTION_KEY = {"dotgrid": "d", "everyday": "e", "fieldnotes": "f"}
 
 def _search_key(row):
     """Search bucket for a row: its section's tracker, Hobonichi by default."""
@@ -7210,8 +7302,8 @@ def search_index():
     design_by = {design_fname(d): d for d in DESIGNS}
     track = {key: (label, url) for key, label, url in _SEARCH_TRACKERS}
 
-    checked_by = {"h": {}, "d": {}, "e": {}, "i": {}}
-    link_by = {"h": {}, "d": {}, "e": {}}
+    checked_by = {"h": {}, "d": {}, "e": {}, "f": {}, "i": {}}
+    link_by = {"h": {}, "d": {}, "e": {}, "f": {}}
 
     def stash(bucket, row, link=False):
         dest = link_by if link else checked_by
@@ -7225,12 +7317,12 @@ def search_index():
         stash("i", row)
 
     shop_ids = [s["id"] for s in stores["stores"]
-                if any(s["id"] in checked_by[key] or s["id"] in link_by.get(key, {}) for key in ("h", "d", "e", "i"))]
+                if any(s["id"] in checked_by[key] or s["id"] in link_by.get(key, {}) for key in ("h", "d", "e", "f", "i"))]
     shop_at = {sid: i for i, sid in enumerate(shop_ids)}
     shops = []
     for sid in shop_ids:
         pages = []
-        for key in ("h", "d", "e", "i"):
+        for key in ("h", "d", "e", "f", "i"):
             rows = checked_by[key].get(sid, [])
             links = link_by.get(key, {}).get(sid, [])
             if not rows and not links:
@@ -7329,7 +7421,7 @@ def search_index():
             items.append(item)
 
     trackers = {key: {"l": track[key][0], "u": track[key][1]} for key in
-                [key for key, _, _ in _SEARCH_TRACKERS if (key != "i" or INK_LIVE) and (key != "e" or "everyday" in LIVE)]}
+                [key for key, _, _ in _SEARCH_TRACKERS if (key != "i" or INK_LIVE) and (key != "e" or "everyday" in LIVE) and (key != "f" or "fieldnotes" in LIVE)]}
     lamy = lamy_search_item()
     if lamy:
         # Not a tracker: "p" only gives the result its tag ("Lamy releases") and the Enter-key page.

@@ -32,6 +32,17 @@ def _link_only_ids():
 LINK_ONLY_STORES = _link_only_ids()
 
 
+# Held back from the drop-alert webhook until the box-side alert code knows the section (Dec 12, 2026). Field Notes has no
+# Kit tag yet, and alerts/sdwalerts/facts.py would file an unknown section under Hobonichi, so a Field Notes restock would
+# go to the Hobonichi list. The tracker page and the site's Recent restocks still show these restocks. Remove the
+# section from this tuple once facts.py, send_email.py and a Kit tag handle "fieldnotes".
+ALERT_HOLD_SECTIONS = ("fieldnotes",)
+
+
+def held(change):
+    return change.get("section") in ALERT_HOLD_SECTIONS
+
+
 def taken_down(change):
     return (change.get("section") in TAKEDOWN_SECTIONS or change.get("store_id") in TAKEDOWN_STORES
             or change.get("store_id") in LINK_ONLY_STORES)
@@ -40,7 +51,7 @@ def taken_down(change):
 def fresh_in_stock(old, new):
     seen = {key(change) for change in old}
     return [change for change in new
-            if change.get("to") == "in_stock" and key(change) not in seen and not taken_down(change)]
+            if change.get("to") == "in_stock" and key(change) not in seen and not taken_down(change) and not held(change)]
 
 
 def fresh_ink_in_stock(old, new):

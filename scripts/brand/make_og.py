@@ -1,5 +1,5 @@
 """Social share cards (1200x630) for Open Graph / Twitter:
-site/assets/brand/og-image.png (site-wide default: all four trackers, with Clip) and og-dotgrid.png (dot grid journals).
+site/assets/brand/og-image.png (site-wide default: all five trackers, with Clip) and og-dotgrid.png (dot grid journals).
 The default card says how many shops we check (the owner asked for "We check N shops for you", Nov 22, 2026).
 N comes from build_site.N_STORES at the time you run this, so re-run it when the shop count changes;
 the build prints a warning when the card's count (og-image.json) no longer matches.
@@ -53,7 +53,7 @@ except Exception: pass
 FREQ = "checked about every 30 minutes"
 
 def default_card(out, shops):
-    """Site-wide card: wordmark, tagline, shop count, the four trackers as chips, Clip on the right."""
+    """Site-wide card: wordmark, tagline, shop count, the five trackers as chips, Clip on the right."""
     img = Image.new("RGB", (W, H), CREAM)
     d = ImageDraw.Draw(img)
     for x in range(24, W, 28):
@@ -79,7 +79,7 @@ def default_card(out, shops):
     d.text((left, y), f"We check {shops} shops for you", font=sub, fill=TERRA)
     y += 62
     x = left
-    for t in ("Hobonichi Techo 2027", "Dot grid journals", "Everyday notebooks", "Limited-edition inks"):
+    for t in ("Hobonichi Techo 2027", "Dot grid journals", "Everyday notebooks", "Field Notes", "Limited-edition inks"):
         w = d.textlength(t, font=chip)
         if x > left and x + w + 32 > 780:  # wrap to a second row so the chips stay well clear of Clip
             x = left

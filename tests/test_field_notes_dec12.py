@@ -1,0 +1,107 @@
+"""Field Notes tracker (Dec 12, 2026, owner t3038u and t3041s13725). See docs/field-notes-tracker-2026-12-12.md."""
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_site as site  # noqa: E402
+import new_in_stock  # noqa: E402
+
+SHOPS = {"atlas", "jennibick", "wonder", "penboutique", "mlovewell", "hunterpaper", "papermouse", "zakkajoy",
+         "greenstar", "takenote", "bosc"}  # the 10 shops on Field Notes' retail locator, plus Bosc
+NOT_IN_V1 = {"dromgooles", "journalshop", "presentandcorrect"}
+PAGE = ROOT / "site" / "field-notes-restock-tracker" / "index.html"
+
+
+class FieldNotesCatalogTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cfg = json.loads((ROOT / "stores.json").read_text())
+        cls.canon = {c["id"]: c for c in cls.cfg["canonical"]}
+        cls.rows = [(s, p) for s in cls.cfg["stores"] for p in s["products"] if p.get("section") == "fieldnotes"]
+        cls.stock = {p["url"]: p for p in json.loads((ROOT / "data" / "stock.json").read_text())["products"]}
+
+    def test_exactly_the_approved_shops(self):
+        self.assertEqual({s["id"] for s, _ in self.rows}, SHOPS)
+        self.assertFalse({s["id"] for s, _ in self.rows} & NOT_IN_V1)
+
+    def test_rows_are_shopify_listings_on_each_shops_own_host(self):
+        for s, p in self.rows:
+            self.assertEqual(urlparse(p["url"]).netloc, urlparse(s["url"]).netloc, p["url"])
+            self.assertRegex(urlparse(p["url"]).path, r"^/products/[a-z0-9-]+$", p["url"])
+            if "?variant=" in p["url"]:
+                self.assertEqual(p["url"].split("?variant=")[1], str(p["variant_id"]))
+            else:
+                self.assertNotIn("variant_id", p)
+            c = self.canon[p["canonical"]]
+            self.assertEqual((c["brand"], c["section"]), ("field-notes", "fieldnotes"))
+            self.assertIn(c["fold"], dict(site.FIELDNOTES_FOLDS))
+            self.assertTrue(p["label"])
+            self.assertNotRegex(p["url"] + p["source_title"], r"(?i)midori|traveler|designphil|pencil|\bpens?\b")
+            self.assertIn(p["url"], self.stock)  # checked once before merge (first observation)
+
+    def test_every_canonical_has_rows_and_a_category(self):
+        used = {p["canonical"] for _, p in self.rows}
+        fn = [c["id"] for c in self.cfg["canonical"] if c.get("section") == "fieldnotes"]
+        self.assertEqual(set(fn), used)
+        self.assertEqual({self.canon[c]["fold"] for c in fn}, {"quarterly", "series", "core"})
+
+    def test_bosc_is_a_partner_and_lists_first_within_a_status(self):
+        self.assertIn("bosc", site.PRIORITY_SHOPS)
+        doc = PAGE.read_text()
+        for body in re.findall(r"<tbody>(.*?)</tbody>", doc, re.S):
+            ins = re.findall(r'<tr data-store="([^"]+)" data-status="in_stock"', body)
+            if "bosc" in ins:
+                self.assertEqual(ins[0], "bosc")
+
+
+class FieldNotesPageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = PAGE.read_text()
+
+    def test_category_accordions_start_closed_with_counts_and_jump_links(self):
+        blocks = re.findall(r'<details class="fam-block brand-accordion" id="(fold-[a-z]+)">\s*<summary><span class="fam-name">([^<]+)</span><span class="fam-meta" data-brand-count>([^<]+)</span>', self.doc)
+        self.assertEqual([(b, site.html.unescape(n)) for b, n, _ in blocks],
+                         [("fold-quarterly", "Quarterly & Limited Editions"), ("fold-series", "Special Series"), ("fold-core", "Core Editions")])
+        for _, _, tally in blocks:
+            self.assertRegex(tally, r"^\d+ of \d+ in stock")
+        self.assertEqual(re.findall(r'data-brand-jump="(fold-[^"]+)"', self.doc), [b for b, _, _ in blocks])
+        self.assertNotIn('brand-accordion" open', self.doc)
+        self.assertIn('<nav class="brand-jump" aria-label="Browse by category">', self.doc)
+        self.assertNotIn('class="card group-fold"', self.doc)  # every product sits inside its category block
+
+    def test_every_field_notes_row_is_on_the_page(self):
+        rows = [p for p in site.stock["products"] if site.section_of(p) == "fieldnotes"]
+        for p in rows:
+            self.assertIn('href="' + site.E(p["url"]) + '"', self.doc)
+        self.assertEqual(self.doc.count('<section class="compare group-sec"'), len({p["canonical"] for p in rows}))
+
+    def test_site_wide_links(self):
+        home = (ROOT / "site" / "index.html").read_text()
+        self.assertIn('<a href="/field-notes-restock-tracker/">Field Notes</a>', home)  # Trackers dropdown
+        self.assertIn('id="hub-h-fieldnotes">Field Notes</h3>', home)
+        self.assertIn("https://stationerydropwatch.com/field-notes-restock-tracker/</loc>", (ROOT / "site" / "sitemap.xml").read_text())
+        self.assertIn("(https://stationerydropwatch.com/field-notes-restock-tracker/)", (ROOT / "site" / "llms.txt").read_text())
+        self.assertIn('field-notes-restock-tracker/">Field Notes memo books</a>', (ROOT / "site" / "about" / "index.html").read_text())
+        self.assertIn("On a separate Field Notes page", home)
+        self.assertIn("/field-notes-restock-tracker  /field-notes-restock-tracker/  301", (ROOT / "cloudflare" / "_redirects").read_text())
+
+    def test_no_prices_on_the_page(self):
+        text = re.sub(r"<script.*?<\/script>", "", self.doc, flags=re.S)
+        self.assertNotRegex(text, r"[$£€]\s?\d")
+
+
+class FieldNotesAlertHoldTests(unittest.TestCase):
+    def test_field_notes_restocks_are_held_from_the_webhook(self):
+        events = [{"at": "2026-12-13T00:00:00+00:00", "store_id": "atlas", "label": "x", "to": "in_stock", "url": "u1", "section": "fieldnotes"},
+                  {"at": "2026-12-13T00:00:00+00:00", "store_id": "atlas", "label": "y", "to": "in_stock", "url": "u2", "section": "everyday"}]
+        self.assertEqual([c["url"] for c in new_in_stock.fresh_in_stock([], events)], ["u2"])
+
+
+if __name__ == "__main__":
+    unittest.main()

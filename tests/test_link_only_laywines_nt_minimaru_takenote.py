@@ -19,7 +19,8 @@ class LinkOnlyAndNewShopsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.cfg = json.loads((ROOT / "stores.json").read_text())
-        cls.stores = {s["id"]: s for s in cls.cfg["stores"]}
+        # These shops' Hobonichi rows. Their Field Notes rows (Dec 12, 2026) are covered by test_field_notes_dec12.py.
+        cls.stores = {s["id"]: dict(s, products=[p for p in s["products"] if p.get("section") != "fieldnotes"]) for s in cls.cfg["stores"]}
         cls.canon = {c["id"]: c for c in cls.cfg["canonical"]}
 
     def test_laywines_is_checked_again_after_written_permission(self):

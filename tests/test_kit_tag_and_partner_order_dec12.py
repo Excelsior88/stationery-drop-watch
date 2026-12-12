@@ -18,8 +18,11 @@ class EverydayKitTagTests(unittest.TestCase):
     def test_tag_is_in_the_site_list(self):
         self.assertIn(EVERYDAY_TAG, site.KIT_TAGS)
         self.assertEqual(site.SECTION_KIT_TAG["everyday"], "everyday-notebooks")
+        # Field Notes (Dec 12, 2026) has no Kit tag yet: its page keeps the one-list signup label until the owner adds one.
+        self.assertEqual([sec for sec in site.LIVE if sec not in site.SECTION_KIT_TAG], ["fieldnotes"])
         for sec in site.LIVE + ["hobonichi"]:
-            self.assertIn(site.SECTION_KIT_TAG[sec], {s for s, _, _ in site.KIT_TAGS}, sec)
+            if sec in site.SECTION_KIT_TAG:
+                self.assertIn(site.SECTION_KIT_TAG[sec], {s for s, _, _ in site.KIT_TAGS}, sec)
 
     def test_subscribe_function_allows_exactly_the_site_tags(self):
         js = (ROOT / "site/functions/api/subscribe.js").read_text()

@@ -786,6 +786,214 @@
    "label": "Rhodia · Goalbook softcover dot grid notebook",
    "type": "Dot grid notebook",
    "brand": "rhodia"
+  },
+  {
+   "id": "fn-daybook",
+   "label": "Field Notes · Daybook (Winter 2026)",
+   "type": "Planner",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "quarterly"
+  },
+  {
+   "id": "fn-hunters-moon",
+   "label": "Field Notes · Hunter's Moon (Fall 2026)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "quarterly"
+  },
+  {
+   "id": "fn-paletas",
+   "label": "Field Notes · Paletas (Summer 2026)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "quarterly"
+  },
+  {
+   "id": "fn-lucky",
+   "label": "Field Notes · Lucky (Spring 2026)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "quarterly"
+  },
+  {
+   "id": "fn-1943",
+   "label": "Field Notes · 1943 (Winter 2025)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "quarterly"
+  },
+  {
+   "id": "fn-fall-flowers",
+   "label": "Field Notes · Fall Flowers (Fall 2025)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "quarterly"
+  },
+  {
+   "id": "fn-is-a-river-alive",
+   "label": "Field Notes · Is a River Alive? (Summer 2025)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "quarterly"
+  },
+  {
+   "id": "fn-chicago-look",
+   "label": "Field Notes · The Chicago Look (Spring 2025)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "quarterly"
+  },
+  {
+   "id": "fn-birds-and-trees",
+   "label": "Field Notes · Birds and Trees of North America (Fall 2024)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "quarterly"
+  },
+  {
+   "id": "fn-index",
+   "label": "Field Notes · Index (Summer 2024)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "quarterly"
+  },
+  {
+   "id": "fn-flora",
+   "label": "Field Notes · Flora (Spring 2024)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "quarterly"
+  },
+  {
+   "id": "fn-heartland",
+   "label": "Field Notes · Heartland (Winter 2023)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "quarterly"
+  },
+  {
+   "id": "fn-hatch",
+   "label": "Field Notes · Hatch (Fall 2022)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "quarterly"
+  },
+  {
+   "id": "fn-national-parks",
+   "label": "Field Notes · National Parks (Series A to F)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "series"
+  },
+  {
+   "id": "fn-explore-america",
+   "label": "Field Notes · Explore America (Series A and B)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "series"
+  },
+  {
+   "id": "fn-5e-gaming",
+   "label": "Field Notes · 5E Gaming Journals",
+   "type": "Gaming journal",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "series"
+  },
+  {
+   "id": "fn-hometown",
+   "label": "Field Notes · Hometown Editions (Chicago, Portland)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "series"
+  },
+  {
+   "id": "fn-original-kraft",
+   "label": "Field Notes · Original Kraft memo books (3-pack)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "core"
+  },
+  {
+   "id": "fn-left-handed",
+   "label": "Field Notes · Original Kraft Left-Handed (3-pack)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "core"
+  },
+  {
+   "id": "fn-pitch-black-memo",
+   "label": "Field Notes · Pitch Black memo books (3-pack)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "core"
+  },
+  {
+   "id": "fn-pitch-black-note-book",
+   "label": "Field Notes · Pitch Black Note Books, 4¾ × 7½ (2-pack)",
+   "type": "Notebook",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "core"
+  },
+  {
+   "id": "fn-expedition",
+   "label": "Field Notes · Expedition (3-pack)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "core"
+  },
+  {
+   "id": "fn-heavy-duty",
+   "label": "Field Notes · Heavy Duty work books (2-pack)",
+   "type": "Memo book",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "core"
+  },
+  {
+   "id": "fn-steno",
+   "label": "Field Notes · Steno Book",
+   "type": "Notebook",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "core"
+  },
+  {
+   "id": "fn-front-page",
+   "label": "Field Notes · Front Page reporter's notebooks (2-pack)",
+   "type": "Notebook",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "core"
+  },
+  {
+   "id": "fn-56-week",
+   "label": "Field Notes · 56-Week Planner",
+   "type": "Planner",
+   "brand": "field-notes",
+   "section": "fieldnotes",
+   "fold": "core"
   }
  ],
  "stores": [
@@ -2599,6 +2807,145 @@
      "type": "Weeks",
      "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-white-line-ivory-english",
      "source_title": "Hobonichi Techo 2027 Weeks Planner | White Line: Ivory | English"
+    },
+    {
+     "canonical": "fn-left-handed",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft Left-Handed · Ruled",
+     "url": "https://www.thepapermouse.com/products/left-handed-memo-book",
+     "source_title": "Left-Handed Memo Book"
+    },
+    {
+     "canonical": "fn-explore-america",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Explore America · Series A · Northern California",
+     "url": "https://www.thepapermouse.com/products/explore-america-iconic-memo-book?variant=50806621470949",
+     "variant_id": 50806621470949,
+     "source_title": "Explore America Iconic Memo Book · Series A: Northern California"
+    },
+    {
+     "canonical": "fn-explore-america",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Explore America · Series B · Triple Crown of Hiking",
+     "url": "https://www.thepapermouse.com/products/explore-america-iconic-memo-book?variant=50806621503717",
+     "variant_id": 50806621503717,
+     "source_title": "Explore America Iconic Memo Book · Series B: Triple Crown of Hiking"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series A",
+     "url": "https://www.thepapermouse.com/products/national-parks-memo-book?variant=33834718331020",
+     "variant_id": 33834718331020,
+     "source_title": "National Parks Memo Book · Series A"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series B",
+     "url": "https://www.thepapermouse.com/products/national-parks-memo-book?variant=33834718363788",
+     "variant_id": 33834718363788,
+     "source_title": "National Parks Memo Book · Series B"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series C",
+     "url": "https://www.thepapermouse.com/products/national-parks-memo-book?variant=33834718396556",
+     "variant_id": 33834718396556,
+     "source_title": "National Parks Memo Book · Series C"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series D",
+     "url": "https://www.thepapermouse.com/products/national-parks-memo-book?variant=33834718429324",
+     "variant_id": 33834718429324,
+     "source_title": "National Parks Memo Book · Series D"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series E",
+     "url": "https://www.thepapermouse.com/products/national-parks-memo-book?variant=36457262481565",
+     "variant_id": 36457262481565,
+     "source_title": "National Parks Memo Book · Series E"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series F",
+     "url": "https://www.thepapermouse.com/products/national-parks-memo-book?variant=40138918035613",
+     "variant_id": 40138918035613,
+     "source_title": "National Parks Memo Book · Series F"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack A",
+     "url": "https://www.thepapermouse.com/products/birds-and-trees-of-north-america-memo-book-fall-2024-edition?variant=46265780928741",
+     "variant_id": 46265780928741,
+     "source_title": "Birds and Trees of North America Memo Book | Fall 2024 Edition · Pack A"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack B",
+     "url": "https://www.thepapermouse.com/products/birds-and-trees-of-north-america-memo-book-fall-2024-edition?variant=46265780961509",
+     "variant_id": 46265780961509,
+     "source_title": "Birds and Trees of North America Memo Book | Fall 2024 Edition · Pack B"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack C",
+     "url": "https://www.thepapermouse.com/products/birds-and-trees-of-north-america-memo-book-fall-2024-edition?variant=46670496235749",
+     "variant_id": 46670496235749,
+     "source_title": "Birds and Trees of North America Memo Book | Fall 2024 Edition · Pack C"
+    },
+    {
+     "canonical": "fn-expedition",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Expedition (3-pack)",
+     "url": "https://www.thepapermouse.com/products/expedition-memo-book",
+     "source_title": "Expedition Memo Book"
+    },
+    {
+     "canonical": "fn-heavy-duty",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Heavy Duty",
+     "url": "https://www.thepapermouse.com/products/heavy-duty-spiral-notepad",
+     "source_title": "Heavy Duty Spiral Notepad"
+    },
+    {
+     "canonical": "fn-fall-flowers",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Fall Flowers",
+     "url": "https://www.thepapermouse.com/products/fall-flowers-fall-2025",
+     "source_title": "Fall Flowers | Fall 2025"
+    },
+    {
+     "canonical": "fn-front-page",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Front Page",
+     "url": "https://www.thepapermouse.com/products/front-page-reporters-notebook-set-of-2",
+     "source_title": "Front Page Reporter's Notebook | Set of 2 *"
     }
    ]
   },
@@ -3502,6 +3849,278 @@
      "type": "Weeks",
      "url": "https://www.atlasstationers.com/products/hobonichi-techo-weeks-white-line-ivory-1",
      "source_title": "Hobonichi Techo Weeks - White Line: Ivory"
+    },
+    {
+     "canonical": "fn-5e-gaming",
+     "type": "Gaming journal",
+     "section": "fieldnotes",
+     "label": "5E Gaming · Game Master Journal",
+     "url": "https://www.atlasstationers.com/products/field-notes-5e-game-master-journal",
+     "source_title": "Field Notes 5E Game Master Journal"
+    },
+    {
+     "canonical": "fn-5e-gaming",
+     "type": "Gaming journal",
+     "section": "fieldnotes",
+     "label": "5E Gaming · Character Journal",
+     "url": "https://www.atlasstationers.com/products/field-notes-5e-character-journal",
+     "source_title": "Field Notes 5E Character Journal"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series A",
+     "url": "https://www.atlasstationers.com/products/field-notes-national-parks-series-a",
+     "source_title": "Field Notes National Parks Series A"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series B",
+     "url": "https://www.atlasstationers.com/products/field-notes-national-parks-series-b",
+     "source_title": "Field Notes National Parks Series B"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series C",
+     "url": "https://www.atlasstationers.com/products/field-notes-national-parks-series-c",
+     "source_title": "Field Notes National Parks Series C"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series D",
+     "url": "https://www.atlasstationers.com/products/field-notes-national-parks-series-d",
+     "source_title": "Field Notes National Parks Series D"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series E",
+     "url": "https://www.atlasstationers.com/products/field-notes-national-parks-series-e",
+     "source_title": "Field Notes National Parks Series E"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series F",
+     "url": "https://www.atlasstationers.com/products/field-notes-national-parks-series-f",
+     "source_title": "Field Notes National Parks Series F"
+    },
+    {
+     "canonical": "fn-heavy-duty",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Heavy Duty",
+     "url": "https://www.atlasstationers.com/products/field-notes-heavy-duty-summer-edition-3-5-ruled-double-graph-grid-paper",
+     "source_title": "Field Notes Heavy Duty 3½\" × 5½\" Ruled & Double Graph Grid Paper"
+    },
+    {
+     "canonical": "fn-expedition",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Expedition (3-pack)",
+     "url": "https://www.atlasstationers.com/products/field-notesfnc17",
+     "source_title": "Field Notes - Expedition"
+    },
+    {
+     "canonical": "fn-pitch-black-memo",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Pitch Black memo book · Dot-Graph",
+     "url": "https://www.atlasstationers.com/products/field-notes-pitch-black-memo-book-dot-3-pack-3-1-2-x-5-1-2",
+     "source_title": "Field Notes Pitch Black Memo Book, Dot, 3-Pack, 3-1/2\" x 5-1/2\""
+    },
+    {
+     "canonical": "fn-pitch-black-memo",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Pitch Black memo book · Ruled",
+     "url": "https://www.atlasstationers.com/products/field-notes-pitch-black-memo-book-ruled-3-pack-3-1-2-x-5-1-2",
+     "source_title": "Field Notes Pitch Black Memo Book, Ruled, 3-Pack, 3-1/2\" x 5-1/2\""
+    },
+    {
+     "canonical": "fn-hometown",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Hometown Edition · Chicago",
+     "url": "https://www.atlasstationers.com/products/field-notes-chicago-edition-3-pack-3-1-2-x-5-1-2",
+     "source_title": "Field Notes Chicago Edition 3-Pack, 3 1/2\" x 5 1/2\""
+    },
+    {
+     "canonical": "fn-pitch-black-note-book",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Pitch Black Note Book · Dot-Graph",
+     "url": "https://www.atlasstationers.com/products/field-notes-pitch-black-note-book-dot-graph-2-pack-4-3-4-x-7-1-2",
+     "source_title": "Field Notes Pitch Black Notebook, Dot Graph, 2-Pack, 4 3/4\" x 7 1/2\""
+    },
+    {
+     "canonical": "fn-steno",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Steno Book",
+     "url": "https://www.atlasstationers.com/products/field-notes-steno-notebook-gregg-ruled-paper-80-page-memo-book",
+     "source_title": "Field Notes Steno Notebook,  Gregg Ruled Paper, 80 Page Memo Book"
+    },
+    {
+     "canonical": "fn-front-page",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Front Page",
+     "url": "https://www.atlasstationers.com/products/field-notes-reporters-notebooks-college-ruled-2-pack-70-page-memo-book",
+     "source_title": "Field Notes Reporter's Notebooks, College Ruled, 2-Pack, 70 Page Memo Book"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Mixed",
+     "url": "https://www.atlasstationers.com/products/field-notes-original-mixed-3-pack",
+     "source_title": "Field Notes Original Mixed 3-Pack"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Ruled",
+     "url": "https://www.atlasstationers.com/products/field-notes-original-ruled-3-pack",
+     "source_title": "Field Notes Original Ruled 3-Pack"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Graph",
+     "url": "https://www.atlasstationers.com/products/field-notes-original-graph-3-pack",
+     "source_title": "Field Notes Original Graph 3-Pack"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Plain",
+     "url": "https://www.atlasstationers.com/products/field-notes-original-plain-3-pack",
+     "source_title": "Field Notes Original Plain 3-Pack"
+    },
+    {
+     "canonical": "fn-56-week",
+     "type": "Planner",
+     "section": "fieldnotes",
+     "label": "56-Week Planner",
+     "url": "https://www.atlasstationers.com/products/field-notes-56-week-planner",
+     "source_title": "Field Notes - 56 Week Planner"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack A",
+     "url": "https://www.atlasstationers.com/products/field-notes-quarterly-edition-birds-and-trees-of-north-america-set-a-special-edition",
+     "source_title": "Field Notes Quarterly Edition - Birds and Trees of North America - Pack A (Special Edition)"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack B",
+     "url": "https://www.atlasstationers.com/products/field-notes-quarterly-edition-birds-and-trees-of-north-america-pack-b-special-edition",
+     "source_title": "Field Notes Quarterly Edition - Birds and Trees of North America - Pack B (Special Edition)"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack C",
+     "url": "https://www.atlasstationers.com/products/field-notes-quarterly-edition-birds-and-trees-of-north-america-pack-c-special-edition",
+     "source_title": "Field Notes Quarterly Edition - Birds and Trees of North America - Pack C (Special Edition)"
+    },
+    {
+     "canonical": "fn-chicago-look",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "The Chicago Look",
+     "url": "https://www.atlasstationers.com/products/field-notes-quarterly-edition-the-chicago-look-special-edition",
+     "source_title": "Field Notes Quarterly Edition - The Chicago Look (Special Edition)"
+    },
+    {
+     "canonical": "fn-is-a-river-alive",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Is a River Alive?",
+     "url": "https://www.atlasstationers.com/products/field-notes-quarterly-edition-is-a-river-alive-special-edition",
+     "source_title": "Field Notes Quarterly Edition - Is a River Alive? (Special Edition)"
+    },
+    {
+     "canonical": "fn-fall-flowers",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Fall Flowers",
+     "url": "https://www.atlasstationers.com/products/field-notes-quarterly-edition-fall-flowers-special-edition",
+     "source_title": "Field Notes Quarterly Edition - Fall Flowers (Special Edition)"
+    },
+    {
+     "canonical": "fn-lucky",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Lucky",
+     "url": "https://www.atlasstationers.com/products/field-notes-quarterly-edition-lucky-special-edition",
+     "source_title": "Field Notes Quarterly Edition - Lucky (Special Edition)"
+    },
+    {
+     "canonical": "fn-explore-america",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Explore America · Series A · Northern California",
+     "url": "https://www.atlasstationers.com/products/field-notes-explore-america-series-a-northern-california",
+     "source_title": "Field Notes Explore America Series A: Northern California"
+    },
+    {
+     "canonical": "fn-explore-america",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Explore America · Series B · Triple Crown of Hiking",
+     "url": "https://www.atlasstationers.com/products/field-notes-explore-america-series-b-triple-crown-of-hiking",
+     "source_title": "Field Notes Explore America Series B: Triple Crown of Hiking"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack A",
+     "url": "https://www.atlasstationers.com/products/field-notes-quarterly-edition-paletas-pack-a-special-edition",
+     "source_title": "Field Notes Quarterly Edition - Paletas Pack A (Special Edition)"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack B",
+     "url": "https://www.atlasstationers.com/products/field-notes-quarterly-edition-paletas-pack-b-special-edition",
+     "source_title": "Field Notes Quarterly Edition - Paletas Pack B (Special Edition)"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack C",
+     "url": "https://www.atlasstationers.com/products/field-notes-quarterly-edition-paletas-pack-c-special-edition",
+     "source_title": "Field Notes Quarterly Edition - Paletas Pack C (Special Edition)"
+    },
+    {
+     "canonical": "fn-hunters-moon",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Hunter's Moon",
+     "url": "https://www.atlasstationers.com/products/field-notes-quarterly-edition-hunters-moon-special-edition",
+     "source_title": "Field Notes Quarterly Edition - Hunter's Moon (Special Edition)"
     }
    ]
   },
@@ -4431,6 +5050,224 @@
      "type": "Weeks",
      "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-white-line-ivory",
      "source_title": "<b>PREVIEW</b> - Hobonichi 2027 - English Weeks - White Line: Ivory"
+    },
+    {
+     "canonical": "fn-lucky",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Lucky",
+     "url": "https://wonderpens.ca/products/field-notes-2026-spring-limited-edition-lucky",
+     "source_title": "Field Notes - 2026 Spring Limited Edition - Lucky"
+    },
+    {
+     "canonical": "fn-1943",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "1943",
+     "url": "https://wonderpens.ca/products/field-notes-2025-winter-limited-edition-1943-two-way",
+     "source_title": "Field Notes - 2025 Winter Limited Edition - 1943 Two-Way"
+    },
+    {
+     "canonical": "fn-fall-flowers",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Fall Flowers",
+     "url": "https://wonderpens.ca/products/field-notes-fall-2025-edition-fall-flowers",
+     "source_title": "Field Notes - 2025 Fall Edition - Fall Flowers"
+    },
+    {
+     "canonical": "fn-is-a-river-alive",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Is a River Alive?",
+     "url": "https://wonderpens.ca/products/field-notes-2025-summer-limited-edition-is-a-river-alive",
+     "source_title": "Field Notes - 2025 Summer Limited Edition - Is a River Alive?"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack A",
+     "url": "https://wonderpens.ca/products/field-notes-2024-fall-limited-edition-birds-and-trees-of-north-america-pack-a",
+     "source_title": "Field Notes - 2024 Fall Limited Edition - Birds and Trees of North America - Pack A"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack B",
+     "url": "https://wonderpens.ca/products/field-notes-2024-fall-limited-edition-birds-and-trees-of-north-america-pack-b",
+     "source_title": "Field Notes - 2024 Fall Limited Edition - Birds and Trees of North America - Pack B"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack C",
+     "url": "https://wonderpens.ca/products/field-notes-2024-fall-limited-edition-birds-and-trees-of-north-america-pack-c",
+     "source_title": "Field Notes - 2024 Fall Limited Edition - Birds and Trees of North America - Pack C"
+    },
+    {
+     "canonical": "fn-index",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Index · Log Book 2-Pack",
+     "url": "https://wonderpens.ca/products/field-notes-summer-2024-edition-index?variant=45746551423221",
+     "variant_id": 45746551423221,
+     "source_title": "Field Notes - 2024 Summer Edition - Index · Log Book 2-Pack"
+    },
+    {
+     "canonical": "fn-index",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Index · Ledger & Date Book 2-Pack",
+     "url": "https://wonderpens.ca/products/field-notes-summer-2024-edition-index?variant=45746551455989",
+     "variant_id": 45746551455989,
+     "source_title": "Field Notes - 2024 Summer Edition - Index · Ledger & Date Book 2-Pack"
+    },
+    {
+     "canonical": "fn-hatch",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Hatch",
+     "url": "https://wonderpens.ca/products/field-notes-fall-2022-edition-hatch",
+     "source_title": "Field Notes - 2022 Fall Edition - Hatch"
+    },
+    {
+     "canonical": "fn-flora",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Flora",
+     "url": "https://wonderpens.ca/products/field-notes-spring-2024-edition-flora",
+     "source_title": "Field Notes - Spring 2024 Edition - Flora"
+    },
+    {
+     "canonical": "fn-pitch-black-note-book",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Pitch Black Note Book · Dot-Graph",
+     "url": "https://wonderpens.ca/products/field-notes-pitch-black-large",
+     "source_title": "Field Notes - 2-Pack - Pitch Black (Large)"
+    },
+    {
+     "canonical": "fn-heartland",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Heartland",
+     "url": "https://wonderpens.ca/products/field-notes-winter-2023-edition-heartland",
+     "source_title": "Field Notes - 2023 Winter Edition - Heartland"
+    },
+    {
+     "canonical": "fn-5e-gaming",
+     "type": "Gaming journal",
+     "section": "fieldnotes",
+     "label": "5E Gaming · Monster/Encounter Journal",
+     "url": "https://wonderpens.ca/products/field-notes-5e-monster-encounter-journals",
+     "source_title": "Field Notes - 5E Monster/Encounter Journals"
+    },
+    {
+     "canonical": "fn-5e-gaming",
+     "type": "Gaming journal",
+     "section": "fieldnotes",
+     "label": "5E Gaming · Game Master Journal",
+     "url": "https://wonderpens.ca/products/field-notes-5e-game-master",
+     "source_title": "Field Notes - 5E Game Master"
+    },
+    {
+     "canonical": "fn-5e-gaming",
+     "type": "Gaming journal",
+     "section": "fieldnotes",
+     "label": "5E Gaming · Character Journal",
+     "url": "https://wonderpens.ca/products/field-notes-5e-character-journal",
+     "source_title": "Field Notes - 5E Character Journal"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series E",
+     "url": "https://wonderpens.ca/products/field-notes-2020-summer-limited-edition-national-parks-series-e",
+     "source_title": "Field Notes - 2020 Summer Limited Edition - National Parks - Series E"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series F",
+     "url": "https://wonderpens.ca/products/field-notes-2020-summer-limited-edition-national-parks-series-f",
+     "source_title": "Field Notes - 2020 Summer Limited Edition - National Parks - Series F"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series A",
+     "url": "https://wonderpens.ca/products/field-notes-2019-summer-limited-edition-national-parks-series-a",
+     "source_title": "Field Notes - 2019 Summer Limited Edition - National Parks - Series A"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series B",
+     "url": "https://wonderpens.ca/products/field-notes-2019-summer-limited-edition-national-parks-series-b",
+     "source_title": "Field Notes - 2019 Summer Limited Edition - National Parks - Series B"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series C",
+     "url": "https://wonderpens.ca/products/field-notes-2019-summer-limited-edition-national-parks-series-c",
+     "source_title": "Field Notes - 2019 Summer Limited Edition - National Parks - Series C"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series D",
+     "url": "https://wonderpens.ca/products/field-notes-2019-summer-limited-edition-national-parks-series-d",
+     "source_title": "Field Notes - 2019 Summer Limited Edition - National Parks - Series D"
+    },
+    {
+     "canonical": "fn-expedition",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Expedition (3-pack)",
+     "url": "https://wonderpens.ca/products/field-notes-expedition-edition-3-pack-dot",
+     "source_title": "Field Notes - 3-Pack - Expedition Edition - Dot"
+    },
+    {
+     "canonical": "fn-pitch-black-memo",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Pitch Black memo book · Dot-Graph",
+     "url": "https://wonderpens.ca/products/field-notes-memo-book-pitch-black-3-pack-dot",
+     "source_title": "Field Notes - 3-Pack - Pitch Black (Dot)"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Ruled",
+     "url": "https://wonderpens.ca/products/field-notes-memo-book-original-3-pack-ruled",
+     "source_title": "Field Notes - 3-Pack - Original (Ruled)"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Plain",
+     "url": "https://wonderpens.ca/products/field-notes-memo-book-original-3-pack-plain",
+     "source_title": "Field Notes - 3-Pack - Original (Plain)"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Graph",
+     "url": "https://wonderpens.ca/products/field-notes-memo-book-original-3-pack-grid",
+     "source_title": "Field Notes - 3-Pack - Original (Grid)"
     }
    ]
   },
@@ -5309,6 +6146,271 @@
      "type": "Weeks",
      "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-white-line-ivory-english-january-start",
      "source_title": "Hobonichi 2027 Soft Cover English Book - White Line: Ivory - Tall & Slim (Weeks - January Start)"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series A",
+     "url": "https://www.penboutique.com/products/field-notes-summer-national-parks-edition-3-pack-3-5-x-5-5?variant=29224860647542",
+     "variant_id": 29224860647542,
+     "source_title": "Field Notes Summer National Parks Edition 3-pack 3.5\" x 5.5\" · A - Yosemite/Zion/Acadia"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series B",
+     "url": "https://www.penboutique.com/products/field-notes-summer-national-parks-edition-3-pack-3-5-x-5-5?variant=29224862744694",
+     "variant_id": 29224862744694,
+     "source_title": "Field Notes Summer National Parks Edition 3-pack 3.5\" x 5.5\" · B - Grand Canyon/Joshua Tree/Mount Rainier"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series C",
+     "url": "https://www.penboutique.com/products/field-notes-summer-national-parks-edition-3-pack-3-5-x-5-5?variant=29224862777462",
+     "variant_id": 29224862777462,
+     "source_title": "Field Notes Summer National Parks Edition 3-pack 3.5\" x 5.5\" · C - Rocky Mountain/Great Smoky Mountains/Yellowstone"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series D",
+     "url": "https://www.penboutique.com/products/field-notes-summer-national-parks-edition-3-pack-3-5-x-5-5?variant=30768089825398",
+     "variant_id": 30768089825398,
+     "source_title": "Field Notes Summer National Parks Edition 3-pack 3.5\" x 5.5\" · D - Grand Teton/Arches/Sequoia"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series E",
+     "url": "https://www.penboutique.com/products/field-notes-summer-national-parks-edition-3-pack-3-5-x-5-5?variant=32020376027254",
+     "variant_id": 32020376027254,
+     "source_title": "Field Notes Summer National Parks Edition 3-pack 3.5\" x 5.5\" · E - Denali/Cuyahoga Valley/Olympic"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series F",
+     "url": "https://www.penboutique.com/products/field-notes-summer-national-parks-edition-3-pack-3-5-x-5-5?variant=32102747177078",
+     "variant_id": 32102747177078,
+     "source_title": "Field Notes Summer National Parks Edition 3-pack 3.5\" x 5.5\" · F - Glacier/Volcanoes/Everglades"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack A",
+     "url": "https://www.penboutique.com/products/field-notes-memo-book-the-birds-and-trees-north-america-edition?variant=41737498886262",
+     "variant_id": 41737498886262,
+     "source_title": "Field Notes Memo Book - The Birds and Trees (North America Edition) · Pack A"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack B",
+     "url": "https://www.penboutique.com/products/field-notes-memo-book-the-birds-and-trees-north-america-edition?variant=41737498919030",
+     "variant_id": 41737498919030,
+     "source_title": "Field Notes Memo Book - The Birds and Trees (North America Edition) · Pack B"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack C",
+     "url": "https://www.penboutique.com/products/field-notes-memo-book-the-birds-and-trees-north-america-edition?variant=42105723060342",
+     "variant_id": 42105723060342,
+     "source_title": "Field Notes Memo Book - The Birds and Trees (North America Edition) · Pack C"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Ruled",
+     "url": "https://www.penboutique.com/products/field-notes-brand-original-ruled-3-pack-3-5",
+     "source_title": "Field Notes Brand Original Ruled 3-pack 3½\" × 5½\""
+    },
+    {
+     "canonical": "fn-pitch-black-memo",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Pitch Black memo book · Dot-Graph",
+     "url": "https://www.penboutique.com/products/field-notes-pitch-black-3-pack-3-5-graph",
+     "source_title": "Field Notes Pitch Black 3-pack 3½\" × 5½\" Dot Graph"
+    },
+    {
+     "canonical": "fn-front-page",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Front Page",
+     "url": "https://www.penboutique.com/products/field-notes-front-page-3-8-pack-of-2",
+     "source_title": "Field Notes Front Page 3¾\" × 8\" pack of 2"
+    },
+    {
+     "canonical": "fn-56-week",
+     "type": "Planner",
+     "section": "fieldnotes",
+     "label": "56-Week Planner",
+     "url": "https://www.penboutique.com/products/field-notes-56-week-planner-fill-in-your-dates-4-x-7",
+     "source_title": "Field Notes 56-week Planner Fill-in-your-dates 4¾\" x 7½\""
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Plain",
+     "url": "https://www.penboutique.com/products/field-notes-brand-original-plain-3-pack-3-5",
+     "source_title": "Field Notes Brand Original Plain 3-pack 3½\" × 5½\""
+    },
+    {
+     "canonical": "fn-5e-gaming",
+     "type": "Gaming journal",
+     "section": "fieldnotes",
+     "label": "5E Gaming · Character Journal",
+     "url": "https://www.penboutique.com/products/field-notes-brand-5e-character-journal",
+     "source_title": "Field Notes Brand 5E Character Journal"
+    },
+    {
+     "canonical": "fn-expedition",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Expedition (3-pack)",
+     "url": "https://www.penboutique.com/products/field-notes-expedition-edition-3-5-3-pack",
+     "source_title": "Field Notes Expedition Edition 3½\" × 5½\" 3 pack"
+    },
+    {
+     "canonical": "fn-heavy-duty",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Heavy Duty",
+     "url": "https://www.penboutique.com/products/field-notes-summer-2020-heavy-duty-2-pack-3-5-5-5",
+     "source_title": "Field Notes Summer 2020 Heavy Duty 2-pack 3.5\" × 5.5\""
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Mixed",
+     "url": "https://www.penboutique.com/products/field-notes-brand-original-mixed-3-pack-3-5",
+     "source_title": "Field Notes Brand Original Mixed 3-pack 3½\" × 5½\""
+    },
+    {
+     "canonical": "fn-steno",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Steno Book",
+     "url": "https://www.penboutique.com/products/field-notes-steno-pad-6-9",
+     "source_title": "Field Notes Steno Book 6\" × 9\""
+    },
+    {
+     "canonical": "fn-left-handed",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft Left-Handed · Ruled",
+     "url": "https://www.penboutique.com/products/field-notes-brand-original-ruled-lefthand-3-pack-3-5",
+     "source_title": "Field Notes Brand Original Ruled Lefthand 3-pack 3½\" × 5½\""
+    },
+    {
+     "canonical": "fn-5e-gaming",
+     "type": "Gaming journal",
+     "section": "fieldnotes",
+     "label": "5E Gaming · Game Master Journal",
+     "url": "https://www.penboutique.com/products/field-notes-brand-5e-game-master-journal",
+     "source_title": "Field Notes Brand 5E Game Master Journal"
+    },
+    {
+     "canonical": "fn-pitch-black-note-book",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Pitch Black Note Book · Dot-Graph",
+     "url": "https://www.penboutique.com/products/field-notes-dot-graph-pitch-black-2-pack-4-x-7",
+     "source_title": "Field Notes Dot Graph - Pitch Black 2-pack 4¾\" x 7½\""
+    },
+    {
+     "canonical": "fn-explore-america",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Explore America · Series A · Northern California",
+     "url": "https://www.penboutique.com/products/field-notes-explore-america-series-a-northern-california-3-pack-memo-books",
+     "source_title": "Field Notes Explore America Series A: Northern California 3-Pack Memo Books"
+    },
+    {
+     "canonical": "fn-explore-america",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Explore America · Series B · Triple Crown of Hiking",
+     "url": "https://www.penboutique.com/products/field-notes-explore-america-series-b-triple-crown-of-hiking-3-pack-memo-books",
+     "source_title": "Field Notes Explore America Series B: Triple Crown of Hiking 3-Pack Memo Books"
+    },
+    {
+     "canonical": "fn-hunters-moon",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Hunter's Moon",
+     "url": "https://www.penboutique.com/products/field-notes-gift-set-hunter-s-moon-2-pack-72nd-quarterly-limited-edition",
+     "source_title": "Field Notes Gift Set - Hunter’s Moon - 2-Pack (72nd Quarterly Limited Edition)"
+    },
+    {
+     "canonical": "fn-1943",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "1943",
+     "url": "https://www.penboutique.com/products/field-notes-memobook-1943-edition-2025-winter-69th-quarterly-limited-edition",
+     "source_title": "Field Notes Memobook - 1943 Edition 2025 Winter (69th Quarterly Limited Edition)"
+    },
+    {
+     "canonical": "fn-5e-gaming",
+     "type": "Gaming journal",
+     "section": "fieldnotes",
+     "label": "5E Gaming · Monster/Encounter Journal",
+     "url": "https://www.penboutique.com/products/field-notes-5e-gaming-journals-d-d-character-encounter-2-packs",
+     "source_title": "Field Notes 5E Gaming Journals - D&D Game Campaign - Monster/Encounter (2-Packs)"
+    },
+    {
+     "canonical": "fn-chicago-look",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "The Chicago Look",
+     "url": "https://www.penboutique.com/products/field-notes-notebook-the-chicago-look-spring-limited-edition",
+     "source_title": "Field Notes Notebook - The Chicago Look (Spring Limited Edition)"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack A",
+     "url": "https://www.penboutique.com/products/field-notes-memo-book-summer-2026-paletas-3-pack-a-71st-quarterly-limited-edition",
+     "source_title": "Field Notes Memo Book -  Summer 2026 Paletas 3-Pack A (71st Quarterly Limited Edition)"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack B",
+     "url": "https://www.penboutique.com/products/field-notes-memo-book-summer-2026-paletas-3-pack-b-71st-quarterly-limited-edition",
+     "source_title": "Field Notes Memo Book -  Summer 2026 Paletas 3-Pack B (71st Quarterly Limited Edition)"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack C",
+     "url": "https://www.penboutique.com/products/field-notes-memo-book-summer-2026-paletas-3-pack-c-71st-quarterly-limited-edition",
+     "source_title": "Field Notes Memo Book - Summer 2026 Paletas 3-Pack C (71st Quarterly Limited Edition)"
+    },
+    {
+     "canonical": "fn-daybook",
+     "type": "Planner",
+     "section": "fieldnotes",
+     "label": "Daybook",
+     "url": "https://www.penboutique.com/products/field-notes-memo-book-daybook-73rd-quarterly-winter-2026-limited-edition",
+     "source_title": "Field Notes Memo Book - Daybook (73rd Quarterly Winter 2026 Limited Edition)"
     }
    ]
   },
@@ -6688,6 +7790,262 @@
      "type": "Weeks",
      "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-white-line-ivory",
      "source_title": "Hobonichi Techo Weeks 2027 - White Line: Ivory"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Ruled",
+     "url": "https://www.jennibick.com/products/field-notes-original-kraft-memo-book-set-of-3?variant=41520805183587",
+     "variant_id": 41520805183587,
+     "source_title": "Field Notes Original Kraft Memo Book Set of 3 · Ruled"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Graph",
+     "url": "https://www.jennibick.com/products/field-notes-original-kraft-memo-book-set-of-3?variant=41520805216355",
+     "variant_id": 41520805216355,
+     "source_title": "Field Notes Original Kraft Memo Book Set of 3 · Graph"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Plain",
+     "url": "https://www.jennibick.com/products/field-notes-original-kraft-memo-book-set-of-3?variant=41520818454627",
+     "variant_id": 41520818454627,
+     "source_title": "Field Notes Original Kraft Memo Book Set of 3 · Plain"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Mixed",
+     "url": "https://www.jennibick.com/products/field-notes-original-kraft-memo-book-set-of-3?variant=41520818487395",
+     "variant_id": 41520818487395,
+     "source_title": "Field Notes Original Kraft Memo Book Set of 3 · Mixed"
+    },
+    {
+     "canonical": "fn-pitch-black-memo",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Pitch Black memo book · Ruled",
+     "url": "https://www.jennibick.com/products/field-notes-pitch-black-memo-book-set-of-3?variant=41520697213027",
+     "variant_id": 41520697213027,
+     "source_title": "FIeld Notes Pitch Black Memo Book Set of 3 · Ruled"
+    },
+    {
+     "canonical": "fn-pitch-black-memo",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Pitch Black memo book · Dot-Graph",
+     "url": "https://www.jennibick.com/products/field-notes-pitch-black-memo-book-set-of-3?variant=41520697245795",
+     "variant_id": 41520697245795,
+     "source_title": "FIeld Notes Pitch Black Memo Book Set of 3 · Dotted"
+    },
+    {
+     "canonical": "fn-1943",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "1943",
+     "url": "https://www.jennibick.com/products/field-notes-1943-edition-3-pack",
+     "source_title": "Field Notes 1943 Edition 3-Pack"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack B",
+     "url": "https://www.jennibick.com/products/field-notes-birds-and-trees-of-north-america-memo-book-set-of-3",
+     "source_title": "Field Notes Birds and Trees of North America Memo Book Set of 3 - Pack B"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack A",
+     "url": "https://www.jennibick.com/products/field-notes-birds-and-trees-of-north-america-memo-book-set-of-3-pack-a",
+     "source_title": "Field Notes Birds and Trees of North America Memo Book Set of 3 - Pack A"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack C",
+     "url": "https://www.jennibick.com/products/field-notes-birds-and-trees-of-north-america-memo-book-set-of-3-pack-c",
+     "source_title": "Field Notes Birds and Trees of North America Memo Book Set of 3 - Pack C"
+    },
+    {
+     "canonical": "fn-hunters-moon",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Hunter's Moon",
+     "url": "https://www.jennibick.com/products/field-notes-hunter-s-moon-2-pack",
+     "source_title": "Field Notes Hunter’s Moon 2-Pack"
+    },
+    {
+     "canonical": "fn-explore-america",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Explore America · Series B · Triple Crown of Hiking",
+     "url": "https://www.jennibick.com/products/field-notes-explore-america-series-b-memo-book-set-of-3",
+     "source_title": "Field Notes Explore America Triple Crown of Hiking Memo Book Set of 3"
+    },
+    {
+     "canonical": "fn-explore-america",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Explore America · Series A · Northern California",
+     "url": "https://www.jennibick.com/products/field-notes-explore-america-series-a-memo-book-set-of-3",
+     "source_title": "Field Notes Explore America Northern California Memo Book Set of 3"
+    },
+    {
+     "canonical": "fn-56-week",
+     "type": "Planner",
+     "section": "fieldnotes",
+     "label": "56-Week Planner",
+     "url": "https://www.jennibick.com/products/field-notes-56-week-planner",
+     "source_title": "Field Notes 56-Week Planner"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series A",
+     "url": "https://www.jennibick.com/products/field-notes-national-parks-series-a-memo-book-set-of-3",
+     "source_title": "Field Notes National Parks Series A Memo Book Set of 3"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series B",
+     "url": "https://www.jennibick.com/products/field-notes-national-parks-series-b-memo-book-set-of-3",
+     "source_title": "Field Notes National Parks Series B Memo Book Set of 3"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series C",
+     "url": "https://www.jennibick.com/products/field-notes-national-parks-series-c-memo-book-set-of-3",
+     "source_title": "Field Notes National Parks Series C Memo Book Set of 3"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series D",
+     "url": "https://www.jennibick.com/products/field-notes-national-parks-series-d-memo-book-set-of-3",
+     "source_title": "Field Notes National Parks Series D Memo Book Set of 3"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series E",
+     "url": "https://www.jennibick.com/products/field-notes-national-parks-series-e-memo-book-set-of-3",
+     "source_title": "Field Notes National Parks Series E Memo Book Set of 3"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series F",
+     "url": "https://www.jennibick.com/products/field-notes-national-parks-series-f-memo-book-set-of-3",
+     "source_title": "Field Notes National Parks Series F Memo Book Set of 3"
+    },
+    {
+     "canonical": "fn-pitch-black-note-book",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Pitch Black Note Book · Ruled",
+     "url": "https://www.jennibick.com/products/field-notes-pitch-black-notebook-set-of-2?variant=41520721428579",
+     "variant_id": 41520721428579,
+     "source_title": "Field Notes Pitch Black Notebook Set of 2 · Ruled"
+    },
+    {
+     "canonical": "fn-pitch-black-note-book",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Pitch Black Note Book · Dot-Graph",
+     "url": "https://www.jennibick.com/products/field-notes-pitch-black-notebook-set-of-2?variant=41520721461347",
+     "variant_id": 41520721461347,
+     "source_title": "Field Notes Pitch Black Notebook Set of 2 · Dotted"
+    },
+    {
+     "canonical": "fn-5e-gaming",
+     "type": "Gaming journal",
+     "section": "fieldnotes",
+     "label": "5E Gaming · 5.5E Character Journal",
+     "url": "https://www.jennibick.com/products/field-notes-5-5e-character-journals",
+     "source_title": "Field Notes 5.5E Character Journals"
+    },
+    {
+     "canonical": "fn-heavy-duty",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Heavy Duty",
+     "url": "https://www.jennibick.com/products/field-notes-heavy-duty-memo-book-set-of-2",
+     "source_title": "Field Notes Heavy Duty Memo Book Set of 2"
+    },
+    {
+     "canonical": "fn-left-handed",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft Left-Handed · Ruled",
+     "url": "https://www.jennibick.com/products/field-notes-left-handed-notebook-set-of-3",
+     "source_title": "Field Notes Left-Handed Notebook Set of 3"
+    },
+    {
+     "canonical": "fn-steno",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Steno Book",
+     "url": "https://www.jennibick.com/products/field-notes-80-page-steno-book",
+     "source_title": "Field Notes 80-Page Steno Book"
+    },
+    {
+     "canonical": "fn-5e-gaming",
+     "type": "Gaming journal",
+     "section": "fieldnotes",
+     "label": "5E Gaming · Monster/Encounter Journal",
+     "url": "https://www.jennibick.com/products/field-notes-5e-monster-encounter-journals",
+     "source_title": "Field Notes 5E Monster/ Encounter Journals"
+    },
+    {
+     "canonical": "fn-5e-gaming",
+     "type": "Gaming journal",
+     "section": "fieldnotes",
+     "label": "5E Gaming · Game Master Journal",
+     "url": "https://www.jennibick.com/products/field-notes-5e-game-master-journals",
+     "source_title": "Field Notes 5E Game Master Journals"
+    },
+    {
+     "canonical": "fn-lucky",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Lucky",
+     "url": "https://www.jennibick.com/products/field-notes-lucky-3-pack",
+     "source_title": "Field Notes Lucky 3-Pack"
+    },
+    {
+     "canonical": "fn-is-a-river-alive",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Is a River Alive?",
+     "url": "https://www.jennibick.com/products/is-a-river-alive-memo-book-set-of-3",
+     "source_title": "Is a River Alive? Memo Book Set of 3"
+    },
+    {
+     "canonical": "fn-expedition",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Expedition (3-pack)",
+     "url": "https://www.jennibick.com/products/field-notes-expedition-memo-book-set-of-3",
+     "source_title": "Field Notes Expedition Memo Book Set of 3"
     }
    ]
   },
@@ -9221,6 +10579,166 @@
      "type": "Weeks",
      "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-english-weeks-white-line-ivory",
      "source_title": "2027 Hobonichi Techo English Weeks - White Line: Ivory"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack A",
+     "url": "https://www.mlovewell.com/products/field-notes-line-ruled-memo-book-birds-and-trees-of-north-america-pack-a",
+     "source_title": "Field Notes Line Ruled Memo Book - Birds and Trees of North America - Pack A"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack B",
+     "url": "https://www.mlovewell.com/products/field-notes-line-ruled-memo-book-birds-and-trees-of-north-america-pack-b",
+     "source_title": "Field Notes Line Ruled Memo Book - Birds and Trees of North America - Pack B"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack C",
+     "url": "https://www.mlovewell.com/products/field-notes-line-ruled-memo-book-birds-and-trees-of-north-america-pack-c",
+     "source_title": "Field Notes Line Ruled Memo Book - Birds and Trees of North America - Pack C"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Mixed",
+     "url": "https://www.mlovewell.com/products/field-notes-original-kraft-mixed-memo-books",
+     "source_title": "Field Notes Original Kraft Mixed Memo Books"
+    },
+    {
+     "canonical": "fn-pitch-black-note-book",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Pitch Black Note Book · Dot-Graph",
+     "url": "https://www.mlovewell.com/products/field-notes-pitch-black-dot-graph-note-books",
+     "source_title": "Field Notes Pitch Black Dot-Graph Note Books"
+    },
+    {
+     "canonical": "fn-pitch-black-memo",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Pitch Black memo book · Ruled",
+     "url": "https://www.mlovewell.com/products/pitch-black-lined-memo-books",
+     "source_title": "Field Notes Lined Memo Books - Pitch Black"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack C",
+     "url": "https://www.mlovewell.com/products/field-notes-dot-grid-memo-book-paletas-c-green",
+     "source_title": "Field Notes Dot Grid Memo Book - Paletas C - Green"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack B",
+     "url": "https://www.mlovewell.com/products/field-notes-dot-grid-memo-book-paletas-b-yellow",
+     "source_title": "Field Notes Dot Grid Memo Book - Paletas B - Yellow"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack A",
+     "url": "https://www.mlovewell.com/products/field-notes-dot-grid-memo-book-paletas-a-blue",
+     "source_title": "Field Notes Dot Grid Memo Book - Paletas A - Blue"
+    },
+    {
+     "canonical": "fn-explore-america",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Explore America · Series B · Triple Crown of Hiking",
+     "url": "https://www.mlovewell.com/products/field-notes-dot-grid-memo-book-explore-america-series-b-triple-crown-of-hiking",
+     "source_title": "Field Notes Dot Grid Memo Book - Explore America - Series B - Triple Crown of Hiking"
+    },
+    {
+     "canonical": "fn-explore-america",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Explore America · Series A · Northern California",
+     "url": "https://www.mlovewell.com/products/field-notes-dot-grid-memo-book-explore-america-series-a",
+     "source_title": "Field Notes Dot Grid Memo Book - Explore America - Series A - Northern California"
+    },
+    {
+     "canonical": "fn-fall-flowers",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Fall Flowers",
+     "url": "https://www.mlovewell.com/products/fall-flowers-lined-memo-books",
+     "source_title": "Field Notes Fall Flowers Lined Memo Books"
+    },
+    {
+     "canonical": "fn-lucky",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Lucky",
+     "url": "https://www.mlovewell.com/products/field-notes-lined-memo-books-lucky",
+     "source_title": "Field Notes Lined Memo Books - Lucky"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Ruled",
+     "url": "https://www.mlovewell.com/products/kraft-memo-books-lined",
+     "source_title": "Field Notes Lined Memo Books - Original Kraft"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series A",
+     "url": "https://www.mlovewell.com/products/national-parks-pocket-notebook-pack-a",
+     "source_title": "Field Notes National Parks Pocket Notebook - Pack A"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series B",
+     "url": "https://www.mlovewell.com/products/national-parks-pocket-notebook-pack-b",
+     "source_title": "Field Notes National Parks Pocket Notebook - Pack B"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series C",
+     "url": "https://www.mlovewell.com/products/national-parks-pocket-notebook-pack-c",
+     "source_title": "Field Notes National Parks Pocket Notebook - Pack C"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series D",
+     "url": "https://www.mlovewell.com/products/national-parks-pocket-notebook-pack-d",
+     "source_title": "Field Notes National Parks Pocket Notebook - Pack D"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series E",
+     "url": "https://www.mlovewell.com/products/national-parks-pocket-notebook-pack-e",
+     "source_title": "Field Notes National Parks Pocket Notebook - Pack E"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series F",
+     "url": "https://www.mlovewell.com/products/national-parks-pocket-notebook-pack-f",
+     "source_title": "Field Notes National Parks Pocket Notebook - Pack F"
     }
    ]
   },
@@ -10512,6 +12030,303 @@
      "type": "Weeks",
      "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-white-line-ivory-january-start",
      "source_title": "Hobonichi Weeks 2027 - White Line: Ivory (January Start)"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Ruled",
+     "url": "https://hunterpaperco.com/products/field-notes-original-kraft-notebooks-3-pack?variant=56620703285634",
+     "variant_id": 56620703285634,
+     "source_title": "Field Notes Original Kraft Notebooks - 3 Pack · Lined"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Graph",
+     "url": "https://hunterpaperco.com/products/field-notes-original-kraft-notebooks-3-pack?variant=56620703318402",
+     "variant_id": 56620703318402,
+     "source_title": "Field Notes Original Kraft Notebooks - 3 Pack · Grid"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Plain",
+     "url": "https://hunterpaperco.com/products/field-notes-original-kraft-notebooks-3-pack?variant=56620703351170",
+     "variant_id": 56620703351170,
+     "source_title": "Field Notes Original Kraft Notebooks - 3 Pack · Plain"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Mixed",
+     "url": "https://hunterpaperco.com/products/field-notes-original-kraft-notebooks-3-pack?variant=56620703383938",
+     "variant_id": 56620703383938,
+     "source_title": "Field Notes Original Kraft Notebooks - 3 Pack · Mixed"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack A",
+     "url": "https://hunterpaperco.com/products/field-notes-summer-2026-paletas-3-pack?variant=56781012894082",
+     "variant_id": 56781012894082,
+     "source_title": "Field Notes Summer 2026 - Paletas- 3 Pack · A"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack B",
+     "url": "https://hunterpaperco.com/products/field-notes-summer-2026-paletas-3-pack?variant=56781012926850",
+     "variant_id": 56781012926850,
+     "source_title": "Field Notes Summer 2026 - Paletas- 3 Pack · B"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack C",
+     "url": "https://hunterpaperco.com/products/field-notes-summer-2026-paletas-3-pack?variant=56781013713282",
+     "variant_id": 56781013713282,
+     "source_title": "Field Notes Summer 2026 - Paletas- 3 Pack · C"
+    },
+    {
+     "canonical": "fn-pitch-black-memo",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Pitch Black memo book · Dot-Graph",
+     "url": "https://hunterpaperco.com/products/field-notes-pitch-black-pocket-notebooks-3-pack?variant=56620818891138",
+     "variant_id": 56620818891138,
+     "source_title": "Field Notes Pitch Black Pocket Notebooks - 3 Pack · Dot Grid"
+    },
+    {
+     "canonical": "fn-pitch-black-memo",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Pitch Black memo book · Ruled",
+     "url": "https://hunterpaperco.com/products/field-notes-pitch-black-pocket-notebooks-3-pack?variant=56620818923906",
+     "variant_id": 56620818923906,
+     "source_title": "Field Notes Pitch Black Pocket Notebooks - 3 Pack · Ruled"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack A",
+     "url": "https://hunterpaperco.com/products/field-notes-birds-trees-of-north-america-pocket-notebooks-3-pack?variant=56621155484034",
+     "variant_id": 56621155484034,
+     "source_title": "Field Notes Birds & Trees of North America Pocket Notebooks - 3 Pack · A"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack B",
+     "url": "https://hunterpaperco.com/products/field-notes-birds-trees-of-north-america-pocket-notebooks-3-pack?variant=56621155516802",
+     "variant_id": 56621155516802,
+     "source_title": "Field Notes Birds & Trees of North America Pocket Notebooks - 3 Pack · B"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack C",
+     "url": "https://hunterpaperco.com/products/field-notes-birds-trees-of-north-america-pocket-notebooks-3-pack?variant=56621155549570",
+     "variant_id": 56621155549570,
+     "source_title": "Field Notes Birds & Trees of North America Pocket Notebooks - 3 Pack · C"
+    },
+    {
+     "canonical": "fn-5e-gaming",
+     "type": "Gaming journal",
+     "section": "fieldnotes",
+     "label": "5E Gaming · Character Journal",
+     "url": "https://hunterpaperco.com/products/field-notes-5e-gaming-journals-2-pack?variant=56685147881858",
+     "variant_id": 56685147881858,
+     "source_title": "Field Notes 5E Gaming Journals - 2 Pack · Character Journal"
+    },
+    {
+     "canonical": "fn-5e-gaming",
+     "type": "Gaming journal",
+     "section": "fieldnotes",
+     "label": "5E Gaming · Game Master Journal",
+     "url": "https://hunterpaperco.com/products/field-notes-5e-gaming-journals-2-pack?variant=56685147914626",
+     "variant_id": 56685147914626,
+     "source_title": "Field Notes 5E Gaming Journals - 2 Pack · Game Master Journal"
+    },
+    {
+     "canonical": "fn-5e-gaming",
+     "type": "Gaming journal",
+     "section": "fieldnotes",
+     "label": "5E Gaming · Monster/Encounter Journal",
+     "url": "https://hunterpaperco.com/products/field-notes-5e-gaming-journals-2-pack?variant=56685147947394",
+     "variant_id": 56685147947394,
+     "source_title": "Field Notes 5E Gaming Journals - 2 Pack · Monster/Encounter Journal"
+    },
+    {
+     "canonical": "fn-pitch-black-note-book",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Pitch Black Note Book · Dot-Graph",
+     "url": "https://hunterpaperco.com/products/field-notes-pitch-black-large-notebooks-2-pack?variant=56620869779842",
+     "variant_id": 56620869779842,
+     "source_title": "Field Notes Pitch Black Large Notebooks - 2 Pack · Dot Grid"
+    },
+    {
+     "canonical": "fn-pitch-black-note-book",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Pitch Black Note Book · Ruled",
+     "url": "https://hunterpaperco.com/products/field-notes-pitch-black-large-notebooks-2-pack?variant=56620869812610",
+     "variant_id": 56620869812610,
+     "source_title": "Field Notes Pitch Black Large Notebooks - 2 Pack · Ruled"
+    },
+    {
+     "canonical": "fn-expedition",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Expedition (3-pack)",
+     "url": "https://hunterpaperco.com/products/field-notes-expedition-waterproof-notebooks-3-pack",
+     "source_title": "Field Notes Expedition Waterproof Notebooks - 3 Pack"
+    },
+    {
+     "canonical": "fn-hometown",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Hometown Edition · Chicago",
+     "url": "https://hunterpaperco.com/products/field-notes-chicago-edition-notebooks-3-pack",
+     "source_title": "Field Notes Chicago Edition Notebooks - 3 Pack"
+    },
+    {
+     "canonical": "fn-56-week",
+     "type": "Planner",
+     "section": "fieldnotes",
+     "label": "56-Week Planner",
+     "url": "https://hunterpaperco.com/products/field-notes-undated-weekly-planner-56-weeks",
+     "source_title": "Field Notes Undated Weekly Planner - 56 Weeks"
+    },
+    {
+     "canonical": "fn-hometown",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Hometown Edition · Portland",
+     "url": "https://hunterpaperco.com/products/field-notes-portland-edition-notebooks-3-pack",
+     "source_title": "Field Notes Portland Edition Notebooks - 3 Pack"
+    },
+    {
+     "canonical": "fn-steno",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Steno Book",
+     "url": "https://hunterpaperco.com/products/field-notes-steno-notebook",
+     "source_title": "Field Notes Steno Notebook"
+    },
+    {
+     "canonical": "fn-left-handed",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft Left-Handed · Ruled",
+     "url": "https://hunterpaperco.com/products/field-notes-original-kraft-left-handed-notebooks-3-pack",
+     "source_title": "Field Notes Original Kraft Left Handed Notebooks - 3 Pack"
+    },
+    {
+     "canonical": "fn-daybook",
+     "type": "Planner",
+     "section": "fieldnotes",
+     "label": "Daybook",
+     "url": "https://hunterpaperco.com/products/field-notes-daybook-26-week-undated-planner-pack-of-2",
+     "source_title": "Field Notes Daybook - 26 Week Undated Planner - Pack of 2"
+    },
+    {
+     "canonical": "fn-hunters-moon",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Hunter's Moon",
+     "url": "https://hunterpaperco.com/products/field-notes-fall-2026-hunters-moon-2-pack",
+     "source_title": "Field Notes Fall 2026 - Hunters Moon - 2 Pack"
+    },
+    {
+     "canonical": "fn-explore-america",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Explore America · Series A · Northern California",
+     "url": "https://hunterpaperco.com/products/field-notes-explore-america-pocket-notebooks-3-pack?variant=56684976767362",
+     "variant_id": 56684976767362,
+     "source_title": "Field Notes Explore America Pocket Notebooks - 3 Pack · A"
+    },
+    {
+     "canonical": "fn-explore-america",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Explore America · Series B · Triple Crown of Hiking",
+     "url": "https://hunterpaperco.com/products/field-notes-explore-america-pocket-notebooks-3-pack?variant=56684976800130",
+     "variant_id": 56684976800130,
+     "source_title": "Field Notes Explore America Pocket Notebooks - 3 Pack · B"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series A",
+     "url": "https://hunterpaperco.com/products/field-notes-national-parks-pocket-notebooks-3-pack?variant=56621384270210",
+     "variant_id": 56621384270210,
+     "source_title": "Field Notes National Parks Pocket Notebooks - 3 Pack · A"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series B",
+     "url": "https://hunterpaperco.com/products/field-notes-national-parks-pocket-notebooks-3-pack?variant=56621384302978",
+     "variant_id": 56621384302978,
+     "source_title": "Field Notes National Parks Pocket Notebooks - 3 Pack · B"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series C",
+     "url": "https://hunterpaperco.com/products/field-notes-national-parks-pocket-notebooks-3-pack?variant=56621384335746",
+     "variant_id": 56621384335746,
+     "source_title": "Field Notes National Parks Pocket Notebooks - 3 Pack · C"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series D",
+     "url": "https://hunterpaperco.com/products/field-notes-national-parks-pocket-notebooks-3-pack?variant=56621386695042",
+     "variant_id": 56621386695042,
+     "source_title": "Field Notes National Parks Pocket Notebooks - 3 Pack · D"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series E",
+     "url": "https://hunterpaperco.com/products/field-notes-national-parks-pocket-notebooks-3-pack?variant=56621386727810",
+     "variant_id": 56621386727810,
+     "source_title": "Field Notes National Parks Pocket Notebooks - 3 Pack · E"
+    },
+    {
+     "canonical": "fn-national-parks",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "National Parks · Series F",
+     "url": "https://hunterpaperco.com/products/field-notes-national-parks-pocket-notebooks-3-pack?variant=56621386760578",
+     "variant_id": 56621386760578,
+     "source_title": "Field Notes National Parks Pocket Notebooks - 3 Pack · F"
+    },
+    {
+     "canonical": "fn-lucky",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Lucky",
+     "url": "https://hunterpaperco.com/products/field-notes-spring-2026-lucky-edition-notebooks-3-pack",
+     "source_title": "Field Notes Spring 2026 “Lucky” Edition Notebooks - 3 Pack"
     }
    ]
   },
@@ -10728,6 +12543,152 @@
      "type": "Weeks",
      "url": "https://zakkajoy.com/products/hobonichi-techo-weeks-2027-planner-yoshie-watanabe-petit-bloom",
      "source_title": "Hobonichi Techo Weeks 2027 Planner, Yoshie Watanabe: Petit Bloom"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack A",
+     "url": "https://zakkajoy.com/products/paletas-notas-de-campo?variant=45389225754693",
+     "variant_id": 45389225754693,
+     "source_title": "Paletas Notas de Campo · Set A: Chicle, Sandía y Queso Crema"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack B",
+     "url": "https://zakkajoy.com/products/paletas-notas-de-campo?variant=45389225787461",
+     "variant_id": 45389225787461,
+     "source_title": "Paletas Notas de Campo · Set B: Piña, Jamaica y Fresa con Crema"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack C",
+     "url": "https://zakkajoy.com/products/paletas-notas-de-campo?variant=45389225820229",
+     "variant_id": 45389225820229,
+     "source_title": "Paletas Notas de Campo · Set C: Limón, Coco y Mango con Chamoy"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Ruled",
+     "url": "https://zakkajoy.com/products/original-kraft-field-notes?variant=42949639143493",
+     "variant_id": 42949639143493,
+     "source_title": "Original Kraft Field Notes · Ruled Paper"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Graph",
+     "url": "https://zakkajoy.com/products/original-kraft-field-notes?variant=42949639176261",
+     "variant_id": 42949639176261,
+     "source_title": "Original Kraft Field Notes · Graph Paper"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Plain",
+     "url": "https://zakkajoy.com/products/original-kraft-field-notes?variant=42949639209029",
+     "variant_id": 42949639209029,
+     "source_title": "Original Kraft Field Notes · Plain Paper"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Mixed",
+     "url": "https://zakkajoy.com/products/original-kraft-field-notes?variant=42949639241797",
+     "variant_id": 42949639241797,
+     "source_title": "Original Kraft Field Notes · Mixed Three-Pack"
+    },
+    {
+     "canonical": "fn-expedition",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Expedition (3-pack)",
+     "url": "https://zakkajoy.com/products/expedition-field-notes",
+     "source_title": "Expedition Field Notes"
+    },
+    {
+     "canonical": "fn-hatch",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Hatch",
+     "url": "https://zakkajoy.com/products/field-notes-hatch-show-print-1",
+     "source_title": "Hatch Show Print Field Notes"
+    },
+    {
+     "canonical": "fn-lucky",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Lucky",
+     "url": "https://zakkajoy.com/products/lucky-field-notes",
+     "source_title": "Lucky Field Notes"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack A",
+     "url": "https://zakkajoy.com/products/birds-trees-of-north-america-field-notes?variant=43314369888325",
+     "variant_id": 43314369888325,
+     "source_title": "Birds + Trees of North America Field Notes · Pack A: Screech Owl, Blue Jay, Brewer Sparrow"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack B",
+     "url": "https://zakkajoy.com/products/birds-trees-of-north-america-field-notes?variant=43314369921093",
+     "variant_id": 43314369921093,
+     "source_title": "Birds + Trees of North America Field Notes · Pack B: Pine Grosbeak, Baltimore Oriole, Sulphurbelly Flycatcher"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack C",
+     "url": "https://zakkajoy.com/products/birds-trees-of-north-america-field-notes?variant=43314369953861",
+     "variant_id": 43314369953861,
+     "source_title": "Birds + Trees of North America Field Notes · Pack C: Painted Redstart, Cardinal, Redshoulder Hawk"
+    },
+    {
+     "canonical": "fn-heavy-duty",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Heavy Duty",
+     "url": "https://zakkajoy.com/products/heavy-duty-flip-style-work-books-2-pack",
+     "source_title": "Heavy Duty Flip-Style Work Books, 2-Pack"
+    },
+    {
+     "canonical": "fn-56-week",
+     "type": "Planner",
+     "section": "fieldnotes",
+     "label": "56-Week Planner",
+     "url": "https://zakkajoy.com/products/field-notes-56-week-planner",
+     "source_title": "Field Notes 56-Week Planner"
+    },
+    {
+     "canonical": "fn-steno",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Steno Book",
+     "url": "https://zakkajoy.com/products/field-notes-steno-book",
+     "source_title": "Field Notes Steno Book"
+    },
+    {
+     "canonical": "fn-pitch-black-memo",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Pitch Black memo book · Dot-Graph",
+     "url": "https://zakkajoy.com/products/pitch-black-field-notes-dot-graph",
+     "source_title": "Pitch Black Field Notes, Dot Graph"
     }
    ]
   },
@@ -10911,6 +12872,70 @@
      "url": "https://www.greenstarpaperie.com/products/hobonichi-techo-2027-weeks-mega?variant=44373540962484",
      "source_title": "Hobonichi Techo 2027 Weeks MEGA · Pink Sapphire",
      "variant_id": 44373540962484
+    },
+    {
+     "canonical": "fn-pitch-black-note-book",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Pitch Black Note Book · Ruled",
+     "url": "https://www.greenstarpaperie.com/products/pitch-black-note-book-ruled",
+     "source_title": "Pitch Black Note Book: Ruled"
+    },
+    {
+     "canonical": "fn-pitch-black-note-book",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Pitch Black Note Book · Dot-Graph",
+     "url": "https://www.greenstarpaperie.com/products/pitch-black-note-book-dot-graph",
+     "source_title": "Pitch Black Note Book: Dot Graph"
+    },
+    {
+     "canonical": "fn-steno",
+     "type": "Notebook",
+     "section": "fieldnotes",
+     "label": "Steno Book",
+     "url": "https://www.greenstarpaperie.com/products/80-page-steno-book",
+     "source_title": "80-Page Steno Book"
+    },
+    {
+     "canonical": "fn-56-week",
+     "type": "Planner",
+     "section": "fieldnotes",
+     "label": "56-Week Planner",
+     "url": "https://www.greenstarpaperie.com/products/56-week-planner",
+     "source_title": "56-Week Planner"
+    },
+    {
+     "canonical": "fn-hometown",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Hometown Edition · Chicago",
+     "url": "https://www.greenstarpaperie.com/products/home-town-series-chicago-3-packs",
+     "source_title": "Home Town Series 'Chicago' 3-Pack Notebooks"
+    },
+    {
+     "canonical": "fn-lucky",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Lucky",
+     "url": "https://www.greenstarpaperie.com/products/lucky-3-pack",
+     "source_title": "Lucky Field Notes 3-Pack"
+    },
+    {
+     "canonical": "fn-chicago-look",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "The Chicago Look",
+     "url": "https://www.greenstarpaperie.com/products/the-chicago-look-2-packs",
+     "source_title": "The Chicago Look 2-Pack Notebook Set"
+    },
+    {
+     "canonical": "fn-heavy-duty",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Heavy Duty",
+     "url": "https://www.greenstarpaperie.com/products/heavy-duty",
+     "source_title": "Heavy Duty Notebook, 2 Pack"
     }
    ]
   },
@@ -11715,6 +13740,100 @@
      "type": "Weeks",
      "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-yoshie-watanabe-petit-bloom",
      "source_title": "Hobonichi 2027 Planner Weeks ENG Yoshie Watanabe: Petit Bloom"
+    },
+    {
+     "canonical": "fn-lucky",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Lucky",
+     "url": "https://takenotestore.ca/products/field-notes-lucky-set-of-3",
+     "source_title": "Field Notes Lucky Set of 3"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack A",
+     "url": "https://takenotestore.ca/products/field-notes-memo-books-birds-and-trees-of-north-ameica-pack-a-owl-3",
+     "source_title": "Field Notes Memo Books: Birds and Trees of North Ameica: Pack A - Owl (3)"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack B",
+     "url": "https://takenotestore.ca/products/field-notes-memo-books-birds-and-trees-of-north-ameica-pack-b-grosbeak-3",
+     "source_title": "Field Notes Memo Books: Birds and Trees of North Ameica: Pack B - Grosbeak (3)"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · Pack C",
+     "url": "https://takenotestore.ca/products/field-notes-memo-books-birds-and-trees-of-north-ameica-pack-c-redstart-3",
+     "source_title": "Field Notes Memo Books: Birds and Trees of North Ameica: Pack C - Redstart (3)"
+    },
+    {
+     "canonical": "fn-pitch-black-memo",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Pitch Black memo book · Ruled",
+     "url": "https://takenotestore.ca/products/field-notes-pitch-black-3-pack-ruled?variant=39796249952339",
+     "variant_id": 39796249952339,
+     "source_title": "Field Notes Pitch Black · Lined"
+    },
+    {
+     "canonical": "fn-pitch-black-memo",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Pitch Black memo book · Dot-Graph",
+     "url": "https://takenotestore.ca/products/field-notes-pitch-black-3-pack-ruled?variant=39803115077715",
+     "variant_id": 39803115077715,
+     "source_title": "Field Notes Pitch Black · Dot Graph"
+    },
+    {
+     "canonical": "fn-expedition",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Expedition (3-pack)",
+     "url": "https://takenotestore.ca/products/field-notes-expedition",
+     "source_title": "Field Notes Expedition"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Mixed",
+     "url": "https://takenotestore.ca/products/field-notes-original-kraft?variant=39800743854163",
+     "variant_id": 39800743854163,
+     "source_title": "Field Notes Original Kraft Notebook · Mixed"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Ruled",
+     "url": "https://takenotestore.ca/products/field-notes-original-kraft?variant=39800743886931",
+     "variant_id": 39800743886931,
+     "source_title": "Field Notes Original Kraft Notebook · Ruled"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Graph",
+     "url": "https://takenotestore.ca/products/field-notes-original-kraft?variant=39800743919699",
+     "variant_id": 39800743919699,
+     "source_title": "Field Notes Original Kraft Notebook · Graph"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Plain",
+     "url": "https://takenotestore.ca/products/field-notes-original-kraft?variant=39800743952467",
+     "variant_id": 39800743952467,
+     "source_title": "Field Notes Original Kraft Notebook · Plain"
     }
    ]
   },
@@ -14671,6 +16790,105 @@
      "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-pacific-green?variant=49050396229943",
      "variant_id": 49050396229943,
      "source_title": "Medium (A5) Hardcover Notebook - Pacific Green · Dotted"
+    },
+    {
+     "canonical": "fn-lucky",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Lucky",
+     "url": "https://boscpapersupplyco.com/products/field-notes-lucky",
+     "source_title": "Lucky Notebooks (3-Pack)"
+    },
+    {
+     "canonical": "fn-original-kraft",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Original Kraft · Mixed",
+     "url": "https://boscpapersupplyco.com/products/original-kraft-mixed-paper-notebooks-3-pack",
+     "source_title": "Original Kraft - Mixed Paper Notebooks (3-Pack)"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack A",
+     "url": "https://boscpapersupplyco.com/products/field-notes-paletas-memo-book?variant=52712368898359",
+     "variant_id": 52712368898359,
+     "source_title": "Field Notes Paletas Memo Book (Summer 2026 Limited Edition) · Paletas 3-Pack A - Blue/Red/White"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack B",
+     "url": "https://boscpapersupplyco.com/products/field-notes-paletas-memo-book?variant=52712368931127",
+     "variant_id": 52712368931127,
+     "source_title": "Field Notes Paletas Memo Book (Summer 2026 Limited Edition) · Paletas 3-Pack B - Yellow/Garnet/Pink"
+    },
+    {
+     "canonical": "fn-paletas",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Paletas · Pack C",
+     "url": "https://boscpapersupplyco.com/products/field-notes-paletas-memo-book?variant=52712368963895",
+     "variant_id": 52712368963895,
+     "source_title": "Field Notes Paletas Memo Book (Summer 2026 Limited Edition) · Paletas 3-Pack C - Green/White/Red Orange"
+    },
+    {
+     "canonical": "fn-fall-flowers",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Fall Flowers",
+     "url": "https://boscpapersupplyco.com/products/fall-flowers-notebooks-3-pack",
+     "source_title": "Fall Flowers Notebooks (3-Pack)"
+    },
+    {
+     "canonical": "fn-pitch-black-memo",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Pitch Black memo book · Dot-Graph",
+     "url": "https://boscpapersupplyco.com/products/pitch-black-memo-book-dot-graph-notebooks-3-pack",
+     "source_title": "Pitch Black Memo Book - Dot-Graph Notebooks (3-Pack)"
+    },
+    {
+     "canonical": "fn-birds-and-trees",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Birds and Trees of North America · 3-pack (pack not named)",
+     "url": "https://boscpapersupplyco.com/products/the-birds-and-trees-of-north-america",
+     "source_title": "The Birds and Trees of North America Notebooks (3-Pack)"
+    },
+    {
+     "canonical": "fn-hunters-moon",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Hunter's Moon",
+     "url": "https://boscpapersupplyco.com/products/field-notes-hunters-moon-notebooks-2-pack",
+     "source_title": "Hunter’s Moon Notebooks (2-Pack)"
+    },
+    {
+     "canonical": "fn-56-week",
+     "type": "Planner",
+     "section": "fieldnotes",
+     "label": "56-Week Planner",
+     "url": "https://boscpapersupplyco.com/products/field-notes-56-week-planner",
+     "source_title": "56-Week Planner"
+    },
+    {
+     "canonical": "fn-daybook",
+     "type": "Planner",
+     "section": "fieldnotes",
+     "label": "Daybook",
+     "url": "https://boscpapersupplyco.com/products/field-notes-daybook-weekly-planners",
+     "source_title": "Daybook Weekly Planners (2-Pack)"
+    },
+    {
+     "canonical": "fn-is-a-river-alive",
+     "type": "Memo book",
+     "section": "fieldnotes",
+     "label": "Is a River Alive?",
+     "url": "https://boscpapersupplyco.com/products/is-a-river-alive-notebooks-3-pack",
+     "source_title": "Is a River Alive? Notebooks (3-Pack)"
     }
    ]
   },

@@ -12,7 +12,7 @@ import build_site as site  # noqa: E402
 CSS = (ROOT / "site/assets/style.css").read_text()
 JS = (ROOT / "site/assets/app.js").read_text()
 TRACKERS = ["/hobonichi-restock-tracker/", "/dot-grid-journal-restock-tracker/", "/everyday-notebooks/",
-            "/limited-edition-fountain-pen-ink/", "/lamy-special-edition-release-calendar/"]
+            "/field-notes-restock-tracker/", "/limited-edition-fountain-pen-ink/", "/lamy-special-edition-release-calendar/"]
 
 
 def bar(doc):
@@ -69,9 +69,12 @@ class HubGridTests(unittest.TestCase):
         self.assertNotIn("nth-child(3):not(.hub-notice):nth-last-child(2)", CSS)
         self.assertNotIn(".hub-grid{grid-template-columns:1fr 1fr", CSS)
 
-    def test_home_has_four_tracker_cards(self):
-        grid = re.search(r'<ul class="hub-grid">(.*?)</ul>', site.build_index(), re.S).group(1)
-        self.assertEqual(len(re.findall(r'<li class="hub-card', grid)), 4)
+    def test_home_has_five_tracker_cards(self):
+        # Field Notes made it five (Dec 12, 2026): 3 + 2 on wide screens, the fifth card full width on tablets.
+        grid = re.search(r'<ul class="hub-grid five">(.*?)</ul>', site.build_index(), re.S).group(1)
+        self.assertEqual(len(re.findall(r'<li class="hub-card', grid)), 5)
+        self.assertIn(".hub-grid.five>li:nth-child(n+4){grid-column:span 3}", CSS)
+        self.assertIn("@media (min-width:561px) and (max-width:899px){.hub-grid.five>li:last-child{grid-column:1/-1}}", CSS)
 
 
 class TransparencyTests(unittest.TestCase):

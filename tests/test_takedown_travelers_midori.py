@@ -76,7 +76,7 @@ class AlertTests(unittest.TestCase):
             self.assertNotIn(p.get("section"), site.TAKEDOWN_SECTIONS)
         for c in site.changes:
             self.assertNotIn(c.get("section"), site.TAKEDOWN_SECTIONS)
-        self.assertEqual(site.LIVE, ["dotgrid", "everyday"])  # Everyday notebooks since Dec 12, 2026
+        self.assertEqual(site.LIVE, ["dotgrid", "everyday", "fieldnotes"])  # Everyday notebooks and Field Notes since Dec 12, 2026
         self.assertNotIn("travelers", site.SECTIONS)
         self.assertNotIn("midori", site.SECTIONS)
 
@@ -150,7 +150,7 @@ class HomeNoticeCardTests(unittest.TestCase):
 
     def setUp(self):
         self.doc = site.build_index()
-        grid = re.search(r'<ul class="hub-grid">(.*?)</ul>', self.doc, re.S).group(1)
+        grid = re.search(r'<ul class="hub-grid[^"]*">(.*?)</ul>', self.doc, re.S).group(1)
         self.cards = re.findall(r'<li class="hub-card[^"]*">.*?</li>', grid, re.S)
 
     def test_homepage_has_only_the_tracker_cards(self):
