@@ -571,7 +571,7 @@ def seo_desc(text):
 BASE = "https://stationerydropwatch.com/"
 CNAME = "stationerydropwatch.com"
 OG_IMAGE = BASE + "assets/brand/og-image.png"  # 1200x630, made by scripts/brand/make_og.py (site-wide default card)
-# The default card covers all three trackers and shows Clip. It prints the shop count from when it was made,
+# The default card covers all four trackers and shows Clip. It prints the shop count from when it was made,
 # recorded beside it in og-image.json; main() warns when that no longer matches N_STORES (re-run make_og.py).
 _OG_META = ROOT / "site/assets/brand/og-image.json"
 OG_SHOPS = json.loads(_OG_META.read_text())["shops"] if _OG_META.exists() else None

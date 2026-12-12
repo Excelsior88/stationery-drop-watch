@@ -1,5 +1,5 @@
 """Social share cards (1200x630) for Open Graph / Twitter:
-site/assets/brand/og-image.png (site-wide default: all three trackers, with Clip) and og-dotgrid.png (dot grid journals).
+site/assets/brand/og-image.png (site-wide default: all four trackers, with Clip) and og-dotgrid.png (dot grid journals).
 The default card says how many shops we check (the owner asked for "We check N shops for you", Nov 22, 2026).
 N comes from build_site.N_STORES at the time you run this, so re-run it when the shop count changes;
 the build prints a warning when the card's count (og-image.json) no longer matches.
@@ -53,7 +53,7 @@ except Exception: pass
 FREQ = "checked about every 30 minutes"
 
 def default_card(out, shops):
-    """Site-wide card: wordmark, tagline, shop count, the three trackers as chips, Clip on the right."""
+    """Site-wide card: wordmark, tagline, shop count, the four trackers as chips, Clip on the right."""
     img = Image.new("RGB", (W, H), CREAM)
     d = ImageDraw.Draw(img)
     for x in range(24, W, 28):
@@ -61,7 +61,7 @@ def default_card(out, shops):
             d.ellipse((x - 1.4, y - 1.4, x + 1.4, y + 1.4), fill=LINE)
     left = 72
     wm = logo.resize((560, round(logo.height * 560 / logo.width)), Image.LANCZOS)
-    img.paste(wm, (left - 6, 64), wm)
+    img.paste(wm, (left - 6, 48), wm)
     head = ImageFont.truetype(serif, 66)
     try: head.set_variation_by_axes([560, 60])
     except Exception: pass
@@ -71,21 +71,23 @@ def default_card(out, shops):
     chip = ImageFont.truetype(sans, 23)
     try: chip.set_variation_by_axes([24, 500])
     except Exception: pass
-    y = 64 + wm.height + 44
+    y = 48 + wm.height + 36
     for t in ("Never miss a", "stationery restock"):
         d.text((left, y), t, font=head, fill=INK)
-        y += 74
-    y += 14
+        y += 70
+    y += 10
     d.text((left, y), f"We check {shops} shops for you", font=sub, fill=TERRA)
-    y += 66
+    y += 62
     x = left
-    for t in ("Hobonichi Techo 2027", "Dot grid journals", "Limited-edition inks"):
+    for t in ("Hobonichi Techo 2027", "Dot grid journals", "Everyday notebooks", "Limited-edition inks"):
         w = d.textlength(t, font=chip)
+        if x > left and x + w + 32 > 780:  # wrap to a second row so the chips stay well clear of Clip
+            x = left
+            y += 44 + 10
         d.rounded_rectangle((x, y, x + w + 32, y + 44), 22, fill="#ffffff", outline=LINE, width=2)
         d.text((x + 16, y + 9), t, font=chip, fill=INK)
         x += w + 32 + 12
-    assert x - 12 <= 860, x
-    y += 44 + 26
+    y += 44 + 20
     d.text((left, y), FREQ[0].upper() + FREQ[1:], font=f3, fill=INK2)
     ch = 486
     c = clip.resize((round(clip.width * ch / clip.height), ch), Image.LANCZOS)
