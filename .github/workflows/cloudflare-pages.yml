@@ -1,10 +1,11 @@
 name: Deploy to Cloudflare Pages
 
 # Publishes only the site artifact from a successful "Check stock and deploy site" run on main.
-# Direct Upload, so Cloudflare does not rebuild the site. A failed or corrupt artifact is not
-# replaced with checked-in data/ or site/. A successful checker run that uploaded no artifact
-# (a mass HTTP 403 hold in check-and-deploy.yml) skips this deploy and leaves the live site
-# as it is. Manual dispatch fails closed.
+# A push run rebuilt site/ from the committed stock files. A schedule or workflow_dispatch run
+# uploaded that run's live check. Direct Upload, so Cloudflare does not rebuild the site.
+# A failed or corrupt artifact is not replaced with checked-in data/ or site/. A successful
+# checker run that uploaded no artifact (a mass HTTP 403 hold in check-and-deploy.yml) skips
+# this deploy and leaves the live site as it is. Manual dispatch fails closed.
 # Inert until both repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID exist: the job
 # prints a notice and succeeds. Schedules stay on the checker workflow. GitHub Pages is untouched.
 
@@ -97,6 +98,8 @@ jobs:
           DEPLOY_RUN_STARTED_AT: ${{ github.event.workflow_run.run_started_at }}
           DEPLOY_RUN_CREATED_AT: ${{ github.event.workflow_run.created_at }}
           DEPLOY_RUN_UPDATED_AT: ${{ github.event.workflow_run.updated_at }}
+          # push: committed stock may be older than this run. schedule and workflow_dispatch may not.
+          DEPLOY_TRIGGER: ${{ github.event.workflow_run.event }}
         run: python scripts/require_fresh_pages_artifact.py preflight
 
       - name: Download site artifact from the checker run
@@ -119,6 +122,8 @@ jobs:
           DEPLOY_RUN_STARTED_AT: ${{ github.event.workflow_run.run_started_at }}
           DEPLOY_RUN_CREATED_AT: ${{ github.event.workflow_run.created_at }}
           DEPLOY_RUN_UPDATED_AT: ${{ github.event.workflow_run.updated_at }}
+          # Same value as preflight. Only a push may ship stock checked before this run.
+          DEPLOY_TRIGGER: ${{ github.event.workflow_run.event }}
         run: python scripts/require_fresh_pages_artifact.py accept artifact/artifact.tar out
 
       - name: Add Cloudflare-only config (_redirects, _headers, security.txt)

@@ -79,8 +79,12 @@ class CheckerWorkflowTests(unittest.TestCase):
         self.wf = yaml.safe_load((ROOT / ".github/workflows/check-and-deploy.yml").read_text())
         self.steps = self.wf["jobs"]["check"]["steps"]
 
-    def test_one_run_at_a_time(self):
-        self.assertEqual(self.wf["concurrency"], {"group": "drop-watch", "cancel-in-progress": False})
+    def test_one_checker_at_a_time(self):
+        # Push rebuilds are the other group (drop-watch-site) and do not take this lock.
+        concurrency = self.wf["concurrency"]
+        self.assertFalse(concurrency["cancel-in-progress"])
+        self.assertIn("|| 'drop-watch'", concurrency["group"])
+        self.assertIn("drop-watch-site", concurrency["group"])
 
     def test_run_starts_from_latest_main_before_the_checker(self):
         names = [s.get("name") or s.get("uses") for s in self.steps]

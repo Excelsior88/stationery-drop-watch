@@ -62,7 +62,7 @@ After each production Cloudflare deploy, pages whose content changed are sent to
 
 ## Hosting (Cloudflare Pages)
 
-`.github/workflows/check-and-deploy.yml` runs the checker on push, on demand, and on cron `17,47 * * * *`. GitHub was skipping most of those scheduled runs, so `infra/checker-trigger/` (Worker `dropwatch-checker-trigger`, same cron) dispatches that workflow. The job checks stock, builds `site/`, commits `data/` only when a status changed, and uploads the site artifact. `.github/workflows/cloudflare-pages.yml` deploys that artifact to Cloudflare Pages. GitHub Pages is not the host.
+`.github/workflows/check-and-deploy.yml` runs the live checker on demand and on cron `17,47 * * * *`. GitHub was skipping most of those scheduled runs, so `infra/checker-trigger/` (Worker `dropwatch-checker-trigger`, same cron) dispatches that workflow (`workflow_dispatch`, not a push). A push to `main` does not check stock: it rebuilds `site/` from the committed data files and uploads that artifact, without committing `data/stock.json` or `data/changes.json` or sending drop alerts. The checker still commits `data/` and `site/` only when a status changed. That commit is pushed with the Actions `GITHUB_TOKEN`, which does not start `on: push` workflows. `.github/workflows/cloudflare-pages.yml` deploys the artifact from a successful run of either kind to Cloudflare Pages. GitHub Pages is not the host.
 
 Custom domain: `stationerydropwatch.com` (Cloudflare Pages). No `site/CNAME` file is shipped. Local links are root-relative (`/assets/...`), so the site must be served from a domain root.
 

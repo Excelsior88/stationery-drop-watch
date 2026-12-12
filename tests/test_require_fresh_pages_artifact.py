@@ -147,6 +147,37 @@ class FreshArtifactTests(unittest.TestCase):
     def test_skew_boundary_is_accepted(self):
         self.accept(self.make_tar(self.stock(STARTED - guard.SKEW, UPDATED + guard.SKEW)))
 
+    def test_push_rebuild_accepts_committed_stock_from_before_the_run(self):
+        stock_started = STARTED - dt.timedelta(days=3)
+        stock_finished = stock_started + dt.timedelta(minutes=6)
+        published = self.accept(self.make_tar(self.stock(stock_started, stock_finished)), trigger_event="push")
+        self.assertEqual(published, stock_finished)
+        # A scrape of that same file is still a stale artifact.
+        for trigger in ("", "schedule", "workflow_dispatch"):
+            with self.subTest(trigger=trigger):
+                out = self.tmp / f"scrape-{trigger or 'default'}"
+                with self.assertRaises(guard.DeployRefused) as caught:
+                    self.accept(
+                        self.make_tar(self.stock(stock_started, stock_finished)),
+                        out=out, trigger_event=trigger)
+                self.assertIn("outside the checker run", str(caught.exception))
+
+    def test_push_rebuild_still_refuses_a_future_or_empty_stock_file(self):
+        future = self.stock(UPDATED + dt.timedelta(hours=1), UPDATED + dt.timedelta(hours=2))
+        older = self.stock(STARTED - dt.timedelta(days=1), STARTED - dt.timedelta(days=1) + dt.timedelta(minutes=4))
+        cases = {
+            "after the run": self.make_tar(future),
+            "no products": self.make_tar({**older, "products": []}),
+            "corrupt": self._bytes_tar(b"this is not a tar"),
+        }
+        for name, tar_path in cases.items():
+            with self.subTest(name):
+                out = self.tmp / f"push-{name.replace(' ', '-')}"
+                with self.assertRaises(guard.DeployRefused) as caught:
+                    self.accept(tar_path, out, trigger_event="push")
+                self.assertIn("refusing deploy", str(caught.exception))
+                self.assertFalse(out.exists(), name)
+
     def test_created_at_covers_a_missing_run_started_at(self):
         self.accept(
             self.make_tar(self.stock(STARTED + dt.timedelta(minutes=1), STARTED + dt.timedelta(minutes=3))),
@@ -209,6 +240,7 @@ class FreshArtifactTests(unittest.TestCase):
         self.assertNotIn("github.sha", workflow)
         self.assertIn("require_fresh_pages_artifact.py preflight", workflow)
         self.assertIn("require_fresh_pages_artifact.py accept artifact/artifact.tar out", workflow)
+        self.assertEqual(workflow.count("DEPLOY_TRIGGER: ${{ github.event.workflow_run.event }}"), 2)
         self.assertIn("run-id: ${{ github.event.workflow_run.id }}", workflow)
         self.assertIn('cron: "17,47 * * * *"', checker)
         self.assertIn("python scripts/checker.py", checker)
