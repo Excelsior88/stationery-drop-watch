@@ -103,7 +103,7 @@ class GiftGuideCopyTests(unittest.TestCase):
         self.assertTrue(links)
         for a in links:
             asin = re.search(r"/dp/([A-Z0-9]{10})", a).group(1)
-            self.assertIn(asin, site.AMAZON_LIST_PRICES)
+            self.assertIn(asin, {row[0] for row in site.SHOP_SPECS})
             self.assertIn("data-own-product", a)
             self.assertNotIn("tag=", a)
         low = text(self.doc).lower()

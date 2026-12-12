@@ -116,8 +116,8 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertIn("data-own-product", paper)
         self.assertNotIn("tag=", paper)
         self.assertNotIn("a.co/d/02grz96c", paper)
-        self.assertNotIn("See price on Amazon", paper)
-        self.assertIn("<strong>$19.99</strong> <span class=\"muted small\">List price, check current price on Amazon</span>", paper)
+        self.assertIn("See price on Amazon", paper)
+        self.assertNotIn("<strong>$", paper)
         self.assertNotIn("In Stock", paper)
         self.assertNotIn("B0nem0ther", paper)
         self.assertNotIn("Excelsior", paper)
@@ -133,9 +133,9 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertNotIn("tag=", blush)
         self.assertIn("Paperback", blush)
         self.assertNotIn("Hardcover · on Amazon", blush)
-        self.assertIn("<strong>$14.99</strong>", blush)
-        self.assertIn("List price, check current price on Amazon", blush)
-        self.assertNotIn("See price on Amazon", blush)
+        self.assertNotIn("<strong>$", blush)
+        self.assertNotIn("List price", blush)
+        self.assertIn("See price on Amazon", blush)
         self.assertNotIn("$19.99", blush)
         self.assertNotIn("Currently unavailable", blush)
         self.assertNotIn("In Stock", blush)
@@ -157,7 +157,7 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertIn('href="https://www.amazon.com/dp/B0HPBDNS7F"', blush)
         self.assertIn("data-own-product", blush[blush.find("Also comes in"):])
         # The 8.5x11 hardcover is no longer a featured Amazon card, only the note link.
-        amazon = self.shop.split("<h2>Printable PDFs on Etsy</h2>", 1)[0]
+        amazon = self.shop.split("<h2>Printable PDFs on Etsy</h2>", 1)[0].split('<h2 id="sizes-and-formats">', 1)[0]
         self.assertNotIn("/assets/books/B0HPBDNS7F.jpg", amazon)
         self.assertNotIn("/assets/shop/inside/B0HPBDNS7F-", amazon)
         self.assertEqual(amazon.count("https://www.amazon.com/dp/B0HPBDNS7F"), 1)
@@ -170,9 +170,9 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertIn("data-own-product", mens)
         self.assertNotIn("tag=", mens)
         self.assertIn("Paperback", mens)
-        self.assertIn("<strong>$14.99</strong>", mens)
-        self.assertIn("List price, check current price on Amazon", mens)
-        self.assertNotIn("See price on Amazon", mens)
+        self.assertNotIn("<strong>$", mens)
+        self.assertNotIn("List price", mens)
+        self.assertIn("See price on Amazon", mens)
         self.assertNotIn("Currently unavailable", mens)
         self.assertNotIn("In Stock", mens)
         self.assertIn("Monday start", mens)
@@ -193,7 +193,7 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertIn('href="https://www.amazon.com/dp/B0HP9PXSR1"', mens)
         self.assertIn("data-own-product", mens[mens.find("Also comes in"):])
         # The 8.5x11 paperback is no longer a featured Amazon card, only the note link.
-        amazon = self.shop.split("<h2>Printable PDFs on Etsy</h2>", 1)[0]
+        amazon = self.shop.split("<h2>Printable PDFs on Etsy</h2>", 1)[0].split('<h2 id="sizes-and-formats">', 1)[0]
         self.assertNotIn("/assets/books/B0HP9PXSR1.jpg", amazon)
         self.assertNotIn("/assets/shop/inside/B0HP9PXSR1-", amazon)
         self.assertEqual(amazon.count("https://www.amazon.com/dp/B0HP9PXSR1"), 1)
@@ -211,7 +211,7 @@ class ShopSeeInsideTests(unittest.TestCase):
         # The 6x9 edition is only the "Also available in 6x9" note link, like the 8.5x11 planners.
         self.assertIn('Also available in <a href="https://www.amazon.com/dp/B0HQ5TLDK3" data-own-product', habit)
         self.assertIn(">6x9 paperback</a>", habit)
-        amazon = self.shop.split("<h2>Printable PDFs on Etsy</h2>", 1)[0]
+        amazon = self.shop.split("<h2>Printable PDFs on Etsy</h2>", 1)[0].split('<h2 id="sizes-and-formats">', 1)[0]
         self.assertEqual(amazon.count("https://www.amazon.com/dp/B0HQ5TLDK3"), 1)
         self.assertNotIn("/assets/books/B0HQ5TLDK3.jpg", amazon)
         self.assertNotIn("/assets/shop/inside/B0HQ5TLDK3-", amazon)
@@ -276,12 +276,12 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertIn("Level Up! My 2027 Planner", self.shop)
         self.assertIn("Paperback", card(self.shop, "Level Up! My 2027 Planner"))
         self.assertIn("Front cover of the Level Up! 2027 printable planner", self.shop)
-        self.assertIn("Regular price", card(self.shop, "Level Up! My 2027 Kids Planner"))
-        self.assertEqual(site.shop_lastmod(), "2026-12-02")
+        self.assertIn("See price on Etsy", card(self.shop, "Level Up! My 2027 Kids Planner"))
+        self.assertEqual(site.shop_lastmod(), "2026-12-12")
         grid = card(self.shop, "Lines for the Grid Page")
         self.assertIn("https://www.etsy.com/listing/4614089507/lines-for-the-grid-page-printable-tip-in", grid)
-        self.assertIn("$3.99", grid)
-        self.assertIn("Regular price", grid)
+        self.assertNotIn("$3.99", grid)
+        self.assertIn("See price on Etsy", grid)
         self.assertIn("not affiliated", grid.lower())
         self.assertIn("dot grid (5 mm)", grid.lower())
         self.assertIn("lines-grid-layouts.webp", grid)
@@ -309,8 +309,8 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertIn('width="600" height="600"', holiday)
         self.assertIn("holiday-planner-pages-600.webp", holiday.split("<details", 1)[0])
         self.assertNotIn("holiday-planner-layouts.webp", holiday.split("<details", 1)[0])
-        self.assertIn("$4.99", holiday)
-        self.assertIn("Regular price", holiday)
+        self.assertNotIn("$4.99", holiday)
+        self.assertIn("See price on Etsy", holiday)
         self.assertNotIn("launch20", holiday.lower())
         self.assertNotIn("$5.59", holiday)
         self.assertIn("View on Etsy", holiday)
@@ -335,7 +335,7 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertNotIn("<details class=\"shop-inside\" open", holiday)
         self.assertNotIn("The Holiday Planner Pages", self.home)
         self.assertIn(
-            "https://stationerydropwatch.com/shop/</loc><lastmod>2026-12-02T00:00:00+00:00</lastmod>",
+            "https://stationerydropwatch.com/shop/</loc><lastmod>2026-12-12T00:00:00+00:00</lastmod>",
             site.build_sitemap())
 
     def test_happy_mail_and_seasonal_dashboards_follow_the_insert_card(self):
@@ -360,9 +360,9 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertIn('width="2000" height="2000"', happy)
         self.assertIn("happy-mail-washi-club.webp", happy.split("<details", 1)[0])
         self.assertNotIn("happy-mail-washi-club-included.webp", happy.split("<details", 1)[0])
-        self.assertIn("$4.99", happy)
+        self.assertNotIn("$4.99", happy)
         self.assertNotIn("$4.79", happy)
-        self.assertIn("Regular price", happy)
+        self.assertIn("See price on Etsy", happy)
         self.assertNotIn("launch20", happy.lower())
         self.assertIn("View on Etsy", happy)
         self.assertIn('class="inside-grid samples inserts"', happy)
@@ -396,9 +396,9 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertIn('width="2000" height="2000"', seasonal)
         self.assertIn("seasonal-reset-dashboards.webp", seasonal.split("<details", 1)[0])
         self.assertNotIn("seasonal-reset-dashboards-included.webp", seasonal.split("<details", 1)[0])
-        self.assertIn("$6.99", seasonal)
+        self.assertNotIn("$6.99", seasonal)
         self.assertNotIn("$5.59", seasonal)
-        self.assertIn("Regular price", seasonal)
+        self.assertIn("See price on Etsy", seasonal)
         self.assertNotIn("launch20", seasonal.lower())
         self.assertIn("View on Etsy", seasonal)
         self.assertIn('class="inside-grid samples inserts"', seasonal)
@@ -477,7 +477,7 @@ class ShopSeeInsideTests(unittest.TestCase):
         for title in etsy_titles:
             html = card(etsy_section, title)
             visible = assert_collapsed_details(html, etsy_section, title, "instant download from Etsy", "View on Etsy")
-            self.assertIn("Regular price", visible)
+            self.assertIn("See price on Etsy", visible)
             self.assertNotIn("% off", visible)
         for title in amazon_titles:
             html = card(amazon_section, title)
@@ -515,7 +515,7 @@ class ShopSeeInsideTests(unittest.TestCase):
         etsy = card(etsy_section, "Level Up! My 2027 Kids Planner")
         self.assertEqual(etsy.count("https://www.etsy.com/listing/4610143237"), 2)
         self.assertIn("Personal-use edition on Etsy", etsy)
-        self.assertIn("$6.99", etsy)
+        self.assertNotIn("$6.99", etsy)
         self.assertNotIn("<h3>Level Up! 2027 Student Planner</h3>", group)
         self.assertNotIn("18365866", group)
         self.assertNotIn("18381628", group)
@@ -579,7 +579,7 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertNotIn("teacherspayteachers.com", self.home)
         self.assertNotIn("Level Up! 2027 Student Planner", self.home)
         self.assertNotIn("<script src=\"https://", self.shop)
-        self.assertEqual(self.shop.count("application/ld+json"), 1)
+        self.assertEqual(self.shop.count("application/ld+json"), 3)  # BreadcrumbList, ItemList, FAQPage (Dec 12)
 
 
 if __name__ == "__main__":

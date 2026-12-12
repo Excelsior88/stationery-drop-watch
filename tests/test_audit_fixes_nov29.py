@@ -28,14 +28,13 @@ def shop_doc():
 
 
 class ShopPriceLine(unittest.TestCase):
-    def test_etsy_cards_show_regular_price(self):
+    def test_etsy_cards_send_people_to_etsy_for_the_price(self):
+        # Dec 12, 2026 (owner): no static dollar prices on /shop, Amazon or Etsy.
         doc = shop_doc()
         self.assertNotIn("Cyber", doc)
         self.assertNotIn("% off", doc)
-        for item in site.etsy_listings():
-            if site.etsy_listing_url(item):
-                self.assertIn(f"<strong>{item.get('price', site.ETSY_PRICE[0])}</strong> "
-                              f'<span class="muted small">Regular price</span>', doc)
+        self.assertNotIn("<strong>$", doc)
+        self.assertEqual(doc.count("See price on Etsy"), len([i for i in site.etsy_listings() if site.etsy_listing_url(i)]))
 
 
 class PrintDropWording(unittest.TestCase):

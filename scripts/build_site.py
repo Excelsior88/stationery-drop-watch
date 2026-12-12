@@ -2282,7 +2282,7 @@ def build_tpt_page():
     items_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Stationery Drop Watch on Teachers Pay Teachers",
                 "numberOfItems": n,
                 "itemListElement": [item_ld(i, p) for i, p in enumerate(TPT_PRODUCTS)]}
-    title = "Teachers Pay Teachers resources: Level Up! and Cute Pastel"
+    title = "Teachers Pay Teachers Resources"  # seo_title adds " · Stationery Drop Watch"
     desc = f"All {n} classroom printables in our Teachers Pay Teachers store: Level Up! planners and sets for grades 2-5, and Cute Pastel visual supports for PreK-2."
     return fname, page(fname, title, desc, body, ld=(crumbs_ld(("shop/", "Shop"), (fname, "Teachers Pay Teachers")), items_ld))
 
@@ -5450,9 +5450,9 @@ SHOP_TPT = [
 # on 2026-11-25 (about 10:55 AM ET), the same as the 6x9 edition it replaces on /shop.
 # B0HV12KYY5 (Dump First, Sort Later, A5 paperback) was $14.99 in the buy box (In Stock, sold by Amazon.com)
 # on its Amazon page on 2026-12-05 (about 10:20 PM ET).
-AMAZON_LIST_PRICES = {"B0HPBDNS7F": "$19.99", "B0HQ5TLDK3": "$14.99", "B0HQ5X3C7D": "$16.99",
-                      "B0HP9PXSR1": "$14.99", "B0HRTLMZ1M": "$14.99", "B0HRTTCH4D": "$14.99",
-                      "B0HQW8273V": "$19.99", "B0HSTYDQ8K": "$14.99", "B0HV12KYY5": "$14.99"}
+# Dec 12, 2026 (owner approved dropping static prices on /shop): no Amazon list prices are printed, because nothing keeps
+# them current. Every Amazon card falls back to "See price on Amazon". General price talk stays fine.
+AMAZON_LIST_PRICES = {}
 SHOP_LABELS = {"B0HRTLMZ1M": "2027 Planner, Blush", "B0HSTYDQ8K": "Habit & Mood Tracker Journal", "B0HQ5X3C7D": "Reading Journal",
                "B0HV12KYY5": "Dump First, Sort Later", "B0HRTTCH4D": "2027 Planner for Men", "B0HQW8273V": "Level Up! My 2027 Planner"}
 SHOP_ORDER = ("B0HRTLMZ1M", "B0HSTYDQ8K", "B0HQ5X3C7D", "B0HV12KYY5", "B0HRTTCH4D", "B0HQW8273V")
@@ -5794,29 +5794,11 @@ def shop_cta_line():
         return "Planners, journals, and printable inserts we make, printed on Amazon and as PDFs on Etsy"
     return "2027 planners and journals we make, printed on Amazon and printable on Etsy"
 
+SHOP_LASTMOD = "2026-12-12"  # Dec 12: static prices dropped, sizes and formats table, FAQ, ItemList and FAQPage data
+
 def shop_lastmod():
-    if BOOKISH_URL:
-        return BOOKISH_LASTMOD  # Dec 2: Bookish Sticker Co family banner on /shop and in the footer
-    if PRINT_DROP_URL:
-        return PRINT_DROP_LASTMOD  # Nov 26: The Print Drop card
-    if any(e.get("id") in {"spin-lift-unfold", "a5-cozy"} and etsy_listing_url(e) for e in SHOP_ETSY):
-        return "2026-11-22"
-    # Shop facts changed 2026-11-18 (Happy Mail & Washi Club and Seasonal Reset Dashboards).
-    if any(e.get("id") in {"happy-mail", "seasonal-dashboards"} and etsy_listing_url(e) for e in SHOP_ETSY):
-        return "2026-11-18"
-    # Shop facts changed 2026-11-17 (Teachers Pay Teachers section is two collection cards).
-    if SHOP_TPT:
-        return "2026-11-23"  # Nov 23: link to the Teachers Pay Teachers page
-    # Shop facts changed 2026-11-13 (The Holiday Planner Pages listing).
-    if any(e.get("id") == "holiday-planner" and etsy_listing_url(e) for e in SHOP_ETSY):
-        return "2026-11-13"
-    # Shop facts changed 2026-11-10 (Lines for the Grid Page listing). The Nov 12
-    # refresh changed the page HTML, so the sitemap floor is that later date.
-    if any(e.get("id") == "lines-grid" and etsy_listing_url(e) for e in SHOP_ETSY):
-        return "2026-11-12"
-    if any(e.get("kind") == "insert" and etsy_listing_url(e) for e in SHOP_ETSY):
-        return "2026-11-08"
-    return "2026-11-03"
+    """Sitemap lastmod for /shop/: the day its content last changed. Bump SHOP_LASTMOD with any /shop change."""
+    return SHOP_LASTMOD
 
 # The Print Drop: the owner's sister site, a free beta planner page studio.
 # Every phrase below comes from https://theprintdrop.com/ or its beta studio,
@@ -6005,13 +5987,13 @@ def guard_release(fname, doc):
         raise SystemExit(f"{fname}: Soft Days card missing from this shop build")
     if not shown or not fname.endswith("shop/index.html"):
         return
-    i = doc.find("Soft Days Narrow Planner Inserts")
-    start = doc.rfind('<li class="shop-card"', 0, i)
+    i = doc.find('<li class="shop-card" id="soft-days"')  # the card itself, not the title in the page's JSON-LD
+    start = doc.rfind('<li class="shop-card"', 0, i + 1)
     end = doc.find("</div></li>", i)
     card = doc[start:end + len("</div></li>")]
     text = html.unescape(card)
     for needed in ("Not a Hobonichi product", "not affiliated", "personal use", "85 × 175 mm",
-                   "16 designs", "$3.99", "actual size (100%)", "25 mm"):
+                   "16 designs", "See price on Etsy", "actual size (100%)", "25 mm"):
         if needed not in text:
             raise SystemExit(f"{fname}: Soft Days card is missing {needed!r}")
     for banned in ("tested in a hobonichi weeks mega", "traveler", "unverified", "perfect fit",
@@ -6025,14 +6007,129 @@ def guard_release(fname, doc):
         url = etsy_listing_url(item)
         if card.count(url) < 2 or "Etsy listing not published yet" in card or "not a live listing" in card:
             raise SystemExit(f"{fname}: published Soft Days card has the wrong listing state")
-        price = item.get("price", ETSY_PRICE[0])
-        if f"<strong>{price}</strong>" not in card or "Regular price" not in card:
-            raise SystemExit(f"{fname}: Soft Days must show its regular price")
+        if "See price on Etsy" not in card or "<strong>$" in card:
+            raise SystemExit(f"{fname}: Soft Days must send people to Etsy for the price, with no fixed price")
         if "Cyber" in card or "% off" in card:
             raise SystemExit(f"{fname}: Soft Days still shows an Etsy sale line")
     else:
         if "etsy.com" in card or "not a live listing" not in card or "Etsy listing not published yet" not in card:
             raise SystemExit(f"{fname}: preview Soft Days card is not gated")
+
+SHOP_TITLE = "2027 Planners, Journals & Printables"  # seo_title adds " · Stationery Drop Watch" (60 characters)
+SHOP_DESC = ("Our 2027 A5 dot grid planners, a reading journal and a habit tracker on Amazon; printable PDFs on Etsy; "
+             "classroom printables on Teachers Pay Teachers.")
+
+# Sizes and formats, read from each book's own Amazon page on Dec 12, 2026 (Print length, Dimensions, the "Details" lines of the
+# description, and the Format swatch). A dash means the page does not say. Shipper / Seller on all nine pages was Amazon.com.
+# B0HPBDNS7F: Amazon's Format swatch says Hardcover while its description text says "paperback"; the swatch (and the Dimensions) win.
+# (asin, title, edition, binding, trim, pages, interior, dated or undated)
+SHOP_SPECS = (
+    ("B0HRTLMZ1M", "2027 Planner, Blush", "A5 edition", "Paperback", "5.83 x 8.27 in (A5)", "174", "Color", "Dated Jan 1 to Dec 31, 2027, Monday start"),
+    ("B0HPBDNS7F", "2027 Planner, Blush", "8.5x11 edition", "Hardcover", "8.5 x 11 in", "172", "Black and white", "Dated Jan 1 to Dec 31, 2027, Sunday start"),
+    ("B0HSTYDQ8K", "Habit & Mood Tracker Journal", "A5 edition", "Paperback", "5.83 x 8.27 in (A5)", "168", "Black and white, white paper", "Undated, 12 months"),
+    ("B0HQ5TLDK3", "Habit & Mood Tracker Journal", "6x9 edition", "Paperback", "6 x 9 in", "166", "\u2014", "Undated, 12 months"),
+    ("B0HQ5X3C7D", "Reading Journal", "", "Paperback", "7 x 10 in", "152", "White paper", "Undated"),
+    ("B0HV12KYY5", "Dump First, Sort Later", "", "Paperback", "5.83 x 8.27 in (A5)", "194", "Black and white, cream paper", "Undated"),
+    ("B0HRTTCH4D", "2027 Planner for Men", "A5 edition", "Paperback", "5.83 x 8.27 in (A5)", "174", "Color", "Dated Jan 1 to Dec 31, 2027, Monday start"),
+    ("B0HP9PXSR1", "2027 Planner for Men", "8.5x11 edition", "Paperback", "8.5 x 11 in", "172", "Black and gray ink on white paper", "Dated weekly pages, Dec 27, 2026 to Jan 1, 2028, Sunday start"),
+    ("B0HQW8273V", "Level Up! My 2027 Planner", "", "Paperback", "8.5 x 11 in", "168", "Full color", "Dated Jan to Dec 2027, Monday start"),
+)
+
+# Visible FAQ and FAQPage data come from this one list, so the two always match word for word.
+SHOP_FAQ = (
+    ("Where can I buy Stationery Drop Watch planners and journals?",
+     "Our printed planners and journals are sold and shipped by Amazon. Our printable planner PDFs and tip-ins are on Etsy, and our "
+     "classroom printables are on Teachers Pay Teachers. We sell only our own planners, journals and printables. We don't resell "
+     "Hobonichi or any other brand's products. Each card on this page links to the product's own page, where you can see the current price."),
+    ("Are the journals dot grid?",
+     "Some are. In the A5 editions of the 2027 Planner, Blush and the 2027 Planner for Men, every week has dot grid space for each day. "
+     "Dump First, Sort Later has open 5 mm dot grid dump pages on cream paper. The A5 Habit & Mood Tracker Journal has 3 dot grid notes "
+     "pages and 1 lined notes page, and the 8.5x11 editions of the two 2027 planners have dot grid notes pages at the back. The Reading "
+     "Journal and Level Up! My 2027 Planner don't list dot grid pages on their Amazon pages."),
+    ("What sizes are available?",
+     "A5 (5.83 x 8.27 in): the 2027 Planner, Blush, the 2027 Planner for Men, the Habit & Mood Tracker Journal and Dump First, Sort Later. "
+     "8.5 x 11 in: Level Up! My 2027 Planner, plus the Sunday-start editions of the 2027 Planner, Blush (hardcover) and the 2027 Planner "
+     "for Men (paperback). 6 x 9 in: the Habit & Mood Tracker Journal. 7 x 10 in: the Reading Journal. Every printed book is a paperback "
+     "except the 8.5x11 edition of the 2027 Planner, Blush, which is a hardcover."),
+    ("How do Etsy printables work?",
+     "Our Etsy printables are instant-download PDFs. After you buy, you download the files from Etsy and print them at home or at a print "
+     "shop. They are digital downloads for personal use, and nothing is shipped."),
+    ("What is The Print Drop?",
+     "The Print Drop is our free beta tool for making custom planner pages. You pick a size and a theme, add stickers, washi tape and "
+     "templates, then download a print-ready PDF to print at home."),
+)
+
+def shop_specs_html():
+    rows = ""
+    for asin, title, edition, binding, trim, pages, interior, dating in SHOP_SPECS:
+        link = (f'<a href="{E(own_amazon_link("https://www.amazon.com/dp/" + asin))}" data-own-product rel="noopener" target="_blank">'
+                f'Amazon</a>')
+        sub = f'<span class="sub">{E(edition)}</span>' if edition else ""
+        rows += (f'<tr><th scope="row">{E(title)}{sub}</th>'
+                 f'<td data-label="Binding">{E(binding)}</td><td data-label="Trim size">{E(trim)}</td>'
+                 f'<td data-label="Pages">{E(pages)}</td><td data-label="Interior">{E(interior)}</td>'
+                 f'<td data-label="Dated or undated">{E(dating)}</td><td data-label="Where to buy">{link}</td></tr>\n')
+    return ('<h2 id="sizes-and-formats">Sizes and formats</h2>\n'
+            '<p class="muted">Every printed book on this page, with its other editions. Details are read from each book\'s Amazon page. '
+            'A dash means that page does not say.</p>\n'
+            '<div class="table-wrap"><table class="tp-table">\n'
+            '<thead><tr><th scope="col">Book</th><th scope="col">Binding</th><th scope="col">Trim size</th><th scope="col">Pages</th>'
+            '<th scope="col">Interior</th><th scope="col">Dated or undated</th><th scope="col">Where to buy</th></tr></thead>\n'
+            f'<tbody>\n{rows}</tbody></table></div>')
+
+def shop_faq_parts():
+    html_ = ('<section class="card faq" id="shop-faq"><h2>Questions about our planners and journals</h2>'
+             + "".join(f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in SHOP_FAQ)
+             + "</section>")
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SHOP_FAQ]}
+    return html_, ld
+
+def _abs_img(path):
+    return BASE + path.split("?")[0].lstrip("/")
+
+def shop_itemlist_ld(books):
+    """ItemList of what /shop lists: the Amazon books, the Etsy printables, The Print Drop and the Teachers Pay Teachers store.
+    No Product or Offer data (nothing here keeps a price current)."""
+    items = [(SHOP_LABELS[a], own_amazon_link(books[a]["url"]), _abs_img(books[a]["cover"])) for a in SHOP_ORDER]
+    items += [(e["title"], etsy_listing_url(e), _abs_img(e["img"])) for e in etsy_listings()]
+    items.append(("The Print Drop", PRINT_DROP_URL, _abs_img(PRINT_DROP_ICON)))
+    items.append(("Stationery Drop Watch on Teachers Pay Teachers", TPT_STORE, _abs_img(SHOP_TPT[0]["tiles"][0]["src"])))
+    return {"@context": "https://schema.org", "@type": "ItemList", "name": "Stationery Drop Watch planners, journals and printables",
+            "numberOfItems": len(items),
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": u, "image": im}
+                                for i, (n, u, im) in enumerate(items)]}
+
+def build_llms_txt():
+    """llms.txt: a plain-text summary for AI tools. No prices on purpose; the marketplace pages hold the current price."""
+    books = {b["id"]: b for b in json.loads((ROOT / "content/editor_picks.json").read_text())["books"]}
+    L = ["# Stationery Drop Watch", "",
+         f"> Stationery Drop Watch is a free restock tracker. It checks {N_STORES} shops {CHECK_FREQ} for Hobonichi Techo 2027, dot grid "
+         "journals and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't "
+         "resell Hobonichi or any other brand's products.", "",
+         "This file lists no prices on purpose. Prices and availability change, so follow a product link to see the current price.", "",
+         "## Our planners, journals and printables", "",
+         f"- [Shop]({url_for('shop/')}): every planner, journal and printable we make, with sizes and formats, and a short FAQ.",
+         f"- [Teachers Pay Teachers resources]({url_for(TPT_PAGE_PATH)}): all {len(TPT_PRODUCTS)} classroom printables in our Teachers Pay Teachers store.",
+         f"- [The Print Drop]({PRINT_DROP_URL}): our free beta tool for making custom planner pages you print at home.", "",
+         "## Printed books on Amazon (sold and shipped by Amazon)", ""]
+    for asin, title, edition, binding, trim, pages, interior, dating in SHOP_SPECS:
+        name = f"{title} ({edition})" if edition else title
+        inner = f" Interior: {interior}." if interior != "\u2014" else ""
+        L.append(f"- [{name}]({own_amazon_link('https://www.amazon.com/dp/' + asin)}): {binding}, {trim}, {pages} pages.{inner} {dating}.")
+    L += ["", "## Printable PDFs on Etsy (instant download, personal use)", ""]
+    for e in etsy_listings():
+        first = re.split(r"(?<=[.!?])\s", e["blurb"].strip())[0]
+        L.append(f"- [{e['title']}]({etsy_listing_url(e)}): Printable PDF. {first}")
+    L += ["", "## Classroom printables on Teachers Pay Teachers", ""]
+    for c in SHOP_TPT:
+        L.append(f"- [{c['title']} on Teachers Pay Teachers]({c['url']}): {c['blurb']}")
+    L.append(f"- [All {len(TPT_PRODUCTS)} Teachers Pay Teachers resources, listed on our site]({url_for(TPT_PAGE_PATH)})")
+    L += ["", "## About the site", "",
+          f"- [Home]({BASE}): restock tracker for Hobonichi Techo 2027, dot grid journals and limited-edition inks.",
+          f"- [FAQ]({url_for('faq/')}): how the tracker works.",
+          f"- [About]({url_for('about/')})", f"- [Terms]({url_for('terms/')}): the tracker and its data are for personal shopping only.", ""]
+    return "\n".join(L)
 
 def build_shop():
     fname = "shop/"
@@ -6154,8 +6251,7 @@ def build_shop():
                        also=SHOP_ALSO.get(a), companion=SHOP_COMPANION.get(a), collapse_details=True)
                   for a in SHOP_ORDER)
     def etsy_price_html(item):
-        price = item.get("price", ETSY_PRICE[0])
-        return f'<p class="shop-price"><strong>{E(price)}</strong> <span class="muted small">Regular price</span></p>'
+        return '<p class="shop-price"><span class="muted">See price on Etsy</span></p>'
     def etsy_card(item):
         url = etsy_listing_url(item)
         sub = item.get("sub", "Printable PDF · instant download from Etsy")
@@ -6164,8 +6260,7 @@ def build_shop():
         if not url:
             sub = item.get("sub_unpublished", sub)
             btn = "Etsy listing not published yet"
-            note = ("Preview only, not a live listing. No public Etsy URL is set, so this card is left out of the public site. "
-                    "The price shown is the approved regular price, US$6.99.")
+            note = "Preview only, not a live listing. No public Etsy URL is set, so this card is left out of the public site."
         return card(item["img"], item["alt"], item["title"], sub, item["blurb"],
                     item.get("details", ["US Letter 8.5 x 11 in", "172 pages"]), url, btn, False, etsy_price_html(item),
                     item.get("inside"), img_class=item.get("img_class", ""),
@@ -6181,18 +6276,16 @@ def build_shop():
     if shop_inserts_public():
         lede = ("Planners, journals, and printable pages we make. Printed books are on Amazon. "
                 "Printable PDFs and tip-ins are on Etsy. Classroom printables are on Teachers Pay Teachers.")
-        title = "Our planners and journals"
-        desc = ("Planners and journals from Stationery Drop Watch: printed books on Amazon, printable PDFs on Etsy, "
-                "and classroom printables on Teachers Pay Teachers.")
         etsy_intro = '<p class="muted">Printable planner PDFs, and undated paper tip-ins you print and cut yourself.</p>'
     else:
         lede = ("Planners and journals we make. Printed books are on Amazon, printable PDFs are on Etsy, "
                 "and classroom printables are on Teachers Pay Teachers.")
-        title = "Our planners and journals"
-        desc = ("Planners and journals from Stationery Drop Watch: printed books on Amazon, printable PDFs on Etsy, "
-                "and classroom printables on Teachers Pay Teachers.")
         etsy_intro = ""
+    title, desc = SHOP_TITLE, SHOP_DESC
+    amz_intro = ('<p class="muted">Sold and shipped by Amazon. Each card links to the book\'s own Amazon page, '
+                 'where you can see the current price.</p>')
     tpt_intro = "Printable classroom resources from our Teachers Pay Teachers store."
+    faq_html, faq_ld = shop_faq_parts()
     body = f"""
 <article class="prose shop shop-wide">
 {crumbs((fname, "Shop"))}
@@ -6201,7 +6294,9 @@ def build_shop():
 <p class="lede">{E(lede)}</p>
 {print_drop_card()}
 <h2>Printed planners and journals on Amazon</h2>
+{amz_intro}
 <ul class="shop-list">{amz}</ul>
+{shop_specs_html()}
 {bookish_card()}
 <h2>Printable PDFs on Etsy</h2>
 {etsy_intro}<ul class="shop-list">{etsy}</ul>
@@ -6209,9 +6304,10 @@ def build_shop():
 <p class="muted">{E(tpt_intro)}</p>
 <ul class="shop-list">{tpt}</ul>
 <p class="tpt-all"><a href="{TPT_PAGE_PATH}">See all our Teachers Pay Teachers resources</a></p>
+{faq_html}
 {signup("shop")}
 </article>"""
-    return fname, page(fname, title, desc, body, ld=(crumbs_ld((fname, "Shop")),))
+    return fname, page(fname, title, desc, body, ld=(crumbs_ld((fname, "Shop")), shop_itemlist_ld(books), faq_ld))
 
 # Single-color marks. Paths are the Simple Icons glyphs (CC0). The circle stays the
 # existing cream, and the mark uses the rust already set on .follow-ico.
@@ -7224,6 +7320,7 @@ def main():
         (SITE / old / "index.html").write_text(redirect_page(new))
     (SITE / "sitemap.xml").write_text(build_sitemap())
     (SITE / "robots.txt").write_text(ROBOTS)
+    (SITE / "llms.txt").write_text(build_llms_txt())
     # No site/CNAME: Cloudflare Pages ignores it, and the file was only a public leftover (audit Nov 29, 2026).
     (SITE / "CNAME").unlink(missing_ok=True)
     for html_path in SITE.rglob("*.html"):
@@ -7232,7 +7329,7 @@ def main():
     if not shop_preview() and SITE.resolve() == (ROOT / "site").resolve():
         sync_trailing_slash_redirects()
     print("shop release gate:", state)
-    print("built", sorted(str(p.relative_to(SITE)) for p in SITE.rglob("*.html")), "+ sitemap.xml, robots.txt")
+    print("built", sorted(str(p.relative_to(SITE)) for p in SITE.rglob("*.html")), "+ sitemap.xml, robots.txt, llms.txt")
 
 if __name__ == "__main__":
     main()
