@@ -60,15 +60,27 @@ jobs:
         continue-on-error: true
         run: python scripts/ink_tracker.py check
 
+      # A runner-wide HTTP 403 (Dec 11, 2026: 1,343/1,478 stock and 353/353 ink "Couldn't check")
+      # is not a stock update. Over half of stock listings unknown, or over 80% of ink listings
+      # unknown, prints ::warning:: and sets blocked=true. Later steps then stay skipped and this
+      # job still exits 0, so the last good commit stays what is live. One shop failing stays under
+      # both lines (scripts/mass_block_guard.py).
+      - name: Skip publish when most checks failed
+        id: massblock
+        run: python scripts/mass_block_guard.py
+
       - name: Build site
+        if: success() && steps.massblock.outputs.blocked != 'true'
         run: python scripts/build_site.py
 
       # Find this run's new in_stock changes before the commit moves HEAD.
       - name: Collect new in-stock changes
         id: fresh
+        if: success() && steps.massblock.outputs.blocked != 'true'
         run: echo "count=$(python scripts/new_in_stock.py /tmp/new_in_stock.json)" >> "$GITHUB_OUTPUT"
 
       - name: Commit data changes (skip timestamp-only updates)
+        if: success() && steps.massblock.outputs.blocked != 'true'
         run: |
           if python scripts/status_changed.py; then
             git config user.name  "drop-watch-bot"
@@ -118,7 +130,7 @@ jobs:
       # Ping the drop-alert webhook only when there's a new in-stock change (or a manual test).
       # URL and key live in repo secrets; never in code. A failed ping never fails the run.
       - name: Ping drop-alert webhook
-        if: steps.fresh.outputs.count != '0' || inputs.test_ping
+        if: success() && steps.massblock.outputs.blocked != 'true' && (steps.fresh.outputs.count != '0' || inputs.test_ping)
         continue-on-error: true
         env:
           DROP_WEBHOOK_URL: ${{ secrets.DROP_WEBHOOK_URL }}
@@ -140,6 +152,7 @@ jobs:
       # data/indexnow-pages.json after the data commit, so they are never committed. cloudflare-pages.yml
       # compares them with the live copy after a deploy. A failure here never blocks the deploy.
       - name: IndexNow page fingerprints
+        if: success() && steps.massblock.outputs.blocked != 'true'
         continue-on-error: true
         run: python scripts/indexnow.py fingerprint
 
@@ -150,6 +163,8 @@ jobs:
       # reads a GitHub Pages deployment. configure-pages stays because the artifact upload expects
       # it, and Cloudflare deploys this artifact.
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        if: success() && steps.massblock.outputs.blocked != 'true'
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: success() && steps.massblock.outputs.blocked != 'true'
         with:
           path: site

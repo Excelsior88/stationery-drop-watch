@@ -1,0 +1,197 @@
+"""Dec 11, 2026 runner HTTP 403: don't claim Inkvent is out of stock, and don't publish a mass failure."""
+import html as htmllib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_site as site
+import mass_block_guard as guard
+
+INKVENT = (site.INKVENT_CAL, site.INKVENT_TEAL)
+
+
+def visible(doc):
+    main = re.search(r"<main.*?</main>", doc, re.S).group(0)
+    return htmllib.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>", "", main, flags=re.S)))
+
+
+class InkventUnknownWordingTests(unittest.TestCase):
+    def setUp(self):
+        self.rows = [r for r in site.INK_ROWS if r["ink_id"] in INKVENT]
+        self.saved = [r["status"] for r in self.rows]
+
+    def tearDown(self):
+        for row, status in zip(self.rows, self.saved):
+            row["status"] = status
+
+    def test_current_data_still_names_the_shops_we_could_read(self):
+        cal = [r for r in self.rows if r["ink_id"] == site.INKVENT_CAL]
+        shops = {r["store_id"] for r in cal}
+        buy = {r["store_id"] for r in cal if r["status"] in site.BUYABLE}
+        checked = {r["store_id"] for r in cal if r["status"] != "unknown"}
+        _, doc = site.build_inkvent()
+        if buy:
+            self.assertIn(f"<strong>{len(buy)} of {len(shops)}</strong>", doc)
+            self.assertNotIn("couldn't check any of the", doc)
+        elif checked and len(checked) != len(shops):
+            self.assertIn(f"none of the {len(checked)} shops we could check", doc)
+        elif not checked and shops:
+            self.assertIn(site._inkvent_could_not_check(len(shops)), doc)
+            site.check_none_claim("where-to-buy-diamine-inkvent-2026/", doc)
+
+    def test_all_unknown_passes_check_none_claim(self):
+        for row in self.rows:
+            row["status"] = "unknown"
+        n_cal = len({r["store_id"] for r in self.rows if r["ink_id"] == site.INKVENT_CAL})
+        n_teal = len({r["store_id"] for r in self.rows if r["ink_id"] == site.INKVENT_TEAL})
+        fname, doc = site.build_inkvent()
+        site.check_none_claim(fname, doc)
+        text = visible(doc)
+        self.assertIn(f"couldn't check any of the {n_cal} shops this run, so availability is unknown", text)
+        self.assertIn(f"couldn't check any of the {n_teal} shops this run, so availability is unknown", text)
+        self.assertEqual(text.count("couldn't check any of the"), 3)  # summary calendar, summary teal, FAQ
+        self.assertNotIn("none of the", text)
+        self.assertNotIn("sold out at 0 of", text)
+        self.assertNotIn("available at 0", text)
+        self.assertNotIn("at least one in stock at", text)
+        self.assertIsNone(site._NONE_CLAIM.search(doc))
+
+    def test_partial_unknown_counts_only_shops_we_could_check(self):
+        cal = [r for r in self.rows if r["ink_id"] == site.INKVENT_CAL]
+        shops = sorted({r["store_id"] for r in cal})
+        self.assertGreaterEqual(len(shops), 2)
+        unknown = set(shops[: len(shops) // 2])
+        for row in cal:
+            row["status"] = "unknown" if row["store_id"] in unknown else "sold_out"
+        checked = len(shops) - len(unknown)
+        fname, doc = site.build_inkvent()
+        site.check_none_claim(fname, doc)
+        text = visible(doc)
+        self.assertIn(f"none of the {checked} shops we could check had it in stock or on preorder", text)
+        self.assertNotIn(f"none of the {len(shops)} shops we check had it", text)
+        self.assertNotIn(f"any of the {len(shops)} shops", text)
+        self.assertIn("sold out at", text)  # some shops were actually read as sold out
+
+
+class MassBlockGuardTests(unittest.TestCase):
+    def test_dec11_full_block_trips(self):
+        blocked, message = guard.decide(1343, 1478, 353, 353)
+        self.assertTrue(blocked)
+        self.assertIn("1343/1478", message)
+        self.assertIn("353/353", message)
+        self.assertIn("exceeds 50%", message)
+        self.assertIn("exceeds 80%", message)
+        self.assertIn("Skipping rebuild, commit, and deploy", message)
+
+    def test_boundaries_and_one_shop(self):
+        self.assertFalse(guard.over_half(739, 1478))   # exactly half of the catalog
+        self.assertTrue(guard.over_half(740, 1478))
+        self.assertFalse(guard.over_eighty(282, 353))  # 282/353 is under 80%
+        self.assertTrue(guard.over_eighty(283, 353))
+        self.assertFalse(guard.decide(216, 1478, 98, 353)[0])  # largest stock shop and largest ink shop
+        self.assertFalse(guard.decide(0, 1478, 11, 353)[0])    # a healthy stock run, a few ink misses
+        self.assertTrue(guard.decide(0, 1478, 353, 353)[0])    # ink fully blocked, stock fine
+        self.assertTrue(guard.decide(1343, 1478, 11, 353)[0])  # stock blocked, ink fine
+        self.assertFalse(guard.decide(0, 0, 0, 0)[0])
+
+    def test_script_exits_zero_and_writes_the_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            stock, ink = tmp / "stock.json", tmp / "ink.json"
+            stock.write_text(json.dumps({"products": [{"status": "unknown"}] * 3 + [{"status": "sold_out"}]}))
+            ink.write_text(json.dumps({"products": [{"status": "in_stock"}]}))
+            out = tmp / "github_output"
+            env = os.environ.copy()
+            env["GITHUB_OUTPUT"] = str(out)
+            blocked_run = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "mass_block_guard.py"), str(stock), str(ink)],
+                env=env, capture_output=True, text=True)
+            self.assertEqual(blocked_run.returncode, 0, blocked_run.stderr)
+            self.assertIn("::warning::", blocked_run.stdout)
+            self.assertIn("3/4 stock listings unknown", blocked_run.stdout)
+            self.assertIn("blocked=true", out.read_text())
+
+            out.write_text("")
+            stock.write_text(json.dumps({"products": [{"status": "in_stock"}] * 10 + [{"status": "unknown"}]}))
+            clear_run = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "mass_block_guard.py"), str(stock), str(ink)],
+                env=env, capture_output=True, text=True)
+            self.assertEqual(clear_run.returncode, 0, clear_run.stderr)
+            self.assertNotIn("::warning::", clear_run.stdout)
+            self.assertIn("blocked=false", out.read_text())
+
+    def test_live_files_follow_the_same_rule_and_exit_zero(self):
+        stock_unknown, stock_total = guard.counts(guard.STOCK)
+        ink_unknown, ink_total = guard.counts(guard.INK)
+        blocked, message = guard.decide(stock_unknown, stock_total, ink_unknown, ink_total)
+        self.assertIn(f"{stock_unknown}/{stock_total}", message)
+        self.assertIn(f"{ink_unknown}/{ink_total}", message)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "github_output"
+            env = os.environ.copy()
+            env["GITHUB_OUTPUT"] = str(out)
+            run = subprocess.run([sys.executable, str(ROOT / "scripts" / "mass_block_guard.py")],
+                                 cwd=ROOT, env=env, capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertIn(f"blocked={'true' if blocked else 'false'}", out.read_text())
+            if blocked:
+                self.assertIn("::warning::", run.stdout)
+            else:
+                self.assertNotIn("::warning::", run.stdout)
+
+
+class WorkflowGuardTests(unittest.TestCase):
+    def test_checker_skips_publish_after_a_mass_block(self):
+        wf = yaml.safe_load((ROOT / ".github/workflows/check-and-deploy.yml").read_text())
+        steps = wf["jobs"]["check"]["steps"]
+        names = [s.get("name") or "" for s in steps]
+        guard_at = names.index("Skip publish when most checks failed")
+        self.assertLess(names.index("Run ink checker"), guard_at)
+        self.assertLess(guard_at, names.index("Build site"))
+        step = steps[guard_at]
+        self.assertEqual(step["id"], "massblock")
+        self.assertIn("python scripts/mass_block_guard.py", step["run"])
+        publish = (
+            "Build site",
+            "Collect new in-stock changes",
+            "Commit data changes (skip timestamp-only updates)",
+            "Ping drop-alert webhook",
+            "IndexNow page fingerprints",
+        )
+        for name in publish:
+            found = next(s for s in steps if s.get("name") == name)
+            self.assertIn("steps.massblock.outputs.blocked != 'true'", found["if"], name)
+            self.assertIn("success()", found["if"], name)
+        for step in steps:
+            uses = step.get("uses") or ""
+            if uses.startswith("actions/configure-pages") or uses.startswith("actions/upload-pages-artifact"):
+                self.assertIn("steps.massblock.outputs.blocked != 'true'", step["if"])
+
+    def test_deploy_leaves_the_live_site_when_no_artifact_was_uploaded(self):
+        text = (ROOT / ".github/workflows/cloudflare-pages.yml").read_text()
+        self.assertNotIn("continue-on-error", text)
+        wf = yaml.safe_load(text)
+        steps = wf["jobs"]["deploy"]["steps"]
+        seen = False
+        for step in steps:
+            if step.get("id") == "artifact":
+                seen = True
+                self.assertIn("github-pages", step["run"])
+                continue
+            if not seen:
+                continue
+            cond = step.get("if") or ""
+            self.assertIn("steps.artifact.outputs.present == 'true'", cond, step.get("name") or step.get("uses"))
+
+
+if __name__ == "__main__":
+    unittest.main()
