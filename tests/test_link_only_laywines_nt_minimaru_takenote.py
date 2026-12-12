@@ -71,11 +71,11 @@ class LinkOnlyAndNewShopsTests(unittest.TestCase):
                     self.assertEqual(p["url"].split("?variant=")[1], str(p["variant_id"]))
         self.assertEqual({sid: len(self.stores[sid]["products"]) for sid in NEW}, {"minimaru": 62, "takenote": 49})  # Dec 7, 2026: +15 / +10 new Weeks, Weeks Mega and HON designs; Dec 8: dead Minimaru A5 V&A Blackthorn (404) removed, owner-approved; Dec 8: dead Minimaru A6 Colors Blue Parasol (404) removed, owner-approved
 
-    def test_checked_total_is_28_and_notebook_therapy_is_not_in_the_we_check_phrase(self):
+    def test_checked_total_is_29_and_notebook_therapy_is_not_in_the_we_check_phrase(self):
         self.assertFalse(site.COUNT_LINK_ONLY_IN_SHOP_TOTALS)
         checked = {s["id"] for s in self.cfg["stores"]
                    if s["products"] and s["platform"] in ("shopify", "hobonichi") and not s.get("link_only")}
-        self.assertEqual(len(checked), 28)  # Laywine's checked again from Nov 26, 2026
+        self.assertEqual(len(checked), 29)  # +Bosc Dec 12, 2026; Laywine's checked again from Nov 26, 2026
         self.assertTrue({"minimaru", "takenote", "laywines"} <= checked)
         self.assertNotIn("notebooktherapy", checked)
         self.assertNotIn("Notebook Therapy", site.dotgrid_where_checked())

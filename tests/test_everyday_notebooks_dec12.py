@@ -11,7 +11,8 @@ SITE = ROOT / "site"
 EVERYDAY = {"lt-hardcover-a5-ruled", "lt-hardcover-a5-squared", "lt-hardcover-a5-blank"}
 NEW_DOTTED = {"Powder", "Rising Sun", "Port Red", "Forest Green", "Stone Blue", "Pacific Green"}
 LT_SHOPS = {"leuchtturm-us", "papermouse", "atlas", "penboutique", "yoseka", "goulet", "lovenotebooks",
-            "journalshop", "buchan", "dromgooles", "cultpens", "goldspot"}
+            "journalshop", "buchan", "dromgooles", "cultpens", "goldspot",
+            "bosc"}  # Bosc Paper Supply Co. added Dec 12, 2026
 
 
 def text(path):

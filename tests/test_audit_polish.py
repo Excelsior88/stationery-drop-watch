@@ -80,7 +80,7 @@ class AuditPolishTests(unittest.TestCase):
         hub = (ROOT / "site" / "dot-grid-journal-restock-tracker" / "index.html").read_text()
         self.assertIn("official US store", hub)
         self.assertIn("own store", hub)
-        self.assertIn("We check Archer and Olive", hub)
+        self.assertIn("Archer and Olive at its official US store", hub)  # Bosc also checked from Dec 12, 2026
 
 
     def test_shop_covers_show_in_full(self):

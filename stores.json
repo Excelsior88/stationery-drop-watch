@@ -454,6 +454,18 @@
    "brand": "archerandolive"
   },
   {
+   "id": "ao-lunar-veil",
+   "label": "Archer and Olive · Lunar Veil dot grid notebook",
+   "type": "Dot grid notebook",
+   "brand": "archerandolive"
+  },
+  {
+   "id": "ao-flourish-self-care-box-2026",
+   "label": "Archer and Olive · Flourish Self Care Box (2026)",
+   "type": "Dot grid journal box",
+   "brand": "archerandolive"
+  },
+  {
    "id": "lt-hardcover-a5",
    "label": "Leuchtturm1917 · Hardcover Medium (A5) dotted notebook",
    "type": "Dot grid notebook",
@@ -14264,6 +14276,401 @@
      "url": "https://www.leuchtturm1917.us/products/hardcover-notebook?variant=48072863940853",
      "variant_id": 48072863940853,
      "source_title": "Hardcover Notebook · Medium (A5) / Dotted / Stone Blue"
+    }
+   ]
+  },
+  {
+   "id": "bosc",
+   "name": "Bosc Paper Supply Co.",
+   "url": "https://boscpapersupplyco.com/",
+   "country": "US",
+   "platform": "shopify",
+   "indie": true,
+   "partner_priority": true,
+   "note": "Independent shop in Midland, Texas. Authorized Archer and Olive and Leuchtturm1917 retailer (owner approval, Dec 12, 2026). Checked per variant.",
+   "products": [
+    {
+     "canonical": "ao-bewitched",
+     "label": "Bewitched · A5 black dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/bewitched-dot-grid-notebook?variant=52980859470135",
+     "variant_id": 52980859470135,
+     "source_title": "Bewitched Dot Grid Notebook · Black"
+    },
+    {
+     "canonical": "ao-bewitched",
+     "label": "Bewitched · A5 white dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/bewitched-dot-grid-notebook?variant=52980859502903",
+     "variant_id": 52980859502903,
+     "source_title": "Bewitched Dot Grid Notebook · White"
+    },
+    {
+     "canonical": "ao-wolf-in-the-night",
+     "label": "Wolf in the Night · A5 black dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/wolf-in-the-night-dot-grid-notebook?variant=52980854620471",
+     "variant_id": 52980854620471,
+     "source_title": "Wolf in the Night Dot Grid Notebook · Black"
+    },
+    {
+     "canonical": "ao-wolf-in-the-night",
+     "label": "Wolf in the Night · A5 white dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/wolf-in-the-night-dot-grid-notebook?variant=52980854653239",
+     "variant_id": 52980854653239,
+     "source_title": "Wolf in the Night Dot Grid Notebook · White"
+    },
+    {
+     "canonical": "ao-apothecary-shelf",
+     "label": "Apothecary Shelf · A5 black dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/apothecary-shelf-dot-grid-notebook?variant=52980854489399",
+     "variant_id": 52980854489399,
+     "source_title": "Apothecary Shelf Dot Grid Notebook · Black"
+    },
+    {
+     "canonical": "ao-apothecary-shelf",
+     "label": "Apothecary Shelf · A5 white dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/apothecary-shelf-dot-grid-notebook?variant=52980854522167",
+     "variant_id": 52980854522167,
+     "source_title": "Apothecary Shelf Dot Grid Notebook · White"
+    },
+    {
+     "canonical": "ao-homespun",
+     "label": "Homespun · A5 white dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/homespun-dot-grid-notebook",
+     "source_title": "Homespun Dot Grid Notebook"
+    },
+    {
+     "canonical": "ao-writers-desk",
+     "label": "The Writer's Desk · A5 white dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/archer-olive-writers-desk-dot-grid-notebook",
+     "source_title": "The Writer’s Desk Dot Grid Notebook"
+    },
+    {
+     "canonical": "ao-harvest-moon",
+     "label": "Harvest Moon · A5 dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/archer-olive-harvest-moon-dot-grid-notebook?variant=52823909597495",
+     "variant_id": 52823909597495,
+     "source_title": "Harvest Moon Dot Grid Notebook · A5"
+    },
+    {
+     "canonical": "ao-harvest-moon",
+     "label": "Harvest Moon · pocket dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/archer-olive-harvest-moon-dot-grid-notebook?variant=52823909630263",
+     "variant_id": 52823909630263,
+     "source_title": "Harvest Moon Dot Grid Notebook · Pocket"
+    },
+    {
+     "canonical": "ao-moonlit-garden",
+     "label": "Moonlit Garden · A5 dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/moonlit-garden-dot-grid-notebook",
+     "source_title": "Moonlit Garden Dot Grid Notebook"
+    },
+    {
+     "canonical": "ao-berries-vines",
+     "label": "Berries & Vines · A5 dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/berries-vines-dot-grid-notebook",
+     "source_title": "Berries & Vines Dot Grid Notebook"
+    },
+    {
+     "canonical": "ao-wildflowers-framed",
+     "label": "Wildflowers Framed · A5 dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/wildflowers-framed-dot-grid-notebook",
+     "source_title": "Wildflowers Framed Dot Grid Notebook"
+    },
+    {
+     "canonical": "ao-wildflowers",
+     "label": "Wildflowers · A5 dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/wildflowers-dot-grid-notebook",
+     "source_title": "Wildflowers Dot Grid Notebook"
+    },
+    {
+     "canonical": "ao-flourish-self-care-box-2026",
+     "label": "Flourish Self Care Box (2026)",
+     "type": "Dot grid journal box",
+     "url": "https://boscpapersupplyco.com/products/flourish-self-care-box-2026",
+     "source_title": "Flourish Self Care Box | 2026"
+    },
+    {
+     "canonical": "ao-antique-floral",
+     "label": "Antique Floral · A5 white dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/antique-floral-dot-grid-notebook",
+     "source_title": "Antique Floral Dot Grid Notebook"
+    },
+    {
+     "canonical": "ao-majestic-skies",
+     "label": "Majestic Skies · A5 white dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/majestic-skies-dot-grid-notebook",
+     "source_title": "Majestic Skies Dot Grid Notebook"
+    },
+    {
+     "canonical": "ao-lunar-veil",
+     "label": "Lunar Veil · A5 white dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/lunar-veil-dot-grid-notebook?variant=51037571907895",
+     "variant_id": 51037571907895,
+     "source_title": "Lunar Veil Dot Grid Notebook · White"
+    },
+    {
+     "canonical": "ao-lunar-veil",
+     "label": "Lunar Veil · A5 black dot grid",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/lunar-veil-dot-grid-notebook?variant=51037571940663",
+     "variant_id": 51037571940663,
+     "source_title": "Lunar Veil Dot Grid Notebook · Black"
+    },
+    {
+     "canonical": "lt-hardcover-a5-ruled",
+     "label": "Hardcover Medium (A5) · ruled · Lilac",
+     "type": "Ruled notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-lilac?variant=49050056327479",
+     "variant_id": 49050056327479,
+     "source_title": "Medium (A5) Hardcover Notebook - Lilac · Ruled",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5-squared",
+     "label": "Hardcover Medium (A5) · squared · Lilac",
+     "type": "Squared notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-lilac?variant=49050056360247",
+     "variant_id": 49050056360247,
+     "source_title": "Medium (A5) Hardcover Notebook - Lilac · Squared",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5-blank",
+     "label": "Hardcover Medium (A5) · blank · Powder",
+     "type": "Blank notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-powder?variant=49050031292727",
+     "variant_id": 49050031292727,
+     "source_title": "Medium (A5) Hardcover Notebook - Powder · Blank",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5",
+     "label": "Hardcover Medium (A5) · dotted · Powder",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-powder?variant=49050031325495",
+     "variant_id": 49050031325495,
+     "source_title": "Medium (A5) Hardcover Notebook - Powder · Dotted"
+    },
+    {
+     "canonical": "lt-hardcover-a5-blank",
+     "label": "Hardcover Medium (A5) · blank · Black",
+     "type": "Blank notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-black?variant=49049837175095",
+     "variant_id": 49049837175095,
+     "source_title": "Medium (A5) Hardcover Notebook - Black · Blank",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5",
+     "label": "Hardcover Medium (A5) · dotted · Black",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-black?variant=49049837207863",
+     "variant_id": 49049837207863,
+     "source_title": "Medium (A5) Hardcover Notebook - Black · Dotted"
+    },
+    {
+     "canonical": "lt-hardcover-a5-ruled",
+     "label": "Hardcover Medium (A5) · ruled · Black",
+     "type": "Ruled notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-black?variant=49049837240631",
+     "variant_id": 49049837240631,
+     "source_title": "Medium (A5) Hardcover Notebook - Black · Ruled",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5-squared",
+     "label": "Hardcover Medium (A5) · squared · Black",
+     "type": "Squared notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-black?variant=49049837273399",
+     "variant_id": 49049837273399,
+     "source_title": "Medium (A5) Hardcover Notebook - Black · Squared",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5-ruled",
+     "label": "Hardcover Medium (A5) · ruled · Lemon",
+     "type": "Ruled notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-lemon?variant=49050120585527",
+     "variant_id": 49050120585527,
+     "source_title": "Medium (A5) Hardcover Notebook - Lemon · Ruled",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5-squared",
+     "label": "Hardcover Medium (A5) · squared · Lemon",
+     "type": "Squared notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-lemon?variant=49050120618295",
+     "variant_id": 49050120618295,
+     "source_title": "Medium (A5) Hardcover Notebook - Lemon · Squared",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5-blank",
+     "label": "Hardcover Medium (A5) · blank · Rising Sun",
+     "type": "Blank notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-rising-sun?variant=49050100039991",
+     "variant_id": 49050100039991,
+     "source_title": "Medium (A5) Hardcover Notebook - Rising Sun · Blank",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5",
+     "label": "Hardcover Medium (A5) · dotted · Rising Sun",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-rising-sun?variant=49050100072759",
+     "variant_id": 49050100072759,
+     "source_title": "Medium (A5) Hardcover Notebook - Rising Sun · Dotted"
+    },
+    {
+     "canonical": "lt-hardcover-a5-ruled",
+     "label": "Hardcover Medium (A5) · ruled · Fox Red",
+     "type": "Ruled notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-fox-red?variant=49050089095479",
+     "variant_id": 49050089095479,
+     "source_title": "Medium (A5) Hardcover Notebook - Fox Red · Ruled",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5-squared",
+     "label": "Hardcover Medium (A5) · squared · Fox Red",
+     "type": "Squared notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-fox-red?variant=49050089128247",
+     "variant_id": 49050089128247,
+     "source_title": "Medium (A5) Hardcover Notebook - Fox Red · Squared",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5-blank",
+     "label": "Hardcover Medium (A5) · blank · Port Red",
+     "type": "Blank notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-port-red?variant=49050069795127",
+     "variant_id": 49050069795127,
+     "source_title": "Medium (A5) Hardcover Notebook - Port Red · Blank",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5",
+     "label": "Hardcover Medium (A5) · dotted · Port Red",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-port-red?variant=49050069827895",
+     "variant_id": 49050069827895,
+     "source_title": "Medium (A5) Hardcover Notebook - Port Red · Dotted"
+    },
+    {
+     "canonical": "lt-hardcover-a5-squared",
+     "label": "Hardcover Medium (A5) · squared · Mint Green",
+     "type": "Squared notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-mint-green",
+     "source_title": "Medium (A5) Hardcover Notebook - Mint Green",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5",
+     "label": "Hardcover Medium (A5) · dotted · Forest Green",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-forest-green",
+     "source_title": "Medium (A5) Hardcover Notebook - Forest Green"
+    },
+    {
+     "canonical": "lt-hardcover-a5-squared",
+     "label": "Hardcover Medium (A5) · squared · Olive",
+     "type": "Squared notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-olive",
+     "source_title": "Medium (A5) Hardcover Notebook - Olive",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5-blank",
+     "label": "Hardcover Medium (A5) · blank · Sage",
+     "type": "Blank notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-sage?variant=49050144375095",
+     "variant_id": 49050144375095,
+     "source_title": "Medium (A5) Hardcover Notebook - Sage · Blank",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5",
+     "label": "Hardcover Medium (A5) · dotted · Sage",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-sage?variant=49050144407863",
+     "variant_id": 49050144407863,
+     "source_title": "Medium (A5) Hardcover Notebook - Sage · Dotted"
+    },
+    {
+     "canonical": "lt-hardcover-a5-ruled",
+     "label": "Hardcover Medium (A5) · ruled · Light Grey",
+     "type": "Ruled notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-light-grey?variant=49050462322999",
+     "variant_id": 49050462322999,
+     "source_title": "Medium (A5) Hardcover Notebook - Light Grey · Ruled",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5-squared",
+     "label": "Hardcover Medium (A5) · squared · Light Grey",
+     "type": "Squared notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-light-grey?variant=49050464551223",
+     "variant_id": 49050464551223,
+     "source_title": "Medium (A5) Hardcover Notebook - Light Grey · Squared",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5",
+     "label": "Hardcover Medium (A5) · dotted · Stone Blue",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-stone-blue",
+     "source_title": "Medium (A5) Hardcover Notebook - Stone Blue"
+    },
+    {
+     "canonical": "lt-hardcover-a5-ruled",
+     "label": "Hardcover Medium (A5) · ruled · Navy",
+     "type": "Ruled notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-navy?variant=49050431947063",
+     "variant_id": 49050431947063,
+     "source_title": "Medium (A5) Hardcover Notebook - Navy · Ruled",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5-squared",
+     "label": "Hardcover Medium (A5) · squared · Navy",
+     "type": "Squared notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-navy?variant=49050431979831",
+     "variant_id": 49050431979831,
+     "source_title": "Medium (A5) Hardcover Notebook - Navy · Squared",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5-blank",
+     "label": "Hardcover Medium (A5) · blank · Pacific Green",
+     "type": "Blank notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-pacific-green?variant=49050398261559",
+     "variant_id": 49050398261559,
+     "source_title": "Medium (A5) Hardcover Notebook - Pacific Green · Blank",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-hardcover-a5",
+     "label": "Hardcover Medium (A5) · dotted · Pacific Green",
+     "type": "Dot grid notebook",
+     "url": "https://boscpapersupplyco.com/products/leuchtturm-a5-notebook-pacific-green?variant=49050396229943",
+     "variant_id": 49050396229943,
+     "source_title": "Medium (A5) Hardcover Notebook - Pacific Green · Dotted"
     }
    ]
   },
