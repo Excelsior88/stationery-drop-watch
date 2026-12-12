@@ -172,6 +172,7 @@
    "sailor-compass-dipton-sheen-ripe-fig-20ml-bottled-ink-limited-edition",
    "sailor-manyo-takenoko-50ml-bottled-ink",
    "sailor-voyage-bottled-ink-set-20ml-set-of-4-20th-anniversary-edition-limited-edition",
+   "sailor-x-plus-pro-gear-casual-l-fountain-pen-and-ink-set-mizutama-20th-anniversary-limited-edition",
    "sailor-x-plus-pro-gear-slim-fountain-pen-and-ink-set-yumeyoi-limited-editon"
   ],
   "goldspot": [
@@ -367,11 +368,17 @@
    "j-herbin-stormy-grey-fountain-pen-ink-bottle",
    "j-herbin-violet-imperial-1670-bottled-fountain-pen-ink",
    "jacques-herbin-1670-anniversary-bottled-ink-in-bleu-ocean",
+   "jacques-herbin-1670-anniversary-bottled-ink-in-caroube-de-chypre",
    "jacques-herbin-1670-anniversary-bottled-ink-in-emerald-of-chivor",
+   "jacques-herbin-1670-anniversary-bottled-ink-in-fuchsia-de-magellan",
    "jacques-herbin-1670-anniversary-bottled-ink-in-opale-nocturne",
    "jacques-herbin-1670-anniversary-bottled-ink-in-rouge-hematite",
+   "jacques-herbin-1670-anniversary-bottled-ink-in-turquoise-de-perse",
+   "jacques-herbin-1670-anniversary-bottled-ink-in-violet-imperial",
+   "jacques-herbin-1798-bottled-fountain-pen-ink-in-amethyste-de-loural",
    "jacques-herbin-1798-bottled-fountain-pen-ink-in-cornaline-degypte",
-   "jacques-herbin-1798-bottled-fountain-pen-ink-in-kyanite-du-nepal"
+   "jacques-herbin-1798-bottled-fountain-pen-ink-in-kyanite-du-nepal",
+   "jacques-herbin-350th-anniversary-bottled-fountain-pen-ink-in-vert-atlantide"
   ],
   "penboutique": [
    "copy-of-sailor-bottled-ink-usa-state-indiana-20ml",
@@ -1124,50 +1131,50 @@
  },
  "shops": {
   "atlas": {
-   "last_ok": "2026-12-11T04:30:10+00:00",
-   "products_scanned": 8846,
+   "last_ok": "2026-12-12T04:19:50+00:00",
+   "products_scanned": 8847,
    "candidates": 114,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "dromgooles": {
-   "last_ok": "2026-12-11T04:30:10+00:00",
-   "products_scanned": 11465,
-   "candidates": 39,
+   "last_ok": "2026-12-12T04:19:50+00:00",
+   "products_scanned": 11478,
+   "candidates": 40,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "goldspot": {
-   "last_ok": "2026-12-11T04:30:10+00:00",
-   "products_scanned": 8084,
-   "candidates": 194,
+   "last_ok": "2026-12-12T04:19:50+00:00",
+   "products_scanned": 8077,
+   "candidates": 189,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "penboutique": {
-   "last_ok": "2026-12-11T04:30:10+00:00",
-   "products_scanned": 11344,
+   "last_ok": "2026-12-12T04:19:50+00:00",
+   "products_scanned": 11352,
    "candidates": 605,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "goulet": {
-   "last_ok": "2026-12-11T04:30:10+00:00",
-   "products_scanned": 3554,
+   "last_ok": "2026-12-12T04:19:50+00:00",
+   "products_scanned": 3573,
    "candidates": 32,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "cultpens": {
-   "last_ok": "2026-12-11T04:30:10+00:00",
-   "products_scanned": 11032,
+   "last_ok": "2026-12-12T04:19:50+00:00",
+   "products_scanned": 11037,
    "candidates": 52,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "yoseka": {
-   "last_ok": "2026-12-11T04:30:10+00:00",
-   "products_scanned": 15832,
+   "last_ok": "2026-12-12T04:19:50+00:00",
+   "products_scanned": 15870,
    "candidates": 17,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "wonder": {
-   "last_ok": "2026-12-11T04:30:10+00:00",
-   "products_scanned": 9949,
+   "last_ok": "2026-12-12T04:19:50+00:00",
+   "products_scanned": 9983,
    "candidates": 11,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
@@ -1178,5 +1185,5 @@
    "baseline_at": "2026-11-22T03:27:08+00:00"
   }
  },
- "last_run": "2026-12-11T04:30:10+00:00"
+ "last_run": "2026-12-12T04:19:50+00:00"
 }

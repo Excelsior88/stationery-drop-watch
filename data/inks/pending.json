@@ -1279,5 +1279,89 @@
   "published_at": "2026-12-10T17:29:43-05:00",
   "baseline": false,
   "approved_into": "herbin-1670-anniversary"
+ },
+ {
+  "id": "find-dromgooles-sailor-x-plus-pro-gear-casual-l-fountain-pen-and-ink-set-mizutama-20th-anniversary-limited-edition",
+  "status": "pending",
+  "store_id": "dromgooles",
+  "brand": "sailor",
+  "url": "https://www.dromgooles.com/products/sailor-x-plus-pro-gear-casual-l-fountain-pen-and-ink-set-mizutama-20th-anniversary-limited-edition",
+  "title": "Sailor x PLUS Pro Gear Casual L Fountain Pen and Ink Set - Mizutama: 20th Anniversary (Limited Edition)",
+  "found_at": "2026-12-12T04:19:50+00:00",
+  "upcoming": null,
+  "published_at": "2026-12-11T16:36:12-06:00",
+  "baseline": false
+ },
+ {
+  "id": "find-goldspot-jacques-herbin-1798-bottled-fountain-pen-ink-in-amethyste-de-loural",
+  "status": "pending",
+  "store_id": "goldspot",
+  "brand": "herbin",
+  "url": "https://goldspot.com/products/jacques-herbin-1798-bottled-fountain-pen-ink-in-amethyste-de-loural",
+  "title": "Jacques Herbin 1798 Bottled Fountain Pen Ink in Amethyste de L'Oural",
+  "found_at": "2026-12-12T04:19:50+00:00",
+  "upcoming": null,
+  "published_at": "2026-12-11T16:45:10-05:00",
+  "baseline": false
+ },
+ {
+  "id": "find-goldspot-jacques-herbin-1670-anniversary-bottled-ink-in-turquoise-de-perse",
+  "status": "pending",
+  "store_id": "goldspot",
+  "brand": "herbin",
+  "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-turquoise-de-perse",
+  "title": "Jacques Herbin 1670 Anniversary Bottled Ink in Turquoise de Perse",
+  "found_at": "2026-12-12T04:19:50+00:00",
+  "upcoming": null,
+  "published_at": "2026-12-11T16:42:44-05:00",
+  "baseline": false
+ },
+ {
+  "id": "find-goldspot-jacques-herbin-350th-anniversary-bottled-fountain-pen-ink-in-vert-atlantide",
+  "status": "pending",
+  "store_id": "goldspot",
+  "brand": "herbin",
+  "url": "https://goldspot.com/products/jacques-herbin-350th-anniversary-bottled-fountain-pen-ink-in-vert-atlantide",
+  "title": "Jacques Herbin 350th Anniversary Bottled Fountain Pen Ink in Vert Atlantide",
+  "found_at": "2026-12-12T04:19:50+00:00",
+  "upcoming": null,
+  "published_at": "2026-12-11T16:36:24-05:00",
+  "baseline": false
+ },
+ {
+  "id": "find-goldspot-jacques-herbin-1670-anniversary-bottled-ink-in-violet-imperial",
+  "status": "pending",
+  "store_id": "goldspot",
+  "brand": "herbin",
+  "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-violet-imperial",
+  "title": "Jacques Herbin 1670 Anniversary Bottled Ink in Violet Imperial",
+  "found_at": "2026-12-12T04:19:50+00:00",
+  "upcoming": null,
+  "published_at": "2026-12-11T16:21:03-05:00",
+  "baseline": false
+ },
+ {
+  "id": "find-goldspot-jacques-herbin-1670-anniversary-bottled-ink-in-caroube-de-chypre",
+  "status": "pending",
+  "store_id": "goldspot",
+  "brand": "herbin",
+  "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-caroube-de-chypre",
+  "title": "Jacques Herbin 1670 Anniversary Bottled Ink in Caroube de Chypre",
+  "found_at": "2026-12-12T04:19:50+00:00",
+  "upcoming": null,
+  "published_at": "2026-12-11T16:14:28-05:00",
+  "baseline": false
+ },
+ {
+  "id": "find-goldspot-jacques-herbin-1670-anniversary-bottled-ink-in-fuchsia-de-magellan",
+  "status": "pending",
+  "store_id": "goldspot",
+  "brand": "herbin",
+  "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-fuchsia-de-magellan",
+  "title": "Jacques Herbin 1670 Anniversary Bottled Ink in Fuchsia de Magellan",
+  "found_at": "2026-12-12T04:19:50+00:00",
+  "upcoming": null,
+  "published_at": "2026-12-11T16:07:57-05:00",
+  "baseline": false
  }
 ]
