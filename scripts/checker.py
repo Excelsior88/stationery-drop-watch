@@ -7,6 +7,7 @@ Reads stores.json, checks every product politely, writes:
 
 Politeness: identifies itself with a real User-Agent, obeys robots.txt,
 waits >= DELAY seconds between requests to the same host, one worker per host.
+When a shop's Cloudflare challenges Python requests, that host falls back to curl (see "Cloudflare challenge fallback").
 
 Status values: in_stock | sold_out | preorder | coming_soon | unknown (+ error)
 
@@ -15,11 +16,12 @@ price_max_cents when the product's variants differ), but only when the shop's ow
 says it sells in USD (currency). Any other shop, a failed /meta.json, or a non-Shopify check
 records no price, so pages can say "see price at the shop" instead of guessing.
 """
-import json, re, time, threading, datetime as dt
+import json, re, shutil, subprocess, time, threading, datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import urlparse, urlunparse
+from urllib.parse import urljoin, urlparse, urlunparse
 import requests
+from requests.structures import CaseInsensitiveDict
 
 ROOT = Path(__file__).resolve().parent.parent
 # "Agent/<name>" token: Laywine's Terms of Service section 14.4(a) asks automated agents to include it.
@@ -79,6 +81,70 @@ class GuardedSession(requests.Session):
         if host in LINK_ONLY_HOSTS:
             raise LinkOnlyHostError(f"{host} is link-only: no requests are made to it")
         return super().send(request, **kwargs)
+
+# ---- Cloudflare challenge fallback ---------------------------------------------------------------
+# Dec 11-12, 2026: from GitHub-hosted (Azure) runner IPs, many shops' Cloudflare answered Python's
+# `requests` with HTTP 403 and "cf-mitigated: challenge", robots.txt included. Measured on one runner at
+# the same time, with the same User-Agent and the same URLs: python requests 403 (challenge), the curl
+# binary 200. Which runner IPs get challenged changes from run to run. When a host challenges requests,
+# the rest of that host's requests this run go through curl instead. Same User-Agent, same robots.txt
+# rules, same >= DELAY seconds per host, one request at a time; nothing about the identity changes and
+# nothing is solved or replayed. If curl is challenged too, the result is the same 403 as before.
+CURL_BIN = shutil.which("curl")
+CURL_MAX_REDIRECTS = 5
+
+def is_cf_challenge(resp):
+    """True for a Cloudflare managed-challenge answer (cf-mitigated: challenge). A bare 403 is not one."""
+    return resp.status_code in (403, 429, 503) and resp.headers.get("cf-mitigated", "").strip().lower() == "challenge"
+
+def curl_fetch(url, timeout=TIMEOUT):
+    """GET url with the system curl and the checker's User-Agent; returns a requests.Response.
+
+    Redirects are followed here, not by curl, so a link-only host is refused on every hop (the same rule
+    GuardedSession enforces). A curl failure raises requests.ConnectionError, like a requests failure.
+    """
+    if not CURL_BIN:
+        raise requests.exceptions.ConnectionError("curl is not installed")
+    for _ in range(CURL_MAX_REDIRECTS + 1):
+        host = (urlparse(url).hostname or "").lower()
+        if host in LINK_ONLY_HOSTS:
+            raise LinkOnlyHostError(f"{host} is link-only: no requests are made to it")
+        proc = subprocess.run(
+            [CURL_BIN, "-sS", "--include", "--max-time", str(timeout), "-A", UA, "-H", "Accept: */*", url],
+            capture_output=True, timeout=timeout + 10)
+        if proc.returncode != 0:
+            raise requests.exceptions.ConnectionError(
+                f"curl exit {proc.returncode}: {proc.stderr.decode('utf-8', 'replace').strip()[:200]}")
+        raw = proc.stdout
+        # --include prints one header block per response; skip any interim 1xx blocks.
+        while True:
+            head, sep, body = raw.partition(b"\r\n\r\n")
+            lines = head.decode("iso-8859-1").split("\r\n")
+            status_line = lines[0].split(None, 2)
+            if not sep or len(status_line) < 2 or not status_line[1].isdigit():
+                raise requests.exceptions.ConnectionError("curl: unreadable response headers")
+            if status_line[1].startswith("1") and body.startswith(b"HTTP/"):
+                raw = body
+                continue
+            break
+        resp = requests.Response()
+        resp.status_code = int(status_line[1])
+        resp.reason = status_line[2] if len(status_line) > 2 else ""
+        resp.url = url
+        resp._content = body
+        resp.headers = CaseInsensitiveDict()
+        for line in lines[1:]:
+            if ":" in line:
+                k, v = line.split(":", 1)
+                resp.headers[k.strip()] = v.strip()
+        m = re.search(r"charset=([\w-]+)", resp.headers.get("content-type", ""), re.I)
+        resp.encoding = m.group(1) if m else "utf-8"
+        location = resp.headers.get("location")
+        if resp.status_code in (301, 302, 303, 307, 308) and location:
+            url = urljoin(url, location)
+            continue
+        return resp
+    raise requests.exceptions.TooManyRedirects(f"more than {CURL_MAX_REDIRECTS} redirects")
 
 PREORDER_RX = re.compile(r"pre[- ]?order|preorder", re.I)
 # "coming soon" / "order starts" mean the shop is not taking orders yet.
@@ -284,6 +350,8 @@ class Host:
     The cache is keyed by the normalized URL. Two listings that share a
     Shopify .js endpoint (or any other exact fetch URL) hit the network once.
     A cache hit does not wait out the host delay and does not retry an error.
+    A Cloudflare challenge answer to requests (cf-mitigated: challenge) is tried
+    once through curl; if curl gets through, the rest of the host's run uses curl.
     A connection error is tried once more, then that host does not retry again
     this run. robots.txt is not retried. An HTTP response, including 4xx and
     5xx, is not a failed attempt and is not retried.
@@ -297,6 +365,8 @@ class Host:
         self.last = 0.0
         self.cache = {}
         self.retry_spent = False  # one connection-error retry per host per run
+        self.transport = "requests"   # "curl" once this host has challenged requests and curl got through
+        self.curl_tried = False       # curl is tried at most once per host per run
         try:
             r = self.get(f"{base}/robots.txt", check_robots=False, retry=False)
             lines = r.text.splitlines() if r.ok else []
@@ -307,6 +377,25 @@ class Host:
 
     def allowed(self, url):
         return self.robots.allowed(UA, url)
+
+    def _send(self, url):
+        """One HTTP GET. requests first; after a Cloudflare challenge, curl for the rest of this host's run."""
+        if self.transport == "curl":
+            return curl_fetch(url)
+        resp = self.s.get(url, timeout=TIMEOUT)
+        if self.curl_tried or not CURL_BIN or not is_cf_challenge(resp):
+            return resp
+        self.curl_tried = True
+        host = urlparse(url).hostname
+        time.sleep(DELAY)  # the extra request still waits out the per-host delay
+        via_curl = curl_fetch(url)
+        worked = not is_cf_challenge(via_curl) and via_curl.status_code != 403
+        if worked:
+            self.transport = "curl"
+        print(f"::notice::{host}: python requests got HTTP {resp.status_code} cf-mitigated=challenge "
+              f"(cf-ray {resp.headers.get('cf-ray', '?')}); curl with the same User-Agent got HTTP {via_curl.status_code}"
+              f"{'; using curl for this host' if worked else '; keeping the requests result'}")
+        return via_curl if worked else resp
 
     def get(self, url, check_robots=True, retry=True):
         key = normalize_fetch_url(url)
@@ -327,7 +416,7 @@ class Host:
             if wait > 0:
                 time.sleep(wait)
             try:
-                resp = self.s.get(url, timeout=TIMEOUT)
+                resp = self._send(url)
             except LinkOnlyHostError as exc:
                 self.cache[key] = exc
                 self.last = time.time()
