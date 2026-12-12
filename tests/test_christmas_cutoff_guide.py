@@ -122,6 +122,10 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         self.assertNotIn("Order by Tuesday, December 15 to receive an online order", text)
         self.assertIn("The Parcel Post cutoff, Wednesday, December 2, has passed", text)  # Minimaru, New Zealand
         self.assertIn("the Parcel Post cutoff there, Wednesday, December 9, has passed", text)  # Minimaru, Northern Territory, passed Dec 10
+        self.assertIn("the Parcel Post cutoff there, Friday, December 11, has passed", text)  # Minimaru, Western Australia, passed Dec 12
+        self.assertIn("The FedEx Priority cutoff, Friday, December 11, has passed", text)  # Goulet intl, passed Dec 12
+        self.assertIn("the Standard Shipping cutoff there, Friday, December 11, has passed", text)  # Milligram NT/WA, passed Dec 12
+        self.assertIn("The earliest shop dates still ahead are Monday, Dec 14", text)
         self.assertIn("Order by Tuesday, December 15 with Parcel Post, or Wednesday, December 16 with Express Post, to Victoria", text)
         self.assertIn("not a US cutoff", text)
         self.assertIn("Christmas delivery is not guaranteed", text)
@@ -231,14 +235,14 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         html = doc()
         self.assertIn(
             '<p class="eyebrow">Guide · Christmas delivery 2026 · checked '
-            '<time class="time-instant" datetime="2026-12-11T07:14:00-05:00">Dec 11, 7:14 AM ET</time>'
+            '<time class="time-instant" datetime="2026-12-12T07:17:00-05:00">Dec 12, 7:17 AM ET</time>'
             ', 12 shops have posted a cutoff</p>',
             html,
         )
         self.assertNotIn("&lt;time", html)
         lede = re.search(r'<p class="lede">(.*?)</p>', html, re.S).group(1)
         # Plain text (no time tag): local-time.js would otherwise rewrite a time tag and repeat the date.
-        self.assertIn("around 7:14 AM ET", lede)
+        self.assertIn("around 7:17 AM ET", lede)
         self.assertNotIn("<time", lede)
         self.assertNotIn("at Dec 1", lede)
 
