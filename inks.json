@@ -1614,9 +1614,11 @@
     },
     {
      "store_id": "goldspot",
-     "url": "https://goldspot.com/products/j-herbin-violet-imperial-1670-bottled-fountain-pen-ink",
-     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Violet Imperial - 50 mL",
-     "color": "Violet Impérial"
+     "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-violet-imperial?variant=51585877213323",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Violet Imperial",
+     "color": "Violet Impérial",
+     "variant_id": 51585877213323,
+     "variant_title": "50ml"
     },
     {
      "store_id": "goulet",
@@ -1644,9 +1646,11 @@
     },
     {
      "store_id": "goldspot",
-     "url": "https://goldspot.com/products/j-herbin-1670-turquoise-de-perse-bottled-ink-50-ml",
-     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Turquoise de Perse - 50 mL",
-     "color": "Turquoise de Perse"
+     "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-turquoise-de-perse?variant=51586730688651",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Turquoise de Perse",
+     "color": "Turquoise de Perse",
+     "variant_id": 51586730688651,
+     "variant_title": "50ml"
     },
     {
      "store_id": "goulet",
@@ -1800,9 +1804,11 @@
     },
     {
      "store_id": "goldspot",
-     "url": "https://goldspot.com/products/j-herbin-caroube-de-chypre-fountain-pen-ink-bottle",
-     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Caroube de Chypre - 50 mL",
-     "color": "Caroube de Chypre"
+     "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-caroube-de-chypre?variant=51585630273675",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Caroube de Chypre",
+     "color": "Caroube de Chypre",
+     "variant_id": 51585630273675,
+     "variant_title": "50ml"
     },
     {
      "store_id": "goulet",
@@ -1867,6 +1873,14 @@
      "color": "Vert Atlantide"
     },
     {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/jacques-herbin-350th-anniversary-bottled-fountain-pen-ink-in-vert-atlantide?variant=51586484830347",
+     "source_title": "Jacques Herbin 350th Anniversary Bottled Fountain Pen Ink in Vert Atlantide",
+     "color": "Vert Atlantide",
+     "variant_id": 51586484830347,
+     "variant_title": "50ml"
+    },
+    {
      "store_id": "goulet",
      "url": "https://www.gouletpens.com/products/jacques-herbin-350-vert-atlantide-50ml-bottled-ink",
      "source_title": "Jacques Herbin 350 Vert Atlantide - 50ml Bottled Ink",
@@ -1919,9 +1933,11 @@
     },
     {
      "store_id": "goldspot",
-     "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-violet-imperial-15-ml",
-     "source_title": "J. Herbin 1670 Anniversary Bottled Ink in Violet Imperial - 15 mL",
-     "color": "Violet Impérial"
+     "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-violet-imperial?variant=51585877180555",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Violet Imperial",
+     "color": "Violet Impérial",
+     "variant_id": 51585877180555,
+     "variant_title": "15ml"
     },
     {
      "store_id": "goldspot",
@@ -1931,9 +1947,11 @@
     },
     {
      "store_id": "goldspot",
-     "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-caroube-de-chypre-15-ml",
-     "source_title": "J. Herbin 1670 Anniversary Bottled Ink in Caroube de Chypre - 15 mL",
-     "color": "Caroube de Chypre"
+     "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-caroube-de-chypre?variant=51585630240907",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Caroube de Chypre",
+     "color": "Caroube de Chypre",
+     "variant_id": 51585630240907,
+     "variant_title": "15ml"
     },
     {
      "store_id": "goldspot",
@@ -1945,15 +1963,19 @@
     },
     {
      "store_id": "goldspot",
-     "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-turquoise-de-perse-15-ml",
-     "source_title": "J. Herbin 1670 Anniversary Bottled Ink in Turquoise de Perse - 15 mL",
-     "color": "Turquoise de Perse"
+     "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-turquoise-de-perse?variant=51586730655883",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Turquoise de Perse",
+     "color": "Turquoise de Perse",
+     "variant_id": 51586730655883,
+     "variant_title": "15ml"
     },
     {
      "store_id": "goldspot",
-     "url": "https://goldspot.com/products/j-herbin-350th-anniversary-bottled-fountain-pen-ink-in-vert-atlantide-15-ml",
-     "source_title": "J. Herbin 350th Anniversary Bottled Fountain Pen Ink in Vert Atlantide - 15 ml",
-     "color": "Vert Atlantide"
+     "url": "https://goldspot.com/products/jacques-herbin-350th-anniversary-bottled-fountain-pen-ink-in-vert-atlantide?variant=51586484797579",
+     "source_title": "Jacques Herbin 350th Anniversary Bottled Fountain Pen Ink in Vert Atlantide",
+     "color": "Vert Atlantide",
+     "variant_id": 51586484797579,
+     "variant_title": "15ml"
     },
     {
      "store_id": "goulet",
@@ -2064,9 +2086,11 @@
     },
     {
      "store_id": "goldspot",
-     "url": "https://goldspot.com/products/j-herbin-1798-amethyste-de-loural-bottled-fountain-pen-ink",
-     "source_title": "Jacques Herbin 1798 Bottled Fountain Pen Ink in Amethyste de L'Oural - 50 mL",
-     "color": "Améthyste de l'Oural"
+     "url": "https://goldspot.com/products/jacques-herbin-1798-bottled-fountain-pen-ink-in-amethyste-de-loural?variant=51586829615243",
+     "source_title": "Jacques Herbin 1798 Bottled Fountain Pen Ink in Amethyste de L'Oural",
+     "color": "Améthyste de l'Oural",
+     "variant_id": 51586829615243,
+     "variant_title": "50ml"
     },
     {
      "store_id": "penboutique",
@@ -2143,9 +2167,11 @@
     },
     {
      "store_id": "goldspot",
-     "url": "https://goldspot.com/products/j-herbin-1798-bottled-fountain-pen-ink-in-amethyste-de-loural-15-ml",
-     "source_title": "J. Herbin 1798 Bottled Fountain Pen Ink in Amethyste de L'Oural - 15 mL",
-     "color": "Améthyste de l'Oural"
+     "url": "https://goldspot.com/products/jacques-herbin-1798-bottled-fountain-pen-ink-in-amethyste-de-loural?variant=51586829582475",
+     "source_title": "Jacques Herbin 1798 Bottled Fountain Pen Ink in Amethyste de L'Oural",
+     "color": "Améthyste de l'Oural",
+     "variant_id": 51586829582475,
+     "variant_title": "15ml"
     },
     {
      "store_id": "penboutique",
@@ -2174,6 +2200,20 @@
    ],
    "display": "colors",
    "note": "Jacques Herbin's shimmering 1798 inks in 15ml bottles."
+  },
+  {
+   "id": "sailor-plus-mizutama-20th",
+   "brand": "sailor",
+   "name": "Sailor x PLUS Mizutama 20th Anniversary pen and ink set (limited edition)",
+   "kind": "Pen and ink set",
+   "added": "2026-12-12",
+   "listings": [
+    {
+     "store_id": "dromgooles",
+     "url": "https://www.dromgooles.com/products/sailor-x-plus-pro-gear-casual-l-fountain-pen-and-ink-set-mizutama-20th-anniversary-limited-edition",
+     "source_title": "Sailor x PLUS Pro Gear Casual L Fountain Pen and Ink Set - Mizutama: 20th Anniversary (Limited Edition)"
+    }
+   ]
   }
  ]
 }
