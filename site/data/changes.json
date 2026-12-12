@@ -6415,5 +6415,23 @@
   "url": "https://www.atlasstationers.com/products/hobonichi-techo-weeks-white-line-black-1",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-12T03:17:54+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Sea Glass (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorssglass/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-12T03:26:58+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks Mega · Sneaker: Mandarin Orange",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-mega-eng-sneaker-mandarin-orange-4580812710046",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
