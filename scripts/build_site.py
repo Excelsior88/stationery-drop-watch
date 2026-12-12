@@ -492,9 +492,13 @@ HOBO_TRACKER = "hobonichi-restock-tracker/"
 # NAV is not part of the tracker count. The calendar, guides, and shop are resources, not extra trackers.
 NAV_TRACKERS = ([(HOBO_TRACKER, "Hobonichi tracker")] + [(SECTIONS[k]["slug"] + "/", SECTIONS[k]["nav"]) for k in LIVE]
                 + ([(INK_SLUG + "/", INK_NAV)] if INK_LIVE else []))
-# Shop stays in the header, after the trackers, and is not one of them.
+# Desktop header (owner t3027u, Dec 12, 2026): a Trackers dropdown, then these four links on one row.
+# Follow us lives in the footer and the mobile Menu panel only.
 NAV = [("hobonichi-2027/", "2027 calendar"), ("guides/", "Guides"),
-       ("follow/", "Follow us"), ("about/", "About")]
+       ("shop/", "Shop"), ("about/", "About")]
+# Mobile Menu panel: every tracker, then the rest of the site, including Follow us.
+NAV_MENU = [("hobonichi-2027/", "2027 calendar"), ("guides/", "Guides"),
+            ("follow/", "Follow us"), ("about/", "About"), ("shop/", "Shop")]
 
 def tracker_count_label():
     """Eyebrow count of restock trackers only (Hobonichi plus each section that has listings)."""
@@ -705,14 +709,21 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
     trk = "".join(nav_a(h, t) for h, t in NAV_TRACKERS)
     if LAMY_LIVE:  # the Lamy release calendar sits beside the trackers but is not one (not in NAV_TRACKERS or the count)
         trk += nav_a(LAMY_SLUG + "/", LAMY_NAV)
-    # Trackers lead. Shop is a separate link at the end of the rest of the nav, not a fifth tracker.
-    rest = "".join(nav_a(h, t) for h, t in NAV) + nav_a("shop/", "Shop")
-    nav_inner = f'<span class="nav-trackers">{trk}</span><span class="nav-rest">{rest}</span>'
-    # Desktop shows the bar. Narrow screens use a Menu disclosure, which opens without JavaScript.
+    # Desktop bar (owner t3027u, Dec 12, 2026): five items on one row. The trackers sit in a Trackers dropdown
+    # (details/summary, so it opens by click, tap, Enter or Space without JavaScript; app.js closes it on an
+    # outside click or Escape). The summary is marked when the current page is a tracker or sits under one.
+    trk_hrefs = [h for h, _ in NAV_TRACKERS] + ([LAMY_SLUG + "/"] if LAMY_LIVE else [])
+    trk_cur = " is-current" if any(cur(h) for h in trk_hrefs) else ""
+    bar_inner = (f'<details class="nav-dropdown{trk_cur}"><summary>Trackers</summary>'
+                 f'<div class="nav-dropdown-panel">{trk}</div></details>'
+                 + "".join(nav_a(h, t) for h, t in NAV))
+    # Narrow screens use a Menu disclosure: every tracker, then the rest of the site (Follow us included).
+    menu_inner = (f'<span class="nav-trackers">{trk}</span>'
+                  f'<span class="nav-rest">{"".join(nav_a(h, t) for h, t in NAV_MENU)}</span>')
     # The wrapper is a div, not a nav: the bar and the menu are separate landmarks, never nested.
-    nav = (f'<nav class="site-nav site-nav-bar" aria-label="Main">{nav_inner}</nav>'
+    nav = (f'<nav class="site-nav site-nav-bar" aria-label="Main">{bar_inner}</nav>'
            f'<details class="nav-menu"><summary>Menu</summary>'
-           f'<nav class="site-nav site-nav-panel" aria-label="Menu">{nav_inner}</nav></details>')
+           f'<nav class="site-nav site-nav-panel" aria-label="Menu">{menu_inner}</nav></details>')
     foot_items = list(NAV_TRACKERS) + ([(LAMY_SLUG + "/", LAMY_NAV)] if LAMY_LIVE else []) + [
         ("guides/", "Guides"), ("hobonichi-2027/", "2027 calendar"), ("sold-out-everywhere/", "Sold out everywhere"), ("shop/", "Shop"),
         ("follow/", "Follow us"),
@@ -2001,8 +2012,8 @@ def shop_order_note():
     return (f'<h2 id="shop-order">How shops are ordered</h2>\n'
             f'<p>In tracker and shop tables, listings are sorted by stock status first: in stock, then preorder, not yet on sale, '
             f'sold out, couldn&rsquo;t check, and link only. Within the same status, shops that reached out to work with us '
-            f'directly are listed first: {E(names)}. We don&rsquo;t charge for this, and it never puts a shop above one with a '
-            f'better status.</p>')
+            f'directly are listed first: {E(names)}. We don&rsquo;t charge for this, and in-stock shops always '
+            f'appear ahead of sold-out ones.</p>')
 
 def build_transparency():
     """Transparency page: businesses that asked us to remove or change information, and what we did.

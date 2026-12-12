@@ -178,10 +178,11 @@ class HomeNoticeCardTests(unittest.TestCase):
         for card in self.cards:
             self.assertIn('<span class="hub-art"><svg', card)
 
-    def test_grid_is_three_wide_and_the_card_spans_the_row_when_it_wraps(self):
+    def test_grid_is_two_by_two_and_one_column_on_phones(self):
+        # Dec 12, 2026 (owner t3027u): four tracker cards, so the old 3-wide grid became a 2x2 (see test_nav_cards_dec12.py).
         css = (ROOT / "site/assets/style.css").read_text()
-        self.assertIn("grid-template-columns:repeat(3,minmax(0,1fr))", css)
-        self.assertIn("@media (max-width:1000px){.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-notice{grid-column:1/-1}}", css)
+        self.assertIn(".hub-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}", css)
+        self.assertIn("@media (max-width:560px){.hub-grid{grid-template-columns:1fr;gap:14px}}", css)
 
 
 GIFT_NOTE = re.compile(r'<aside class="gift-note">.*?</aside>', re.S)
