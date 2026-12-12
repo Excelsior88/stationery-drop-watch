@@ -69,3 +69,20 @@ Left out on purpose: 411-page editions, Some Lines a Day / 5-year notebooks, sof
 ## Archer and Olive
 
 Bosc's five Archer and Olive items we don't track were checked on archerandolive.com (catalog plus `.js`): Bewitched has only the A5 white dot grid variant (no black paper), Berries & Vines has only the pocket listing (no A5), Antique Floral's A5 is blank only (no A5 dot grid), and Lunar Veil and the Flourish Self Care Box (2026) answer 404 on every handle tried. None of them is added here; they are live only at Bosc and are staged on the Bosc branch.
+
+
+## Follow-up (Dec 12, 2026, owner t3019u)
+
+### Kit alert tag
+- New Kit tag `everyday-notebooks` (id 27283429), named like the others (`hobonichi`, `dot-grid`, `inks`).
+- Site: `KIT_TAGS` and `SECTION_KIT_TAG` in `scripts/build_site.py`. Every signup box offers it, and /everyday-notebooks/ pre-ticks only it. The privacy and FAQ lists of trackers now name everyday notebooks.
+- Signup endpoint: the `TAGS` allowlist in `site/functions/api/subscribe.js` (Cloudflare Pages Function). It ships with the normal Pages deploy on merge. No new env var or secret is needed (`KIT_API_KEY` and `TURNSTILE_SECRET` are unchanged).
+- Alerts (box-local, not in this repo): `/workspace/drop-watch/alerts/send_email.py` maps section `everyday` to this tag. `sdwalerts/facts.py` keeps section `everyday` (it used to fall back to Hobonichi) and links /everyday-notebooks/.
+
+### Partner shops first
+- `stores.json` gets `"partner_priority": true` for shops that reached out to us directly. On this branch that's Laywine's.
+- Within the same stock status, partner shops sort first. They never move ahead of a better status. This applies to:
+  - the tracker list (app.js and the no-JS list)
+  - shop tables on product and design pages, including link-only rows
+  - where-to-buy and Inkvent shop tables
+- The Transparency page has a new "How shops are ordered" section that names the partner shops and says we don't charge for it.

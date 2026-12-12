@@ -4429,6 +4429,7 @@
    "country": "CA",
    "platform": "shopify",
    "indie": true,
+   "partner_priority": true,
    "sitemap": "laywines",
    "cols": [
     "hobonichi"

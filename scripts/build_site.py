@@ -246,6 +246,15 @@ def section_shops(sec):
 
 # Shop's home country, from its own site or domain (stores.json "country", first word). Never a shipping claim.
 _REGION_FIX = {}  # id -> country tag, for a shop whose stores.json "country" is missing
+# Partner shops (stores.json "partner_priority": true): shops that reached out to us directly (owner t3019u, Dec 12, 2026).
+# Within the same stock status they sort ahead of other shops; they never jump a better status. Works for checked and
+# link-only listings alike. The Transparency page says so.
+PRIORITY_SHOPS = frozenset(x["id"] for x in stores["stores"] if x.get("partner_priority"))
+
+def shop_priority(store_id):
+    """0 for a partner shop, 1 for every other shop. Use it right after the status rank in a sort key."""
+    return 0 if store_id in PRIORITY_SHOPS else 1
+
 REGION = {x["id"]: _REGION_FIX.get(x["id"]) or (x.get("country") or "").split()[0] for x in stores["stores"]}
 REGION_NAME = {"US": "United States", "CA": "Canada", "SG": "Singapore", "UK": "United Kingdom", "AU": "Australia", "JP": "Japan"}
 assert all(REGION[x["id"]] in REGION_NAME for x in stores["stores"]), "every shop needs a country tag"
@@ -766,8 +775,12 @@ KIT_SIGNUP_ACTION = "/api/subscribe"
 # Public Turnstile sitekey for stationerydropwatch.com (managed mode). SDW_TURNSTILE_SITEKEY overrides it for local and
 # preview builds (Cloudflare's always-pass test key 1x00000000000000000000AA).
 TURNSTILE_SITEKEY = os.environ.get("SDW_TURNSTILE_SITEKEY", "0x4AAAAAAGM1G3F90gZdAcnK")
-# Kit tag ids (hobonichi, dot-grid, inks). The form posts them as tags[]; alerts send to one tag per tracker.
-KIT_TAGS = (("hobonichi", "26280763", "Hobonichi"), ("dot-grid", "26280764", "Dot grid journals"), ("inks", "26280765", "Limited-edition inks"))
+# Kit tag ids (hobonichi, dot-grid, inks, everyday-notebooks). The form posts them as tags[]; alerts send to one tag per tracker.
+# everyday-notebooks (27283429) was created Dec 12, 2026 (owner t3019u). site/functions/api/subscribe.js allows the same ids.
+KIT_TAGS = (("hobonichi", "26280763", "Hobonichi"), ("dot-grid", "26280764", "Dot grid journals"), ("inks", "26280765", "Limited-edition inks"),
+            ("everyday-notebooks", "27283429", "Everyday notebooks"))
+# Site section -> Kit tag slug (the tracker page pre-ticks its own tag).
+SECTION_KIT_TAG = {"hobonichi": "hobonichi", "dotgrid": "dot-grid", "inks": "inks", "everyday": "everyday-notebooks"}
 KIT_PRIVACY_URL = "https://kit.com/privacy"
 
 # Page types: trackers (home + GROUPS) use hero + .layout with a sidebar; guides and info pages use article.prose.
@@ -775,7 +788,7 @@ KIT_PRIVACY_URL = "https://kit.com/privacy"
 # Tracker, product and design pages add a compact repeat at the bottom (id="alerts-bottom").
 SIGNUP_ACTION = KIT_SIGNUP_ACTION
 
-# One Kit list with a tag per tracker (Hobonichi, dot grid journals, limited-edition inks): a subscriber gets restock emails
+# One Kit list with a tag per tracker (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks): a subscriber gets restock emails
 # for the trackers they tick, plus occasional site updates. Tracker, product and design labels name the brand or category
 # on that page, never a single design or SKU. The signup note is the same on every box,
 # including the shop, and mentions confirmation because Kit's form is double opt-in.
@@ -784,7 +797,7 @@ SIGNUP_ACTION = KIT_SIGNUP_ACTION
 # 7 sold out within an hour and 14 within 6 hours. Re-check it before changing the wording.
 SPEED_LINE = "Restocks often sell out within hours."
 LIST_LINE = (
-    "Free restock emails for the trackers you pick: Hobonichi, dot grid journals and limited-edition inks. "
+    "Free restock emails for the trackers you pick: Hobonichi, dot grid journals, limited-edition inks and everyday notebooks. "
     "Pick at least one, plus an occasional update when we add a tracker or release something new. "
     "Unsubscribe anytime. We'll email you a confirmation link. You aren't on the list until you click it."
 )
@@ -798,8 +811,7 @@ SIGNUP_LABELS = {
     "hobonichi": "Get an email when Hobonichi items restock",
     "dotgrid": "Get an email when dot grid journals restock",
     "inks": "Get an email when limited-edition inks restock",
-    # No Kit tag for everyday notebooks yet: the page keeps the one-list label with every tracker ticked.
-    "everyday": ONE_LIST_LABEL,
+    "everyday": "Get an email when everyday notebooks restock",
 }
 
 def signup_for(subject=None, back=None, section=None, placement="top", compact=False):
@@ -807,7 +819,7 @@ def signup_for(subject=None, back=None, section=None, placement="top", compact=F
     subject and back stay on the signature so older callers still work; section picks the label.
     compact is the short bar under a tracker intro. The bottom repeat stays the full box."""
     label = SIGNUP_LABELS.get(section, ONE_LIST_LABEL)
-    pre = {"hobonichi": "hobonichi", "dotgrid": "dot-grid", "inks": "inks"}.get(section)
+    pre = SECTION_KIT_TAG.get(section)
     return signup(label=label, note=LIST_LINE, placement=placement, kicker=TAGLINE, preselect=pre, compact=compact)
 
 def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE, preselect=None, compact=False):
@@ -927,7 +939,7 @@ def link_listings(match):
 def link_status_rows(ls):
     """Table rows for link-only listings: the shop's own page, no status and no check time."""
     rows = []
-    for l in sorted(ls, key=lambda l: (l["store"], l["label"])):
+    for l in sorted(ls, key=lambda l: (shop_priority(l["store_id"]), l["store"], l["label"])):
         rows.append(f"""<tr class="link-only-row" data-store="{E(l['store_id'])}" data-status="link_only" data-size="{E(listing_size(l))}" data-lang="{E(listing_language(l))}" data-country="{E(REGION.get(l['store_id'], ''))}"><td><a href="{E(l['url'])}" rel="noopener" target="_blank">{E(l['store'])}</a>{region_tag(l['store_id'])} <span class="sub">{E(l.get('title') or l['label'])}</span></td>
   <td>{status_badge("link_only")} <span class="sub">{LINK_HINT}</span></td></tr>""")
     return "".join(rows)
@@ -1115,7 +1127,7 @@ def official_note(l):
 def compare_product(ls):
     """One product, every shop that lists it, so the statuses sit next to each other."""
     order = {"in_stock": 0, "preorder": 1, "coming_soon": 2, "sold_out": 3, "unknown": 4, "link_only": 5}
-    ls = sorted(ls, key=lambda r: (order.get(r["st"], 9), r["s"].lower()))
+    ls = sorted(ls, key=lambda r: (order.get(r["st"], 9), shop_priority(r["sid"]), r["s"].lower()))
     h = ls[0]
     name = f'<a href="{E(h["dp"])}">{E(h["gn"])}</a>' if h.get("dp") and not h.get("dpl") else E(h["gn"])
     shops = len({r["sid"] for r in ls})
@@ -1228,6 +1240,8 @@ def tracker_rows(prods, out_everywhere=None, links=()):
         rows.append(dict(g=product_key(p), p=p["label"], gn=canon.get(p.get("canonical") or "", p["label"]), c=p.get("canonical") or "", t=p["type"], s=p["store"], sid=p["store_id"], rg=REGION.get(p["store_id"], ""), st=p["status"],
                  u=safe_href(p["url"], p.get("store_id", "")), title=p.get("title") or "",
                  sz=listing_size(p), lg=listing_language(p), famn=famn, fam=fam, fo=fam_index.get(fam, 99)))
+        if p["store_id"] in PRIORITY_SHOPS:
+            rows[-1]["pr"] = 1  # partner shop: app.js lists it first within the same status
         note = official_note(p)
         if note:
             rows[-1]["on"] = note  # app.js shows it under the shop, like compare_product does
@@ -1241,6 +1255,8 @@ def tracker_rows(prods, out_everywhere=None, links=()):
         famn, fam = listing_family(p)
         r = dict(g=product_key(p), p=p["label"], gn=canon.get(p.get("canonical") or "", p["label"]), c=p.get("canonical") or "", t=p["type"], s=p["store"], sid=p["store_id"], rg=REGION.get(p["store_id"], ""), st="link_only",
                  u=safe_href(p["url"], p.get("store_id", "")), title=p.get("title") or "", sz=listing_size(p), lg=listing_language(p), famn=famn, fam=fam, fo=fam_index.get(fam, 99))
+        if p["store_id"] in PRIORITY_SHOPS:
+            r["pr"] = 1
         dp = design_page_for([p])
         if dp:
             r["dp"] = "/" + pretty(dp)
@@ -1753,7 +1769,7 @@ def build_hobonichi():
   <li>Live stock by product: """ + " · ".join(f'<a href="{g["slug"]}/">{E(g["short"])}</a>' for g in GROUPS if not g.get("aux")) + """.</li>
   <li>Shipping times and customs notes are in <a href="#ordering-direct">Ordering direct from Hobonichi</a> above.</li>
   <li>Which shops have it right now: <a href="where-to-buy-hobonichi-2027/">where to buy the Hobonichi Techo 2027</a>. Choosing a size: <a href="hobonichi-techo-vs-cousin-vs-weeks/">Techo vs Cousin vs Weeks</a>.</li>
-  <li><a href="#alerts">Sign up for alerts</a> (above) for free restock emails for Hobonichi, dot grid journals and limited-edition inks. You can unsubscribe anytime.</li>
+  <li><a href="#alerts">Sign up for alerts</a> (above) for free restock emails for Hobonichi, dot grid journals, limited-edition inks and everyday notebooks. You can unsubscribe anytime.</li>
 </ul>
 
 <h2>Sources</h2>
@@ -1801,7 +1817,7 @@ def build_privacy():
 <h1>Privacy</h1>
 <p class="lede">What this site collects, who handles it, and how to reach us. In short: your email address if you sign up for alerts, plus page-view and performance statistics from Cloudflare Web Analytics. The site sets no cookies and runs no ad trackers.</p>
 <h2>Email alerts (Kit)</h2>
-<p>If you sign up for restock alerts, your email address and the trackers you pick (Hobonichi, dot grid journals, limited-edition inks) go to <a href="https://kit.com" target="_blank" rel="noopener">Kit</a>, the service that stores the list and sends the emails. Kit sends a confirmation email first; we only add the address to the list after you click the link. We use it only to send restock alerts for the trackers you chose and occasional site updates. Every email has an unsubscribe link, and you can also email us to be removed. Kit's own privacy policy is at <a href="https://kit.com/privacy" target="_blank" rel="noopener">kit.com/privacy</a>.</p>
+<p>If you sign up for restock alerts, your email address and the trackers you pick (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks) go to <a href="https://kit.com" target="_blank" rel="noopener">Kit</a>, the service that stores the list and sends the emails. Kit sends a confirmation email first; we only add the address to the list after you click the link. We use it only to send restock alerts for the trackers you chose and occasional site updates. Every email has an unsubscribe link, and you can also email us to be removed. Kit's own privacy policy is at <a href="https://kit.com/privacy" target="_blank" rel="noopener">kit.com/privacy</a>.</p>
 <p>Kit tracks basic email opens and link clicks, for example through Kit tracking links such as click.kit-mail3.com and a standard open pixel, so we can see whether restock alerts are read and clean out inactive addresses. Those are email delivery stats, separate from this website, which sets no cookies and runs no ad trackers.</p>
 <p>Clicking unsubscribe stops future alerts by placing your address on a suppression list so we don't re-email you, whereas emailing {mailto_email()} permanently deletes your record.</p>
 <p>We never sell, rent, or share subscriber emails. Alerts run on your consent, and you can email {mailto_email()} anytime to request access, export, or permanent deletion. Data is processed in the United States. The site and alerts are for people 13 and older. If a child under 13 signed up, email {mailto_email()} and we will delete it.</p>
@@ -1977,6 +1993,17 @@ def build_terms():
 </article>"""
     return page(fname, "Terms of Use", "The terms for using Stationery Drop Watch, a free restock tracker: information only, no reselling or bot buying, no guarantee of stock, and Michigan law.", body, ld=(crumbs_ld((fname, "Terms of Use")),))
 
+def shop_order_note():
+    """Transparency: how shops are ordered in tracker and shop tables (partner shops, Dec 12, 2026, owner t3019u)."""
+    if not PRIORITY_SHOPS:
+        return ""
+    names = names_and(sorted(x["name"] for x in stores["stores"] if x["id"] in PRIORITY_SHOPS))
+    return (f'<h2 id="shop-order">How shops are ordered</h2>\n'
+            f'<p>In tracker and shop tables, listings are sorted by stock status first: in stock, then preorder, not yet on sale, '
+            f'sold out, couldn&rsquo;t check, and link only. Within the same status, shops that reached out to work with us '
+            f'directly are listed first: {E(names)}. We don&rsquo;t charge for this, and it never puts a shop above one with a '
+            f'better status.</p>')
+
 def build_transparency():
     """Transparency page: businesses that asked us to remove or change information, and what we did.
     Owner-approved mockup (Nov 23, 2026). Dates are US Eastern Time."""
@@ -2016,7 +2043,7 @@ def build_transparency():
     body = f"""
 <article class="prose">
 {crumbs((fname, "Transparency"))}
-{eyebrow("Transparency", "updated Nov 26, 2026")}
+{eyebrow("Transparency", "updated Dec 12, 2026")}
 <h1>Transparency</h1>
 <p class="lede">We value transparency, and we believe you have a right to know what is and is not on this site so you can make your own decisions. The businesses below have asked us to remove or change information on Stationery Drop Watch. We have listed each one here, with what they asked for, what we removed or changed, what remains, and when.</p>
 <div class="table-wrap"><table class="tp-table">
@@ -2032,6 +2059,7 @@ def build_transparency():
 <tbody>
 {outstanding}
 </tbody></table></div>
+{shop_order_note()}
 <p>Dates are US Eastern Time. If you run a shop or brand and would like something removed, write to {mailto_email()}.</p>
 </article>"""
     desc = "Businesses that asked Stationery Drop Watch to remove or change information, what we removed, and our open permission requests to link-only shops."
@@ -2325,7 +2353,7 @@ def build_about():
 <p>Stationery Drop Watch is operated by Stationery Drop Watch LLC, a Michigan limited liability company.</p>
 </section>
 <h2>How it works</h2>
-<p>A small script visits the public product pages of {n_checked} stores {CHECK_FREQ}, at a polite pace and following each store's robots.txt. It reads whether each listing can be bought right now. On a sold-out Hobonichi Store row, a short note passes on what Hobonichi's own store data says: a restock is planned, a restock is undecided, or sales have ended. Each brand family has its own section, never mixed: the <a href="{HOBO_TRACKER}">Hobonichi tracker</a> (the official store and independent shops){"".join(f', <a href="{SECTIONS[k]["slug"]}/">{E(SECTIONS[k]["name"])}</a> ({E(shop_names(k))})' for k in LIVE)}{f', and <a href="{INK_SLUG}/">limited-edition and anniversary fountain pen inks</a> (Diamine, Sailor, Robert Oster and Jacques Herbin, only at shops on each brand\'s own dealer list)' if INK_LIVE else ''}.{f' Separately, our <a href="{LAMY_SLUG}/">Lamy release calendar</a> lists Lamy&#x27;s special and limited edition pens, when each was first listed, and the authorized shops that sell them. It is not a tracker, and we don&#x27;t check stock on those links.' if LAMY_LIVE else ''} When a sold-out Hobonichi or dot grid listing becomes available again, it shows up in <a href="index.html#restocked">Recent restocks</a>. Restocks from all three trackers (Hobonichi, dot grid journals and limited-edition inks) also go out by email to the people who picked that tracker. Ink restocks show on the inks page.</p>
+<p>A small script visits the public product pages of {n_checked} stores {CHECK_FREQ}, at a polite pace and following each store's robots.txt. It reads whether each listing can be bought right now. On a sold-out Hobonichi Store row, a short note passes on what Hobonichi's own store data says: a restock is planned, a restock is undecided, or sales have ended. Each brand family has its own section, never mixed: the <a href="{HOBO_TRACKER}">Hobonichi tracker</a> (the official store and independent shops){"".join(f', <a href="{SECTIONS[k]["slug"]}/">{E(SECTIONS[k]["name"])}</a> ({E(shop_names(k))})' for k in LIVE)}{f', and <a href="{INK_SLUG}/">limited-edition and anniversary fountain pen inks</a> (Diamine, Sailor, Robert Oster and Jacques Herbin, only at shops on each brand\'s own dealer list)' if INK_LIVE else ''}.{f' Separately, our <a href="{LAMY_SLUG}/">Lamy release calendar</a> lists Lamy&#x27;s special and limited edition pens, when each was first listed, and the authorized shops that sell them. It is not a tracker, and we don&#x27;t check stock on those links.' if LAMY_LIVE else ''} When a sold-out Hobonichi or dot grid listing becomes available again, it shows up in <a href="index.html#restocked">Recent restocks</a>. Restocks from all four trackers (Hobonichi, dot grid journals, limited-edition inks and everyday notebooks) also go out by email to the people who picked that tracker. Ink restocks show on the inks page.</p>
 <p>We only show what the stores report. If a check fails, we say so instead of guessing.</p>
 <p>Clip, the paper clip with the magnifying glass on our <a href="index.html">home page</a>, is the site's mascot.</p>
 {TIP_ABOUT}
@@ -2500,7 +2528,7 @@ def dotgrid_group_key(cid):
 def status_rows(ls, oe=None):
     order = {"in_stock": 0, "preorder": 1, "coming_soon": 2, "sold_out": 3, "unknown": 4}
     rows = []
-    for l in sorted(ls, key=lambda l: (order.get(l["status"], 9), l["store"])):
+    for l in sorted(ls, key=lambda l: (order.get(l["status"], 9), shop_priority(l["store_id"]), l["store"])):
         since = l.get("status_since")
         since_html = f' <span class="sub">since {time_tag(since)}</span>' if since and l["status"] != "unknown" else ""
         note = official_note(l)
@@ -3353,7 +3381,7 @@ def build_design(d, oe=None):
           ("How often do you check?",
            f"Every shop is checked {CHECK_FREQ}. Each status is exactly what the shop's public product data said at that time. \"Not yet on sale\" means the shop has a preview page up but isn't taking orders yet, and \"Couldn't check\" means our check failed, so we don't guess."),
           ("Can I get restock alerts?",
-           f"Yes, sign up above. We'll email you a confirmation link; you aren't on the list until you click it. Once you confirm, you'll get free restock emails for the trackers you pick (Hobonichi, dot grid journals, limited-edition inks), plus an occasional update when we add a tracker or release something new, not just {d['full']}. You can unsubscribe anytime.")]
+           f"Yes, sign up above. We'll email you a confirmation link; you aren't on the list until you click it. Once you confirm, you'll get free restock emails for the trackers you pick (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks), plus an occasional update when we add a tracker or release something new, not just {d['full']}. You can unsubscribe anytime.")]
     when_html = time_tag(run)
     faq_html = '<section class="card faq" id="faq"><h2>Questions</h2>' + "".join(
         f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a).replace(E(when), when_html, 1)}</p></details>' for q, a in qa) + "</section>"
@@ -3465,7 +3493,7 @@ FAQ = [
      "Yes, our own: we make planners and journals and sell them on our shop page ({shop}), printed on Amazon, as printable PDFs on Etsy, and as classroom printables on Teachers Pay Teachers. "
      "The stationery we track is sold by the shops themselves; we just link you to them. "),
     ("How do restock alerts work?",
-     "Sign up with your email and we'll send a confirmation link. Once you confirm, you'll get free restock emails for the trackers you pick: Hobonichi, dot grid journals and limited-edition inks, plus an occasional update when we add a tracker or release something new. "
+     "Sign up with your email and we'll send a confirmation link. Once you confirm, you'll get free restock emails for the trackers you pick: Hobonichi, dot grid journals, limited-edition inks and everyday notebooks, plus an occasional update when we add a tracker or release something new. "
      "Ink restocks also show on the inks page. "
      "You can unsubscribe anytime."),
     ("Can I use alerts for reselling?",
@@ -3762,7 +3790,7 @@ def _shop_table(ls, links=()):
     for l in list(ls) + list(links):
         by.setdefault(l["store_id"], []).append(l)
     rows = []
-    for sid in sorted(by, key=lambda s: (min(order[l["status"]] for l in by[s]), rank.get(s, 99))):
+    for sid in sorted(by, key=lambda s: (min(order[l["status"]] for l in by[s]), shop_priority(s), rank.get(s, 99))):
         items = "".join(
             f'<li><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(_shop_item_name(l, canon))}</a> '
             f'{status_badge(l["status"])}</li>'
@@ -3820,7 +3848,7 @@ def build_where_to_buy():
         ("Will sold-out 2027 books come back?",
          "Often, but not always. The Paper Mouse says almost all items have been restocked at least once after launch in past years, but it can't guarantee restocks."),
         ("How do I get told when something restocks?",
-         "Sign up for Stationery Drop Watch alerts. We'll email you a confirmation link. Once you confirm, we send free restock emails for the trackers you pick (Hobonichi, dot grid journals and limited-edition inks), plus an occasional update when we add a tracker or release something new. We check the shops about every 30 minutes. You can unsubscribe anytime."),
+         "Sign up for Stationery Drop Watch alerts. We'll email you a confirmation link. Once you confirm, we send free restock emails for the trackers you pick (Hobonichi, dot grid journals, limited-edition inks and everyday notebooks), plus an occasional update when we add a tracker or release something new. We check the shops about every 30 minutes. You can unsubscribe anytime."),
     ]
     checked_at = fmt_et(stock["run_finished"])
     faq_html = "".join(
@@ -4394,7 +4422,7 @@ def build_dotgrid_guide():
          "Leuchtturm1917 (numbered pages and a blank table of contents) and Scribbles That Matter (numbered pages, an index, a key page and a pen test page). "
          "Archer and Olive's and Notebook Therapy's product pages don't mention numbered pages or an index."),
         ("How do the email alerts work?",
-         f"Our dot grid tracker checks every journal above {CHECK_FREQ}. Sign up and we'll email you a confirmation link. Once you confirm, you'll get free restock emails for the trackers you pick (Hobonichi, dot grid journals, limited-edition inks), plus an occasional update when we add a tracker or release something new, including sold-out sizes and colors coming back. You can unsubscribe anytime."),
+         f"Our dot grid tracker checks every journal above {CHECK_FREQ}. Sign up and we'll email you a confirmation link. Once you confirm, you'll get free restock emails for the trackers you pick (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks), plus an occasional update when we add a tracker or release something new, including sold-out sizes and colors coming back. You can unsubscribe anytime."),
     ]
     faq_html = "".join(f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
     src_items = "".join(f'<li id="src-{k}"><a href="{u}" rel="noopener" target="_blank">{E(t)}</a>, {E(b)} (official product page).</li>'
@@ -4774,7 +4802,7 @@ def _inkvent_shop_order(rows):
     by = {}
     for r in rows:
         by.setdefault(r["store_id"], []).append(r)
-    return sorted(by, key=lambda sid: (min(order[r["status"]] for r in by[sid]), rank.get(sid, 99))), by
+    return sorted(by, key=lambda sid: (min(order[r["status"]] for r in by[sid]), shop_priority(sid), rank.get(sid, 99))), by
 
 def _inkvent_could_not_check(n):
     """Every listing came back unknown. Say the check failed; never that the shops were out of stock.
