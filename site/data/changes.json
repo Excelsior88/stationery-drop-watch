@@ -6916,5 +6916,23 @@
   "section": "fieldnotes",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-13T14:47:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-13T14:55:45+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks Mega · Sneaker: Lime Green",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-mega-eng-sneaker-lime-green-4580812710039",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
