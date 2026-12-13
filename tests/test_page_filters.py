@@ -143,7 +143,8 @@ class PageFilterMarkupTests(unittest.TestCase):
                     else:
                         self.fail("unexpected product group: " + n)
                 self.assertEqual(brands, sorted(brands, key=lambda b: ("ao", "lt", "stm", "rh", "nt").index(b)))
-                ao_ids = [c["id"] for c in site.stores["canonical"] if c.get("brand") == "archerandolive"]
+                # Everyday lined and blank notebooks share the brand but live on /everyday-notebooks/, not this page.
+                ao_ids = [c["id"] for c in site.stores["canonical"] if c.get("brand") == "archerandolive" and c.get("section") != "everyday"]
                 self.assertEqual(brands.count("ao"), len(ao_ids))
                 self.assertIn("Archer and Olive · Ice Castle dot grid notebook", names)
                 self.assertIn("Archer and Olive · A5 Soft Cover Refill Notebook", names)

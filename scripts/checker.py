@@ -477,6 +477,15 @@ def classify_shopify(js):
         status = unavailable_status(text, tags)
     return status, len(avail), len(variants), re.sub(r"<[^>]+>", "", js.get("title", ""))
 
+def variant_own_text(v):
+    """The words that belong to this variant only: its title and option values.
+
+    A product can sell an in-stock copy and a preorder copy side by side (Archer and Olive
+    "In Stock - Ships Now" next to "Preorder Only - Ships Mid February"). The product title
+    is shared, so preorder wording is read from the variant itself.
+    """
+    return " ".join(str(v.get(k) or "") for k in ("public_title", "title", "option1", "option2", "option3"))
+
 def classify_shopify_variant(js, vid):
     """One size/paper option of a multi-variant product (e.g. a notebook sold in A5 and B5).
     Returns None if the variant id isn't on the product any more."""
@@ -484,10 +493,11 @@ def classify_shopify_variant(js, vid):
     if v is None: return None
     title = re.sub(r"<[^>]+>", "", js.get("title", "")) + " · " + (v.get("public_title") or v.get("title") or "")
     tags = list(js.get("tags") or [])
+    own = variant_own_text(v)
     if v.get("available"):
-        status = "preorder" if PREORDER_RX.search(title) else "in_stock"
+        status = "preorder" if PREORDER_RX.search(own) else "in_stock"
     else:
-        status = unavailable_status(title + " " + " ".join(tags), tags)
+        status = unavailable_status(title + " " + own + " " + " ".join(tags), tags)
     return status, int(bool(v.get("available"))), 1, title
 
 def shopify_price(js, vid=None):
