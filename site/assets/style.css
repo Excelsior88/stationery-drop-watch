@@ -550,7 +550,7 @@ a.brand-pill:hover,a.brand-pill:focus-visible{border-color:var(--ink);background
 .brand-pill-count{font-weight:500;font-size:.78rem;color:var(--ink-2)}
 a.brand-pill.is-empty{opacity:.45;pointer-events:none}
 .brand-accordion>summary::before{transition:transform .2s ease,top .2s ease}
-.brand-accordion .compare:first-child{border-top:0}
+.brand-accordion .compare:first-child,.brand-accordion .fam-products>.compare:first-of-type{border-top:0}
 .brand-accordion>.fam-products{padding-bottom:6px}
 .brand-accordion .compare .table-wrap{margin-top:8px}
 @media (prefers-reduced-motion:reduce){.brand-accordion>summary::before{transition:none}}
