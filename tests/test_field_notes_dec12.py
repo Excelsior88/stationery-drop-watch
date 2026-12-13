@@ -97,10 +97,22 @@ class FieldNotesPageTests(unittest.TestCase):
 
 
 class FieldNotesAlertHoldTests(unittest.TestCase):
-    def test_field_notes_restocks_are_held_from_the_webhook(self):
-        events = [{"at": "2026-12-13T00:00:00+00:00", "store_id": "atlas", "label": "x", "to": "in_stock", "url": "u1", "section": "fieldnotes"},
-                  {"at": "2026-12-13T00:00:00+00:00", "store_id": "atlas", "label": "y", "to": "in_stock", "url": "u2", "section": "everyday"}]
-        self.assertEqual([c["url"] for c in new_in_stock.fresh_in_stock([], events)], ["u2"])
+    EVENTS = [{"at": "2026-12-13T00:00:00+00:00", "store_id": "atlas", "label": "x", "to": "in_stock", "url": "u1", "section": "fieldnotes"},
+              {"at": "2026-12-13T00:00:00+00:00", "store_id": "atlas", "label": "y", "to": "in_stock", "url": "u2", "section": "everyday"}]
+
+    def test_field_notes_restocks_reach_the_webhook_now_that_the_kit_tag_exists(self):
+        # Hold lifted Dec 12, 2026 (owner t3046u): Kit tag field-notes (27299974) and the box alert routing handle "fieldnotes".
+        self.assertEqual(new_in_stock.ALERT_HOLD_SECTIONS, ())
+        out = new_in_stock.fresh_in_stock([], self.EVENTS)
+        self.assertEqual([(c["url"], c["section"]) for c in out], [("u1", "fieldnotes"), ("u2", "everyday")])
+
+    def test_the_hold_mechanism_still_works_for_a_future_section(self):
+        old = new_in_stock.ALERT_HOLD_SECTIONS
+        new_in_stock.ALERT_HOLD_SECTIONS = ("fieldnotes",)
+        try:
+            self.assertEqual([c["url"] for c in new_in_stock.fresh_in_stock([], self.EVENTS)], ["u2"])
+        finally:
+            new_in_stock.ALERT_HOLD_SECTIONS = old
 
 
 if __name__ == "__main__":

@@ -14,14 +14,14 @@ class KitSignup(unittest.TestCase):
         self.assertEqual(site.KIT_SIGNUP_ACTION, "/api/subscribe")
         self.assertEqual([(s, i) for s, i, _ in site.KIT_TAGS],
                          [("hobonichi", "26280763"), ("dot-grid", "26280764"), ("inks", "26280765"),
-                          ("everyday-notebooks", "27283429")])  # everyday-notebooks created Dec 12, 2026
+                          ("everyday-notebooks", "27283429"), ("field-notes", "27299974")])  # everyday-notebooks and field-notes created Dec 12, 2026
 
     def test_plain_form_post_no_buttondown(self):
         doc = site.signup()
         self.assertIn('method="post"', doc)
         self.assertIn('name="email_address"', doc)
-        self.assertEqual(len(re.findall(r'name="tags\[\]"', doc)), 4)
-        self.assertEqual(len(re.findall(r" checked>", doc)), 4)
+        self.assertEqual(len(re.findall(r'name="tags\[\]"', doc)), 5)
+        self.assertEqual(len(re.findall(r" checked>", doc)), 5)
         self.assertNotIn("buttondown", doc.lower())
         self.assertIn("Dot grid journals", doc)
         self.assertIn("Limited-edition inks", doc)
@@ -45,7 +45,7 @@ class KitSignup(unittest.TestCase):
     def test_tracker_page_preselects_its_own(self):
         doc = site.signup_for(section="hobonichi")
         self.assertEqual(re.findall(r'value="(\d+)" id="[^"]*"( checked)?', doc),
-                         [("26280763", " checked"), ("26280764", ""), ("26280765", ""), ("27283429", "")])
+                         [("26280763", " checked"), ("26280764", ""), ("26280765", ""), ("27283429", ""), ("27299974", "")])
 
     def test_no_surface_says_inks_are_not_emailed(self):
         for name, doc in [("home", site.build_index()), ("about", site.build_about()),

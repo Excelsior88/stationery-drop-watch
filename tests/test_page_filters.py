@@ -161,7 +161,7 @@ class PageFilterMarkupTests(unittest.TestCase):
         for sec, meta in site.SECTIONS.items():
             slug = meta["slug"]
             if name == slug + "/" or name.startswith(slug + "/"):
-                return site.SIGNUP_LABELS.get(sec, site.ONE_LIST_LABEL)  # Field Notes: no Kit tag yet, so the one-list label
+                return site.SIGNUP_LABELS.get(sec, site.ONE_LIST_LABEL)  # every live section has its own Kit tag and label
         self.fail("no brand signup label for " + name)
 
     def test_signup_is_one_list_and_shop_counts_agree(self):

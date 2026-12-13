@@ -12,14 +12,16 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_site as site  # noqa: E402
 
 EVERYDAY_TAG = ("everyday-notebooks", "27283429", "Everyday notebooks")
+FIELDNOTES_TAG = ("field-notes", "27299974", "Field Notes")
 
 
 class EverydayKitTagTests(unittest.TestCase):
     def test_tag_is_in_the_site_list(self):
         self.assertIn(EVERYDAY_TAG, site.KIT_TAGS)
         self.assertEqual(site.SECTION_KIT_TAG["everyday"], "everyday-notebooks")
-        # Field Notes (Dec 12, 2026) has no Kit tag yet: its page keeps the one-list signup label until the owner adds one.
-        self.assertEqual([sec for sec in site.LIVE if sec not in site.SECTION_KIT_TAG], ["fieldnotes"])
+        self.assertIn(FIELDNOTES_TAG, site.KIT_TAGS)
+        self.assertEqual(site.SECTION_KIT_TAG["fieldnotes"], "field-notes")
+        self.assertEqual([sec for sec in site.LIVE if sec not in site.SECTION_KIT_TAG], [])
         for sec in site.LIVE + ["hobonichi"]:
             if sec in site.SECTION_KIT_TAG:
                 self.assertIn(site.SECTION_KIT_TAG[sec], {s for s, _, _ in site.KIT_TAGS}, sec)
@@ -39,7 +41,8 @@ class EverydayKitTagTests(unittest.TestCase):
     def test_every_box_offers_the_everyday_tag(self):
         doc = (ROOT / "site/index.html").read_text()
         self.assertIn('value="27283429" id="alerts-tag-everyday-notebooks" checked>', doc)
-        self.assertIn("limited-edition inks and everyday notebooks", site.LIST_LINE)
+        self.assertIn('value="27299974" id="alerts-tag-field-notes" checked>', doc)
+        self.assertIn("limited-edition inks, everyday notebooks and Field Notes", site.LIST_LINE)
 
 
 def _listing(store, sid, status, label="Book"):

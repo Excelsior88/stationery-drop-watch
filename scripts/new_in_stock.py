@@ -32,11 +32,11 @@ def _link_only_ids():
 LINK_ONLY_STORES = _link_only_ids()
 
 
-# Held back from the drop-alert webhook until the box-side alert code knows the section (Dec 12, 2026). Field Notes has no
-# Kit tag yet, and alerts/sdwalerts/facts.py would file an unknown section under Hobonichi, so a Field Notes restock would
-# go to the Hobonichi list. The tracker page and the site's Recent restocks still show these restocks. Remove the
-# section from this tuple once facts.py, send_email.py and a Kit tag handle "fieldnotes".
-ALERT_HOLD_SECTIONS = ("fieldnotes",)
+# Sections held back from the drop-alert webhook because the box-side alert code does not know them yet. Field Notes was held
+# on Dec 12, 2026 until facts.py, send_email.py and a Kit tag handled "fieldnotes"; all three do now (Kit tag field-notes,
+# 27299974, owner t3046u), so Field Notes restocks go to that tag only and the hold is empty. Add a section here again if a
+# new tracker lands before its Kit tag and alert routing exist.
+ALERT_HOLD_SECTIONS = ()
 
 
 def held(change):
