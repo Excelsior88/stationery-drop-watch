@@ -505,6 +505,83 @@
    "section": "everyday"
   },
   {
+   "id": "rhodia-webbie-a5-lined",
+   "label": "Rhodia · Classic Webnotebook A5 lined",
+   "type": "Ruled notebook",
+   "brand": "rhodia",
+   "section": "everyday"
+  },
+  {
+   "id": "rhodia-webbie-a5-blank",
+   "label": "Rhodia · Classic Webnotebook A5 blank",
+   "type": "Blank notebook",
+   "brand": "rhodia",
+   "section": "everyday"
+  },
+  {
+   "id": "rhodia-rhodiarama-a5-lined",
+   "label": "Rhodia · Rhodiarama hardcover A5 lined",
+   "type": "Ruled notebook",
+   "brand": "rhodia",
+   "section": "everyday"
+  },
+  {
+   "id": "rhodia-pad-16-lined",
+   "label": "Rhodia · No. 16 A5 top-staplebound lined pad",
+   "type": "Ruled pad",
+   "brand": "rhodia",
+   "section": "everyday"
+  },
+  {
+   "id": "rhodia-pad-16-graph",
+   "label": "Rhodia · No. 16 A5 top-staplebound graph pad",
+   "type": "Graph pad",
+   "brand": "rhodia",
+   "section": "everyday"
+  },
+  {
+   "id": "rhodia-pad-16-blank",
+   "label": "Rhodia · No. 16 A5 top-staplebound blank pad",
+   "type": "Blank pad",
+   "brand": "rhodia",
+   "section": "everyday"
+  },
+  {
+   "id": "rhodia-pad-18-lined",
+   "label": "Rhodia · No. 18 A4 top-staplebound lined pad",
+   "type": "Ruled pad",
+   "brand": "rhodia",
+   "section": "everyday"
+  },
+  {
+   "id": "rhodia-pad-18-graph",
+   "label": "Rhodia · No. 18 A4 top-staplebound graph pad",
+   "type": "Graph pad",
+   "brand": "rhodia",
+   "section": "everyday"
+  },
+  {
+   "id": "rhodia-pad-18-blank",
+   "label": "Rhodia · No. 18 A4 top-staplebound blank pad",
+   "type": "Blank pad",
+   "brand": "rhodia",
+   "section": "everyday"
+  },
+  {
+   "id": "ao-a5-lined",
+   "label": "Archer and Olive · A5 lined notebook",
+   "type": "Ruled notebook",
+   "brand": "archerandolive",
+   "section": "everyday"
+  },
+  {
+   "id": "ao-a5-blank",
+   "label": "Archer and Olive · A5 blank notebook",
+   "type": "Blank notebook",
+   "brand": "archerandolive",
+   "section": "everyday"
+  },
+  {
    "id": "stm-pro",
    "label": "Scribbles That Matter · Dotted Journal Pro",
    "type": "Dot grid notebook",
@@ -2946,6 +3023,22 @@
      "label": "Front Page",
      "url": "https://www.thepapermouse.com/products/front-page-reporters-notebook-set-of-2",
      "source_title": "Front Page Reporter's Notebook | Set of 2 *"
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Silver",
+     "type": "Ruled notebook",
+     "url": "https://www.thepapermouse.com/products/silver-rhodia-premium-webnotebook-lined",
+     "source_title": "Silver Rhodia Premium Webnotebook | Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-webbie-a5-blank",
+     "label": "Classic Webnotebook A5 · blank · Black",
+     "type": "Blank notebook",
+     "url": "https://www.thepapermouse.com/products/rhodia-premium-webnotebook",
+     "source_title": "Black Rhodia Premium Webnotebook | Blank",
+     "section": "everyday"
     }
    ]
   },
@@ -4121,6 +4214,227 @@
      "label": "Hunter's Moon",
      "url": "https://www.atlasstationers.com/products/field-notes-quarterly-edition-hunters-moon-special-edition",
      "source_title": "Field Notes Quarterly Edition - Hunter's Moon (Special Edition)"
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Black",
+     "type": "Ruled notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-webnotebook-webbies-lined-96-sheets-5-1-2-x-8-1-4?variant=42874749517985",
+     "source_title": "Rhodia Webnotebook Webbies - Lined 96 sheets - 5 1/2 x 8 1/4 · Black",
+     "section": "everyday",
+     "variant_id": 42874749517985
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Orange",
+     "type": "Ruled notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-webnotebook-webbies-lined-96-sheets-5-1-2-x-8-1-4?variant=42874749550753",
+     "source_title": "Rhodia Webnotebook Webbies - Lined 96 sheets - 5 1/2 x 8 1/4 · Orange",
+     "section": "everyday",
+     "variant_id": 42874749550753
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Silver",
+     "type": "Ruled notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-webnotebook-webbies-lined-96-sheets-5-1-2-x-8-1-4?variant=42874749583521",
+     "source_title": "Rhodia Webnotebook Webbies - Lined 96 sheets - 5 1/2 x 8 1/4 · Silver",
+     "section": "everyday",
+     "variant_id": 42874749583521
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Anise",
+     "type": "Ruled notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-rhodiarama-a5-hard-cover-notebook-ruled?variant=42872021647521",
+     "source_title": "Rhodia Rhodiarama A5 Hard Cover Notebook - Ruled · Anise",
+     "section": "everyday",
+     "variant_id": 42872021647521
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Black",
+     "type": "Ruled notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-rhodiarama-a5-hard-cover-notebook-ruled?variant=42872021680289",
+     "source_title": "Rhodia Rhodiarama A5 Hard Cover Notebook - Ruled · Black",
+     "section": "everyday",
+     "variant_id": 42872021680289
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Chocolate",
+     "type": "Ruled notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-rhodiarama-a5-hard-cover-notebook-ruled?variant=42872021713057",
+     "source_title": "Rhodia Rhodiarama A5 Hard Cover Notebook - Ruled · Chocolate",
+     "section": "everyday",
+     "variant_id": 42872021713057
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Iris",
+     "type": "Ruled notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-rhodiarama-a5-hard-cover-notebook-ruled?variant=42872021745825",
+     "source_title": "Rhodia Rhodiarama A5 Hard Cover Notebook - Ruled · Iris",
+     "section": "everyday",
+     "variant_id": 42872021745825
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Lilac",
+     "type": "Ruled notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-rhodiarama-a5-hard-cover-notebook-ruled?variant=42872021778593",
+     "source_title": "Rhodia Rhodiarama A5 Hard Cover Notebook - Ruled · Lilac",
+     "section": "everyday",
+     "variant_id": 42872021778593
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Poppy",
+     "type": "Ruled notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-rhodiarama-a5-hard-cover-notebook-ruled?variant=42872021811361",
+     "source_title": "Rhodia Rhodiarama A5 Hard Cover Notebook - Ruled · Poppy",
+     "section": "everyday",
+     "variant_id": 42872021811361
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Purple",
+     "type": "Ruled notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-rhodiarama-a5-hard-cover-notebook-ruled?variant=42872021844129",
+     "source_title": "Rhodia Rhodiarama A5 Hard Cover Notebook - Ruled · Purple",
+     "section": "everyday",
+     "variant_id": 42872021844129
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Raspberry",
+     "type": "Ruled notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-rhodiarama-a5-hard-cover-notebook-ruled?variant=42872021876897",
+     "source_title": "Rhodia Rhodiarama A5 Hard Cover Notebook - Ruled · Raspberry",
+     "section": "everyday",
+     "variant_id": 42872021876897
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Sapphire",
+     "type": "Ruled notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-rhodiarama-a5-hard-cover-notebook-ruled?variant=42872021909665",
+     "source_title": "Rhodia Rhodiarama A5 Hard Cover Notebook - Ruled · Sapphire",
+     "section": "everyday",
+     "variant_id": 42872021909665
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Turquoise",
+     "type": "Ruled notebook",
+     "url": "https://www.atlasstationers.com/products/rhodia-rhodiarama-a5-hard-cover-notebook-ruled?variant=42872021942433",
+     "source_title": "Rhodia Rhodiarama A5 Hard Cover Notebook - Ruled · Turquoise",
+     "section": "everyday",
+     "variant_id": 42872021942433
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Black",
+     "type": "Ruled pad",
+     "url": "https://www.atlasstationers.com/products/rhodia-staplebound-notepad-lined-w-margin-80-sheets-6-x-8-1-4-black-cover",
+     "source_title": "Rhodia Staplebound Notepad - Lined w/ margin 80 sheets - 6 x 8 1/4 - Black cover",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Orange",
+     "type": "Ruled pad",
+     "url": "https://www.atlasstationers.com/products/rhodia-staplebound-notepad-lined-w-margin-80-sheets-6-x-8-1-4-orange-cover",
+     "source_title": "Rhodia Staplebound Notepad - Lined w/ margin 80 sheets - 6 x 8 1/4 - Orange cover",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Assorted",
+     "type": "Graph pad",
+     "url": "https://www.atlasstationers.com/products/rhodia-staplebound-notepad-graph-80-sheets-6-x-8-1-4-colorful",
+     "source_title": "Rhodia Staplebound Notepad - Graph 80 sheets - 6 x 8 1/4 - Colorful",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://www.atlasstationers.com/products/rhodia-staplebound-notepad-graph-80-sheets-6-x-8-1-4-black-cover",
+     "source_title": "Rhodia Staplebound Notepad - Graph 80 sheets - 6 x 8 1/4 - Black cover",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://www.atlasstationers.com/products/rhodia-staplebound-notepad-graph-80-sheets-6-x-8-1-4-orange-cover",
+     "source_title": "Rhodia Staplebound Notepad - Graph 80 sheets - 6 x 8 1/4 - Orange cover",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://www.atlasstationers.com/products/rhodia-staplebound-notepad-blank-80-sheets-6-x-8-1-4-black-cover",
+     "source_title": "Rhodia Staplebound Notepad - Blank 80 sheets - 6 x 8 1/4 - Black cover",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://www.atlasstationers.com/products/rhodia-staplebound-notepad-blank-80-sheets-6-x-8-1-4-orange-cover",
+     "source_title": "Rhodia Staplebound Notepad - Blank 80 sheets - 6 x 8 1/4 - Orange cover",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Orange",
+     "type": "Ruled pad",
+     "url": "https://www.atlasstationers.com/products/rhodia-staplebound-notepad-lined-w-margin-80-sheets-8-1-4-x-11-3-4-orange-cover",
+     "source_title": "Rhodia Staplebound Notepad - Lined w/ margin 80 sheets - 8 1/4 x 11 3/4 - Orange cover",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Assorted",
+     "type": "Graph pad",
+     "url": "https://www.atlasstationers.com/products/rhodia-staplebound-notepad-graph-80-sheets-8-1-4-x-11-3-4-colorful",
+     "source_title": "Rhodia Staplebound Notepad - Graph 80 sheets - 8 1/4 x 11 3/4 - Colorful",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://www.atlasstationers.com/products/rhodia-staplebound-notepad-graph-80-sheets-8-1-4-x-11-3-4-black-cover",
+     "source_title": "Rhodia Staplebound Notepad - Graph 80 sheets - 8 1/4 x 11 3/4 - Black cover",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://www.atlasstationers.com/products/rhodia-staplebound-notepad-graph-80-sheets-8-1-4-x-11-3-4-orange-cover",
+     "source_title": "Rhodia Staplebound Notepad - Graph 80 sheets - 8 1/4 x 11 3/4 - Orange cover",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://www.atlasstationers.com/products/rhodia-staplebound-notepad-blank-80-sheets-8-1-4-x-11-3-4-black-cover",
+     "source_title": "Rhodia Staplebound Notepad - Blank 80 sheets - 8 1/4 x 11 3/4 - Black cover",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://www.atlasstationers.com/products/rhodia-staplebound-notepad-blank-80-sheets-8-1-4-x-11-3-4-orange-cover",
+     "source_title": "Rhodia Staplebound Notepad - Blank 80 sheets - 8 1/4 x 11 3/4 - Orange cover",
+     "section": "everyday"
     }
    ]
   },
@@ -5268,6 +5582,226 @@
      "label": "Original Kraft · Graph",
      "url": "https://wonderpens.ca/products/field-notes-memo-book-original-3-pack-grid",
      "source_title": "Field Notes - 3-Pack - Original (Grid)"
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Black",
+     "type": "Ruled notebook",
+     "url": "https://wonderpens.ca/products/rhodia-webnotebook-a5-black?variant=35760830447769",
+     "source_title": "Rhodia - Webnotebook - A5 - Black · Lined",
+     "section": "everyday",
+     "variant_id": 35760830447769
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Orange",
+     "type": "Ruled notebook",
+     "url": "https://wonderpens.ca/products/rhodia-webnotebook-a5-orange?variant=35760830120089",
+     "source_title": "Rhodia - Webnotebook - A5 - Orange · Lined",
+     "section": "everyday",
+     "variant_id": 35760830120089
+    },
+    {
+     "canonical": "rhodia-webbie-a5-blank",
+     "label": "Classic Webnotebook A5 · blank · Black",
+     "type": "Blank notebook",
+     "url": "https://wonderpens.ca/products/rhodia-webnotebook-a5-black?variant=35760830415001",
+     "source_title": "Rhodia - Webnotebook - A5 - Black · Blank",
+     "section": "everyday",
+     "variant_id": 35760830415001
+    },
+    {
+     "canonical": "rhodia-webbie-a5-blank",
+     "label": "Classic Webnotebook A5 · blank · Orange",
+     "type": "Blank notebook",
+     "url": "https://wonderpens.ca/products/rhodia-webnotebook-a5-orange?variant=35760830152857",
+     "source_title": "Rhodia - Webnotebook - A5 - Orange · Blank",
+     "section": "everyday",
+     "variant_id": 35760830152857
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Azure",
+     "type": "Ruled pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-16-a5-azure-lined",
+     "source_title": "Rhodia Pad No. 16 - A5 - Azure Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Black · Rhodia \"R\" Pad No. 16 - A5 - Black Lined",
+     "type": "Ruled pad",
+     "url": "https://wonderpens.ca/products/rhodia-r-pad-no-16-a5-black-lined",
+     "source_title": "Rhodia \"R\" Pad No. 16 - A5 - Black Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Black · Rhodia - Pad No. 16 - A5 - Black (Lined)",
+     "type": "Ruled pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-16-lined-black-a5",
+     "source_title": "Rhodia - Pad No. 16 - A5 - Black (Lined)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Orange",
+     "type": "Ruled pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-16-lined-orange-a5",
+     "source_title": "Rhodia - Pad No. 16 - A5 - Orange (Lined)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Peacock",
+     "type": "Ruled pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-16-a5-peacock-lined",
+     "source_title": "Rhodia Pad No. 16 - A5 - Peacock Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Assorted",
+     "type": "Graph pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-16-graph-assorted-a5",
+     "source_title": "Rhodia - Pad No. 16 - A5 - Assorted Colours (Graph)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-16-graph-black-a5",
+     "source_title": "Rhodia - Pad No. 16 - A5 - Black (Graph)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-16-graph-orange-a5",
+     "source_title": "Rhodia - Pad No. 16 - A5 - Orange (Graph)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Pink",
+     "type": "Graph pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-16-a5-pink-graph",
+     "source_title": "Rhodia - Pad No. 16 - A5 - Pink (Graph)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Prune",
+     "type": "Graph pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-16-a5-prune-grid",
+     "source_title": "Rhodia Pad No. 16 - A5 - Prune Grid",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · White",
+     "type": "Graph pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-16-a5-white-grid",
+     "source_title": "Rhodia - Pad No. 16 - A5 - White (Grid)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-16-blank-black-a5",
+     "source_title": "Rhodia - Pad No. 16 - A5 - Black (Blank)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-16-a5-orange-blank",
+     "source_title": "Rhodia - Pad No. 16 - A5 - Orange (Blank)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Black",
+     "type": "Ruled pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-18-lined-black-a4",
+     "source_title": "Rhodia - Pad No. 18 - A4 - Black (Lined)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Orange",
+     "type": "Ruled pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-18-lined-orange-a4",
+     "source_title": "Rhodia - Pad No. 18 - A4 - Orange (Lined)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Pink",
+     "type": "Ruled pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-18-a4-pink-lined",
+     "source_title": "Rhodia - Pad No. 18 - A4 - Pink (Lined)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Prune",
+     "type": "Ruled pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-18-a4-prune-lined",
+     "source_title": "Rhodia - Pad No. 18 - A4 - Prune (Lined)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Azure",
+     "type": "Graph pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-18-a4-azure-grid",
+     "source_title": "Rhodia - Pad No. 18 - A4 - Azure (Grid)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-18-graph-black-a4",
+     "source_title": "Rhodia - Pad No. 18 - A4 - Black (Graph)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-18-graph-orange-a4",
+     "source_title": "Rhodia - Pad No. 18 - A4 - Orange (Graph)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Peacock",
+     "type": "Graph pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-18-a4-peacock-grid",
+     "source_title": "Rhodia - Pad No. 18 - A4 - Peacock (Grid)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-18-blank-black-a4",
+     "source_title": "Rhodia - Pad No. 18 - A4 - Black (Blank)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://wonderpens.ca/products/rhodia-pad-no-18-blank-orange-a4",
+     "source_title": "Rhodia - Pad No. 18 - A4 - Orange (Blank)",
+     "section": "everyday"
     }
    ]
   },
@@ -5346,6 +5880,96 @@
      "type": "Weeks",
      "url": "https://laywines.com/products/hobonichi-weeks-one-piece-magazine-very-very-merry-2027",
      "source_title": "Hobonichi Weeks ONE PIECE magazine: Very Very Merry! 2027"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Black",
+     "type": "Ruled pad",
+     "url": "https://laywines.com/products/rhodia-no-16-pad?variant=31512796856362",
+     "source_title": "Rhodia No. 16 Pad · Ruled / Black",
+     "section": "everyday",
+     "variant_id": 31512796856362
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · White",
+     "type": "Ruled pad",
+     "url": "https://laywines.com/products/rhodia-no-16-pad?variant=31512863899690",
+     "source_title": "Rhodia No. 16 Pad · Ruled / White",
+     "section": "everyday",
+     "variant_id": 31512863899690
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://laywines.com/products/rhodia-no-16-pad?variant=31512796921898",
+     "source_title": "Rhodia No. 16 Pad · Squared / Orange",
+     "section": "everyday",
+     "variant_id": 31512796921898
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · White",
+     "type": "Graph pad",
+     "url": "https://laywines.com/products/rhodia-no-16-pad?variant=31512864129066",
+     "source_title": "Rhodia No. 16 Pad · Squared / White",
+     "section": "everyday",
+     "variant_id": 31512864129066
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://laywines.com/products/rhodia-no-16-pad?variant=31512796889130",
+     "source_title": "Rhodia No. 16 Pad · Plain / Orange",
+     "section": "everyday",
+     "variant_id": 31512796889130
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Black",
+     "type": "Ruled pad",
+     "url": "https://laywines.com/products/rhodia-no-18-pad?variant=31512849940522",
+     "source_title": "Rhodia No. 18 Pad · Ruled / Black",
+     "section": "everyday",
+     "variant_id": 31512849940522
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · White",
+     "type": "Ruled pad",
+     "url": "https://laywines.com/products/rhodia-no-18-pad?variant=31512849973290",
+     "source_title": "Rhodia No. 18 Pad · Ruled / White",
+     "section": "everyday",
+     "variant_id": 31512849973290
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://laywines.com/products/rhodia-no-18-pad?variant=31512850071594",
+     "source_title": "Rhodia No. 18 Pad · Squared / Orange",
+     "section": "everyday",
+     "variant_id": 31512850071594
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · White",
+     "type": "Graph pad",
+     "url": "https://laywines.com/products/rhodia-no-18-pad?variant=31512864096298",
+     "source_title": "Rhodia No. 18 Pad · Squared / White",
+     "section": "everyday",
+     "variant_id": 31512864096298
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://laywines.com/products/rhodia-no-18-pad?variant=31512850006058",
+     "source_title": "Rhodia No. 18 Pad · Plain / Orange",
+     "section": "everyday",
+     "variant_id": 31512850006058
     }
    ]
   },
@@ -6411,6 +7035,116 @@
      "label": "Daybook",
      "url": "https://www.penboutique.com/products/field-notes-memo-book-daybook-73rd-quarterly-winter-2026-limited-edition",
      "source_title": "Field Notes Memo Book - Daybook (73rd Quarterly Winter 2026 Limited Edition)"
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Black",
+     "type": "Ruled notebook",
+     "url": "https://www.penboutique.com/products/rhodia-webnotebook-a5-5-x-8?variant=22640851878006",
+     "source_title": "Rhodia Webnotebook - A5 (5½\" x 8¼\") · Black / Lined",
+     "section": "everyday",
+     "variant_id": 22640851878006
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Orange",
+     "type": "Ruled notebook",
+     "url": "https://www.penboutique.com/products/rhodia-webnotebook-a5-5-x-8?variant=22640862232694",
+     "source_title": "Rhodia Webnotebook - A5 (5½\" x 8¼\") · Orange / Lined",
+     "section": "everyday",
+     "variant_id": 22640862232694
+    },
+    {
+     "canonical": "rhodia-webbie-a5-blank",
+     "label": "Classic Webnotebook A5 · blank · Black",
+     "type": "Blank notebook",
+     "url": "https://www.penboutique.com/products/rhodia-webnotebook-a5-5-x-8?variant=22640862199926",
+     "source_title": "Rhodia Webnotebook - A5 (5½\" x 8¼\") · Black / Blank",
+     "section": "everyday",
+     "variant_id": 22640862199926
+    },
+    {
+     "canonical": "rhodia-webbie-a5-blank",
+     "label": "Classic Webnotebook A5 · blank · Orange",
+     "type": "Blank notebook",
+     "url": "https://www.penboutique.com/products/rhodia-webnotebook-a5-5-x-8?variant=22640862298230",
+     "source_title": "Rhodia Webnotebook - A5 (5½\" x 8¼\") · Orange / Blank",
+     "section": "everyday",
+     "variant_id": 22640862298230
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Black · Rhodia N°16 Staplebound Pad - Black - Li",
+     "type": "Ruled pad",
+     "url": "https://www.penboutique.com/products/rhodia-notepads-black-rwm-80s-6-x-8-1-4",
+     "source_title": "Rhodia N°16 Staplebound Pad - Black - Lined w/margin",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Black · Rhodia Staplebound Lined Notebook 6 X8 1",
+     "type": "Ruled pad",
+     "url": "https://www.penboutique.com/products/rhodia-staplebound-lined-notebook-6-x8-1-4-black",
+     "source_title": "Rhodia Staplebound Lined Notebook 6 X8 1/4-Black",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Orange",
+     "type": "Ruled pad",
+     "url": "https://www.penboutique.com/products/rhodia-staplebound-lined-notebook-6-x8-1-4-orange",
+     "source_title": "Rhodia Staplebound Lined Notebook 6 X8 1/4-Orange",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://www.penboutique.com/products/rhodia-notepads-black-graph-80s-6-x-8-1-4",
+     "source_title": "Rhodia N°16 Staplebound Pad - Black - Graph",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://www.penboutique.com/products/rhodia-pad-blank-black-80s-6-x8-1-4",
+     "source_title": "Rhodia N°16 Staplebound Pad - Black - Blank",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://www.penboutique.com/products/rhodia-pad-blank-org-80s-6-x8-1-4",
+     "source_title": "Rhodia N°16 Staplebound Pad - Orange - Blank",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Black",
+     "type": "Ruled pad",
+     "url": "https://www.penboutique.com/products/rhodia-staplebound-lined-notebook-8-1-4-x-11-3-4-black",
+     "source_title": "Rhodia Staplebound Lined Notebook 8 1/4 X 11 3/4-Black",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://www.penboutique.com/products/rhodia-pad-blank-org-8-1-4-x-11-3-4?variant=31438487847030",
+     "source_title": "Rhodia N°18 Staplebound Pad - Blank · Black",
+     "section": "everyday",
+     "variant_id": 31438487847030
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://www.penboutique.com/products/rhodia-pad-blank-org-8-1-4-x-11-3-4?variant=31438487814262",
+     "source_title": "Rhodia N°18 Staplebound Pad - Blank · Orange",
+     "section": "everyday",
+     "variant_id": 31438487814262
     }
    ]
   },
@@ -7237,6 +7971,60 @@
      "type": "Weeks",
      "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-white-line-ivory-order-starts-aug-31st-10pm-et",
      "source_title": "Hobonichi Techo Weeks 2027 - White Line: Ivory"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Black",
+     "type": "Ruled pad",
+     "url": "https://yosekastationery.com/products/rhodia-notepad-no-16?variant=43202929852629",
+     "source_title": "Rhodia Notepad - No.16 · Black - Lined",
+     "section": "everyday",
+     "variant_id": 43202929852629
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Orange",
+     "type": "Ruled pad",
+     "url": "https://yosekastationery.com/products/rhodia-notepad-no-16?variant=43202929721557",
+     "source_title": "Rhodia Notepad - No.16 · Orange - Lined",
+     "section": "everyday",
+     "variant_id": 43202929721557
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://yosekastationery.com/products/rhodia-notepad-no-16?variant=43202929950933",
+     "source_title": "Rhodia Notepad - No.16 · Black - Grid",
+     "section": "everyday",
+     "variant_id": 43202929950933
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://yosekastationery.com/products/rhodia-notepad-no-16?variant=43202929819861",
+     "source_title": "Rhodia Notepad - No.16 · Orange - Grid",
+     "section": "everyday",
+     "variant_id": 43202929819861
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://yosekastationery.com/products/rhodia-notepad-no-16?variant=43202929918165",
+     "source_title": "Rhodia Notepad - No.16 · Black - Blank",
+     "section": "everyday",
+     "variant_id": 43202929918165
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://yosekastationery.com/products/rhodia-notepad-no-16?variant=43202929787093",
+     "source_title": "Rhodia Notepad - No.16 · Orange - Blank",
+     "section": "everyday",
+     "variant_id": 43202929787093
     }
    ]
   },
@@ -8046,6 +8834,51 @@
      "label": "Expedition (3-pack)",
      "url": "https://www.jennibick.com/products/field-notes-expedition-memo-book-set-of-3",
      "source_title": "Field Notes Expedition Memo Book Set of 3"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined",
+     "type": "Ruled pad",
+     "url": "https://www.jennibick.com/products/rhodia-classic-notepad-6-x-8-25-set-of-2?variant=12984316264547",
+     "source_title": "Rhodia Classic Notepad No 16 (6 x 8.25) · Ruled",
+     "section": "everyday",
+     "variant_id": 12984316264547
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph",
+     "type": "Graph pad",
+     "url": "https://www.jennibick.com/products/rhodia-classic-notepad-6-x-8-25-set-of-2?variant=12984316231779",
+     "source_title": "Rhodia Classic Notepad No 16 (6 x 8.25) · Graph",
+     "section": "everyday",
+     "variant_id": 12984316231779
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank",
+     "type": "Blank pad",
+     "url": "https://www.jennibick.com/products/rhodia-classic-notepad-6-x-8-25-set-of-2?variant=12984316297315",
+     "source_title": "Rhodia Classic Notepad No 16 (6 x 8.25) · Blank",
+     "section": "everyday",
+     "variant_id": 12984316297315
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://www.jennibick.com/products/rhodia-classic-notepad-8-25-x-11-75-set-of-2?variant=12984313577571",
+     "source_title": "Rhodia Classic Notepad No 18 (8.25 x 11.75) · Black / Graph",
+     "section": "everyday",
+     "variant_id": 12984313577571
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://www.jennibick.com/products/rhodia-classic-notepad-8-25-x-11-75-set-of-2?variant=12984313544803",
+     "source_title": "Rhodia Classic Notepad No 18 (8.25 x 11.75) · Black / Blank",
+     "section": "everyday",
+     "variant_id": 12984313544803
     }
    ]
   },
@@ -8452,6 +9285,150 @@
      "type": "Dot grid notebook",
      "url": "https://www.gouletpens.com/products/leuchtturm1917-medium-a5-notebook-stone-blue-dot-grid",
      "source_title": "Leuchtturm1917 Medium A5 Notebook - Stone Blue, Dot Grid"
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Black",
+     "type": "Ruled notebook",
+     "url": "https://www.gouletpens.com/products/rhodia-medium-webnotebook-black-lined",
+     "source_title": "Rhodia A5 Webnotebook - Black, Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Orange",
+     "type": "Ruled notebook",
+     "url": "https://www.gouletpens.com/products/rhodia-medium-webnotebook-orange-lined",
+     "source_title": "Rhodia A5 Webnotebook - Orange, Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Silver",
+     "type": "Ruled notebook",
+     "url": "https://www.gouletpens.com/products/rhodia-medium-webnotebook-silver-lined",
+     "source_title": "Rhodia A5 Webnotebook - Silver, Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Chocolate",
+     "type": "Ruled notebook",
+     "url": "https://www.gouletpens.com/products/rhodia-rhodiarama-medium-webnotebook-chocolate-lined",
+     "source_title": "Rhodia Rhodiarama A5 Webnotebook - Chocolate, Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Purple",
+     "type": "Ruled notebook",
+     "url": "https://www.gouletpens.com/products/rhodia-rhodiarama-medium-webnotebook-purple-lined",
+     "source_title": "Rhodia Rhodiarama A5 Webnotebook - Purple, Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Sapphire",
+     "type": "Ruled notebook",
+     "url": "https://www.gouletpens.com/products/rhodia-rhodiarama-medium-webnotebook-sapphire-lined",
+     "source_title": "Rhodia Rhodiarama A5 Webnotebook - Sapphire, Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Turquoise",
+     "type": "Ruled notebook",
+     "url": "https://www.gouletpens.com/products/rhodia-rhodiarama-medium-webnotebook-turquoise-lined",
+     "source_title": "Rhodia Rhodiarama A5 Webnotebook - Turquoise, Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Black",
+     "type": "Ruled pad",
+     "url": "https://www.gouletpens.com/products/rhodia-no-16-notepad-black-lined",
+     "source_title": "Rhodia No. 16 A5 Notepad - Black, Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Ice White",
+     "type": "Ruled pad",
+     "url": "https://www.gouletpens.com/products/rhodia-no-16-notepad-ice-white-lined",
+     "source_title": "Rhodia No. 16 A5 Notepad - Ice White, Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Ice White",
+     "type": "Graph pad",
+     "url": "https://www.gouletpens.com/products/rhodia-no-16-notepad-ice-white-graph",
+     "source_title": "Rhodia No. 16 A5 Notepad - Ice White, Graph",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://www.gouletpens.com/products/rhodia-no-16-notepad-orange-graph",
+     "source_title": "Rhodia No. 16 A5 Notepad - Orange, Graph",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://www.gouletpens.com/products/rhodia-no-16-notepad-black-blank",
+     "source_title": "Rhodia No. 16 A5 Notepad - Black, Blank",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://www.gouletpens.com/products/rhodia-no-16-notepad-orange-blank",
+     "source_title": "Rhodia No. 16 A5 Notepad - Orange, Blank",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Ice White",
+     "type": "Ruled pad",
+     "url": "https://www.gouletpens.com/products/rhodia-no-18-notepad-ice-white-lined",
+     "source_title": "Rhodia No. 18 A4 Notepad - Ice White, Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Orange",
+     "type": "Ruled pad",
+     "url": "https://www.gouletpens.com/products/rhodia-no-18-notepad-orange-lined",
+     "source_title": "Rhodia No. 18 A4 Notepad - Orange, Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://www.gouletpens.com/products/rhodia-no-18-notepad-black-graph",
+     "source_title": "Rhodia No. 18 A4 Notepad - Black, Graph",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://www.gouletpens.com/products/rhodia-no-18-notepad-black-blank",
+     "source_title": "Rhodia No. 18 A4 Notepad - Black, Blank",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://www.gouletpens.com/products/rhodia-no-18-notepad-orange-blank",
+     "source_title": "Rhodia No. 18 A4 Notepad - Orange, Blank",
+     "section": "everyday"
     }
    ]
   },
@@ -8487,6 +9464,41 @@
      "url": "https://lovenotebooks.com/products/leuchtturm1917-classic-a5-hardcover-notebook-navy-blue?variant=53471112200506",
      "variant_id": 53471112200506,
      "source_title": "Leuchtturm1917 Classic A5 Hardcover Notebook Navy Blue · Squared Paper",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Orange",
+     "type": "Ruled pad",
+     "url": "https://lovenotebooks.com/products/rhodia-orange-staple-bound-pad-6-x-8-25-graph-or-blank-or-lined?variant=44277026685242",
+     "source_title": "Rhodia Orange Staple Bound Pad No.16 · Lined with margin",
+     "section": "everyday",
+     "variant_id": 44277026685242
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://lovenotebooks.com/products/rhodia-orange-staple-bound-pad-6-x-8-25-graph-or-blank-or-lined?variant=46506651156794",
+     "source_title": "Rhodia Orange Staple Bound Pad No.16 · Squared with margin",
+     "section": "everyday",
+     "variant_id": 46506651156794
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://lovenotebooks.com/products/rhodia-orange-staple-bound-pad-6-x-8-25-graph-or-blank-or-lined?variant=46506651189562",
+     "source_title": "Rhodia Orange Staple Bound Pad No.16 · Blank with margin",
+     "section": "everyday",
+     "variant_id": 46506651189562
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://lovenotebooks.com/products/rhodia-black-staple-bound-pad-8-25-x-11-75-graph",
+     "source_title": "Rhodia Black Staple Bound Pad No. 18 Graph · Squared Paper",
      "section": "everyday"
     }
    ]
@@ -9584,6 +10596,86 @@
      "type": "Weeks",
      "url": "https://www.thejournalshop.com/products/hobonichi-2027-weeks-white-line-ivory",
      "source_title": "Hobonichi 2027 Weeks: White Line - Ivory [ENG]"
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Black",
+     "type": "Ruled notebook",
+     "url": "https://www.thejournalshop.com/products/rhodia-webnotebook-a5-black-ruled",
+     "source_title": "Rhodia Webnotebook A5 -- Black : Ruled",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://www.thejournalshop.com/products/rhodia-no-16-head-stapled-pad-a5-grid?variant=41941007007978",
+     "source_title": "Rhodia No. 16 Head Stapled Pad (A5, Grid) · Black",
+     "section": "everyday",
+     "variant_id": 41941007007978
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://www.thejournalshop.com/products/rhodia-no-16-head-stapled-pad-a5-grid?variant=41941007073514",
+     "source_title": "Rhodia No. 16 Head Stapled Pad (A5, Grid) · Orange",
+     "section": "everyday",
+     "variant_id": 41941007073514
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · White",
+     "type": "Graph pad",
+     "url": "https://www.thejournalshop.com/products/rhodia-no-16-head-stapled-pad-a5-grid?variant=41941007040746",
+     "source_title": "Rhodia No. 16 Head Stapled Pad (A5, Grid) · White",
+     "section": "everyday",
+     "variant_id": 41941007040746
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://www.thejournalshop.com/products/rhodia-no-16-head-stapled-pad-a5-plain?variant=41941004845290",
+     "source_title": "Rhodia No. 16 Head Stapled Pad (A5, Plain) · Black",
+     "section": "everyday",
+     "variant_id": 41941004845290
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://www.thejournalshop.com/products/rhodia-no-16-head-stapled-pad-a5-plain?variant=41941004878058",
+     "source_title": "Rhodia No. 16 Head Stapled Pad (A5, Plain) · Orange",
+     "section": "everyday",
+     "variant_id": 41941004878058
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://www.thejournalshop.com/products/rhodia-no-18-head-stapled-pad-a4-grid?variant=41941003600106",
+     "source_title": "Rhodia No. 18 Head Stapled Pad (A4, Grid) · Black",
+     "section": "everyday",
+     "variant_id": 41941003600106
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://www.thejournalshop.com/products/rhodia-no-18-head-stapled-pad-a4-grid?variant=41941003632874",
+     "source_title": "Rhodia No. 18 Head Stapled Pad (A4, Grid) · Orange",
+     "section": "everyday",
+     "variant_id": 41941003632874
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · White",
+     "type": "Graph pad",
+     "url": "https://www.thejournalshop.com/products/rhodia-no-18-head-stapled-pad-a4-grid?variant=41941003567338",
+     "source_title": "Rhodia No. 18 Head Stapled Pad (A4, Grid) · White",
+     "section": "everyday",
+     "variant_id": 41941003567338
     }
    ]
   },
@@ -10199,6 +11291,123 @@
      "type": "Weeks",
      "url": "https://www.buchanst.com/products/hobonichi-techo-2027-weeks-wallet-planner-book-white-line-ivory-english-tall-slim-jan-start",
      "source_title": "Hobonichi Techo 2027 - Weeks/Wallet Planner Book -  White Line Ivory [English/Tall & Slim/Jan Start]"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Black",
+     "type": "Ruled pad",
+     "url": "https://www.buchanst.com/products/rhodia-n-16-staplebound-pad-148mm-x-210mm-6-x-8-a5?variant=50311444758807",
+     "source_title": "Rhodia - N° 16 Staplebound Pad - A5 · Black / Lined",
+     "section": "everyday",
+     "variant_id": 50311444758807
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Orange",
+     "type": "Ruled pad",
+     "url": "https://www.buchanst.com/products/rhodia-n-16-staplebound-pad-148mm-x-210mm-6-x-8-a5?variant=45291755733271",
+     "source_title": "Rhodia - N° 16 Staplebound Pad - A5 · Orange / Lined",
+     "section": "everyday",
+     "variant_id": 45291755733271
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://www.buchanst.com/products/rhodia-n-16-staplebound-pad-148mm-x-210mm-6-x-8-a5?variant=50311583596823",
+     "source_title": "Rhodia - N° 16 Staplebound Pad - A5 · Black / Squared",
+     "section": "everyday",
+     "variant_id": 50311583596823
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://www.buchanst.com/products/rhodia-n-16-staplebound-pad-148mm-x-210mm-6-x-8-a5?variant=45291755700503",
+     "source_title": "Rhodia - N° 16 Staplebound Pad - A5 · Orange / Squared",
+     "section": "everyday",
+     "variant_id": 45291755700503
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://www.buchanst.com/products/rhodia-n-16-staplebound-pad-148mm-x-210mm-6-x-8-a5?variant=50312645312791",
+     "source_title": "Rhodia - N° 16 Staplebound Pad - A5 · Black / Blank",
+     "section": "everyday",
+     "variant_id": 50312645312791
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://www.buchanst.com/products/rhodia-n-16-staplebound-pad-148mm-x-210mm-6-x-8-a5?variant=50468491297047",
+     "source_title": "Rhodia - N° 16 Staplebound Pad - A5 · Orange / Blank",
+     "section": "everyday",
+     "variant_id": 50468491297047
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Black",
+     "type": "Ruled pad",
+     "url": "https://www.buchanst.com/products/rhodia-n-18-staplebound-pad-210mm-x-297mm-8-x-11-a4?variant=45291756192023",
+     "source_title": "Rhodia -  N° 18 Staplebound Notepad - A4 · Black / Lined",
+     "section": "everyday",
+     "variant_id": 45291756192023
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Orange · Orange / Lined",
+     "type": "Ruled pad",
+     "url": "https://www.buchanst.com/products/rhodia-n-18-staplebound-pad-210mm-x-297mm-8-x-11-a4?variant=45291756126487",
+     "source_title": "Rhodia -  N° 18 Staplebound Notepad - A4 · Orange / Lined",
+     "section": "everyday",
+     "variant_id": 45291756126487
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Orange · Orange/ Lined Perforated",
+     "type": "Ruled pad",
+     "url": "https://www.buchanst.com/products/rhodia-n-18-staplebound-pad-210mm-x-297mm-8-x-11-a4?variant=68469708521751",
+     "source_title": "Rhodia -  N° 18 Staplebound Notepad - A4 · Orange/ Lined Perforated",
+     "section": "everyday",
+     "variant_id": 68469708521751
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://www.buchanst.com/products/rhodia-n-18-staplebound-pad-210mm-x-297mm-8-x-11-a4?variant=45291756224791",
+     "source_title": "Rhodia -  N° 18 Staplebound Notepad - A4 · Black / Squared",
+     "section": "everyday",
+     "variant_id": 45291756224791
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://www.buchanst.com/products/rhodia-n-18-staplebound-pad-210mm-x-297mm-8-x-11-a4?variant=45291756257559",
+     "source_title": "Rhodia -  N° 18 Staplebound Notepad - A4 · Orange / Squared",
+     "section": "everyday",
+     "variant_id": 45291756257559
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://www.buchanst.com/products/rhodia-n-18-staplebound-pad-210mm-x-297mm-8-x-11-a4?variant=50329714163991",
+     "source_title": "Rhodia -  N° 18 Staplebound Notepad - A4 · Black / Blank",
+     "section": "everyday",
+     "variant_id": 50329714163991
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://www.buchanst.com/products/rhodia-n-18-staplebound-pad-210mm-x-297mm-8-x-11-a4?variant=50312347025687",
+     "source_title": "Rhodia -  N° 18 Staplebound Notepad - A4 · Orange / Blank",
+     "section": "everyday",
+     "variant_id": 50312347025687
     }
    ]
   },
@@ -11471,6 +12680,254 @@
      "type": "Weeks",
      "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-white-line-ivory",
      "source_title": "Hobonichi 2027 Weeks - White Line: Ivory"
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Black",
+     "type": "Ruled notebook",
+     "url": "https://www.dromgooles.com/products/rhodia-webnotebook-a5-lined-black",
+     "source_title": "Rhodia Webnotebook (A5) Lined - Black",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Orange",
+     "type": "Ruled notebook",
+     "url": "https://www.dromgooles.com/products/rhodia-webnotebook-a5-lined-orange",
+     "source_title": "Rhodia Webnotebook (A5) Lined - Orange",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Silver",
+     "type": "Ruled notebook",
+     "url": "https://www.dromgooles.com/products/rhodia-webnotebook-a5-lined-silver",
+     "source_title": "Rhodia Webnotebook (A5) Lined - Silver",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-webbie-a5-blank",
+     "label": "Classic Webnotebook A5 · blank · Black",
+     "type": "Blank notebook",
+     "url": "https://www.dromgooles.com/products/rhodia-webnotebook-a5-blank-black",
+     "source_title": "Rhodia Webnotebook (A5) Blank - Black",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-webbie-a5-blank",
+     "label": "Classic Webnotebook A5 · blank · Orange",
+     "type": "Blank notebook",
+     "url": "https://www.dromgooles.com/products/rhodia-webnotebook-a5-blank-orange",
+     "source_title": "Rhodia Webnotebook (A5) Blank - Orange",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Anise",
+     "type": "Ruled notebook",
+     "url": "https://www.dromgooles.com/products/rhodia-rhodiarama-webnotebook-a5-lined-hardcover-anise",
+     "source_title": "Rhodia Rhodiarama Webnotebook A5 Lined Hardcover - Anise",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Beige",
+     "type": "Ruled notebook",
+     "url": "https://www.dromgooles.com/products/rhodia-rhodiarama-webnotebook-a5-lined-hardcover-beige",
+     "source_title": "Rhodia Rhodiarama Webnotebook A5 Lined Hardcover - Beige",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Black",
+     "type": "Ruled notebook",
+     "url": "https://www.dromgooles.com/products/rhodia-rhodiarama-webnotebook-a5-lined-hardcover-black",
+     "source_title": "Rhodia Rhodiarama Webnotebook A5 Lined Hardcover - Black",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Iris",
+     "type": "Ruled notebook",
+     "url": "https://www.dromgooles.com/products/rhodia-rhodiarama-webnotebook-a5-lined-hardcover-iris",
+     "source_title": "Rhodia Rhodiarama Webnotebook A5 Lined Hardcover - Iris",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Lilac",
+     "type": "Ruled notebook",
+     "url": "https://www.dromgooles.com/products/rhodia-rhodiarama-webnotebook-a5-lined-hardcover-lilac",
+     "source_title": "Rhodia Rhodiarama Webnotebook A5 Lined Hardcover - Lilac",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Poppy",
+     "type": "Ruled notebook",
+     "url": "https://www.dromgooles.com/products/rhodia-rhodiarama-webnotebook-a5-lined-hardcover-poppy",
+     "source_title": "Rhodia Rhodiarama Webnotebook A5 Lined Hardcover - Poppy",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Purple",
+     "type": "Ruled notebook",
+     "url": "https://www.dromgooles.com/products/rhodia-rhodiarama-a5-hard-webnotebook-purple-lined",
+     "source_title": "Rhodia Rhodiarama A5 Hard Webnotebook - Purple (Lined)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Raspberry",
+     "type": "Ruled notebook",
+     "url": "https://www.dromgooles.com/products/rhodia-rhodiarama-webnotebook-a5-lined-hardcover-raspberry",
+     "source_title": "Rhodia Rhodiarama Webnotebook A5 Lined Hardcover - Raspberry",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Sapphire",
+     "type": "Ruled notebook",
+     "url": "https://www.dromgooles.com/products/rhodia-rhodiarama-webnotebook-a5-lined-hardcover-sapphire",
+     "source_title": "Rhodia Rhodiarama Webnotebook A5 Lined Hardcover - Sapphire",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Taupe",
+     "type": "Ruled notebook",
+     "url": "https://www.dromgooles.com/products/rhodia-rhodiarama-webnotebook-a5-lined-hardcover-taupe",
+     "source_title": "Rhodia Rhodiarama Webnotebook A5 Lined Hardcover - Taupe",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Turquoise",
+     "type": "Ruled notebook",
+     "url": "https://www.dromgooles.com/products/rhodia-rhodiarama-webnotebook-a5-lined-hardcover-turquoise",
+     "source_title": "Rhodia Rhodiarama Webnotebook A5 Lined Hardcover - Turquoise",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Black",
+     "type": "Ruled pad",
+     "url": "https://www.dromgooles.com/products/rhodia-16-top-staplebound-lined-with-margin-a5-notepad-black",
+     "source_title": "Rhodia #16 Top Staplebound Lined with Margin A5 Notepad - Black",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Ice White",
+     "type": "Ruled pad",
+     "url": "https://www.dromgooles.com/products/rhodia-16-top-staplebound-lined-with-margin-a5-notepad-ice-white",
+     "source_title": "Rhodia #16 Top Staplebound Lined with Margin A5 Notepad - Ice White",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Orange",
+     "type": "Ruled pad",
+     "url": "https://www.dromgooles.com/products/rhodia-16-top-staplebound-lined-with-margin-a5-notepad-orange",
+     "source_title": "Rhodia #16 Top Staplebound Lined with Margin A5 Notepad - Orange",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://www.dromgooles.com/products/rhodia-16-top-staplebound-graph-a5-notepad-black",
+     "source_title": "Rhodia #16 Top Staplebound Graph A5 Notepad - Black",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Ice White",
+     "type": "Graph pad",
+     "url": "https://www.dromgooles.com/products/rhodia-16-top-staplebound-graph-a5-notepad-ice-white",
+     "source_title": "Rhodia #16 Top Staplebound Graph A5 Notepad - Ice White",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://www.dromgooles.com/products/rhodia-16-top-staplebound-graph-a5-notepad-orange",
+     "source_title": "Rhodia #16 Top Staplebound Graph A5 Notepad - Orange",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://www.dromgooles.com/products/rhodia-16-top-staplebound-blank-a5-notepad-black",
+     "source_title": "Rhodia #16 Top Staplebound Blank A5 Notepad - Black",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://www.dromgooles.com/products/rhodia-16-top-staplebound-blank-a5-notepad-orange",
+     "source_title": "Rhodia #16 Top Staplebound Blank A5 Notepad - Orange",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Ice White",
+     "type": "Ruled pad",
+     "url": "https://www.dromgooles.com/products/rhodia-18-top-staplebound-a4-lined-with-margin-notepad-ice-white",
+     "source_title": "Rhodia #18 Top Staplebound A4 Lined with Margin Notepad - Ice White",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Orange",
+     "type": "Ruled pad",
+     "url": "https://www.dromgooles.com/products/rhodia-18-top-staplebound-a4-lined-with-margin-notepad-orange",
+     "source_title": "Rhodia #18 Top Staplebound A4 Lined with Margin Notepad - Orange",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://www.dromgooles.com/products/rhodia-18-top-staplebound-a4-graph-notepad-black",
+     "source_title": "Rhodia #18 Top Staplebound A4 Graph Notepad - Black",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Ice White",
+     "type": "Graph pad",
+     "url": "https://www.dromgooles.com/products/rhodia-18-top-staplebound-a4-graph-notepad-ice-white",
+     "source_title": "Rhodia #18 Top Staplebound A4 Graph Notepad - Ice White",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://www.dromgooles.com/products/rhodia-18-top-staplebound-a4-graph-notepad-orange",
+     "source_title": "Rhodia #18 Top Staplebound A4 Graph Notepad - Orange",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://www.dromgooles.com/products/rhodia-18-top-staplebound-a4-blank-notepad-black",
+     "source_title": "Rhodia #18 Top Staplebound A4 Blank Notepad - Black",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://www.dromgooles.com/products/rhodia-18-top-staplebound-a4-blank-notepad-orange",
+     "source_title": "Rhodia #18 Top Staplebound A4 Blank Notepad - Orange",
+     "section": "everyday"
     }
    ]
   },
@@ -12689,6 +14146,22 @@
      "label": "Pitch Black memo book · Dot-Graph",
      "url": "https://zakkajoy.com/products/pitch-black-field-notes-dot-graph",
      "source_title": "Pitch Black Field Notes, Dot Graph"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined",
+     "type": "Ruled pad",
+     "url": "https://zakkajoy.com/products/classic-lined-n-16-staplebound-notepad-6-x-8",
+     "source_title": "Classic Lined N°16 Staplebound Notepad, 6 x 8 ¼\"",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined",
+     "type": "Ruled pad",
+     "url": "https://zakkajoy.com/products/classic-lined-n-18-staplebound-notepad-8-x-11",
+     "source_title": "Classic Lined N°18 Staplebound Notepad, 8 ¼ x 11 ¾\"",
+     "section": "everyday"
     }
    ]
   },
@@ -13834,6 +15307,38 @@
      "url": "https://takenotestore.ca/products/field-notes-original-kraft?variant=39800743952467",
      "variant_id": 39800743952467,
      "source_title": "Field Notes Original Kraft Notebook · Plain"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · White",
+     "type": "Ruled pad",
+     "url": "https://takenotestore.ca/products/rhodia-pad-no16-a5-lined-white",
+     "source_title": "Rhodia Pad No16 A5 Lined White",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Yellow",
+     "type": "Graph pad",
+     "url": "https://takenotestore.ca/products/rhodia-pad-no16-a5-grid-yellow",
+     "source_title": "Rhodia Pad No16 A5 Grid Yellow",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · White",
+     "type": "Ruled pad",
+     "url": "https://takenotestore.ca/products/rhodia-pad-no18-a4-lined-white",
+     "source_title": "Rhodia Pad No18 A4 Lined White",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://takenotestore.ca/products/rhodia-pad-no18-a4-grid-black",
+     "source_title": "Rhodia Pad No18 A4 Grid Black",
+     "section": "everyday"
     }
    ]
   },
@@ -14185,6 +15690,185 @@
      "url": "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-medium-stone-blue?variant=43643128545523",
      "variant_id": 43643128545523,
      "source_title": "LEUCHTTURM1917 Hardcover Notebook Medium Stone Blue · Dotgrid"
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Black",
+     "type": "Ruled notebook",
+     "url": "https://cultpens.com/products/rhodia-webbie-webnotebook-a5-140-x-210-black?variant=43185209606387",
+     "source_title": "Rhodia 'Webbie' Webnotebook A5 (140 x 210) Black · lined",
+     "section": "everyday",
+     "variant_id": 43185209606387
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Orange",
+     "type": "Ruled notebook",
+     "url": "https://cultpens.com/products/rhodia-webbie-webnotebook-a5-140-x-210-orange?variant=43185209704691",
+     "source_title": "Rhodia 'Webbie' Webnotebook A5 (140 x 210) Orange · lined",
+     "section": "everyday",
+     "variant_id": 43185209704691
+    },
+    {
+     "canonical": "rhodia-webbie-a5-blank",
+     "label": "Classic Webnotebook A5 · blank · Black",
+     "type": "Blank notebook",
+     "url": "https://cultpens.com/products/rhodia-webbie-webnotebook-a5-140-x-210-black?variant=43185209639155",
+     "source_title": "Rhodia 'Webbie' Webnotebook A5 (140 x 210) Black · plain",
+     "section": "everyday",
+     "variant_id": 43185209639155
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Black · lined + margin / Single",
+     "type": "Ruled pad",
+     "url": "https://cultpens.com/products/rhodia-head-stapled-notepad-no-16-a5-148-x-210-black?variant=43185207902451",
+     "source_title": "Rhodia Head-Stapled Notepad No.16 A5 (148 x 210) Black · lined + margin / Single",
+     "section": "everyday",
+     "variant_id": 43185207902451
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Black · lined / Single",
+     "type": "Ruled pad",
+     "url": "https://cultpens.com/products/rhodia-r-head-stapled-notepad-no-16-a5-148-x-210-black",
+     "source_title": "Rhodia R Head-Stapled Notepad No.16 A5 (148 x 210) Black · lined / Single",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Ice White",
+     "type": "Ruled pad",
+     "url": "https://cultpens.com/products/rhodia-ice-white-head-stapled-notepad-no-16-a5-148-x-210?variant=43185210196211",
+     "source_title": "Rhodia Ice White Head-Stapled Notepad No.16 A5 (148 x 210) · Lined / Single",
+     "section": "everyday",
+     "variant_id": 43185210196211
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Orange",
+     "type": "Ruled pad",
+     "url": "https://cultpens.com/products/rhodia-head-stapled-notepad-no-16-a5-148-x-210-orange?variant=43185208000755",
+     "source_title": "Rhodia Head-Stapled Notepad No.16 A5 (148 x 210) Orange · lined + margin / Single",
+     "section": "everyday",
+     "variant_id": 43185208000755
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://cultpens.com/products/rhodia-head-stapled-notepad-no-16-a5-148-x-210-black?variant=43185207967987",
+     "source_title": "Rhodia Head-Stapled Notepad No.16 A5 (148 x 210) Black · 5 x 5 squared / Single",
+     "section": "everyday",
+     "variant_id": 43185207967987
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Ice White",
+     "type": "Graph pad",
+     "url": "https://cultpens.com/products/rhodia-ice-white-head-stapled-notepad-no-16-a5-148-x-210?variant=43185210228979",
+     "source_title": "Rhodia Ice White Head-Stapled Notepad No.16 A5 (148 x 210) · 5x5 Squared / Single",
+     "section": "everyday",
+     "variant_id": 43185210228979
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://cultpens.com/products/rhodia-head-stapled-notepad-no-16-a5-148-x-210-orange?variant=43185208066291",
+     "source_title": "Rhodia Head-Stapled Notepad No.16 A5 (148 x 210) Orange · 5 x 5 squared / Single",
+     "section": "everyday",
+     "variant_id": 43185208066291
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://cultpens.com/products/rhodia-head-stapled-notepad-no-16-a5-148-x-210-black?variant=43185207935219",
+     "source_title": "Rhodia Head-Stapled Notepad No.16 A5 (148 x 210) Black · plain / Single",
+     "section": "everyday",
+     "variant_id": 43185207935219
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://cultpens.com/products/rhodia-head-stapled-notepad-no-16-a5-148-x-210-orange?variant=43185208033523",
+     "source_title": "Rhodia Head-Stapled Notepad No.16 A5 (148 x 210) Orange · plain / Single",
+     "section": "everyday",
+     "variant_id": 43185208033523
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Black",
+     "type": "Ruled pad",
+     "url": "https://cultpens.com/products/rhodia-head-stapled-notepad-no-18-a4-210-x-297-black?variant=43185208099059",
+     "source_title": "Rhodia Head-Stapled Notepad No.18 A4 (210 x 297) Black · lined + margin / Single",
+     "section": "everyday",
+     "variant_id": 43185208099059
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Ice White",
+     "type": "Ruled pad",
+     "url": "https://cultpens.com/products/rhodia-ice-white-head-stapled-notepad-no-18-a4-210-x-297?variant=43185210261747",
+     "source_title": "Rhodia Ice White Head-Stapled Notepad No.18 A4 (210 x 297) · Lined / Single",
+     "section": "everyday",
+     "variant_id": 43185210261747
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Orange",
+     "type": "Ruled pad",
+     "url": "https://cultpens.com/products/rhodia-head-stapled-notepad-no-18-a4-210-x-297-orange?variant=43185208197363",
+     "source_title": "Rhodia Head-Stapled Notepad No.18 A4 (210 x 297) Orange · lined + margin / Single",
+     "section": "everyday",
+     "variant_id": 43185208197363
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://cultpens.com/products/rhodia-head-stapled-notepad-no-18-a4-210-x-297-black?variant=43185208164595",
+     "source_title": "Rhodia Head-Stapled Notepad No.18 A4 (210 x 297) Black · 5 x 5 squared / Single",
+     "section": "everyday",
+     "variant_id": 43185208164595
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Ice White",
+     "type": "Graph pad",
+     "url": "https://cultpens.com/products/rhodia-ice-white-head-stapled-notepad-no-18-a4-210-x-297?variant=43185210294515",
+     "source_title": "Rhodia Ice White Head-Stapled Notepad No.18 A4 (210 x 297) · 5x5 squared / Single",
+     "section": "everyday",
+     "variant_id": 43185210294515
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://cultpens.com/products/rhodia-head-stapled-notepad-no-18-a4-210-x-297-orange?variant=43185208262899",
+     "source_title": "Rhodia Head-Stapled Notepad No.18 A4 (210 x 297) Orange · 5 x 5 squared / Single",
+     "section": "everyday",
+     "variant_id": 43185208262899
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://cultpens.com/products/rhodia-head-stapled-notepad-no-18-a4-210-x-297-black?variant=43185208131827",
+     "source_title": "Rhodia Head-Stapled Notepad No.18 A4 (210 x 297) Black · plain / Single",
+     "section": "everyday",
+     "variant_id": 43185208131827
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://cultpens.com/products/rhodia-head-stapled-notepad-no-18-a4-210-x-297-orange?variant=43185208230131",
+     "source_title": "Rhodia Head-Stapled Notepad No.18 A4 (210 x 297) Orange · plain / Single",
+     "section": "everyday",
+     "variant_id": 43185208230131
     }
    ]
   },
@@ -14384,6 +16068,294 @@
      "type": "Dot grid notebook",
      "url": "https://goldspot.com/products/rhodia-goalbook-dot-grid-notebook-in-white-5-75-x-8-25",
      "source_title": "Rhodia Goalbook A5 Dot Grid Notebook in White - 5.75 x 8.25"
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Orange",
+     "type": "Ruled notebook",
+     "url": "https://goldspot.com/products/rhodia-5-5-x-8-25-webnotebook-in-orange?variant=42619732295819",
+     "source_title": "Rhodia 5.5 x 8.25 Webnotebook in Orange · Lined",
+     "section": "everyday",
+     "variant_id": 42619732295819
+    },
+    {
+     "canonical": "rhodia-webbie-a5-lined",
+     "label": "Classic Webnotebook A5 · lined · Silver",
+     "type": "Ruled notebook",
+     "url": "https://goldspot.com/products/rhodia-a5-webnotebook-in-silver-5-5-x-8-25?variant=40691494027403",
+     "source_title": "Rhodia A5 Webnotebook in Silver - 5.5 x 8.25 · Lined",
+     "section": "everyday",
+     "variant_id": 40691494027403
+    },
+    {
+     "canonical": "rhodia-webbie-a5-blank",
+     "label": "Classic Webnotebook A5 · blank · Black",
+     "type": "Blank notebook",
+     "url": "https://goldspot.com/products/rhodia-5-5-x-8-25-webnotebook-in-black?variant=42619877851275",
+     "source_title": "Rhodia 5.5 x 8.25 Webnotebook in Black · Blank",
+     "section": "everyday",
+     "variant_id": 42619877851275
+    },
+    {
+     "canonical": "rhodia-webbie-a5-blank",
+     "label": "Classic Webnotebook A5 · blank · Orange",
+     "type": "Blank notebook",
+     "url": "https://goldspot.com/products/rhodia-5-5-x-8-25-webnotebook-in-orange?variant=42619732361355",
+     "source_title": "Rhodia 5.5 x 8.25 Webnotebook in Orange · Blank",
+     "section": "everyday",
+     "variant_id": 42619732361355
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Anise",
+     "type": "Ruled notebook",
+     "url": "https://goldspot.com/products/rhodia-rhodiarama-a5-webbies-notebook-in-anise-5-5-x-8-25",
+     "source_title": "Rhodia Rhodiarama A5 Webbies Notebook in Anise - 5.5 x 8.25 · Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Black",
+     "type": "Ruled notebook",
+     "url": "https://goldspot.com/products/rhodia-rhodiarama-a5-webbies-notebook-in-black-5-5-x-8-25?variant=41310584242315",
+     "source_title": "Rhodia Rhodiarama A5 Webbies Notebook in Black - 5.5 x 8.25 · Lined",
+     "section": "everyday",
+     "variant_id": 41310584242315
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Chocolate",
+     "type": "Ruled notebook",
+     "url": "https://goldspot.com/products/rhodia-rhodiarama-a5-webbies-notebook-in-chocolate-5-5-x-8-25",
+     "source_title": "Rhodia Rhodiarama A5 Webbies Notebook in Chocolate - 5.5 x 8.25 · Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Copper",
+     "type": "Ruled notebook",
+     "url": "https://goldspot.com/products/rhodia-rhodiarama-lined-notebook-in-copper-5-5-in-x-8-25",
+     "source_title": "Rhodia Rhodiarama Webnotebook Lined Notebook in Copper - 5.5 in x 8.25",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Gold",
+     "type": "Ruled notebook",
+     "url": "https://goldspot.com/products/rhodia-rhodiarama-lined-notebook-in-gold-5-5-in-x-8-25",
+     "source_title": "Rhodia Rhodiarama Webnotebook Lined Notebook in Gold - 5.5 in x 8.25",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Iris",
+     "type": "Ruled notebook",
+     "url": "https://goldspot.com/products/rhodia-rhodiarama-a5-webbies-notebook-in-iris-5-5-x-8-25?variant=40688256385163",
+     "source_title": "Rhodia Rhodiarama A5 Webbies Notebook in Iris - 5.5 x 8.25 · Lined",
+     "section": "everyday",
+     "variant_id": 40688256385163
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Lilac",
+     "type": "Ruled notebook",
+     "url": "https://goldspot.com/products/rhodia-rhodiarama-a5-webbies-notebook-in-lilac-5-5-x-8-25?variant=43072642252939",
+     "source_title": "Rhodia Rhodiarama A5 Webbies Notebook in Lilac - 5.5 x 8.25 · Lined",
+     "section": "everyday",
+     "variant_id": 43072642252939
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Poppy",
+     "type": "Ruled notebook",
+     "url": "https://goldspot.com/products/rhodia-rhodiarama-a5-webbies-poppy-lined-90-g-96-sh-5-5-x-8-25",
+     "source_title": "Rhodia Rhodiarama A5 Webbies Lined Paper Notebook in Poppy - 5.5 x 8.25",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Purple",
+     "type": "Ruled notebook",
+     "url": "https://goldspot.com/products/rhodia-rhodiarama-a5-webbies-notebook-in-purple-5-5-x-8-25?variant=41416726937739",
+     "source_title": "Rhodia Rhodiarama A5 Webbies Notebook in Purple -  5.5 x 8.25 · Lined",
+     "section": "everyday",
+     "variant_id": 41416726937739
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Raspberry",
+     "type": "Ruled notebook",
+     "url": "https://goldspot.com/products/rhodia-rhodiarama-a5-webbies-notebook-in-raspberry-5-5-x-8-25",
+     "source_title": "Rhodia Rhodiarama A5 Webbies Notebook in Raspberry - 5.5 x 8.25 · Lined",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Sapphire",
+     "type": "Ruled notebook",
+     "url": "https://goldspot.com/products/rhodia-rhodiarama-a5-webbies-notebook-in-sapphire-5-5-x-8-25?variant=41317596397707",
+     "source_title": "Rhodia Rhodiarama A5 Webbies Notebook in Sapphire - 5.5 x 8.25 · Lined",
+     "section": "everyday",
+     "variant_id": 41317596397707
+    },
+    {
+     "canonical": "rhodia-rhodiarama-a5-lined",
+     "label": "Rhodiarama hardcover A5 · lined · Titane",
+     "type": "Ruled notebook",
+     "url": "https://goldspot.com/products/rhodia-rhodiarama-lined-notebook-in-titane-5-5-in-x-8-25",
+     "source_title": "Rhodia Rhodiarama Webnotebook Lined Notebook in Titane - 5.5 in x 8.25",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Black",
+     "type": "Ruled pad",
+     "url": "https://goldspot.com/products/rhodia-no-16-staplebound-6-x-8-25-notepad-in-black?variant=42188611846283",
+     "source_title": "Rhodia No. 16 Staplebound 6 x 8.25 Notepad in Black · Lined with Margin",
+     "section": "everyday",
+     "variant_id": 42188611846283
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Ice White",
+     "type": "Ruled pad",
+     "url": "https://goldspot.com/products/rhodia-no-16-staplebound-6-x-8-25-notepad-in-ice?variant=40694814015627",
+     "source_title": "Rhodia No.16 Staplebound 6 x 8.25 Notepad in Ice · Lined with Margin",
+     "section": "everyday",
+     "variant_id": 40694814015627
+    },
+    {
+     "canonical": "rhodia-pad-16-lined",
+     "label": "No. 16 A5 pad · lined · Orange",
+     "type": "Ruled pad",
+     "url": "https://goldspot.com/products/rhodia-no-16-staplebound-6-x-8-25-notepad-in-orange?variant=42188470943883",
+     "source_title": "Rhodia No. 16 Staplebound 6 x 8.25 Notepad in Orange · Lined with Margin",
+     "section": "everyday",
+     "variant_id": 42188470943883
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Assorted",
+     "type": "Graph pad",
+     "url": "https://goldspot.com/products/rhodia-no-16-staplebound-graph-notepad-in-assorted-6-x-8-25",
+     "source_title": "Rhodia No.16 Staplebound Graph Notepad in Assorted -  6 x 8.25",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://goldspot.com/products/rhodia-no-16-staplebound-6-x-8-25-notepad-in-black?variant=42188611879051",
+     "source_title": "Rhodia No. 16 Staplebound 6 x 8.25 Notepad in Black · Graph",
+     "section": "everyday",
+     "variant_id": 42188611879051
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Ice White",
+     "type": "Graph pad",
+     "url": "https://goldspot.com/products/rhodia-no-16-staplebound-6-x-8-25-notepad-in-ice?variant=40694814048395",
+     "source_title": "Rhodia No.16 Staplebound 6 x 8.25 Notepad in Ice · Graph",
+     "section": "everyday",
+     "variant_id": 40694814048395
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://goldspot.com/products/rhodia-no-16-staplebound-6-x-8-25-notepad-in-orange?variant=42188470976651",
+     "source_title": "Rhodia No. 16 Staplebound 6 x 8.25 Notepad in Orange · Graph",
+     "section": "everyday",
+     "variant_id": 42188470976651
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://goldspot.com/products/rhodia-no-16-staplebound-6-x-8-25-notepad-in-black?variant=42188611944587",
+     "source_title": "Rhodia No. 16 Staplebound 6 x 8.25 Notepad in Black · Blank",
+     "section": "everyday",
+     "variant_id": 42188611944587
+    },
+    {
+     "canonical": "rhodia-pad-16-blank",
+     "label": "No. 16 A5 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://goldspot.com/products/rhodia-no-16-staplebound-6-x-8-25-notepad-in-orange?variant=42188471042187",
+     "source_title": "Rhodia No. 16 Staplebound 6 x 8.25 Notepad in Orange · Blank",
+     "section": "everyday",
+     "variant_id": 42188471042187
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Ice White",
+     "type": "Ruled pad",
+     "url": "https://goldspot.com/products/rhodia-no-18-staplebound-8-25-x-11-75-notepad-in-ice?variant=41416745549963",
+     "source_title": "Rhodia No.18 Staplebound 8.25 x 11.75 Notepad in Ice · Lined with Margin",
+     "section": "everyday",
+     "variant_id": 41416745549963
+    },
+    {
+     "canonical": "rhodia-pad-18-lined",
+     "label": "No. 18 A4 pad · lined · Orange",
+     "type": "Ruled pad",
+     "url": "https://goldspot.com/products/rhodia-no-18-staplebound-8-25-x-11-75-notepad-in-orange?variant=42188754157707",
+     "source_title": "Rhodia No. 18 Staplebound 8.25 x 11.75 Notepad in Orange · Lined with Margin",
+     "section": "everyday",
+     "variant_id": 42188754157707
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Assorted",
+     "type": "Graph pad",
+     "url": "https://goldspot.com/products/rhodia-no-18-staplebound-graph-notepad-in-assorted-8-25-x-11-75",
+     "source_title": "Rhodia No.18 Staplebound Graph Notepad in Assorted - 8.25 x 11.75",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://goldspot.com/products/rhodia-no-18-staplebound-8-25-x-11-75-notepad-in-black?variant=42188626165899",
+     "source_title": "Rhodia No. 18 Staplebound 8.25 x 11.75 Notepad in Black · Graph",
+     "section": "everyday",
+     "variant_id": 42188626165899
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Ice White",
+     "type": "Graph pad",
+     "url": "https://goldspot.com/products/rhodia-no-18-staplebound-8-25-x-11-75-notepad-in-ice?variant=41416745582731",
+     "source_title": "Rhodia No.18 Staplebound 8.25 x 11.75 Notepad in Ice · Graph",
+     "section": "everyday",
+     "variant_id": 41416745582731
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://goldspot.com/products/rhodia-no-18-staplebound-8-25-x-11-75-notepad-in-orange?variant=42188754190475",
+     "source_title": "Rhodia No. 18 Staplebound 8.25 x 11.75 Notepad in Orange · Graph",
+     "section": "everyday",
+     "variant_id": 42188754190475
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Black",
+     "type": "Blank pad",
+     "url": "https://goldspot.com/products/rhodia-no-18-staplebound-8-25-x-11-75-notepad-in-black?variant=42188626231435",
+     "source_title": "Rhodia No. 18 Staplebound 8.25 x 11.75 Notepad in Black · Blank",
+     "section": "everyday",
+     "variant_id": 42188626231435
+    },
+    {
+     "canonical": "rhodia-pad-18-blank",
+     "label": "No. 18 A4 pad · blank · Orange",
+     "type": "Blank pad",
+     "url": "https://goldspot.com/products/rhodia-no-18-staplebound-8-25-x-11-75-notepad-in-orange?variant=42188754256011",
+     "source_title": "Rhodia No. 18 Staplebound 8.25 x 11.75 Notepad in Orange · Blank",
+     "section": "everyday",
+     "variant_id": 42188754256011
     }
    ]
   },
@@ -16134,6 +18106,492 @@
      "url": "https://www.archerandolive.com/products/cute-bat-dot-grid-notebook?variant=46932044841115",
      "variant_id": 46932044841115,
      "source_title": "Cute Bat Dot Grid Notebook · A5: 192 Pages / Black"
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Cozy Critters",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/cozy-critters-notebook?variant=49753807093915",
+     "source_title": "Cozy Critters | Notebook · A5: 192 Pages / Lined / In Stock - Ships Now",
+     "section": "everyday",
+     "variant_id": 49753807093915
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Cozy Critters · Preorder",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/cozy-critters-notebook?variant=50155293769883",
+     "source_title": "Cozy Critters | Notebook · A5: 192 Pages / Lined / Preorder Only - Ships Mid February",
+     "section": "everyday",
+     "variant_id": 50155293769883
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Field Mouse Dot Grid",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/field-mouse-dot-grid-notebook?variant=46832170008731",
+     "source_title": "Field Mouse Dot Grid Notebook · A5: 192 Pages / Lined",
+     "section": "everyday",
+     "variant_id": 46832170008731
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Harvest Moon",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/harvest-moon-notebook?variant=48548119609499",
+     "source_title": "Harvest Moon | Notebook · A5: 192 Pages / Lined",
+     "section": "everyday",
+     "variant_id": 48548119609499
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Homespun",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/homespun-notebook?variant=48548116234395",
+     "source_title": "Homespun | Notebook · A5: 192 Pages / Lined",
+     "section": "everyday",
+     "variant_id": 48548116234395
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Ice Castle",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/ice-castle-notebook?variant=49753849921691",
+     "source_title": "Ice Castle | Notebook · A5: 192 Pages / Lined / In Stock - Ships Now",
+     "section": "everyday",
+     "variant_id": 49753849921691
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Ice Castle · Preorder",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/ice-castle-notebook?variant=50155171184795",
+     "source_title": "Ice Castle | Notebook · A5: 192 Pages / Lined / Preorder Only - Ships Mid February",
+     "section": "everyday",
+     "variant_id": 50155171184795
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Keeper of Bees in Rust",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/keeper-of-bees-in-rust-books?variant=48884988248219",
+     "source_title": "Keeper of Bees in Rust | Books · Lined / A5: 192 Pages",
+     "section": "everyday",
+     "variant_id": 48884988248219
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Keeper of the Bees in Soft Teal",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/keeper-of-the-bees-in-soft-teal-notebook?variant=47636131610779",
+     "source_title": "Keeper of the Bees in Soft Teal: Notebook · A5: 192 Pages / Lined",
+     "section": "everyday",
+     "variant_id": 47636131610779
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Majestic Skies",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/majestic-skies-dot-grid-notebook?variant=47672069619867",
+     "source_title": "Majestic Skies: Notebook · A5: 192 Pages / Lined",
+     "section": "everyday",
+     "variant_id": 47672069619867
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Moonlit Garden",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/moonlit-garden-books?variant=48885089927323",
+     "source_title": "Moonlit Garden | Books · Lined / A5: 192 Pages",
+     "section": "everyday",
+     "variant_id": 48885089927323
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Reading Season",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/reading-season-notebook?variant=48548116529307",
+     "source_title": "Reading Season | Notebook · A5: 192 Pages / Lined",
+     "section": "everyday",
+     "variant_id": 48548116529307
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Songbird in Beige",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/songbird-in-beige-notebook?variant=47683038019739",
+     "source_title": "Songbird in Beige: Notebook · A5: 192 Pages / Lined",
+     "section": "everyday",
+     "variant_id": 47683038019739
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Songbird in Blue",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/songbird-in-blue?variant=47128959975579",
+     "source_title": "Songbird in Blue Notebook · A5: 192 Pages / Lined",
+     "section": "everyday",
+     "variant_id": 47128959975579
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Stag",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/stag-notebook?variant=49753887506587",
+     "source_title": "Stag | Notebook · A5: 192 Pages / Lined / In Stock - Ships Now",
+     "section": "everyday",
+     "variant_id": 49753887506587
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Stag · Preorder",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/stag-notebook?variant=50155013767323",
+     "source_title": "Stag | Notebook · A5: 192 Pages / Lined / Preorder Only - Ships Mid February",
+     "section": "everyday",
+     "variant_id": 50155013767323
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Stamp Collector",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/stamp-collector-notebook?variant=48548117905563",
+     "source_title": "Stamp Collector | Notebook · A5: 192 Pages / Lined",
+     "section": "everyday",
+     "variant_id": 48548117905563
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Storybook in Navy",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/storybook-in-navy-books?variant=48885118697627",
+     "source_title": "Storybook in Navy | Books · Lined / A5: 192 Pages",
+     "section": "everyday",
+     "variant_id": 48885118697627
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Storybook in Olive",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/storybook-in-olive-copy?variant=47128962695323",
+     "source_title": "Storybook in Olive Notebook · A5: 192 Pages / Lined",
+     "section": "everyday",
+     "variant_id": 47128962695323
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Storybook in Plum",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/storybook-in-plum-notebook?variant=47636146946203",
+     "source_title": "Storybook in Plum: Notebook · A5: 192 Pages / Lined",
+     "section": "everyday",
+     "variant_id": 47636146946203
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Vintage Library in Lilac",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/vintage-library-in-lilac-notebook?variant=47636144324763",
+     "source_title": "Vintage Library in Lilac: Notebook · A5: 192 Pages / Lined",
+     "section": "everyday",
+     "variant_id": 47636144324763
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Wild Periwinkle",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/wild-periwinkle-books?variant=48884984086683",
+     "source_title": "Wild Periwinkle | Books · Lined / A5: 192 Pages",
+     "section": "everyday",
+     "variant_id": 48884984086683
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Wildflowers",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/wildflowers-notebook?variant=48283937341595",
+     "source_title": "Wildflowers | Notebook · A5: 192 Pages / Lined",
+     "section": "everyday",
+     "variant_id": 48283937341595
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Wildflowers Framed",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/wildflowers-framed-notebook?variant=48283884486811",
+     "source_title": "Wildflowers Framed | Notebook · A5: 192 Pages / Lined",
+     "section": "everyday",
+     "variant_id": 48283884486811
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Winter Train",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/winter-train-notebook?variant=49753845727387",
+     "source_title": "Winter Train | Notebook · A5: 192 Pages / Lined / In Stock - Ships Now",
+     "section": "everyday",
+     "variant_id": 49753845727387
+    },
+    {
+     "canonical": "ao-a5-lined",
+     "label": "A5 lined · Winter Train · Preorder",
+     "type": "Ruled notebook",
+     "url": "https://www.archerandolive.com/products/winter-train-notebook?variant=50155224006811",
+     "source_title": "Winter Train | Notebook · A5: 192 Pages / Lined / Preorder Only - Ships Mid February",
+     "section": "everyday",
+     "variant_id": 50155224006811
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Antique Floral",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/antique-floral-dot-grid-notebook?variant=47636142751899",
+     "source_title": "Antique Floral: Notebook · A5: 192 Pages / Blank",
+     "section": "everyday",
+     "variant_id": 47636142751899
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Cozy Critters",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/cozy-critters-notebook?variant=49753807061147",
+     "source_title": "Cozy Critters | Notebook · A5: 192 Pages / Blank / In Stock - Ships Now",
+     "section": "everyday",
+     "variant_id": 49753807061147
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Cozy Critters · Preorder",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/cozy-critters-notebook?variant=50155293737115",
+     "source_title": "Cozy Critters | Notebook · A5: 192 Pages / Blank / Preorder Only - Ships Mid February",
+     "section": "everyday",
+     "variant_id": 50155293737115
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Field Mouse Dot Grid",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/field-mouse-dot-grid-notebook?variant=46874983006363",
+     "source_title": "Field Mouse Dot Grid Notebook · A5: 192 Pages / Blank",
+     "section": "everyday",
+     "variant_id": 46874983006363
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Harvest Moon",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/harvest-moon-notebook?variant=48548119576731",
+     "source_title": "Harvest Moon | Notebook · A5: 192 Pages / Blank",
+     "section": "everyday",
+     "variant_id": 48548119576731
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Homespun",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/homespun-notebook?variant=48548116201627",
+     "source_title": "Homespun | Notebook · A5: 192 Pages / Blank",
+     "section": "everyday",
+     "variant_id": 48548116201627
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Ice Castle",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/ice-castle-notebook?variant=49753849888923",
+     "source_title": "Ice Castle | Notebook · A5: 192 Pages / Blank / In Stock - Ships Now",
+     "section": "everyday",
+     "variant_id": 49753849888923
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Ice Castle · Preorder",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/ice-castle-notebook?variant=50155171152027",
+     "source_title": "Ice Castle | Notebook · A5: 192 Pages / Blank / Preorder Only - Ships Mid February",
+     "section": "everyday",
+     "variant_id": 50155171152027
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Keeper of Bees in Rust",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/keeper-of-bees-in-rust-books?variant=48884988313755",
+     "source_title": "Keeper of Bees in Rust | Books · Blank / A5: 192 Pages",
+     "section": "everyday",
+     "variant_id": 48884988313755
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Majestic Skies",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/majestic-skies-dot-grid-notebook?variant=47672069587099",
+     "source_title": "Majestic Skies: Notebook · A5: 192 Pages / Blank",
+     "section": "everyday",
+     "variant_id": 47672069587099
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Moonlit Garden",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/moonlit-garden-books?variant=48885089992859",
+     "source_title": "Moonlit Garden | Books · Blank / A5: 192 Pages",
+     "section": "everyday",
+     "variant_id": 48885089992859
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Reading Season",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/reading-season-notebook?variant=48548116496539",
+     "source_title": "Reading Season | Notebook · A5: 192 Pages / Blank",
+     "section": "everyday",
+     "variant_id": 48548116496539
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Songbird in Beige",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/songbird-in-beige-notebook?variant=47683037986971",
+     "source_title": "Songbird in Beige: Notebook · A5: 192 Pages / Blank",
+     "section": "everyday",
+     "variant_id": 47683037986971
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Songbird in Blue",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/songbird-in-blue?variant=47128959942811",
+     "source_title": "Songbird in Blue Notebook · A5: 192 Pages / Blank",
+     "section": "everyday",
+     "variant_id": 47128959942811
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Stag",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/stag-notebook?variant=49753887473819",
+     "source_title": "Stag | Notebook · A5: 192 Pages / Blank / In Stock - Ships Now",
+     "section": "everyday",
+     "variant_id": 49753887473819
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Stag · Preorder",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/stag-notebook?variant=50155013734555",
+     "source_title": "Stag | Notebook · A5: 192 Pages / Blank / Preorder Only - Ships Mid February",
+     "section": "everyday",
+     "variant_id": 50155013734555
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Stamp Collector",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/stamp-collector-notebook?variant=48548117872795",
+     "source_title": "Stamp Collector | Notebook · A5: 192 Pages / Blank",
+     "section": "everyday",
+     "variant_id": 48548117872795
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Storybook in Navy",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/storybook-in-navy-books?variant=48885118763163",
+     "source_title": "Storybook in Navy | Books · Blank / A5: 192 Pages",
+     "section": "everyday",
+     "variant_id": 48885118763163
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Storybook in Olive",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/storybook-in-olive-copy?variant=47128962662555",
+     "source_title": "Storybook in Olive Notebook · A5: 192 Pages / Blank",
+     "section": "everyday",
+     "variant_id": 47128962662555
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Storybook in Plum",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/storybook-in-plum-notebook?variant=47636146913435",
+     "source_title": "Storybook in Plum: Notebook · A5: 192 Pages / Blank",
+     "section": "everyday",
+     "variant_id": 47636146913435
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · The Archer",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/the-archer-notebook?variant=47757299613851",
+     "source_title": "The Archer Notebook · A5: 192 Pages / Blank / IN STOCK",
+     "section": "everyday",
+     "variant_id": 47757299613851
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · The Writer's Desk",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/the-writers-desk-notebook?variant=48547990143131",
+     "source_title": "The Writer's Desk | Notebook · A5: 192 Pags / Blank",
+     "section": "everyday",
+     "variant_id": 48547990143131
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Vintage Library in Lilac",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/vintage-library-in-lilac-notebook?variant=47636144291995",
+     "source_title": "Vintage Library in Lilac: Notebook · A5: 192 Pages / Blank",
+     "section": "everyday",
+     "variant_id": 47636144291995
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Wild Periwinkle",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/wild-periwinkle-books?variant=48884984152219",
+     "source_title": "Wild Periwinkle | Books · Blank / A5: 192 Pages",
+     "section": "everyday",
+     "variant_id": 48884984152219
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Wildflowers",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/wildflowers-notebook?variant=48283937374363",
+     "source_title": "Wildflowers | Notebook · A5: 192 Pages / Blank",
+     "section": "everyday",
+     "variant_id": 48283937374363
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Wildflowers Framed",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/wildflowers-framed-notebook?variant=48283884519579",
+     "source_title": "Wildflowers Framed | Notebook · A5: 192 Pages / Blank",
+     "section": "everyday",
+     "variant_id": 48283884519579
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Winter Train",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/winter-train-notebook?variant=49753845694619",
+     "source_title": "Winter Train | Notebook · A5: 192 Pages / Blank / In Stock - Ships Now",
+     "section": "everyday",
+     "variant_id": 49753845694619
+    },
+    {
+     "canonical": "ao-a5-blank",
+     "label": "A5 blank · Winter Train · Preorder",
+     "type": "Blank notebook",
+     "url": "https://www.archerandolive.com/products/winter-train-notebook?variant=50155223974043",
+     "source_title": "Winter Train | Notebook · A5: 192 Pages / Blank / Preorder Only - Ships Mid February",
+     "section": "everyday",
+     "variant_id": 50155223974043
     }
    ]
   },

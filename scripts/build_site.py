@@ -1590,7 +1590,7 @@ def build_hobo_tracker():
 HUB_TRACKERS = {  # one line per tracker card on the hub homepage
     "hobonichi": ("Hobonichi Techo 2027", "Original A6, Cousin A5, the English Planner A6, HON, Weeks, Weeks Mega and covers, at the official store and independent shops."),
     "dotgrid": ("Dot grid journals", ""),  # short homepage blurb is filled in below; official-store detail stays on the hub
-    "everyday": ("Everyday notebooks", "Ruled, squared and blank Leuchtturm1917 Medium (A5) hardcovers, color by color, at the official store and independent shops."),
+    "everyday": ("Everyday notebooks", "Leuchtturm1917, Rhodia, and Archer and Olive notebooks with ruled, squared, lined, graph and blank pages."),
     "fieldnotes": ("Field Notes", "Quarterly and limited editions, special series and core memo books, pack by pack, at independent shops."),
 }
 HUB_FAQ = ("How often do you check the shops?", "What do you track?",
@@ -2537,7 +2537,7 @@ GROUPS = [
     # Everyday notebooks: ruled, squared and blank pages. One card per ruling (the canonical), colors and shops inside.
     dict(slug=EVERYDAY_SLUG, short="Everyday notebooks", product="Everyday notebook", section="everyday",
          h1="Everyday notebooks restock tracker", seo_title="Everyday notebooks restock tracker: ruled, squared, blank",
-         search_hint="Ruled, squared, Lilac…",
+         search_hint="Webbie, lined, Ice Castle…",
          match=lambda p: section_of(p) == "everyday",
          eyebrow="Everyday notebooks", unit="listings",
          open_hint="Open a row to go straight to that exact ruling and color on the shop's site",
@@ -2546,11 +2546,11 @@ GROUPS = [
                "We check the exact variant named in each row, so \"In stock\" means that ruling and color. "
                f'Dot grid pages are on the <a href="{DOTGRID_SLUG}/">dot grid journal restock tracker</a>.',
          title="Everyday notebooks restock tracker: ruled, squared, blank",
-         desc="Are ruled, squared and blank Leuchtturm1917 Medium (A5) hardcover notebooks in stock? Live status by color at {nshops}, checked about every 30 minutes.",
-         intro="Everyday notebooks are the ones you keep reaching for: ruled, squared and blank pages for notes, lists and sketches. "
-               "Popular cover colors still sell out, one color and one ruling at a time. "
-               "We track the Leuchtturm1917 Medium (A5) hardcover with ruled, squared and blank pages, color by color, "
-               "at Leuchtturm1917's own US store and independent shops. Dot grid notebooks have their own page.",
+         desc="Are Leuchtturm1917, Rhodia, and Archer and Olive everyday notebooks in stock? Ruled, squared, lined, graph and blank at {nshops}.",
+         intro="Everyday notebooks are the ones you keep reaching for: ruled, squared, lined, graph and blank pages for notes, lists and sketches. "
+               "Popular colors and designs still sell out, one ruling at a time. "
+               "We track Leuchtturm1917 Medium (A5) hardcovers, Rhodia Webnotebooks, Rhodiarama hardcovers and top-staplebound pads, "
+               "and Archer and Olive A5 lined and blank notebooks. Dot grid notebooks have their own page.",
          after_lede=lambda: f'<p class="small">Looking for dot grid? See the <a href="{DOTGRID_SLUG}/">dot grid journal restock tracker</a>, '
                             f'including the <a href="{DOTGRID_SLUG}/leuchtturm1917-hardcover-a5-dotted/">Leuchtturm1917 Hardcover Medium (A5) dotted</a>.</p>'),
     # Field Notes (owner t3038u, t3041s13725): one card per edition or product, grouped in category accordions.
@@ -3716,7 +3716,7 @@ FAQ = [
 
 FAQ_TRACKS = {  # one sentence per live section for "What do you track?"
     "dotgrid": "On a separate dot grid journals page, we track a focused set of flagship dot grid notebooks from {dg}, size by size and color by color, plus Archer and Olive's dot grid refills.{dg_lo}",
-    "everyday": "On a separate everyday notebooks page, we track the Leuchtturm1917 Medium (A5) hardcover with ruled, squared and blank pages, color by color.",
+    "everyday": "On a separate everyday notebooks page, we track Leuchtturm1917, Rhodia, and Archer and Olive everyday notebooks: ruled, squared, lined, graph and blank pages.",
     "fieldnotes": "On a separate Field Notes page, we track Field Notes memo books, notebooks and planners pack by pack: Quarterly and limited editions, special series and the core line.",
 }
 
@@ -6398,7 +6398,7 @@ def build_llms_txt():
     books = {b["id"]: b for b in json.loads((ROOT / "content/editor_picks.json").read_text())["books"]}
     L = ["# Stationery Drop Watch", "",
          f"> Stationery Drop Watch is a free restock tracker. It checks {N_STORES} shops {CHECK_FREQ} for Hobonichi Techo 2027, dot grid "
-         "journals, everyday notebooks (ruled, squared and blank), Field Notes memo books and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't "
+         "journals, everyday notebooks (Leuchtturm1917, Rhodia, and Archer and Olive), Field Notes memo books and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't "
          "resell Hobonichi or any other brand's products.", "",
          "This file lists no prices on purpose. Prices and availability change, so follow a product link to see the current price.", "",
          "## Our planners, journals and printables", "",
@@ -6422,7 +6422,7 @@ def build_llms_txt():
           f"- [Home]({BASE}): restock tracker for Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes and limited-edition inks.",
           f"- [Hobonichi tracker]({url_for(HOBO_TRACKER)}): Hobonichi Techo 2027 planners and covers.",
           f"- [Dot grid journals]({url_for(DOTGRID_SLUG + '/')}): flagship dot grid notebooks, size by size and color by color.",
-          *([f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): ruled, squared and blank Leuchtturm1917 Medium (A5) hardcover notebooks, color by color."] if "everyday" in LIVE else []),
+          *([f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): Leuchtturm1917, Rhodia, and Archer and Olive notebooks with ruled, squared, lined, graph and blank pages."] if "everyday" in LIVE else []),
           *([f"- [Field Notes]({url_for(FIELDNOTES_SLUG + '/')}): Field Notes Quarterly and limited editions, special series and core memo books, pack by pack."] if "fieldnotes" in LIVE else []),
           *([f"- [Limited-edition inks]({url_for(INK_SLUG + '/')}): limited, seasonal and shop-exclusive fountain pen inks, at each brand's own dealers."] if INK_LIVE else []),
           f"- [Guides]({url_for('guides/')}): short guides for choosing and finding stationery that sells out.",
