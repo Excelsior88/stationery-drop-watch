@@ -7034,5 +7034,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-13T19:49:02+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-bow-tie-sheep-sheep-sheep-english",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
