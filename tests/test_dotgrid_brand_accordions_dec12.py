@@ -49,8 +49,9 @@ class DotGridBrandAccordionTests(unittest.TestCase):
         for needle in (".brand-pill", ".brand-jump", ".brand-accordion>summary::before{transition"):
             self.assertIn(needle, CSS)
 
-    def test_other_trackers_have_no_brand_blocks(self):
-        for p in ("everyday-notebooks", "limited-edition-fountain-pen-ink", "archer-and-olive-dot-grid-journal", "hobonichi-restock-tracker"):
+    def test_single_brand_and_hobonichi_pages_are_not_brand_blocks(self):
+        # Archer and Olive is one maker, so it stays a product list. Hobonichi already collapses by format.
+        for p in ("archer-and-olive-dot-grid-journal", "hobonichi-restock-tracker"):
             self.assertNotIn("brand-accordion", (SITE / p / "index.html").read_text())
 
     def test_cache_bust_versions_match_assets(self):

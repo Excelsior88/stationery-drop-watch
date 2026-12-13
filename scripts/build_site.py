@@ -2534,7 +2534,8 @@ GROUPS = [
                "This page tracks Archer and Olive's dot grid notebooks and dot grid refills on the Archer and Olive store, size by size and color by color.",
          after_lede=lambda: f'<p class="small">Looking for Leuchtturm1917, Scribbles That Matter or Notebook Therapy too? '
                             f'See the <a href="{DOTGRID_SLUG}/">dot grid journal restock tracker</a>, which covers all four brands.</p>'),
-    # Everyday notebooks: ruled, squared and blank pages. One card per ruling (the canonical), colors and shops inside.
+    # Everyday notebooks: one collapsible brand block (Leuchtturm1917, Rhodia, Archer and Olive),
+    # each ruling a compare table inside it. A brand with no listings is left out.
     dict(slug=EVERYDAY_SLUG, short="Everyday notebooks", product="Everyday notebook", section="everyday",
          h1="Everyday notebooks restock tracker", seo_title="Everyday notebooks restock tracker: ruled, squared, blank",
          search_hint="Webbie, lined, Ice Castle…",
@@ -2593,8 +2594,11 @@ def listing_group_id(l):
 # Dot grid product groups follow the maker, not whichever other shop happens to list a Leuchtturm notebook.
 # Archer and Olive stays together at the top, including the refill notebooks.
 DOTGRID_BRAND_ORDER = ("archerandolive", "leuchtturm1917", "scribblesthatmatter", "rhodia", "notebooktherapy")
+# Everyday notebooks use the same accordion, in the owner's brand order. Empty brands are omitted.
+EVERYDAY_BRAND_ORDER = ("leuchtturm1917", "rhodia", "archerandolive")
+BRAND_PAGE_ORDER = {DOTGRID_SLUG: DOTGRID_BRAND_ORDER, EVERYDAY_SLUG: EVERYDAY_BRAND_ORDER}
 
-def dotgrid_group_key(cid):
+def brand_group_key(cid, brand_order):
     base = cid.split("|", 1)[0]
     brand, pos = "", 10_000
     for i, c in enumerate(stores["canonical"]):
@@ -2603,10 +2607,13 @@ def dotgrid_group_key(cid):
             pos = i
             break
     try:
-        bi = DOTGRID_BRAND_ORDER.index(brand)
+        bi = brand_order.index(brand)
     except ValueError:
-        bi = len(DOTGRID_BRAND_ORDER)
+        bi = len(brand_order)
     return (bi, pos, cid)
+
+def dotgrid_group_key(cid):
+    return brand_group_key(cid, DOTGRID_BRAND_ORDER)
 
 def status_rows(ls, oe=None):
     order = {"in_stock": 0, "preorder": 1, "coming_soon": 2, "sold_out": 3, "unknown": 4}
@@ -2837,12 +2844,14 @@ def brand_tally(ls):
 def brand_dom_id(brand):
     return "brand-" + (re.sub(r"[^a-z0-9]+", "-", brand.lower()).strip("-") or "other")
 
-def brand_accordions_html(buckets):
+def brand_accordions_html(buckets, name_of=None):
     """One Hobonichi-style family block (details.fam-block) per brand, all closed on load, plus a row of jump links.
-    buckets: [(brand id, [listings], [product section html])]. assets/app.js keeps the counts in step with the filters."""
+    buckets: [(brand id, [listings], [product section html])]. assets/app.js keeps the counts in step with the filters.
+    name_of maps a brand id to the summary label. The default is the maker name used on the notebook trackers."""
+    name_of = name_of or dotgrid_brand_name
     pills, blocks = [], []
     for brand, ls, secs in buckets:
-        bid, name, tally = brand_dom_id(brand), dotgrid_brand_name(brand), brand_tally(ls)
+        bid, name, tally = brand_dom_id(brand), name_of(brand), brand_tally(ls)
         pills.append(f'<a class="brand-pill" href="#{bid}" data-brand-jump="{bid}"><span class="brand-pill-name">{E(name)}</span>'
                      f'<span class="brand-pill-count" data-brand-count>{E(tally)}</span></a>')
         blocks.append(f'<details class="fam-block brand-accordion" id="{bid}">\n'
@@ -2867,7 +2876,9 @@ def build_group(g, oe=None):
     order = known + extra + ([""] if "" in sections else [])
     ext = g_sec(g) != "hobonichi"  # non-Hobonichi sections carry their own tracker table on the page
     per_shop = g.get("per_shop")  # dot grid: every product sits in one maker's store, so the page goes shop by shop
-    if g_sec(g) == "dotgrid":
+    if g["slug"] == EVERYDAY_SLUG:
+        order.sort(key=lambda cid: brand_group_key(cid, EVERYDAY_BRAND_ORDER))
+    elif g_sec(g) == "dotgrid":
         order.sort(key=dotgrid_group_key)
     elif per_shop:  # shops in stores.json order (Archer and Olive first)
         rank = {s["id"]: i for i, s in enumerate(stores["stores"])}
@@ -2877,7 +2888,7 @@ def build_group(g, oe=None):
         order = []  # the category blocks hold every product, so the per-product loop below adds nothing
     parts = []
     seen_shop = set()
-    brand_mode = g["slug"] == DOTGRID_SLUG  # the four-brand dot grid tracker: one collapsible block per brand
+    brand_mode = g["slug"] in BRAND_PAGE_ORDER  # one collapsible block per brand (dot grid, everyday notebooks)
     brand_secs = {}
     for cid in order:
         sl = sections[cid]
@@ -2942,7 +2953,8 @@ def build_group(g, oe=None):
   {"" if any("region-legend" in x for x in parts) else region_legend(l["store_id"] for l in ls)}
 </section></details>""")
     if brand_mode:
-        buckets = [(br, v[0], v[1]) for br, v in sorted(brand_secs.items(), key=lambda kv: (DOTGRID_BRAND_ORDER.index(kv[0]) if kv[0] in DOTGRID_BRAND_ORDER else len(DOTGRID_BRAND_ORDER), kv[0]))]
+        brand_order = BRAND_PAGE_ORDER[g["slug"]]
+        buckets = [(br, v[0], v[1]) for br, v in sorted(brand_secs.items(), key=lambda kv: (brand_order.index(kv[0]) if kv[0] in brand_order else len(brand_order), kv[0]))]
         parts = [brand_accordions_html(buckets), region_legend(l["store_id"] for l in ls)]
     urls = {l["url"] for l in ls}
     rs = sorted([c for c in changes if c["url"] in urls and is_restock_event(c)],
@@ -6833,12 +6845,13 @@ def ink_search_words(ink, rows):
 
 
 def ink_card(ink):
+    """One ink as a compare block inside its brand accordion. id=\"ink-…\" stays the anchor for search and \"not yet on sale\"."""
     rows = [r for r in INK_ROWS if r["ink_id"] == ink["id"]]
     if not rows:
         return ""
     meta = f"{E(count_line(rows).capitalize())} · {ink_checked_line()}"
     about = " · ".join(E(x) for x in (ink.get("kind"), ink.get("note")) if x)
-    kind, note = (f'<p class="muted small">{about}</p>' if about else ""), ""
+    kind = f'<p class="muted small">{about}</p>' if about else ""
     if ink.get("display") == "colors":
         table = ink_color_table(ink, rows)
     else:
@@ -6848,13 +6861,12 @@ def ink_card(ink):
   </table></div>
   <p class="muted small">Open a shop's name to go straight to its listing.</p>'''
     sids = " ".join(dict.fromkeys(r["store_id"] for r in rows))
-    return f"""<details class="card group-fold" id="ink-{E(ink['id'])}" data-stores="{E(sids)}" data-q="{E(ink_search_words(ink, rows))}">
-  <summary><h3 class="fam-name">{E(ink['name'])}</h3><span class="fam-meta">{meta}</span></summary>
-  <section class="group-sec">
-  {kind}{note}
+    return f"""<section class="compare group-sec ink-card" id="ink-{E(ink['id'])}" data-stores="{E(sids)}" data-q="{E(ink_search_words(ink, rows))}">
+  <header class="compare-head"><h3>{E(ink['name'])}</h3><p class="compare-tally">{meta}</p></header>
+  {kind}
   {sold_everywhere_html(rows)}
   {table}
-</section></details>"""
+</section>"""
 
 def ink_restock_html():
     rs = sorted([c for c in INK_CHANGES if is_restock_event(c)], key=lambda c: c["at"], reverse=True)[:10]
@@ -6878,15 +6890,19 @@ def build_inks():
     fname = INK_SLUG + "/"
     ls = INK_ROWS
     shops = ink_shops()
-    parts = []
+    buckets, names = [], {}
     for b, info in INK_CFG["brands"].items():
         inks = [i for i in INK_CFG["inks"] if i["brand"] == b and i["id"] not in INK_RETIRED and any(r["ink_id"] == i["id"] for r in ls)]
         if not inks:
             continue
+        names[b] = info["name"]
         bshops = names_and([s["name"] for s in shops_led([s for s in stores["stores"] if s["id"] in info["shops"]])])
-        parts.append(f'''<h2 class="shop-head" id="brand-{E(b)}"><span>{E(info["name"])}</span>
-  <span class="muted small">Checked at {E(bshops)}, from <a href="{E(info["dealer_list"])}" rel="noopener" target="_blank">{E(INK_DEALER_LABEL.get(b, info["name"] + "'s dealer list"))}</a></span></h2>''')
-        parts.extend(ink_card(i) for i in inks)
+        dealer = INK_DEALER_LABEL.get(b, info["name"] + "'s dealer list")
+        note = (f'<p class="muted small">Checked at {E(bshops)}, from '
+                f'<a href="{E(info["dealer_list"])}" rel="noopener" target="_blank">{E(dealer)}</a></p>')
+        rows = [r for r in ls if any(r["ink_id"] == i["id"] for i in inks)]
+        buckets.append((b, rows, [note] + [ink_card(i) for i in inks]))
+    parts = [brand_accordions_html(buckets, name_of=lambda b: names.get(b, b))]
     watching = [b for b, info in INK_CFG["brands"].items() if not any(i["brand"] == b and any(r["ink_id"] == i["id"] for r in ls) for i in INK_CFG["inks"])]
     watch_html = ""
     if watching:

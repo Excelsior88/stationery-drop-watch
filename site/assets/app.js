@@ -414,18 +414,6 @@
       skipHash = true;
       schedule(true, 0);
     });
-    // Brand jump links: open that brand's block and scroll to it smoothly (instantly with reduced motion).
-    document.querySelectorAll("a[data-brand-jump]").forEach(a => a.addEventListener("click", ev => {
-      const b = document.getElementById(a.dataset.brandJump);
-      if (!b || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
-      ev.preventDefault();
-      if (b.hidden) return;
-      b.open = true;
-      const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      b.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
-      history.replaceState(null, "", location.pathname + location.search + "#" + b.id);
-      const sum = b.querySelector("summary"); if (sum) sum.focus({ preventScroll: true });
-    }));
     window.addEventListener("hashchange", () => {
       if (shopHash()) { filter(); const first = wrap.querySelector("details.group-fold:not([hidden])"); if (first) first.scrollIntoView({ block: "start" }); return; }
       openGroupHash(true);
@@ -523,32 +511,56 @@
       });
     });
   }
+  // Brand jump links (dot grid, everyday notebooks, Field Notes, limited inks): open that block and scroll to it.
+  // Instantly when the reader prefers reduced motion. A block hidden by a filter does not move.
+  document.querySelectorAll("a[data-brand-jump]").forEach(a => a.addEventListener("click", ev => {
+    const b = document.getElementById(a.dataset.brandJump);
+    if (!b || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    ev.preventDefault();
+    if (b.hidden) return;
+    b.open = true;
+    const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    b.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+    history.replaceState(null, "", location.pathname + location.search + "#" + b.id);
+    const sum = b.querySelector("summary"); if (sum) sum.focus({ preventScroll: true });
+  }));
   // A shop link from homepage search lands on the ink tracker with ?store=. Hide the other inks.
   // A search from the homepage lands here with ?q=: show only the inks whose words (data-q) contain every search word.
+  // Matching brand accordions open and the rest hide, the same way the dot grid tracker does while filtering.
   const inkNote = document.getElementById("ink-store-note");
   if (inkNote) {
+    const tracker = inkNote.closest("#tracker") || document;
+    const inkBrands = [...tracker.querySelectorAll("details.brand-accordion")];
+    inkBrands.forEach(b => { const m = b.querySelector("summary [data-brand-count]"); b.dataset.fullTally = m ? m.textContent : ""; });
+    const syncInkToggle = bindGroupToggle(tracker.querySelector("[data-group-toggle]"), tracker);
     const params = new URLSearchParams(location.search);
     const sid = params.get("store");
     const inkQ = (params.get("q") || "").trim().slice(0, 100);
     const inkFold = s => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     const inkWords = inkFold(inkQ).split(/[^a-z0-9]+/).filter(Boolean);
     if (sid || inkWords.length) {
-      const tracker = inkNote.closest("#tracker") || document;
       let shown = 0;
-      tracker.querySelectorAll("details.group-fold").forEach(card => {
+      tracker.querySelectorAll(".ink-card").forEach(card => {
         const hay = inkFold(card.getAttribute("data-q") || card.textContent);
         const hit = (!sid || (card.getAttribute("data-stores") || "").split(/\s+/).includes(sid))
           && inkWords.every(w => hay.includes(w));
         card.hidden = !hit;
-        if (hit) { card.open = true; shown += 1; }
+        if (hit) shown += 1;
       });
-      tracker.querySelectorAll("h2.shop-head").forEach(head => {
-        let el = head.nextElementSibling, vis = false;
-        while (el && !(el.classList && el.classList.contains("shop-head"))) {
-          if (el.matches && el.matches("details.group-fold") && !el.hidden) vis = true;
-          el = el.nextElementSibling;
+      inkBrands.forEach(b => {
+        const cards = [...b.querySelectorAll(".ink-card")].filter(c => !c.hidden);
+        const badges = cards.flatMap(c => [...c.querySelectorAll("tbody .badge")]);
+        const inn = badges.filter(el => el.classList.contains("in_stock")).length;
+        const text = inn + " in stock \u00b7 " + badges.length + " matching";
+        b.querySelectorAll("[data-brand-count]").forEach(el => { el.textContent = text; });
+        const pill = document.querySelector('[data-brand-jump="' + b.id + '"]');
+        if (pill) {
+          pill.querySelectorAll("[data-brand-count]").forEach(el => { el.textContent = text; });
+          pill.classList.toggle("is-empty", !cards.length);
+          if (!cards.length) pill.setAttribute("aria-disabled", "true"); else pill.removeAttribute("aria-disabled");
         }
-        head.hidden = !vis;
+        b.hidden = !cards.length;
+        b.open = cards.length > 0;
       });
       inkNote.hidden = false;
       if (inkWords.length) {
@@ -560,6 +572,7 @@
       } else {
         inkNote.textContent = shown ? "Showing inks this shop lists." : "This shop has no ink on the tracker.";
       }
+      syncInkToggle();
     }
   }
   // find-item: homepage search. The index is fetched only from focus or input, never on load.
