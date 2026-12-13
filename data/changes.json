@@ -6915,5 +6915,14 @@
   "section": "fieldnotes",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-13T06:50:30+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "HON A5 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room",
+  "url": "https://www.penboutique.com/products/hobonichi-hon-a5-2027-yumi-kitagishi-white-cat-rabbit-tea-room",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
