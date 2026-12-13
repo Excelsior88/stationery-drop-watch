@@ -7061,5 +7061,23 @@
   "url": "https://zakkajoy.com/products/hobonichi-techo-weeks-mega-2027-planner-canaria-yellow",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-13T20:51:04+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · Paper Series: Black Argyle",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-paper-series-black-argyle-english",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-13T20:47:50+00:00",
+  "store_id": "baum",
+  "store": "Baum-kuchen",
+  "label": "Cousin A5 book (English)",
+  "url": "https://www.baum-kuchen.net/products/hobonichi-2027-cousin-a5-english",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
