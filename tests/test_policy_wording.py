@@ -74,7 +74,7 @@ class PolicyWordingTests(unittest.TestCase):
             ("How do restock alerts work?", (ALERTS_FAQ,)),
             ("What do you track?", (TRACK_HOBO, "the English Planner A6 book", "HON")),
             ("Do you sell planners?", (SELL_TPT,)),
-            ("Which shops do you check?", ("12 independent shops.",)),  # Leuchtturm1917: +Bosc Dec 12, 2026
+            ("Which shops do you check?", ("13 independent shops.",)),  # Leuchtturm1917: +Laywine's Dec 13, 2026; +Bosc Dec 12, 2026
         ):
             visible = visible_answer(home, q)
             schema = faq_schema_text(home, q)
