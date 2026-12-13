@@ -6897,5 +6897,24 @@
   "url": "https://minimaru.com/products/hobonichi-techo-2027-a5-hon-eng-yumi-kitagishi-white-cat-and-rabbit-s-tea-room-4580812710329",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-13T14:17:38+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-13T14:22:07+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Paletas · Pack C",
+  "url": "https://www.penboutique.com/products/field-notes-memo-book-summer-2026-paletas-3-pack-c-71st-quarterly-limited-edition",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
