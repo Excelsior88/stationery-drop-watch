@@ -7142,5 +7142,23 @@
   "url": "https://www.baum-kuchen.net/products/hobonichi-2027-cousin-a5-english",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-13T21:17:52+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-13T21:18:10+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Cousin Avec A5 books, 2-book set (Japanese)",
+  "url": "https://laywines.com/products/hobonichi-a5-cousin-avec-japanese-books-2027",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
