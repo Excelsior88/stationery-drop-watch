@@ -9,12 +9,12 @@ import scripts.build_site as site
 
 CONFIRM = "We'll email you a confirmation link. You aren't on the list until you click it."
 NOTE = (
-    "Free restock emails for the trackers you pick: Hobonichi, dot grid journals, limited-edition inks and everyday notebooks. "  # everyday added Dec 12, 2026
+    "Free restock emails for the trackers you pick: Hobonichi, dot grid journals, limited-edition inks, everyday notebooks and Field Notes. "  # everyday added Dec 12, 2026
     "Pick at least one, plus an occasional update when we add a tracker or release something new. "
     "Unsubscribe anytime. We'll email you a confirmation link. You aren't on the list until you click it."
 )
 ALERTS_FAQ = (
-    "Sign up with your email and we'll send a confirmation link. Once you confirm, you'll get free restock emails for the trackers you pick: Hobonichi, dot grid journals, limited-edition inks and everyday notebooks, plus an occasional update when we add a tracker or release something new. "
+    "Sign up with your email and we'll send a confirmation link. Once you confirm, you'll get free restock emails for the trackers you pick: Hobonichi, dot grid journals, limited-edition inks, everyday notebooks and Field Notes, plus an occasional update when we add a tracker or release something new. "
     "Ink restocks also show on the inks page. "
     "You can unsubscribe anytime."
 )

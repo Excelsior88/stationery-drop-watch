@@ -5,7 +5,7 @@
  },
  "build_dotgrid_guide": {
   "date": "2026-12-12",
-  "hash": "9240e5821d9af0ea"
+  "hash": "9131db0db7d4d32a"
  },
  "build_gift_guide": {
   "date": "2026-12-10",
@@ -13,7 +13,7 @@
  },
  "build_hobonichi": {
   "date": "2026-12-12",
-  "hash": "bc4228b1687a3d49"
+  "hash": "c15766ddb260fb7d"
  },
  "build_inkvent": {
   "date": "2026-12-11",
@@ -37,6 +37,6 @@
  },
  "build_where_to_buy": {
   "date": "2026-12-12",
-  "hash": "b3c8ea869922b6a4"
+  "hash": "da56d4f04ae4b2a8"
  }
 }
