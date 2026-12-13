@@ -89,7 +89,7 @@
       });
     })();
     const order = { in_stock: 0, preorder: 1, coming_soon: 2, sold_out: 3, unknown: 4, link_only: 5 };
-    // Partner shops (pr: 1, stores.json partner_priority) come first within the same status, never ahead of a better one.
+    // Partner shops come first within the same status (pr 3 Bosc, 2 Laywine's, 1 any other partner), never ahead of a better status.
     rows.sort((a, b) => (order[a.st] - order[b.st]) || ((b.pr || 0) - (a.pr || 0)) || a.s.localeCompare(b.s));
     const $ = id => document.getElementById(id);
     const f = {};
@@ -806,6 +806,25 @@
   // Some browsers (WebKit) scroll to the fragment again once the page has loaded, before the fold opened; scroll once more.
   if (document.readyState !== "complete") window.addEventListener("load", openPenHash, { once: true });
   window.addEventListener("hashchange", openPenHash);
+})();
+
+// DMCA designated-agent phone and email on /terms/. The page stores character codes, not the address.
+(function () {
+  document.querySelectorAll("button.dmca-reveal").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (btn.getAttribute("aria-expanded") === "true") return;
+      const value = (btn.getAttribute("data-chars") || "").split(",").filter(Boolean).map(n => String.fromCharCode(Number(n))).join("");
+      if (!value) return;
+      const link = document.createElement("a");
+      link.className = "dmca-revealed";
+      link.href = (btn.getAttribute("data-dmca") === "phone" ? "tel:" : "mailto:") + value;
+      link.textContent = value;
+      btn.setAttribute("aria-expanded", "true");
+      btn.hidden = true;
+      btn.after(link);
+      link.focus();
+    });
+  });
 })();
 
 // Header disclosures (Trackers dropdown, mobile Menu): close on an outside click or tap, and on Escape

@@ -1710,9 +1710,11 @@
     },
     {
      "store_id": "goldspot",
-     "url": "https://goldspot.com/products/j-herbin-fuchsia-de-magellan-1670-bottled-ink-bottled-fountain-pen-ink",
-     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Fuchsia de Magellan - 50 mL",
-     "color": "Fuchsia de Magellan"
+     "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-fuchsia-de-magellan?variant=51585382187147",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Fuchsia de Magellan",
+     "color": "Fuchsia de Magellan",
+     "variant_id": 51585382187147,
+     "variant_title": "50ml"
     },
     {
      "store_id": "goulet",
@@ -1941,9 +1943,11 @@
     },
     {
      "store_id": "goldspot",
-     "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-fuchsia-de-magellan-15-ml",
-     "source_title": "J. Herbin 1670 Anniversary Bottled Ink in Fuchsia de Magellan - 15 mL",
-     "color": "Fuchsia de Magellan"
+     "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-fuchsia-de-magellan?variant=51585382154379",
+     "source_title": "Jacques Herbin 1670 Anniversary Bottled Ink in Fuchsia de Magellan",
+     "color": "Fuchsia de Magellan",
+     "variant_id": 51585382154379,
+     "variant_title": "15ml"
     },
     {
      "store_id": "goldspot",

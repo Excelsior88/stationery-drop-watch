@@ -89,6 +89,11 @@ class ShopAeoTests(unittest.TestCase):
         self.assertIn("https://theprintdrop.com/", self.llms)
         self.assertIn("custom planner pages", self.llms)
         self.assertIn(f"{site.N_STORES} shops", self.llms)
+        self.assertNotIn("/faq/", self.llms)
+        self.assertIn(site.url_for("index.html#good-to-know"), self.llms)
+        for path in ("hobonichi-restock-tracker/", "dot-grid-journal-restock-tracker/", "everyday-notebooks/",
+                     "field-notes-restock-tracker/", "limited-edition-fountain-pen-ink/", "guides/", "follow/", "transparency/"):
+            self.assertIn(site.url_for(path), self.llms)
         self.assertEqual(self.llms.count("https://www.amazon.com/dp/"), 9)
         for e in site.etsy_listings():
             self.assertIn(site.etsy_listing_url(e), self.llms)
