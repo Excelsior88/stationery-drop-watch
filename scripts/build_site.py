@@ -246,22 +246,55 @@ N_SEC = {k: len({p["store_id"] for p in section_products(k)} | ({r["store_id"] f
 LIVE = [k for k in SECTIONS if section_products(k)]  # sections that have tracked listings (and so a page)
 
 def section_shops(sec):
-    """Store entries with listings in a section, in stores.json order."""
+    """Store entries with listings in a section. Bosc, then Laywine's, then the rest in stores.json order."""
     ids = {p["store_id"] for p in section_products(sec)}
     if COUNT_LINK_ONLY_IN_SHOP_TOTALS:
         ids |= {r["store_id"] for r in LINK_ROWS if section_of(r) == sec}
-    return [s for s in stores["stores"] if s["id"] in ids]
+    return shops_led([s for s in stores["stores"] if s["id"] in ids])
 
 # Shop's home country, from its own site or domain (stores.json "country", first word). Never a shipping claim.
 _REGION_FIX = {}  # id -> country tag, for a shop whose stores.json "country" is missing
 # Partner shops (stores.json "partner_priority": true): shops that reached out to us directly (owner t3019u, Dec 12, 2026).
 # Within the same stock status they sort ahead of other shops; they never jump a better status. Works for checked and
 # link-only listings alike. The Transparency page says so.
+# Bosc Paper Supply Co. leads, then Laywine's, then any other partner, in prose lists, store filters and tables.
 PRIORITY_SHOPS = frozenset(x["id"] for x in stores["stores"] if x.get("partner_priority"))
+PARTNER_LEAD = ("bosc", "laywines")
 
 def shop_priority(store_id):
-    """0 for a partner shop, 1 for every other shop. Use it right after the status rank in a sort key."""
-    return 0 if store_id in PRIORITY_SHOPS else 1
+    """Lower sorts earlier: Bosc, then Laywine's, then any other partner, then everyone else.
+    Use it right after the status rank. The caller's next key keeps the previous tie-break (name or stores.json order)."""
+    try:
+        return PARTNER_LEAD.index(store_id)
+    except ValueError:
+        return len(PARTNER_LEAD) if store_id in PRIORITY_SHOPS else len(PARTNER_LEAD) + 1
+
+def partner_row_rank(store_id):
+    """app.js sorts a higher pr first within one status. None when the shop is not a partner."""
+    if store_id == "bosc":
+        return 3
+    if store_id == "laywines":
+        return 2
+    if store_id in PRIORITY_SHOPS:
+        return 1
+    return None
+
+def _store_pos():
+    return {s["id"]: i for i, s in enumerate(stores["stores"])}
+
+def shops_led(shop_dicts):
+    """Bosc, then Laywine's, then the rest in their previous stores.json order."""
+    pos = _store_pos()
+    return sorted(shop_dicts, key=lambda s: (shop_priority(s["id"]), pos.get(s["id"], 10_000)))
+
+def names_by_shop(rows, id_key="store_id", name_key="store"):
+    """Unique shop names: Bosc, then Laywine's, then the rest A to Z."""
+    seen = {}
+    for r in rows:
+        sid = r.get(id_key)
+        if sid:
+            seen.setdefault(sid, r.get(name_key) or "")
+    return [seen[s] for s in sorted(seen, key=lambda s: (shop_priority(s), seen[s].casefold()))]
 
 REGION = {x["id"]: _REGION_FIX.get(x["id"]) or (x.get("country") or "").split()[0] for x in stores["stores"]}
 REGION_NAME = {"US": "United States", "CA": "Canada", "SG": "Singapore", "UK": "United Kingdom", "AU": "Australia", "JP": "Japan"}
@@ -615,11 +648,13 @@ PUBLIC_EMAIL = "admin@stationerydropwatch.com"
 # The LLC's business mailbox (owner, Nov 30, 2026). Public on Contact, Privacy and Terms. Never a home address.
 MAILING_ADDRESS_LINES = ("Stationery Drop Watch LLC", "14943 E 9 Mile Rd", "Unit #244", "Eastpointe, MI 48021")
 # Designated DMCA agent as filed with the U.S. Copyright Office (Dec 1, 2026).
-# Five lines are shown verbatim. The phone number is the filed value, revealed
-# by a no-JS <details> control (owner yes, Dec 1, 2026 3:16 PM ET).
+# The name and postal lines are shown verbatim. The filed phone and email stay
+# these exact values, but the page reveals each one only after a click. The
+# HTML stores character codes; assets/app.js builds the tel: and mailto: links.
 DMCA_AGENT_EMAIL = "andrew@stationerydropwatch.com"
 DMCA_PHONE = "313-650-9486"
 DMCA_PHONE_SUMMARY = "Click here for number"
+DMCA_EMAIL_SUMMARY = "Click here for email"
 DMCA_AGENT_LINES = (
     "Designated Agent: Andrew F Robinson",
     "Stationery Drop Watch LLC",
@@ -637,26 +672,24 @@ def mailing_address_inline():
     """The postal address on one line (Privacy, Terms)."""
     return E(", ".join(MAILING_ADDRESS_LINES))
 
-def mailto_dmca_email():
-    """The designated-agent address as a mailto link. Same Cloudflare email_off comments as admin@."""
-    return f'<!--email_off--><a href="mailto:{E(DMCA_AGENT_EMAIL)}">{E(DMCA_AGENT_EMAIL)}</a><!--/email_off-->'
+def _char_codes(text):
+    """Decimal code points, so the rendered page does not contain the address or number verbatim."""
+    return ",".join(str(ord(c)) for c in text)
 
-def dmca_phone_control():
-    """No-JS disclosure for the filed phone number. Works under CSP (no inline style or script)."""
-    return (
-        f'<details class="dmca-phone"><summary>{E(DMCA_PHONE_SUMMARY)}</summary>'
-        f'<span class="dmca-phone-number">{E(DMCA_PHONE)}</span></details>'
-    )
+def dmca_reveal(kind, label, value):
+    """Underlined button matching the old DMCA disclosure. app.js turns the codes into a tel: or mailto: link."""
+    return (f'<button type="button" class="dmca-reveal" data-dmca="{E(kind)}" data-chars="{_char_codes(value)}" '
+            f'aria-expanded="false">{E(label)}</button>')
 
 def dmca_agent_block():
-    """The filing block: five lines verbatim, phone number inside a details control, email as a mailto link.
-    A div, not a p, because details is not valid inside a paragraph."""
+    """The filing block. Name and address stay verbatim. Phone and email are click-to-reveal.
+    A div, not a p, so the controls stay valid HTML. No inline script (CSP)."""
     rows = []
     for line in DMCA_AGENT_LINES:
         if line == f"Email: {DMCA_AGENT_EMAIL}":
-            rows.append("Email: " + mailto_dmca_email())
+            rows.append("Email: " + dmca_reveal("email", DMCA_EMAIL_SUMMARY, DMCA_AGENT_EMAIL))
         elif line == f"Phone: {DMCA_PHONE}":
-            rows.append("Phone: " + dmca_phone_control())
+            rows.append("Phone: " + dmca_reveal("phone", DMCA_PHONE_SUMMARY, DMCA_PHONE))
         else:
             rows.append(E(line))
     return '<div class="dmca-agent">' + "".join(f"<div>{row}</div>\n" for row in rows) + "</div>"
@@ -1202,7 +1235,7 @@ def tracker_block(prods, rows, search_hint, other_opt="", extra="", prefix=""):
     Without JavaScript the same groups are in the page, inside noscript."""
     canon = {c["id"]: c["label"] for c in stores["canonical"]}
     sids = {p["store_id"] for p in prods} | {r["sid"] for r in rows if r["st"] == "link_only"}
-    store_opts = "".join(f'<option value="{E(x["id"])}">{E(x["name"])}</option>' for x in stores["stores"] if x["id"] in sids)
+    store_opts = "".join(f'<option value="{E(x["id"])}">{E(x["name"])}</option>' for x in shops_led([x for x in stores["stores"] if x["id"] in sids]))
     prod_opts = "".join(f'<option value="{E(k)}">{E(v)}</option>' for k, v in canon.items() if any(p.get("canonical") == k for p in prods))
     type_opts = "".join(f'<option value="{E(t)}">{E(t)}</option>' for t in sorted({p["type"] for p in prods}))
     status_opts = "".join(f'<option value="{k}">{v}</option>' for k, v in STATUS.items() if any(p["status"] == k for p in prods))
@@ -1262,8 +1295,9 @@ def tracker_rows(prods, out_everywhere=None, links=()):
         rows.append(dict(g=product_key(p), p=p["label"], gn=canon.get(p.get("canonical") or "", p["label"]), c=p.get("canonical") or "", t=p["type"], s=p["store"], sid=p["store_id"], rg=REGION.get(p["store_id"], ""), st=p["status"],
                  u=safe_href(p["url"], p.get("store_id", "")), title=p.get("title") or "",
                  sz=listing_size(p), lg=listing_language(p), famn=famn, fam=fam, fo=fam_index.get(fam, 99)))
-        if p["store_id"] in PRIORITY_SHOPS:
-            rows[-1]["pr"] = 1  # partner shop: app.js lists it first within the same status
+        rank = partner_row_rank(p["store_id"])
+        if rank:
+            rows[-1]["pr"] = rank  # app.js lists a higher pr first within the same status (Bosc, then Laywine's)
         note = official_note(p)
         if note:
             rows[-1]["on"] = note  # app.js shows it under the shop, like compare_product does
@@ -1277,8 +1311,9 @@ def tracker_rows(prods, out_everywhere=None, links=()):
         famn, fam = listing_family(p)
         r = dict(g=product_key(p), p=p["label"], gn=canon.get(p.get("canonical") or "", p["label"]), c=p.get("canonical") or "", t=p["type"], s=p["store"], sid=p["store_id"], rg=REGION.get(p["store_id"], ""), st="link_only",
                  u=safe_href(p["url"], p.get("store_id", "")), title=p.get("title") or "", sz=listing_size(p), lg=listing_language(p), famn=famn, fam=fam, fo=fam_index.get(fam, 99))
-        if p["store_id"] in PRIORITY_SHOPS:
-            r["pr"] = 1
+        rank = partner_row_rank(p["store_id"])
+        if rank:
+            r["pr"] = rank
         dp = design_page_for([p])
         if dp:
             r["dp"] = "/" + pretty(dp)
@@ -2028,7 +2063,7 @@ def shop_order_note():
     """Transparency: how shops are ordered in tracker and shop tables (partner shops, Dec 12, 2026, owner t3019u)."""
     if not PRIORITY_SHOPS:
         return ""
-    names = names_and(sorted(x["name"] for x in stores["stores"] if x["id"] in PRIORITY_SHOPS))
+    names = names_and([x["name"] for x in shops_led(list(stores["stores"])) if x["id"] in PRIORITY_SHOPS])
     return (f'<h2 id="shop-order">How shops are ordered</h2>\n'
             f'<p>In tracker and shop tables, listings are sorted by stock status first: in stock, then preorder, not yet on sale, '
             f'sold out, couldn&rsquo;t check, and link only. Within the same status, shops that reached out to work with us '
@@ -2384,7 +2419,7 @@ def build_about():
 <p>Stationery Drop Watch is operated by Stationery Drop Watch LLC, a Michigan limited liability company.</p>
 </section>
 <h2>How it works</h2>
-<p>A small script visits the public product pages of {n_checked} stores {CHECK_FREQ}, at a polite pace and following each store's robots.txt. It reads whether each listing can be bought right now. On a sold-out Hobonichi Store row, a short note passes on what Hobonichi's own store data says: a restock is planned, a restock is undecided, or sales have ended. Each brand family has its own section, never mixed: the <a href="{HOBO_TRACKER}">Hobonichi tracker</a> (the official store and independent shops){"".join(f', <a href="{SECTIONS[k]["slug"]}/">{E(SECTIONS[k]["name"])}</a> ({E(shop_names(k))})' for k in LIVE)}{f', and <a href="{INK_SLUG}/">limited-edition and anniversary fountain pen inks</a> (Diamine, Sailor, Robert Oster and Jacques Herbin, only at shops on each brand\'s own dealer list)' if INK_LIVE else ''}.{f' Separately, our <a href="{LAMY_SLUG}/">Lamy release calendar</a> lists Lamy&#x27;s special and limited edition pens, when each was first listed, and the authorized shops that sell them. It is not a tracker, and we don&#x27;t check stock on those links.' if LAMY_LIVE else ''} When a sold-out Hobonichi or dot grid listing becomes available again, it shows up in <a href="index.html#restocked">Recent restocks</a>. Restocks from the Hobonichi, dot grid journal, limited-edition ink, everyday notebook and Field Notes trackers also go out by email to the people who picked that tracker. Ink restocks show on the inks page.</p>
+<p>A small script visits the public product pages of {n_checked} stores {CHECK_FREQ}, at a polite pace and following each store's robots.txt. It reads whether each listing can be bought right now. On a sold-out Hobonichi Store row, a short note passes on what Hobonichi's own store data says: a restock is planned, a restock is undecided, or sales have ended. Each brand family has its own section, never mixed: the <a href="{HOBO_TRACKER}">Hobonichi tracker</a> (the official store and independent shops){"".join(f', <a href="{SECTIONS[k]["slug"]}/">{E(SECTIONS[k]["name"])}</a> ({E(shop_names(k))})' for k in LIVE)}{f', and <a href="{INK_SLUG}/">limited-edition and anniversary fountain pen inks</a> (Diamine, Sailor, Robert Oster and Jacques Herbin, only at shops on each brand\'s own dealer list)' if INK_LIVE else ''}.{f' Separately, our <a href="{LAMY_SLUG}/">Lamy release calendar</a> lists Lamy&#x27;s special and limited edition pens, when each was first listed, and the authorized shops that sell them. It is not a tracker, and we don&#x27;t check stock on those links.' if LAMY_LIVE else ''} When a sold-out Hobonichi, dot grid journal, everyday notebook, Field Notes or limited-edition ink listing becomes available again, it shows up in <a href="index.html#restocked">Recent restocks</a>. Restocks from the Hobonichi, dot grid journal, limited-edition ink, everyday notebook and Field Notes trackers also go out by email to the people who picked that tracker. Ink restocks show on the inks page.</p>
 <p>We only show what the stores report. If a check fails, we say so instead of guessing.</p>
 <p>Clip, the paper clip with the magnifying glass on our <a href="index.html">home page</a>, is the site's mascot.</p>
 {TIP_ABOUT}
@@ -2512,7 +2547,6 @@ GROUPS = [
                f'Dot grid pages are on the <a href="{DOTGRID_SLUG}/">dot grid journal restock tracker</a>.',
          title="Everyday notebooks restock tracker: ruled, squared, blank",
          desc="Are ruled, squared and blank Leuchtturm1917 Medium (A5) hardcover notebooks in stock? Live status by color at {nshops}, checked about every 30 minutes.",
-         og_image=OG_DOTGRID, og_alt=OG_DOTGRID_ALT,
          intro="Everyday notebooks are the ones you keep reaching for: ruled, squared and blank pages for notes, lists and sketches. "
                "Popular cover colors still sell out, one color and one ruling at a time. "
                "We track the Leuchtturm1917 Medium (A5) hardcover with ruled, squared and blank pages, color by color, "
@@ -2643,7 +2677,7 @@ def list_filter(ls, hint):
     if len(ls) < 2:
         return ""
     seen = []
-    for l in sorted(ls, key=lambda l: l["store"].lower()):
+    for l in sorted(ls, key=lambda l: (shop_priority(l["store_id"]), l["store"].lower())):
         if l["store_id"] not in {s for s, _ in seen}:
             seen.append((l["store_id"], l["store"]))
     store_opts = "".join(f'<option value="{E(sid)}">{E(name)}</option>' for sid, name in seen)
@@ -3421,7 +3455,7 @@ def design_where_html(ls, lsl):
             cur = E(count_line(xs).capitalize())
         country = REGION_NAME.get(REGION.get(sid, ""), "")
         rows.append(f'<tr><td>{E(xs[0]["store"])}</td><td>{E(country)}</td><td>{time_tag(since) if since else ""}</td><td>{cur}</td></tr>')
-    lo = sorted({l["store"] for l in lsl})
+    lo = names_by_shop(lsl)
     lo_html = f'<p class="muted small">Also linked, stock not checked: {E(names_and(lo))}.</p>' if lo else ""
     return (f'<section class="card" id="where"><h2>Where we track it</h2><div class="table-wrap"><table class="stock">'
             f'<thead><tr><th>Shop</th><th>Country</th><th>Tracking since</th><th>Status</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>{lo_html}</section>')
@@ -3458,7 +3492,7 @@ def design_extra_qa(d, ls):
     buy = [l for l in ls if l["status"] in BUYABLE]
     run = fmt_et(stock["run_finished"])
     if buy:
-        a = f"At the last check ({run}) it was in stock or on preorder at {names_and(sorted({l['store'] for l in buy})).rstrip('.')}."
+        a = f"At the last check ({run}) it was in stock or on preorder at {names_and(names_by_shop(buy)).rstrip('.')}."
     else:
         out_ = [c for c in evs if c["from"] in BUYABLE]
         if out_:
@@ -3520,7 +3554,7 @@ def build_design(d, oe=None):
         restock_html = f'''<div class="empty"><p><strong>No restocks spotted yet.</strong> Tracking started {time_tag(start)}.
   A restock shows up here the moment a sold-out listing flips back to in stock or preorder between two checks.</p></div>'''
     # short FAQ, answered from this run's data
-    names = lambda xs: ", ".join(sorted({l["store"] for l in xs})) or "none"
+    names = lambda xs: ", ".join(names_by_shop(xs)) or "none"
     when = fmt_et(run)
     if not ls:
         a1 = f"At the last check ({when}) none of the shops we track listed it."
@@ -3546,7 +3580,7 @@ def build_design(d, oe=None):
                    if shops == 1 else f" We couldn't check {names(unk)} this run, so we don't know their status.")
     a2 = (f"We track it at {shops} {'shop' if shops == 1 else 'shops'}: {names(ls).rstrip('.')}. Each name in the table above opens that shop's own listing."
           if ls else "No shop we check lists it right now.")
-    lo = sorted({l["store"] for l in lsl})
+    lo = names_by_shop(lsl)
     if lo and ls:  # link-only rows are in the table and Store filter above, so the answer names them too
         one = len(lo) == 1
         who = lo[0] if one else ", ".join(lo[:-1]) + " and " + lo[-1]
@@ -3567,9 +3601,9 @@ def build_design(d, oe=None):
         f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a).replace(E(when), when_html, 1)}</p></details>' for q, a in qa) + "</section>"
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
-    sources = "".join(f'<li><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(l["store"])}: {E(l.get("title") or l["label"])}</a></li>' for l in sorted(ls, key=lambda l: l["store"]))
+    sources = "".join(f'<li><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(l["store"])}: {E(l.get("title") or l["label"])}</a></li>' for l in sorted(ls, key=lambda l: (shop_priority(l["store_id"]), l["store"].lower(), l.get("title") or l["label"])))
     extra_links = UNCHECKED_LINKS.get(d["parent"] + "/" + d["slug"], []) + [
-        dict(store=l["store"], url=l["url"], note="Link to the shop's own page. We don't check this shop's stock.") for l in sorted(lsl, key=lambda l: l["store"])]
+        dict(store=l["store"], url=l["url"], note="Link to the shop's own page. We don't check this shop's stock.") for l in sorted(lsl, key=lambda l: (shop_priority(l["store_id"]), l["store"].lower()))]
     extra_html = ""
     if extra_links:
         items = "".join(
@@ -3593,7 +3627,7 @@ def build_design(d, oe=None):
                    + design_related_html(d)) if ls else ""
     if not ls and lsl:
         # Every shop that lists this design is link-only (Notebook Therapy since Nov 23, 2026): no stock claim at all.
-        lo_shops = names_and(sorted({l["store"] for l in lsl}))
+        lo_shops = names_and(names_by_shop(lsl))
         one = len({l["store_id"] for l in lsl}) == 1
         h1 = f'{d["full"]}: link only'
         eyebrow_html = eyebrow(ey, "link only", "stock not checked")
@@ -3763,7 +3797,7 @@ def hobo_design_nav():
     return (f'<details class="design-fold" id="by-product"><summary>Design pages ({len(links)})</summary>'
             f'<ul class="link-list">{"".join(links)}</ul></details>')
 
-STATIC_LASTMOD = {"hobonichi-2027/": "2026-11-27", "about/": "2026-12-08", "privacy/": "2026-12-08", "terms/": "2026-12-01", "transparency/": "2026-11-25", TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
+STATIC_LASTMOD = {"hobonichi-2027/": "2026-11-27", "about/": "2026-12-13", "privacy/": "2026-12-08", "terms/": "2026-12-01", "transparency/": "2026-11-25", TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
 
 def build_sitemap():
     home_mod = latest(*[p.get("status_since") for p in stock["products"]], *[c["at"] for c in changes], CONTENT_LASTMOD)
@@ -3948,7 +3982,11 @@ def _group(slug):
     return next(g for g in GROUPS if g["slug"] == slug)
 
 def _buy_shops(ls):
-    return sorted({l["store"] for l in ls if l["status"] in BUYABLE})
+    seen = {}
+    for l in ls:
+        if l["status"] in BUYABLE:
+            seen.setdefault(l["store_id"], l["store"])
+    return [seen[s] for s in sorted(seen, key=lambda s: (shop_priority(s), seen[s].casefold()))]
 
 def _names(xs):
     xs = list(xs)
@@ -5189,7 +5227,7 @@ def build_christmas_cutoffs():
     if missing:
         raise SystemExit(f"Christmas cutoff guide: posted shop id not in stock data: {missing}")
     not_posted = sorted(((sid, name) for sid, name in names.items() if sid not in XMAS_POSTED_IDS),
-                        key=lambda item: item[1].casefold())
+                        key=lambda item: (shop_priority(item[0]), item[1].casefold()))
     n_posted = len(XMAS_POSTED_IDS)
     n_waiting = len(not_posted)
     missing_region = [sid for sid in names if not region_tag(sid)]
@@ -6382,10 +6420,17 @@ def build_llms_txt():
     L.append(f"- [All {len(TPT_PRODUCTS)} Teachers Pay Teachers resources, listed on our site]({url_for(TPT_PAGE_PATH)})")
     L += ["", "## About the site", "",
           f"- [Home]({BASE}): restock tracker for Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes and limited-edition inks.",
-          f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): ruled, squared and blank Leuchtturm1917 Medium (A5) hardcover notebooks, color by color.",
+          f"- [Hobonichi tracker]({url_for(HOBO_TRACKER)}): Hobonichi Techo 2027 planners and covers.",
+          f"- [Dot grid journals]({url_for(DOTGRID_SLUG + '/')}): flagship dot grid notebooks, size by size and color by color.",
+          *([f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): ruled, squared and blank Leuchtturm1917 Medium (A5) hardcover notebooks, color by color."] if "everyday" in LIVE else []),
           *([f"- [Field Notes]({url_for(FIELDNOTES_SLUG + '/')}): Field Notes Quarterly and limited editions, special series and core memo books, pack by pack."] if "fieldnotes" in LIVE else []),
-          f"- [FAQ]({url_for('faq/')}): how the tracker works.",
-          f"- [About]({url_for('about/')})", f"- [Terms]({url_for('terms/')}): the tracker and its data are for personal shopping only.", ""]
+          *([f"- [Limited-edition inks]({url_for(INK_SLUG + '/')}): limited, seasonal and shop-exclusive fountain pen inks, at each brand's own dealers."] if INK_LIVE else []),
+          f"- [Guides]({url_for('guides/')}): short guides for choosing and finding stationery that sells out.",
+          f"- [Follow us]({url_for('follow/')}): restock alerts and planner news.",
+          f"- [About]({url_for('about/')})",
+          f"- [FAQ]({url_for('index.html#good-to-know')}): how the tracker works.",
+          f"- [Transparency]({url_for('transparency/')}): removal requests, and how shop tables are ordered.",
+          f"- [Terms]({url_for('terms/')}): the tracker and its data are for personal shopping only.", ""]
     return "\n".join(L)
 
 def build_shop():
@@ -6718,7 +6763,7 @@ INK_INTRO = ("Limited, seasonal and shop-exclusive fountain pen inks, checked at
 
 def ink_shops():
     ids = {r["store_id"] for r in INK_ROWS}
-    return [s for s in stores["stores"] if s["id"] in ids]
+    return shops_led([s for s in stores["stores"] if s["id"] in ids])
 
 def ink_shop_names():
     return names_and([s["name"] for s in ink_shops()])
@@ -6756,6 +6801,8 @@ def ink_color_table(ink, rows):
     for l in ink["listings"]:
         if l["store_id"] not in shop_ids and l["store_id"] in have:
             shop_ids.append(l["store_id"])
+    _col = {sid: i for i, sid in enumerate(shop_ids)}
+    shop_ids.sort(key=lambda sid: (shop_priority(sid), _col[sid]))
     names = {s["id"]: s["name"] for s in stores["stores"]}
     colors = sorted({r.get("color") or r["label"] for r in rows}, key=str.lower)
     by = {(r.get("color") or r["label"], r["store_id"]): r for r in rows}
@@ -6836,14 +6883,14 @@ def build_inks():
         inks = [i for i in INK_CFG["inks"] if i["brand"] == b and i["id"] not in INK_RETIRED and any(r["ink_id"] == i["id"] for r in ls)]
         if not inks:
             continue
-        bshops = names_and([s["name"] for s in stores["stores"] if s["id"] in info["shops"]])
+        bshops = names_and([s["name"] for s in shops_led([s for s in stores["stores"] if s["id"] in info["shops"]])])
         parts.append(f'''<h2 class="shop-head" id="brand-{E(b)}"><span>{E(info["name"])}</span>
   <span class="muted small">Checked at {E(bshops)}, from <a href="{E(info["dealer_list"])}" rel="noopener" target="_blank">{E(INK_DEALER_LABEL.get(b, info["name"] + "'s dealer list"))}</a></span></h2>''')
         parts.extend(ink_card(i) for i in inks)
     watching = [b for b, info in INK_CFG["brands"].items() if not any(i["brand"] == b and any(r["ink_id"] == i["id"] for r in ls) for i in INK_CFG["inks"])]
     watch_html = ""
     if watching:
-        lines = "".join(f'<li>{E(INK_CFG["brands"][b]["name"])}: {E(names_and([s["name"] for s in stores["stores"] if s["id"] in INK_CFG["brands"][b]["shops"]]))} '
+        lines = "".join(f'<li>{E(INK_CFG["brands"][b]["name"])}: {E(names_and([s["name"] for s in shops_led([s for s in stores["stores"] if s["id"] in INK_CFG["brands"][b]["shops"]])]))} '
                         f'(<a href="{E(INK_CFG["brands"][b]["dealer_list"])}" rel="noopener" target="_blank">{E(INK_DEALER_LABEL.get(b, "dealer list"))}</a>)</li>' for b in watching)
         watch_html = f'<p>No limited ink from these brands is on the tracker yet. We look for new ones at the shops their dealer lists name:</p><ul>{lines}</ul>'
     retired_html = ""
@@ -7153,7 +7200,12 @@ def publish_ink_data():
     stock_p, changes_p = ROOT / "data/inks/stock.json", ROOT / "data/inks/changes.json"
     if stock_p.exists():
         stock = json.loads(stock_p.read_text())
-        stock["products"] = [r for r in stock.get("products") or [] if not r.get("hidden")]
+        products = [r for r in stock.get("products") or [] if not r.get("hidden")]
+        stock["products"] = products
+        # Summary in data/inks/stock.json counts every checked row, including hidden pending finds.
+        # Recount from the rows this file actually writes, so the public totals match the array.
+        stock["summary"] = {k: sum(1 for r in products if r.get("status") == k)
+                            for k in ("in_stock", "preorder", "coming_soon", "sold_out", "unknown")}
         (out / "stock.json").write_text(json.dumps(stock, indent=1, ensure_ascii=False) + "\n")
     if changes_p.exists():
         changes = [c for c in json.loads(changes_p.read_text()) if not c.get("hidden")]
@@ -7319,7 +7371,7 @@ def search_index():
     for row in INK_ROWS:
         stash("i", row)
 
-    shop_ids = [s["id"] for s in stores["stores"]
+    shop_ids = [s["id"] for s in shops_led(list(stores["stores"]))
                 if any(s["id"] in checked_by[key] or s["id"] in link_by.get(key, {}) for key in ("h", "d", "e", "f", "i"))]
     shop_at = {sid: i for i, sid in enumerate(shop_ids)}
     shops = []

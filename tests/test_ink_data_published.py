@@ -12,6 +12,11 @@ class InkDataPublishedTests(unittest.TestCase):
         src = json.loads((ROOT / "data/inks/stock.json").read_text())
         self.assertEqual(len(stock["products"]), len([r for r in src["products"] if not r.get("hidden")]))
         self.assertFalse(any(r.get("hidden") for r in stock["products"]))
+        counts = {}
+        for row in stock["products"]:
+            counts[row["status"]] = counts.get(row["status"], 0) + 1
+        self.assertEqual(stock["summary"], {k: counts.get(k, 0) for k in stock["summary"]})
+        self.assertEqual(sum(stock["summary"].values()), len(stock["products"]))
         self.assertTrue(all(r.get("section") == "inks" for r in stock["products"]))
         changes = json.loads((ROOT / "site/data/inks/changes.json").read_text())
         self.assertIsInstance(changes, list)

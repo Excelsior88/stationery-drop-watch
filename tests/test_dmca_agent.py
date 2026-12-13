@@ -1,4 +1,5 @@
-"""The DMCA designated-agent block on Terms matches the Dec 1, 2026 filing, with the phone behind a no-JS details control."""
+"""The DMCA designated-agent block on Terms matches the Dec 1, 2026 filing.
+The phone and email are the filed values, revealed by a button. The page source stores character codes, not the raw strings."""
 import html
 import re
 import sys
@@ -18,9 +19,15 @@ FILING_LINES = (
     "Phone: 313-650-9486",
     "Email: andrew@stationerydropwatch.com",
 )
-OTHER_LINES = FILING_LINES[:4] + (FILING_LINES[5],)
+VISIBLE_LINES = FILING_LINES[:4]
 PHONE = "313-650-9486"
+EMAIL = "andrew@stationerydropwatch.com"
 SUMMARY = "Click here for number"
+EMAIL_SUMMARY = "Click here for email"
+
+
+def codes(text):
+    return ",".join(str(ord(c)) for c in text)
 
 
 def article(doc):
@@ -39,6 +46,7 @@ class DmcaAgentTests(unittest.TestCase):
         self.assertEqual(site.DMCA_AGENT_EMAIL, "andrew@stationerydropwatch.com")
         self.assertEqual(site.DMCA_PHONE, PHONE)
         self.assertEqual(site.DMCA_PHONE_SUMMARY, SUMMARY)
+        self.assertEqual(site.DMCA_EMAIL_SUMMARY, EMAIL_SUMMARY)
 
     def test_terms_section_and_jump_menu(self):
         doc = site.build_terms()
@@ -52,34 +60,39 @@ class DmcaAgentTests(unittest.TestCase):
         self.assertNotIn("style=", site.dmca_agent_block())
         self.assertNotIn("<script", site.dmca_agent_block().lower())
 
-    def test_phone_is_inside_details_with_exact_summary(self):
+    def test_phone_and_email_reveal_from_character_codes(self):
         html_block = site.dmca_agent_block()
-        self.assertRegex(
-            html_block,
-            r'<details class="dmca-phone"><summary>Click here for number</summary>\s*(?:<span class="dmca-phone-number">)?313-650-9486(?:</span>)?</details>',
-        )
-        self.assertIn("Phone: " + '<details class="dmca-phone">', html_block)
-        bare = re.sub(
-            r'<details class="dmca-phone">.*?</details>',
-            "Click here for number",
-            html_block,
-            flags=re.S,
-        )
-        self.assertNotIn(PHONE, bare)
-        self.assertIn(PHONE, re.search(r'<details class="dmca-phone">(.*?)</details>', html_block, re.S).group(1))
-        # Other five filing lines stay verbatim in the rendered text.
+        self.assertNotIn(PHONE, html_block)
+        self.assertNotIn(EMAIL, html_block)
+        self.assertNotIn("mailto:", html_block)
+        self.assertNotIn("tel:", html_block)
+        self.assertIn(f'data-dmca="phone" data-chars="{codes(PHONE)}"', html_block)
+        self.assertIn(f'data-dmca="email" data-chars="{codes(EMAIL)}"', html_block)
+        self.assertIn("Phone: " + '<button type="button" class="dmca-reveal"', html_block)
+        self.assertIn(">" + SUMMARY + "</button>", html_block)
+        self.assertIn(">" + EMAIL_SUMMARY + "</button>", html_block)
         lines = visible_lines(html_block)
-        for line in OTHER_LINES:
+        for line in VISIBLE_LINES:
             self.assertIn(line, lines)
-        self.assertIn("Phone: Click here for number", " ".join(lines))
-        self.assertIn("class=\"dmca-agent\"", html_block)
+        joined = " ".join(lines)
+        self.assertIn("Phone: " + SUMMARY, joined)
+        self.assertIn("Email: " + EMAIL_SUMMARY, joined)
+        self.assertNotIn(PHONE, joined)
+        self.assertNotIn(EMAIL, joined)
+        self.assertIn('class="dmca-agent"', html_block)
         body = article(site.build_terms())
-        self.assertIn('<details class="dmca-phone"><summary>Click here for number</summary>', body)
-        self.assertIn(PHONE, body)
+        self.assertIn('class="dmca-reveal"', body)
+        self.assertNotIn(PHONE, body)
+        self.assertNotIn(EMAIL, body)
+        js = (ROOT / "site/assets/app.js").read_text()
+        self.assertIn('button.dmca-reveal', js)
+        self.assertIn('data-dmca") === "phone" ? "tel:" : "mailto:"', js)
+        self.assertNotIn(PHONE, js)
+        self.assertNotIn(EMAIL, js)
         self.assertEqual(site.STATIC_LASTMOD["terms/"], "2026-12-01")
         css = (ROOT / "site/assets/style.css").read_text()
-        self.assertIn(".dmca-phone{display:inline;margin:0;padding:0;font:inherit;color:inherit}", css)
-        self.assertIn(".dmca-phone:not([open])>.dmca-phone-number{display:none}", css)
+        self.assertIn("button.dmca-reveal{display:inline;margin:0;padding:0;border:0;border-radius:0;background:none;", css)
+        self.assertIn("button.dmca-reveal:focus-visible,a.dmca-revealed:focus-visible{outline:2px solid var(--ink);outline-offset:2px}", css)
 
 
 if __name__ == "__main__":

@@ -2,11 +2,11 @@
  "run_started": "2026-12-13T01:26:29+00:00",
  "run_finished": "2026-12-13T01:30:53+00:00",
  "summary": {
-  "in_stock": 268,
+  "in_stock": 270,
   "preorder": 0,
   "coming_soon": 3,
   "sold_out": 83,
-  "unknown": 2
+  "unknown": 0
  },
  "products": [
   {
@@ -2803,17 +2803,18 @@
    "brand": "herbin",
    "label": "Fuchsia de Magellan",
    "type": "Ink",
-   "url": "https://goldspot.com/products/j-herbin-fuchsia-de-magellan-1670-bottled-ink-bottled-fountain-pen-ink",
+   "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-fuchsia-de-magellan?variant=51585382187147",
    "section": "inks",
    "checked_at": "2026-12-13T01:28:11+00:00",
-   "status": "unknown",
-   "method": null,
-   "title": "Jacques Herbin 1670 Anniversary Bottled Ink in Fuchsia de Magellan - 50 mL",
-   "error": "HTTP 404 on .js",
+   "status": "in_stock",
+   "method": "shopify .js variant",
+   "title": "Jacques Herbin 1670 Anniversary Bottled Ink in Fuchsia de Magellan · 50ml",
+   "error": null,
    "color": "Fuchsia de Magellan",
    "first_seen": "2026-12-08T05:15:08+00:00",
    "status_since": "2026-12-08T05:15:08+00:00",
-   "status_held": "in_stock"
+   "available_variants": 1,
+   "total_variants": 1
   },
   {
    "store_id": "goldspot",
@@ -3054,17 +3055,18 @@
    "brand": "herbin",
    "label": "Fuchsia de Magellan",
    "type": "Ink",
-   "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-fuchsia-de-magellan-15-ml",
+   "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-fuchsia-de-magellan?variant=51585382154379",
    "section": "inks",
    "checked_at": "2026-12-13T01:28:32+00:00",
-   "status": "unknown",
-   "method": null,
-   "title": "J. Herbin 1670 Anniversary Bottled Ink in Fuchsia de Magellan - 15 mL",
-   "error": "HTTP 404 on .js",
+   "status": "in_stock",
+   "method": "shopify .js variant",
+   "title": "Jacques Herbin 1670 Anniversary Bottled Ink in Fuchsia de Magellan · 15ml",
+   "error": null,
    "color": "Fuchsia de Magellan",
    "first_seen": "2026-12-09T13:38:29+00:00",
    "status_since": "2026-12-09T13:38:29+00:00",
-   "status_held": "in_stock"
+   "available_variants": 1,
+   "total_variants": 1
   },
   {
    "store_id": "goldspot",

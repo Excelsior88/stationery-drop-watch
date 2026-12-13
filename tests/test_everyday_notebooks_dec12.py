@@ -54,6 +54,9 @@ class EverydayNotebooksTests(unittest.TestCase):
     def test_page_nav_sitemap_and_cross_links(self):
         page = text("everyday-notebooks/index.html")
         self.assertIn("<h1>Everyday notebooks restock tracker</h1>", page)
+        self.assertIn('property="og:image" content="https://stationerydropwatch.com/assets/brand/og-image.png?v=20261212-5"', page)
+        self.assertNotIn("og-dotgrid.png", page)
+        self.assertIn("everyday notebooks, Field Notes and limited-edition inks", page)
         self.assertNotRegex(page.lower(), r"miscellaneous|bullet journal(?! edition 2)")
         self.assertNotIn("Dot grid notebook", re.sub(r"<script.*?<\/script>", "", page, flags=re.S).split('id="tracker"')[1].split("Good to know")[0])
         self.assertIn('href="/everyday-notebooks/">Everyday notebooks</a>', text("index.html"))
