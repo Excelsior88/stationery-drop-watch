@@ -733,7 +733,7 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
     if len(raw_desc) > DESC_LIMIT:  # the template ran long, so seo_desc() will cut it on a word
         seo_warn("description", fname, raw_desc, DESC_LIMIT)
     desc = seo_desc(desc)
-    guide_page = fname in ("where-to-buy-hobonichi-2027/", "hobonichi-techo-vs-cousin-vs-weeks/", "hobonichi-january-start-vs-april-start/", JP_SLUG + "/", "best-dot-grid-journals/", GIFT_SLUG + "/", INKVENT_SLUG + "/", XMAS_SLUG + "/")  # guides sit under Guides (the calendar keeps its own nav item)
+    guide_page = fname in ("where-to-buy-hobonichi-2027/", "hobonichi-techo-vs-cousin-vs-weeks/", "hobonichi-january-start-vs-april-start/", JP_SLUG + "/", "best-dot-grid-journals/", GIFT_SLUG + "/", INKVENT_SLUG + "/", XMAS_SLUG + "/", FN_GUIDE_SLUG + "/")  # guides sit under Guides (the calendar keeps its own nav item)
     if guide_page and og_type == "website":  # every guide is an article for link previews (SEO sweep Dec 10, 2026)
         og_type = "article"
     # Hobonichi product pages sit under the tracker. The Techo vs Cousin vs Weeks guide
@@ -2571,7 +2571,8 @@ GROUPS = [
                "We track Field Notes memo books, notebooks and planners, edition by edition and pack by pack: Quarterly and limited editions, "
                "special series like National Parks and Explore America, and the core line from Original Kraft to Pitch Black, "
                "at independent shops in the US, Canada and the UK.",
-         after_lede=lambda: f'<p class="small">Looking for other everyday notebooks? See <a href="{EVERYDAY_SLUG}/">Everyday notebooks</a>.</p>'),
+         after_lede=lambda: f'<p class="small">Looking for other everyday notebooks? See <a href="{EVERYDAY_SLUG}/">Everyday notebooks</a>.</p>'
+                            f'<p class="small">Guide: <a href="{FN_GUIDE_SLUG}/">Field Notes Quarterly Editions and where to buy</a>.</p>'),
 ]
 for _g in GROUPS:  # one name per page: H1 is "<product> restock tracker" unless the group sets a wider h1
     _g.setdefault("h1", _g["product"] + " restock tracker")
@@ -3823,7 +3824,7 @@ def build_sitemap():
     urls += [(url_for(f), d) for f, d in STATIC_LASTMOD.items()]
     urls += [(url_for(slug + "/"), TAKEDOWN_DATE) for slug in (TN_SLUG,)]  # the indexed takedown notices
     hobo_mod = latest(*[p.get("status_since") for p in hobo_products()], GUIDES_LASTMOD)
-    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(JP_SLUG + "/"), latest(JP_PUBLISHED, guide_modified(build_japanese_edition))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED)), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-12-08"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], CONTENT_LASTMOD))]
+    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(JP_SLUG + "/"), latest(JP_PUBLISHED, guide_modified(build_japanese_edition))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for(FN_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("fieldnotes")], FN_GUIDE_PUBLISHED, guide_modified(build_field_notes_guide))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED, FN_GUIDE_PUBLISHED)), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-12-08"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], CONTENT_LASTMOD))]
     def w3c(iso):
         """Every sitemap lastmod is a full W3C datetime, including dates that were stored as YYYY-MM-DD."""
         if len(iso) == 10:
@@ -3894,12 +3895,15 @@ HOBO_GUIDES = [(WTB_SLUG + "/", "Where to buy the Techo 2027"), (VS_SLUG + "/", 
 INKVENT_SLUG = "where-to-buy-diamine-inkvent-2026"
 INKVENT_PUBLISHED = "2026-11-28"  # planned live date; move it if the PR merges later
 XMAS_SLUG = "last-day-to-order-for-christmas-delivery-2026"
+FN_GUIDE_SLUG = "field-notes-quarterly-editions"
+FN_GUIDE_PUBLISHED = "2026-12-13"  # planned live date; move it if the PR merges later
 XMAS_PUBLISHED = "2026-12-01"  # planned live date; move it if the PR merges later
 XMAS_CHECKED = "2026-12-13T07:19:00-05:00"  # Dec 13 7:19 AM ET morning refresh: every shop and carrier page was reopened around this instant; go-live recheck was Dec 1, 8:10 AM ET
 GUIDES = HOBO_GUIDES + [(DG_GUIDE_SLUG + "/", "Best dot grid journals compared"),
                         ("holiday-stationery-gift-guide-2026/", "Holiday gift guide 2026"),
                         (XMAS_SLUG + "/", "Christmas delivery order dates (2026)"),
-                        (INKVENT_SLUG + "/", "Where to buy Diamine Inkvent 2026")]  # footer, /guides/, 404, related block; Hobonichi pages use HOBO_GUIDES
+                        (INKVENT_SLUG + "/", "Where to buy Diamine Inkvent 2026"),
+                        (FN_GUIDE_SLUG + "/", "Field Notes Quarterly Editions and where to buy")]  # footer, /guides/, 404, related block; Hobonichi pages use HOBO_GUIDES
 GUIDES_LASTMOD = "2026-10-29"
 GIFT_PUBLISHED = "2026-11-20"  # PR #52 merged Fri Nov 20, 2026, 9:13 AM ET
 DG_GUIDE_LASTMOD = "2026-11-20"  # STM Pro sizes, Leuchtturm formats, and TN wording (America/Detroit)
@@ -3911,7 +3915,8 @@ GUIDE_BLURBS = {WTB_SLUG + "/": "Which shops have each 2027 Original A6, Cousin 
                 DG_GUIDE_SLUG + "/": "Archer and Olive vs Leuchtturm1917 vs Scribbles That Matter vs Notebook Therapy: paper gsm, pages, size and features from each maker's own page, with live stock where we check it.",
                 "holiday-stationery-gift-guide-2026/": "Hobonichi, Leuchtturm1917, Archer and Olive and other dot grid gifts, each with live stock from our last check, plus planners and printables we make.",
                 XMAS_SLUG + "/": "Last-order dates from twelve shops that have published a 2026 Christmas cutoff, the rest marked not posted yet, plus USPS, UPS and FedEx ship-by dates.",
-                INKVENT_SLUG + "/": "Which shops have Diamine's 2026 Inkvent calendar and last year's Teal Edition 50 ml bottles right now, with what's inside and pen-care notes."}  # last copy change on the guide pages (sitemap lastmod floor)
+                INKVENT_SLUG + "/": "Which shops have Diamine's 2026 Inkvent calendar and last year's Teal Edition 50 ml bottles right now, with what's inside and pen-care notes.",
+                FN_GUIDE_SLUG + "/": "What a Field Notes Quarterly Edition is, the current Daybook, recent editions and which are still in shops, how the subscription works, and where to buy, with live stock."}  # last copy change on the guide pages (sitemap lastmod floor)
 H_SRC = {  # official Hobonichi pages used for product facts
     "orig": ("https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_jan_en/", "English Original Book A6 (2027), specifications"),
     "cousin": ("https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_jan_en/", "English Cousin Book A5 (2027), specifications"),
@@ -5213,6 +5218,247 @@ def build_inkvent():
     return fname, doc
 
 
+# --- Field Notes Quarterly Editions guide (owner approved the idea Dec 13, 2026) ---------------------------------
+# Brand facts are a hand-entered snapshot in content/field_notes_quarterly.json (read from fieldnotesbrand.com on the
+# date it records). Every stock count and "in stock now" name on the page is computed from data/stock.json at build
+# time, so it follows each check. No prices. Shops are only "shops we track": the page never calls one authorized or official.
+FN_DATA = json.loads((ROOT / "content/field_notes_quarterly.json").read_text())
+
+
+def _fn_counts(rows):
+    """(in stock or preorder, couldn't check, total) for a list of stock rows."""
+    return (sum(r["status"] in BUYABLE for r in rows), sum(r["status"] == "unknown" for r in rows), len(rows))
+
+
+def _fn_live(rows):
+    """Plain live count for a table cell. A failed check is its own number, never folded into 'not in stock'."""
+    b, u, n = _fn_counts(rows)
+    if not n:
+        return "Not on our tracker"
+    txt = f"{b} of {n} listings in stock"
+    return txt + (f", {u} couldn't check" if u else "")
+
+
+def build_field_notes_guide():
+    fname = FN_GUIDE_SLUG + "/"
+    d = FN_DATA
+    U = d["urls"]
+    headline = "Field Notes Quarterly Editions: what they are and where to buy them"
+    title = "Field Notes Quarterly Editions and where to buy"
+    desc = ("Field Notes Quarterly Editions: the current Daybook, recent editions and which shops still have them, "
+            "how the subscription works, and where to buy.")
+    rows = section_products("fieldnotes")
+    by_cid = {}
+    for r in rows:
+        by_cid.setdefault(r["canonical"], []).append(r)
+    canon = {c["id"]: c for c in stores["canonical"]}
+    fold_of = lambda r: canon.get(r["canonical"], {}).get("fold")
+    n_shops = len({r["store_id"] for r in rows})
+    last = time_tag(stock["run_finished"])
+
+    def a(u, t):
+        return f'<a href="{E(u)}" rel="noopener" target="_blank">{E(t)}</a>'
+
+    def src(k, label="Field Notes"):
+        return f'{a(U[k], "[" + label + "]")}'
+
+    # Live: how much of each part of the line is in stock right now.
+    q_rows = [r for r in rows if fold_of(r) == "quarterly"]
+    c_rows = [r for r in rows if fold_of(r) == "core"]
+    s_rows = [r for r in rows if fold_of(r) == "series"]
+    qb, cb, sb = _fn_counts(q_rows)[0], _fn_counts(c_rows)[0], _fn_counts(s_rows)[0]
+    newest = [e for e in d["editions"][:3] if e["canonical"]]
+
+    # Edition table.
+    ed_rows = []
+    for e in d["editions"]:
+        cid = e["canonical"]
+        name = E(e["name"])
+        if cid and by_cid.get(cid):
+            name = f'<a href="{FIELDNOTES_SLUG}/#{E(cid)}">{name}</a>'
+        ed_rows.append(
+            f'<tr><td><strong>{name}</strong><br><span class="muted small">FNC-{e["fnc"]} · {E(e["season"])}</span></td>'
+            f'<td>{E(e["run"])}</td><td>{E(e["brand_page"])}</td><td>{E(_fn_live(by_cid.get(cid, [])) if cid else "Not on our tracker")}</td></tr>')
+    ed_table = ('<div class="table-wrap"><table class="stock fn-editions"><thead><tr><th>Edition</th><th>Run size, as Field Notes states it</th>'
+                f'<th>On Field Notes&#x27; own archive page ({E(d["read_on"])})</th><th>Shop listings, live from our last check</th></tr></thead>'
+                f'<tbody>{"".join(ed_rows)}</tbody></table></div>')
+
+    # Shops, by region: US first, then Canada, then UK. Bosc leads, then Laywine's (not a Field Notes shop), then the rest.
+    def shop_row(s):
+        sid = s["id"]
+        sr = [r for r in rows if r["store_id"] == sid]
+        names = [e["name"] for e in newest if any(r["status"] in BUYABLE for r in by_cid.get(e["canonical"], []) if r["store_id"] == sid)]
+        link = d["shops"][sid]
+        place = {"takenote": "Toronto", "wonder": "Toronto"}.get(sid, "")
+        return (f'<tr><td><a href="{E(s["url"])}" rel="noopener" target="_blank">{E(s["name"])}</a>{region_tag(sid)}'
+                f'{(" · " + E(place)) if place else ""}</td>'
+                f'<td>{E(_fn_live(sr))}</td>'
+                f'<td>{E(names_and(names)) if names else "None of the three newest"}</td>'
+                f'<td>{a(link["url"], link["label"])}</td></tr>')
+
+    def region_table(code):
+        shops = [s for s in section_shops("fieldnotes") if REGION.get(s["id"]) == code]
+        nbuy = lambda s: sum(r["status"] in BUYABLE for r in rows if r["store_id"] == s["id"])
+        shops.sort(key=lambda s: (0 if nbuy(s) else 1, shop_priority(s["id"]), -nbuy(s)))
+        body = "".join(shop_row(s) for s in shops)
+        return ('<div class="table-wrap"><table class="stock fn-shops"><thead><tr><th>Shop</th><th>In stock now</th>'
+                '<th>Newest three editions in stock</th><th>Where to look</th></tr></thead>'
+                f'<tbody>{body}</tbody></table></div>') if shops else ""
+
+    us_n = len([s for s in section_shops("fieldnotes") if REGION.get(s["id"]) == "US"])
+    arch = d["archive"]
+    not_sold = names_and(arch["not_sold_out"])
+
+    faq = [
+        ("How many Quarterly Editions does Field Notes make a year?",
+         "Four. Field Notes says it creates a new Quarterly Limited Edition four times each year, with different designs, papers and themes."),
+        ("What is the current Quarterly Edition?",
+         "Daybook, the 73rd (FNC-73, Winter 2026). It is an undated pocket planner sold as a 2-Pack, in a limited edition of 30,000 2-Packs."),
+        ("Is Daybook a dated yearly planner?",
+         "No. Field Notes calls it an undated pocket planner, with weekly spreads."),
+        ("Are all Field Notes limited editions sold out?",
+         f"Most are marked that way. On Field Notes' archive page ({d['archive_read_at']}), {arch['sold_out']} of the {arch['numbered']} numbered editions said Sold Out. "
+         f"Seven showed a price instead: {not_sold}. We didn't test whether those can be added to a cart."),
+        ("When is the next Quarterly Edition?",
+         "Field Notes lists a pre-order for a subscription starting with its 74th Quarterly Edition, Spring 2027, and says details are sealed until launch. "
+         "It gives no name, specs or date, so we don't either."),
+        ("Does Field Notes ship outside the US?",
+         "Yes. Field Notes says it offers a few international shipping options by mail or FedEx, with the cost calculated at checkout. "
+         "It doesn't collect duties, taxes or tariffs on international packages. If any are due, the delivery service collects them when the package arrives."),
+        ("What paper does Field Notes use?",
+         "Field Notes says most products use 60#T Finch Opaque, and some Quarterly Editions use different paper, sometimes a 70#T. "
+         "Daybook's inside pages are Domtar Lynx Opaque 60#T. Expedition is waterproof and tear-proof, and Field Notes says a fountain pen won't work on its synthetic paper."),
+        ("Who makes Field Notes, and where?",
+         "Field Notes is a joint venture by the Draplin Design Company of Portland, Ore. and Coudal Partners in Chicago, Ill., founded in 2007. "
+         "It says all its memo books are printed and manufactured in the U.S.A. Daybook is printed by The Graphic Arts Studio, LLC of Barrington, Ill."),
+        ("Do you sell Field Notes?",
+         "No. Stationery Drop Watch is a free restock tracker. We check the shops listed above and link to them. We don't sell Field Notes or take orders."),
+    ]
+    faq_html = "".join(f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(ans)}</p></details>' for q, ans in faq)
+
+    off = [
+        (U["limited"], "Field Notes: Limited Editions", "Quarterly program, subscription, current edition, year-long subscription terms"),
+        (U["archive"], "Field Notes: Limited Editions archive", f"edition numbers, seasons, run sizes and sold-out marks, read {d['archive_read_at']}"),
+        (U["faq"], "Field Notes: Common Questions and Other Information", "ownership, subscriptions, international shipping, paper, page counts"),
+        (U["daybook"], "Field Notes: Daybook", "specifications"),
+        (U["hunters_moon"], "Field Notes: Hunter's Moon", "edition page"),
+        (U["spring_2027"], "Field Notes: Our 74th Quarterly Edition, Spring 2027", "subscription pre-order"),
+        (U["retail"], "Field Notes: Retail Locations", "retailer map"),
+    ]
+    off_items = "".join(f'<li>{a(u, t)}, {E(n)}. Field Notes (maker).</li>' for u, t, n in off)
+    shop_src = [
+        (U["zakka_about"], "Zakka Joy: About us", "shop based in Beacon, New York"),
+        (U["greenstar_contact"], "Greenstar Paperie: Contact us", "shop address in Downers Grove, Illinois"),
+        (U["take_note_about"], "Take Note: About us", "shop founded in Toronto"),
+        (U["wonder_about"], "Wonder Pens: About us", "store in Toronto"),
+    ]
+    shop_items = "".join(f'<li>{a(u, t)}, {E(n)}. Shop (own site).</li>' for u, t, n in shop_src)
+    shop_items += "<li>The Field Notes collection and example product pages linked in the shop tables above are each shop's own site.</li>"
+
+    body = f"""
+<article class="prose guide">
+{crumbs(("guides/", "Guides"), (fname, "Field Notes Quarterly Editions"))}
+{eyebrow("Guide", "Field Notes", guide_updated(build_field_notes_guide))}
+<h1>{E(headline)}</h1>
+<p class="lede">Field Notes makes a new limited Quarterly Edition four times a year, and most past editions are marked Sold Out on the maker's own site. This guide covers what a Quarterly Edition is, the current one (Daybook), the recent editions, how the subscription works, and which shops we track still have Field Notes. Shop numbers on this page come from our latest check, so they stay current.</p>
+<p class="muted small">How to read this page: edition facts come from Field Notes' own pages, read on {E(d["read_on"])}. Stock counts are live from our <a href="{FIELDNOTES_SLUG}/">Field Notes restock tracker</a> (last check {last}) and move with every check. We don't list prices, because we don't track them.</p>
+{signup_for(section="fieldnotes")}
+
+<h2>The short answer</h2>
+<ul>
+  <li><strong>Quarterly Editions are limited runs.</strong> Field Notes makes four a year, each with its own designs, papers and themes {src("limited")}.</li>
+  <li><strong>The current one is Daybook</strong>, the 73rd edition (Winter 2026), an undated pocket planner {src("daybook")}.</li>
+  <li><strong>Most past editions are marked Sold Out at the maker.</strong> {arch["sold_out"]} of {arch["numbered"]} numbered editions were marked Sold Out on Field Notes' archive page on {E(d["read_on"])} {src("archive")}.</li>
+  <li><strong>Shops are the other route.</strong> We check {n_shops} shops, and the newest editions are the ones to look for first. Counts below are live.</li>
+</ul>
+
+<h2>What is a Quarterly Edition?</h2>
+<p>Field Notes says that four times each year it creates a new Quarterly Limited Edition incorporating different designs, papers and themes {src("archive")}. Each edition has a number (Daybook is FNC-73) and a stated print run. For the last 12 editions, the runs Field Notes states are between 25,000 and 36,000 packs {src("archive")}. Across its whole archive the sizes it lists run from 5,000 to 60,000, and many early editions list no size {src("archive")}.</p>
+<p>Our tracker sorts Field Notes into three groups: Quarterly &amp; Limited Editions, Special Series (National Parks, Explore America and others) and Core Editions (Original Kraft, Pitch Black and others). This guide focuses on the Quarterly Editions.</p>
+
+<h2>What is the current Field Notes Quarterly Edition?</h2>
+<p>Daybook is the 73rd Quarterly Edition. Field Notes describes it as an undated pocket planner, a limited edition of 30,000 2-Packs {src("daybook")}.</p>
+<ul>
+  <li><strong>Size and pages:</strong> 3½" × 5½" (89 × 140 mm), a weekly planner with 60 pages {src("daybook")}.</li>
+  <li><strong>Layout:</strong> weekly spreads with ruled days on the left and blank graph pages on the right, plus extra graph pages, a built-in pocket, a calendar card with the next four years, and reference charts {src("daybook")}.</li>
+  <li><strong>Build:</strong> a Neenah "Red Pepper" 100# cover with white foil stamp, a Domtar Lynx Opaque 60#T interior, saddle-stitched with four staples {src("daybook")}.</li>
+  <li><strong>Where it's printed:</strong> The Graphic Arts Studio, LLC, Barrington, Ill. {src("daybook")}.</li>
+</ul>
+<p>Right now, {E(_fn_live(by_cid.get("fn-daybook", [])))} on our tracker. <a href="{FIELDNOTES_SLUG}/#fn-daybook">See which shops</a>.</p>
+
+<h2>Which recent Field Notes editions can you still buy?</h2>
+<p>This table covers the last 12 Quarterly Editions, FNC-62 to FNC-73. The first three columns are Field Notes' own figures as of {E(d["read_on"])}. The last column is live from our tracker and changes with each check. Heartland and Hatch, older editions we also track, aren't in this table.</p>
+{ed_table}
+<p class="muted small">"Not marked sold out" means Field Notes' archive page showed a price instead of "Sold Out" {src("archive")}. Run sizes are as Field Notes states them. For 1943 its own pages give two different sizes, so we leave it out.</p>
+
+<h2>How many editions are sold out?</h2>
+<p>On Field Notes' archive page ({E(d["archive_read_at"])}), {arch["sold_out"]} of the {arch["numbered"]} numbered editions said Sold Out. The seven that showed a price were {E(not_sold)} {src("archive")}. Subscriptions are marked sold out for every edition except Daybook {src("archive")}.</p>
+<p>In the shops we track, right now {qb} of {len(q_rows)} Quarterly and limited-edition listings are in stock, compared with {cb} of {len(c_rows)} core-line listings and {sb} of {len(s_rows)} special-series listings. Each shop has its own stock, and an edition that's gone at one shop can still be at another. The <a href="{FIELDNOTES_SLUG}/#fold-quarterly">tracker's Quarterly section</a> shows every edition, pack by pack.</p>
+
+<h2>Should you subscribe or buy from a shop?</h2>
+<h3>The subscription</h3>
+<ul>
+  <li><strong>What you get:</strong> a subscription begins with 2 packs of the edition you start with, followed by 2 packs (or equivalent) of the next 3 editions. That's four editions, one a quarter {src("faq")}.</li>
+  <li><strong>Extras:</strong> subscribers get 10% off while the subscription is active, plus occasional items only for subscribers {src("faq")}.</li>
+  <li><strong>The 2026 subscription starts with Daybook.</strong> You get two 2-Packs of Daybook and a subscriber-exclusive recreation of J.L. O'Conner's "Peerless Perpetual Calendar," a paper calculator from 1900, in a custom subscriber box by artist Jen Farrell of Starshaped Press. The Spring, Summer and Fall editions follow as they are released {src("limited")}.</li>
+  <li><strong>Shipping:</strong> year-long subscriptions ship free in the U.S.A. For other countries there is a one-time shipping charge at checkout that covers all four shipments {src("limited")}.</li>
+  <li><strong>Renewal:</strong> Field Notes sends a reminder to renew when your 4th shipment is shipping, and you can turn on Auto-Renew in your account {src("faq")}.</li>
+  <li><strong>Spring 2027:</strong> Field Notes lists a pre-order for a subscription starting with its 74th Quarterly Edition, Spring 2027. Its page says only "Our lips are sealed until the launch." No name, specs or date has been given {src("spring_2027")}.</li>
+</ul>
+<h3>Buying from a shop</h3>
+<p>A shop lets you buy a single edition or pack, in the edition you want. The tradeoff is that you depend on what that shop has, and a limited edition can sell out. Field Notes also sells direct on its own store ({a(U["store"], "fieldnotesbrand.com")}). It offers free U.S. shipping over a minimum order {src("faq")}. A subscription is a way to get each new edition without watching for restocks.</p>
+
+<h2>Where can you buy Field Notes Quarterly Editions?</h2>
+<p>These are shops we track, not a list from Field Notes. We don't call any of them authorized or official. Field Notes has a {a(U["retail"], "retailer map")} that says its products are carried in hundreds of retail locations worldwide and recommends calling your local shop first. We could read only part of the map. In that part, Atlas Stationers in Chicago is listed. We can't say which of the other shops are on it, so we don't. Counts are live as of our last check ({last}).</p>
+<h3>United States ({us_n} shops)</h3>
+<p class="muted small">Bosc Paper Supply Co. is listed first. Shops with stock come before shops without.</p>
+{region_table("US")}
+<h3>Canada</h3>
+{region_table("CA")}
+<h3>United Kingdom</h3>
+{region_table("UK")}
+<p class="muted small">Country tags show where each shop is based, not where it ships. Zakka Joy and Greenstar Paperie are in the United States, Take Note and Wonder Pens are in Toronto, and Hunter Paper Co is in the UK, from the shops' own pages. For shipping, check each shop.</p>
+
+<h3>Core line vs limited editions</h3>
+<p>The core group on our tracker (Original Kraft, Pitch Black, Expedition, Steno, Front Page, Week Planner and more) is the standard line, while a Quarterly Edition is a limited run. Right now our tracker has {cb} of {len(c_rows)} core listings in stock, and {qb} of {len(q_rows)} Quarterly and limited-edition listings. Page counts vary: Field Notes says its smaller memo books have 48 pages, the Steno has 80, the Pitch Black notebook has 64 and the Front Page has 70 {src("faq")}.</p>
+
+<h3>Buying direct</h3>
+<p>Field Notes says it ships internationally by mail or FedEx, with shipping costs calculated at checkout. It doesn't collect duties, taxes or tariffs on international packages, so the delivery service may collect them when the package arrives {src("faq")}.</p>
+
+<h2>How do you get an alert for the next edition?</h2>
+<p>Our <a href="{FIELDNOTES_SLUG}/">Field Notes restock tracker</a> checks {n_shops} shops about every 30 minutes and shows each Quarterly Edition pack by pack. To get an email when something restocks, <a href="#alerts">tick the Field Notes box in the signup at the top of this page</a>. You can also add the other trackers.</p>
+<p>For news from the maker itself, Field Notes says its email list members get early notice on offers and new releases, including Quarterly Editions {src("store")}.</p>
+<p class="muted small">How this page stays current: the stock counts are rebuilt from our latest check each time, so they update on their own. The edition facts, run sizes and the sold-out count are a dated snapshot from Field Notes' pages, and we update them when a new edition appears.</p>
+
+<section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
+
+<h2>Related</h2>
+<ul>
+  <li><a href="{FIELDNOTES_SLUG}/">Field Notes restock tracker</a></li>
+  <li><a href="{EVERYDAY_SLUG}/">Everyday notebooks restock tracker</a></li>
+  <li><a href="{DG_GUIDE_SLUG}/">Best dot grid journals compared</a></li>
+</ul>
+
+<h2>Sources</h2>
+<p class="muted small">Field Notes' pages were read on {E(d["read_on"])}. Stock comes from each shop's public product data, read by our checker (see <a href="about/">how it works</a>). Field Notes has not reviewed this page.</p>
+<h3>From Field Notes</h3>
+<ol class="sources">{off_items}</ol>
+<h3>Shop pages</h3>
+<ol class="sources">{shop_items}</ol>
+{related_block(fname)}
+</article>"""
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": headline,
+           "datePublished": FN_GUIDE_PUBLISHED, "dateModified": max(FN_GUIDE_PUBLISHED, guide_modified(build_field_notes_guide)), "url": url_for(fname), "image": OG_IMAGE,
+           "author": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE},
+           "publisher": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "assets/brand/icon-512.png"}}}
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]}
+    doc = page(fname, title, desc, body,
+               ld=(crumbs_ld(("guides/", "Guides"), (fname, "Field Notes Quarterly Editions")), art, faq_ld), og_type="article")
+    check_none_claim(fname, doc)
+    return fname, doc
+
+
 # Shops that published a 2026 Christmas last-order date, in the table order on the guide.
 # Quotes and URLs were read from each shop's own page at XMAS_CHECKED. Do not infer a missing date.
 XMAS_POSTED_IDS = ("goulet", "yoseka", "laywines", "mlovewell", "lovenotebooks", "baum", "blesket", "kinousa", "minimaru", "papermouse", "milligram", "penboutique")
@@ -6436,6 +6682,7 @@ def build_llms_txt():
           f"- [Dot grid journals]({url_for(DOTGRID_SLUG + '/')}): flagship dot grid notebooks, size by size and color by color.",
           *([f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): Leuchtturm1917, Rhodia, and Archer and Olive notebooks with ruled, squared, lined, graph and blank pages."] if "everyday" in LIVE else []),
           *([f"- [Field Notes]({url_for(FIELDNOTES_SLUG + '/')}): Field Notes Quarterly and limited editions, special series and core memo books, pack by pack."] if "fieldnotes" in LIVE else []),
+          *([f"- [Field Notes Quarterly Editions and where to buy]({url_for(FN_GUIDE_SLUG + '/')}): guide to the current and recent Field Notes Quarterly Editions, the subscription, and the shops we track, with live stock."] if "fieldnotes" in LIVE else []),
           *([f"- [Limited-edition inks]({url_for(INK_SLUG + '/')}): limited, seasonal and shop-exclusive fountain pen inks, at each brand's own dealers."] if INK_LIVE else []),
           f"- [Guides]({url_for('guides/')}): short guides for choosing and finding stationery that sells out.",
           f"- [Follow us]({url_for('follow/')}): restock alerts and planner news.",
@@ -7635,7 +7882,7 @@ def main():
         fname, doc = build_lamy()
         (SITE / fname).mkdir(parents=True, exist_ok=True)
         (SITE / fname / "index.html").write_text(doc)
-    for build in (build_where_to_buy, build_vs, build_january_april, build_japanese_edition, build_dotgrid_guide, build_gift_guide, build_inkvent, build_christmas_cutoffs, build_guides_index, build_shop, build_follow, build_contact, build_sold_out):
+    for build in (build_where_to_buy, build_vs, build_january_april, build_japanese_edition, build_dotgrid_guide, build_gift_guide, build_inkvent, build_christmas_cutoffs, build_field_notes_guide, build_guides_index, build_shop, build_follow, build_contact, build_sold_out):
         fname, doc = build()
         (SITE / fname).mkdir(parents=True, exist_ok=True)
         (SITE / fname / "index.html").write_text(doc)

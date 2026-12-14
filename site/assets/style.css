@@ -900,3 +900,16 @@ nav a{white-space:nowrap}
    two across with the fifth card full width on tablets, one column on phones (the 560px rule above). */
 @media (min-width:900px){.hub-grid.five{grid-template-columns:repeat(6,minmax(0,1fr))}.hub-grid.five>li{grid-column:span 2}.hub-grid.five>li:nth-child(n+4){grid-column:span 3}}
 @media (min-width:561px) and (max-width:899px){.hub-grid.five>li:last-child{grid-column:1/-1}}
+
+/* Field Notes Quarterly guide only: on phones, shop and edition names break only at spaces, never mid-word
+   (the country badge drops to its own line instead). Same approach as the Christmas cutoff guide above. */
+@media (max-width:640px){
+  table.fn-shops,table.fn-editions{table-layout:auto}
+  .fn-shops th,.fn-shops td,.fn-editions th,.fn-editions td{
+    overflow-wrap:break-word;word-break:normal;hyphens:none;-webkit-hyphens:none
+  }
+  .fn-shops td,.fn-shops th,.fn-editions td,.fn-editions th{padding-left:6px;padding-right:6px}
+  .fn-shops td,.fn-editions td{font-size:.9rem}
+  /* fallback on very narrow phones: scroll the table inside its box instead of clipping it */
+  .table-wrap:has(> table.fn-shops),.table-wrap:has(> table.fn-editions){overflow-x:auto}
+}
