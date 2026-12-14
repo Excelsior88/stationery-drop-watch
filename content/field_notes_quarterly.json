@@ -1,0 +1,176 @@
+{
+ "_note": "Hand-entered snapshot for /field-notes-quarterly-editions/. Every fact below comes from fieldnotesbrand.com pages (and the shop pages named in urls) read on Dec 13, 2026, from Mitch's sourced fact sheet (/workspace/sdw-fieldnotes-quarterly-factsheet.md). Stock counts on the page are NOT stored here: they are computed from data/stock.json at build time. When Field Notes releases a new Quarterly Edition, add one entry at the top of 'editions' (and the tracker rows in stores.json), re-read the archive page, and update 'archive', 'archive_read_at' and 'read_on'. Shows no prices (owner rule: no specific prices where the tracker doesn't keep them current).",
+ "read_on": "December 13, 2026",
+ "archive_read_at": "about 7:55 PM ET on December 13, 2026",
+ "urls": {
+  "archive": "https://fieldnotesbrand.com/limited-editions-archive",
+  "limited": "https://fieldnotesbrand.com/limited-editions",
+  "faq": "https://fieldnotesbrand.com/information",
+  "daybook": "https://fieldnotesbrand.com/products/daybook",
+  "hunters_moon": "https://fieldnotesbrand.com/products/hunters-moon",
+  "spring_2027": "https://fieldnotesbrand.com/products/spring-2027",
+  "retail": "https://fieldnotesbrand.com/retail-locations",
+  "store": "https://fieldnotesbrand.com/",
+  "take_note_about": "https://takenotestore.ca/pages/about-us",
+  "wonder_about": "https://wonderpens.ca/pages/about-us",
+  "zakka_about": "https://zakkajoy.com/pages/about-us",
+  "greenstar_contact": "https://greenstarpaperie.com/pages/contact-us"
+ },
+ "archive": {
+  "numbered": 73,
+  "sold_out": 66,
+  "not_sold_out": [
+   "FNC-73",
+   "FNC-72",
+   "FNC-69",
+   "FNC-66",
+   "FNC-64",
+   "FNC-47 (Heavy Duty)",
+   "FNC-43 (National Parks)"
+  ]
+ },
+ "editions": [
+  {
+   "fnc": 73,
+   "season": "Winter 2026",
+   "name": "Daybook",
+   "canonical": "fn-daybook",
+   "run": "30,000 2-Packs",
+   "brand_page": "Not marked sold out (subscription still available)"
+  },
+  {
+   "fnc": 72,
+   "season": "Fall 2026",
+   "name": "Hunter's Moon",
+   "canonical": "fn-hunters-moon",
+   "run": "25,000 packs",
+   "brand_page": "Not marked sold out (subscription sold out)"
+  },
+  {
+   "fnc": 71,
+   "season": "Summer 2026",
+   "name": "Paletas",
+   "canonical": "fn-paletas",
+   "run": "36,000 3-Packs in all (12,000 each of A, B and C)",
+   "brand_page": "3-Packs marked sold out"
+  },
+  {
+   "fnc": 70,
+   "season": "Spring 2026",
+   "name": "Lucky",
+   "canonical": "fn-lucky",
+   "run": "30,000 3-Packs",
+   "brand_page": "3-Packs marked sold out"
+  },
+  {
+   "fnc": 69,
+   "season": "Winter 2025",
+   "name": "1943",
+   "canonical": "fn-1943",
+   "run": "Not stated here (the brand's pages disagree)",
+   "brand_page": "Not marked sold out"
+  },
+  {
+   "fnc": 68,
+   "season": "Fall 2025",
+   "name": "Fall Flowers",
+   "canonical": "fn-fall-flowers",
+   "run": "25,000 3-Packs",
+   "brand_page": "Marked sold out"
+  },
+  {
+   "fnc": 67,
+   "season": "Summer 2025",
+   "name": "Is a River Alive?",
+   "canonical": "fn-is-a-river-alive",
+   "run": "30,000 3-Packs",
+   "brand_page": "Marked sold out"
+  },
+  {
+   "fnc": 66,
+   "season": "Spring 2025",
+   "name": "The Chicago Look",
+   "canonical": "fn-chicago-look",
+   "run": "25,000 2-Packs",
+   "brand_page": "Not marked sold out"
+  },
+  {
+   "fnc": 65,
+   "season": "Winter 2024",
+   "name": "Vintage",
+   "canonical": null,
+   "run": "26,000 3-Packs",
+   "brand_page": "Marked sold out"
+  },
+  {
+   "fnc": 64,
+   "season": "Fall 2024",
+   "name": "Birds and Trees of North America",
+   "canonical": "fn-birds-and-trees",
+   "run": "36,000 (per the brand's archive)",
+   "brand_page": "Not marked sold out"
+  },
+  {
+   "fnc": 63,
+   "season": "Summer 2024",
+   "name": "Index",
+   "canonical": "fn-index",
+   "run": "30,000 (15,000 of each 2-Pack)",
+   "brand_page": "Marked sold out"
+  },
+  {
+   "fnc": 62,
+   "season": "Spring 2024",
+   "name": "Flora",
+   "canonical": "fn-flora",
+   "run": "30,000 3-Packs",
+   "brand_page": "Marked sold out"
+  }
+ ],
+ "shops": {
+  "bosc": {
+   "label": "Field Notes collection",
+   "url": "https://boscpapersupplyco.com/collections/field-notes"
+  },
+  "jennibick": {
+   "label": "Field Notes collection",
+   "url": "https://www.jennibick.com/collections/field-notes"
+  },
+  "atlas": {
+   "label": "Field Notes collection",
+   "url": "https://www.atlasstationers.com/collections/field-notes"
+  },
+  "penboutique": {
+   "label": "Field Notes collection",
+   "url": "https://www.penboutique.com/collections/field-notes-paper"
+  },
+  "hunterpaper": {
+   "label": "Field Notes collection",
+   "url": "https://hunterpaperco.com/collections/field-notes"
+  },
+  "mlovewell": {
+   "label": "Example product page (Original Kraft)",
+   "url": "https://www.mlovewell.com/products/field-notes-original-kraft-mixed-memo-books"
+  },
+  "zakkajoy": {
+   "label": "Field Notes collection",
+   "url": "https://zakkajoy.com/collections/field-notes"
+  },
+  "greenstar": {
+   "label": "Example product page (Lucky)",
+   "url": "https://greenstarpaperie.com/products/lucky-3-pack"
+  },
+  "papermouse": {
+   "label": "Field Notes collection",
+   "url": "https://www.thepapermouse.com/collections/field-notes"
+  },
+  "takenote": {
+   "label": "Example product page (Lucky)",
+   "url": "https://takenotestore.ca/products/field-notes-lucky-set-of-3"
+  },
+  "wonder": {
+   "label": "Field Notes collection",
+   "url": "https://wonderpens.ca/collections/paper-notebooks-notepads/paper-field-notes"
+  }
+ }
+}
