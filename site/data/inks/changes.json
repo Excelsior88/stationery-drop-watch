@@ -790,5 +790,27 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "herbin-1670-anniversary"
+ },
+ {
+  "at": "2026-12-14T16:28:14+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Santa's Hangover",
+  "url": "https://cultpens.com/products/robert-oster-holiday-season-limited-edition-ink?variant=43185196630259",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "robert-oster-holiday-season"
+ },
+ {
+  "at": "2026-12-14T16:28:16+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Candied Mint (Shake 'n' Shimmy)",
+  "url": "https://cultpens.com/products/robert-oster-holiday-season-limited-edition-shake-n-shimmy-ink?variant=43885042860275",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "robert-oster-holiday-season"
  }
 ]

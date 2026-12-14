@@ -7613,5 +7613,24 @@
   "url": "https://yosekastationery.com/products/hobonichi-techo-hon-2027-a5-yumi-kitagishi-white-cat-and-rabbit-s-tea-room-english",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-14T16:19:19+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "A6 cover · Akiko Miyakoshi: An Airport at Night",
+  "url": "https://www.penboutique.com/products/hobonichi-japanese-2027-book-cover-akiko-miyakoshi-an-airport-at-night-a6",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T16:18:47+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Rhodiarama hardcover A5 · lined · Chocolate",
+  "url": "https://www.gouletpens.com/products/rhodia-rhodiarama-medium-webnotebook-chocolate-lined",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
