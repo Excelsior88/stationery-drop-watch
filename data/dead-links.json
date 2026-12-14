@@ -34,6 +34,22 @@
    "candidates": [],
    "candidates_checked_at": "2026-12-09T04:08:17+00:00",
    "cleared_because": "listing removed from stores.json"
+  },
+  "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-min-perhonen-felice-blue-4580812701884": {
+   "url": "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-min-perhonen-felice-blue-4580812701884",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "canonical": "cover-a6-mina-felice",
+   "label": "A6 cover · mina perhonen: felice (Blue)",
+   "source_title": "Hobonichi Techo A6 Original Planner Cover - minä perhonen: felice (Blue)",
+   "status": "gone",
+   "first_seen_gone": "2026-12-14T00:24:37+00:00",
+   "confirmed_at": "2026-12-14T00:57:50+00:00",
+   "last_seen_gone": "2026-12-14T00:57:50+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-14T00:57:50+00:00"
   }
  },
  "events": [
@@ -77,6 +93,17 @@
    "label": "A6 cover · Colors: Blue Parasol",
    "url": "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-colours-blue-parasol-4580812708753",
    "because": "listing removed from stores.json",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-14T00:57:50+00:00",
+   "kind": "gone",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "label": "A6 cover · mina perhonen: felice (Blue)",
+   "url": "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-min-perhonen-felice-blue-4580812701884",
+   "first_seen_gone": "2026-12-14T00:24:37+00:00",
+   "candidates": [],
    "review": "pending"
   }
  ]
