@@ -6239,6 +6239,8 @@ def inside_sizes(grid, n):
         return INSIDE_FULL_SIZES
     return INSIDE_SAMPLE_REST_SIZES if " samples" in grid else INSIDE_HALF_SIZES
 
+# Optional cache-busting version per ASIN for its See inside images (appended as ?v=).
+SHOP_INSIDE_VERSION = {"B0HW2G7T4F": "1"}
 SHOP_INSIDE = {
     "B0HRTLMZ1M": [("january-month-pages", "January calendar and Goals & Priorities pages"),
                    ("weekly-spread-dec28-2026-jan3-2027", "Weekly spread, Dec 28, 2026 to Jan 3, 2027")],
@@ -6254,6 +6256,10 @@ SHOP_INSIDE = {
                    ("book-review-spread-p24-25", "Book review pages, pages 24-25")],
     "B0HV12KYY5": [("brain-dump-and-triage-spread-p6-7", "Brain dump and gentle triage, pages 6-7"),
                    ("sensory-check-and-idea-parking-spread-p166-167", "Sensory check and idea parking lot, pages 166-167")],
+    # Kiln's final previews (final/previews/preview-03 and preview-04, rendered from the final interior PDF sha256 edc28a20...,
+    # the 128-page version with the printables note on page 4), resized to 1000px wide. Dec 14, 2026.
+    "B0HW2G7T4F": [("evening-unwind-menu-and-night-001-spread-p4-5", "Evening Unwind Menu and Night 001, pages 4-5"),
+                   ("night-spread-p6-7", "Night 002 and Night 003, pages 6-7")],
     "B0HP9PXSR1": [("monthly-calendar-goals-spread-p6-7", "January calendar and Goals & Priorities, pages 6-7"),
                    ("weekly-spread-p12-13", "Weekly spread, Jan 3 to 9, pages 12-13")],
     "womens": [("04-weekly-spread-dec27-jan2", "Weekly spread, Dec 27 to Jan 2"), ("05-monthly-calendar-january", "Monthly calendar, January"),
@@ -6801,7 +6807,8 @@ def build_shop():
                 # Amazon ASIN interiors are two landscape page images and stack in one column,
                 # whether or not a list price is on the card. Etsy womens/mens keys stay 2-up.
                 grid = "inside-grid" + (" spreads" if inside.startswith("B0") else "")
-                figs = "".join(f'<figure><img src="/assets/shop/inside/{inside}-{f}.jpg" alt="{E(title)}: {E(cap)}" width="{_inside_dim(inside, f)[0]}" height="{_inside_dim(inside, f)[1]}" sizes="{inside_sizes(grid, n)}" loading="lazy" decoding="async"><figcaption>{E(cap)}</figcaption></figure>'
+                ver = f"?v={SHOP_INSIDE_VERSION[inside]}" if inside in SHOP_INSIDE_VERSION else ""
+                figs = "".join(f'<figure><img src="/assets/shop/inside/{inside}-{f}.jpg{ver}" alt="{E(title)}: {E(cap)}" width="{_inside_dim(inside, f)[0]}" height="{_inside_dim(inside, f)[1]}" sizes="{inside_sizes(grid, n)}" loading="lazy" decoding="async"><figcaption>{E(cap)}</figcaption></figure>'
                                for n, (f, cap) in enumerate(SHOP_INSIDE[inside]))
                 lead = ""
             ins = f'<details class="shop-inside"><summary>See inside</summary>{lead}<div class="{grid}">{figs}</div></details>'
