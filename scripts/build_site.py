@@ -6090,6 +6090,13 @@ SHOP_COMPANION = {
         "after": " made to fit this journal are available on The Print Drop, our free tool for making custom planner pages.",
         "url": "https://theprintdrop.com/tip-ins/dump-first-sort-later",
     },
+    # Same owner-approved text. Page live at theprintdrop.com/tip-ins/5-minute-shutdown (Planner Studio, Dec 14, 2026 10:06 AM ET;
+    # curl 200, title "Free Printables for 5-Minute Shutdown"); the URL is printed on page 4 of the book.
+    "B0HW2G7T4F": {
+        "link_text": "Free companion printables",
+        "after": " made to fit this journal are available on The Print Drop, our free tool for making custom planner pages.",
+        "url": "https://theprintdrop.com/tip-ins/5-minute-shutdown",
+    },
 }
 # Shared regular price for Etsy printables that don't set their own.
 ETSY_PRICE = ("$6.99",)
