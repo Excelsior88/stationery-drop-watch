@@ -138,7 +138,7 @@ class BaumExactVariantTests(unittest.TestCase):
         self.assertIn("not the Weeks White Cat Wallpaper", site.design_about(cover))
         cal = site.build_hobonichi()
         self.assertIn("<time>Aug 25, 2026</time>", cal)
-        self.assertIn("updated Dec 12, 2026", cal)  # Dec 12: everyday notebooks added to the alert list. Dec 11: Spring 2027 title, description, and above-the-fold alert signup. Dec 10: Article schema + og:type added (SEO sweep).
+        self.assertIn("updated Dec 14, 2026", cal)  # Dec 14: title, H1 and description reworded (release dates & restock calendar). Dec 12: everyday notebooks added to the alert list. Dec 11: Spring 2027 title, description, and above-the-fold alert signup. Dec 10: Article schema + og:type added (SEO sweep).
         self.assertNotIn("Everything goes live at the same moment worldwide", cal)
         self.assertIn("September 1, 2026 at 11:00 AM Japan time (August 31, 2026 at 10:00 PM ET / 9:00 PM CT)", cal)
         self.assertIn("official Hobonichi Store's online launch time", cal)

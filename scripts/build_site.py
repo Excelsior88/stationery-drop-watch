@@ -577,7 +577,6 @@ BRAND_SHORT = " · Drop Watch"
 # pages are applied here, so the guide functions themselves stay byte-for-byte and the date does not move.
 TITLE_OVERRIDES = {
     "Stationery gifts that are actually in stock: holiday gift guide 2026": "Stationery gifts in stock: holiday gift guide 2026",
-    "Hobonichi Techo 2027 launch & restock calendar": "Hobonichi 2027 restocks and April-start release",
     "Hobonichi Techo vs Cousin vs Weeks (2027): sizes, layouts, who each suits": "Hobonichi Techo vs Cousin vs Weeks",
     "Best dot grid journals compared: Archer and Olive vs Leuchtturm1917 vs Scribbles That Matter vs Notebook Therapy": "Best dot grid journals compared",
     "Hobonichi Techo January-start vs April-start: which one should you buy?": "Hobonichi 2027 restocks: January-start vs April-start",
@@ -1833,7 +1832,7 @@ def build_hobonichi():
     body = """
 <article class="prose guide">
 """ + crumbs(("guides/", "Guides"), ("hobonichi-2027/", "2027 calendar")) + eyebrow("Guide", "Hobonichi Techo 2027", guide_updated(build_hobonichi)) + """
-<h1>Hobonichi Techo 2027 launch &amp; restock calendar</h1>
+<h1>Hobonichi Techo 2027 release dates &amp; restock calendar</h1>
 <p class="lede">Hobonichi sells its planners in two big drops a year, and popular covers can sell out within minutes. Here's how the 2027 season has gone so far and when stock usually comes back.</p>
 """ + spring_signup() + """
 <h2 class="sr">2027 timeline</h2>
@@ -1904,10 +1903,10 @@ def build_hobonichi():
 </ol>
 """ + design_links_block() + related_block("hobonichi-2027/") + """
 </article>"""
-    return page("hobonichi-2027/", "Hobonichi Techo 2027 launch & restock calendar · Stationery Drop Watch",
-                "When Hobonichi Techo 2027 restocks, and when the Spring April-start books go on sale on February 1. Launch dates and how stock usually returns.",
+    return page("hobonichi-2027/", "Hobonichi 2027 release dates & restock calendar · Stationery Drop Watch",
+                "Hobonichi 2027 release dates and restocks: when the Spring April-start books go on sale on February 1, launch dates so far, and how stock usually returns.",
                 body, ld=(crumbs_ld(("guides/", "Guides"), ("hobonichi-2027/", "2027 calendar")),
-                          {"@context": "https://schema.org", "@type": "Article", "headline": "Hobonichi Techo 2027 launch & restock calendar",  # the visible H1
+                          {"@context": "https://schema.org", "@type": "Article", "headline": "Hobonichi Techo 2027 release dates & restock calendar",  # the visible H1
                            "datePublished": "2026-10-25", "dateModified": guide_modified(build_hobonichi), "url": url_for("hobonichi-2027/"), "image": OG_IMAGE,  # published: first commit of the page
                            "author": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE},
                            "publisher": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "assets/brand/icon-512.png"}}}),

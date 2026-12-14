@@ -36,7 +36,7 @@ class TrackerTitleTests(unittest.TestCase):
         self.assertIn("restock", t)
         self.assertIn("2027", t)
         cal = site.build_hobonichi()
-        self.assertEqual(title(cal), "Hobonichi 2027 restocks and April-start release · Stationery Drop Watch")
+        self.assertEqual(title(cal), "Hobonichi 2027 release dates & restock calendar · Stationery Drop Watch")
 
     def test_every_group_tracker_title_says_restock_and_2027_where_it_is_a_2027_product(self):
         for g in site.GROUPS:
@@ -84,9 +84,12 @@ class DescriptionTests(unittest.TestCase):
     def test_calendar_description(self):
         text = desc(site.build_hobonichi())
         self.assertEqual(text,
-                         "When Hobonichi Techo 2027 restocks, and when the Spring April-start books go on sale on February 1. Launch dates and how stock usually returns.")
+                         "Hobonichi 2027 release dates and restocks: when the Spring April-start books go on sale on February 1, launch dates so far, and how stock usually returns.")
         self.assertIn("April-start", text)
         self.assertIn("Spring", text)
+
+    def test_calendar_h1(self):
+        self.assertIn("<h1>Hobonichi Techo 2027 release dates &amp; restock calendar</h1>", site.build_hobonichi())
 
 
 class CalendarLayoutTests(unittest.TestCase):
