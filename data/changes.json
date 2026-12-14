@@ -7196,5 +7196,15 @@
   "url": "https://mycolorswatch.com/products/hobonichi-techo-2027-weeks-mega-colors-midnight-blue",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T00:11:27+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Expedition (3-pack)",
+  "url": "https://hunterpaperco.com/products/field-notes-expedition-waterproof-notebooks-3-pack",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
