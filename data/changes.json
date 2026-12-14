@@ -7823,5 +7823,14 @@
   "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-white-line-ivory-order-starts-aug-31st-10pm-et",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-14T20:18:36+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "Weeks Mega · Colors: Midnight Blue",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-mega-2027-colors-midnight-blue",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
