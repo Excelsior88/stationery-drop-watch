@@ -848,5 +848,60 @@
   "from": "sold_out",
   "to": "in_stock",
   "ink_id": "robert-oster-holiday-season"
+ },
+ {
+  "at": "2026-12-14T20:13:26+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Nostalgia",
+  "url": "https://www.dromgooles.com/products/diamine-nostalgia-50ml-bottled-ink-chameleon-teal-edition",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-14T20:13:57+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Celestial Skies",
+  "url": "https://www.dromgooles.com/products/diamine-celestial-skies-50ml-bottled-ink-shimmer-teal-edition",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-14T20:14:24+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Athol Violet",
+  "url": "https://www.dromgooles.com/products/diamine-athol-violet-75ml-bottled-ink-160th-anniversary",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-160th-anniversary"
+ },
+ {
+  "at": "2026-12-14T20:14:26+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Canalside",
+  "url": "https://www.dromgooles.com/products/diamine-canalside-75ml-bottled-ink-160th-anniversary",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-160th-anniversary"
+ },
+ {
+  "at": "2026-12-14T20:14:31+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Rosewood",
+  "url": "https://www.dromgooles.com/products/diamine-rosewood-75ml-bottled-ink-160th-anniversary",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-160th-anniversary"
  }
 ]
