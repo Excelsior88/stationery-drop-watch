@@ -7768,5 +7768,33 @@
   "url": "https://www.archerandolive.com/products/antique-floral-dot-grid-notebook?variant=47636142686363",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T19:47:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Poppy Red (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T19:49:38+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Hardcover Medium (A5) · blank · Rising Sun",
+  "url": "https://www.atlasstationers.com/products/leuchtturm-a5-hardcover-notebook-plain?variant=42872584929441",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T19:48:31+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · tanakadaisuke: Starlight",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-tanakadaisuke-starlight",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
