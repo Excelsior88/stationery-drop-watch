@@ -51,6 +51,22 @@
    "candidates": [],
    "candidates_checked_at": "2026-12-14T00:57:50+00:00",
    "cleared_because": "listing removed from stores.json"
+  },
+  "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-colours-bordeaux-teracotta-4580812708777": {
+   "url": "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-colours-bordeaux-teracotta-4580812708777",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "canonical": "cover-a6-colors-bordeaux-terracotta",
+   "label": "A6 cover · Colors: Bordeaux Terracotta",
+   "source_title": "Hobonichi Techo A6 Original Planner Cover - Colours: Bordeaux Teracotta",
+   "status": "gone",
+   "first_seen_gone": "2026-12-14T10:54:43+00:00",
+   "confirmed_at": "2026-12-14T11:27:51+00:00",
+   "last_seen_gone": "2026-12-14T11:27:51+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-14T11:27:51+00:00"
   }
  },
  "events": [
@@ -115,6 +131,17 @@
    "label": "A6 cover · mina perhonen: felice (Blue)",
    "url": "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-min-perhonen-felice-blue-4580812701884",
    "because": "listing removed from stores.json",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-14T11:27:51+00:00",
+   "kind": "gone",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "label": "A6 cover · Colors: Bordeaux Terracotta",
+   "url": "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-colours-bordeaux-teracotta-4580812708777",
+   "first_seen_gone": "2026-12-14T10:54:43+00:00",
+   "candidates": [],
    "review": "pending"
   }
  ]
