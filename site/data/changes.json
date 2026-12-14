@@ -7624,5 +7624,86 @@
   "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-a5-cover-colors-chiffon-greige",
   "from": "coming_soon",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T18:47:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Shirt Fabric: Graph Plaid (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T18:48:11+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Cousin A5 book (English)",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-2027-english-cousin-book-a5-size-daily-jan-start-mon-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-14T18:48:24+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-yumi-kitagishi-white-cat-wallpaper",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-14T18:48:27+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · tanakadaisuke: Starlight",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-tanakadaisuke-starlight",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-14T18:48:34+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · V&A: Welcome to the V&A",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-v-a-series-welcome-to-the-v-a",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-14T18:49:19+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-bow-tie-sheep-sheep-sheep",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-14T18:52:53+00:00",
+  "store_id": "zakkajoy",
+  "store": "Zakka Joy",
+  "label": "Weeks · Colors: Midnight Blue",
+  "url": "https://zakkajoy.com/products/hobonichi-techo-weeks-2027-planner-midnight-blue",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T18:54:53+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Ice Castle · 8x8 dot grid · ships now",
+  "url": "https://www.archerandolive.com/products/ice-castle-notebook?variant=49699328557211",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T18:56:18+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Antique Floral · letter dot grid",
+  "url": "https://www.archerandolive.com/products/antique-floral-dot-grid-notebook?variant=47636142686363",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
