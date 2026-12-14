@@ -7578,5 +7578,33 @@
   "url": "https://www.atlasstationers.com/products/hobonichi-techo-a6-original-planner-cover-yoshie-watanabe-petit-bloom",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T17:47:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Shirt Fabric: Graph Plaid (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-14T17:49:52+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "A5 cover · Colors: Chiffon Greige",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-a5-cover-colors-chiffon-greige",
+  "from": "in_stock",
+  "to": "coming_soon"
+ },
+ {
+  "at": "2026-12-14T17:49:15+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Hardcover Medium (A5) · ruled · Black",
+  "url": "https://www.penboutique.com/products/leuchtturm-1917-hardcover-notebook-a5-ruled?variant=41769399910518",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
