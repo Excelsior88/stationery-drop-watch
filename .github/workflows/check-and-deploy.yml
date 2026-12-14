@@ -101,19 +101,36 @@ jobs:
 
       # Push and a clear scrape both build. A held scrape does not.
       # build_site.py reads data/ and writes site/ only. Its own checks fail the job.
+      # A run that was queued before the DMCA secrets existed can reset onto a commit
+      # that requires them and not have those secrets in its environment. Skip the
+      # publish (exit 2 from the guard) instead of failing red or writing placeholders.
       - name: Build site
+        id: build
         if: success() && steps.massblock.outputs.blocked != 'true'
-        run: python scripts/build_site.py
+        run: |
+          set +e
+          python scripts/dmca_publish_guard.py
+          code=$?
+          set -e
+          if [ "$code" -eq 2 ]; then
+            echo "Not building. This run will not publish."
+            exit 0
+          fi
+          if [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
+          python scripts/build_site.py
 
       # Find this run's new in_stock changes before the commit moves HEAD.
       # Not on a push: nothing was checked, and a count must not reach the webhook.
       - name: Collect new in-stock changes
         id: fresh
-        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true'
+        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true'
         run: echo "count=$(python scripts/new_in_stock.py /tmp/new_in_stock.json)" >> "$GITHUB_OUTPUT"
 
       - name: Commit data changes (skip timestamp-only updates)
-        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true'
+        id: commit
+        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true'
         run: |
           if python scripts/status_changed.py; then
             git config user.name  "drop-watch-bot"
@@ -148,6 +165,17 @@ jobs:
               if [ -f "$results/robots-blocks.json" ]; then cp "$results/robots-blocks.json" data/; fi
               if [ -f "$results/dead-links.json" ]; then cp "$results/dead-links.json" data/; fi
               if ls "$results/inks/"*.json >/dev/null 2>&1; then mkdir -p data/inks && cp "$results/inks/"*.json data/inks/; fi
+              set +e
+              python scripts/dmca_publish_guard.py
+              code=$?
+              set -e
+              if [ "$code" -eq 2 ]; then
+                echo "Secrets missing after the rebase. Not rebuilding and not publishing."
+                exit 0
+              fi
+              if [ "$code" -ne 0 ]; then
+                exit "$code"
+              fi
               python scripts/build_site.py
               if ! python scripts/status_changed.py; then
                 echo "Latest main already has these statuses; nothing to push."
@@ -164,7 +192,7 @@ jobs:
       # Never on a push: a skipped "Collect" step leaves count empty, and empty is not 0.
       # URL and key live in repo secrets; never in code. A failed ping never fails the run.
       - name: Ping drop-alert webhook
-        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true' && (steps.fresh.outputs.count != '0' || inputs.test_ping)
+        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true' && (steps.fresh.outputs.count != '0' || inputs.test_ping)
         continue-on-error: true
         env:
           DROP_WEBHOOK_URL: ${{ secrets.DROP_WEBHOOK_URL }}
@@ -186,7 +214,7 @@ jobs:
       # data/indexnow-pages.json after the data commit, so they are never committed. cloudflare-pages.yml
       # compares them with the live copy after a deploy. A failure here never blocks the deploy.
       - name: IndexNow page fingerprints
-        if: success() && steps.massblock.outputs.blocked != 'true'
+        if: success() && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true'
         continue-on-error: true
         run: python scripts/indexnow.py fingerprint
 
@@ -198,7 +226,8 @@ jobs:
       # rewritten so they match the templates just built; a failure there does
       # not fail the deploy.
       - name: Rebuild site if main moved during the check
-        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true'
+        id: rebuild
+        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true'
         run: |
           git fetch --no-tags --depth=1 origin main
           if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
@@ -218,6 +247,17 @@ jobs:
           if [ -f "$results/robots-blocks.json" ]; then cp "$results/robots-blocks.json" data/; fi
           if [ -f "$results/dead-links.json" ]; then cp "$results/dead-links.json" data/; fi
           if ls "$results/inks/"*.json >/dev/null 2>&1; then mkdir -p data/inks && cp "$results/inks/"*.json data/inks/; fi
+          set +e
+          python scripts/dmca_publish_guard.py
+          code=$?
+          set -e
+          if [ "$code" -eq 2 ]; then
+            echo "Secrets missing after the rebase. Not rebuilding and not publishing."
+            exit 0
+          fi
+          if [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
           python scripts/build_site.py
           python scripts/indexnow.py fingerprint || echo "::warning::IndexNow fingerprint failed after the rebuild; the deploy continues."
 
@@ -228,8 +268,8 @@ jobs:
       # reads a GitHub Pages deployment. configure-pages stays because the artifact upload expects
       # it, and Cloudflare deploys this artifact.
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-        if: success() && steps.massblock.outputs.blocked != 'true'
+        if: success() && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true' && steps.rebuild.outputs.skip_publish != 'true'
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        if: success() && steps.massblock.outputs.blocked != 'true'
+        if: success() && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true' && steps.rebuild.outputs.skip_publish != 'true'
         with:
           path: site

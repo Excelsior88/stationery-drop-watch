@@ -52,6 +52,11 @@ _TITLE_STATUS = (
     (re.compile(r"\s*[/|-]?\s*Pre-?order\s*$", re.I), ""),
     (re.compile(r"\s+-?\s*In Stock\s*$", re.I), ""),
     (re.compile(r"\s*\u263e"), ""),  # Notebook Therapy's decorative crescent moon in its titles
+    # Archer and Olive's own variant title says "192 Pags" (checked on their product .js, Dec 14, 2026).
+    # The checker matches the row by variant id and then stores that shop title, so the pages correct
+    # it here. data/stock.json and stores.json keep the shop's wording except the two source_title typos
+    # fixed to "192 Pages", which the checker does not match on.
+    (re.compile(r"\b192 Pags\b"), "192 Pages"),
 )
 def display_title(t):
     for rx, rep in _TITLE_STATUS:
@@ -5129,10 +5134,11 @@ def build_inkvent():
         cells = []
         for sid in teal_order:
             r = by_cell.get((_inkvent_norm(ink["name"]), sid))
-            cells.append('<td><span class="muted small">Not listed</span></td>' if not r else
-                         f'<td><a href="{E(r["url"])}" rel="noopener" target="_blank" aria-label="{E(ink["name"])} at {E(r["store"])}">'
+            shop = names[sid]
+            cells.append(f'<td data-label="{E(shop)}"><span class="muted small">Not listed</span></td>' if not r else
+                         f'<td data-label="{E(shop)}"><a href="{E(r["url"])}" rel="noopener" target="_blank" aria-label="{E(ink["name"])} at {E(r["store"])}">'
                          f'<span class="badge {E(r["status"])}">{E(STATUS[r["status"]])}</span></a></td>')
-        body.append(f'<tr><td>{E(ink["name"])}</td><td>{E(ink["type"])}</td>{"".join(cells)}</tr>')
+        body.append(f'<tr><td>{E(ink["name"])}</td><td data-label="Type">{E(ink["type"])}</td>{"".join(cells)}</tr>')
     teal_table = (f'<div class="table-wrap"><table class="stock ink-colors"><thead><tr><th>Ink</th><th>Type</th>{head}</tr></thead>'
                   f'<tbody>{"".join(body)}</tbody></table></div>'
                   '<p class="muted small">Open a status to go straight to that shop\'s listing. The type is the one in Diamine\'s product title.</p>') if teal_order else '<p class="muted">We aren\'t checking these bottles right now.</p>'
@@ -7138,9 +7144,9 @@ def ink_color_table(ink, rows):
         for sid in shop_ids:
             r = by.get((c, sid))
             if not r:
-                cells.append('<td><span class="muted small">Not listed</span></td>')
+                cells.append(f'<td data-label="{E(names[sid])}"><span class="muted small">Not listed</span></td>')
                 continue
-            cells.append(f'<td><a href="{E(r["url"])}" rel="noopener" target="_blank" aria-label="{E(c)} at {E(r["store"])}">'
+            cells.append(f'<td data-label="{E(names[sid])}"><a href="{E(r["url"])}" rel="noopener" target="_blank" aria-label="{E(c)} at {E(r["store"])}">'
                          f'<span class="badge {E(r["status"])}">{E(STATUS[r["status"]])}</span></a></td>')
         body.append(f'<tr data-status="{E(" ".join(sorted({by[(c, s)]["status"] for s in shop_ids if (c, s) in by})))}"><td>{E(c)}</td>{"".join(cells)}</tr>')
     return (f'<div class="table-wrap"><table class="stock ink-colors"><thead><tr><th>Color</th>{head}</tr></thead>'

@@ -168,10 +168,13 @@ class PageTests(unittest.TestCase):
         rows = [dict(store_id="atlas", store="Atlas Stationers", url="a", color="Red", label="Red", status="in_stock")]
         html = s.ink_color_table(ink, rows)
         self.assertIn("Atlas Stationers", html)
+        self.assertIn('data-label="Atlas Stationers"', html)
         self.assertNotIn("Goldspot", html)
         self.assertNotIn("Not listed", html)
         rows.append(dict(store_id="goldspot", store="Goldspot Pens", url="g", color="Red", label="Red", status="sold_out"))
-        self.assertIn("Goldspot Pens", s.ink_color_table(ink, rows))
+        both = s.ink_color_table(ink, rows)
+        self.assertIn("Goldspot Pens", both)
+        self.assertIn('data-label="Goldspot Pens"', both)
 
     def test_teal_singles_listings_are_unique_colors_per_shop(self):
         """Each Teal Edition 50ml colour appears at most once per shop, using the tracker's own colour names."""

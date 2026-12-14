@@ -64,6 +64,9 @@ class FontPolishTests(unittest.TestCase):
             for block in blocks
         )
         self.assertFalse(hidden_lede, "phone CSS still hides .hero .lede")
+        hidden_suggest = any(".hero .suggest{display:none}" in block or ".hero .eyebrow,.hero .suggest{display:none}" in block for block in blocks)
+        self.assertFalse(hidden_suggest, "phone CSS still hides .hero .suggest")
+        self.assertTrue(any(".hero .eyebrow{display:none}" in block for block in blocks))
         hidden_blurb = any(
             ".hub-card p:not(.hub-count){display:none}" in block
             or re.search(r"\.hub-art,\.hub-card p:not\(\.hub-count\)\{display:none", block)

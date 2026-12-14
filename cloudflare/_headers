@@ -36,6 +36,11 @@ https://:version.:project.pages.dev/*
 # Cache. HTML stays on Pages' default (public, max-age=0, must-revalidate), which is right for a page that changes every
 # ~30 minutes. The stylesheet and scripts are linked as ?v=<content hash>, so each URL never changes and can be cached for a year.
 # Other assets keep stable file names, so one day. (Pages default for them today is 4 hours.)
+# These path rules do match the hashed URLs: the query string is not part of the path, and Pages applies the rule.
+# Checked Dec 14, 2026: https://stationery-drop-watch.pages.dev/assets/style.css?v=… sends
+# `public, max-age=31536000, immutable`. stationerydropwatch.com is an Enterprise zone in front of Pages.
+# With Origin Cache Control off, Cloudflare does not proxy the `immutable` directive downstream (it keeps
+# public and max-age). Rule order is not the cause: this line's max-age is what the apex sends.
 /assets/style.css
   Cache-Control: public, max-age=31536000, immutable
 # Pages serves .js as "application/javascript" with no charset (checked live Nov 25, 2026), so a browser tab that opens
