@@ -22,16 +22,35 @@ const GONE_PATHS = new Set(GONE.flatMap(p => ["/" + p, "/" + p + "/", "/" + p + 
 // NIP-05 (Nostr handle stationerydropwatch@stationerydropwatch.com; owner t2320u, Nov 30, 2026).
 // Served here, not as a static file: the Pages artifact drops dot-folders, and the "/*" rule in cloudflare/_headers
 // detaches Access-Control-Allow-Origin, which Nostr clients need to read this file from the browser.
-// Functions never receive _headers, so the CORS header below is the only one that applies.
+// Functions never receive _headers, so this response sets CORS and the site security headers itself.
 // The key is the account's public key (hex form of npub1mwksj2uvfrt5rgc9z9cl9rpwu4azzvvy07es2jnsrwg0lcpask3q9x8ahv).
 const NOSTR_PATH = "/.well-known/nostr.json";
+const SECURITY_TXT = "/.well-known/security.txt";
 const NOSTR_NAMES = { stationerydropwatch: "dbad092b8c48d741a3051171f28c2ee57a2131847fb3054a701b90ffe03d85a2" };
+
+// Same security headers as the /* block in cloudflare/_headers. Functions never receive _headers.
+// security.txt is also wrapped here so a response that comes through this middleware still carries them.
+// nostr.json keeps Access-Control-Allow-Origin: * (NIP-05 clients read it from the browser).
+const SECURITY_HEADERS = {
+  "strict-transport-security": "max-age=31536000; includeSubDomains",
+  "x-frame-options": "SAMEORIGIN",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
+  "content-security-policy": "default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com 'unsafe-hashes' 'sha256-GZIcz60Uwd6wT3vaYke/atSr53TehbYAPepOa3d03Vw='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
+};
+
+function withSecurityHeaders(response, extra) {
+  const headers = new Headers(response.headers);
+  for (const [key, value] of Object.entries(SECURITY_HEADERS)) headers.set(key, value);
+  if (extra) for (const [key, value] of Object.entries(extra)) headers.set(key, value);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
 
 function nostrJson(request) {
   const headers = {
     "content-type": "application/json; charset=utf-8",
     "access-control-allow-origin": "*",
     "cache-control": "public, max-age=3600",
+    ...SECURITY_HEADERS,
   };
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: { ...headers, "access-control-allow-methods": "GET, HEAD, OPTIONS" } });
@@ -53,6 +72,7 @@ async function notFoundPage(context, status) {
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   if (url.pathname === NOSTR_PATH) return nostrJson(context.request);
+  if (url.pathname === SECURITY_TXT) return withSecurityHeaders(await context.next());
   if (NOT_FOUND.has(url.pathname)) return notFoundPage(context, 404);
   if (GONE_PATHS.has(url.pathname)) return notFoundPage(context, 410);
   return context.next();

@@ -28,6 +28,16 @@ def npub_to_hex(npub):
 
 
 class NostrNip05Tests(unittest.TestCase):
+    def test_security_headers_match_the_site_policy(self):
+        headers = (ROOT / "cloudflare" / "_headers").read_text()
+        csp = next(line.strip().split(": ", 1)[1] for line in headers.splitlines() if line.strip().startswith("Content-Security-Policy:"))
+        src = MIDDLEWARE.read_text()
+        self.assertIn(csp, src)
+        self.assertIn("max-age=31536000; includeSubDomains", src)
+        self.assertIn('"x-frame-options": "SAMEORIGIN"', src)
+        self.assertIn('"access-control-allow-origin": "*"', src)
+        self.assertIn("SECURITY_TXT", src)
+
     def test_hex_key_is_the_npub(self):
         self.assertEqual(npub_to_hex(NPUB), HEX)
         self.assertIn(HEX, MIDDLEWARE.read_text())
@@ -46,7 +56,7 @@ for (const [k, p, m] of [["get", "/.well-known/nostr.json", "GET"], ["head", "/.
                          ["options", "/.well-known/nostr.json", "OPTIONS"], ["q", "/.well-known/nostr.json?name=stationerydropwatch", "GET"],
                          ["other", "/.well-known/security.txt", "GET"], ["home", "/", "GET"]]) {
   const r = await onRequest(ctx(p, m));
-  out[k] = { status: r.status, cors: r.headers.get("access-control-allow-origin"), type: r.headers.get("content-type"), body: await r.text() };
+  out[k] = { status: r.status, cors: r.headers.get("access-control-allow-origin"), type: r.headers.get("content-type"), body: await r.text(), hsts: r.headers.get("strict-transport-security"), xfo: r.headers.get("x-frame-options"), csp: r.headers.get("content-security-policy") };
 }
 console.log(JSON.stringify(out));
 """ % json.dumps(MIDDLEWARE.as_uri())
@@ -61,8 +71,17 @@ console.log(JSON.stringify(out));
             self.assertEqual(json.loads(res[k]["body"]), {"names": {"stationerydropwatch": HEX}})
         self.assertEqual((res["head"]["status"], res["head"]["cors"], res["head"]["body"]), (200, "*", ""))
         self.assertEqual((res["options"]["status"], res["options"]["cors"]), (204, "*"))
-        for k in ("other", "home"):
-            self.assertEqual((res[k]["status"], res[k]["cors"], res[k]["body"]), (200, None, "asset"))
+        for k in ("get", "head", "options", "q"):
+            self.assertIn("max-age=31536000; includeSubDomains", res[k]["hsts"])
+            self.assertEqual(res[k]["xfo"], "SAMEORIGIN")
+            self.assertIn("default-src 'self'", res[k]["csp"])
+            self.assertEqual(res[k]["cors"], "*")
+        self.assertEqual((res["other"]["status"], res["other"]["cors"], res["other"]["body"]), (200, None, "asset"))
+        self.assertIn("max-age=31536000; includeSubDomains", res["other"]["hsts"])
+        self.assertEqual(res["other"]["xfo"], "SAMEORIGIN")
+        self.assertIn("default-src 'self'", res["other"]["csp"])
+        self.assertEqual((res["home"]["status"], res["home"]["cors"], res["home"]["body"]), (200, None, "asset"))
+        self.assertIsNone(res["home"]["hsts"])
 
 
 if __name__ == "__main__":
