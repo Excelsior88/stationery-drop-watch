@@ -804,5 +804,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "herbin-1798-15ml"
+ },
+ {
+  "at": "2026-12-14T06:58:00+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Sailor x Pentel 2026 Advent Calendar, Keep the Sparkle",
+  "url": "https://www.penboutique.com/products/sailor-pentel-2026-advent-calendar-keep-the-sparkle",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "sailor-advent-2026"
  }
 ]
