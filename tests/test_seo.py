@@ -50,7 +50,7 @@ class SeoHeadTests(unittest.TestCase):
         titles = []
         for path, doc in self.docs:
             title = html.unescape(TITLE_RE.search(doc).group(1))
-            self.assertLessEqual(len(title), 60, path)
+            self.assertLessEqual(len(site.title_core(title)), 60, path)  # key phrase; every page but the home also carries the long brand suffix
             self.assertGreaterEqual(len(title), 15, path)
             self.assertNotIn("hourly", title.lower(), path)
             titles.append(title)
@@ -162,7 +162,7 @@ class SeoHeadTests(unittest.TestCase):
         self.assertEqual(path, "hobonichi-january-start-vs-april-start/")
         title = html.unescape(TITLE_RE.search(doc).group(1))
         desc = html.unescape(DESC_RE.search(doc).group(1))
-        self.assertLessEqual(len(title), 60)
+        self.assertLessEqual(len(site.title_core(title)), 60)
         self.assertIn("January-start vs April-start", title)
         self.assertIn("2027 restocks", title)
         self.assertLessEqual(len(desc), 155)

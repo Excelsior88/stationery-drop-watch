@@ -29,7 +29,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 // Pages does not copy cloudflare/_headers onto Functions. That site policy blocks this page's inline <style>.
 // These headers are only for this response: no scripts, inline CSS allowed, HSTS at the site max-age.
 const SECURITY = {
-  "Content-Security-Policy": "default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "Content-Security-Policy": "default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
 };
 
@@ -43,9 +43,9 @@ function reply(request, status, ok, message, extra = {}) {
   if (wantsJson(request)) {
     return new Response(JSON.stringify({ ok, message, ...(ok ? { rejoin: true } : {}), ...extra }), { status, headers: { ...headers, "content-type": "application/json; charset=utf-8" } });
   }
-  const fallback = ok ? `<p>Unsubscribed before? <a href="${KIT_HOSTED_FORM}" target="_blank" rel="noopener">Rejoin here</a>.</p>` : `<p>If this keeps happening you can also sign up on <a href="${KIT_HOSTED_FORM}">our Kit signup page</a>, or email us at <a href="mailto:admin@stationerydropwatch.com">admin@stationerydropwatch.com</a>.</p>`;
+  const fallback = ok ? `<p>Unsubscribed before? <a href="${KIT_HOSTED_FORM}" target="_blank" rel="noopener">Rejoin here</a>.</p>` : `<p>If this keeps happening you can also sign up on <a href="${KIT_HOSTED_FORM}">our Kit signup page</a>, or email us at <!--email_off--><a href="mailto:admin@stationerydropwatch.com">admin@stationerydropwatch.com</a><!--/email_off-->.</p>`;
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${ok ? "Check your email" : "Signup problem"} | Stationery Drop Watch</title>
-<style>body{margin:0;background:#fbf6ec;color:#2a2420;font:17px/1.55 Georgia,"Times New Roman",serif}main{max-width:560px;margin:12vh auto;padding:0 20px}h1{font-size:1.7rem;margin:0 0 .4em}a{color:#a8452e}.brand{font-size:1rem;margin-bottom:1.5rem}.btn{display:inline-block;margin-top:.8rem;padding:.55em 1.1em;background:#a8452e;color:#fff;border-radius:8px;text-decoration:none}</style></head>
+<style>@font-face{font-family:"Newsreader";src:url(/assets/fonts/newsreader-var.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-bold.woff2) format("woff2");font-weight:600 700;font-style:normal;font-display:swap}body{margin:0;background:#fbf6ec;color:#2a2420;font:17px/1.55 "Liberation Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}main{max-width:560px;margin:12vh auto;padding:0 20px}h1{font-family:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:600;font-size:1.7rem;margin:0 0 .4em}a{color:#a8452e}.brand{font-size:1rem;margin-bottom:1.5rem}.btn{display:inline-block;margin-top:.8rem;padding:.55em 1.1em;background:#a8452e;color:#fff;border-radius:8px;text-decoration:none}</style></head>
 <body><main><p class="brand"><a href="/">Stationery Drop Watch</a></p><h1>${ok ? "Check your email" : "We couldn't sign you up"}</h1><p>${esc(message)}</p>${fallback}<a class="btn" href="/">Back to the site</a></main></body></html>`;
   return new Response(html, { status, headers: { ...headers, "content-type": "text/html; charset=utf-8" } });
 }

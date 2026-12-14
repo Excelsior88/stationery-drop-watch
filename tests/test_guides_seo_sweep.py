@@ -42,7 +42,7 @@ class GuidesSeoSweepTests(unittest.TestCase):
                 self.assertIn('name="twitter:card" content="summary_large_image"', doc)
                 title = html.unescape(re.search(r"<title>(.*?)</title>", doc).group(1))
                 desc = html.unescape(re.search(r'<meta name="description" content="(.*?)">', doc).group(1))
-                self.assertLessEqual(len(title), site.TITLE_LIMIT, title)
+                self.assertLessEqual(len(site.title_core(title)), site.TITLE_LIMIT, title)
                 self.assertLessEqual(len(desc), site.DESC_LIMIT, desc)
                 self.assertEqual(html.unescape(re.search(r'og:title" content="(.*?)"', doc).group(1)), title)
                 self.assertEqual(html.unescape(re.search(r'og:description" content="(.*?)"', doc).group(1)), desc)

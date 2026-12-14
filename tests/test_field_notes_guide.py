@@ -31,7 +31,7 @@ class FieldNotesGuideTests(unittest.TestCase):
 
     def test_title_and_description(self):
         title = re.search(r"<title>(.*?)</title>", self.doc).group(1)
-        self.assertLessEqual(len(title.replace("&#x27;", "'")), site.TITLE_LIMIT)
+        self.assertLessEqual(len(site.title_core(title.replace("&#x27;", "'"))), site.TITLE_LIMIT)
         desc = re.search(r'<meta name="description" content="(.*?)"', self.doc).group(1)
         self.assertLessEqual(len(desc), site.DESC_LIMIT)
         self.assertRegex(self.text, r"updated [A-Z][a-z]{2} \d{1,2}, 20\d\d")

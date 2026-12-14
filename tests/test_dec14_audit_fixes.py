@@ -1,0 +1,64 @@
+"""Dec 14, 2026 audit fixes: one title suffix, llms.txt order, signup labels, table headers, no Reddit."""
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_site as site  # noqa: E402
+
+
+def title(doc):
+    return re.search(r"<title>(.*?)</title>", doc, re.S).group(1)
+
+
+class TitleSuffixTests(unittest.TestCase):
+    def test_every_page_but_home_ends_with_the_one_suffix(self):
+        for fname, doc in (site.build_group(site.GROUPS[0], {}), ("about", site.build_about()), site.build_guides_index(), site.build_follow()):
+            with self.subTest(page=fname):
+                self.assertTrue(title(doc).endswith(site.TITLE_SUFFIX) or "Stationery Drop Watch" in title(doc), title(doc))  # a title that already names the site is left alone
+                self.assertLessEqual(len(site.title_core(title(doc))), site.TITLE_LIMIT)
+
+    def test_home_title_is_untouched(self):
+        self.assertEqual(title(site.build_index()), "Hobonichi, dot grid and ink restock tracker · Drop Watch")
+
+    def test_no_double_suffix(self):
+        t = site.seo_title("Guides · Stationery Drop Watch")
+        self.assertEqual(t.count("Stationery Drop Watch"), 1)
+
+
+class LlmsTests(unittest.TestCase):
+    def test_trackers_then_guides_then_products_with_date(self):
+        txt = site.build_llms_txt("2026-12-14")
+        self.assertIn("Last updated: 2026-12-14", txt)
+        heads = [l for l in txt.split("\n") if l.startswith("## ")]
+        self.assertTrue(heads[0].startswith("## Restock trackers"))
+        self.assertEqual(heads[1], "## Guides")
+        self.assertEqual(heads[2], "## Our planners, journals and printables")
+        for h, t in site.GUIDES:
+            self.assertIn(f"[{t}]({site.url_for(h)})", txt)
+
+
+class AccessibilityTests(unittest.TestCase):
+    def test_two_signup_boxes_have_distinct_names(self):
+        top, bottom = site.signup(), site.signup(placement="bottom")
+        names = lambda doc: re.findall(r'aria-label="([^"]+)"', doc)
+        self.assertTrue(set(names(top)).isdisjoint(names(bottom)))
+
+    def test_no_empty_table_header_cells(self):
+        for build in (site.build_vs, site.build_japanese_edition, site.build_dotgrid_guide):
+            doc = build()[1]
+            self.assertNotIn("<th></th>", doc, build.__name__)
+            self.assertIn('<th scope="col"><span class="sr-only">', doc)
+
+
+class NoRedditTests(unittest.TestCase):
+    def test_site_does_not_promote_reddit(self):
+        for fname, doc in (site.build_follow(), ("about", site.build_about()), ("home", site.build_index())):
+            self.assertNotIn("reddit.com", doc.lower(), fname)
+            self.assertNotIn("Follow on Reddit", doc, fname)
+
+
+if __name__ == "__main__":
+    unittest.main()

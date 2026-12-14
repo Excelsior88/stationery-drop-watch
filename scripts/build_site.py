@@ -218,6 +218,19 @@ def everyday_see_also(tag="p"):
     link = f'Looking for ruled, squared or blank? See <a href="{EVERYDAY_SLUG}/">Everyday notebooks</a>.'
     return f'<p class="small">{link}</p>' if tag == "p" else link
 
+def explore_items():
+    """Descriptive links from the Hobonichi pages, which Google already indexes, to the other trackers, the guides
+    and the shop, which it has not indexed yet (audit Dec 14, 2026). Same list on the home page and Hobonichi pages."""
+    items = [(DOTGRID_SLUG + "/", "Dot grid journal restock tracker: Leuchtturm1917, Scribbles That Matter and Archer and Olive")]
+    if "everyday" in LIVE:
+        items.append((EVERYDAY_SLUG + "/", "Everyday notebooks restock tracker: ruled, squared and blank"))
+    if "fieldnotes" in LIVE:
+        items.append((FIELDNOTES_SLUG + "/", "Field Notes restock tracker: Quarterly and limited editions"))
+    items += [("where-to-buy-hobonichi-2027/", "Where to buy the Techo 2027, shop by shop"),
+              ("best-dot-grid-journals/", "Best dot grid journals compared"),
+              ("shop/", "Our own planners, journals and printables (shop)")]
+    return "".join(f'<li><a href="{h}">{E(t)}</a></li>' for h, t in items)
+
 def hub_trail(g):
     """Breadcrumb steps above a tracker group. Hobonichi groups sit under the Hobonichi tracker hub;
     the other sections' trackers are top level, like Dot grid journals."""
@@ -570,12 +583,12 @@ DESC_OVERRIDES = {
     "Dot grid journals compared by paper, pages, size and features: Archer and Olive, Leuchtturm1917, Scribbles That Matter and Notebook Therapy.",
 }
 
-def seo_title(base):
-    """Document title of about 60 characters, key phrase first.
-
-    The full ' · Stationery Drop Watch' suffix stays only when the whole title still fits.
-    A shorter ' · Drop Watch' suffix is used when that fits and the long one does not.
-    A title that already names the site is left alone, so the brand is not repeated."""
+def seo_title(base, home=False):
+    """Document title: key phrase first, then one brand suffix, ' · Stationery Drop Watch' (Dec 14, 2026, owner
+    approved: one consistent suffix, the one already used most). The key phrase stays within TITLE_LIMIT; the suffix
+    is the part a search result cuts off first. A title that already names the site is left alone.
+    home=True keeps the home page title exactly as it was (owner, Dec 12, 2026: do not change it): the long suffix
+    only when the whole title fits in TITLE_LIMIT, else the short ' · Drop Watch'."""
     text = " ".join(str(base).split())
     for suffix in (TITLE_SUFFIX, BRAND_SHORT):
         if text.endswith(suffix):
@@ -583,11 +596,20 @@ def seo_title(base):
     text = TITLE_OVERRIDES.get(text, text)
     if "Stationery Drop Watch" in text or text.endswith("Drop Watch"):
         return text
+    if not home:
+        return text + TITLE_SUFFIX
     if len(text) + len(TITLE_SUFFIX) <= TITLE_LIMIT:
         return text + TITLE_SUFFIX
     if len(text) + len(BRAND_SHORT) <= TITLE_LIMIT:
         return text + BRAND_SHORT
     return text
+
+def title_core(title):
+    """The key phrase of a finished title, without the brand suffix."""
+    for suffix in (TITLE_SUFFIX, BRAND_SHORT):
+        if title.endswith(suffix):
+            return title[: -len(suffix)]
+    return title
 
 SEO_WARNINGS = []
 
@@ -746,8 +768,8 @@ def jsonld(obj):
 def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE, og_alt=OG_ALT, noindex=False):
     url = url_for(fname)
     raw_desc = DESC_OVERRIDES.get(" ".join(str(desc).split()), " ".join(str(desc).split()))
-    title = seo_title(title)  # brand suffix only when the title still fits in a search result
-    if len(title) > TITLE_LIMIT:
+    title = seo_title(title, home=(fname == "index.html"))  # one brand suffix on every page except the home title
+    if len(title_core(title)) > TITLE_LIMIT:
         seo_warn("title", fname, title, TITLE_LIMIT)
     if len(raw_desc) > DESC_LIMIT:  # the template ran long, so seo_desc() will cut it on a word
         seo_warn("description", fname, raw_desc, DESC_LIMIT)
@@ -917,10 +939,12 @@ def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE
         f'<label class="strip-check"><input type="checkbox" name="tags[]" value="{tid}" id="{sid}-tag-{slug}"'
         f'{" checked" if (preselect is None or preselect == slug) else ""}> {E(name)}</label>'
         for slug, tid, name in KIT_TAGS)
-    return f"""<section class="signup-strip{extra}" id="{sid}" aria-label="{E(label)}">
+    # Two boxes can sit on one page: give the bottom repeat its own accessible names (audit Dec 14, 2026).
+    where = "" if placement == "top" else " (repeat at the bottom of the page)"
+    return f"""<section class="signup-strip{extra}" id="{sid}" aria-label="{E(label + where)}">
   {kicker_html}<form class="signup-form kit-signup-form" action="{SIGNUP_ACTION}" method="post" data-turnstile="1">
     <label class="strip-label" for="{eid}">{E(label)}</label>
-    <input id="{eid}" type="email" name="email_address" placeholder="you@example.com" required autocomplete="email">
+    <input id="{eid}" type="email" name="email_address" aria-label="{E(label + where)}" placeholder="you@example.com" required autocomplete="email">
     <fieldset class="strip-trackers"><legend>Email me about</legend>{boxes}</fieldset>
     <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="compact"></div>
@@ -1571,6 +1595,7 @@ def build_hobo_tracker():
 
     faq_html, faq_ld = tracker_good_to_know(HOBO_NOTE_Q, HOBO_NOTE)
     more = "".join(f'<li><a href="{g["slug"]}/">{E(g["short"])}</a></li>' for g in GROUPS if g_sec(g) == "hobonichi")
+    more += explore_items()
     tracker_html = tracker_block(prods, rows, "Moomin, Cousin, Midnight Blue…", '<option value="__other">Other 2027 items</option>',
         f'<details class="muted small"><summary>{unchecked_summary}</summary><ul>{not_checked}</ul></details>',
         prefix=hobo_design_nav())
@@ -1891,6 +1916,7 @@ def related_block(current):
   <h2>More guides</h2>
   <ul>{others}</ul>
   <p class="small">Live stock: <a href="{HOBO_TRACKER}">Hobonichi tracker</a> · {pages}</p>
+  <p class="small">Our own planners and journals: <a href="shop/">the shop</a>.</p>
 </section>"""
 
 def build_privacy():
@@ -2431,6 +2457,7 @@ def build_about():
 <p class="lede">Limited planners sell out fast, and every shop only posts its own restocks. This site checks them all in one place.</p>
 <p>{independent_note()}</p>
 {signup()}
+<p>New here? Start with <a href="where-to-buy-hobonichi-2027/">where to buy the Techo 2027</a> or the <a href="best-dot-grid-journals/">best dot grid journals compared</a>. Our own planners, journals and printables are in the <a href="shop/">shop</a>.</p>
 <section class="couple" aria-labelledby="couple-h">
 <h2 id="couple-h">The couple behind Drop Watch</h2>
 <p>Drop Watch is run by Andrew Robinson. He built the tracker after seeing how frustrating it was for his partner, Arden, to keep up with planner restocks, and now they run it together. Stationery Drop Watch is built in Hamtramck, Michigan.</p>
@@ -2986,6 +3013,8 @@ def build_group(g, oe=None):
         restock_html = f'''<div class="empty"><p><strong>No restocks spotted yet.</strong> Tracking started {time_tag(start)}.
   A restock shows up here the moment a sold-out listing flips back to in stock or preorder between two checks.</p></div>'''
     others = "".join(f'<li><a href="{x["slug"]}/">{E(x["short"])}</a></li>' for x in GROUPS if x is not g and (g_sec(x) != "hobonichi") == ext)
+    if not ext:
+        others += explore_items()
     if ext:
         others = f'<li><a href="{HOBO_TRACKER}">Hobonichi tracker</a></li>' + others
         others += f'<li><a href="#tracker">Every {E(SECTIONS[g_sec(g)]["one"])} listing we track (this page)</a></li>'
@@ -4215,7 +4244,7 @@ def build_vs():
 <h2>How do the Original, Cousin and Weeks compare?</h2>
 <p class="muted small">2027 English, January-start books. Specs from Hobonichi's product pages {s("orig", "Original")} {s("cousin", "Cousin")} {s("weeks", "Weeks")} {s("mega", "Weeks Mega")}; Hobonichi says specifications may vary slightly.</p>
 <div class="table-wrap"><table class="stock compare">
-<thead><tr><th></th><th>{_fmt_head(book_icon("a6"), "Original (A6)")}</th><th>{_fmt_head(book_icon("a5"), "Cousin (A5)")}</th><th>{_fmt_head(book_icon("weeks"), "Weeks")}</th></tr></thead>
+<thead><tr><th scope="col"><span class="sr-only">Detail</span></th><th>{_fmt_head(book_icon("a6"), "Original (A6)")}</th><th>{_fmt_head(book_icon("a5"), "Cousin (A5)")}</th><th>{_fmt_head(book_icon("weeks"), "Weeks")}</th></tr></thead>
 <tbody>{rows_html}</tbody></table></div>
 <p class="muted small">Stock counts are what each shop's product data said at our last check, {time_tag(stock['run_finished'])}.</p>
 
@@ -4473,7 +4502,7 @@ def build_japanese_edition():
 <h3>Original (A6)</h3>
 <p class="muted small">Sources: {a(u_ob_jp, "Japanese book page")}, {a(u_ob_en, "English book page")}, {a(u_orig, "type guide")}.</p>
 <div class="table-wrap"><table class="stock">
-<thead><tr><th></th><th>Japanese edition</th><th>English edition</th></tr></thead>
+<thead><tr><th scope="col"><span class="sr-only">Detail</span></th><th>Japanese edition</th><th>English edition</th></tr></thead>
 <tbody>
 <tr><th scope="row">Size and weight</th><td>148 × 105 × 15 mm, about 195 g</td><td>Same</td></tr>
 <tr><th scope="row">Pages</th><td>464, with 377 daily pages</td><td>Same</td></tr>
@@ -4705,7 +4734,7 @@ def build_dotgrid_guide():
 <h2>How do the four dot grid journals compare?</h2>
 <p class="muted small">A5 dot grid versions (the Tsuki comes in one size), from each maker's US product page as of {specs_asof}. Numbers in brackets point to the sources below. Where a page doesn't list something, we say so instead of guessing. We don't show prices, because they change and differ by edition.</p>
 <div class="table-wrap"><table class="stock compare">
-<thead><tr><th></th>{"".join(f"<th>{E(h)}</th>" for h, _, _ in DG_COLS)}</tr></thead>
+<thead><tr><th scope="col"><span class="sr-only">Detail</span></th>{"".join(f"<th>{E(h)}</th>" for h, _, _ in DG_COLS)}</tr></thead>
 <tbody>{rows_html}</tbody></table></div>
 <p class="muted small">Stock in each column is what that maker's own shop said at our last check, {asof}. Each count covers every dot grid listing we track at that shop. Other shops that sell the same notebooks are on the <a href="{DOTGRID_SLUG}/">dot grid tracker</a>. {'Across the four makers' if not unchecked_makers else 'Across the ' + {1: 'one maker', 2: 'two makers', 3: 'three makers'}.get(len(checked_makers), f'{len(checked_makers)} makers') + ' we check'}: {E(dg_total)}. Across every shop: {E(dg_all)}.</p>
 
@@ -6670,15 +6699,32 @@ def shop_itemlist_ld(books):
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": u, "image": im}
                                 for i, (n, u, im) in enumerate(items)]}
 
-def build_llms_txt():
+def llms_updated():
+    """Newest lastmod in the sitemap: the day any page last changed (America/Detroit dates, as the sitemap)."""
+    return max(re.findall(r"<lastmod>(\d{4}-\d{2}-\d{2})", build_sitemap()))
+
+def build_llms_txt(updated=None):
     """llms.txt: a plain-text summary for AI tools. No prices on purpose; the marketplace pages hold the current price."""
+    updated = updated or llms_updated()
     books = {b["id"]: b for b in json.loads((ROOT / "content/editor_picks.json").read_text())["books"]}
     L = ["# Stationery Drop Watch", "",
          f"> Stationery Drop Watch is a free restock tracker. It checks {N_STORES} shops {CHECK_FREQ} for Hobonichi Techo 2027, dot grid "
          "journals, everyday notebooks (Leuchtturm1917, Rhodia, and Archer and Olive), Field Notes memo books and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't "
          "resell Hobonichi or any other brand's products.", "",
          "This file lists no prices on purpose. Prices and availability change, so follow a product link to see the current price.", "",
-         "## Our planners, journals and printables", "",
+         f"Last updated: {updated}", "",
+         "## Restock trackers (live stock, checked " + CHECK_FREQ + ")", "",
+         f"- [Home]({BASE}): restock tracker for Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes and limited-edition inks.",
+          f"- [Hobonichi tracker]({url_for(HOBO_TRACKER)}): Hobonichi Techo 2027 planners and covers.",
+          f"- [Dot grid journals]({url_for(DOTGRID_SLUG + '/')}): flagship dot grid notebooks, size by size and color by color.",
+          *([f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): Leuchtturm1917, Rhodia, and Archer and Olive notebooks with ruled, squared, lined, graph and blank pages."] if "everyday" in LIVE else []),
+          *([f"- [Field Notes]({url_for(FIELDNOTES_SLUG + '/')}): Field Notes Quarterly and limited editions, special series and core memo books, pack by pack."] if "fieldnotes" in LIVE else []),
+          *([f"- [Limited-edition inks]({url_for(INK_SLUG + '/')}): limited, seasonal and shop-exclusive fountain pen inks, at each brand's own dealers."] if INK_LIVE else [])
+         ]
+    L += ["", "## Guides", ""]
+    for h, t in GUIDES:
+        L.append(f"- [{t}]({url_for(h)}): {GUIDE_BLURBS[h]}")
+    L += ["", "## Our planners, journals and printables", "",
          f"- [Shop]({url_for('shop/')}): every planner, journal and printable we make, with sizes and formats, and a short FAQ.",
          f"- [Teachers Pay Teachers resources]({url_for(TPT_PAGE_PATH)}): all {len(TPT_PRODUCTS)} classroom printables in our Teachers Pay Teachers store.",
          f"- [The Print Drop]({PRINT_DROP_URL}): our free beta tool for making custom planner pages you print at home.", "",
@@ -6696,14 +6742,7 @@ def build_llms_txt():
         L.append(f"- [{c['title']} on Teachers Pay Teachers]({c['url']}): {c['blurb']}")
     L.append(f"- [All {len(TPT_PRODUCTS)} Teachers Pay Teachers resources, listed on our site]({url_for(TPT_PAGE_PATH)})")
     L += ["", "## About the site", "",
-          f"- [Home]({BASE}): restock tracker for Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes and limited-edition inks.",
-          f"- [Hobonichi tracker]({url_for(HOBO_TRACKER)}): Hobonichi Techo 2027 planners and covers.",
-          f"- [Dot grid journals]({url_for(DOTGRID_SLUG + '/')}): flagship dot grid notebooks, size by size and color by color.",
-          *([f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): Leuchtturm1917, Rhodia, and Archer and Olive notebooks with ruled, squared, lined, graph and blank pages."] if "everyday" in LIVE else []),
-          *([f"- [Field Notes]({url_for(FIELDNOTES_SLUG + '/')}): Field Notes Quarterly and limited editions, special series and core memo books, pack by pack."] if "fieldnotes" in LIVE else []),
-          *([f"- [Field Notes Quarterly Editions and where to buy]({url_for(FN_GUIDE_SLUG + '/')}): guide to the current and recent Field Notes Quarterly Editions, the subscription, and the shops we track, with live stock."] if "fieldnotes" in LIVE else []),
-          *([f"- [Limited-edition inks]({url_for(INK_SLUG + '/')}): limited, seasonal and shop-exclusive fountain pen inks, at each brand's own dealers."] if INK_LIVE else []),
-          f"- [Guides]({url_for('guides/')}): short guides for choosing and finding stationery that sells out.",
+          f"- [Guides index]({url_for('guides/')}): short guides for choosing and finding stationery that sells out.",
           f"- [Follow us]({url_for('follow/')}): restock alerts and planner news.",
           f"- [About]({url_for('about/')})",
           f"- [FAQ]({url_for('index.html#good-to-know')}): how the tracker works.",
@@ -6899,7 +6938,6 @@ SOCIAL_GLYPHS = {
     "Bluesky": "M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026",
     "Pinterest": "M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z",
     "Facebook": "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z",
-    "Reddit": "M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z",
     # Simple Icons has no Nostr mark. This is the community Nostr icon (ostrich), CC0, from
     # https://github.com/mbarulli/nostr-logo (SVG/nostr-icon-black-transparent.svg @ 234544f9), recolored via
     # currentColor like the others (owner t2332u, Nov 30, 2026). Drawn on a 256 grid; see SOCIAL_VIEWBOX.
@@ -6923,7 +6961,6 @@ SOCIALS = [  # (platform, handle, url, note)
     ("Bluesky", "@stationerydropwatch.com", "https://bsky.app/profile/stationerydropwatch.com", "Restock alerts and planner news."),
     ("Pinterest", "@stationerydropwatch", "https://www.pinterest.com/stationerydropwatch/", "Planner pins and guides to save for later."),
     ("Facebook", "Stationery Drop Watch", "https://www.facebook.com/stationerydropwatch", "Restock alerts and planner news on our Page."),
-    ("Reddit", "u/stationerydropwatch", "https://www.reddit.com/user/stationerydropwatch/", "Where we join planner conversations."),
     ("Nostr", "stationerydropwatch@stationerydropwatch.com", "https://njump.me/npub1mwksj2uvfrt5rgc9z9cl9rpwu4azzvvy07es2jnsrwg0lcpask3q9x8ahv", "Restock alerts and planner news."),
 ]
 
@@ -7017,7 +7054,7 @@ def build_follow():
   <a class="btn" href="{PRINT_DROP_URL}" rel="noopener" target="_blank">{E(PRINT_DROP_COPY['button'])}</a></li></ul>
 </article>"""
     return fname, page(fname, "Follow us",
-                       "Follow Stationery Drop Watch on X, Instagram, Threads, TikTok, Bluesky, Pinterest, Facebook, Reddit and Nostr for restock alerts and planner news.",
+                       "Follow Stationery Drop Watch on X, Instagram, Threads, TikTok, Bluesky, Pinterest, Facebook and Nostr for restock alerts and planner news.",
                        body, ld=(crumbs_ld((fname, "Follow us")),))
 
 _NONE_CLAIM = re.compile(r"none of the [^<.]*?(had it|in stock|on preorder)|didn't have it in stock|(?<![\w])0 of \d+ (checked )?listings are in stock", re.I)
