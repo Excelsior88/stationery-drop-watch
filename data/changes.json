@@ -7224,5 +7224,24 @@
   "url": "https://www.baum-kuchen.net/products/hobonichi-2027-weeks-colors-english?variant=43546068385859",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T01:17:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T01:19:13+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Hardcover Medium (A5) · ruled · Lemon",
+  "url": "https://www.penboutique.com/products/leuchtturm-1917-hardcover-notebook-a5-ruled?variant=41768709030006",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
