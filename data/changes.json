@@ -7532,5 +7532,41 @@
   "url": "https://www.buchanst.com/products/hobonichi-techo-2027-a5-cover-only-akiko-miyakoshi-an-airport-at-night",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T13:47:42+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Shirt Fabric: Graph Plaid (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-14T13:52:08+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry!",
+  "url": "https://www.thejournalshop.com/products/hobonichi-2027-weeks-one-piece-magazine-very-very-merry",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T13:54:11+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "HON A5 · Bow & Tie: Sheep Sheep Sheep",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-a5-hon-eng-bow-tie-sheep-sheep-sheep-4580812710336",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T13:53:44+00:00",
+  "store_id": "presentandcorrect",
+  "store": "Present & Correct",
+  "label": "Original A6 book (English)",
+  "url": "https://www.presentandcorrect.com/products/hobonochi-techo-original-cousin?variant=56412577563003",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
