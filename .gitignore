@@ -17,3 +17,5 @@ assets-incoming/
 audit/
 etsy/
 site/data/indexnow-pages.json
+# DMCA agent contact page: generated with private values from GitHub Actions secrets, never committed
+site/terms/index.html

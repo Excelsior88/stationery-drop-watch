@@ -42,6 +42,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # The DMCA agent's name, phone and email are kept out of the public repo. build_site.py reads them from these
+    # secrets for the /terms/ page, and refuses to build in Actions without them.
+    env:
+      SDW_DMCA_AGENT_NAME: ${{ secrets.SDW_DMCA_AGENT_NAME }}
+      SDW_DMCA_PHONE: ${{ secrets.SDW_DMCA_PHONE }}
+      SDW_DMCA_EMAIL: ${{ secrets.SDW_DMCA_EMAIL }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

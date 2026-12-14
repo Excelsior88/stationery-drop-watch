@@ -651,18 +651,36 @@ MAILING_ADDRESS_LINES = ("Stationery Drop Watch LLC", "14943 E 9 Mile Rd", "Unit
 # The name and postal lines are shown verbatim. The filed phone and email stay
 # these exact values, but the page reveals each one only after a click. The
 # HTML stores character codes; assets/app.js builds the tel: and mailto: links.
-DMCA_AGENT_EMAIL = "andrew@stationerydropwatch.com"
-DMCA_PHONE = "313-650-9486"
 DMCA_PHONE_SUMMARY = "Click here for number"
 DMCA_EMAIL_SUMMARY = "Click here for email"
-DMCA_AGENT_LINES = (
-    "Designated Agent: Andrew F Robinson",
-    "Stationery Drop Watch LLC",
-    "14943 E 9 Mile Rd, Unit #244",
-    "Eastpointe, MI 48021",
-    "Phone: 313-650-9486",
-    "Email: andrew@stationerydropwatch.com",
-)
+# The agent's name, phone and email come from the build environment, never from the repo (Dec 14, 2026, owner
+# approved moving them out of the public repo). In GitHub Actions they are the repository secrets below, so the
+# live /terms/ page reads exactly as filed. A local build or a test with no secrets gets obvious dummy values.
+DMCA_ENV = (("SDW_DMCA_AGENT_NAME", "Dummy Agent Name"),
+            ("SDW_DMCA_PHONE", "555-010-0100"),
+            ("SDW_DMCA_EMAIL", "dmca-agent@example.invalid"))
+
+def dmca_values():
+    """(name, phone, email) of the designated DMCA agent, read from the environment at call time."""
+    return tuple((os.environ.get(k) or "").strip() or dummy for k, dummy in DMCA_ENV)
+
+def require_dmca_secrets():
+    """A real build (GitHub Actions) must never publish dummy contact details: stop it instead."""
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        missing = [k for k, _ in DMCA_ENV if not (os.environ.get(k) or "").strip()]
+        if missing:
+            raise SystemExit("DMCA agent secrets missing in this build: " + ", ".join(missing))
+
+def dmca_agent_lines():
+    name, phone, email = dmca_values()
+    return (
+        f"Designated Agent: {name}",
+        "Stationery Drop Watch LLC",
+        "14943 E 9 Mile Rd, Unit #244",
+        "Eastpointe, MI 48021",
+        f"Phone: {phone}",
+        f"Email: {email}",
+    )
 
 def mailing_address_block():
     """The postal address, one line per row (Contact page)."""
@@ -684,12 +702,13 @@ def dmca_reveal(kind, label, value):
 def dmca_agent_block():
     """The filing block. Name and address stay verbatim. Phone and email are click-to-reveal.
     A div, not a p, so the controls stay valid HTML. No inline script (CSP)."""
+    _name, phone, email = dmca_values()
     rows = []
-    for line in DMCA_AGENT_LINES:
-        if line == f"Email: {DMCA_AGENT_EMAIL}":
-            rows.append("Email: " + dmca_reveal("email", DMCA_EMAIL_SUMMARY, DMCA_AGENT_EMAIL))
-        elif line == f"Phone: {DMCA_PHONE}":
-            rows.append("Phone: " + dmca_reveal("phone", DMCA_PHONE_SUMMARY, DMCA_PHONE))
+    for line in dmca_agent_lines():
+        if line == f"Email: {email}":
+            rows.append("Email: " + dmca_reveal("email", DMCA_EMAIL_SUMMARY, email))
+        elif line == f"Phone: {phone}":
+            rows.append("Phone: " + dmca_reveal("phone", DMCA_PHONE_SUMMARY, phone))
         else:
             rows.append(E(line))
     return '<div class="dmca-agent">' + "".join(f"<div>{row}</div>\n" for row in rows) + "</div>"
@@ -7830,6 +7849,7 @@ def sync_trailing_slash_redirects():
     return text
 
 def main():
+    require_dmca_secrets()
     if shop_preview() and SITE.resolve() == (ROOT / "site").resolve():
         raise SystemExit("Refusing to write a shop preview into site/. Set DROPWATCH_SITE_OUT to another directory.")
     if OG_SHOPS is not None and OG_SHOPS != N_STORES:
