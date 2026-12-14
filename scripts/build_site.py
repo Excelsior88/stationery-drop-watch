@@ -4966,6 +4966,7 @@ def build_gift_guide():
                 "Our Habit & Mood Tracker Journal, A5 or 6x9 paperback",
                 "Our Reading Journal",
                 "Our Dump First, Sort Later journal",
+                "Our 5-Minute Shutdown journal",
                 "Level Up! My 2027 Planner, paperback"]
     own = [f'<tr><td><a href="shop/">{E(n)}</a></td><td><span class="muted small">Ours; not stock-checked</span></td></tr>'
            for n in own_rows]
@@ -5048,7 +5049,7 @@ def build_gift_guide():
 <ul class="picks">
   <li><strong>2027 Planners, Blush and for Men:</strong> the A5 editions are under <a href="#journaling">For someone new to journaling</a>. For Men also comes as an {gift_own("B0HP9PXSR1", "8.5 × 11 Sunday-start paperback")}.</li>
   <li><strong>Level Up! My 2027 Planner,</strong> for a child aged 7 to 11: a kids planner that plays like a video game, with a Reading Quest Log, Trophy Room and Coin Bank; 8.5 × 11 in. {gift_own("B0HQW8273V", "Paperback on Amazon")}{lu_etsy}</li>
-  <li><strong>Undated journals:</strong> {gift_own("B0HSTYDQ8K", "Habit & Mood Tracker Journal")} (A5, 168 pages; also available in {gift_own("B0HQ5TLDK3", "6 × 9 in")}, 166 pages) · {gift_own("B0HQ5X3C7D", "Reading Journal")} (7 × 10 in, 152 pages) · {gift_own("B0HV12KYY5", "Dump First, Sort Later")}, a brain dump and task journal (A5, 194 pages).</li>
+  <li><strong>Undated journals:</strong> {gift_own("B0HSTYDQ8K", "Habit & Mood Tracker Journal")} (A5, 168 pages; also available in {gift_own("B0HQ5TLDK3", "6 × 9 in")}, 166 pages) · {gift_own("B0HQ5X3C7D", "Reading Journal")} (7 × 10 in, 152 pages) · {gift_own("B0HV12KYY5", "Dump First, Sort Later")}, a brain dump and task journal (A5, 194 pages) · {gift_own("B0HW2G7T4F", "5-Minute Shutdown")}, an end-of-day unwind journal (A5, 128 pages).</li>
 </ul>
 
 <section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
@@ -6053,8 +6054,8 @@ SHOP_TPT = [
 # them current. Every Amazon card falls back to "See price on Amazon". General price talk stays fine.
 AMAZON_LIST_PRICES = {}
 SHOP_LABELS = {"B0HRTLMZ1M": "2027 Planner, Blush", "B0HSTYDQ8K": "Habit & Mood Tracker Journal", "B0HQ5X3C7D": "Reading Journal",
-               "B0HV12KYY5": "Dump First, Sort Later", "B0HRTTCH4D": "2027 Planner for Men", "B0HQW8273V": "Level Up! My 2027 Planner"}
-SHOP_ORDER = ("B0HRTLMZ1M", "B0HSTYDQ8K", "B0HQ5X3C7D", "B0HV12KYY5", "B0HRTTCH4D", "B0HQW8273V")
+               "B0HV12KYY5": "Dump First, Sort Later", "B0HW2G7T4F": "5-Minute Shutdown", "B0HRTTCH4D": "2027 Planner for Men", "B0HQW8273V": "Level Up! My 2027 Planner"}
+SHOP_ORDER = ("B0HRTLMZ1M", "B0HSTYDQ8K", "B0HQ5X3C7D", "B0HV12KYY5", "B0HW2G7T4F", "B0HRTTCH4D", "B0HQW8273V")
 # Optional note under the detail bullets. The 8.5x11 planners and the 6x9 Habit & Mood Tracker
 # remain linked notes on the A5 cards, not featured cards of their own. Link text matches the
 # owner-approved phrasing ("Also available in 6x9" is the owner's wording, Nov 25).
@@ -6620,6 +6621,7 @@ SHOP_DESC = ("Our 2027 A5 dot grid planners, a reading journal and a habit track
 
 # Sizes and formats, read from each book's own Amazon page on Dec 12, 2026 (Print length, Dimensions, the "Details" lines of the
 # description, and the Format swatch). A dash means the page does not say. Shipper / Seller on all nine pages was Amazon.com.
+# B0HW2G7T4F (5-Minute Shutdown) was added from its own Amazon page on Dec 14, 2026; that page does not state the interior ink or paper.
 # B0HPBDNS7F: Amazon's Format swatch says Hardcover while its description text says "paperback"; the swatch (and the Dimensions) win.
 # (asin, title, edition, binding, trim, pages, interior, dated or undated)
 SHOP_SPECS = (
@@ -6629,6 +6631,7 @@ SHOP_SPECS = (
     ("B0HQ5TLDK3", "Habit & Mood Tracker Journal", "6x9 edition", "Paperback", "6 x 9 in", "166", "\u2014", "Undated, 12 months"),
     ("B0HQ5X3C7D", "Reading Journal", "", "Paperback", "7 x 10 in", "152", "White paper", "Undated"),
     ("B0HV12KYY5", "Dump First, Sort Later", "", "Paperback", "5.83 x 8.27 in (A5)", "194", "Black and white, cream paper", "Undated"),
+    ("B0HW2G7T4F", "5-Minute Shutdown", "", "Paperback", "5.83 x 8.27 in (A5)", "128", "\u2014", "Undated, 120 nights"),
     ("B0HRTTCH4D", "2027 Planner for Men", "A5 edition", "Paperback", "5.83 x 8.27 in (A5)", "174", "Color", "Dated Jan 1 to Dec 31, 2027, Monday start"),
     ("B0HP9PXSR1", "2027 Planner for Men", "8.5x11 edition", "Paperback", "8.5 x 11 in", "172", "Black and gray ink on white paper", "Dated weekly pages, Dec 27, 2026 to Jan 1, 2028, Sunday start"),
     ("B0HQW8273V", "Level Up! My 2027 Planner", "", "Paperback", "8.5 x 11 in", "168", "Full color", "Dated Jan to Dec 2027, Monday start"),
@@ -6642,11 +6645,11 @@ SHOP_FAQ = (
      "Hobonichi or any other brand's products. Each card on this page links to the product's own page, where you can see the current price."),
     ("Are the journals dot grid?",
      "Some are. In the A5 editions of the 2027 Planner, Blush and the 2027 Planner for Men, every week has dot grid space for each day. "
-     "Dump First, Sort Later has open 5 mm dot grid dump pages on cream paper. The A5 Habit & Mood Tracker Journal has 3 dot grid notes "
+     "Dump First, Sort Later has open 5 mm dot grid dump pages on cream paper, and 5-Minute Shutdown has an Open Notes dot grid page. The A5 Habit & Mood Tracker Journal has 3 dot grid notes "
      "pages and 1 lined notes page, and the 8.5x11 editions of the two 2027 planners have dot grid notes pages at the back. The Reading "
      "Journal and Level Up! My 2027 Planner don't list dot grid pages on their Amazon pages."),
     ("What sizes are available?",
-     "A5 (5.83 x 8.27 in): the 2027 Planner, Blush, the 2027 Planner for Men, the Habit & Mood Tracker Journal and Dump First, Sort Later. "
+     "A5 (5.83 x 8.27 in): the 2027 Planner, Blush, the 2027 Planner for Men, the Habit & Mood Tracker Journal, Dump First, Sort Later and 5-Minute Shutdown. "
      "8.5 x 11 in: Level Up! My 2027 Planner, plus the Sunday-start editions of the 2027 Planner, Blush (hardcover) and the 2027 Planner "
      "for Men (paperback). 6 x 9 in: the Habit & Mood Tracker Journal. 7 x 10 in: the Reading Journal. Every printed book is a paperback "
      "except the 8.5x11 edition of the 2027 Planner, Blush, which is a hardcover."),
