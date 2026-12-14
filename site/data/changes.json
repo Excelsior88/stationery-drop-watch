@@ -7985,5 +7985,23 @@
   "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-tanakadaisuke-starlight",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T22:18:45+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-hiroko-kubota-meteor-shower-in-the-light-blue-forest",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T22:23:53+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · Colors: Midnight Blue",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-colors-midnight-blue",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
