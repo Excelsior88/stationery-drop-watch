@@ -24,6 +24,8 @@ on:
 permissions:
   contents: write    # commit data/ changes
   pages: write       # configure-pages reads the Pages settings before the artifact upload
+  actions: read      # dmca_publish_guard.py finds the previous run of this workflow on main
+  checks: read       # ...and reads its annotations to see whether it also skipped publishing
   # No id-token: write. Only the removed GitHub Pages deploy step needed an OIDC token (audit Nov 29, 2026).
 
 # Checker runs (schedule and workflow_dispatch) share drop-watch and are not
@@ -107,6 +109,9 @@ jobs:
       - name: Build site
         id: build
         if: success() && steps.massblock.outputs.blocked != 'true'
+        # The guard reads the previous run through the API: a second skip in a row exits 3 (red).
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set +e
           python scripts/dmca_publish_guard.py
@@ -131,6 +136,8 @@ jobs:
       - name: Commit data changes (skip timestamp-only updates)
         id: commit
         if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}  # for dmca_publish_guard.py's previous-run check
         run: |
           if python scripts/status_changed.py; then
             git config user.name  "drop-watch-bot"
@@ -228,6 +235,8 @@ jobs:
       - name: Rebuild site if main moved during the check
         id: rebuild
         if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}  # for dmca_publish_guard.py's previous-run check
         run: |
           git fetch --no-tags --depth=1 origin main
           if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
