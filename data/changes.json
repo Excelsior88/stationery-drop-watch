@@ -7669,5 +7669,23 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T18:19:42+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-a6-original-planner-cover-yoshie-watanabe-petit-bloom",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-14T18:19:49+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "A5 cover · Colors: Chiffon Greige",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-a5-cover-colors-chiffon-greige",
+  "from": "coming_soon",
+  "to": "sold_out"
  }
 ]
