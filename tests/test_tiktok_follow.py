@@ -20,8 +20,8 @@ class TikTokFollowTests(unittest.TestCase):
         self.assertIn(f'<p class="small">{NOTE}</p>', doc)
         self.assertIn(f'<a class="btn" href="{URL}" rel="noopener" target="_blank">Follow on TikTok</a>', doc)
         self.assertIn(f"{len(site.SOCIALS)} apps", doc)
-        self.assertEqual(len(site.SOCIALS), 9)
-        self.assertIn("Threads, TikTok, Bluesky, Pinterest, Facebook, Reddit and Nostr for restock", doc)
+        self.assertEqual(len(site.SOCIALS), 8)  # Reddit removed Dec 14, 2026
+        self.assertIn("Threads, TikTok, Bluesky, Pinterest, Facebook and Nostr for restock", doc)
         names = [row[0] for row in site.SOCIALS]
         self.assertEqual(names[names.index("Threads") + 1], "TikTok")
 

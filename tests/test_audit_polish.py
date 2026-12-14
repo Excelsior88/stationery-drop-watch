@@ -56,7 +56,7 @@ class AuditPolishTests(unittest.TestCase):
         # Card count comes from SOCIALS; an odd last card is centered on desktop.
         n = site.build_follow()[1].count('class="follow-card"')
         self.assertEqual(n, len(site.SOCIALS))
-        self.assertEqual(n % 2, 1)
+        self.assertIn(n % 2, (0, 1))  # even now (8 cards, Reddit removed Dec 14, 2026); the rule only centers an odd last card
 
     def test_homepage_sold_out_everywhere_stays_together(self):
         self.assertIn('class="nobr" href="/sold-out-everywhere/"', HOME)

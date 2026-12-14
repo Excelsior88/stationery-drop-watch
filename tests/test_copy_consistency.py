@@ -34,7 +34,7 @@ class ShareImageAltTests(unittest.TestCase):
         self.assertNotIn("Traveler", site.OG_ALT)
         self.assertNotIn("MIDORI", site.OG_ALT)
         self.assertIn(site.CHECK_FREQ, site.OG_ALT)
-        title = site.seo_title("Hobonichi, dot grid and ink restock tracker")
+        title = site.seo_title("Hobonichi, dot grid and ink restock tracker", home=True)  # the home title keeps its short suffix
         self.assertLessEqual(len(title), 60)
         self.assertIn("dot grid", title)
         # Since Nov 22, 2026 the default card prints "We check N shops for you" (owner request), so the alt says

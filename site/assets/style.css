@@ -704,6 +704,7 @@ a.brand-pill.is-empty{opacity:.45;pointer-events:none}
 .signup-strip .strip-check input{flex:0 0 auto;width:18px;height:18px;margin:0;accent-color:var(--accent)}
 @media (min-width:901px){.signup-strip .signup-form{flex-wrap:wrap}.signup-strip input[type=email]{flex:1 1 220px}.signup-strip .strip-trackers{order:3}}
 
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .signup-strip .hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .signup-strip .signup-status{order:4;flex:1 1 100%;margin:4px 0 0;font:500 .92rem/1.4 var(--sans);color:var(--ink)}
 .signup-strip .signup-status[data-state=ok]{color:#23603a}
