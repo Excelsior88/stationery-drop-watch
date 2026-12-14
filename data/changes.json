@@ -7523,5 +7523,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-14T13:21:47+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "A5 cover · Akiko Miyakoshi: An Airport at Night",
+  "url": "https://www.buchanst.com/products/hobonichi-techo-2027-a5-cover-only-akiko-miyakoshi-an-airport-at-night",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
