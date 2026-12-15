@@ -8500,5 +8500,44 @@
   "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-mega-eng-sneaker-lime-green-4580812710039",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-15T15:47:47+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Weeks · Colors: Canaria Yellow",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-weeks-colors-canaria-yellow",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-15T15:48:48+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Rhodiarama hardcover A5 · lined · Chocolate",
+  "url": "https://www.gouletpens.com/products/rhodia-rhodiarama-medium-webnotebook-chocolate-lined",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-15T15:49:04+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "No. 16 A5 pad · graph · Ice White",
+  "url": "https://www.gouletpens.com/products/rhodia-no-16-notepad-ice-white-graph",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-15T15:49:07+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "No. 16 A5 pad · graph · Orange",
+  "url": "https://www.gouletpens.com/products/rhodia-no-16-notepad-orange-graph",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
