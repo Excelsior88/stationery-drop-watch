@@ -140,6 +140,8 @@ def main():
     d, b = centered(1080, 165, uid="a"); write("_avatar.svg", svg(1080, 1080, d, b, bg=CREAM))
     d, b = centered(180, 22, uid="t"); write("_touch.svg", svg(180, 180, d, b, bg=CREAM))
     png("favicon.svg", "favicon-32.png", 32)
+    png("favicon.svg", "favicon-96.png", 96)
+    png("favicon.svg", "favicon-192.png", 192)
     png("_touch.svg", "apple-touch-icon.png", 180)
     png("icon.svg", "icon-512.png", 512)
     png("_avatar.svg", "avatar-1080.png", 1080)
