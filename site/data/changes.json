@@ -8809,5 +8809,14 @@
   "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-yoshie-watanabe-petit-bloom",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-15T18:23:28+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · tanakadaisuke: Starlight",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-tanakadaisuke-starlight",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
