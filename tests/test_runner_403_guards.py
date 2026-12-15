@@ -103,6 +103,17 @@ class MassBlockGuardTests(unittest.TestCase):
         self.assertTrue(guard.decide(1343, 1478, 11, 353)[0])  # stock blocked, ink fine
         self.assertFalse(guard.decide(0, 0, 0, 0)[0])
 
+    def test_stock_line_alone_ignores_ink(self):
+        clear, message = guard.stock_hold(739, 1478)  # exactly half does not trip
+        self.assertFalse(clear)
+        self.assertIn("739/1478", message)
+        self.assertIn("can be alerted", message)
+        held, held_message = guard.stock_hold(740, 1478)
+        self.assertTrue(held)
+        self.assertIn("exceeds 50%", held_message)
+        self.assertIn("Not pinging stock restocks", held_message)
+        self.assertFalse(guard.stock_hold(0, 0)[0])
+
     def test_script_exits_zero_and_writes_the_output(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
@@ -128,6 +139,22 @@ class MassBlockGuardTests(unittest.TestCase):
             self.assertEqual(clear_run.returncode, 0, clear_run.stderr)
             self.assertNotIn("::warning::", clear_run.stdout)
             self.assertIn("blocked=false", out.read_text())
+
+            out.write_text("")
+            ink.write_text(json.dumps({"products": [{"status": "unknown"}] * 5}))
+            stock_only = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "mass_block_guard.py"), "--stock-only", str(stock)],
+                env=env, capture_output=True, text=True)
+            self.assertEqual(stock_only.returncode, 0, stock_only.stderr)
+            self.assertIn("blocked=false", out.read_text())
+            self.assertNotIn("::warning::", stock_only.stdout)
+            out.write_text("")
+            both = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "mass_block_guard.py"), str(stock), str(ink)],
+                env=env, capture_output=True, text=True)
+            self.assertEqual(both.returncode, 0, both.stderr)
+            self.assertIn("blocked=true", out.read_text())
+            self.assertIn("::warning::", both.stdout)
 
     def test_live_files_follow_the_same_rule_and_exit_zero(self):
         stock_unknown, stock_total = guard.counts(guard.STOCK)
@@ -189,7 +216,11 @@ class WorkflowGuardTests(unittest.TestCase):
 
         scrape_only = (
             "Run stock checker",
+            "Stock mass-block check",
+            "Ping stock restocks",
             "Run ink checker",
+            "Ping ink restocks",
+            "Commit alerted stock when ink checks are held",
             "Collect new in-stock changes",
             "Commit data changes (skip timestamp-only updates)",
             "Ping drop-alert webhook",
@@ -205,6 +236,73 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertNotIn("!= 'push'", build_if)
         self.assertNotIn("git push", named("Build site").get("run", ""))
         self.assertNotIn("git commit", text.split("name: Build site", 1)[1].split("name: Collect new in-stock", 1)[0])
+
+    def test_each_checker_pings_when_it_finishes_and_the_catch_up_does_not_repeat(self):
+        wf = yaml.safe_load((ROOT / ".github/workflows/check-and-deploy.yml").read_text())
+        steps = wf["jobs"]["check"]["steps"]
+        names = [s.get("name") or "" for s in steps]
+
+        def named(name):
+            return next(s for s in steps if s.get("name") == name)
+
+        self.assertLess(names.index("Run stock checker"), names.index("Stock mass-block check"))
+        self.assertLess(names.index("Stock mass-block check"), names.index("Ping stock restocks"))
+        self.assertLess(names.index("Ping stock restocks"), names.index("Run ink checker"))
+        self.assertLess(names.index("Run ink checker"), names.index("Skip publish when most checks failed"))
+        self.assertLess(names.index("Skip publish when most checks failed"), names.index("Ping ink restocks"))
+        self.assertLess(names.index("Ping ink restocks"), names.index("Build site"))
+        self.assertLess(names.index("Build site"), names.index("Ping drop-alert webhook"))
+
+        stock_block = named("Stock mass-block check")
+        self.assertEqual(stock_block["id"], "stockblock")
+        self.assertIn("python scripts/mass_block_guard.py --stock-only", stock_block["run"])
+        self.assertNotIn("data/inks", stock_block["run"])
+
+        stock_ping = named("Ping stock restocks")
+        self.assertEqual(stock_ping["id"], "stockping")
+        self.assertTrue(stock_ping.get("continue-on-error"))
+        self.assertIn("steps.stockblock.outputs.blocked != 'true'", stock_ping["if"])
+        self.assertIn("inputs.test_ping != true", stock_ping["if"])
+        self.assertNotIn("massblock", stock_ping["if"])
+        self.assertIn("--only stock", stock_ping["run"])
+        self.assertIn("--mark-pinged /tmp/stock_fresh.json /tmp/pinged_restocks.json", stock_ping["run"])
+        self.assertLess(stock_ping["run"].index("pages deploy"), stock_ping["run"].index("--live-ready stock"))
+        self.assertLess(stock_ping["run"].index("--live-ready stock"), stock_ping["run"].index("curl"))
+        self.assertLess(stock_ping["run"].index("curl"), stock_ping["run"].index("--mark-pinged"))
+        self.assertLess(stock_ping["run"].index('"$count" = "0"'), stock_ping["run"].index("pages deploy"))
+        self.assertIn("CLOUDFLARE_API_TOKEN", stock_ping["env"])
+        self.assertIn('echo "sent=true"', stock_ping["run"])
+
+        ink = named("Run ink checker")
+        self.assertEqual(ink["id"], "ink")
+        self.assertTrue(ink.get("continue-on-error"))
+        self.assertIn("python scripts/ink_tracker.py check", ink["run"])
+
+        ink_ping = named("Ping ink restocks")
+        self.assertEqual(ink_ping["id"], "inkping")
+        self.assertTrue(ink_ping.get("continue-on-error"))
+        self.assertIn("steps.massblock.outputs.blocked != 'true'", ink_ping["if"])
+        self.assertIn("steps.ink.outcome == 'success'", ink_ping["if"])
+        self.assertIn("inputs.test_ping != true", ink_ping["if"])
+        self.assertIn("--only ink", ink_ping["run"])
+        self.assertIn("--mark-pinged /tmp/ink_fresh.json /tmp/pinged_restocks.json", ink_ping["run"])
+        self.assertLess(ink_ping["run"].index("pages deploy"), ink_ping["run"].index("--live-ready ink"))
+        self.assertLess(ink_ping["run"].index("--live-ready ink"), ink_ping["run"].index("curl"))
+        self.assertLess(ink_ping["run"].index("curl"), ink_ping["run"].index("--mark-pinged"))
+
+        collect = named("Collect new in-stock changes")
+        self.assertIn("--exclude /tmp/pinged_restocks.json", collect["run"])
+
+        keep = named("Commit alerted stock when ink checks are held")
+        self.assertEqual(keep["id"], "stockkeep")
+        self.assertIn("steps.massblock.outputs.blocked == 'true'", keep["if"])
+        self.assertIn("steps.stockblock.outputs.blocked != 'true'", keep["if"])
+        self.assertIn("steps.stockping.outputs.sent == 'true'", keep["if"])
+        self.assertIn("git checkout HEAD -- data/inks", keep["run"])
+        self.assertNotIn("build_site.py", keep["run"])
+        self.assertNotIn("git add data/inks", keep["run"])
+        self.assertNotIn("git add data/ site/", keep["run"])
+        self.assertIn("git add data/stock.json data/changes.json", keep["run"])
 
     def test_deploy_leaves_the_live_site_when_no_artifact_was_uploaded(self):
         text = (ROOT / ".github/workflows/cloudflare-pages.yml").read_text()

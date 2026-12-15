@@ -13,6 +13,10 @@ Thresholds (strictly greater than):
 Either one is enough. One shop, even the largest, stays under both. Exit 0 either way.
 When the threshold trips, print a GitHub Actions warning and set blocked=true on
 $GITHUB_OUTPUT so the workflow skips the rebuild, commit, and deploy.
+
+--stock-only applies just the stock line. The checker pings stock restocks as soon as
+the stock checker finishes, and that ping has to know whether this run's stock results
+are a mass failure before the ink checker has started.
 """
 import json
 import os
@@ -59,6 +63,16 @@ def decide(stock_unknown, stock_total, ink_unknown, ink_total):
         f"Mass check failure ({'; '.join(why)}). Counts: {counts_line}. "
         "Skipping rebuild, commit, and deploy so the live site keeps the last good data.")
 
+def stock_hold(unknown, total):
+    """The stock line on its own. True when more than half of the stock listings are unknown."""
+    if not over_half(unknown, total):
+        return False, (f"Stock check: {unknown}/{total} listings unknown. "
+                       "Under the 50% line; stock restocks can be alerted.")
+    return True, (
+        f"Mass check failure (stock {unknown}/{total} unknown exceeds 50%). "
+        "Not pinging stock restocks. The full guard still decides the publish.")
+
+
 def emit(blocked, message):
     if blocked:
         print(f"::warning::{message}")
@@ -70,9 +84,15 @@ def emit(blocked, message):
             fh.write(f"blocked={'true' if blocked else 'false'}\n")
 
 def main(argv):
-    stock_path = argv[1] if len(argv) > 1 else str(STOCK)
-    ink_path = argv[2] if len(argv) > 2 else str(INK)
-    blocked, message = decide(*counts(stock_path), *counts(ink_path))
+    args = list(argv[1:])
+    stock_only = "--stock-only" in args
+    args = [a for a in args if a != "--stock-only"]
+    stock_path = args[0] if len(args) > 0 else str(STOCK)
+    if stock_only:
+        blocked, message = stock_hold(*counts(stock_path))
+    else:
+        ink_path = args[1] if len(args) > 1 else str(INK)
+        blocked, message = decide(*counts(stock_path), *counts(ink_path))
     emit(blocked, message)
     return 0
 
