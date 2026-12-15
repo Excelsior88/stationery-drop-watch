@@ -8909,5 +8909,14 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-15T21:18:39+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "Weeks · Paper Series: Frosty Jade",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-paper-series-frosty-jade",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
