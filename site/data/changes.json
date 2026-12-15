@@ -8391,5 +8391,24 @@
   "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-colours-pink-sapphire-4580812709712",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-15T11:32:29+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · V&A: Leicester (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_valeicester/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-15T11:40:59+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Pitch Black memo book · Ruled",
+  "url": "https://hunterpaperco.com/products/field-notes-pitch-black-pocket-notebooks-3-pack?variant=56620818923906",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
