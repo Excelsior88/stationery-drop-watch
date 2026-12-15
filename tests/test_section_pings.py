@@ -29,6 +29,80 @@ def ink(at="2026-12-15T20:58:00+00:00", url="https://shop.example/ink", **extra)
     return row
 
 
+def recorded_row(change):
+    return dict(url=change["url"], store_id=change["store_id"], label=change["label"],
+                status="in_stock", status_since=change["at"])
+
+
+class LiveSiteTests(unittest.TestCase):
+    def test_a_restock_is_ready_only_when_the_change_and_the_row_agree(self):
+        change = stock()
+        row = recorded_row(change)
+        self.assertEqual(nis.missing_on_live([change], [change], [row]), [])
+        self.assertEqual(nis.missing_on_live([change], [change], [dict(row, status="sold_out")]), [change["url"]])
+        self.assertEqual(nis.missing_on_live([change], [change], [dict(row, status_since="2026-12-15T20:00:00+00:00")]), [change["url"]])
+        self.assertEqual(nis.missing_on_live([change], [], [row]), [change["url"]])
+
+    def test_every_restock_in_the_ping_has_to_be_on_the_live_files(self):
+        first = stock()
+        second = stock(at="2026-12-15T20:47:41+00:00", url="https://shop.example/cousin", label="Cousin")
+        missing = nis.missing_on_live([first, second], [first, second], [recorded_row(first)])
+        self.assertEqual(missing, [second["url"]])
+
+    def test_ink_webhook_fields_do_not_have_to_be_on_the_live_change(self):
+        change = ink()
+        live = dict(change)
+        live.pop("section", None)
+        tagged = dict(change, tracker="inks", section="inks")
+        self.assertEqual(nis.missing_on_live([tagged], [live], [recorded_row(change)]), [])
+
+    def test_wait_retries_until_the_live_row_is_the_one_the_checker_wrote(self):
+        change = stock()
+        row = recorded_row(change)
+        state = {"n": 0}
+
+        def fetch(url):
+            state["n"] += 1
+            ready = state["n"] > 2
+            if url.endswith("/data/changes.json"):
+                return [change] if ready else []
+            if url.endswith("/data/stock.json"):
+                return {"products": [row] if ready else []}
+            raise AssertionError(url)
+
+        slept = []
+        missing = nis.wait_until_live("stock", [change], timeout_s=30, interval_s=10, fetch=fetch, sleep=slept.append)
+        self.assertEqual(missing, [])
+        self.assertEqual(slept, [10])
+
+    def test_ink_check_reads_the_ink_files(self):
+        change = ink()
+        seen = []
+
+        def fetch(url):
+            seen.append(url)
+            if url.endswith("/data/inks/changes.json"):
+                return [change]
+            if url.endswith("/data/inks/stock.json"):
+                return {"products": [recorded_row(change)]}
+            raise AssertionError(url)
+
+        self.assertEqual(nis.wait_until_live("ink", [change], timeout_s=0, fetch=fetch, sleep=lambda _s: None), [])
+        self.assertEqual(seen, [
+            "https://stationerydropwatch.com/data/inks/changes.json",
+            "https://stationerydropwatch.com/data/inks/stock.json",
+        ])
+
+    def test_a_fetch_error_is_not_ready_and_does_not_raise(self):
+        def fetch(_url):
+            raise OSError("timed out")
+
+        slept = []
+        missing = nis.wait_until_live("stock", [stock()], timeout_s=0, fetch=fetch, sleep=slept.append)
+        self.assertEqual(missing, ["https://shop.example/weeks"])
+        self.assertEqual(slept, [])
+
+
 class SameRunDedupeTests(unittest.TestCase):
     def test_two_restocks_a_second_apart_both_alert(self):
         first = stock()

@@ -43,7 +43,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     # The DMCA agent's name, phone and email are kept out of the public repo. build_site.py reads them from these
     # secrets for the /terms/ page, and refuses to build in Actions without them.
     env:
@@ -76,15 +76,21 @@ jobs:
 
       # Hobonichi, dot grid, everyday notebooks and Field Notes are not separate phases: one shop
       # often carries several of them, and checker.py runs every shop in parallel, then writes
-      # data/changes.json once. The stock checker is the section that finishes here. Ping its
-      # verified restocks now, before the ink checker and the site build. The stock half of the
-      # mass-block rule (more than half the listings unknown) holds this ping. A push does not
-      # check and does not ping. A manual test ping is a single webhook at the end of the run.
+      # data/changes.json once. The stock checker is the section that finishes here. Publish that
+      # check to the live site, then ping. The alert routine reads the live data files and will
+      # drop a restock that is not there yet. The stock half of the mass-block rule holds this
+      # publish and ping. A push does not check and does not ping. A manual test ping is a single
+      # webhook at the end of the run.
       - name: Stock mass-block check
         id: stockblock
         if: success() && github.event_name != 'push'
         run: python scripts/mass_block_guard.py --stock-only
 
+      # Deploy this check first. The webhook is only sent after the live data files show each
+      # restock (change row, and the stock row in_stock with status_since equal to that time).
+      # A failed deploy or a live file that does not show them yet does not mark them sent, so
+      # the end-of-run catch-up can still send them. continue-on-error: a publish problem must
+      # not stop the ink checker or the final stock deploy.
       - name: Ping stock restocks
         id: stockping
         if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.stockblock.outputs.blocked != 'true'
@@ -92,6 +98,11 @@ jobs:
         env:
           DROP_WEBHOOK_URL: ${{ secrets.DROP_WEBHOOK_URL }}
           DROP_WEBHOOK_KEY: ${{ secrets.DROP_WEBHOOK_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PROJECT: stationery-drop-watch
+          WRANGLER_VERSION: "4.169.0"
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           count=$(python scripts/new_in_stock.py --only stock /tmp/stock_fresh.json)
           echo "stock restocks: $count"
@@ -102,13 +113,63 @@ jobs:
             echo "::notice::Drop webhook secrets not set; skipping ping."
             exit 0
           fi
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::Cloudflare secrets not set. Not pinging stock restocks before they are on the live site."
+            exit 0
+          fi
+          set +e
+          python scripts/dmca_publish_guard.py
+          code=$?
+          set -e
+          if [ "$code" -eq 2 ]; then
+            echo "DMCA secrets missing. Not publishing and not pinging."
+            exit 0
+          fi
+          if [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
+          python scripts/build_site.py
+          stage=$(mktemp -d)
+          mkdir -p "$stage/out"
+          cp -a site/. "$stage/out/"
+          cp cloudflare/_redirects cloudflare/_headers "$stage/out/"
+          mkdir -p "$stage/out/.well-known"
+          cp cloudflare/security.txt "$stage/out/.well-known/security.txt"
+          if [ -d "$stage/out/functions" ]; then
+            mv "$stage/out/functions" "$stage/functions"
+          fi
+          sha=$(git rev-parse HEAD)
+          set +e
+          (
+            cd "$stage"
+            npx --yes wrangler@"$WRANGLER_VERSION" pages deploy out \
+              --project-name="$CF_PROJECT" --branch=main \
+              --commit-hash="$sha" --commit-dirty=true
+          )
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ]; then
+            echo "::warning::Stock site deploy failed. Not pinging; the catch-up ping can send them."
+            exit 0
+          fi
+          if ! python scripts/new_in_stock.py --live-ready stock /tmp/stock_fresh.json; then
+            echo "::warning::Live stock data does not show these restocks yet. Not pinging."
+            exit 0
+          fi
           python scripts/new_in_stock.py --webhook /tmp/stock_fresh.json /tmp/stock_ping.json
-          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 -X POST "$DROP_WEBHOOK_URL" \
+          set +e
+          http=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 -X POST "$DROP_WEBHOOK_URL" \
             -H "Content-Type: application/json" \
             -H "Authorization: Bearer $DROP_WEBHOOK_KEY" \
             -H "X-Automation-Key: $DROP_WEBHOOK_KEY" \
             --data @/tmp/stock_ping.json)
-          echo "Webhook responded HTTP $code"
+          curl_status=$?
+          set -e
+          if [ "$curl_status" -ne 0 ]; then
+            echo "::warning::Stock webhook request failed. Not marking it sent."
+            exit 0
+          fi
+          echo "Webhook responded HTTP $http"
           python scripts/new_in_stock.py --mark-pinged /tmp/stock_fresh.json /tmp/pinged_restocks.json
           echo "sent=true" >> "$GITHUB_OUTPUT"
 
@@ -124,12 +185,12 @@ jobs:
 
       # A runner-wide HTTP 403 (Dec 11, 2026: 1,343/1,478 stock and 353/353 ink "Couldn't check")
       # is not a stock update. Over half of stock listings unknown, or over 80% of ink listings
-      # unknown, prints ::warning:: and sets blocked=true. The ink ping, the build, the deploy
-      # and the catch-up ping stay skipped, and this job still exits 0, so the live site stays
-      # the last good deploy. One shop failing stays under both lines (scripts/mass_block_guard.py).
-      # Stock restocks may already have been pinged, and only when the stock line itself was
-      # clear. Those stock files are then committed so the next run does not email them again.
-      # The ink files are not committed.
+      # unknown, prints ::warning:: and sets blocked=true. The ink publish and ping, the final
+      # build, the artifact upload and the catch-up ping stay skipped, and this job still exits 0.
+      # One shop failing stays under both lines (scripts/mass_block_guard.py). A stock publish
+      # that already went out (the stock line was clear) stays what is live, because this run
+      # uploads no artifact for the follow-up deploy to replace it. Those stock files are then
+      # committed so the next run does not email them again. The ink files are not committed.
       # A push has no live check. Set blocked=false here, without running the guard, so a
       # skipped step cannot leave the output empty and a committed file cannot hold a code deploy.
       - name: Skip publish when most checks failed
@@ -144,8 +205,9 @@ jobs:
           fi
           python scripts/mass_block_guard.py
 
-      # Ink restocks, after the full mass-block guard has passed. A failed ink checker does not
-      # ping. Stock changes already pinged are a different file and are not in this list.
+      # Same as the stock ping: the ink check has to be on the live site before the webhook.
+      # A failed ink checker does not reach this step. Stock changes already pinged are not in
+      # this list. A failed publish does not mark the ink restocks sent.
       - name: Ping ink restocks
         id: inkping
         if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.massblock.outputs.blocked != 'true' && steps.ink.outcome == 'success'
@@ -153,6 +215,11 @@ jobs:
         env:
           DROP_WEBHOOK_URL: ${{ secrets.DROP_WEBHOOK_URL }}
           DROP_WEBHOOK_KEY: ${{ secrets.DROP_WEBHOOK_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PROJECT: stationery-drop-watch
+          WRANGLER_VERSION: "4.169.0"
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           count=$(python scripts/new_in_stock.py --only ink /tmp/ink_fresh.json)
           echo "ink restocks: $count"
@@ -163,13 +230,63 @@ jobs:
             echo "::notice::Drop webhook secrets not set; skipping ping."
             exit 0
           fi
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::Cloudflare secrets not set. Not pinging ink restocks before they are on the live site."
+            exit 0
+          fi
+          set +e
+          python scripts/dmca_publish_guard.py
+          code=$?
+          set -e
+          if [ "$code" -eq 2 ]; then
+            echo "DMCA secrets missing. Not publishing and not pinging."
+            exit 0
+          fi
+          if [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
+          python scripts/build_site.py
+          stage=$(mktemp -d)
+          mkdir -p "$stage/out"
+          cp -a site/. "$stage/out/"
+          cp cloudflare/_redirects cloudflare/_headers "$stage/out/"
+          mkdir -p "$stage/out/.well-known"
+          cp cloudflare/security.txt "$stage/out/.well-known/security.txt"
+          if [ -d "$stage/out/functions" ]; then
+            mv "$stage/out/functions" "$stage/functions"
+          fi
+          sha=$(git rev-parse HEAD)
+          set +e
+          (
+            cd "$stage"
+            npx --yes wrangler@"$WRANGLER_VERSION" pages deploy out \
+              --project-name="$CF_PROJECT" --branch=main \
+              --commit-hash="$sha" --commit-dirty=true
+          )
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ]; then
+            echo "::warning::Ink site deploy failed. Not pinging; the catch-up ping can send them."
+            exit 0
+          fi
+          if ! python scripts/new_in_stock.py --live-ready ink /tmp/ink_fresh.json; then
+            echo "::warning::Live ink data does not show these restocks yet. Not pinging."
+            exit 0
+          fi
           python scripts/new_in_stock.py --webhook /tmp/ink_fresh.json /tmp/ink_ping.json
-          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 -X POST "$DROP_WEBHOOK_URL" \
+          set +e
+          http=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 -X POST "$DROP_WEBHOOK_URL" \
             -H "Content-Type: application/json" \
             -H "Authorization: Bearer $DROP_WEBHOOK_KEY" \
             -H "X-Automation-Key: $DROP_WEBHOOK_KEY" \
             --data @/tmp/ink_ping.json)
-          echo "Webhook responded HTTP $code"
+          curl_status=$?
+          set -e
+          if [ "$curl_status" -ne 0 ]; then
+            echo "::warning::Ink webhook request failed. Not marking it sent."
+            exit 0
+          fi
+          echo "Webhook responded HTTP $http"
           python scripts/new_in_stock.py --mark-pinged /tmp/ink_fresh.json /tmp/pinged_restocks.json
           echo "sent=true" >> "$GITHUB_OUTPUT"
 
@@ -319,8 +436,10 @@ jobs:
             echo "No status changes; not committing."
           fi
 
-      # Catch-up ping: a restock the section pings did not already send (their curl failed),
-      # or a manual test, which skips the section pings and sends this one webhook.
+      # Catch-up for a restock whose section publish or webhook did not succeed, and for a
+      # manual test, which skips the section pings and sends this one webhook. Those events
+      # were not marked sent. This ping is still before "Deploy to Cloudflare Pages", which
+      # starts when this workflow finishes; the alert routine's retries cover that gap.
       # Never on a push: a skipped "Collect" step leaves count empty, and empty is not 0.
       # Never when the mass-block guard held the run. URL and key live in repo secrets.
       # A failed ping never fails the run.

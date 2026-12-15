@@ -266,7 +266,11 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertNotIn("massblock", stock_ping["if"])
         self.assertIn("--only stock", stock_ping["run"])
         self.assertIn("--mark-pinged /tmp/stock_fresh.json /tmp/pinged_restocks.json", stock_ping["run"])
+        self.assertLess(stock_ping["run"].index("pages deploy"), stock_ping["run"].index("--live-ready stock"))
+        self.assertLess(stock_ping["run"].index("--live-ready stock"), stock_ping["run"].index("curl"))
         self.assertLess(stock_ping["run"].index("curl"), stock_ping["run"].index("--mark-pinged"))
+        self.assertLess(stock_ping["run"].index('"$count" = "0"'), stock_ping["run"].index("pages deploy"))
+        self.assertIn("CLOUDFLARE_API_TOKEN", stock_ping["env"])
         self.assertIn('echo "sent=true"', stock_ping["run"])
 
         ink = named("Run ink checker")
@@ -282,6 +286,8 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertIn("inputs.test_ping != true", ink_ping["if"])
         self.assertIn("--only ink", ink_ping["run"])
         self.assertIn("--mark-pinged /tmp/ink_fresh.json /tmp/pinged_restocks.json", ink_ping["run"])
+        self.assertLess(ink_ping["run"].index("pages deploy"), ink_ping["run"].index("--live-ready ink"))
+        self.assertLess(ink_ping["run"].index("--live-ready ink"), ink_ping["run"].index("curl"))
         self.assertLess(ink_ping["run"].index("curl"), ink_ping["run"].index("--mark-pinged"))
 
         collect = named("Collect new in-stock changes")

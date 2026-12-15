@@ -7,14 +7,19 @@ The webhook body is that list plus the run clock.
 
 --only stock|ink limits the list to that checker. --exclude FILE drops changes already pinged
 this run (same at/store/label/to key). --mark-pinged FRESH PINGED records them after a ping
-succeeds. The checker workflow pings stock when the stock checker finishes and inks when the
-ink checker finishes. The end-of-run ping passes --exclude so it does not send those again.
+succeeds. --live-ready stock|ink FRESH exits 0 only when the live site already shows each
+change: the change is in the live changes file, and the stock row is in_stock with
+status_since equal to the change time. The checker workflow deploys that section, waits
+for this check, and only then pings. The end-of-run ping passes --exclude so it does not
+send a change that this check already released.
 """
 import datetime
 import json
 import os
 import subprocess
 import sys
+import time
+import urllib.request
 
 
 def key(change):
@@ -87,6 +92,95 @@ def without_pinged(changes, pinged):
     return [change for change in changes if key(change) not in seen]
 
 
+# The drop-alert ingest reads these live files and ignores a webhook item that is not in them yet.
+LIVE_ORIGIN = "https://stationerydropwatch.com"
+LIVE_FILES = {
+    "stock": ("/data/changes.json", "/data/stock.json"),
+    "ink": ("/data/inks/changes.json", "/data/inks/stock.json"),
+}
+
+
+def _same_change(row, change):
+    return all(row.get(k) == change.get(k) for k in ("at", "store_id", "label", "url", "to"))
+
+
+def _recorded_row(row, change):
+    """The checker wrote this row: in stock, and status_since is the change time."""
+    return (row.get("store_id") == change.get("store_id") and row.get("url") == change.get("url")
+            and row.get("label") == change.get("label") and row.get("status") == "in_stock"
+            and row.get("status_since") == change.get("at"))
+
+
+def missing_on_live(changes, change_rows, stock_rows):
+    """URLs whose change is not in the live changes file, or whose stock row is not the checker's record.
+
+    An empty list means every change is recorded. Both files have to agree; one is not enough.
+    """
+    change_rows = change_rows if isinstance(change_rows, list) else []
+    stock_rows = stock_rows if isinstance(stock_rows, list) else []
+    missing = []
+    for change in changes:
+        on_file = any(_same_change(row, change) for row in change_rows if isinstance(row, dict))
+        on_row = any(_recorded_row(row, change) for row in stock_rows if isinstance(row, dict))
+        if not (on_file and on_row):
+            missing.append(change.get("url") or change.get("label") or "?")
+    return missing
+
+
+def fetch_json(url, opener=None):
+    req = urllib.request.Request(url, headers={
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache",
+        "User-Agent": "stationery-drop-watch-live-check",
+    })
+    open_ = opener or urllib.request.urlopen
+    with open_(req, timeout=20) as resp:
+        return json.load(resp)
+
+
+def live_documents(kind, fetch=None, origin=LIVE_ORIGIN):
+    """(change rows, stock rows) from the live site. kind is stock or ink."""
+    if kind not in LIVE_FILES:
+        raise SystemExit("--live-ready kind must be stock or ink")
+    fetch = fetch or fetch_json
+    changes_path, stock_path = LIVE_FILES[kind]
+    change_doc = fetch(origin + changes_path)
+    stock_doc = fetch(origin + stock_path)
+    change_rows = change_doc if isinstance(change_doc, list) else []
+    stock_rows = stock_doc.get("products") if isinstance(stock_doc, dict) else []
+    return change_rows, stock_rows
+
+
+def wait_until_live(kind, changes, timeout_s=90, interval_s=10, fetch=None, sleep=None, origin=LIVE_ORIGIN):
+    """Poll the live files until every change is recorded, or the timeout. Returns the URLs still missing."""
+    sleep = time.sleep if sleep is None else sleep
+    started = time.monotonic()
+    while True:
+        try:
+            missing = missing_on_live(changes, *live_documents(kind, fetch=fetch, origin=origin))
+        except Exception as exc:
+            print(f"live check: {type(exc).__name__}: {exc}", file=sys.stderr)
+            missing = [change.get("url") or "?" for change in changes] or ["live check failed"]
+        if not missing:
+            return []
+        if time.monotonic() - started >= timeout_s:
+            return missing
+        sleep(interval_s)
+
+
+def live_ready_file(kind, path, timeout_s=90, interval_s=10):
+    with open(path) as fh:
+        changes = json.load(fh)
+    if not isinstance(changes, list):
+        raise SystemExit(f"{path} is not a list of changes")
+    missing = wait_until_live(kind, changes, timeout_s=timeout_s, interval_s=interval_s)
+    if missing:
+        print("live site is missing: " + ", ".join(missing), file=sys.stderr)
+        return 1
+    print(f"live site has {len(changes)} {kind} restock(s)")
+    return 0
+
+
 def mark_pinged(fresh_path, pinged_path):
     """Append this ping's changes to the run's sent list. A second mark of the same event does not duplicate the row."""
     with open(fresh_path) as fh:
@@ -155,6 +249,10 @@ def main(argv=None):
             if i + 2 >= len(argv):
                 raise SystemExit("--mark-pinged needs the fresh file and the sent file")
             return mark_pinged(argv[i + 1], argv[i + 2])
+        elif argv[i] == "--live-ready":
+            if i + 2 >= len(argv):
+                raise SystemExit("--live-ready needs stock or ink, and the fresh file")
+            return live_ready_file(argv[i + 1], argv[i + 2])
         else:
             args.append(argv[i])
             i += 1
