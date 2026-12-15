@@ -2,8 +2,13 @@
 """Write this run's NEW changes to in_stock (in data/changes.json but not in HEAD's copy).
 
 Every new to=in_stock change is included (limited-edition inks too, from data/inks/changes.json, tagged tracker=inks), except Traveler's Company and MIDORI (removed Nov 19, 2026).
-There is no product, cover, or Weeks filter.
-The webhook body is that list plus the run clock. Run before the data commit.
+There is no product, cover, or Weeks filter, and no cooldown: two restocks are two alerts.
+The webhook body is that list plus the run clock.
+
+--only stock|ink limits the list to that checker. --exclude FILE drops changes already pinged
+this run (same at/store/label/to key). --mark-pinged FRESH PINGED records them after a ping
+succeeds. The checker workflow pings stock when the stock checker finishes and inks when the
+ink checker finishes. The end-of-run ping passes --exclude so it does not send those again.
 """
 import datetime
 import json
@@ -76,29 +81,93 @@ def webhook_body(changes, run_at, test=False):
     return body
 
 
+def without_pinged(changes, pinged):
+    """Drop changes already sent this run. The key is the event itself (at, store, label, to), not a time bucket."""
+    seen = {key(change) for change in pinged if isinstance(change, dict)}
+    return [change for change in changes if key(change) not in seen]
+
+
+def mark_pinged(fresh_path, pinged_path):
+    """Append this ping's changes to the run's sent list. A second mark of the same event does not duplicate the row."""
+    with open(fresh_path) as fh:
+        fresh = json.load(fh)
+    try:
+        with open(pinged_path) as fh:
+            old = json.load(fh)
+    except (OSError, ValueError):
+        old = []
+    if not isinstance(old, list):
+        old = []
+    merged = without_pinged(fresh, old)
+    with open(pinged_path, "w") as fh:
+        json.dump(old + merged, fh, indent=1)
+    print(f"marked {len(merged)} already-pinged", file=sys.stderr)
+    return 0
+
+
+def load_changes(path, history_if_uncommitted):
+    """(old, new) for one changes file.
+
+    history_if_uncommitted: a file that is not in HEAD yet is all history (ink, True) or all new (stock, False).
+    """
+    new = json.load(open(path))
+    try:
+        old = json.loads(subprocess.run(["git", "show", "HEAD:" + path], capture_output=True, text=True, check=True).stdout)
+    except subprocess.CalledProcessError:
+        old = new if history_if_uncommitted else []
+    return old, new
+
+
+def fresh_changes(only=None):
+    """New in_stock changes versus HEAD. only='stock' or only='ink' reads just that checker."""
+    if only not in (None, "stock", "ink"):
+        raise SystemExit("--only must be stock or ink")
+    fresh = []
+    if only != "ink":
+        old, new = load_changes("data/changes.json", False)
+        fresh += fresh_in_stock(old, new)
+    if only != "stock":
+        ink_path = "data/inks/changes.json"
+        if os.path.exists(ink_path):
+            ink_old, ink_new = load_changes(ink_path, True)
+            fresh += fresh_ink_in_stock(ink_old, ink_new)
+    return fresh
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    if argv and argv[0] == "--webhook":
-        changes = json.load(open(argv[1]))
+    only = None
+    exclude = None
+    args = []
+    i = 0
+    while i < len(argv):
+        if argv[i] == "--only":
+            if i + 1 >= len(argv):
+                raise SystemExit("--only needs stock or ink")
+            only = argv[i + 1]
+            i += 2
+        elif argv[i] == "--exclude":
+            if i + 1 >= len(argv):
+                raise SystemExit("--exclude needs a file")
+            exclude = argv[i + 1]
+            i += 2
+        elif argv[i] == "--mark-pinged":
+            if i + 2 >= len(argv):
+                raise SystemExit("--mark-pinged needs the fresh file and the sent file")
+            return mark_pinged(argv[i + 1], argv[i + 2])
+        else:
+            args.append(argv[i])
+            i += 1
+    if args and args[0] == "--webhook":
+        changes = json.load(open(args[1]))
         run_at = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
         body = webhook_body(changes, run_at, test=os.environ.get("TEST_PING") == "true")
-        json.dump(body, open(argv[2], "w"))
+        json.dump(body, open(args[2], "w"))
         return 0
-    new = json.load(open("data/changes.json"))
-    try:
-        old = json.loads(subprocess.run(["git", "show", "HEAD:data/changes.json"], capture_output=True, text=True, check=True).stdout)
-    except subprocess.CalledProcessError:
-        old = []
-    fresh = fresh_in_stock(old, new)
-    ink_path = "data/inks/changes.json"
-    if os.path.exists(ink_path):
-        ink_new = json.load(open(ink_path))
-        try:
-            ink_old = json.loads(subprocess.run(["git", "show", "HEAD:" + ink_path], capture_output=True, text=True, check=True).stdout)
-        except subprocess.CalledProcessError:
-            ink_old = ink_new  # file not in HEAD yet: everything in it is history, nothing is new
-        fresh += fresh_ink_in_stock(ink_old, ink_new)
-    json.dump(fresh, open(argv[0], "w"), indent=1)
+    fresh = fresh_changes(only)
+    if exclude and os.path.exists(exclude):
+        fresh = without_pinged(fresh, json.load(open(exclude)))
+    json.dump(fresh, open(args[0], "w"), indent=1)
     print(len(fresh))
     return 0
 
