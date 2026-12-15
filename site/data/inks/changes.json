@@ -867,5 +867,16 @@
   "from": "sold_out",
   "to": "in_stock",
   "ink_id": "diamine-160th-anniversary"
+ },
+ {
+  "at": "2026-12-15T14:59:06+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Vert Atlantide",
+  "url": "https://www.gouletpens.com/products/jacques-herbin-350-vert-atlantide-15ml-bottled-ink",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "herbin-1670-anniversary-15ml"
  }
 ]
