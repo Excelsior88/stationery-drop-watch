@@ -8918,5 +8918,32 @@
   "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-paper-series-frosty-jade",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-15T22:17:42+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Poppy Red (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-15T22:19:43+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-a6-original-planner-cover-yoshie-watanabe-petit-bloom",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-15T22:21:55+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "A6 cover · Akiko Miyakoshi: An Airport at Night",
+  "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-planner-cover-only-akiko-miyakoshi-an-airport-at-night",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
