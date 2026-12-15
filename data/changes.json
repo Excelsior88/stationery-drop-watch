@@ -8166,5 +8166,122 @@
   "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-paper-series-black-argyle",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-15T08:22:42+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Cousin A5 book (English)",
+  "url": "https://hunterpaperco.com/products/hobonichi-techo-2027-english-cousin-book-january-start-a5",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-15T08:22:45+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Planner A6 book (English)",
+  "url": "https://hunterpaperco.com/products/hobonichi-techo-2027-a6-english-planner-book-january-start",
+  "from": "sold_out",
+  "to": "preorder"
+ },
+ {
+  "at": "2026-12-15T08:23:08+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · V&A: Leicester",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-v-a-series-leicester-january-start",
+  "from": "sold_out",
+  "to": "preorder"
+ },
+ {
+  "at": "2026-12-15T08:23:11+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · Shirt Fabric: Graph Plaid",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-shirt-fabric-graph-plaid-january-start",
+  "from": "sold_out",
+  "to": "preorder"
+ },
+ {
+  "at": "2026-12-15T08:23:13+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · Paper Series: Frosty Jade",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-paper-series-frosty-jade-january-start",
+  "from": "sold_out",
+  "to": "preorder"
+ },
+ {
+  "at": "2026-12-15T08:23:21+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-hiroko-kubota-meteor-shower-in-the-light-blue-forest-january-start",
+  "from": "sold_out",
+  "to": "preorder"
+ },
+ {
+  "at": "2026-12-15T08:23:37+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks Mega · Colors: Midnight Blue",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-colours-midnight-blue-january-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-15T08:23:50+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks Mega · Colors: Sea Glass",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-colours-sea-glass-january-start",
+  "from": "sold_out",
+  "to": "preorder"
+ },
+ {
+  "at": "2026-12-15T08:23:57+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks Mega · Colors: Pink Sapphire",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-colours-pink-sapphire-january-start",
+  "from": "sold_out",
+  "to": "preorder"
+ },
+ {
+  "at": "2026-12-15T08:25:20+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "HON A6 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room",
+  "url": "https://hunterpaperco.com/products/hobonichi-techo-a6-hon-2027-yumi-kitagishi-white-cat-and-rabbits-tea-room-january-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-15T08:25:41+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks Mega · Sneaker: Lime Green",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-sneaker-lime-green-january-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-15T08:25:51+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "HON A6 · V&A Series: Vine",
+  "url": "https://hunterpaperco.com/products/hobonichi-techo-a6-hon-2027-v-a-series-vine-january-start",
+  "from": "sold_out",
+  "to": "preorder"
+ },
+ {
+  "at": "2026-12-15T08:25:54+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · Yoshie Watanabe: Petit Bloom",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-yoshie-watanabe-petit-bloom-january-start",
+  "from": "sold_out",
+  "to": "preorder"
  }
 ]
