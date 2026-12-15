@@ -140,6 +140,37 @@ class SeoHeadTests(unittest.TestCase):
         ico = ROOT / "site" / "favicon.ico"
         self.assertTrue(ico.is_file())
         self.assertLess(ico.stat().st_size, 20_000)
+        # Bing ignores the SVG and the 16/32 icons, so every real page also
+        # declares a larger PNG of the same clipboard mark (owner, Dec 15 2026).
+        from PIL import Image
+        brand = ROOT / "site" / "assets" / "brand"
+        with Image.open(brand / "favicon-96.png") as im:
+            self.assertEqual(im.size, (96, 96))
+            self.assertEqual(im.mode, "RGBA")
+        with Image.open(brand / "favicon-192.png") as im:
+            self.assertEqual(im.size, (192, 192))
+            self.assertEqual(im.mode, "RGBA")
+        src = (ROOT / "scripts" / "build_site.py").read_text()
+        self.assertIn('<link rel="icon" href="assets/brand/favicon-96.png" type="image/png" sizes="96x96">', src)
+        self.assertIn('<link rel="icon" href="assets/brand/favicon-192.png" type="image/png" sizes="192x192">', src)
+        self.assertIn('<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">', src)
+        tag192 = '<link rel="icon" href="/assets/brand/favicon-192.png" type="image/png" sizes="192x192">'
+        tag96 = '<link rel="icon" href="/assets/brand/favicon-96.png" type="image/png" sizes="96x96">'
+        old32 = '<link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">'
+        for path, doc in self.docs:
+            self.assertIn(tag192, doc, path)
+            self.assertIn(tag96, doc, path)
+            self.assertIn('<link rel="icon" href="/favicon.ico"', doc, path)
+        published = 0
+        for path in (ROOT / "site").rglob("*.html"):
+            text = path.read_text()
+            if old32 not in text:
+                continue
+            published += 1
+            self.assertIn(tag192, text, str(path))
+            self.assertIn(tag96, text, str(path))
+            self.assertIn('<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">', text, str(path))
+        self.assertGreater(published, 20)
 
     def test_shop_sheet_keeps_its_pixels_and_is_smaller(self):
         from PIL import Image
