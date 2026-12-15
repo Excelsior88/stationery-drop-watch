@@ -8157,5 +8157,14 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-15T07:20:55+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "Weeks · Paper Series: Black Argyle",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-paper-series-black-argyle",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
