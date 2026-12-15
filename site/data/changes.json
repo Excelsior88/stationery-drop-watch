@@ -8945,5 +8945,23 @@
   "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-planner-cover-only-akiko-miyakoshi-an-airport-at-night",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-15T22:47:56+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-15T22:54:27+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "A6 cover · Moomin: My Yard (Pale Mint)",
+  "url": "https://takenotestore.ca/products/hobonichi-cover-a6-moomin-my-yard-pale-mint",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
