@@ -3981,7 +3981,7 @@ XMAS_SLUG = "last-day-to-order-for-christmas-delivery-2026"
 FN_GUIDE_SLUG = "field-notes-quarterly-editions"
 FN_GUIDE_PUBLISHED = "2026-12-13"  # planned live date; move it if the PR merges later
 XMAS_PUBLISHED = "2026-12-01"  # planned live date; move it if the PR merges later
-XMAS_CHECKED = "2026-12-14T07:14:00-05:00"  # Dec 14 7:14 AM ET morning refresh: every shop and carrier page was reopened around this instant; go-live recheck was Dec 1, 8:10 AM ET
+XMAS_CHECKED = "2026-12-15T07:16:00-05:00"  # Dec 15 7:16 AM ET morning refresh: every shop and carrier page was reopened around this instant; go-live recheck was Dec 1, 8:10 AM ET
 GUIDES = HOBO_GUIDES + [(DG_GUIDE_SLUG + "/", "Best dot grid journals compared"),
                         ("holiday-stationery-gift-guide-2026/", "Holiday gift guide 2026"),
                         (XMAS_SLUG + "/", "Christmas delivery order dates (2026)"),
@@ -3997,7 +3997,7 @@ GUIDE_BLURBS = {WTB_SLUG + "/": "Which shops have each 2027 Original A6, Cousin 
                 "hobonichi-2027/": "When the 2027 planners launched, the October wave, and when restocks usually land, with sources.",
                 DG_GUIDE_SLUG + "/": "Archer and Olive vs Leuchtturm1917 vs Scribbles That Matter vs Notebook Therapy: paper gsm, pages, size and features from each maker's own page, with live stock where we check it.",
                 "holiday-stationery-gift-guide-2026/": "Hobonichi, Leuchtturm1917, Archer and Olive and other dot grid gifts, each with live stock from our last check, plus planners and printables we make.",
-                XMAS_SLUG + "/": "Last-order dates from twelve shops that have published a 2026 Christmas cutoff, the rest marked not posted yet, plus USPS, UPS and FedEx ship-by dates.",
+                XMAS_SLUG + "/": "Last-order dates from thirteen shops that have published a 2026 Christmas cutoff, the rest marked not posted yet, plus USPS, UPS and FedEx ship-by dates.",
                 INKVENT_SLUG + "/": "Which shops have Diamine's 2026 Inkvent calendar and last year's Teal Edition 50 ml bottles right now, with what's inside and pen-care notes.",
                 FN_GUIDE_SLUG + "/": "What a Field Notes Quarterly Edition is, the current Daybook, recent editions and which are still in shops, how the subscription works, and where to buy, with live stock."}  # last copy change on the guide pages (sitemap lastmod floor)
 H_SRC = {  # official Hobonichi pages used for product facts
@@ -5546,7 +5546,7 @@ def build_field_notes_guide():
 
 # Shops that published a 2026 Christmas last-order date, in the table order on the guide.
 # Quotes and URLs were read from each shop's own page at XMAS_CHECKED. Do not infer a missing date.
-XMAS_POSTED_IDS = ("goulet", "yoseka", "laywines", "mlovewell", "lovenotebooks", "baum", "blesket", "kinousa", "minimaru", "papermouse", "milligram", "penboutique")
+XMAS_POSTED_IDS = ("laywines", "goulet", "yoseka", "mlovewell", "lovenotebooks", "baum", "blesket", "kinousa", "minimaru", "papermouse", "milligram", "penboutique", "jennibick")
 
 
 def tracked_shop_names():
@@ -5585,33 +5585,33 @@ def build_christmas_cutoffs():
         return f'<a href="#src-xmas-{n}">{E(label)}</a>'
 
     rows = [
+        ("laywines",
+         "The Standard cutoff to Canada territories, Monday, November 30, 2026, has passed, and so has the Monday, December 14, 2026 cutoff "
+         "with Standard to the rest of Canada and with Standard International outside Canada. "
+         "Order by Thursday, December 17, 2026 with Standard to Toronto, the GTA, Montreal, Calgary and Vancouver.<br>"
+         "Order by Saturday, December 19, 2026 with Expedited, and Tuesday, December 22, 2026 with Express, to Canada excluding territories. "
+         "GTA same-day: order by 11:00 a.m. (ET) on Thursday, December 24, 2026.<br>"
+         '<span class="muted small">Dates are guidelines only, for delivery by Friday, December 25, 2026. A US-destination table is not posted.</span>',
+         src(1, "[1]")),
         ("goulet",
          "<strong>United States.</strong> Order by Tuesday, December 15 with Standard; by Monday, December 21 with FedEx 2Day; "
          "by Tuesday, December 22 with FedEx Overnight.<br>"
          "<strong>International.</strong> Order ASAP with Standard International. "
          "The FedEx Priority cutoff, Friday, December 11, has passed, and so has the FedEx Economy cutoff, Monday, December 7.<br>"
          '<span class="muted small">FedEx processing: orders in by 11 AM ET ship the same business day.</span>',
-         src(1, "[1]")),
+         src(2, "[2]")),
         ("yoseka",
          "Order by Wednesday, December 16, so the shop can ship in time for the holidays. "
          "Shipping method is not stated. An international cutoff is not posted. "
          "Online shipping pauses from December 25 to January 1 and resumes on January 2.",
-         src(2, "[2]")),
-        ("laywines",
-         "The Standard cutoff to Canada territories, Monday, November 30, 2026, has passed. "
-         "Order by Monday, December 14, 2026 with Standard to the rest of Canada, "
-         "and with Standard International outside Canada; Thursday, December 17, 2026 with Standard to Toronto, the GTA, Montreal, Calgary and Vancouver.<br>"
-         "Order by Saturday, December 19, 2026 with Expedited, and Tuesday, December 22, 2026 with Express, to Canada excluding territories. "
-         "GTA same-day: order by 11:00 a.m. (ET) on Thursday, December 24, 2026.<br>"
-         '<span class="muted small">Dates are guidelines only, for delivery by Friday, December 25, 2026. A US-destination table is not posted.</span>',
          src(3, "[3]")),
         ("mlovewell",
-         "Order by Monday, December 14 to get it by Friday, December 25. "
+         "The order-by date, Monday, December 14, has passed. That date was to get it by Friday, December 25. "
          "Shipping method is not stated. An international cutoff is not posted (the shop ships to Canada, Australia and the UK). "
          "Delivery times are not guaranteed, and there may be shipping delays through January 2027.",
          src(4, "[4]")),
         ("lovenotebooks",
-         "Order by Monday, December 14 with standard shipping; Wednesday, December 16 with priority shipping; "
+         "The standard shipping cutoff, Monday, December 14, has passed. Order by Wednesday, December 16 with priority shipping; "
          "Friday, December 18 with express shipping, for domestic USA shipments to arrive before Christmas. "
          "An international cutoff is not posted. Engraving adds three weeks. "
          "The calendar does not print the year; its page was last updated October 10, 2026.",
@@ -5633,7 +5633,7 @@ def build_christmas_cutoffs():
          src(8, "[8]")),
         ("minimaru",
          "<strong>Australia.</strong> Order by Tuesday, December 15 with Parcel Post, or Wednesday, December 16 with Express Post, to Victoria; "
-         "Monday, December 14 with Parcel Post, or Wednesday, December 16 with Express Post, to NSW, ACT, Qld, SA and Tas; "
+         "Wednesday, December 16 with Express Post to NSW, ACT, Qld, SA and Tas; the Parcel Post cutoff there, Monday, December 14, has passed; "
          "Tuesday, December 15 with Express Post to Western Australia; the Parcel Post cutoff there, Friday, December 11, has passed; "
          "Tuesday, December 15 with Express Post to the Northern Territory; the Parcel Post cutoff there, Wednesday, December 9, has passed.<br>"
          "<strong>New Zealand.</strong> The Parcel Post cutoff, Wednesday, December 2, has passed. Express Post is not available.<br>"
@@ -5651,7 +5651,7 @@ def build_christmas_cutoffs():
         ("milligram",
          "<strong>Australia.</strong> Order by Tuesday, December 15 with Standard Shipping, or Friday, December 18 with Express Shipping, to VIC, NSW, QLD and SA; "
          "Friday, December 18 with Express Shipping to NT and WA; the Standard Shipping cutoff there, Friday, December 11, has passed.<br>"
-         "<strong>New Zealand and international.</strong> Order by Monday, December 14 with Express Shipping. A Standard Shipping date is not listed.<br>"
+         "<strong>New Zealand and international.</strong> The Express Shipping cutoff, Monday, December 14, has passed. A Standard Shipping date is not listed.<br>"
          '<span class="muted small">Orders must be placed before 11:59 pm on the date listed. Add 4 days for personalisation orders. '
          "The table does not print the year. The shop says it can no longer ship to the United States, as of Aug 26, 2025.</span>",
          src(11, "[11]")),
@@ -5661,6 +5661,13 @@ def build_christmas_cutoffs():
          '<span class="muted small">The announcement does not print the year; the same homepage dates its Twelve Days of Christmas offers '
          "with weekdays (Friday, Dec 18), which match 2026.</span>",
          src(12, "[12]")),
+        ("jennibick",
+         "Order by Thursday, December 17 with Standard Shipping; Monday, December 21 with 2 Day Air; "
+         "Tuesday, December 22 with Next Day Air, to get it by Christmas. "
+         "An international cutoff is not posted.<br>"
+         '<span class="muted small">The announcement bar does not print the year. It was not on the shop when we checked on Dec 14, 2026, '
+         "and the shop's Holiday Shipping Deadlines page had no dates when we read it.</span>",
+         src(13, "[13]")),
     ]
     table = (
         '<div class="table-wrap"><table class="stock">'
@@ -5680,7 +5687,7 @@ def build_christmas_cutoffs():
     )
     faq = [
         ("How current are these dates?",
-         "We opened each shop's page and each carrier's page on Monday, Dec 14, 2026, around 7:14 AM ET. "
+         "We opened each shop's page and each carrier's page on Tuesday, Dec 15, 2026, around 7:16 AM ET. "
          "A shop can change a cutoff after we read it, so confirm on the shop's page before you order."),
         ("Why do so many shops say not posted yet?",
          "We only list a date when the shop itself published a 2026 Christmas or holiday order cutoff. "
@@ -5701,7 +5708,7 @@ def build_christmas_cutoffs():
     ]
     faq_html = "".join(
         f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
-    desc = ("Twelve shops have published 2026 Christmas order dates. "
+    desc = ("Thirteen shops have published 2026 Christmas order dates. "
             "The rest of our tracked shops have not posted yet. Plus USPS, UPS and FedEx ship-by dates.")
     guide_updated(build_christmas_cutoffs)  # records the template date that guide_modified() and the sitemap read
     published = XMAS_PUBLISHED
@@ -5712,14 +5719,14 @@ def build_christmas_cutoffs():
 {crumbs(("guides/", "Guides"), (fname, "Christmas delivery order dates (2026)"))}
 <p class="eyebrow">Guide · Christmas delivery 2026 · checked {checked}, {n_posted} shops have posted a cutoff</p>
 <h1>{title}</h1>
-<p class="lede">Some stationery shops have posted a last day to order if you want a Christmas delivery in 2026. This page lists only those dates, taken from each shop's own page, plus recommended ship-by dates from USPS, UPS and FedEx. We last opened every source on Monday, Dec 14, 2026, around 7:14 AM ET. Dates can change, so confirm on the shop's page before you order.</p>
+<p class="lede">Some stationery shops have posted a last day to order if you want a Christmas delivery in 2026. This page lists only those dates, taken from each shop's own page, plus recommended ship-by dates from USPS, UPS and FedEx. We last opened every source on Tuesday, Dec 15, 2026, around 7:16 AM ET. Dates can change, so confirm on the shop's page before you order.</p>
 {signup()}
 <section class="card" id="quick">
   <h2>When is the last day to order stationery for Christmas delivery?</h2>
   <ul>
     <li><strong>{n_posted} shops we list</strong> have published a 2026 Christmas or holiday order cutoff. The other {n_waiting} have not posted one yet.</li>
     <li>This guide covers all {n_posted + n_waiting} shops we list. We stock-check {N_STORES} of them, and the rest are listed as links, so {n_posted} posted plus {n_waiting} not yet adds up to {n_posted + n_waiting}.</li>
-    <li>Kinokuniya USA's last day to order for Christmas delivery, Thursday, Dec 3, has passed. Baum-kuchen's, Monday, Dec 7, has passed too, and so has Goulet's FedEx Economy international option on the same day. Minimaru's Parcel Post cutoff to the Northern Territory, Wednesday, Dec 9, has passed. The Friday, Dec 11 cutoffs have passed too: Goulet's FedEx Priority international option, Minimaru's Parcel Post to Western Australia, and Milligram's Standard Shipping to NT and WA. The earliest shop dates still ahead are Monday, Dec 14 (Laywine's Standard to the rest of Canada and Standard International, M.Lovewell, Lovenotebooks' standard shipping, Minimaru's Parcel Post to NSW, ACT, Qld, SA and Tas, and Milligram's Express Shipping to New Zealand and international).</li>
+    <li>Kinokuniya USA's last day to order for Christmas delivery, Thursday, Dec 3, has passed. Baum-kuchen's, Monday, Dec 7, has passed too, and so has Goulet's FedEx Economy international option on the same day. Minimaru's Parcel Post cutoff to the Northern Territory, Wednesday, Dec 9, has passed. The Friday, Dec 11 cutoffs have passed too: Goulet's FedEx Priority international option, Minimaru's Parcel Post to Western Australia, and Milligram's Standard Shipping to NT and WA. The Monday, Dec 14 cutoffs have passed too: Laywine's Standard to the rest of Canada and Standard International, M.Lovewell's, Lovenotebooks' standard shipping, Minimaru's Parcel Post to NSW, ACT, Qld, SA and Tas, and Milligram's Express Shipping to New Zealand and international. The earliest shop dates still ahead are Tuesday, Dec 15 (Goulet's Standard in the US, Minimaru's Parcel Post to Victoria and Express Post to Western Australia and the Northern Territory, and Milligram's Standard Shipping to VIC, NSW, QLD and SA). A day ends earlier in Australia than in the US, so the Australian Dec 15 dates close first.</li>
     <li>The shop dates are what each shop's own page said when we read them. They are not a delivery guarantee.</li>
     <li>USPS, UPS and FedEx dates in the carrier section come from the carriers' own 2026 pages. They are not shop cutoffs.</li>
   </ul>
@@ -5744,7 +5751,7 @@ def build_christmas_cutoffs():
   <h2>When do USPS, UPS and FedEx say to ship? (Carrier dates, not shop dates)</h2>
   <p>These dates come from the carriers, not from the stationery shops. A shop may close its order window earlier so it can pack and hand the package off in time. Customs can add time to international shipments. The carriers say dates can change; confirm on their pages.</p>
   <h3>USPS</h3>
-  <p>Recommended send-by dates for expected delivery before December 25, 2026, from USPS {src(13, "[13]")} {src(14, "[14]")}:</p>
+  <p>Recommended send-by dates for expected delivery before December 25, 2026, from USPS {src(14, "[14]")} {src(15, "[15]")}:</p>
   <ul>
     <li><strong>Contiguous United States.</strong> USPS Ground Advantage and First-Class Mail: Thursday, Dec. 17. Priority Mail: Friday, Dec. 18. Priority Mail Express: Saturday, Dec. 19.</li>
     <li><strong>Alaska, Hawaii, Puerto Rico and U.S. territories.</strong> Ground Advantage (10 or more days): check your ZIP code on the USPS page. First-Class Mail: Dec. 17. Priority Mail: Dec. 18. Priority Mail Express: Dec. 19.</li>
@@ -5752,7 +5759,7 @@ def build_christmas_cutoffs():
     <li>USPS also publishes recommended dates for military APO, FPO and DPO addresses on the same page.</li>
   </ul>
   <h3>UPS</h3>
-  <p>Last days to ship for December 24 delivery, from UPS's 2026 Year-End Holiday Schedule {src(15, "[15]")}:</p>
+  <p>Last days to ship for December 24 delivery, from UPS's 2026 Year-End Holiday Schedule {src(16, "[16]")}:</p>
   <ul>
     <li><strong>U.S. domestic.</strong> Ground: check ups.com/ctc. 3 Day Select: Dec. 21. 2nd Day Air: Dec. 22. Next Day Air: Dec. 23.</li>
     <li><strong>U.S. to Canada.</strong> Standard: check the UPS time-in-transit tool. Worldwide Expedited: Dec. 22. Express: Dec. 23.</li>
@@ -5760,7 +5767,7 @@ def build_christmas_cutoffs():
     <li>For other international destinations, UPS points to its time-in-transit tool.</li>
   </ul>
   <h3>FedEx</h3>
-  <p>Last days to ship for arrival by December 24, 2026, from FedEx {src(16, "[16]")} {src(17, "[17]")}. Dates are subject to change. International dates do not include customs time:</p>
+  <p>Last days to ship for arrival by December 24, 2026, from FedEx {src(17, "[17]")} {src(18, "[18]")}. Dates are subject to change. International dates do not include customs time:</p>
   <ul>
     <li><strong>U.S. domestic express and overnight.</strong> SameDay: Dec. 24. First Overnight, Priority Overnight and Standard Overnight Extra Hours: Dec. 23. 2Day and 2Day A.M.: Dec. 22. Express Saver: Dec. 21.</li>
     <li><strong>FedEx Ground and Home Delivery, by transit time.</strong> 5-day: Dec. 17. 4-day: Dec. 18. 3-day: Dec. 21. 2-day: Dec. 22. 1-day: Dec. 23. Saturday, Dec. 19 and Sunday, Dec. 20 are blank on the Ground row of the 2026 chart.</li>
@@ -5774,9 +5781,9 @@ def build_christmas_cutoffs():
 <section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
 <h2>Sources</h2>
 <ol class="sources">
-  <li id="src-xmas-1"><a href="https://www.gouletpens.com/policies/shipping-policy" rel="noopener" target="_blank">Holiday 2026 Shipping Deadlines</a>, The Goulet Pen Company shipping policy. US and international last-order dates and the 11 AM ET FedEx same-day processing note, read {checked}.</li>
-  <li id="src-xmas-2"><a href="https://yosekastationery.com/blogs/news/2026-yoseka-holiday-schedule" rel="noopener" target="_blank">2026 Yoseka Holiday Schedule</a>, Yoseka Stationery (published Nov 23, 2026). December 16 order-by date and the December 25 to January 1 shipping pause, read {checked}.</li>
-  <li id="src-xmas-3"><a href="https://laywines.com/pages/holiday-2026-hours-and-shipping-deadlines" rel="noopener" target="_blank">Holiday 2026 Hours &amp; Shipping</a>, Laywine's. Canada, international and expedited guideline dates for delivery by 25 December 2026, read {checked}.</li>
+  <li id="src-xmas-1"><a href="https://laywines.com/pages/holiday-2026-hours-and-shipping-deadlines" rel="noopener" target="_blank">Holiday 2026 Hours &amp; Shipping</a>, Laywine's. Canada, international and expedited guideline dates for delivery by 25 December 2026, read {checked}.</li>
+  <li id="src-xmas-2"><a href="https://www.gouletpens.com/policies/shipping-policy" rel="noopener" target="_blank">Holiday 2026 Shipping Deadlines</a>, The Goulet Pen Company shipping policy. US and international last-order dates and the 11 AM ET FedEx same-day processing note, read {checked}.</li>
+  <li id="src-xmas-3"><a href="https://yosekastationery.com/blogs/news/2026-yoseka-holiday-schedule" rel="noopener" target="_blank">2026 Yoseka Holiday Schedule</a>, Yoseka Stationery (published Nov 23, 2026). December 16 order-by date and the December 25 to January 1 shipping pause, read {checked}.</li>
   <li id="src-xmas-4"><a href="https://www.mlovewell.com/policies/shipping-policy" rel="noopener" target="_blank">Shipping policy</a>, M.Lovewell. "Order by December 14 to get it by December 25," read {checked}.</li>
   <li id="src-xmas-5"><a href="https://lovenotebooks.com/pages/holiday-shipping-calendar" rel="noopener" target="_blank">Holiday shipping calendar</a>, Lovenotebooks. Domestic USA standard, priority and express last-order dates, read {checked}. The calendar does not print the year; the page's sitemap lastmod was October 10, 2026.</li>
   <li id="src-xmas-6"><a href="https://www.baum-kuchen.net/" rel="noopener" target="_blank">Baum-kuchen homepage</a>. Homepage announcement bar with the December 7 order-by date for delivery before December 24, read {checked}. The bar does not print the year.</li>
@@ -5786,11 +5793,12 @@ def build_christmas_cutoffs():
   <li id="src-xmas-10"><a href="https://www.thepapermouse.com/policies/shipping-policy" rel="noopener" target="_blank">2026 Holiday Shipping Schedule</a>, The Paper Mouse shipping policy. US Standard, USPS Priority Mail and Priority Mail Express order-by dates and the December 24 in-store pickup cutoff, read {checked}.</li>
   <li id="src-xmas-11"><a href="https://milligram.com/pages/shipping" rel="noopener" target="_blank">Shipping</a>, Milligram. Christmas Delivery table of Standard and Express order-by dates by region, and the note that it no longer ships to the United States, read {checked}. The table shows the weekday and date without a year; the weekdays match 2026.</li>
   <li id="src-xmas-12"><a href="https://www.penboutique.com/" rel="noopener" target="_blank">Pen Boutique homepage</a>. Announcement bar "Order by Dec 18 for Ground delivery by Christmas · Expedited by Dec 21" and the homepage "Arrives by Christmas" panel, read {checked}. Neither prints the year; the same homepage lists Friday, Dec 18 among its Twelve Days of Christmas offers.</li>
-  <li id="src-xmas-13"><a href="https://www.usps.com/holiday/holiday-shipping-dates.htm" rel="noopener" target="_blank">2026 Holiday Shipping Dates</a>, USPS. Recommended send-by dates for expected delivery before December 25, 2026, read {checked}.</li>
-  <li id="src-xmas-14"><a href="https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm" rel="noopener" target="_blank">USPS recommends 2026 holiday mailing and shipping dates</a>, USPS newsroom, Sept. 22, 2026. It returned HTTP 404 on Dec 2 and loaded again with the same dates on Dec 3, read {checked}.</li>
-  <li id="src-xmas-15"><a href="https://assets.ups.com/adobe/assets/urn:aaid:aem:e8548535-8096-4fa9-9cef-2b81aef7c26c/original/as/year-end-holiday-schedule-us-en.pdf" rel="noopener" target="_blank">2026 Year-End Holiday Schedule</a> (PDF), UPS. Last days to ship for December 24 delivery, read {checked}.</li>
-  <li id="src-xmas-16"><a href="https://www.fedex.com/content/dam/fedex/us-united-states/services/2026_Peak_Last_Day_to_ship.pdf" rel="noopener" target="_blank">2026 Peak last day to ship</a> (PDF), FedEx. Arrival by December 24, 2026, read {checked}.</li>
-  <li id="src-xmas-17"><a href="https://www.fedex.com/en-us/holiday/last-days-to-ship.html" rel="noopener" target="_blank">Last days to ship</a>, FedEx, read {checked}.</li>
+  <li id="src-xmas-13"><a href="https://www.jennibick.com/" rel="noopener" target="_blank">Jenni Bick homepage</a>. Announcement bar "GET IT BY CHRISTMAS | 12/17 Last Day for Standard Shipping 12/21 Last Day for 2 Day Air | 12/22 Last Day for Next Day Air," read {checked}. The bar does not print the year; it first appeared on our Dec 15, 2026 check.</li>
+  <li id="src-xmas-14"><a href="https://www.usps.com/holiday/holiday-shipping-dates.htm" rel="noopener" target="_blank">2026 Holiday Shipping Dates</a>, USPS. Recommended send-by dates for expected delivery before December 25, 2026, read {checked}.</li>
+  <li id="src-xmas-15"><a href="https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm" rel="noopener" target="_blank">USPS recommends 2026 holiday mailing and shipping dates</a>, USPS newsroom, Sept. 22, 2026. It returned HTTP 404 on Dec 2 and loaded again with the same dates on Dec 3, read {checked}.</li>
+  <li id="src-xmas-16"><a href="https://assets.ups.com/adobe/assets/urn:aaid:aem:e8548535-8096-4fa9-9cef-2b81aef7c26c/original/as/year-end-holiday-schedule-us-en.pdf" rel="noopener" target="_blank">2026 Year-End Holiday Schedule</a> (PDF), UPS. Last days to ship for December 24 delivery, read {checked}.</li>
+  <li id="src-xmas-17"><a href="https://www.fedex.com/content/dam/fedex/us-united-states/services/2026_Peak_Last_Day_to_ship.pdf" rel="noopener" target="_blank">2026 Peak last day to ship</a> (PDF), FedEx. Arrival by December 24, 2026, read {checked}.</li>
+  <li id="src-xmas-18"><a href="https://www.fedex.com/en-us/holiday/last-days-to-ship.html" rel="noopener" target="_blank">Last days to ship</a>, FedEx, read {checked}.</li>
 </ol>
 {related_block(fname)}
 </article>"""
