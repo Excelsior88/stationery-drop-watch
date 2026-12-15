@@ -8890,5 +8890,24 @@
   "url": "https://www.jennibick.com/products/hobonichi-techo-2026-japanese-cousin-avec-books-a5-size-daily-6-month-x-2-book-set-jan-start-mon-start",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-15T20:48:22+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "Weeks · Paper Series: Frosty Jade",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-paper-series-frosty-jade",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-15T20:56:19+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "A5 lined · Stag",
+  "url": "https://www.archerandolive.com/products/stag-notebook?variant=49753887506587",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
