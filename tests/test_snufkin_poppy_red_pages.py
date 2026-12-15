@@ -50,7 +50,7 @@ POPPY = {
     "dromgooles": "https://www.dromgooles.com/products/hobonichi-2027-weeks-mega-colors-poppy-red",
     "hunterpaper": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-colours-poppy-red-january-start",
     "minimaru": "https://minimaru.com/products/hobonichi-techo-2027-weeks-mega-eng-colours-poppy-red-4580812710077",
-    "takenote": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-mega-eng-colors-poppy-red",
+    # takenote: Weeks Mega Poppy Red listing removed Dec 14, 2026 (404, no longer in Take Note products.json)
 }
 # Shops that list the standard-size Weeks Poppy Red (JAN 4580812709736), a different book. Never on the Mega page.
 STANDARD_POPPY = ("https://zakkajoy.com/products/hobonichi-techo-weeks-2027-planner-poppy-red",
