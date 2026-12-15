@@ -8138,5 +8138,14 @@
   "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-white-line-ivory-order-starts-aug-31st-10pm-et",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-15T05:53:33+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Cousin A5 book (English)",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-english-cousin-book-a5-size-daily-jan-start-mon-start-4580812710428",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
