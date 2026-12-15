@@ -360,7 +360,9 @@ class WeeksColorsVaTests(unittest.TestCase):
             self.assertIn("The other shops on this page sell the English book", about)
             self.assertIn("not a Weeks Mega", about)
         family_about = site.design_about(family)
-        self.assertIn("Welcome to the V&A and Leicester are two separate", family_about)
+        self.assertTrue(family_about.startswith(
+            "V&A Series: Welcome to the V&A and V&A Series: Leicester are two separate 2027 Weeks hardcover books, January start, Monday start."))
+        self.assertNotIn("Welcome to the V&A and Leicester are two separate", family_about)
         self.assertIn("named design", family_about)
         self.assertIn("Neither design is a Weeks Mega", family_about)
 
