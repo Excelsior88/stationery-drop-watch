@@ -1369,5 +1369,17 @@
   "upcoming": null,
   "published_at": "2026-12-11T16:07:57-05:00",
   "baseline": false
+ },
+ {
+  "id": "find-goldspot-jacques-herbin-1798-anniversary-bottled-ink-in-diamant-bleu",
+  "status": "pending",
+  "store_id": "goldspot",
+  "brand": "herbin",
+  "url": "https://goldspot.com/products/jacques-herbin-1798-anniversary-bottled-ink-in-diamant-bleu",
+  "title": "Jacques Herbin 1798 Anniversary Bottled Ink in Diamant Bleu",
+  "found_at": "2026-12-16T05:05:03+00:00",
+  "upcoming": null,
+  "published_at": "2026-12-15T17:59:25-05:00",
+  "baseline": false
  }
 ]
