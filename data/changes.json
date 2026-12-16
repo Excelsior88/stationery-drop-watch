@@ -9207,5 +9207,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T12:18:04+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "Weeks Mega · Colors: Midnight Blue",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-mega-2027-colors-midnight-blue",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
