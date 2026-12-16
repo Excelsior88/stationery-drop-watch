@@ -6337,10 +6337,13 @@ SHOP_TPT = [
 # on its Amazon page on 2026-12-05 (about 10:20 PM ET).
 # Dec 12, 2026 (owner approved dropping static prices on /shop): no Amazon list prices are printed, because nothing keeps
 # them current. Every Amazon card falls back to "See price on Amazon". General price talk stays fine.
+# B0HWCRKFQS (The Raised-Bed Garden Planner) showed a price on its Amazon page on 2026-12-16 (about 8:04 AM ET).
+# It is not printed on the card.
 AMAZON_LIST_PRICES = {}
 SHOP_LABELS = {"B0HRTLMZ1M": "2027 Planner, Blush", "B0HSTYDQ8K": "Habit & Mood Tracker Journal", "B0HQ5X3C7D": "Reading Journal",
+               "B0HWCRKFQS": "The Raised-Bed Garden Planner",
                "B0HV12KYY5": "Dump First, Sort Later", "B0HW2G7T4F": "5-Minute Shutdown", "B0HRTTCH4D": "2027 Planner for Men", "B0HQW8273V": "Level Up! My 2027 Planner"}
-SHOP_ORDER = ("B0HRTLMZ1M", "B0HSTYDQ8K", "B0HQ5X3C7D", "B0HV12KYY5", "B0HW2G7T4F", "B0HRTTCH4D", "B0HQW8273V")
+SHOP_ORDER = ("B0HRTLMZ1M", "B0HSTYDQ8K", "B0HQ5X3C7D", "B0HWCRKFQS", "B0HV12KYY5", "B0HW2G7T4F", "B0HRTTCH4D", "B0HQW8273V")
 # Optional note under the detail bullets. The 8.5x11 planners and the 6x9 Habit & Mood Tracker
 # remain linked notes on the A5 cards, not featured cards of their own. Link text matches the
 # owner-approved phrasing ("Also available in 6x9" is the owner's wording, Nov 25).
@@ -6546,6 +6549,11 @@ SHOP_INSIDE = {
                    ("weekly-checkin-spread-p8-9", "Weekly check-in, pages 8-9")],
     "B0HQ5X3C7D": [("genre-tracker-books-read-log-spread-p12-13", "Genre tracker and books-read log, pages 12-13"),
                    ("book-review-spread-p24-25", "Book review pages, pages 24-25")],
+    # Owner preview spreads (pages 4-5, 6-7 and 40-41), gray mat cropped off, resized to 1000px wide. Dec 16, 2026.
+    # No companion line: theprintdrop.com/tip-ins/raised-bed-garden-planner returned 404 that morning.
+    "B0HWCRKFQS": [("my-garden-and-garden-layout-spread-p4-5", "My Garden and Garden Layout, pages 4-5"),
+                   ("soil-calculator-and-spacing-chart-spread-p6-7", "Soil and compost calculator and spacing chart, pages 6-7"),
+                   ("garden-week-spread-p40-41", "Garden week spread, pages 40-41")],
     "B0HV12KYY5": [("brain-dump-and-triage-spread-p6-7", "Brain dump and gentle triage, pages 6-7"),
                    ("sensory-check-and-idea-parking-spread-p166-167", "Sensory check and idea parking lot, pages 166-167")],
     # Kiln's final previews (final/previews/preview-03 and preview-04, rendered from the final interior PDF sha256 edc28a20...,
@@ -6692,7 +6700,7 @@ def shop_cta_line():
         return "Planners, journals, and printable inserts we make, printed on Amazon and as PDFs on Etsy"
     return "2027 planners and journals we make, printed on Amazon and printable on Etsy"
 
-SHOP_LASTMOD = "2026-12-12"  # Dec 12: static prices dropped, sizes and formats table, FAQ, ItemList and FAQPage data
+SHOP_LASTMOD = "2026-12-16"  # Dec 16: The Raised-Bed Garden Planner added to the shop card, sizes table and ItemList
 
 def shop_lastmod():
     """Sitemap lastmod for /shop/: the day its content last changed. Bump SHOP_LASTMOD with any /shop change."""
@@ -6920,6 +6928,8 @@ SHOP_DESC = ("Our 2027 A5 dot grid planners, a reading journal and a habit track
 # Sizes and formats, read from each book's own Amazon page on Dec 12, 2026 (Print length, Dimensions, the "Details" lines of the
 # description, and the Format swatch). A dash means the page does not say. Shipper / Seller on all nine pages was Amazon.com.
 # B0HW2G7T4F (5-Minute Shutdown) was added from its own Amazon page on Dec 14, 2026; that page does not state the interior ink or paper.
+# B0HWCRKFQS (The Raised-Bed Garden Planner) was added from its Amazon page on Dec 16, 2026: Paperback, 200 pages,
+# 7 x 0.5 x 10 in, cream paper, black and white interior, undated, publication date December 16, 2026. The list price is not printed.
 # B0HPBDNS7F: Amazon's Format swatch says Hardcover while its description text says "paperback"; the swatch (and the Dimensions) win.
 # (asin, title, edition, binding, trim, pages, interior, dated or undated)
 SHOP_SPECS = (
@@ -6928,6 +6938,7 @@ SHOP_SPECS = (
     ("B0HSTYDQ8K", "Habit & Mood Tracker Journal", "A5 edition", "Paperback", "5.83 x 8.27 in (A5)", "168", "Black and white, white paper", "Undated, 12 months"),
     ("B0HQ5TLDK3", "Habit & Mood Tracker Journal", "6x9 edition", "Paperback", "6 x 9 in", "166", "\u2014", "Undated, 12 months"),
     ("B0HQ5X3C7D", "Reading Journal", "", "Paperback", "7 x 10 in", "152", "White paper", "Undated"),
+    ("B0HWCRKFQS", "The Raised-Bed Garden Planner", "", "Paperback", "7 x 10 in", "200", "Black and white, cream paper", "Undated, write-in dates"),
     ("B0HV12KYY5", "Dump First, Sort Later", "", "Paperback", "5.83 x 8.27 in (A5)", "194", "Black and white, cream paper", "Undated"),
     ("B0HW2G7T4F", "5-Minute Shutdown", "", "Paperback", "5.83 x 8.27 in (A5)", "128", "\u2014", "Undated, 120 nights"),
     ("B0HRTTCH4D", "2027 Planner for Men", "A5 edition", "Paperback", "5.83 x 8.27 in (A5)", "174", "Color", "Dated Jan 1 to Dec 31, 2027, Monday start"),
@@ -6949,7 +6960,7 @@ SHOP_FAQ = (
     ("What sizes are available?",
      "A5 (5.83 x 8.27 in): the 2027 Planner, Blush, the 2027 Planner for Men, the Habit & Mood Tracker Journal, Dump First, Sort Later and 5-Minute Shutdown. "
      "8.5 x 11 in: Level Up! My 2027 Planner, plus the Sunday-start editions of the 2027 Planner, Blush (hardcover) and the 2027 Planner "
-     "for Men (paperback). 6 x 9 in: the Habit & Mood Tracker Journal. 7 x 10 in: the Reading Journal. Every printed book is a paperback "
+     "for Men (paperback). 6 x 9 in: the Habit & Mood Tracker Journal. 7 x 10 in: the Reading Journal and The Raised-Bed Garden Planner. Every printed book is a paperback "
      "except the 8.5x11 edition of the 2027 Planner, Blush, which is a hardcover."),
     ("How do Etsy printables work?",
      "Our Etsy printables are instant-download PDFs. After you buy, you download the files from Etsy and print them at home or at a print "

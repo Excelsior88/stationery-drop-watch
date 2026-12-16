@@ -28,7 +28,7 @@ class ShopAeoTests(unittest.TestCase):
         self.assertIsNone(re.search(r"\$\s?\d", self.doc))
         self.assertNotIn("List price", self.doc)
         self.assertNotIn("Regular price", self.doc)
-        self.assertEqual(self.body.count("See price on Amazon"), 7)
+        self.assertEqual(self.body.count("See price on Amazon"), 8)
         self.assertEqual(self.body.count("See price on Etsy"), len(site.etsy_listings()))
 
     def test_title_and_description(self):
@@ -48,7 +48,7 @@ class ShopAeoTests(unittest.TestCase):
         for banned in ('"Product"', '"Offer"', '"price"', "priceCurrency"):
             self.assertNotIn(banned, raw)
         items = ld_blocks(self.doc)[1]["itemListElement"]
-        self.assertEqual(len(items), 7 + len(site.etsy_listings()) + 2)
+        self.assertEqual(len(items), 8 + len(site.etsy_listings()) + 2)
         self.assertEqual(ld_blocks(self.doc)[1]["numberOfItems"], len(items))
         for it in items:
             self.assertTrue(it["name"] and it["url"].startswith("https://") and it["image"].startswith("https://stationerydropwatch.com/assets/"))
@@ -68,10 +68,10 @@ class ShopAeoTests(unittest.TestCase):
             self.assertEqual(html.unescape(a), m["acceptedAnswer"]["text"])
         self.assertGreater(self.doc.find('id="shop-faq"'), self.doc.find('id="classroom-printables"'))
 
-    def test_sizes_and_formats_table_covers_ten_editions(self):
+    def test_sizes_and_formats_table_covers_every_edition(self):
         table = self.doc.split('<h2 id="sizes-and-formats">', 1)[1].split("</table>", 1)[0]
-        self.assertEqual(table.count("<tr><th scope=\"row\">"), 10)
-        for asin in ("B0HRTLMZ1M", "B0HPBDNS7F", "B0HSTYDQ8K", "B0HQ5TLDK3", "B0HQ5X3C7D", "B0HV12KYY5", "B0HW2G7T4F", "B0HRTTCH4D", "B0HP9PXSR1", "B0HQW8273V"):
+        self.assertEqual(table.count("<tr><th scope=\"row\">"), 11)
+        for asin in ("B0HRTLMZ1M", "B0HPBDNS7F", "B0HSTYDQ8K", "B0HQ5TLDK3", "B0HQ5X3C7D", "B0HWCRKFQS", "B0HV12KYY5", "B0HW2G7T4F", "B0HRTTCH4D", "B0HP9PXSR1", "B0HQW8273V"):
             self.assertIn(f'href="https://www.amazon.com/dp/{asin}"', table)
         self.assertEqual(table.count("Hardcover"), 1)
         self.assertIn("Sold and shipped by Amazon", self.doc)
@@ -79,8 +79,10 @@ class ShopAeoTests(unittest.TestCase):
     def test_copy_rules(self):
         for text in (self.doc, self.llms):
             low = html.unescape(text).lower()
-            for banned in ("designphil", "midori", "traveler", "bullet journal", "arden", "tag=", "never sells"):
+            for banned in ("designphil", "midori", "traveler", "bullet journal", "tag=", "never sells"):
                 self.assertNotIn(banned, low)
+            # "Arden" was an old author name. A word boundary keeps it banned without matching "garden".
+            self.assertIsNone(re.search(r"\barden\b", low))
 
     def test_llms_txt(self):
         self.assertIsNone(re.search(r"\$\s?\d", self.llms))
@@ -94,13 +96,13 @@ class ShopAeoTests(unittest.TestCase):
         for path in ("hobonichi-restock-tracker/", "dot-grid-journal-restock-tracker/", "everyday-notebooks/",
                      "field-notes-restock-tracker/", "limited-edition-fountain-pen-ink/", "guides/", "follow/", "transparency/"):
             self.assertIn(site.url_for(path), self.llms)
-        self.assertEqual(self.llms.count("https://www.amazon.com/dp/"), 10)
+        self.assertEqual(self.llms.count("https://www.amazon.com/dp/"), 11)
         for e in site.etsy_listings():
             self.assertIn(site.etsy_listing_url(e), self.llms)
 
     def test_sitemap_and_tpt_title(self):
-        self.assertEqual(site.shop_lastmod(), "2026-12-12")
-        self.assertIn("https://stationerydropwatch.com/shop/</loc><lastmod>2026-12-12T00:00:00+00:00</lastmod>", site.build_sitemap())
+        self.assertEqual(site.shop_lastmod(), "2026-12-16")
+        self.assertIn("https://stationerydropwatch.com/shop/</loc><lastmod>2026-12-16T00:00:00+00:00</lastmod>", site.build_sitemap())
         _, tpt = site.build_tpt_page()
         title = html.unescape(re.search(r"<title>(.*?)</title>", tpt).group(1))
         self.assertIn("Stationery Drop Watch", title)
