@@ -9334,5 +9334,33 @@
   "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-a5-hon-english-bow-tie-sheep-sheep-sheep",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T17:21:27+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "HON A6 · V&A Series: Vine",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-a6-hon-planner-v-a-series-vine-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T17:25:08+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · Paper Series: Black Argyle",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-paper-series-black-argyle",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T17:24:54+00:00",
+  "store_id": "leuchtturm-us",
+  "store": "Leuchtturm1917 (official)",
+  "label": "Hardcover Medium (A5) · ruled · Black",
+  "url": "https://www.leuchtturm1917.us/products/hardcover-notebook?variant=48072862236917",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
