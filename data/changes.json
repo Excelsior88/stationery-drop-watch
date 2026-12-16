@@ -9425,5 +9425,24 @@
   "section": "everyday",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T18:26:48+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Rhodiarama hardcover A5 · lined · Poppy",
+  "url": "https://www.dromgooles.com/products/rhodia-rhodiarama-webnotebook-a5-lined-hardcover-poppy",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T18:24:44+00:00",
+  "store_id": "leuchtturm-us",
+  "store": "Leuchtturm1917 US (official)",
+  "label": "Hardcover Medium (A5) · dotted · Black",
+  "url": "https://www.leuchtturm1917.us/products/hardcover-notebook?variant=48072862597365",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
