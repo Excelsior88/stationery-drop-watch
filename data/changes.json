@@ -9370,5 +9370,23 @@
   "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-yoshie-watanabe-petit-bloom",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T16:03:20+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T16:03:43+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · tanakadaisuke: Starlight",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-tanakadaisuke-starlight",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
