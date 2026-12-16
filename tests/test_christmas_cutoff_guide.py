@@ -130,15 +130,18 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         self.assertNotIn("Still open:", text)
         self.assertIn(site.christmas_ahead_sentence(), text)
         self.assertIn("The Monday, Dec 14 cutoffs have passed too", text)  # passed Dec 15
+        self.assertIn("The Tuesday, Dec 15 cutoffs have passed too", text)  # passed Dec 16
+        self.assertIn("The Standard cutoff, Tuesday, December 15, has passed.", text)  # Goulet US, passed Dec 16
+        self.assertNotIn("Order by Tuesday, December 15", text)
         self.assertIn("The order-by date, Monday, December 14, has passed.", text)  # M.Lovewell, passed Dec 15
-        self.assertIn("Order by Tuesday, December 15 with Parcel Post, or Wednesday, December 16 with Express Post, to Victoria", text)
+        self.assertIn("Order by Wednesday, December 16 with Express Post to Victoria; the Parcel Post cutoff there, Tuesday, December 15, has passed", text)  # passed Dec 16
         self.assertIn("not a US cutoff", text)
         self.assertIn("Christmas delivery is not guaranteed", text)
         self.assertIn("November 30, 2026", text)  # Laywine's Standard to Canada territories
         self.assertIn("has passed", text.lower())  # Laywine's territories Nov 30, and Minimaru NZ Parcel Post Dec 2
         self.assertIn("Kinokuniya USA's last day to order for Christmas delivery, Thursday, Dec 3, has passed.", text)
         self.assertIn("The order-by date, Thursday, December 3, has passed.", text)  # Kinokuniya USA row, Dec 4 morning refresh
-        self.assertIn("Order by Tuesday, December 15 with Standard Shipping, or Friday, December 18 with Express Shipping, to VIC, NSW, QLD and SA", text)  # Milligram, added Dec 4
+        self.assertIn("Order by Friday, December 18 with Express Shipping to VIC, NSW, QLD and SA; the Standard Shipping cutoff there, Tuesday, December 15, has passed", text)  # Milligram, added Dec 4; Standard passed Dec 16
         self.assertIn("Order by Friday, December 18 with Ground, or Monday, December 21 with Expedited, for delivery by Christmas", text)  # Pen Boutique, added Dec 9
         self.assertIn("The Express Shipping cutoff, Monday, December 14, has passed", text)  # Milligram NZ/intl, passed Dec 15
         self.assertNotIn("copy-of-holiday-2025-shipping-deadlines", html)
@@ -241,14 +244,14 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         html = doc()
         self.assertIn(
             '<p class="eyebrow">Guide · Christmas delivery 2026 · checked '
-            '<time class="time-instant" datetime="2026-12-15T07:16:00-05:00">Dec 15, 7:16 AM ET</time>'
+            '<time class="time-instant" datetime="2026-12-16T07:15:00-05:00">Dec 16, 7:15 AM ET</time>'
             ', 13 shops have posted a cutoff</p>',
             html,
         )
         self.assertNotIn("&lt;time", html)
         lede = re.search(r'<p class="lede">(.*?)</p>', html, re.S).group(1)
         # Plain text (no time tag): local-time.js would otherwise rewrite a time tag and repeat the date.
-        self.assertIn("around 7:16 AM ET", lede)
+        self.assertIn("around 7:15 AM ET", lede)
         self.assertNotIn("<time", lede)
         self.assertNotIn("at Dec 1", lede)
 

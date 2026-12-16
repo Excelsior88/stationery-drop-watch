@@ -4091,7 +4091,7 @@ def christmas_order_line(today=None):
 FN_GUIDE_SLUG = "field-notes-quarterly-editions"
 FN_GUIDE_PUBLISHED = "2026-12-13"  # planned live date; move it if the PR merges later
 XMAS_PUBLISHED = "2026-12-01"  # planned live date; move it if the PR merges later
-XMAS_CHECKED = "2026-12-15T07:16:00-05:00"  # Dec 15 7:16 AM ET morning refresh: every shop and carrier page was reopened around this instant; go-live recheck was Dec 1, 8:10 AM ET
+XMAS_CHECKED = "2026-12-16T07:15:00-05:00"  # Dec 16 7:15 AM ET morning refresh: every shop and carrier page was reopened around this instant; go-live recheck was Dec 1, 8:10 AM ET
 GUIDES = HOBO_GUIDES + [(DG_GUIDE_SLUG + "/", "Best dot grid journals compared"),
                         ("holiday-stationery-gift-guide-2026/", "Holiday gift guide 2026"),
                         (XMAS_SLUG + "/", "Christmas delivery order dates (2026)"),
@@ -5833,8 +5833,8 @@ def build_christmas_cutoffs():
          '<span class="muted small">Dates are guidelines only, for delivery by Friday, December 25, 2026. A US-destination table is not posted.</span>',
          src(1, "[1]")),
         ("goulet",
-         "<strong>United States.</strong> Order by Tuesday, December 15 with Standard; by Monday, December 21 with FedEx 2Day; "
-         "by Tuesday, December 22 with FedEx Overnight.<br>"
+         "<strong>United States.</strong> Order by Monday, December 21 with FedEx 2Day; by Tuesday, December 22 with FedEx Overnight. "
+         "The Standard cutoff, Tuesday, December 15, has passed.<br>"
          "<strong>International.</strong> Order ASAP with Standard International. "
          "The FedEx Priority cutoff, Friday, December 11, has passed, and so has the FedEx Economy cutoff, Monday, December 7.<br>"
          '<span class="muted small">FedEx processing: orders in by 11 AM ET ship the same business day.</span>',
@@ -5871,10 +5871,11 @@ def build_christmas_cutoffs():
          "The banner does not print the year.",
          src(8, "[8]")),
         ("minimaru",
-         "<strong>Australia.</strong> Order by Tuesday, December 15 with Parcel Post, or Wednesday, December 16 with Express Post, to Victoria; "
-         "Wednesday, December 16 with Express Post to NSW, ACT, Qld, SA and Tas; the Parcel Post cutoff there, Monday, December 14, has passed; "
-         "Tuesday, December 15 with Express Post to Western Australia; the Parcel Post cutoff there, Friday, December 11, has passed; "
-         "Tuesday, December 15 with Express Post to the Northern Territory; the Parcel Post cutoff there, Wednesday, December 9, has passed.<br>"
+         "<strong>Australia.</strong> Order by Wednesday, December 16 with Express Post to Victoria; the Parcel Post cutoff there, Tuesday, December 15, has passed; "
+         "Wednesday, December 16 with Express Post to NSW, ACT, Qld, SA and Tas; the Parcel Post cutoff there, Monday, December 14, has passed. "
+         "The Express Post cutoff to Western Australia, Tuesday, December 15, has passed; the Parcel Post cutoff there, Friday, December 11, has passed. "
+         "The Express Post cutoff to the Northern Territory, Tuesday, December 15, has passed; the Parcel Post cutoff there, Wednesday, December 9, has passed. "
+         "The Wednesday, December 16 dates end at midnight Melbourne and Sydney time, which is 8 AM ET on Wednesday, December 16.<br>"
          "<strong>New Zealand.</strong> The Parcel Post cutoff, Wednesday, December 2, has passed. Express Post is not available.<br>"
          '<span class="muted small">Dates are for metro areas; outside a metro area, order a few days earlier. '
          "Lord Howe, Norfolk, Christmas and Cocos Islands have earlier cutoffs, so contact the shop first. "
@@ -5888,7 +5889,7 @@ def build_christmas_cutoffs():
          "An international cutoff is not posted. Order processing may take up to 5 to 7 business days in the holiday season.</span>",
          src(10, "[10]")),
         ("milligram",
-         "<strong>Australia.</strong> Order by Tuesday, December 15 with Standard Shipping, or Friday, December 18 with Express Shipping, to VIC, NSW, QLD and SA; "
+         "<strong>Australia.</strong> Order by Friday, December 18 with Express Shipping to VIC, NSW, QLD and SA; the Standard Shipping cutoff there, Tuesday, December 15, has passed; "
          "Friday, December 18 with Express Shipping to NT and WA; the Standard Shipping cutoff there, Friday, December 11, has passed.<br>"
          "<strong>New Zealand and international.</strong> The Express Shipping cutoff, Monday, December 14, has passed. A Standard Shipping date is not listed.<br>"
          '<span class="muted small">Orders must be placed before 11:59 pm on the date listed. Add 4 days for personalisation orders. '
@@ -5926,7 +5927,7 @@ def build_christmas_cutoffs():
     )
     faq = [
         ("How current are these dates?",
-         "We opened each shop's page and each carrier's page on Tuesday, Dec 15, 2026, around 7:16 AM ET. "
+         "We opened each shop's page and each carrier's page on Wednesday, Dec 16, 2026, around 7:15 AM ET. "
          "A shop can change a cutoff after we read it, so confirm on the shop's page before you order."),
         ("Why do so many shops say not posted yet?",
          "We only list a date when the shop itself published a 2026 Christmas or holiday order cutoff. "
@@ -5958,7 +5959,7 @@ def build_christmas_cutoffs():
 {crumbs(("guides/", "Guides"), (fname, "Christmas delivery order dates (2026)"))}
 <p class="eyebrow">Guide · Christmas delivery 2026 · checked {checked}, {n_posted} shops have posted a cutoff</p>
 <h1>{title}</h1>
-<p class="lede">Some stationery shops have posted a last day to order if you want a Christmas delivery in 2026. This page lists only those dates, taken from each shop's own page, plus recommended ship-by dates from USPS, UPS and FedEx. We last opened every source on Tuesday, Dec 15, 2026, around 7:16 AM ET. Dates can change, so confirm on the shop's page before you order.</p>
+<p class="lede">Some stationery shops have posted a last day to order if you want a Christmas delivery in 2026. This page lists only those dates, taken from each shop's own page, plus recommended ship-by dates from USPS, UPS and FedEx. We last opened every source on Wednesday, Dec 16, 2026, around 7:15 AM ET. Dates can change, so confirm on the shop's page before you order.</p>
 {signup()}
 <section class="card" id="quick">
   <h2>When is the last day to order stationery for Christmas delivery?</h2>
@@ -5966,7 +5967,7 @@ def build_christmas_cutoffs():
     <li>{E(christmas_ahead_sentence())}</li>
     <li><strong>{n_posted} shops we list</strong> have published a 2026 Christmas or holiday order cutoff. The other {n_waiting} have not posted one yet.</li>
     <li>This guide covers all {n_posted + n_waiting} shops we list. We stock-check {N_STORES} of them, and the rest are listed as links, so {n_posted} posted plus {n_waiting} not yet adds up to {n_posted + n_waiting}.</li>
-    <li>Kinokuniya USA's last day to order for Christmas delivery, Thursday, Dec 3, has passed. Baum-kuchen's, Monday, Dec 7, has passed too, and so has Goulet's FedEx Economy international option on the same day. Minimaru's Parcel Post cutoff to the Northern Territory, Wednesday, Dec 9, has passed. The Friday, Dec 11 cutoffs have passed too: Goulet's FedEx Priority international option, Minimaru's Parcel Post to Western Australia, and Milligram's Standard Shipping to NT and WA. The Monday, Dec 14 cutoffs have passed too: Laywine's Standard to the rest of Canada and Standard International, M.Lovewell's, Lovenotebooks' standard shipping, Minimaru's Parcel Post to NSW, ACT, Qld, SA and Tas, and Milligram's Express Shipping to New Zealand and international.</li>
+    <li>Kinokuniya USA's last day to order for Christmas delivery, Thursday, Dec 3, has passed. Baum-kuchen's, Monday, Dec 7, has passed too, and so has Goulet's FedEx Economy international option on the same day. Minimaru's Parcel Post cutoff to the Northern Territory, Wednesday, Dec 9, has passed. The Friday, Dec 11 cutoffs have passed too: Goulet's FedEx Priority international option, Minimaru's Parcel Post to Western Australia, and Milligram's Standard Shipping to NT and WA. The Monday, Dec 14 cutoffs have passed too: Laywine's Standard to the rest of Canada and Standard International, M.Lovewell's, Lovenotebooks' standard shipping, Minimaru's Parcel Post to NSW, ACT, Qld, SA and Tas, and Milligram's Express Shipping to New Zealand and international. The Tuesday, Dec 15 cutoffs have passed too: Goulet's US Standard, Minimaru's Parcel Post to Victoria and Express Post to Western Australia and the Northern Territory, and Milligram's Standard Shipping to VIC, NSW, QLD and SA.</li>
     <li>The shop dates are what each shop's own page said when we read them. They are not a delivery guarantee.</li>
     <li>USPS, UPS and FedEx dates in the carrier section come from the carriers' own 2026 pages. They are not shop cutoffs.</li>
   </ul>
@@ -6028,7 +6029,7 @@ def build_christmas_cutoffs():
   <li id="src-xmas-5"><a href="https://lovenotebooks.com/pages/holiday-shipping-calendar" rel="noopener" target="_blank">Holiday shipping calendar</a>, Lovenotebooks. Domestic USA standard, priority and express last-order dates, read {checked}. The calendar does not print the year; the page's sitemap lastmod was October 10, 2026.</li>
   <li id="src-xmas-6"><a href="https://www.baum-kuchen.net/" rel="noopener" target="_blank">Baum-kuchen homepage</a>. Homepage announcement bar with the December 7 order-by date for delivery before December 24, read {checked}. The bar does not print the year.</li>
   <li id="src-xmas-7"><a href="https://blesket.com/pages/stationery-store-near-toronto" rel="noopener" target="_blank">Stationery store near Toronto</a>, Blesket Canada. Friday, December 18 online order-by date, December 23 store pickup, and the December 24, 2026 to January 4, 2027 closure, read {checked}.</li>
-  <li id="src-xmas-8"><a href="https://usa.kinokuniya.com/" rel="noopener" target="_blank">Kinokuniya USA homepage</a>. Homepage banner asking customers to place orders by Thursday, December 3, and stating that Christmas delivery is not guaranteed, read {checked}. The banner does not print the year.</li>
+  <li id="src-xmas-8"><a href="https://usa.kinokuniya.com/" rel="noopener" target="_blank">Kinokuniya USA homepage</a>. Homepage banner asking customers to place orders by Thursday, December 3, and stating that Christmas delivery is not guaranteed; the banner did not print the year. On our {checked} check the homepage bar linked to holiday hours instead and showed no order-by date.</li>
   <li id="src-xmas-9"><a href="https://minimaru.com/pages/sending-gifts-for-christmas" rel="noopener" target="_blank">Christmas order-by dates</a>, Minimaru. Australia and New Zealand Parcel Post and Express Post last-order dates by region, read {checked}. The page shows the weekday and date without a year; its date tags carry 2026 (for example 2026-12-15), and the page was updated Nov 28, 2026.</li>
   <li id="src-xmas-10"><a href="https://www.thepapermouse.com/policies/shipping-policy" rel="noopener" target="_blank">2026 Holiday Shipping Schedule</a>, The Paper Mouse shipping policy. US Standard, USPS Priority Mail and Priority Mail Express order-by dates and the December 24 in-store pickup cutoff, read {checked}.</li>
   <li id="src-xmas-11"><a href="https://milligram.com/pages/shipping" rel="noopener" target="_blank">Shipping</a>, Milligram. Christmas Delivery table of Standard and Express order-by dates by region, and the note that it no longer ships to the United States, read {checked}. The table shows the weekday and date without a year; the weekdays match 2026.</li>
