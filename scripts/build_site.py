@@ -4656,6 +4656,37 @@ DG_COLS = [  # (column heading, store_id, canonicals whose live stock fills the 
     ("Scribbles That Matter Dotted Journal Pro", "scribbles", ("stm-pro", "stm-iconic")),
     ("Notebook Therapy Tsuki 160GSM", "notebooktherapy", ("nt-tsuki-160",)),
 ]
+# How many distinct designs to show before the Archer and Olive disclosure (owner, Dec 15, 2026).
+AO_STOCK_PREVIEW = 3
+
+def in_stock_names(store_id, labels):
+    """The 'In stock:' line under a compare-table count.
+
+    Archer and Olive's column is one long semicolon-separated list of versions. Show one
+    version from each of the first few designs, and keep every version in a native
+    <details> so the full list stays in the HTML. The other columns keep the one-line list.
+    """
+    if not labels:
+        return ""
+    full = "; ".join(labels)
+    def span(names):
+        return f'<span class="muted small">In stock: {E(names)}</span>'
+    if store_id != "archerolive":
+        return "<br>" + span(full)
+    reps, seen = [], set()
+    for label in labels:
+        design = label.split(" · ", 1)[0]
+        if design in seen:
+            continue
+        seen.add(design)
+        reps.append(label)
+        if len(reps) == AO_STOCK_PREVIEW:
+            break
+    if len(reps) >= len(labels):
+        return "<br>" + span(full)
+    summary = f"Show all {len(labels)} in-stock versions"
+    return ("<br>" + span("; ".join(reps))
+            + f'<details><summary class="muted small">{E(summary)}</summary>{span(full)}</details>')
 
 def build_dotgrid_guide():
     fname = DG_GUIDE_SLUG + "/"
@@ -4688,8 +4719,8 @@ def build_dotgrid_guide():
         if not ls:
             return f'<a href="{DOTGRID_SLUG}/#{jump[store_id]}">Live stock</a>'
         buy = [l["label"] for l in ls if l["status"] in BUYABLE]
-        names = f'<br><span class="muted small">In stock: {E("; ".join(buy))}</span>' if buy else ""
-        return f'<strong>{len(buy)} of {len(ls)}</strong> versions we track · <a href="{DOTGRID_SLUG}/#{jump[store_id]}">live stock</a>{names}'
+        return (f'<strong>{len(buy)} of {len(ls)}</strong> versions we track · '
+                f'<a href="{DOTGRID_SLUG}/#{jump[store_id]}">live stock</a>{in_stock_names(store_id, buy)}')
     if "notebooktherapy" in link_only_ids:
         nt_link = (f'<p><a href="{DOTGRID_SLUG}/#{jump["notebooktherapy"]}">Notebook Therapy on the tracker</a> '
                    f'<span class="muted small">(link only: we don\'t check its stock, so no status is shown)</span></p>')
@@ -5003,7 +5034,9 @@ def build_gift_guide():
                 "Our Dump First, Sort Later journal",
                 "Our 5-Minute Shutdown journal",
                 "Level Up! My 2027 Planner, paperback"]
-    own = [f'<tr><td><a href="shop/">{E(n)}</a></td><td><span class="muted small">Ours; not stock-checked</span></td></tr>'
+    # Owner, Dec 15, 2026: these six books are made by us and sold on Amazon. The cell is
+    # that fact, not a stock check, and it is not an Amazon link.
+    own = [f'<tr><td><a href="shop/">{E(n)}</a></td><td><span class="muted small">Made by us, sold on Amazon</span></td></tr>'
            for n in own_rows]
     own.extend(gift_printable_rows())
     faq = [
