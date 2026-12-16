@@ -947,5 +947,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "sailor-pen-show-2025"
+ },
+ {
+  "at": "2026-12-16T23:29:34+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "Sailor's Voyage 20th Anniversary ink set (limited edition)",
+  "url": "https://yosekastationery.com/products/sailor-s-voyage-20th-anniversary-ink-set-limited-edition",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "sailor-voyage-20th"
  }
 ]
