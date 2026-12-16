@@ -9444,5 +9444,23 @@
   "url": "https://www.leuchtturm1917.us/products/hardcover-notebook?variant=48072862597365",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T18:53:54+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · V&A: Welcome to the V&A",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-v-a-series-welcome-to-the-v-a",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T18:54:48+00:00",
+  "store_id": "leuchtturm-us",
+  "store": "Leuchtturm1917 US (official)",
+  "label": "Hardcover Medium (A5) · dotted · Forest Green",
+  "url": "https://www.leuchtturm1917.us/products/hardcover-notebook?variant=48072865677557",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
