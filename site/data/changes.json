@@ -9409,5 +9409,43 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T19:50:42+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "Hardcover Medium (A5) · ruled · Navy",
+  "url": "https://www.thejournalshop.com/products/leuchtturm1917-classic-hardcover-notebook-a5?variant=42957432094954",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T19:50:42+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "Hardcover Medium (A5) · blank · Port Red",
+  "url": "https://www.thejournalshop.com/products/leuchtturm1917-classic-hardcover-notebook-a5?variant=42957432815850",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T19:50:42+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "Hardcover Medium (A5) · dotted · Rising Sun",
+  "url": "https://www.thejournalshop.com/products/leuchtturm1917-classic-hardcover-notebook-a5?variant=42957120012522",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T19:50:42+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "Hardcover Medium (A5) · dotted · Stone Blue",
+  "url": "https://www.thejournalshop.com/products/leuchtturm1917-classic-hardcover-notebook-a5?variant=42957120078058",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
