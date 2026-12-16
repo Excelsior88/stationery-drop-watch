@@ -525,6 +525,21 @@ def guide_modified(fn):
     import json as _j
     return _j.loads(GUIDE_DATES.read_text())[fn.__name__]["date"]
 
+def iso_date_detroit(iso):
+    """Calendar date of a check timestamp in America/Detroit, the zone the guide dates use."""
+    when = dt.datetime.fromisoformat(iso)
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=dt.timezone.utc)
+    return when.astimezone(DETROIT).date().isoformat()
+
+def article_modified(fn, *checks):
+    """Later of the template date and any real check dates, so dateModified does not sit behind the last check."""
+    dates = [guide_modified(fn)]
+    for iso in checks:
+        if iso:
+            dates.append(iso_date_detroit(iso))
+    return max(dates)
+
 STATUS = {"in_stock": "In stock", "preorder": "Preorder", "coming_soon": "Not yet on sale",
           "sold_out": "Sold out", "unknown": "Couldn't check"}
 DOTGRID_SLUG = SECTIONS["dotgrid"]["slug"]
@@ -580,7 +595,7 @@ TITLE_OVERRIDES = {
     "Hobonichi Techo vs Cousin vs Weeks (2027): sizes, layouts, who each suits": "Hobonichi Techo vs Cousin vs Weeks",
     "Best dot grid journals compared: Archer and Olive vs Leuchtturm1917 vs Scribbles That Matter vs Notebook Therapy": "Best dot grid journals compared",
     "Hobonichi Techo January-start vs April-start: which one should you buy?": "Hobonichi 2027 restocks: January-start vs April-start",
-    "Last day to order stationery for Christmas delivery, shop by shop (2026)": "Last order dates for Christmas 2026",
+    "Last day to order stationery for Christmas delivery, shop by shop (2026)": "Last day to order stationery for Christmas 2026",
 }
 DESC_OVERRIDES = {
     "Dot grid journals compared: paper weight (gsm), pages, size and features for Archer and Olive, Leuchtturm1917, Scribbles That Matter and Notebook Therapy, from each maker's page, plus live stock.":
@@ -1611,6 +1626,7 @@ def build_hobo_tracker():
   {eyebrow("Hobonichi Techo 2027", f"{len({p['store_id'] for p in prods})} Hobonichi shops", f"{N_STORES} across all trackers", f"checked {CHECK_FREQ}")}
   <h1>Hobonichi 2027 restock tracker</h1>
   <p class="lede">We check the official Hobonichi store and independent shops for sold-out Hobonichi planners and covers, and tell you when they come back.</p>
+  {christmas_order_line()}
   {signup_for(section="hobonichi", compact=True)}
   {hero_facts(prods)}
   {also_tracked(HOBO_TRACKER)}
@@ -2835,7 +2851,11 @@ def design_title_candidates(d):
 def design_seo_title(d):
     """Search title that keeps "restock" (and "2027" on Hobonichi pages) within TITLE_LIMIT.
     Tries the full design name, then without an artist or brand prefix ("tanakadaisuke: "),
-    then without the word "tracker", then the short family wording."""
+    then without the word "tracker", then the short family wording.
+    seo_title is an owner-picked wording that already fits, used when the automatic candidates drop Hobonichi."""
+    custom = d.get("seo_title")
+    if custom and len(custom) <= TITLE_LIMIT:
+        return custom
     pairs = design_title_candidates(d)
     for title, _name in pairs:
         if len(title) <= TITLE_LIMIT:
@@ -2865,8 +2885,14 @@ def design_seo_desc(d, shops):
         # Name Hobonichi and 2027. The design name is the one the search title already uses.
         # The shop count is the same live count the page shows. No extra confirmation sentence.
         product = "Hobonichi Weeks Mega 2027" if d["parent"] == "hobonichi-weeks-mega-2027" else "Hobonichi Weeks 2027"
-        return (f'Is the {product} {design_search_name(d)} in stock? Live status at {shops} {word}, '
+        name = design_search_name(d)
+        designer = d.get("designer") or ""
+        by = f" by {designer}" if designer and designer not in name and designer not in product else ""
+        text = (f"Is the {product} {name}{by} in stock? Live status at {shops} {word}, "
                 "with a link to each shop's listing.")
+        if by and len(text) > DESC_LIMIT:
+            text = text.replace(by, "", 1)
+        return text
     fam = design_family(d["parent"])
     head = f'Is {d["name"]} in stock? Live {fam} status at {shops} {word}'
     # Longest wording first. The first complete sentence pair that fits DESC_LIMIT is used.
@@ -3064,7 +3090,9 @@ def build_group(g, oe=None):
     links = "".join(f'<li><a href="{design_fname(d)}">{E(d["name"])}</a></li>' for d in ds)
     design_nav = (f'<details class="design-fold"><summary>Design pages ({len(ds)})</summary>'
                   f'<ul class="link-list">{links}</ul></details>') if ds else ""
-    faq_html, faq_ld = tracker_good_to_know(g.get("guide_q", HOBO_NOTE_Q), g.get("guide", HOBO_NOTE))
+    xmas = christmas_order_line() if g["slug"] in ("hobonichi-weeks-2027", "hobonichi-weeks-mega-2027") else ""
+    extra_faq = everyday_stock_faq() if g["slug"] == EVERYDAY_SLUG else ()
+    faq_html, faq_ld = tracker_good_to_know(g.get("guide_q", HOBO_NOTE_Q), g.get("guide", HOBO_NOTE), extra_faq)
     body = f"""
 <div class="product-page">
 {crumbs(*hub_trail(g), (g["slug"] + "/", g["short"]))}
@@ -3073,6 +3101,7 @@ def build_group(g, oe=None):
   <h1>{E(g['h1'])}</h1>
   <p class="lede">{E(g['intro'])}</p>
   {g["after_lede"]() if g.get("after_lede") else ""}
+  {xmas}
   {group_signup(g, buy)}
   {hero_facts(ls)}
   {also_tracked(g["slug"] + "/") if ext and not g.get("parent") else ""}
@@ -3167,10 +3196,12 @@ DESIGNS = [
          match=lambda p: p.get("canonical") == "weeks-floral-remedy",
          why="Regular 2027 Weeks hardcover, January start. Official listing includes English and Japanese. Retailer rows here are the English book. Not a Weeks cover."),
     dict(parent="hobonichi-weeks-2027", slug="once-in-spring", name="Akiko Miyakoshi: Once, in Spring", full="Hobonichi Weeks 2027 Akiko Miyakoshi Once, in Spring",
-         match=lambda p: p.get("canonical") == "weeks-once-in-spring",
+         match=lambda p: p.get("canonical") == "weeks-once-in-spring", designer="Akiko Miyakoshi",
          why="Regular 2027 Weeks hardcover book, January start, Monday start. The official listing includes English and Japanese. The other matched shops sell the English book."),
     dict(parent="hobonichi-weeks-2027", slug="meteor-shower-in-the-light-blue-forest", name="Meteor Shower in the Light Blue Forest", full="Hobonichi Weeks 2027 Hiroko Kubota Meteor Shower in the Light Blue Forest",
-         match=lambda p: p.get("canonical") == "weeks-meteor-shower",
+         match=lambda p: p.get("canonical") == "weeks-meteor-shower", designer="Hiroko Kubota",
+         # The official name is 59 characters with Hobonichi, Weeks and 2027. " restock" does not fit.
+         seo_title="Hobonichi Weeks 2027 Meteor Shower in the Light Blue Forest",
          why="Regular 2027 Weeks hardcover book, January start, Monday start. The official listing includes English and Japanese. The other matched shops sell the English book."),
     dict(parent="hobonichi-weeks-2027", slug="nothing-to-hide-yellow", name="beautiful people: Nothing to Hide (Yellow)", full="Hobonichi Weeks 2027 cover beautiful people Nothing to Hide (Yellow)",
          match=lambda p: p.get("canonical") == "weeks-beautiful-people-yellow",
@@ -3299,6 +3330,7 @@ DESIGN_ABOUT = {'hobonichi-weeks-2027/bow-tie-sheep-sheep-sheep': "Bow & Tie: Sh
 
 DESIGN_ABOUT.update({
     "hobonichi-weeks-2027/moomin-a-day-in-the-life-of-snufkin": "Moomin: A Day in the Life of Snufkin is a Moomin collaboration, a 2027 Weeks hardcover book, January start, Monday start. Hobonichi describes the cover as necktie fabric with a woven texture on a deep green background, with Snufkin fishing, playing music and spending time with Moomintroll, bronze thread in the ornaments on his hat, and 2027 foil-pressed in gold. Hobonichi's own listing is the English edition. It is not a Weeks Mega.",
+    "hobonichi-weeks-mega-2027/candy-dream": "Bow & Tie: Candy Dream is a Bow & Tie series design, a 2027 Weeks Mega hardcover book, January start, Monday start. Hobonichi describes the cover as the textured, shiny fabric used in neckties, with colorful candies scattered across a deep navy backdrop: wrapped candy, classic lollipops, swirly pinwheel lollipops, fluffy cotton candy, juicy soft candies, and traditional Kintaro candy with a face, woven in that fabric. Pinks, yellows, and emerald blues sit against the navy. Hobonichi lists the Mega with 219 pages of grid paper in the English version (215 in the Japanese), about three times the grid pages of the standard Weeks. Hobonichi's own listing includes the English and Japanese books. It is not the standard Weeks.",
     "hobonichi-weeks-mega-2027/poppy-red": "Colors: Poppy Red is a Colors design, a 2027 Weeks Mega hardcover book, January start, Monday start. Hobonichi describes the cover as a finely woven bookbinding textile in scarlet, with 2027 foil-pressed in gold. Hobonichi lists the Mega with 215 pages of grid paper (219 in the English version), about three times the grid pages of the standard Weeks, and it weighs 180 g and is 15 mm thick. Hobonichi's own listing includes the English and Japanese books. Some shops also list a standard Weeks in Poppy Red. That is a different book and is not on this page.",
     "hobonichi-techo-2027-covers/akiko-miyakoshi-airport-a6": "Akiko Miyakoshi: An Airport at Night is a cover for the Hobonichi A6 Original book, cover only. Hobonichi's listing is that one A6 cover. The same design is also listed as an A5 cover, which has its own page; stock is tracked separately for each size. Kinokuniya USA lists it under JAN 4580812708784.",
     "hobonichi-techo-2027-covers/va-strawberry-thief-a6": "V&A Series: Strawberry Thief is a cover for the Hobonichi A6 Original book, cover only. Hobonichi's listing is that one A6 cover.",
@@ -3610,6 +3642,37 @@ def design_extra_qa(d, ls):
                    f"We check {CHECK_FREQ}, so a faster sell-out shows up at the next check."))
     return qa
 
+# Design pages in the Dec 16 indexing batch. The stock sentence is the same answer the FAQ already gives.
+ANSWER_LEAD_DESIGNS = {
+    ("hobonichi-weeks-2027", "moomin-a-day-in-the-life-of-snufkin"),
+    ("hobonichi-weeks-mega-2027", "candy-dream"),
+    ("hobonichi-weeks-2027", "once-in-spring"),
+    ("hobonichi-weeks-2027", "meteor-shower-in-the-light-blue-forest"),
+    ("hobonichi-weeks-2027", "leather-forest-green"),
+}
+
+def design_answer_lead(d, ls):
+    """One sentence of live stock for the indexing-batch design pages. Counts come from this run's listings."""
+    if (d["parent"], d["slug"]) not in ANSWER_LEAD_DESIGNS or not ls:
+        return ""
+    when = time_tag(stock["run_finished"])
+    checked = {l["store_id"] for l in ls if l["status"] != "unknown"}
+    buy = {l["store_id"] for l in ls if l["status"] in BUYABLE}
+    in_stock = {l["store_id"] for l in ls if l["status"] == "in_stock"}
+    if not checked:
+        return f"We couldn't check the shops that list it (checked {when}). "
+    m = len(checked)
+    if not buy:
+        return f"Not in stock or on preorder at any of the {m} shops we could check (checked {when}). "
+    n = len(buy)
+    if buy <= in_stock:
+        word = "In stock"
+    elif not in_stock:
+        word = "On preorder"
+    else:
+        word = "In stock or on preorder"
+    return f"{word} at {n} of {m} shops (checked {when}). "
+
 def build_design(d, oe=None):
     parent = next(g for g in GROUPS if g["slug"] == d["parent"])
     ls = design_listings(d)
@@ -3712,7 +3775,7 @@ def build_design(d, oe=None):
     sibs = "".join(f'<li><a href="{design_fname(x)}">{E(x["name"])}</a></li>' for x in designs_of(d["parent"]) if x is not d)
     others = (f'<li><a href="{parent["slug"]}/">All {E(parent["short"])} designs</a></li>' + sibs
               + (f'<li><a href="{HOBO_TRACKER}#tracker">Hobonichi tracker (every listing)</a></li>' if sec == "hobonichi" else f'<li><a href="{parent["slug"]}/#tracker">Every listing on the {E(parent["short"])} page</a></li>'))
-    intro = (f'{E(design_about(d))} This page shows its stock at every shop we track, checked {CHECK_FREQ}. '
+    intro = (f'{design_answer_lead(d, ls)}{E(design_about(d))} This page shows its stock at every shop we track, checked {CHECK_FREQ}. '
              f'For every design, see the <a href="{parent["slug"]}/">{E(parent["short"])} restock page</a>.')
     if d["slug"].startswith("leuchtturm1917-") and everyday_see_also():
         intro += " " + everyday_see_also(tag="")
@@ -3828,10 +3891,49 @@ TRACKER_FAQ = (
      "We don't show prices, because they change and differ by shop. Check the shop's page."),
 )
 
-def tracker_good_to_know(question, answer_html):
-    """The same three questions on every tracker, then that tracker's own note. All closed."""
+def everyday_stock_faq():
+    """Two stock questions for Everyday notebooks, answered from this run's listings. No hardcoded counts."""
+    when = fmt_et(stock["run_finished"])
+    stamp = time_tag(stock["run_finished"])
+
+    def rows(cids):
+        return [p for p in stock["products"] if p.get("canonical") in cids and section_of(p) == "everyday"]
+
+    def answer(ls):
+        checked = [l for l in ls if l["status"] != "unknown"]
+        shops = {l["store_id"] for l in checked}
+        inn = [l for l in checked if l["status"] == "in_stock"]
+        pre = [l for l in checked if l["status"] == "preorder" and l["store_id"] not in {x["store_id"] for x in inn}]
+        n, m = len({l["store_id"] for l in inn}), len(shops)
+        if not m:
+            plain = f"We couldn't check the shops that list it at the last check ({when})."
+        elif n:
+            plain = f"Yes, at {n} of {m} shops at the last check ({when}): {names_and(names_by_shop(inn))}."
+            if pre:
+                plain += f" On preorder, and not in stock, at {names_and(names_by_shop(pre))}."
+        elif pre:
+            plain = (f"Not in stock. On preorder at {len({l['store_id'] for l in pre})} of {m} shops "
+                     f"at the last check ({when}): {names_and(names_by_shop(pre))}.")
+        else:
+            plain = f"No. At the last check ({when}) none of the {m} shops had it in stock or on preorder."
+        return E(plain).replace(E(when), stamp, 1), plain
+
+    out = []
+    ruled = rows({"lt-hardcover-a5-ruled"})
+    if ruled:
+        html_a, plain = answer(ruled)
+        out.append(("Is the Leuchtturm1917 Hardcover Medium (A5) ruled notebook in stock?", html_a, plain))
+    webbies = rows({"rhodia-webbie-a5-lined", "rhodia-webbie-a5-blank"})
+    if webbies:
+        html_a, plain = answer(webbies)
+        out.append(("Are Rhodia Classic Webnotebooks in stock?", html_a, plain))
+    return out
+
+def tracker_good_to_know(question, answer_html, extra=()):
+    """The same three questions on every tracker, then that tracker's own note. All closed.
+    extra is (question, html answer, plain answer) from live data, shown first."""
     plain = html.unescape(re.sub(r"<[^>]+>", "", answer_html))
-    pairs = [(q, E(a), a) for q, a in TRACKER_FAQ] + [(question, answer_html, plain)]
+    pairs = list(extra) + [(q, E(a), a) for q, a in TRACKER_FAQ] + [(question, answer_html, plain)]
     html_ = "".join(f'<details class="faq-item"><summary>{E(q)}</summary><p>{body}</p></details>' for q, body, _plain in pairs)
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain_a}} for q, _body, plain_a in pairs]}
@@ -3978,6 +4080,14 @@ HOBO_GUIDES = [(WTB_SLUG + "/", "Where to buy the Techo 2027"), (VS_SLUG + "/", 
 INKVENT_SLUG = "where-to-buy-diamine-inkvent-2026"
 INKVENT_PUBLISHED = "2026-11-28"  # planned live date; move it if the PR merges later
 XMAS_SLUG = "last-day-to-order-for-christmas-delivery-2026"
+XMAS_LINK_THROUGH = dt.date(2026, 12, 24)  # the guide is for 2026 Christmas delivery; drop the promo line after Dec 24
+
+def christmas_order_line(today=None):
+    """Short link to the Christmas cutoff guide, through Dec 24, 2026 (America/Detroit)."""
+    today = today or dt.datetime.now(DETROIT).date()
+    if today > XMAS_LINK_THROUGH:
+        return ""
+    return f'<p class="small">Christmas delivery: <a href="{XMAS_SLUG}/">last day to order, shop by shop</a>.</p>'
 FN_GUIDE_SLUG = "field-notes-quarterly-editions"
 FN_GUIDE_PUBLISHED = "2026-12-13"  # planned live date; move it if the PR merges later
 XMAS_PUBLISHED = "2026-12-01"  # planned live date; move it if the PR merges later
@@ -3990,14 +4100,14 @@ GUIDES = HOBO_GUIDES + [(DG_GUIDE_SLUG + "/", "Best dot grid journals compared")
 GUIDES_LASTMOD = "2026-10-29"
 GIFT_PUBLISHED = "2026-11-20"  # PR #52 merged Fri Nov 20, 2026, 9:13 AM ET
 DG_GUIDE_LASTMOD = "2026-11-20"  # STM Pro sizes, Leuchtturm formats, and TN wording (America/Detroit)
-GUIDE_BLURBS = {WTB_SLUG + "/": "Which shops have each 2027 Original A6, Cousin A5, Weeks and Weeks Mega in stock right now, checked about every 30 minutes, plus tips for catching a restock.",
+GUIDE_BLURBS = {WTB_SLUG + "/": "Which shops have each 2027 Original A6, Planner A6, Cousin A5, Weeks, Weeks Mega, HON and covers in stock right now, checked about every 30 minutes, plus tips for catching a restock.",
                 VS_SLUG + "/": "Size, weight, daily vs weekly layout and pages for the three most popular Hobonichi books, from Hobonichi's own specs, and who each one suits.",
                 JAN_APR_SLUG + "/": "Hobonichi's April-start (Spring) techo comes in fewer versions than the January-start edition and goes on sale on February 1.",
                 JP_SLUG + "/": "April-start Hobonichi books come only in Japanese. What matches the English edition, what doesn't, and how people who don't read Japanese cope, from Hobonichi's own pages.",
                 "hobonichi-2027/": "When the 2027 planners launched, the October wave, and when restocks usually land, with sources.",
                 DG_GUIDE_SLUG + "/": "Archer and Olive vs Leuchtturm1917 vs Scribbles That Matter vs Notebook Therapy: paper gsm, pages, size and features from each maker's own page, with live stock where we check it.",
                 "holiday-stationery-gift-guide-2026/": "Hobonichi, Leuchtturm1917, Archer and Olive and other dot grid gifts, each with live stock from our last check, plus planners and printables we make.",
-                XMAS_SLUG + "/": "Last-order dates from thirteen shops that have published a 2026 Christmas cutoff, the rest marked not posted yet, plus USPS, UPS and FedEx ship-by dates.",
+                XMAS_SLUG + "/": "Last day to order for Christmas 2026: which tracked shops have posted a cutoff, and USPS, UPS and FedEx ship-by dates.",
                 INKVENT_SLUG + "/": "Which shops have Diamine's 2026 Inkvent calendar and last year's Teal Edition 50 ml bottles right now, with what's inside and pen-care notes.",
                 FN_GUIDE_SLUG + "/": "What a Field Notes Quarterly Edition is, the current Daybook, recent editions and which are still in shops, how the subscription works, and where to buy, with live stock."}  # last copy change on the guide pages (sitemap lastmod floor)
 H_SRC = {  # official Hobonichi pages used for product facts
@@ -4119,16 +4229,17 @@ def _shop_table(ls, links=()):
 <tbody>{"".join(rows)}</tbody></table></div>'''
 
 def build_where_to_buy():
-    guide_updated(build_where_to_buy)  # template date behind dateModified; stock rebuilds do not move it (audit 2026-12-05)
+    guide_updated(build_where_to_buy)  # template date; Article dateModified is the later of this and the stock check
     fname = WTB_SLUG + "/"
     hobo = hobo_products()
     groups = [g for g in GROUPS if g_sec(g) == "hobonichi"]
     last = time_tag(stock["run_finished"])
-    quick, secs = [], []
+    quick, secs, formats = [], [], []
     for g in groups:
         ls = group_listings(g)
         if not ls:
             continue
+        formats.append(g["short"])
         shops = len({l["store_id"] for l in ls})
         buy = _buy_shops(ls)
         quick.append(f'<li><a href="#{E(g["slug"])}">{E(g["short"])}</a>: in stock or on preorder at '
@@ -4156,6 +4267,7 @@ def build_where_to_buy():
     tip_split = (f" Right now, {n_split} of the products we track are sold out at one shop but still available at another." if n_split else "")
     n_buy_shops = len(_buy_shops(hobo))
     n_shops = len({l["store_id"] for l in hobo})
+    format_list = names_and(formats)
     faq = [
         ("Where can I buy the Hobonichi Techo 2027?",
          f"At the official Hobonichi Online Store and at independent stationery shops. At our last check ({fmt_et(stock['run_finished'])}), "
@@ -4178,7 +4290,8 @@ def build_where_to_buy():
 {crumbs(("guides/", "Guides"), (fname, "Where to buy"))}
 {eyebrow("Guide", "Hobonichi Techo 2027", f"live stock from {n_shops} shops")}
 <h1>Where to buy the Hobonichi Techo 2027</h1>
-<p class="lede">Which shops have the 2027 Original A6, Cousin A5, Weeks, Weeks Mega, and A6 and A5 covers right now, edition by edition. Every status below is what the shop's own product data said at our last check, {last}.</p>
+<p class="lede">Right now, {n_buy_shops} of the {n_shops} shops we track have at least one 2027 Hobonichi item in stock or on preorder (last check {last}). Below is each edition, shop by shop: {E(format_list)}. Every status below is what the shop's own product data said at that check.</p>
+{christmas_order_line()}
 {signup()}
     <section class="card" id="quick">
       <h2>Where can you buy the Hobonichi Techo 2027 right now?</h2>
@@ -4214,13 +4327,16 @@ def build_where_to_buy():
 {related_block(fname)}
 </article>"""
     art = {"@context": "https://schema.org", "@type": "Article", "headline": "Where to buy the Hobonichi Techo 2027",
-           "datePublished": "2026-10-29", "dateModified": guide_modified(build_where_to_buy), "url": url_for(fname), "image": OG_IMAGE,
+           "datePublished": "2026-10-29", "dateModified": article_modified(build_where_to_buy, stock["run_finished"]), "url": url_for(fname), "image": OG_IMAGE,
            "author": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE},
            "publisher": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "assets/brand/icon-512.png"}}}
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
-    return fname, page(fname, "Where to buy Hobonichi Techo 2027",
-                       f"Where to buy the Hobonichi Techo 2027 Original A6, Cousin A5, Weeks and Weeks Mega: which of {n_shops} shops have each one in stock, plus restock tips.",
+    title = f"Where to buy Hobonichi Techo 2027: live stock at {n_shops} shops"
+    if len(title) > TITLE_LIMIT:
+        title = "Where to buy Hobonichi Techo 2027"
+    desc = f"Where to buy the Hobonichi Techo 2027: {format_list} at {n_shops} shops, checked {CHECK_FREQ}."
+    return fname, page(fname, title, desc,
                        body, ld=(crumbs_ld(("guides/", "Guides"), (fname, "Where to buy the Hobonichi Techo 2027")), art, faq_ld))
 
 def build_vs():
@@ -5263,13 +5379,45 @@ def build_inkvent():
     desc = (f"Where to buy the Diamine Inkvent 2026 calendar ({n_cal} shops) and Teal 50 ml bottles ({n_teal} shops): live stock, what's inside and pen care.")
     guide_updated(build_inkvent)  # records the template date that guide_modified() and the sitemap read
     published = INKVENT_PUBLISHED
-    modified = max(published, guide_modified(build_inkvent))
+    modified = max(published, article_modified(build_inkvent, INK_STOCK.get("run_finished")))
+    if not cal_by:
+        cal_clause = ""
+    elif not cal_checked:
+        cal_clause = f"we couldn't check the {n_cal} shops for the 2026 Burgundy Edition calendar"
+    elif cal_buy:
+        verb = "has" if len(cal_buy) == 1 else "have"
+        cal_clause = (f"{len(cal_buy)} of the {n_cal} shops we check ({names_and(cal_buy)}) {verb} the 2026 Diamine Inkvent "
+                      "Burgundy Edition calendar in stock or on preorder")
+    elif len(cal_checked) != n_cal:
+        cal_clause = f"none of the {len(cal_checked)} shops we could check had the 2026 Burgundy Edition calendar in stock or on preorder"
+    else:
+        cal_clause = f"none of the {n_cal} shops we check had the 2026 Burgundy Edition calendar in stock or on preorder"
+    if not teal_by:
+        teal_clause = ""
+    elif teal_all_unknown:
+        teal_clause = f"we couldn't check the {n_teal} shops for Teal Edition 50 ml bottles"
+    elif teal_buy:
+        verb = "has" if len(teal_buy) == 1 else "have"
+        teal_clause = f"{len(teal_buy)} of the {n_teal} shops we check {verb} at least one Teal Edition 50 ml bottle in stock"
+    else:
+        teal_clause = f"none of the {n_teal} shops we check had a Teal Edition 50 ml bottle in stock"
+    bits = [c for c in (cal_clause, teal_clause) if c]
+    if len(bits) == 2:
+        ink_lead = f"Right now, {bits[0]}, and {bits[1]} (last ink check {last}). "
+    elif bits:
+        ink_lead = f"Right now, {bits[0]} (last ink check {last}). "
+    else:
+        ink_lead = ""
+    if ink_lead:
+        ink_lead += "Every status below is what each shop's own product data said at that check."
+    else:
+        ink_lead = f"Every status below is what the shop's own product data said at our last ink check, {last}."
     body = f"""
 <article class="prose guide">
 {crumbs(("guides/", "Guides"), (fname, "Where to buy Diamine Inkvent 2026"))}
 {eyebrow("Guide", "Diamine Inkvent 2026", f"calendar at {n_cal} shops, Teal bottles at {n_teal}")}
 <h1>Where to buy Diamine Inkvent 2026</h1>
-<p class="lede">Which shops have Diamine's 2026 Inkvent calendar, the Burgundy Edition, and the 50 ml Teal Edition bottles from last year's calendar. Every status below is what the shop's own product data said at our last ink check, {last}.</p>
+<p class="lede">{ink_lead}</p>
 {signup_for(section="inks")}
 <section class="card" id="quick">
   <h2>Where can you buy the Diamine Inkvent 2026 calendar?</h2>
@@ -5580,6 +5728,9 @@ def build_field_notes_guide():
 # Shops that published a 2026 Christmas last-order date, in the table order on the guide.
 # Quotes and URLs were read from each shop's own page at XMAS_CHECKED. Do not infer a missing date.
 XMAS_POSTED_IDS = ("laywines", "goulet", "yoseka", "mlovewell", "lovenotebooks", "baum", "blesket", "kinousa", "minimaru", "papermouse", "milligram", "penboutique", "jennibick")
+GUIDE_BLURBS[XMAS_SLUG + "/"] = (
+    f"Last day to order for Christmas 2026: {len(XMAS_POSTED_IDS)} shops have posted a cutoff, "
+    "the rest are marked not posted yet, plus USPS, UPS and FedEx ship-by dates.")
 
 
 def tracked_shop_names():
@@ -5593,6 +5744,61 @@ def tracked_shop_names():
         names[row["id"]] = row["name"]
     return names
 
+
+# Order-by dates already written in the shop cells below. US and Canada are judged on the
+# America/Detroit calendar day. Australia is judged on Sydney's calendar day, which is ahead
+# of Detroit in the evening, so a Dec 15 Australian cutoff is not still ahead once Sydney is Dec 16.
+XMAS_AHEAD_ZONE = {"US": DETROIT, "CA": DETROIT, "AU": ZoneInfo("Australia/Sydney")}
+XMAS_AHEAD = (
+    (dt.date(2026, 12, 15), "US", "Goulet's Standard in the US"),
+    (dt.date(2026, 12, 15), "AU", "Minimaru's Parcel Post to Victoria"),
+    (dt.date(2026, 12, 15), "AU", "Minimaru's Express Post to Western Australia"),
+    (dt.date(2026, 12, 15), "AU", "Minimaru's Express Post to the Northern Territory"),
+    (dt.date(2026, 12, 15), "AU", "Milligram's Standard Shipping to VIC, NSW, QLD and SA"),
+    (dt.date(2026, 12, 16), "US", "Yoseka's order-by date"),
+    (dt.date(2026, 12, 16), "US", "Lovenotebooks' priority shipping"),
+    (dt.date(2026, 12, 16), "AU", "Minimaru's Express Post to Victoria"),
+    (dt.date(2026, 12, 16), "AU", "Minimaru's Express Post to NSW, ACT, Qld, SA and Tas"),
+    (dt.date(2026, 12, 16), "US", "The Paper Mouse's Standard Shipping"),
+    (dt.date(2026, 12, 17), "CA", "Laywine's Standard to Toronto, the GTA, Montreal, Calgary and Vancouver"),
+    (dt.date(2026, 12, 17), "US", "The Paper Mouse's USPS Priority Mail"),
+    (dt.date(2026, 12, 17), "US", "Jenni Bick's Standard Shipping"),
+    (dt.date(2026, 12, 18), "US", "Lovenotebooks' express shipping"),
+    (dt.date(2026, 12, 18), "CA", "Blesket's online order-by date"),
+    (dt.date(2026, 12, 18), "US", "The Paper Mouse's USPS Priority Mail Express"),
+    (dt.date(2026, 12, 18), "AU", "Milligram's Express Shipping to VIC, NSW, QLD and SA"),
+    (dt.date(2026, 12, 18), "AU", "Milligram's Express Shipping to NT and WA"),
+    (dt.date(2026, 12, 18), "US", "Pen Boutique's Ground"),
+    (dt.date(2026, 12, 19), "CA", "Laywine's Expedited to Canada excluding territories"),
+    (dt.date(2026, 12, 21), "US", "Goulet's FedEx 2Day in the US"),
+    (dt.date(2026, 12, 21), "US", "Pen Boutique's Expedited"),
+    (dt.date(2026, 12, 21), "US", "Jenni Bick's 2 Day Air"),
+    (dt.date(2026, 12, 22), "CA", "Laywine's Express to Canada excluding territories"),
+    (dt.date(2026, 12, 22), "US", "Goulet's FedEx Overnight in the US"),
+    (dt.date(2026, 12, 22), "US", "Jenni Bick's Next Day Air"),
+    (dt.date(2026, 12, 23), "CA", "Blesket's store pickup"),
+    (dt.date(2026, 12, 24), "US", "The Paper Mouse's in-store pickup"),
+    (dt.date(2026, 12, 24), "CA", "Laywine's GTA same-day"),
+)
+
+def christmas_ahead_sentence(now=None):
+    """The earliest shop order-by date that has not finished in that shop's zone."""
+    if now is None:
+        now = dt.datetime.now(dt.timezone.utc)
+    elif now.tzinfo is None:
+        now = now.replace(tzinfo=DETROIT)
+    open_ = []
+    for day, zone, label in XMAS_AHEAD:
+        if now.astimezone(XMAS_AHEAD_ZONE[zone]).date() <= day:
+            open_.append((day, label))
+    if not open_:
+        return "The shop order-by dates we read have passed. The table still has each shop's wording."
+    earliest = min(day for day, _label in open_)
+    labels = [label for day, label in open_ if day == earliest]
+    when = f"{earliest.strftime('%A')}, {earliest.strftime('%b')} {earliest.day}"
+    word = "date" if len(labels) == 1 else "dates"
+    verb = "is" if len(labels) == 1 else "are"
+    return f"The earliest shop {word} still ahead {verb} {when} ({names_and(labels)})."
 
 def build_christmas_cutoffs():
     """Last day to order for Christmas delivery (2026): only dates each shop published, plus carrier dates."""
@@ -5741,8 +5947,8 @@ def build_christmas_cutoffs():
     ]
     faq_html = "".join(
         f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
-    desc = ("Thirteen shops have published 2026 Christmas order dates. "
-            "The rest of our tracked shops have not posted yet. Plus USPS, UPS and FedEx ship-by dates.")
+    desc = (f"Which stationery shops have posted a last day to order for Christmas 2026? "
+            f"{n_posted} have, with each cutoff, plus USPS, UPS and FedEx ship-by dates.")
     guide_updated(build_christmas_cutoffs)  # records the template date that guide_modified() and the sitemap read
     published = XMAS_PUBLISHED
     modified = max(published, guide_modified(build_christmas_cutoffs))
@@ -5757,9 +5963,10 @@ def build_christmas_cutoffs():
 <section class="card" id="quick">
   <h2>When is the last day to order stationery for Christmas delivery?</h2>
   <ul>
+    <li>{E(christmas_ahead_sentence())}</li>
     <li><strong>{n_posted} shops we list</strong> have published a 2026 Christmas or holiday order cutoff. The other {n_waiting} have not posted one yet.</li>
     <li>This guide covers all {n_posted + n_waiting} shops we list. We stock-check {N_STORES} of them, and the rest are listed as links, so {n_posted} posted plus {n_waiting} not yet adds up to {n_posted + n_waiting}.</li>
-    <li>Kinokuniya USA's last day to order for Christmas delivery, Thursday, Dec 3, has passed. Baum-kuchen's, Monday, Dec 7, has passed too, and so has Goulet's FedEx Economy international option on the same day. Minimaru's Parcel Post cutoff to the Northern Territory, Wednesday, Dec 9, has passed. The Friday, Dec 11 cutoffs have passed too: Goulet's FedEx Priority international option, Minimaru's Parcel Post to Western Australia, and Milligram's Standard Shipping to NT and WA. The Monday, Dec 14 cutoffs have passed too: Laywine's Standard to the rest of Canada and Standard International, M.Lovewell's, Lovenotebooks' standard shipping, Minimaru's Parcel Post to NSW, ACT, Qld, SA and Tas, and Milligram's Express Shipping to New Zealand and international. The earliest shop dates still ahead are Tuesday, Dec 15 (Goulet's Standard in the US, Minimaru's Parcel Post to Victoria and Express Post to Western Australia and the Northern Territory, and Milligram's Standard Shipping to VIC, NSW, QLD and SA). A day ends earlier in Australia than in the US, so the Australian Dec 15 dates close first.</li>
+    <li>Kinokuniya USA's last day to order for Christmas delivery, Thursday, Dec 3, has passed. Baum-kuchen's, Monday, Dec 7, has passed too, and so has Goulet's FedEx Economy international option on the same day. Minimaru's Parcel Post cutoff to the Northern Territory, Wednesday, Dec 9, has passed. The Friday, Dec 11 cutoffs have passed too: Goulet's FedEx Priority international option, Minimaru's Parcel Post to Western Australia, and Milligram's Standard Shipping to NT and WA. The Monday, Dec 14 cutoffs have passed too: Laywine's Standard to the rest of Canada and Standard International, M.Lovewell's, Lovenotebooks' standard shipping, Minimaru's Parcel Post to NSW, ACT, Qld, SA and Tas, and Milligram's Express Shipping to New Zealand and international.</li>
     <li>The shop dates are what each shop's own page said when we read them. They are not a delivery guarantee.</li>
     <li>USPS, UPS and FedEx dates in the carrier section come from the carriers' own 2026 pages. They are not shop cutoffs.</li>
   </ul>
@@ -6780,17 +6987,41 @@ def shop_faq_parts():
 def _abs_img(path):
     return BASE + path.split("?")[0].lstrip("/")
 
+def shop_book_ld(asin, url):
+    """Book markup for one printed book. Facts come from SHOP_SPECS (read from the Amazon page). No price or offers."""
+    spec = next((row for row in SHOP_SPECS if row[0] == asin), None)
+    if not spec:
+        return None
+    _asin, title, edition, binding, _trim, pages, _interior, _dating = spec
+    book = {"@type": "Book", "name": f"{title} ({edition})" if edition else title,
+            "author": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE}, "url": url}
+    fmt = {"Paperback": "https://schema.org/Paperback", "Hardcover": "https://schema.org/Hardcover"}.get(binding)
+    if fmt:
+        book["bookFormat"] = fmt
+    if str(pages).isdigit():
+        book["numberOfPages"] = int(pages)
+    return book
+
 def shop_itemlist_ld(books):
     """ItemList of what /shop lists: the Amazon books, the Etsy printables, The Print Drop and the Teachers Pay Teachers store.
-    No Product or Offer data (nothing here keeps a price current)."""
-    items = [(SHOP_LABELS[a], own_amazon_link(books[a]["url"]), _abs_img(books[a]["cover"])) for a in SHOP_ORDER]
-    items += [(e["title"], etsy_listing_url(e), _abs_img(e["img"])) for e in etsy_listings()]
-    items.append(("The Print Drop", PRINT_DROP_URL, _abs_img(PRINT_DROP_ICON)))
-    items.append(("Stationery Drop Watch on Teachers Pay Teachers", TPT_STORE, _abs_img(SHOP_TPT[0]["tiles"][0]["src"])))
+    Printed books are schema.org Book entries with no price or offers (nothing here keeps a price current)."""
+    elements = []
+    for a in SHOP_ORDER:
+        url = own_amazon_link(books[a]["url"])
+        el = {"@type": "ListItem", "name": SHOP_LABELS[a], "url": url, "image": _abs_img(books[a]["cover"])}
+        book = shop_book_ld(a, url)
+        if book:
+            el["item"] = book
+        elements.append(el)
+    for e in etsy_listings():
+        elements.append({"@type": "ListItem", "name": e["title"], "url": etsy_listing_url(e), "image": _abs_img(e["img"])})
+    elements.append({"@type": "ListItem", "name": "The Print Drop", "url": PRINT_DROP_URL, "image": _abs_img(PRINT_DROP_ICON)})
+    elements.append({"@type": "ListItem", "name": "Stationery Drop Watch on Teachers Pay Teachers", "url": TPT_STORE,
+                     "image": _abs_img(SHOP_TPT[0]["tiles"][0]["src"])})
+    for i, el in enumerate(elements):
+        el["position"] = i + 1
     return {"@context": "https://schema.org", "@type": "ItemList", "name": "Stationery Drop Watch planners, journals and printables",
-            "numberOfItems": len(items),
-            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": u, "image": im}
-                                for i, (n, u, im) in enumerate(items)]}
+            "numberOfItems": len(elements), "itemListElement": elements}
 
 def llms_updated():
     """Newest lastmod in the sitemap: the day any page last changed (America/Detroit dates, as the sitemap)."""
@@ -6806,21 +7037,46 @@ LLMS_HOBO_DESIGN_PAGES = (
     ("hobonichi-weeks-2027", "white-cat-wallpaper"),
     ("hobonichi-weeks-2027", "moomin-at-the-table"),
 )
+LLMS_HOBO_HUBS = (
+    ("hobonichi-weeks-2027", "Hobonichi Weeks 2027", "live stock for each tracked Weeks design."),
+    ("hobonichi-weeks-mega-2027", "Hobonichi Weeks Mega 2027", "live stock for each tracked Weeks Mega design."),
+    ("hobonichi-techo-2027-original-a6", "Hobonichi Techo 2027 Original A6", "live stock for the English and Japanese Original books."),
+    ("hobonichi-techo-2027-cousin-a5", "Hobonichi Techo 2027 Cousin A5", "live stock for the English Cousin and the Japanese Cousin Avec."),
+    ("hobonichi-techo-2027-covers", "Hobonichi Techo 2027 covers", "live stock for the tracked A6 and A5 covers."),
+)
+# Dec 16 indexing batch. Link text uses the design name on the page, including the designer when the search title drops it.
+LLMS_HOBO_BATCH = (
+    ("hobonichi-weeks-2027", "moomin-a-day-in-the-life-of-snufkin"),
+    ("hobonichi-weeks-mega-2027", "candy-dream"),
+    ("hobonichi-weeks-2027", "once-in-spring"),
+    ("hobonichi-weeks-2027", "meteor-shower-in-the-light-blue-forest"),
+    ("hobonichi-weeks-2027", "leather-forest-green"),
+)
+
+def llms_design_line(d, name):
+    fmt = "Weeks Mega" if d["parent"] == "hobonichi-weeks-mega-2027" else "Weeks"
+    return (f"- [Hobonichi {fmt} 2027 {name}]({url_for(design_fname(d))}): "
+            f"live stock for the {name} {fmt} design.")
 
 def llms_hobonichi_lines():
-    """HON, the English Planner A6, and the Weeks design pages in the indexing batch. No prices."""
+    """HON, Planner A6, the format hubs, and the Weeks design pages named for indexing. No prices."""
     lines = [
         f"- [HON restock tracker]({url_for('hobonichi-techo-2027-hon/')}): live stock for each tracked A5 and A6 HON book.",
         f"- [Planner (A6) restock tracker]({url_for('hobonichi-techo-2027-planner-a6/')}): live stock for the English Planner Book.",
     ]
+    for slug, label, blurb in LLMS_HOBO_HUBS:
+        lines.append(f"- [{label}]({url_for(slug + '/')}): {blurb}")
     by_key = {(d["parent"], d["slug"]): d for d in DESIGNS}
     for parent, slug in LLMS_HOBO_DESIGN_PAGES:
         d = by_key[(parent, slug)]
-        fmt = "Weeks Mega" if parent == "hobonichi-weeks-mega-2027" else "Weeks"
-        name = design_search_name(d)
-        lines.append(
-            f"- [Hobonichi {fmt} 2027 {name}]({url_for(design_fname(d))}): live stock for the {name} {fmt} design."
-        )
+        lines.append(llms_design_line(d, design_search_name(d)))
+    for parent, slug in LLMS_HOBO_BATCH:
+        d = by_key[(parent, slug)]
+        shown = d["name"]
+        designer = d.get("designer") or ""
+        if designer and designer not in shown:
+            shown = f"{designer}: {shown}"
+        lines.append(llms_design_line(d, shown))
     return lines
 
 def build_llms_txt(updated=None):
@@ -6865,6 +7121,7 @@ def build_llms_txt(updated=None):
     L += ["", "## About the site", "",
           f"- [Guides index]({url_for('guides/')}): short guides for choosing and finding stationery that sells out.",
           f"- [Follow us]({url_for('follow/')}): restock alerts and planner news.",
+          f"- [Sold out everywhere]({url_for(SOLDOUT_SLUG + '/')}): items no shop we track has in stock or on preorder, each linked to its restock page.",
           f"- [About]({url_for('about/')})",
           f"- [FAQ]({url_for('index.html#good-to-know')}): how the tracker works.",
           f"- [Transparency]({url_for('transparency/')}): removal requests, and how shop tables are ordered.",
@@ -7142,20 +7399,45 @@ def build_sold_out():
     count = f"{n} item{'s' if n != 1 else ''}"
     note = (f'<p class="muted small">Left out this run: {skipped} item{"s" if skipped != 1 else ""} we couldn\'t check at every shop, '
             'so we can\'t say they\'re sold out everywhere.</p>') if skipped else ""
+    short = {"hobonichi": "Hobonichi", "dotgrid": "dot grid", "everyday": "everyday notebooks", "fieldnotes": "Field Notes"}
+    secs_present = list(dict.fromkeys(x["sec"] for x in items))
+    title_names = [short.get(sec, SEC_LABEL.get(sec, sec)) for sec in secs_present]
+    titled = names_and(title_names)
+    title = f"Sold out everywhere: {n} {titled}" if titled else f"Sold out everywhere: {count} to watch"
+    if len(title) > TITLE_LIMIT:
+        title = f"Sold out everywhere: {count} to watch"
+    breakdown = names_and([f'{sum(1 for x in items if x["sec"] == sec)} {SEC_LABEL.get(sec, sec)}' for sec in secs_present])
+    if items:
+        lede = (f"{n} {'items are' if n != 1 else 'item is'} sold out at every shop we track, with none in stock or on preorder "
+                f"(last check {time_tag(run)}): {breakdown}. Each one links to its page with every shop's status. "
+                "This list rebuilds on every check, so items drop off as soon as a shop has them again.")
+    else:
+        lede = f"Nothing we track is sold out at every shop right now (last check {time_tag(run)})."
+    def item_url(x):
+        if x["page"]:
+            return url_for(x["page"])
+        if x["group"]:
+            return url_for(x["group"]["slug"] + "/")
+        return url_for(fname)
+    item_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Sold out everywhere we track",
+               "numberOfItems": n, "itemListElement": [
+                   {"@type": "ListItem", "position": i + 1, "name": x["name"], "url": item_url(x)}
+                   for i, x in enumerate(items)]}
     body = f"""
 <article class="prose soldout">
 {crumbs((fname, "Sold out everywhere"))}
 {eyebrow("Sold out everywhere", count, f"checked {CHECK_FREQ}")}
 <h1>Sold out everywhere we track</h1>
-<p class="lede">Items that no shop we track has in stock or on preorder at the last check ({time_tag(run)}). Each one links to its page with every shop's status. This list rebuilds on every check, so items drop off as soon as a shop has them again.</p>
+<p class="lede">{lede}</p>
 {signup()}
 {secs}
 {note}
 <p class="muted small">"Sold out" is exactly what each shop's public product data said. "Not yet on sale" means the shop has a preview page up but isn't taking orders. Always confirm on the shop's page before you plan around it.</p>
 </article>"""
-    return fname, page(fname, f"Sold out everywhere: {count} to watch",
+    ld = (crumbs_ld((fname, "Sold out everywhere")),) + ((item_ld,) if items else ())
+    return fname, page(fname, title,
                        "Items no shop we track has in stock or on preorder, with a link to each item's restock page. Updated about every 30 minutes.",
-                       body, ld=(crumbs_ld((fname, "Sold out everywhere")),))
+                       body, ld=ld)
 
 def build_follow():
     fname = "follow/"

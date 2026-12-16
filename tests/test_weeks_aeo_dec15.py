@@ -61,8 +61,13 @@ class WeeksDescriptionTests(unittest.TestCase):
             shops = len({l["store_id"] for l in site.design_listings(d)})
             word = "shop" if shops == 1 else "shops"
             product = "Hobonichi Weeks Mega 2027" if d["parent"] == "hobonichi-weeks-mega-2027" else "Hobonichi Weeks 2027"
-            expect = (f"Is the {product} {site.design_search_name(d)} in stock? Live status at {shops} {word}, "
+            name = site.design_search_name(d)
+            designer = d.get("designer") or ""
+            by = f" by {designer}" if designer and designer not in name and designer not in product else ""
+            expect = (f"Is the {product} {name}{by} in stock? Live status at {shops} {word}, "
                       "with a link to each shop's listing.")
+            if by and len(expect) > site.DESC_LIMIT:
+                expect = expect.replace(by, "", 1)
             desc, og, tw = meta(site.build_design(d)[1])
             with self.subTest(page=site.design_fname(d)):
                 self.assertEqual(desc, expect)

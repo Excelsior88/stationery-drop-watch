@@ -19,10 +19,15 @@ class AuditTidyups(unittest.TestCase):
         html = (SITE / "lamy-special-edition-release-calendar" / "index.html").read_text(encoding="utf-8")
         self.assertIn(f"last reviewed {d.strftime('%b')} {d.day}, {d.year}", html)
 
-    def test_where_to_buy_date_modified_comes_from_guide_dates(self):
-        dates = json.loads((ROOT / "data" / "guide_dates.json").read_text())
-        html = (SITE / "where-to-buy-hobonichi-2027" / "index.html").read_text(encoding="utf-8")
-        self.assertIn(f'"dateModified": "{dates["build_where_to_buy"]["date"]}"', html)
+    def test_where_to_buy_date_modified_follows_the_stock_check(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_site as site
+        html = site.build_where_to_buy()[1]
+        check = site.iso_date_detroit(site.stock["run_finished"])
+        recorded = site.guide_modified(site.build_where_to_buy)
+        self.assertIn(f'"dateModified": "{max(recorded, check)}"', html)
+        self.assertGreaterEqual(max(recorded, check), check)
         self.assertNotIn('"dateModified": "2026-10-29"', html)
 
 

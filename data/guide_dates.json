@@ -1,7 +1,7 @@
 {
  "build_christmas_cutoffs": {
   "date": "2026-12-15",
-  "hash": "d449342335f6aeda"
+  "hash": "b5153fca3a980bdc"
  },
  "build_dotgrid_guide": {
   "date": "2026-12-15",
@@ -20,8 +20,8 @@
   "hash": "d69c6f221b75cad1"
  },
  "build_inkvent": {
-  "date": "2026-12-14",
-  "hash": "1bfaaa5967643722"
+  "date": "2026-12-15",
+  "hash": "179122da7093516b"
  },
  "build_january_april": {
   "date": "2026-12-11",
@@ -40,7 +40,7 @@
   "hash": "735a832690339cc1"
  },
  "build_where_to_buy": {
-  "date": "2026-12-12",
-  "hash": "da56d4f04ae4b2a8"
+  "date": "2026-12-15",
+  "hash": "756ea42872f93557"
  }
 }
