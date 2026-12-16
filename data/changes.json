@@ -9035,5 +9035,23 @@
   "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-english-weeks-yoshie-watanabe-petit-bloom",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T00:17:44+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Poppy Red (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T00:17:56+00:00",
+  "store_id": "baum",
+  "store": "Baum-kuchen",
+  "label": "Weeks Mega · Colors: Midnight Blue",
+  "url": "https://www.baum-kuchen.net/products/hobonichi-2027-weeks-mega-english?variant=43546097451075",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
