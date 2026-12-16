@@ -42,8 +42,13 @@ class RaisedBedShopCardTests(unittest.TestCase):
         self.assertEqual(card.count(URL), 2)
         self.assertIn(f'href="{URL}" data-own-product', card)
         self.assertNotIn("tag=", card)
-        self.assertNotIn("shop-companion", card)
-        self.assertNotIn(TIPINS, card)
+        self.assertIn(
+            '<p class="muted small shop-companion"><a href="https://theprintdrop.com/tip-ins/raised-bed-garden-planner" rel="noopener" target="_blank">'
+            'Free companion printables</a> made to fit this planner are available on The Print Drop, '
+            'our free tool for making custom planner pages.</p>',
+            card)
+        self.assertEqual(card.count(TIPINS), 1)
+        self.assertNotIn("nofollow", card)
         self.assertIn("See price on Amazon", card)
         self.assertIsNone(re.search(r"\$\s?\d", card))
         self.assertIn("View on Amazon", card)
