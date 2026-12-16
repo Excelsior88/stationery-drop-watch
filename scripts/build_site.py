@@ -6379,6 +6379,13 @@ SHOP_COMPANION = {
         "after": " made to fit this journal are available on The Print Drop, our free tool for making custom planner pages.",
         "url": "https://theprintdrop.com/tip-ins/5-minute-shutdown",
     },
+    # Owner approved Dec 16, 2026 at 5:10 PM ET. Page live at theprintdrop.com/tip-ins/raised-bed-garden-planner (curl 200).
+    # The card calls this book a planner, so the noun is planner.
+    "B0HWCRKFQS": {
+        "link_text": "Free companion printables",
+        "after": " made to fit this planner are available on The Print Drop, our free tool for making custom planner pages.",
+        "url": "https://theprintdrop.com/tip-ins/raised-bed-garden-planner",
+    },
 }
 # Shared regular price for Etsy printables that don't set their own.
 ETSY_PRICE = ("$6.99",)
@@ -6550,7 +6557,7 @@ SHOP_INSIDE = {
     "B0HQ5X3C7D": [("genre-tracker-books-read-log-spread-p12-13", "Genre tracker and books-read log, pages 12-13"),
                    ("book-review-spread-p24-25", "Book review pages, pages 24-25")],
     # Owner preview spreads (pages 4-5, 6-7 and 40-41), gray mat cropped off, resized to 1000px wide. Dec 16, 2026.
-    # No companion line: theprintdrop.com/tip-ins/raised-bed-garden-planner returned 404 that morning.
+    # Companion line added the same day (5:10 PM ET) once theprintdrop.com/tip-ins/raised-bed-garden-planner returned 200.
     "B0HWCRKFQS": [("my-garden-and-garden-layout-spread-p4-5", "My Garden and Garden Layout, pages 4-5"),
                    ("soil-calculator-and-spacing-chart-spread-p6-7", "Soil and compost calculator and spacing chart, pages 6-7"),
                    ("garden-week-spread-p40-41", "Garden week spread, pages 40-41")],
@@ -6700,7 +6707,7 @@ def shop_cta_line():
         return "Planners, journals, and printable inserts we make, printed on Amazon and as PDFs on Etsy"
     return "2027 planners and journals we make, printed on Amazon and printable on Etsy"
 
-SHOP_LASTMOD = "2026-12-16"  # Dec 16: The Raised-Bed Garden Planner added to the shop card, sizes table and ItemList
+SHOP_LASTMOD = "2026-12-16"  # Dec 16: The Raised-Bed Garden Planner added to the shop card, sizes table and ItemList; companion printables line added the same day
 
 def shop_lastmod():
     """Sitemap lastmod for /shop/: the day its content last changed. Bump SHOP_LASTMOD with any /shop change."""
