@@ -9510,5 +9510,32 @@
   "url": "https://www.thejournalshop.com/products/leuchtturm1917-classic-hardcover-notebook-a5?variant=42957120078058",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T20:52:23+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks Mega · Colors: Canaria Yellow",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-mega-colors-canaria-yellow",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T20:54:16+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "A6 cover · Yumi Kitagishi: White Cat House",
+  "url": "https://takenotestore.ca/products/hobonichi-cover-a6-yumi-kitagishi-white-cat-house",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T20:54:55+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · Natal Design: Lucky Swallow",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-natal-design-lucky-swallow",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
