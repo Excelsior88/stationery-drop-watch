@@ -123,15 +123,17 @@ class SeoHeadTests(unittest.TestCase):
     def test_guide_article_dates_come_from_the_first_publish(self):
         where = site.build_where_to_buy()[1]
         vs = site.build_vs()[1]
-        for doc, modified in ((where, site.guide_modified(site.build_where_to_buy)), (vs, site.guide_modified(site.build_vs))):  # WTB: last real template change (Nov 23), audit 2026-12-05
+        for doc, modified in ((where, site.guide_modified(site.build_where_to_buy)), (vs, site.guide_modified(site.build_vs))):  # vs guide: the visible "updated" day
             art = next(json.loads(html.unescape(b.replace("<\\/", "</")))
                        for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', doc)
                        if '"Article"' in b)
             self.assertEqual(art["datePublished"], "2026-10-29")
-            self.assertEqual(art["dateModified"], modified)  # vs guide: the visible "updated" day (Nov 22, 2026)
-            if doc is where:  # a fixed date, never the stock run's day (the vs date comes from guide_dates.json)
+            if doc is where:  # later of the template date and the stock check, so it does not lag the page's last check
                 recorded = json.loads((ROOT / "data/guide_dates.json").read_text())["build_where_to_buy"]["date"]
-                self.assertEqual(art["dateModified"], recorded)  # the template's recorded date (it can equal the stock day when the template changed that day)
+                check = site.iso_date_detroit(site.stock["run_finished"])
+                self.assertEqual(art["dateModified"], max(recorded, check))
+            else:
+                self.assertEqual(art["dateModified"], modified)
         dot = site.build_group(next(g for g in site.GROUPS if g["slug"] == "dot-grid-journal-restock-tracker"), {})[1]
         self.assertIn('href="/hobonichi-restock-tracker/">Hobonichi tracker</a>', dot)
 
