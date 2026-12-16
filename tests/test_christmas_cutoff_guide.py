@@ -127,7 +127,8 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         self.assertIn("the Parcel Post cutoff there, Friday, December 11, has passed", text)  # Minimaru, Western Australia, passed Dec 12
         self.assertIn("The FedEx Priority cutoff, Friday, December 11, has passed", text)  # Goulet intl, passed Dec 12
         self.assertIn("the Standard Shipping cutoff there, Friday, December 11, has passed", text)  # Milligram NT/WA, passed Dec 12
-        self.assertIn("The earliest shop dates still ahead are Tuesday, Dec 15", text)
+        self.assertNotIn("Still open:", text)
+        self.assertIn(site.christmas_ahead_sentence(), text)
         self.assertIn("The Monday, Dec 14 cutoffs have passed too", text)  # passed Dec 15
         self.assertIn("The order-by date, Monday, December 14, has passed.", text)  # M.Lovewell, passed Dec 15
         self.assertIn("Order by Tuesday, December 15 with Parcel Post, or Wednesday, December 16 with Express Post, to Victoria", text)

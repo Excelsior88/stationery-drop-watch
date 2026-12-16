@@ -3200,7 +3200,8 @@ DESIGNS = [
          why="Regular 2027 Weeks hardcover book, January start, Monday start. The official listing includes English and Japanese. The other matched shops sell the English book."),
     dict(parent="hobonichi-weeks-2027", slug="meteor-shower-in-the-light-blue-forest", name="Meteor Shower in the Light Blue Forest", full="Hobonichi Weeks 2027 Hiroko Kubota Meteor Shower in the Light Blue Forest",
          match=lambda p: p.get("canonical") == "weeks-meteor-shower", designer="Hiroko Kubota",
-         seo_title="Hobonichi Weeks 2027 Meteor Shower Light Blue Forest restock",
+         # The official name is 59 characters with Hobonichi, Weeks and 2027. " restock" does not fit.
+         seo_title="Hobonichi Weeks 2027 Meteor Shower in the Light Blue Forest",
          why="Regular 2027 Weeks hardcover book, January start, Monday start. The official listing includes English and Japanese. The other matched shops sell the English book."),
     dict(parent="hobonichi-weeks-2027", slug="nothing-to-hide-yellow", name="beautiful people: Nothing to Hide (Yellow)", full="Hobonichi Weeks 2027 cover beautiful people Nothing to Hide (Yellow)",
          match=lambda p: p.get("canonical") == "weeks-beautiful-people-yellow",
@@ -3329,7 +3330,7 @@ DESIGN_ABOUT = {'hobonichi-weeks-2027/bow-tie-sheep-sheep-sheep': "Bow & Tie: Sh
 
 DESIGN_ABOUT.update({
     "hobonichi-weeks-2027/moomin-a-day-in-the-life-of-snufkin": "Moomin: A Day in the Life of Snufkin is a Moomin collaboration, a 2027 Weeks hardcover book, January start, Monday start. Hobonichi describes the cover as necktie fabric with a woven texture on a deep green background, with Snufkin fishing, playing music and spending time with Moomintroll, bronze thread in the ornaments on his hat, and 2027 foil-pressed in gold. Hobonichi's own listing is the English edition. It is not a Weeks Mega.",
-    "hobonichi-weeks-mega-2027/candy-dream": "Bow & Tie: Candy Dream is a Bow & Tie series design, a 2027 Weeks Mega hardcover book, January start, Monday start. Hobonichi describes the cover as the textured, shiny fabric used in neckties, with colorful candies scattered across a deep navy backdrop: wrapped candy, classic lollipops, swirly pinwheel lollipops, fluffy cotton candy, juicy soft candies, and traditional Kintaro candy with a face, woven in that fabric. Pinks, yellows, and emerald blues sit against the navy. Hobonichi lists the Mega with 219 pages of grid paper in the English version (215 in the Japanese), about three times the grid pages of the standard Weeks. Hobonichi's description says it weighs 180 g and is 15 mm thick; the specifications table on the same page lists about 182 g and 16 mm. Hobonichi's own listing includes the English and Japanese books. It is not the standard Weeks.",
+    "hobonichi-weeks-mega-2027/candy-dream": "Bow & Tie: Candy Dream is a Bow & Tie series design, a 2027 Weeks Mega hardcover book, January start, Monday start. Hobonichi describes the cover as the textured, shiny fabric used in neckties, with colorful candies scattered across a deep navy backdrop: wrapped candy, classic lollipops, swirly pinwheel lollipops, fluffy cotton candy, juicy soft candies, and traditional Kintaro candy with a face, woven in that fabric. Pinks, yellows, and emerald blues sit against the navy. Hobonichi lists the Mega with 219 pages of grid paper in the English version (215 in the Japanese), about three times the grid pages of the standard Weeks. Hobonichi's own listing includes the English and Japanese books. It is not the standard Weeks.",
     "hobonichi-weeks-mega-2027/poppy-red": "Colors: Poppy Red is a Colors design, a 2027 Weeks Mega hardcover book, January start, Monday start. Hobonichi describes the cover as a finely woven bookbinding textile in scarlet, with 2027 foil-pressed in gold. Hobonichi lists the Mega with 215 pages of grid paper (219 in the English version), about three times the grid pages of the standard Weeks, and it weighs 180 g and is 15 mm thick. Hobonichi's own listing includes the English and Japanese books. Some shops also list a standard Weeks in Poppy Red. That is a different book and is not on this page.",
     "hobonichi-techo-2027-covers/akiko-miyakoshi-airport-a6": "Akiko Miyakoshi: An Airport at Night is a cover for the Hobonichi A6 Original book, cover only. Hobonichi's listing is that one A6 cover. The same design is also listed as an A5 cover, which has its own page; stock is tracked separately for each size. Kinokuniya USA lists it under JAN 4580812708784.",
     "hobonichi-techo-2027-covers/va-strawberry-thief-a6": "V&A Series: Strawberry Thief is a cover for the Hobonichi A6 Original book, cover only. Hobonichi's listing is that one A6 cover.",
@@ -3647,6 +3648,7 @@ ANSWER_LEAD_DESIGNS = {
     ("hobonichi-weeks-mega-2027", "candy-dream"),
     ("hobonichi-weeks-2027", "once-in-spring"),
     ("hobonichi-weeks-2027", "meteor-shower-in-the-light-blue-forest"),
+    ("hobonichi-weeks-2027", "leather-forest-green"),
 }
 
 def design_answer_lead(d, ls):
@@ -3924,7 +3926,7 @@ def everyday_stock_faq():
     webbies = rows({"rhodia-webbie-a5-lined", "rhodia-webbie-a5-blank"})
     if webbies:
         html_a, plain = answer(webbies)
-        out.append(("Which shops have Rhodia Classic Webnotebooks in stock?", html_a, plain))
+        out.append(("Are Rhodia Classic Webnotebooks in stock?", html_a, plain))
     return out
 
 def tracker_good_to_know(question, answer_html, extra=()):
@@ -4770,6 +4772,37 @@ DG_COLS = [  # (column heading, store_id, canonicals whose live stock fills the 
     ("Scribbles That Matter Dotted Journal Pro", "scribbles", ("stm-pro", "stm-iconic")),
     ("Notebook Therapy Tsuki 160GSM", "notebooktherapy", ("nt-tsuki-160",)),
 ]
+# How many distinct designs to show before the Archer and Olive disclosure (owner, Dec 15, 2026).
+AO_STOCK_PREVIEW = 3
+
+def in_stock_names(store_id, labels):
+    """The 'In stock:' line under a compare-table count.
+
+    Archer and Olive's column is one long semicolon-separated list of versions. Show one
+    version from each of the first few designs, and keep every version in a native
+    <details> so the full list stays in the HTML. The other columns keep the one-line list.
+    """
+    if not labels:
+        return ""
+    full = "; ".join(labels)
+    def span(names):
+        return f'<span class="muted small">In stock: {E(names)}</span>'
+    if store_id != "archerolive":
+        return "<br>" + span(full)
+    reps, seen = [], set()
+    for label in labels:
+        design = label.split(" · ", 1)[0]
+        if design in seen:
+            continue
+        seen.add(design)
+        reps.append(label)
+        if len(reps) == AO_STOCK_PREVIEW:
+            break
+    if len(reps) >= len(labels):
+        return "<br>" + span(full)
+    summary = f"Show all {len(labels)} in-stock versions"
+    return ("<br>" + span("; ".join(reps))
+            + f'<details><summary class="muted small">{E(summary)}</summary>{span(full)}</details>')
 
 def build_dotgrid_guide():
     fname = DG_GUIDE_SLUG + "/"
@@ -4802,8 +4835,8 @@ def build_dotgrid_guide():
         if not ls:
             return f'<a href="{DOTGRID_SLUG}/#{jump[store_id]}">Live stock</a>'
         buy = [l["label"] for l in ls if l["status"] in BUYABLE]
-        names = f'<br><span class="muted small">In stock: {E("; ".join(buy))}</span>' if buy else ""
-        return f'<strong>{len(buy)} of {len(ls)}</strong> versions we track · <a href="{DOTGRID_SLUG}/#{jump[store_id]}">live stock</a>{names}'
+        return (f'<strong>{len(buy)} of {len(ls)}</strong> versions we track · '
+                f'<a href="{DOTGRID_SLUG}/#{jump[store_id]}">live stock</a>{in_stock_names(store_id, buy)}')
     if "notebooktherapy" in link_only_ids:
         nt_link = (f'<p><a href="{DOTGRID_SLUG}/#{jump["notebooktherapy"]}">Notebook Therapy on the tracker</a> '
                    f'<span class="muted small">(link only: we don\'t check its stock, so no status is shown)</span></p>')
@@ -5117,7 +5150,9 @@ def build_gift_guide():
                 "Our Dump First, Sort Later journal",
                 "Our 5-Minute Shutdown journal",
                 "Level Up! My 2027 Planner, paperback"]
-    own = [f'<tr><td><a href="shop/">{E(n)}</a></td><td><span class="muted small">Ours; not stock-checked</span></td></tr>'
+    # Owner, Dec 15, 2026: these six books are made by us and sold on Amazon. The cell is
+    # that fact, not a stock check, and it is not an Amazon link.
+    own = [f'<tr><td><a href="shop/">{E(n)}</a></td><td><span class="muted small">Made by us, sold on Amazon</span></td></tr>'
            for n in own_rows]
     own.extend(gift_printable_rows())
     faq = [
@@ -5710,6 +5745,61 @@ def tracked_shop_names():
     return names
 
 
+# Order-by dates already written in the shop cells below. US and Canada are judged on the
+# America/Detroit calendar day. Australia is judged on Sydney's calendar day, which is ahead
+# of Detroit in the evening, so a Dec 15 Australian cutoff is not still ahead once Sydney is Dec 16.
+XMAS_AHEAD_ZONE = {"US": DETROIT, "CA": DETROIT, "AU": ZoneInfo("Australia/Sydney")}
+XMAS_AHEAD = (
+    (dt.date(2026, 12, 15), "US", "Goulet's Standard in the US"),
+    (dt.date(2026, 12, 15), "AU", "Minimaru's Parcel Post to Victoria"),
+    (dt.date(2026, 12, 15), "AU", "Minimaru's Express Post to Western Australia"),
+    (dt.date(2026, 12, 15), "AU", "Minimaru's Express Post to the Northern Territory"),
+    (dt.date(2026, 12, 15), "AU", "Milligram's Standard Shipping to VIC, NSW, QLD and SA"),
+    (dt.date(2026, 12, 16), "US", "Yoseka's order-by date"),
+    (dt.date(2026, 12, 16), "US", "Lovenotebooks' priority shipping"),
+    (dt.date(2026, 12, 16), "AU", "Minimaru's Express Post to Victoria"),
+    (dt.date(2026, 12, 16), "AU", "Minimaru's Express Post to NSW, ACT, Qld, SA and Tas"),
+    (dt.date(2026, 12, 16), "US", "The Paper Mouse's Standard Shipping"),
+    (dt.date(2026, 12, 17), "CA", "Laywine's Standard to Toronto, the GTA, Montreal, Calgary and Vancouver"),
+    (dt.date(2026, 12, 17), "US", "The Paper Mouse's USPS Priority Mail"),
+    (dt.date(2026, 12, 17), "US", "Jenni Bick's Standard Shipping"),
+    (dt.date(2026, 12, 18), "US", "Lovenotebooks' express shipping"),
+    (dt.date(2026, 12, 18), "CA", "Blesket's online order-by date"),
+    (dt.date(2026, 12, 18), "US", "The Paper Mouse's USPS Priority Mail Express"),
+    (dt.date(2026, 12, 18), "AU", "Milligram's Express Shipping to VIC, NSW, QLD and SA"),
+    (dt.date(2026, 12, 18), "AU", "Milligram's Express Shipping to NT and WA"),
+    (dt.date(2026, 12, 18), "US", "Pen Boutique's Ground"),
+    (dt.date(2026, 12, 19), "CA", "Laywine's Expedited to Canada excluding territories"),
+    (dt.date(2026, 12, 21), "US", "Goulet's FedEx 2Day in the US"),
+    (dt.date(2026, 12, 21), "US", "Pen Boutique's Expedited"),
+    (dt.date(2026, 12, 21), "US", "Jenni Bick's 2 Day Air"),
+    (dt.date(2026, 12, 22), "CA", "Laywine's Express to Canada excluding territories"),
+    (dt.date(2026, 12, 22), "US", "Goulet's FedEx Overnight in the US"),
+    (dt.date(2026, 12, 22), "US", "Jenni Bick's Next Day Air"),
+    (dt.date(2026, 12, 23), "CA", "Blesket's store pickup"),
+    (dt.date(2026, 12, 24), "US", "The Paper Mouse's in-store pickup"),
+    (dt.date(2026, 12, 24), "CA", "Laywine's GTA same-day"),
+)
+
+def christmas_ahead_sentence(now=None):
+    """The earliest shop order-by date that has not finished in that shop's zone."""
+    if now is None:
+        now = dt.datetime.now(dt.timezone.utc)
+    elif now.tzinfo is None:
+        now = now.replace(tzinfo=DETROIT)
+    open_ = []
+    for day, zone, label in XMAS_AHEAD:
+        if now.astimezone(XMAS_AHEAD_ZONE[zone]).date() <= day:
+            open_.append((day, label))
+    if not open_:
+        return "The shop order-by dates we read have passed. The table still has each shop's wording."
+    earliest = min(day for day, _label in open_)
+    labels = [label for day, label in open_ if day == earliest]
+    when = f"{earliest.strftime('%A')}, {earliest.strftime('%b')} {earliest.day}"
+    word = "date" if len(labels) == 1 else "dates"
+    verb = "is" if len(labels) == 1 else "are"
+    return f"The earliest shop {word} still ahead {verb} {when} ({names_and(labels)})."
+
 def build_christmas_cutoffs():
     """Last day to order for Christmas delivery (2026): only dates each shop published, plus carrier dates."""
     fname = XMAS_SLUG + "/"
@@ -5873,7 +5963,7 @@ def build_christmas_cutoffs():
 <section class="card" id="quick">
   <h2>When is the last day to order stationery for Christmas delivery?</h2>
   <ul>
-    <li><strong>Still open:</strong> The earliest shop dates still ahead are Tuesday, Dec 15 (Goulet's Standard in the US, Minimaru's Parcel Post to Victoria and Express Post to Western Australia and the Northern Territory, and Milligram's Standard Shipping to VIC, NSW, QLD and SA). A day ends earlier in Australia than in the US, so the Australian Dec 15 dates close first.</li>
+    <li>{E(christmas_ahead_sentence())}</li>
     <li><strong>{n_posted} shops we list</strong> have published a 2026 Christmas or holiday order cutoff. The other {n_waiting} have not posted one yet.</li>
     <li>This guide covers all {n_posted + n_waiting} shops we list. We stock-check {N_STORES} of them, and the rest are listed as links, so {n_posted} posted plus {n_waiting} not yet adds up to {n_posted + n_waiting}.</li>
     <li>Kinokuniya USA's last day to order for Christmas delivery, Thursday, Dec 3, has passed. Baum-kuchen's, Monday, Dec 7, has passed too, and so has Goulet's FedEx Economy international option on the same day. Minimaru's Parcel Post cutoff to the Northern Territory, Wednesday, Dec 9, has passed. The Friday, Dec 11 cutoffs have passed too: Goulet's FedEx Priority international option, Minimaru's Parcel Post to Western Australia, and Milligram's Standard Shipping to NT and WA. The Monday, Dec 14 cutoffs have passed too: Laywine's Standard to the rest of Canada and Standard International, M.Lovewell's, Lovenotebooks' standard shipping, Minimaru's Parcel Post to NSW, ACT, Qld, SA and Tas, and Milligram's Express Shipping to New Zealand and international.</li>
@@ -6960,6 +7050,7 @@ LLMS_HOBO_BATCH = (
     ("hobonichi-weeks-mega-2027", "candy-dream"),
     ("hobonichi-weeks-2027", "once-in-spring"),
     ("hobonichi-weeks-2027", "meteor-shower-in-the-light-blue-forest"),
+    ("hobonichi-weeks-2027", "leather-forest-green"),
 )
 
 def llms_design_line(d, name):
@@ -7311,7 +7402,8 @@ def build_sold_out():
     short = {"hobonichi": "Hobonichi", "dotgrid": "dot grid", "everyday": "everyday notebooks", "fieldnotes": "Field Notes"}
     secs_present = list(dict.fromkeys(x["sec"] for x in items))
     title_names = [short.get(sec, SEC_LABEL.get(sec, sec)) for sec in secs_present]
-    title = f"Sold out everywhere: {n} {', '.join(title_names)}" if title_names else f"Sold out everywhere: {count} to watch"
+    titled = names_and(title_names)
+    title = f"Sold out everywhere: {n} {titled}" if titled else f"Sold out everywhere: {count} to watch"
     if len(title) > TITLE_LIMIT:
         title = f"Sold out everywhere: {count} to watch"
     breakdown = names_and([f'{sum(1 for x in items if x["sec"] == sec)} {SEC_LABEL.get(sec, sec)}' for sec in secs_present])
