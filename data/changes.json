@@ -9189,5 +9189,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T10:23:57+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Shirt Fabric: Graph Plaid",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-shirt-fabric-graph-plaid-4580812709941",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
