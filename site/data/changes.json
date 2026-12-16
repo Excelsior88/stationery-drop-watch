@@ -9163,5 +9163,14 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T14:51:45+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "HON A5 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room",
+  "url": "https://www.thejournalshop.com/products/hobonichi-2027-hon-a5-yumi-kitagishi-white-cat-and-rabbit-s-tea-room",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
