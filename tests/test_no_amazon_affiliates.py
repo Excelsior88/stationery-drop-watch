@@ -13,6 +13,7 @@ OWN_ASINS = {
     "B0HQW8273V", "B0HRTLMZ1M", "B0HRTTCH4D", "B0HSTYDQ8K",
     "B0HV12KYY5",
     "B0HW2G7T4F",
+    "B0HWCRKFQS",
 }
 AMAZON_HREF = re.compile(r'href="(https?://(?:www\.)?(?:amazon\.com|amzn\.to|a\.co)/[^"]*)"', re.I)
 
