@@ -900,5 +900,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "sailor-pen-show-2026"
+ },
+ {
+  "at": "2026-12-16T22:58:40+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Sailor Pen Show ink: 2025 (North America exclusive)",
+  "url": "https://www.penboutique.com/products/sailor-bottled-ink-2025-pen-show-20ml-north-america-exclusive",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "sailor-pen-show-2025"
  }
 ]
