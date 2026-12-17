@@ -159,8 +159,28 @@ jobs:
             npx --yes wrangler@"$WRANGLER_VERSION" pages project create "$CF_PROJECT" --production-branch=main
           fi
 
-      - name: Deploy (Direct Upload)
+      # A checker run that started on an older main must not put that old code back on top of a
+      # newer deploy (Dec 16, 2026: run 49958000491 built from 1ce3165 after PR #261 was live).
+      # The artifact records its source commit (data/build-source.json). If main has gained a code
+      # commit since then, skip the upload with a warning: that commit's own run deploys it.
+      # Bot "data: ..." commits and data/-only commits do not count, so stock updates still deploy.
+      - name: Refuse an artifact built from older code
+        id: current
         if: success() && steps.gate.outputs.enabled == 'true' && (github.event_name != 'workflow_run' || steps.artifact.outputs.present == 'true')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_EVENT: ${{ github.event_name }}
+          DEPLOY_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          DEPLOY_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          DEPLOY_RUN_ID: ${{ github.event.workflow_run.id }}
+          DEPLOY_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          DEPLOY_RUN_STARTED_AT: ${{ github.event.workflow_run.run_started_at }}
+          DEPLOY_RUN_CREATED_AT: ${{ github.event.workflow_run.created_at }}
+          DEPLOY_RUN_UPDATED_AT: ${{ github.event.workflow_run.updated_at }}
+        run: python scripts/require_fresh_pages_artifact.py current out
+
+      - name: Deploy (Direct Upload)
+        if: success() && steps.gate.outputs.enabled == 'true' && (github.event_name != 'workflow_run' || steps.artifact.outputs.present == 'true') && steps.current.outputs.superseded == 'false'
         run: |
           # wrangler compiles Pages Functions from ./functions in the working directory,
           # not from the asset directory. The checker artifact keeps them in out/functions.
@@ -175,7 +195,7 @@ jobs:
       # Only pages whose content changed (new, edited or removed sitemap pages); stock-only runs send nothing.
       # Logs the URLs and IndexNow's HTTP status. Never fails the deploy.
       - name: IndexNow - submit pages whose content changed
-        if: success() && steps.gate.outputs.enabled == 'true' && (github.event_name != 'workflow_run' || steps.artifact.outputs.present == 'true')
+        if: success() && steps.gate.outputs.enabled == 'true' && (github.event_name != 'workflow_run' || steps.artifact.outputs.present == 'true') && steps.current.outputs.superseded == 'false'
         run: |
           python3 scripts/indexnow.py ping --old /tmp/indexnow-prev.json --new out/data/indexnow-pages.json \
             || echo "::warning::IndexNow step errored; the deploy above is unaffected."
