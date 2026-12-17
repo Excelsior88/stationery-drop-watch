@@ -101,8 +101,8 @@ class ShopAeoTests(unittest.TestCase):
             self.assertIn(site.etsy_listing_url(e), self.llms)
 
     def test_sitemap_and_tpt_title(self):
-        self.assertEqual(site.shop_lastmod(), "2026-12-16")
-        self.assertIn("https://stationerydropwatch.com/shop/</loc><lastmod>2026-12-16T00:00:00+00:00</lastmod>", site.build_sitemap())
+        self.assertEqual(site.shop_lastmod(), "2026-12-17")
+        self.assertIn("https://stationerydropwatch.com/shop/</loc><lastmod>2026-12-17T00:00:00+00:00</lastmod>", site.build_sitemap())
         _, tpt = site.build_tpt_page()
         title = html.unescape(re.search(r"<title>(.*?)</title>", tpt).group(1))
         self.assertIn("Stationery Drop Watch", title)

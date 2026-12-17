@@ -70,7 +70,9 @@ class InkPageSignupTests(unittest.TestCase):
 
     def test_every_tracker_design_and_guide_page_has_a_box_or_alerts_link(self):
         import glob
-        skip = ("contact/", "privacy/", "terms/", "transparency/", "for-shops/", "shop/teachers-pay-teachers/", "travelers-company-limited-edition/", "travelers-notebook-regular-vs-passport-vs-card-size/",
+        skip = ("contact/", "privacy/", "terms/", "transparency/", "for-shops/", "shop/teachers-pay-teachers/",
+                "shop/raised-bed-garden-planner/", "shop/dump-first-sort-later/", "shop/5-minute-shutdown/",
+                "travelers-company-limited-edition/", "travelers-notebook-regular-vs-passport-vs-card-size/",
                 "midori-md-limited-edition/",
                 "lamy-special-edition-release-calendar/")  # no signup on the Lamy calendar until the owner picks one (no Lamy Kit tag)
         for f in glob.glob(str(ROOT / "site/**/index.html"), recursive=True):

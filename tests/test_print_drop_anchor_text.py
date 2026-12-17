@@ -30,8 +30,14 @@ class PrintDropAnchorTextTests(unittest.TestCase):
                 self.assertTrue(label, f"{page}: empty link text")
                 self.assertNotIn(label.lower(), GENERIC, page)
                 if href.group(1) in companions:
-                    self.assertEqual(page.relative_to(SITE).as_posix(), "shop/index.html")
-                    self.assertIn("companion printables", label.lower(), page)
+                    rel = page.relative_to(SITE).as_posix()
+                    book_pages = {b["path"] + "index.html" for b in site.BOOK_PAGES}
+                    if rel == "shop/index.html":
+                        self.assertIn("companion printables", label.lower(), page)
+                    else:
+                        # The book's own page uses the owner-approved button, not the shop-card line.
+                        self.assertIn(rel, book_pages, page)
+                        self.assertTrue(label.lower().startswith("get the free"), page)
                 elif href.group(1) in sizes:
                     self.assertEqual(page.relative_to(SITE).as_posix(), "hobonichi-weeks-2027/index.html")
                     self.assertIn("slim weekly inserts", label, page)
