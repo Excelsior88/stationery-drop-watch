@@ -42,7 +42,11 @@ class PrintDropAnchorTextTests(unittest.TestCase):
                     self.assertEqual(page.relative_to(SITE).as_posix(), "hobonichi-weeks-2027/index.html")
                     self.assertIn("slim weekly inserts", label, page)
                 else:
-                    self.assertIn("planner", label.lower(), page)
+                    rel = page.relative_to(SITE).as_posix()
+                    book_pages = {b["path"] + "index.html" for b in site.BOOK_PAGES}
+                    # Reading Journal and Habit & Mood name The Print Drop in the approved sentence.
+                    if not (rel in book_pages and label == "The Print Drop"):
+                        self.assertIn("planner", label.lower(), page)
         self.assertGreater(found, 0)
 
     def test_copy_keeps_custom_planner_pages(self):

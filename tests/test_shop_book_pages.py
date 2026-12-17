@@ -60,6 +60,14 @@ class BookPageTests(unittest.TestCase):
                 "5-Minute Shutdown Evening Journal · Stationery Drop Watch",
                 "An undated A5 evening journal: 120 one-page nights with three short prompts to close the day in five minutes, plus free printable refill pages.",
             ),
+            "B0HQ5X3C7D": (
+                "Undated Reading Journal for 100 Books · Stationery Drop Watch",
+                "An undated 7 x 10 in reading journal: 100 one-page book reviews, a monthly reading log, a genre tracker, TBR lists and a 100-book shelf to color in.",
+            ),
+            "B0HSTYDQ8K": (
+                "Undated Habit & Mood Tracker Journal · Stationery Drop Watch",
+                "An undated 12-month habit and mood tracker journal in A5 or 6 x 9: a 10-habit tracker, 31-day mood log, monthly review and 52 weekly check-ins.",
+            ),
         }
         for asin, (title, desc) in expected.items():
             book, doc = self.pages[asin]
@@ -91,14 +99,35 @@ class BookPageTests(unittest.TestCase):
                     self.assertIn(block[1], text, book["path"])
                 elif kind == "ul":
                     for item in block[1]:
-                        if isinstance(item, tuple):
+                        if isinstance(item, list):
+                            self.assertIn("".join(p[1] if isinstance(p, tuple) else p for p in item), text, book["path"])
+                        elif isinstance(item, tuple):
                             self.assertIn(item[0], text, book["path"])
                             self.assertIn(item[1], text, book["path"])
                         else:
                             self.assertIn(item, text, book["path"])
-                elif kind in ("amazon", "tip"):
+                elif kind == "amazon":
                     self.assertIn(block[1], text, book["path"])
-            self.assertIn(book["amazon_end"], text)
+                elif kind == "amazons":
+                    for label, _asin in block[1]:
+                        self.assertIn(label, text, book["path"])
+                elif kind == "tip":
+                    self.assertIn(block[1], text, book["path"])
+                elif kind == "shopmore":
+                    self.assertIn("shop page", text, book["path"])
+                    self.assertIn(block[1], text, book["path"])
+                    self.assertIn("The Print Drop is our free tool for making custom planner pages.", text, book["path"])
+                elif kind == "table":
+                    for row in block[2]:
+                        for cell in row:
+                            if cell:
+                                self.assertIn(cell, text, book["path"])
+            end = book["amazon_end"]
+            if isinstance(end, list):
+                for label, _asin in end:
+                    self.assertIn(label, text, book["path"])
+            else:
+                self.assertIn(end, text)
 
     def test_see_inside_images_and_plain_amazon_links(self):
         for book, doc in self.pages.values():
@@ -115,8 +144,14 @@ class BookPageTests(unittest.TestCase):
                 self.assertIn(f'alt="{html.escape(alt)}"', doc)
                 self.assertIn(f"<figcaption>{html.escape(caption)}</figcaption>", doc)
                 self.assertTrue((ROOT / "site/assets/shop/inside" / f"{book['asin']}-{stem}.jpg").is_file())
-            self.assertIn(f'href="{book["tip_url"]}"', doc)
+            if book.get("tip_url"):
+                self.assertIn(f'href="{book["tip_url"]}"', doc)
+            else:
+                self.assertIn(f'href="{site.PRINT_DROP_URL}"', doc)
+                self.assertNotIn("theprintdrop.com/tip-ins/", doc)
             self.assertNotIn("nofollow", doc)
+            for edition in book.get("editions") or []:
+                self.assertEqual(doc.count(f'href="https://www.amazon.com/dp/{edition["asin"]}"'), 2, book["path"])
 
     def test_book_and_faq_jsonld_match_the_approved_draft(self):
         for book, doc in self.pages.values():
@@ -126,15 +161,27 @@ class BookPageTests(unittest.TestCase):
             self.assertEqual(data["name"], book["schema_name"])
             self.assertEqual(data["author"], {"@type": "Organization", "name": "Stationery Drop Watch"})
             self.assertEqual(data["publisher"], {"@type": "Organization", "name": "Stationery Drop Watch LLC"})
-            self.assertEqual(data["bookFormat"], "https://schema.org/Paperback")
-            self.assertEqual(data["numberOfPages"], book["pages"])
             self.assertEqual(data["inLanguage"], "en")
-            self.assertEqual(data["datePublished"], book["published"])
             self.assertEqual(data["description"], book["schema_desc"])
             self.assertEqual(data["image"], "https://stationerydropwatch.com/assets/shop/inside/" + book["schema_image"])
             self.assertEqual(data["url"], site.url_for(book["path"]))
-            self.assertEqual(data["sameAs"], f"https://www.amazon.com/dp/{book['asin']}")
             self.assertNotIn("offers", data)
+            self.assertNotIn("price", json.dumps(data).lower())
+            if book.get("editions"):
+                self.assertNotIn("bookFormat", data)
+                self.assertNotIn("numberOfPages", data)
+                self.assertNotIn("datePublished", data)
+                self.assertNotIn("sameAs", data)
+                self.assertEqual(
+                    [(e["name"], e["bookFormat"], e["numberOfPages"], e["datePublished"], e["sameAs"])
+                     for e in data["workExample"]],
+                    [(e["name"], "https://schema.org/Paperback", e["pages"], e["published"],
+                      f"https://www.amazon.com/dp/{e['asin']}") for e in book["editions"]])
+            else:
+                self.assertEqual(data["bookFormat"], "https://schema.org/Paperback")
+                self.assertEqual(data["numberOfPages"], book["pages"])
+                self.assertEqual(data["datePublished"], book["published"])
+                self.assertEqual(data["sameAs"], f"https://www.amazon.com/dp/{book['asin']}")
             faq = blocks[2]["mainEntity"]
             self.assertEqual([(q, a) for q, a in book["faq"]],
                              [(m["name"], m["acceptedAnswer"]["text"]) for m in faq])
@@ -144,17 +191,24 @@ class BookPageTests(unittest.TestCase):
 
     def test_shop_cards_keep_amazon_and_companion_links_and_add_details(self):
         for book, _doc in self.pages.values():
-            card = card_for(self.shop, html.escape(book["h1"]) if "&" in book["h1"] else book["h1"])
+            label = book.get("card", book["h1"])
+            card = card_for(self.shop, html.escape(label))
             url = f"https://www.amazon.com/dp/{book['asin']}"
-            self.assertEqual(card.count(url), 2, book["h1"])
+            self.assertEqual(card.count(url), 2, label)
             self.assertIn(f'href="{url}" data-own-product', card)
             self.assertIn("View on Amazon", card)
             self.assertIn(f'<a class="btn-ghost" href="/{book["path"]}">About this journal</a>', card)
             self.assertIn("<summary>Details</summary>", card)
             self.assertNotIn(">Details</a>", card)
-            self.assertIn("shop-companion", card)
-            self.assertIn(book["tip_url"], card)
-        self.assertEqual(self.shop.count('class="btn-ghost" href="/shop/'), 3)
+            if book.get("tip_url"):
+                self.assertIn("shop-companion", card)
+                self.assertIn(book["tip_url"], card)
+            else:
+                self.assertNotIn("shop-companion", card)
+        self.assertEqual(self.shop.count('class="btn-ghost" href="/shop/'), 5)
+        habit = card_for(self.shop, "Habit &amp; Mood Tracker Journal")
+        self.assertIn('href="https://www.amazon.com/dp/B0HQ5TLDK3" data-own-product', habit)
+        self.assertEqual(habit.count('href="/shop/habit-and-mood-tracker-journal/">About this journal</a>'), 1)
 
     def test_sitemap_and_llms_list_the_pages(self):
         sm = site.build_sitemap()
