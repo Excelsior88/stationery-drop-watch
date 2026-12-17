@@ -9735,5 +9735,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T05:53:27+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks Mega · Bow & Tie: Sheep Sheep Sheep",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-mega-bow-tie-sheep-sheep-sheep",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
