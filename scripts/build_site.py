@@ -2469,6 +2469,373 @@ def build_tpt_page():
     desc = f"All {n} classroom printables in our Teachers Pay Teachers store: Level Up! planners and sets for grades 2-5, and Cute Pastel visual supports for PreK-2."
     return fname, page(fname, title, desc, body, ld=(crumbs_ld(("shop/", "Shop"), (fname, "Teachers Pay Teachers")), items_ld))
 
+# Detail pages for our undated printed books. Visible copy is the owner's approved text
+# (Dec 16-17, 2026). Do not reword it, add a price, or put an affiliate tag on the Amazon links.
+BOOK_PAGE_DATE = "2026-12-17"
+BOOK_PAGES = [
+    {
+        "path": "shop/raised-bed-garden-planner/",
+        "asin": "B0HWCRKFQS",
+        "crumb": "The Raised-Bed Garden Planner",
+        "h1": "The Raised-Bed Garden Planner",
+        "title": "Raised-Bed Garden Planner Journal",
+        "desc": "An undated 7 x 10 in garden planner for three seasons of raised beds: bed maps, seed-starting logs, weekly pages and free printable tip-in pages.",
+        "lede": "An undated planner for home gardeners who grow in raised beds, start seeds indoors and plan around their frost or heat dates. Three full seasons fit in one book, so last season's notes are right there when you plan the next one.",
+        "amazon_end": "View The Raised-Bed Garden Planner on Amazon",
+        "tip_url": "https://theprintdrop.com/tip-ins/raised-bed-garden-planner",
+        "pages": 200,
+        "published": "2026-12-16",
+        "schema_name": "The Raised-Bed Garden Planner: Seed Starting, Bed Maps & Harvest Notes for Three Seasons",
+        "schema_desc": "An undated 7 x 10 inch planner for home gardeners who grow in raised beds, start seeds indoors and plan around their frost or heat dates. It holds three full garden seasons in one book.",
+        "schema_image": "B0HWCRKFQS-my-garden-and-garden-layout-spread-p4-5.jpg",
+        "shots": [
+            ("my-garden-and-garden-layout-spread-p4-5", "My Garden and Garden Layout, pages 4-5",
+             "My Garden and Garden Layout, pages 4-5 of The Raised-Bed Garden Planner: growing zone, frost dates, hottest weeks and a list of beds beside a dot grid page to sketch the whole garden"),
+            ("soil-calculator-and-spacing-chart-spread-p6-7", "Soil and compost calculator and spacing chart, pages 6-7",
+             "Soil and compost calculator and spacing chart, pages 6-7 of The Raised-Bed Garden Planner: a quick-lookup table of common bed sizes beside a plants-per-square-foot and seed depth chart for 28 common crops"),
+            ("garden-week-spread-p40-41", "Garden week spread, pages 40-41",
+             "Garden week spread, pages 40-41 of The Raised-Bed Garden Planner: weekly pages with a weather, watering and feeding grid, a to-do list and notes"),
+        ],
+        "faq": [
+            ("Is The Raised-Bed Garden Planner dated?",
+             "No. It's undated, with write-in dates, so you can start it in any year and any season."),
+            ("What size is The Raised-Bed Garden Planner?",
+             "It's a 7 x 10 inch paperback with 200 pages of cream paper and a black and white interior."),
+            ("How many seasons does it cover?",
+             "Three full garden seasons. Each season gets the same 60 pages, including 8 bed maps, seed-starting and transplanting logs and 30 weekly pages, and a rotation chart at the back covers every bed across all three seasons."),
+            ("Does it work for mild-winter gardens?",
+             "Yes. Each season runs from your first seeds to your off-season, whether that's winter cold or summer heat, and the frost pages include a line for your hottest weeks."),
+            ("What if I have more than 8 beds?",
+             "Print the free Bed Map tip-in from The Print Drop, our free tool for making custom planner pages. Each sheet holds one bed with a first and a later planting, and it trims to fit inside the book."),
+            ("Where can I buy it?",
+             "It's sold as a paperback on Amazon."),
+        ],
+        "blocks": [
+            ("amazon", "View on Amazon"),
+            ("h2", "What it is"),
+            ("p", "A roomy 7 x 10 inch paperback garden planner. It's undated, with write-in dates, so you can start in any year. It's built for cold-winter and mild-winter gardens alike: each season runs from your first seeds to your off-season, whether that's winter cold or summer heat."),
+            ("h2", "What's inside"),
+            ("h3", "At the front (shared by all three seasons)"),
+            ("ul", [
+                "How to use the planner, with short, practical tips",
+                "My Garden: growing zone, frost dates, your hottest weeks and a list of your beds",
+                "A dot grid page to sketch your whole garden layout",
+                "Soil and compost calculator with a quick-lookup table of common bed sizes",
+                "Plants-per-square-foot and seed depth chart for 28 common crops, compiled from university extension guides",
+                "Crop families reference for rotation",
+                "Crop timing chart (4 pages, 75 rows) to copy timing from your seed packets once",
+                "Germination check log for testing older seed",
+                "Seed inventory (5 pages, 94 rows), with boxes to tick each season you sow from a packet",
+            ]),
+            ("h3", "The same 60 pages for each season"),
+            ("ul", [
+                "Season opener with goals and the crops you most want to grow",
+                "Frost or heat dates page, with a log of cold snaps and heat spikes",
+                "Spring countdown (weeks before and after your spring frost or warm-up date) and fall countdown (back from your first fall frost or cool-season start)",
+                "Bed plan: what grew in each bed last season and what goes there now",
+                "8 dot grid bed maps, one bed per page, with room for a first planting and a later succession or fall planting",
+                "Seed-starting log, hardening off and transplanting log with day-by-day boxes, and sowing and succession log",
+                "30 weekly pages with a weather, watering and feeding grid, a to-do list and notes",
+                "Pest and problem log, harvest notes, and a harvest totals and variety verdict page",
+                "Two-page season review: what thrived, what struggled, standout varieties, lessons learned, off-season bed prep and seeds to buy",
+                "2 dot grid notes pages",
+            ]),
+            ("h3", "At the back"),
+            ("ul", [
+                "Three-season rotation chart for every bed",
+                "A look back over all three seasons",
+            ]),
+            ("h2", "See inside"),
+            ("inside",),
+            ("h2", "Format and size"),
+            ("ul", [
+                "Paperback, 7 x 10 in",
+                "200 pages, cream paper",
+                "Black and white interior with pencil-style garden illustrations",
+                "Undated, write-in dates",
+            ]),
+            ("h2", "Who it's for"),
+            ("p", "Home gardeners who grow in raised beds, start seeds indoors, and want one place to keep three seasons of plans, plantings and harvest notes. It suits anyone who plans around a frost date, and gardeners whose off-season is summer heat rather than winter cold."),
+            ("h2", "Free companion pages"),
+            ("p", "Run out of room? The Print Drop, our free tool for making custom planner pages, has four free tip-in pages made to fit this planner:"),
+            ("ul", [
+                ("Bed Map:", "for more than the 8 beds the planner holds each season"),
+                ("Garden Layout:", "a fresh sketch when beds, paths or trellises change"),
+                ("Garden Week:", "extra weeks for mild-winter, early-start or long autumn seasons"),
+                ("Harvest Notes:", "twenty more rows when a season's harvest rows fill up"),
+            ]),
+            ("p", "Print at 100% on US Letter or A4, in cream (the book's page tone) or ink-saver white. Trim to 6.75 x 9.75 in and tape the hinge strip into your book. You can also open the Bed Map in the free studio, fill it in on screen and print it. No account needed."),
+            ("tip", "Get the free garden tip-ins"),
+        ],
+    },
+    {
+        "path": "shop/dump-first-sort-later/",
+        "asin": "B0HV12KYY5",
+        "crumb": "Dump First, Sort Later",
+        "h1": "Dump First, Sort Later",
+        "title": "Dump First, Sort Later Journal",
+        "desc": "An undated, neurodivergent-friendly A5 brain dump and task journal: 64 dump-and-triage spreads, task slicers and free printable add-on pages.",
+        "lede": "A low-friction place to set down what your brain is carrying. Most planners ask you to capture and organize at the same time. This one splits the jobs: get it all out of your head now, and sort it later, or not at all.",
+        "amazon_end": "View Dump First, Sort Later on Amazon",
+        "tip_url": "https://theprintdrop.com/tip-ins/dump-first-sort-later",
+        "pages": 194,
+        "published": "2026-12-06",
+        "schema_name": "Dump First, Sort Later: Undated Neurodivergent-Friendly Brain Dump and Task Journal for ADHD and AuDHD Brains",
+        "schema_desc": "An undated, neurodivergent-friendly brain dump and task journal. Every core spread puts a fast, messy brain dump on the left page and an optional, energy-based triage on the right.",
+        "schema_image": "B0HV12KYY5-brain-dump-and-triage-spread-p6-7.jpg",
+        "shots": [
+            ("brain-dump-and-triage-spread-p6-7", "Brain dump and gentle triage, pages 6-7",
+             "Brain dump and gentle triage, pages 6-7 of Dump First, Sort Later: an open 5 mm dot grid dump page facing an optional energy-based triage"),
+            ("sensory-check-and-idea-parking-spread-p166-167", "Sensory check and idea parking lot, pages 166-167",
+             "Sensory check and idea parking lot, pages 166-167 of Dump First, Sort Later: a tick-box sensory check with a gentle reset menu, facing parking stalls for ideas"),
+        ],
+        "faq": [
+            ("Is Dump First, Sort Later dated?",
+             "No. Nothing is dated, so you can start any day of the year, skip weeks or months, and pick up again on any blank spread."),
+            ("How does a brain dump and triage spread work?",
+             "The left page is an open 5 mm dot grid page for a fast, messy brain dump. The right page is an optional, energy-based triage with up to 3 focus moves, 4 low-battery wins and a compost bin for things you're letting go."),
+            ("What size is Dump First, Sort Later?",
+             "It's an A5 paperback, 5.83 x 8.27 inches, with 194 pages of black and white interior on cream paper."),
+            ("Who is it designed for?",
+             "It's a neurodivergent-friendly journal for ADHD and AuDHD brains, autistic adults, and anyone whose head feels like 47 open browser tabs. Every prompt is optional, and one word counts as an entry."),
+            ("Are there free add-on pages?",
+             "Yes. The Print Drop, our free tool for making custom planner pages, has four free printables made to fit it: a bookmark card, a Waiting On flap, a Stuck Decoder card and refill pages."),
+            ("Where can I buy it?",
+             "It's sold as a paperback on Amazon."),
+        ],
+        "blocks": [
+            ("amazon", "View on Amazon"),
+            ("h2", "What it is"),
+            ("p", "An undated, neurodivergent-friendly brain dump and task journal in A5. Every core spread puts a fast, messy brain dump on the left page and an optional, energy-based triage on the right. Nothing is dated, so you can start on a random Tuesday, skip a month, and pick up again on any blank spread."),
+            ("h2", "What's inside"),
+            ("ul", [
+                ("Quick-start pages:", "a permission slip with a 3-symbol key, a \"where should I flip?\" page and a filled-in sample spread"),
+                ("64 brain dump and triage spreads:", "an open 5 mm dot grid dump page with a battery check and timer prompt, facing a triage page with up to 3 focus moves, 4 low-battery wins and a compost bin for things you're letting go"),
+                ("64 micro-step task slicers", "(2 per page): name the big task, tick why you're stuck, write a 2-minute first step, list 3 tiny next slices and note when it's good enough"),
+                ("12 sensory check and idea parking spreads:", "a tick-box sensory check with a gentle reset menu, facing 6 parking stalls for shiny ideas and rabbit holes"),
+                ("Clean-slate reset pages", "for a no-guilt fresh start whenever old pages pile up"),
+                "A pen test page plus two spare dot grid pages",
+            ]),
+            ("h2", "Easy on busy brains"),
+            ("ul", [
+                "Simple shapes carry the meaning: square for action, circle for let it go, arrow for park it, plus battery bars for energy",
+                "Clear sans-serif type (body text 10 pt and up), left-aligned, with no all-caps headers",
+                "Low-demand wording. Every prompt is optional, and one word counts as an entry",
+                "Soft gray lines and dots on cream paper",
+            ]),
+            ("h2", "See inside"),
+            ("inside",),
+            ("h2", "Format and size"),
+            ("ul", [
+                "Paperback, A5 (5.83 x 8.27 in)",
+                "194 pages, black and white interior on cream paper",
+                "Matte cover",
+                "Undated, so you can start any day of the year",
+            ]),
+            ("h2", "Who it's for"),
+            ("p", "ADHD and AuDHD brains, autistic adults, and anyone whose head feels like 47 open browser tabs."),
+            ("h2", "Free companion pages"),
+            ("p", "The Print Drop, our free tool for making custom planner pages, has four free printables made to fit this journal:"),
+            ("ul", [
+                ("Hold My Place:", "a bookmark card with a Quick Flip index of the journal's pages on the front and Day Horizon on the back"),
+                ("Waiting On:", "a fold-out flap for things in someone else's hands, with nudge lines on the back"),
+                ("Stuck Decoder:", "a fold-out card with four ready first moves for each \"Stuck because\" box on the Task Slicer"),
+                ("Refill pages:", "spare Sensory Check and Clean-Slate Reset sheets"),
+            ]),
+            ("p", "Print at 100% on US Letter or A4, in cream (tinted to match the journal's pages) or ink-saver white. Cut along the lines and glue the hinge strip into place. Every piece fits inside the closed book. You can also design your own A5 pages in the free studio. No account needed."),
+            ("tip", "Get the free Dump First, Sort Later printables"),
+            ("em", "These pages are a self-help and organizing tool. They are not medical or mental health advice."),
+        ],
+    },
+    {
+        "path": "shop/5-minute-shutdown/",
+        "asin": "B0HW2G7T4F",
+        "crumb": "5-Minute Shutdown",
+        "h1": "5-Minute Shutdown",
+        "title": "5-Minute Shutdown Evening Journal",
+        "desc": "An undated A5 evening journal: 120 one-page nights with three short prompts to close the day in five minutes, plus free printable refill pages.",
+        "lede": "Close the day in five minutes. An undated, guided evening journal for the stretch between \"work is over\" and \"my brain is still running.\" Each night is one calm page with three short prompts and nothing to get right.",
+        "amazon_end": "View 5-Minute Shutdown on Amazon",
+        "tip_url": "https://theprintdrop.com/tip-ins/5-minute-shutdown",
+        "img_v": "1",
+        "pages": 128,
+        "published": "2026-12-13",
+        "schema_name": "5-Minute Shutdown: An End-of-Day Unwind Journal",
+        "schema_desc": "An undated, guided evening journal for closing the day in five minutes. Each night is one calm page with three short prompts: On my mind, Tomorrow's one thing and One small win.",
+        "schema_image": "B0HW2G7T4F-evening-unwind-menu-and-night-001-spread-p4-5.jpg",
+        "shots": [
+            ("evening-unwind-menu-and-night-001-spread-p4-5", "Evening Unwind Menu and Night 001, pages 4-5",
+             "Evening Unwind Menu and Night 001, pages 4-5 of 5-Minute Shutdown: the unwind menu beside Night 001, one page with On my mind, Tomorrow's one thing and One small win"),
+            ("night-spread-p6-7", "Night 002 and Night 003, pages 6-7",
+             "Night 002 and Night 003, pages 6-7 of 5-Minute Shutdown: two nightly pages, each with the three short prompts"),
+        ],
+        "faq": [
+            ("Is 5-Minute Shutdown dated?",
+             "No. It has 120 undated nights, so you can start any day and skip nights without guilt. There are no streaks to keep."),
+            ("What are the three nightly prompts?",
+             "On my mind, Tomorrow's one thing and One small win. Each night is one page."),
+            ("What size is 5-Minute Shutdown?",
+             "It's an A5 paperback, 5.83 x 8.27 inches, with 128 pages."),
+            ("How long does each night take?",
+             "It's designed to close the day in about five minutes. The prompts are short and there's nothing to get right."),
+            ("What happens after Night 120?",
+             "Print the free Night Refills from The Print Drop, our free tool for making custom planner pages. They match the nightly page and are headed \"Night ___\" so you can write your own number."),
+            ("Where can I buy it?",
+             "It's sold as a paperback on Amazon."),
+        ],
+        "blocks": [
+            ("amazon", "View on Amazon"),
+            ("h2", "What it is"),
+            ("p", "A compact A5 paperback with 120 undated nights, one page per night. Start any day, skip nights without guilt, and there are no streaks to keep."),
+            ("h2", "What's on every night's page"),
+            ("ul", [
+                ("On my mind:", "empty your head onto the page, with a small arrow circle beside each line to mark anything that should come with you into tomorrow"),
+                ("Tomorrow's one thing:", "pick one small thing and leave it at that"),
+                ("One small win:", "end on something that went okay"),
+            ]),
+            ("p", "Each page also has a date line with weekday letters to circle, a small round night illustration (five designs rotate through the book) and a short closing line at the bottom."),
+            ("h2", "What's inside"),
+            ("ul", [
+                "120 undated nights",
+                "A short How This Works page",
+                "An Evening Unwind Menu to pick from on low-energy nights",
+                "Two Small Wins Worth Keeping pages for copying over the wins you want to remember",
+                "A What Helped Me Unwind Most page to look back on",
+                "An Open Notes dot grid page",
+            ]),
+            ("h2", "See inside"),
+            ("inside",),
+            ("h2", "Format and size"),
+            ("ul", [
+                "Paperback, A5 (5.83 x 8.27 in)",
+                "128 pages",
+                "Undated, guided, one page per night",
+            ]),
+            ("h2", "Who it's for"),
+            ("p", "Overextended professionals, neurodivergent thinkers, and anyone whose evenings get crowded by bedtime thoughts or a to-do list that won't go quiet. The prompts are short and low-pressure, so it's easy to pick up when you're tired or can't decide where to start."),
+            ("h2", "Free companion pages"),
+            ("p", "The Print Drop, our free tool for making custom planner pages, has four free printables made to match this journal:"),
+            ("ul", [
+                ("Night Refills:", "the same nightly page, headed \"Night ___\" so you can keep going after Night 120 (5 sheets, 10 nights)"),
+                ("Brain-Dump Overflow:", "extra On my mind pages for heavy nights, 16 lines a side"),
+                ("Monthly Sleep & Mood Log:", "one row a night for bedtime, how rested you felt and your mood"),
+                ("Weekly Wind-Down Tracker:", "a loose card that doubles as a bookmark, one week per side"),
+            ]),
+            ("p", "Print at 100% on US Letter or A4, in cream (tinted to match the journal's pages) or ink-saver white. Cut along the lines and tape the hinge strip into your book. Every piece fits inside the closed book. You can also design your own A5 pages in the free studio. No account needed."),
+            ("tip", "Get the free 5-Minute Shutdown printables"),
+            ("em", "This journal is for personal reflection and organizing. It is not medical or mental health advice, diagnosis or treatment."),
+        ],
+    },
+]
+
+def book_page_path(asin):
+    """Path of a book's detail page, or "" when that book has no page of its own."""
+    for book in BOOK_PAGES:
+        if book["asin"] == asin:
+            return book["path"]
+    return ""
+
+def _book_li(item):
+    if isinstance(item, tuple):
+        label, rest = item
+        return f"<li><strong>{E(label)}</strong> {E(rest)}</li>"
+    return f"<li>{E(item)}</li>"
+
+def _book_inside(book):
+    """See-inside spreads. Shutdown's files keep the ?v=1 already used on /shop."""
+    ver = f"?v={book['img_v']}" if book.get("img_v") else ""
+    figs = []
+    for n, (stem, caption, alt) in enumerate(book["shots"]):
+        path = ROOT / "site/assets/shop/inside" / f"{book['asin']}-{stem}.jpg"
+        if not path.is_file():
+            raise SystemExit(f"missing inside image {path}")
+        w, h = _inside_dim(book["asin"], stem)
+        src = f"/assets/shop/inside/{book['asin']}-{stem}.jpg{ver}"
+        figs.append(
+            f'<figure><img src="{src}" alt="{E(alt)}" width="{w}" height="{h}" '
+            f'sizes="{inside_sizes("inside-grid spreads", n)}" loading="lazy" decoding="async">'
+            f'<figcaption>{E(caption)}</figcaption></figure>')
+    return f'<div class="inside-grid spreads">{"".join(figs)}</div>'
+
+def _book_amazon(book, label):
+    url = own_amazon_link(f"https://www.amazon.com/dp/{book['asin']}")
+    return (f'<p><a class="btn" href="{E(url)}" data-own-product rel="noopener" target="_blank">'
+            f'{E(label)}</a></p>')
+
+def _book_blocks(book):
+    parts = []
+    for block in book["blocks"]:
+        kind = block[0]
+        if kind == "h2":
+            parts.append(f"<h2>{E(block[1])}</h2>")
+        elif kind == "h3":
+            parts.append(f"<h3>{E(block[1])}</h3>")
+        elif kind == "p":
+            parts.append(f"<p>{E(block[1])}</p>")
+        elif kind == "ul":
+            parts.append("<ul>" + "".join(_book_li(item) for item in block[1]) + "</ul>")
+        elif kind == "em":
+            parts.append(f"<p><em>{E(block[1])}</em></p>")
+        elif kind == "amazon":
+            parts.append(_book_amazon(book, block[1]))
+        elif kind == "tip":
+            parts.append(f'<p><a class="btn" href="{E(book["tip_url"])}" rel="noopener" target="_blank">{E(block[1])}</a></p>')
+        elif kind == "inside":
+            parts.append(_book_inside(book))
+        else:
+            raise SystemExit(f"{book['path']}: unknown block {kind}")
+    return "\n".join(parts)
+
+def _book_faq_html(book):
+    items = "".join(
+        f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>'
+        for q, a in book["faq"])
+    return f'<section class="card faq" id="book-faq"><h2>FAQ</h2>{items}</section>'
+
+def _book_jsonld(book):
+    """Book markup from the approved draft. No price and no offers."""
+    return {
+        "@context": "https://schema.org",
+        "@type": "Book",
+        "name": book["schema_name"],
+        "author": {"@type": "Organization", "name": "Stationery Drop Watch"},
+        "publisher": {"@type": "Organization", "name": "Stationery Drop Watch LLC"},
+        "bookFormat": "https://schema.org/Paperback",
+        "numberOfPages": book["pages"],
+        "inLanguage": "en",
+        "datePublished": book["published"],
+        "description": book["schema_desc"],
+        "image": BASE + "assets/shop/inside/" + book["schema_image"],
+        "url": url_for(book["path"]),
+        "sameAs": f"https://www.amazon.com/dp/{book['asin']}",
+    }
+
+def _book_faq_ld(book):
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in book["faq"]],
+    }
+
+def build_book_page(book):
+    """One book page, in the same shell as /shop/teachers-pay-teachers/."""
+    fname = book["path"]
+    body = f"""
+<article class="prose shop shop-wide">
+{crumbs(("shop/", "Shop"), (fname, book["crumb"]))}
+{eyebrow("Shop")}
+<h1>{E(book["h1"])}</h1>
+<p class="lede">{E(book["lede"])}</p>
+{_book_blocks(book)}
+{_book_faq_html(book)}
+{_book_amazon(book, book["amazon_end"])}
+</article>"""
+    return fname, page(
+        fname, book["title"], book["desc"], body,
+        ld=(crumbs_ld(("shop/", "Shop"), (fname, book["crumb"])), _book_jsonld(book), _book_faq_ld(book)))
+
 def build_about():
     n_checked = N_STORES  # same count as the FAQ and footer: shops the checker actually checks
     body = f"""
@@ -4010,6 +4377,7 @@ def build_sitemap():
     urls += [(url_for(slug + "/"), TAKEDOWN_DATE) for slug in (TN_SLUG,)]  # the indexed takedown notices
     hobo_mod = latest(*[p.get("status_since") for p in hobo_products()], GUIDES_LASTMOD)
     urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(JP_SLUG + "/"), latest(JP_PUBLISHED, guide_modified(build_japanese_edition))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for(FN_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("fieldnotes")], FN_GUIDE_PUBLISHED, guide_modified(build_field_notes_guide))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED, FN_GUIDE_PUBLISHED)), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-12-08"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], CONTENT_LASTMOD))]
+    urls += [(url_for(b["path"]), BOOK_PAGE_DATE) for b in BOOK_PAGES]
     def w3c(iso):
         """Every sitemap lastmod is a full W3C datetime, including dates that were stored as YYYY-MM-DD."""
         if len(iso) == 10:
@@ -6707,7 +7075,7 @@ def shop_cta_line():
         return "Planners, journals, and printable inserts we make, printed on Amazon and as PDFs on Etsy"
     return "2027 planners and journals we make, printed on Amazon and printable on Etsy"
 
-SHOP_LASTMOD = "2026-12-16"  # Dec 16: The Raised-Bed Garden Planner added to the shop card, sizes table and ItemList; companion printables line added the same day
+SHOP_LASTMOD = "2026-12-17"  # Dec 17: detail pages for The Raised-Bed Garden Planner, Dump First, Sort Later and 5-Minute Shutdown, each linked from its shop card
 
 def shop_lastmod():
     """Sitemap lastmod for /shop/: the day its content last changed. Bump SHOP_LASTMOD with any /shop change."""
@@ -7123,6 +7491,7 @@ def build_llms_txt(updated=None):
     L += ["", "## Our planners, journals and printables", "",
          f"- [Shop]({url_for('shop/')}): every planner, journal and printable we make, with sizes and formats, and a short FAQ.",
          f"- [Teachers Pay Teachers resources]({url_for(TPT_PAGE_PATH)}): all {len(TPT_PRODUCTS)} classroom printables in our Teachers Pay Teachers store.",
+         *[f"- [{b['h1']}]({url_for(b['path'])}): {b['desc']}" for b in BOOK_PAGES],
          f"- [The Print Drop]({PRINT_DROP_URL}): our free beta tool for making custom planner pages you print at home.", "",
          "## Printed books on Amazon (sold and shipped by Amazon)", ""]
     for asin, title, edition, binding, trim, pages, interior, dating in SHOP_SPECS:
@@ -7177,7 +7546,7 @@ def build_shop():
         return ""
     def card(img, alt, title, sub, blurb, details, href, btn, own, price, inside=None, *,
              img_class="", dims=None, note="", templates=None, templates_label="Templates", card_id="",
-             also=None, companion=None, thumbs=None, sizes="", collapse_details=False):
+             also=None, companion=None, thumbs=None, sizes="", collapse_details=False, page_link=""):
         dl = "".join(f"<li>{E(d)}</li>" for d in details)
         attr = ' data-own-product' if own else ''
         ins = ""
@@ -7252,10 +7621,11 @@ def build_shop():
         if not img and thumb_html:
             media = thumb_html
             thumb_html = ""
+        more = f' <a class="btn-ghost" href="{E(page_link)}">Details</a>' if page_link else ""
         return f"""<li class="shop-card"{idattr}>
   {media}
   <div class="shop-body">{note_html}<h3>{E(title)}</h3>{sub_html}{price}<p>{E(blurb)}</p>{also_html}{list_html}
-  {ins}{thumb_html}{action}</div></li>"""
+  {ins}{thumb_html}{action}{more}</div></li>"""
     def amz_price(a):
         lp = AMAZON_LIST_PRICES.get(a)
         if not lp:
@@ -7265,7 +7635,8 @@ def build_shop():
                        books[a].get("blurb", ""), books[a].get("details", []), own_amazon_link(books[a]["url"]), "View on Amazon", True,
                        amz_price(a), a if a in SHOP_INSIDE or a in SHOP_SAMPLES else None,
                        dims=(books[a]["cover_w"], books[a]["cover_h"]) if books[a].get("cover_w") and books[a].get("cover_h") else None,
-                       also=SHOP_ALSO.get(a), companion=SHOP_COMPANION.get(a), collapse_details=True)
+                       also=SHOP_ALSO.get(a), companion=SHOP_COMPANION.get(a), collapse_details=True,
+                       page_link=book_page_path(a))
                   for a in SHOP_ORDER)
     def etsy_price_html(item):
         return '<p class="shop-price"><span class="muted">See price on Etsy</span></p>'
@@ -8340,6 +8711,10 @@ def main():
     _tpt_fname, _tpt_doc = build_tpt_page()
     (SITE / _tpt_fname).mkdir(parents=True, exist_ok=True)
     (SITE / _tpt_fname / "index.html").write_text(_tpt_doc)
+    for _book in BOOK_PAGES:
+        _b_fname, _b_doc = build_book_page(_book)
+        (SITE / _b_fname).mkdir(parents=True, exist_ok=True)
+        (SITE / _b_fname / "index.html").write_text(_b_doc)
     for flat in LEGACY_FLAT_PAGES:  # pre-Nov-21 flat files; /x.html now 301s to /x/ (cloudflare/_redirects)
         (SITE / flat).unlink(missing_ok=True)
     (SITE / "404.html").write_text(build_404())
