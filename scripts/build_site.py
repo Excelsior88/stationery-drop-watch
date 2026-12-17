@@ -2,7 +2,7 @@
 """Build the static site in site/ from stores.json, data/*.json and content/*.json.
 Never invents data: every status shown comes from data/stock.json written by checker.py.
 A recent-restock row keeps the historical event time, and its status is the latest check."""
-import json, html, os, re, datetime as dt, shutil
+import json, html, os, re, datetime as dt, shutil, hashlib
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -2946,10 +2946,9 @@ def _book_inside(book):
             raise SystemExit(f"missing inside image {path}")
         w, h = _inside_dim(book["asin"], stem)
         src = f"/assets/shop/inside/{book['asin']}-{stem}.jpg{ver}"
-        figs.append(
-            f'<figure><img src="{src}" alt="{E(alt)}" width="{w}" height="{h}" '
-            f'sizes="{inside_sizes("inside-grid spreads", n)}" loading="lazy" decoding="async">'
-            f'<figcaption>{E(caption)}</figcaption></figure>')
+        img = (f'<img src="{src}" alt="{E(alt)}" width="{w}" height="{h}" '
+               f'sizes="{inside_sizes("inside-grid spreads", n)}" loading="lazy" decoding="async">')
+        figs.append(f'<figure>{inside_zoom(src, img)}<figcaption>{E(caption)}</figcaption></figure>')
     return f'<div class="inside-grid spreads">{"".join(figs)}</div>'
 
 def _book_amazon_link(label, asin):
@@ -7035,6 +7034,12 @@ def _local_img_dim(src):
 CF_IMG_WIDTHS = (160, 240, 320, 480, 640, 800, 960, 1200, 1600)
 CF_IMG_OPTS = "quality=75,format=auto,fit=scale-down,onerror=redirect"
 CF_IMG_MAX_SLOT = 1140  # .wrap is 1180px wide with 20px padding each side
+# See-inside page spreads hold small print, so they are re-rendered from the print files at 2400px and served sharper
+# (Dec 16, 2026): more widths, quality 85, a content-hash ?v= on every Cloudflare URL (the file names never change, so a
+# re-render would otherwise sit behind the day-long asset cache), and a tap-to-open link to the full-size file.
+INSIDE_IMG_PREFIX = "/assets/shop/inside/"
+INSIDE_IMG_WIDTHS = (480, 800, 1000, 1400, 1800, 2400)
+INSIDE_IMG_OPTS = "quality=85,format=auto,fit=scale-down,onerror=redirect"
 _CF_IMG_TAG = re.compile(r"<img\b[^>]*>")
 _CF_IMG_SRC = re.compile(r'^/assets/[^"?#]+\.(?:jpe?g|png|webp)(?:\?[^"#]*)?$', re.I)
 _CF_IMG_SIZE_CACHE = {}
@@ -7050,8 +7055,23 @@ def _cf_img_width(src):
         _CF_IMG_SIZE_CACHE[src] = dim[0] if dim else None
     return _CF_IMG_SIZE_CACHE[src]
 
-def cf_image_url(src, width):
-    return f"/cdn-cgi/image/width={width},{CF_IMG_OPTS}{src}"
+def cf_image_url(src, width, opts=CF_IMG_OPTS):
+    return f"/cdn-cgi/image/width={width},{opts}{src}"
+
+def inside_img_url(src):
+    """A See-inside file with ?v=<content hash>, so the URL changes whenever the picture does. Other files pass through."""
+    path = src.split("?")[0]
+    if not path.startswith(INSIDE_IMG_PREFIX):
+        return src
+    try:
+        digest = hashlib.sha256((ROOT / "site" / path.lstrip("/")).read_bytes()).hexdigest()[:10]
+    except OSError:
+        return src
+    return f"{path}?v={digest}"
+
+def inside_zoom(src, img_html):
+    """Wrap a See-inside <img> in a link to the full-size file (new tab), so small print on a spread can be read."""
+    return f'<a class="inside-zoom" href="{E(inside_img_url(src))}" target="_blank" rel="noopener">{img_html}</a>'
 
 def _cf_img_tag(m):
     tag = m.group(0)
@@ -7071,8 +7091,12 @@ def _cf_img_tag(m):
         source, natural = src, _cf_img_width(src)
     if not natural:
         return tag
-    widths = sorted({w for w in CF_IMG_WIDTHS if w < natural} | {w for _, w in old if w < natural} | {natural})
-    srcset = ", ".join(f"{cf_image_url(source, w)} {w}w" for w in widths)
+    opts, steps = CF_IMG_OPTS, CF_IMG_WIDTHS
+    if source.startswith(INSIDE_IMG_PREFIX):
+        opts, steps = INSIDE_IMG_OPTS, INSIDE_IMG_WIDTHS
+        source = inside_img_url(source)
+    widths = sorted({w for w in steps if w < natural} | {w for _, w in old if w < natural} | {natural})
+    srcset = ", ".join(f"{cf_image_url(source, w, opts)} {w}w" for w in widths)
     sizes = _cf_attr(tag, "sizes")
     if not sizes:
         shown = _cf_attr(tag, "width")
@@ -7812,8 +7836,12 @@ def build_shop():
                 # whether or not a list price is on the card. Etsy womens/mens keys stay 2-up.
                 grid = "inside-grid" + (" spreads" if inside.startswith("B0") else "")
                 ver = f"?v={SHOP_INSIDE_VERSION[inside]}" if inside in SHOP_INSIDE_VERSION else ""
-                figs = "".join(f'<figure><img src="/assets/shop/inside/{inside}-{f}.jpg{ver}" alt="{E(title)}: {E(cap)}" width="{_inside_dim(inside, f)[0]}" height="{_inside_dim(inside, f)[1]}" sizes="{inside_sizes(grid, n)}" loading="lazy" decoding="async"><figcaption>{E(cap)}</figcaption></figure>'
-                               for n, (f, cap) in enumerate(SHOP_INSIDE[inside]))
+                figs = "".join(
+                    '<figure>' + inside_zoom(
+                        f"/assets/shop/inside/{inside}-{f}.jpg{ver}",
+                        f'<img src="/assets/shop/inside/{inside}-{f}.jpg{ver}" alt="{E(title)}: {E(cap)}" width="{_inside_dim(inside, f)[0]}" height="{_inside_dim(inside, f)[1]}" sizes="{inside_sizes(grid, n)}" loading="lazy" decoding="async">'
+                    ) + f'<figcaption>{E(cap)}</figcaption></figure>'
+                    for n, (f, cap) in enumerate(SHOP_INSIDE[inside]))
                 lead = ""
             ins = f'<details class="shop-inside"><summary>See inside</summary>{lead}<div class="{grid}">{figs}</div></details>'
         if templates:

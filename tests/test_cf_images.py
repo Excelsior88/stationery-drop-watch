@@ -75,6 +75,21 @@ class CfImagesUnit(unittest.TestCase):
         logo = '<picture><source media="(max-width:340px)" srcset="/assets/brand/icon.svg"><img src="/assets/brand/logo.svg" alt=""></picture>'
         self.assertEqual(site.cf_images(logo), logo)
 
+    def test_inside_spreads_get_hires_widths_quality_85_and_a_versioned_url(self):
+        out = site.cf_images('<img src="/assets/shop/inside/B0HWCRKFQS-garden-week-spread-p40-41.jpg" alt="" width="2400" height="1715" sizes="361px">')
+        self.assertIn('src="/assets/shop/inside/B0HWCRKFQS-garden-week-spread-p40-41.jpg"', out)
+        for w in (480, 800, 1000, 1400, 1800, 2400):
+            self.assertIn(f"/cdn-cgi/image/width={w},quality=85,format=auto,fit=scale-down,onerror=redirect/assets/shop/inside/", out)
+            self.assertIn(f" {w}w", out)
+        self.assertNotIn("quality=75", out)
+        self.assertRegex(out, r"\.jpg\?v=[0-9a-f]{10} 2400w")
+        plain = site.cf_images('<img src="/assets/books/B0HRTLMZ1M.jpg" alt="" width="846" height="1200">')
+        self.assertIn("quality=75", plain)  # other images keep the shared quality
+
+    def test_inside_zoom_links_to_the_versioned_full_size_file(self):
+        out = site.inside_zoom("/assets/shop/inside/B0HWCRKFQS-garden-week-spread-p40-41.jpg", "<img>")
+        self.assertRegex(out, r'^<a class="inside-zoom" href="/assets/shop/inside/B0HWCRKFQS-garden-week-spread-p40-41\.jpg\?v=[0-9a-f]{10}" target="_blank" rel="noopener"><img></a>$')
+
     def test_inside_figure_sizes_follow_the_grid(self):
         self.assertEqual(site.inside_sizes("inside-grid spreads", 1), site.INSIDE_FULL_SIZES)
         self.assertEqual(site.inside_sizes("inside-grid samples inserts", 2), site.INSIDE_FULL_SIZES)
@@ -125,6 +140,23 @@ class CfImagesBuilt(unittest.TestCase):
         weeks = (ROOT / "site/hobonichi-weeks-2027/index.html").read_text()
         thumb = re.search(r'class="made-by-us-thumb[^>]*>\s*(<img[^>]*>)', weeks).group(1)
         self.assertEqual(attr(thumb, "sizes"), "(max-width:600px) 160px, 120px")
+
+    def test_see_inside_spreads_are_sharp_and_tap_to_enlarge(self):
+        pages = [ROOT / "site/shop/index.html"] + sorted((ROOT / "site/shop").glob("*/index.html"))
+        seen = 0
+        for page in pages:
+            doc = page.read_text()
+            for m in re.finditer(r'(<a class="inside-zoom"[^>]*>)?(<img src="(/assets/shop/inside/[^"?]+\.jpg)[^>]*>)', doc):
+                link, img, path = m.groups()
+                self.assertTrue(link, f"{page}: {path} is not wrapped in a link to the full-size file")
+                self.assertRegex(link, r'href="' + re.escape(path) + r'\?v=[0-9a-f]{10}"', f"{page}: {path}")
+                self.assertIn('target="_blank"', link)
+                self.assertIn('rel="noopener"', link)
+                self.assertGreaterEqual(int(attr(img, "width")), 1400, f"{page}: {path} is too small to read")
+                self.assertIn("quality=85", attr(img, "srcset"), f"{page}: {path}")
+                self.assertIn(" 1400w", attr(img, "srcset"), f"{page}: {path}")
+                seen += 1
+        self.assertGreater(seen, 20)
 
     def test_picture_sources_point_at_cloudflare(self):
         for page in built_pages():
