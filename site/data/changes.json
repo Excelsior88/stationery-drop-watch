@@ -9618,5 +9618,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_opmmerry/#japanese-edition",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T04:17:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry! (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_opmmerry/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T04:20:16+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "A5 cover · Colors: Mango Latte",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-a5-cousin-cover-colors-mango-latte",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
