@@ -9944,5 +9944,81 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/#japanese-edition",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T18:17:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T18:19:40+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Hardcover Medium (A5) · squared · Black",
+  "url": "https://www.atlasstationers.com/products/leuchtturm-a5-hardcover-notebook-squared?variant=42872583782561",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T18:19:40+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Hardcover Medium (A5) · blank · Pacific Green",
+  "url": "https://www.atlasstationers.com/products/leuchtturm-a5-hardcover-notebook-plain?variant=42872584831137",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T18:19:40+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Hardcover Medium (A5) · blank · Port Red",
+  "url": "https://www.atlasstationers.com/products/leuchtturm-a5-hardcover-notebook-plain?variant=42872584863905",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T18:19:40+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Hardcover Medium (A5) · dotted · Powder",
+  "url": "https://www.atlasstationers.com/products/leuchtturm-a5-hardcover-notebook-dot-grid?variant=42872583225505",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T18:19:40+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Hardcover Medium (A5) · blank · Rising Sun",
+  "url": "https://www.atlasstationers.com/products/leuchtturm-a5-hardcover-notebook-plain?variant=42872584929441",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T18:25:54+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · MOTHER: Mr. Saturn Pattern",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-mother-mr-saturn-pattern",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T18:24:05+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Leuchtturm1917 · Hardcover Medium (A5) dotted notebook",
+  "url": "https://goldspot.com/products/leuchtturm-1917-navy-blue-hardcover-medium-dotted",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
