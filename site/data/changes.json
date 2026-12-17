@@ -10156,5 +10156,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/#japanese-edition",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T20:49:58+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "A6 cover · Colors: Blue Parasol",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-a6-cover-colors-blue-parasol",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T20:49:09+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "HON A6 · Slash (Navy)",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-hon-2027-a6-slash-navy-english",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
