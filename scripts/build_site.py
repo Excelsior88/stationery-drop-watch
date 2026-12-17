@@ -7621,7 +7621,7 @@ def build_shop():
         if not img and thumb_html:
             media = thumb_html
             thumb_html = ""
-        more = f' <a class="btn-ghost" href="{E(page_link)}">Details</a>' if page_link else ""
+        more = f' <a class="btn-ghost" href="{E(page_link)}">About this journal</a>' if page_link else ""
         return f"""<li class="shop-card"{idattr}>
   {media}
   <div class="shop-body">{note_html}<h3>{E(title)}</h3>{sub_html}{price}<p>{E(blurb)}</p>{also_html}{list_html}
