@@ -9854,5 +9854,23 @@
   "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-bow-tie-sheep-sheep-sheep",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T14:47:43+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Lavender Milk (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothlavender/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T14:54:16+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-moomin-a-day-in-the-life-of-snufkin",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
