@@ -272,6 +272,32 @@
    "candidates": [],
    "candidates_checked_at": "2026-12-15T00:27:47+00:00",
    "cleared_because": "listing removed from stores.json"
+  },
+  "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-tanakadaisuke-starlight-4580812709897": {
+   "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-tanakadaisuke-starlight-4580812709897",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "canonical": "weeks-starlight",
+   "label": "Weeks · tanakadaisuke: Starlight",
+   "source_title": "Hobonichi Techo 2027 Weeks ENG - tanakadaisuke: Starlight",
+   "status": "gone",
+   "first_seen_gone": "2026-12-17T10:27:16+00:00",
+   "confirmed_at": "2026-12-17T10:57:53+00:00",
+   "last_seen_gone": "2026-12-17T10:57:53+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-jpn-tanakadaisuke-starlight-4580812709477",
+     "title": "Hobonichi Techo 2027 Weeks JPN - tanakadaisuke: Starlight",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "edition differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-17T10:57:53+00:00"
   }
  },
  "events": [
@@ -609,6 +635,19 @@
    "label": "A5 cover · Glow: Chianti",
    "url": "https://takenotestore.ca/products/hobonichi-cover-a5-glow-chianti",
    "because": "listing removed from stores.json",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-17T10:57:53+00:00",
+   "kind": "gone",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "label": "Weeks · tanakadaisuke: Starlight",
+   "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-tanakadaisuke-starlight-4580812709897",
+   "first_seen_gone": "2026-12-17T10:27:16+00:00",
+   "candidates": [
+    "https://minimaru.com/products/hobonichi-techo-2027-weeks-jpn-tanakadaisuke-starlight-4580812709477"
+   ],
    "review": "pending"
   }
  ]
