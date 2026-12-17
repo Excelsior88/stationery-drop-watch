@@ -9817,5 +9817,23 @@
   "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-hiroko-kubota-meteor-shower-in-the-light-blue-forest-january-start",
   "from": "preorder",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T11:47:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T11:53:48+00:00",
+  "store_id": "presentandcorrect",
+  "store": "Present & Correct",
+  "label": "Original A6 book (English)",
+  "url": "https://www.presentandcorrect.com/products/hobonochi-techo-original-cousin?variant=56412577563003",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
