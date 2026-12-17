@@ -72,6 +72,7 @@ class InkPageSignupTests(unittest.TestCase):
         import glob
         skip = ("contact/", "privacy/", "terms/", "transparency/", "for-shops/", "shop/teachers-pay-teachers/",
                 "shop/raised-bed-garden-planner/", "shop/dump-first-sort-later/", "shop/5-minute-shutdown/",
+                "shop/reading-journal/", "shop/habit-and-mood-tracker-journal/",
                 "travelers-company-limited-edition/", "travelers-notebook-regular-vs-passport-vs-card-size/",
                 "midori-md-limited-edition/",
                 "lamy-special-edition-release-calendar/")  # no signup on the Lamy calendar until the owner picks one (no Lamy Kit tag)

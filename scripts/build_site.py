@@ -2726,16 +2726,211 @@ BOOK_PAGES = [
             ("em", "This journal is for personal reflection and organizing. It is not medical or mental health advice, diagnosis or treatment."),
         ],
     },
+    {
+        "path": "shop/reading-journal/",
+        "asin": "B0HQ5X3C7D",
+        "card": "Reading Journal",
+        "crumb": "Reading Journal",
+        "h1": "Reading Journal: A Record of Books Read",
+        "title": "Undated Reading Journal for 100 Books",
+        "desc": "An undated 7 x 10 in reading journal: 100 one-page book reviews, a monthly reading log, a genre tracker, TBR lists and a 100-book shelf to color in.",
+        "lede": "Keep a record of everything you read, one book at a time. An undated reading journal with 100 one-page book reviews, a monthly reading log, a genre tracker and a 100-book shelf to color in as you finish each book. Start it any time of year.",
+        "amazon_end": "View the Reading Journal on Amazon",
+        "pages": 152,
+        "published": "2026-11-03",
+        "schema_name": "Reading Journal: A Record of Books Read",
+        "schema_desc": "An undated reading journal with 100 one-page book reviews, a monthly reading log, a genre tracker and a 100-book shelf to color in as you finish each book.",
+        "schema_image": "B0HQ5X3C7D-book-review-spread-p24-25.jpg",
+        "shots": [
+            ("genre-tracker-books-read-log-spread-p12-13", "Genre tracker and books-read log, pages 12-13",
+             "Genre tracker and books-read log, pages 12-13 of the Reading Journal: a genre tracker beside the numbered Books I've Read index"),
+            ("book-review-spread-p24-25", "Book review pages, pages 24-25",
+             "Book review pages, pages 24-25 of the Reading Journal: two numbered one-page reviews with book details, a rating, thoughts and favorite quotes"),
+        ],
+        "faq": [
+            ("Is the Reading Journal dated?",
+             "No. It's undated, so you can start it any time of year."),
+            ("How many books can I review in it?",
+             "100. There are 100 numbered one-page reviews, and a Books I've Read index numbered 1 to 100 to match."),
+            ("What size is the Reading Journal?",
+             "It's a 7 x 10 inch paperback with 152 pages on white paper."),
+            ("Can I log audiobooks and ebooks?",
+             "Yes. Every review page has a format line for print, ebook or audio."),
+            ("Does it have a TBR list?",
+             "Yes. There are 4 To Be Read pages and 2 Books to Buy pages, plus a series tracker and pages for books borrowed and lent."),
+            ("Is it good for book clubs?",
+             "It has 6 pages of book club notes, 6 pages of quotes to keep, and a recommend line on every review page for who to pass a book on to."),
+            ("Where can I buy it?",
+             "It's sold as a paperback on Amazon."),
+        ],
+        "blocks": [
+            ("amazon", "View on Amazon"),
+            ("h2", "What it is"),
+            ("p", "A roomy 7 x 10 inch paperback with 152 pages on white paper. Nothing is dated, so you can start in January, in July or the day you finish your next book."),
+            ("h2", "What's on every review page"),
+            ("p", "Each of the 100 review pages is numbered to match the Books I've Read index, and has room for:"),
+            ("ul", [
+                ("The basics:", "title, author, genre, page count, format (print, ebook or audio), start and finish dates and a rating"),
+                ("Your take:", "why you picked it up, your thoughts, favorite characters and favorite quotes"),
+                ("Pass it on:", "would I recommend it? Yes, maybe or no, and who to pass it on to"),
+            ]),
+            ("h2", "What's inside"),
+            ("h3", "Before you start"),
+            ("ul", [
+                "A nameplate page and a short how-to-use guide",
+                "My reading goals: why reading matters to you this year, routines to build, and check-ins at 3, 6, 9 and 12 months",
+                "24 reading prompts to try",
+                "My 100-book shelf: color in a spine for every book you finish",
+            ]),
+            ("h3", "Logs and trackers"),
+            ("ul", [
+                "Monthly reading log (6 pages, two months to a page) for books and pages read",
+                "Genre tracker, from literary fiction and mystery to poetry, memoir and science",
+                "Books I've Read index, numbered 1 to 100 to match the review pages",
+                "To Be Read (4 pages) and Books to Buy (2 pages)",
+            ]),
+            ("h3", "At the back"),
+            ("ul", [
+                "Series tracker (2 pages)",
+                "Books borrowed and books lent",
+                "Book club notes (6 pages)",
+                "Quotes to keep (6 pages)",
+                "Words I looked up, authors to explore, and set aside (books you didn't finish, no guilt)",
+                "Page to screen, bookshops and libraries to visit, and reading sessions",
+                "My year in books: your top five, your own book awards, and goals for the year ahead",
+            ]),
+            ("h2", "See inside"),
+            ("inside",),
+            ("h2", "Format and size"),
+            ("ul", [
+                "Paperback, 7 x 10 in",
+                "152 pages, white paper",
+                "Undated, 100 numbered one-page reviews",
+            ]),
+            ("h2", "Who it's for"),
+            ("p", "Readers who want to remember what they read: book club members, readers working toward a yearly reading goal, anyone who keeps a long TBR list, and people who like to look back on a year in books. It covers print, ebooks and audiobooks, and there's a no-guilt page for the books you set aside."),
+            ("h2", "More from our shop"),
+            ("shopmore", "For extra pages in other sizes,"),
+        ],
+    },
+    {
+        "path": "shop/habit-and-mood-tracker-journal/",
+        "asin": "B0HSTYDQ8K",
+        "also_asins": ("B0HQ5TLDK3",),
+        "crumb": "Habit & Mood Tracker Journal",
+        "h1": "Habit & Mood Tracker Journal",
+        "title": "Undated Habit & Mood Tracker Journal",
+        "desc": "An undated 12-month habit and mood tracker journal in A5 or 6 x 9: a 10-habit tracker, 31-day mood log, monthly review and 52 weekly check-ins.",
+        "lede": "Keep track of your habits, your moods and your energy, one day at a time. An undated 12-month journal with a habit tracker, a mood tracker and a month review for every month, plus a two-page weekly check-in for all 52 weeks. Start any month you like.",
+        "amazon_end": [
+            ("View the A5 edition on Amazon", "B0HSTYDQ8K"),
+            ("View the 6 x 9 edition on Amazon", "B0HQ5TLDK3"),
+        ],
+        "schema_name": "Habit & Mood Tracker Journal: Undated - 12 Months",
+        "schema_desc": "An undated 12-month journal for your habits, moods and energy. Each month has a 10-habit tracker, a 31-day mood tracker and a month review, plus a two-page weekly check-in for all 52 weeks.",
+        "schema_image": "B0HSTYDQ8K-habit-and-mood-tracker-spread-p6-7.jpg",
+        "editions": [
+            {"name": "Habit & Mood Tracker Journal: Undated - 12 Months, A5 Size",
+             "pages": 168, "published": "2026-11-25", "asin": "B0HSTYDQ8K"},
+            {"name": "Habit & Mood Tracker Journal: Undated - 12 Months",
+             "pages": 166, "published": "2026-11-03", "asin": "B0HQ5TLDK3"},
+        ],
+        "shots": [
+            ("habit-and-mood-tracker-spread-p6-7", "Habit tracker and mood tracker, pages 6-7",
+             "Habit tracker and mood tracker, pages 6-7 of the Habit & Mood Tracker Journal: a 10-habit, 31-day tracker beside a 31-day mood, energy and sleep log"),
+            ("weekly-checkin-spread-p8-9", "Weekly check-in, pages 8-9",
+             "Weekly check-in, pages 8-9 of the Habit & Mood Tracker Journal: daily mood, energy, sleep, water and movement beside wins, gratitude and next-week notes"),
+        ],
+        "faq": [
+            ("Is the Habit & Mood Tracker Journal dated?",
+             "No. It's undated and covers 12 months. You write in your own dates, so you can start any month and your week can start on any day."),
+            ("What sizes does it come in?",
+             "Two paperback sizes: A5 (5.83 x 8.27 inches, 168 pages) and 6 x 9 inches (166 pages)."),
+            ("How many habits can I track?",
+             "Each month has a habit tracker with room for 10 habits across 31 days."),
+            ("What does the mood tracker include?",
+             "For each of 31 days you log mood, energy, sleep hours and a short note. There's also a year in pixels page to color one square a day for the whole year."),
+            ("Is there a weekly section?",
+             "Yes. All 52 weeks have a two-page check-in spread with daily mood, energy, sleep, water and movement, plus wins, gratitude and one thing to carry into next week."),
+            ("What's the difference between the A5 and 6 x 9 editions?",
+             "The contents are the same trackers and reviews. The A5 edition is slightly smaller, has 168 pages and 4 notes pages (3 dot grid, 1 lined). The 6 x 9 edition has 166 pages and 3 notes pages."),
+            ("Where can I buy it?",
+             "Both editions are sold as paperbacks on Amazon."),
+        ],
+        "blocks": [
+            ("amazons", [
+                ("View the A5 edition on Amazon", "B0HSTYDQ8K"),
+                ("View the 6 x 9 edition on Amazon", "B0HQ5TLDK3"),
+            ]),
+            ("h2", "What it is"),
+            ("p", "An undated paperback journal in two sizes, both with a soft blush arch cover: a compact A5 edition and a 6 x 9 inch edition. You write in your own dates, so your year can start in any month and your week can start on any day."),
+            ("h2", "Set up once"),
+            ("ul", [
+                ("Nameplate", "and a how-to-use page"),
+                ("My key:", "choose your mood colors, define a 1 to 5 energy scale, set habit marks (done, partly done, planned rest, not today) and your daily sleep, water and movement goals"),
+                ("Year in pixels:", "color one square a day for a whole year"),
+                ("What I want to build:", "how you want to feel, the habits you want and why, the smallest version of each, and what you want to let go of"),
+            ]),
+            ("h2", "Every month (12 in all)"),
+            ("ul", [
+                ["A ", ("b", "habit tracker"), " with room for 10 habits across 31 days"],
+                ["A ", ("b", "mood tracker"), " for 31 days: mood, energy, sleep hours and a short note"],
+                ["A ", ("b", "month review:"), " what went well, what was hard, what to change, a moment to remember, and what you're proud of"],
+                ["A ", ("b", "month in numbers"), " page: habit totals with keep, tweak or drop, a mood count, average sleep, and one thing to try next month"],
+            ]),
+            ("h2", "Every week (52 in all)"),
+            ("ul", [
+                ["A two-page ", ("b", "weekly check-in"), " spread: each day has mood, energy, sleep, water, movement and a note"],
+                "The facing page holds your wins, what lifted your mood, what drained you, three things you're grateful for, and one thing to carry into next week",
+            ]),
+            ("h2", "At the back"),
+            ("ul", [
+                ("Habit ideas", "to tick off and try"),
+                ("Make it stick:", "plan one habit at a time, with when, where, the smallest version and a small reward"),
+                ("Triggers and patterns:", "what happened, how you felt and what helped"),
+                ("My feel-better list", "for when you need calm or energy"),
+                [("b", "My year in review"), " and ", ("b", "Looking ahead")],
+                "Notes pages",
+            ]),
+            ("h2", "See inside"),
+            ("inside",),
+            ("h2", "Format and size"),
+            ("table", ["", "A5 edition", "6 x 9 edition"], [
+                ["Format", "Paperback", "Paperback"],
+                ["Size", "5.83 x 8.27 in (A5)", "6 x 9 in"],
+                ["Pages", "168", "166"],
+                ["Interior", "Black and white on white paper", ""],
+                ["Notes pages", "4 (3 dot grid, 1 lined)", "3"],
+            ]),
+            ("p", "Both editions are undated and cover 12 months and 52 weeks."),
+            ("h2", "Who it's for"),
+            ("p", "Anyone building new habits, keeping an eye on their moods and energy, or looking for patterns between sleep, movement and how they feel. It's a good fit if you like the trackers from dot grid journaling but would rather not draw the layouts yourself. Because it's undated, you can start in any month and pick it back up after a break without wasted pages."),
+            ("em", "This journal is for personal reflection and tracking. It is not medical or mental health advice, diagnosis or treatment."),
+            ("h2", "More from our shop"),
+            ("shopmore", "For extra tracker pages,"),
+        ],
+    },
 ]
 
 def book_page_path(asin):
     """Path of a book's detail page, or "" when that book has no page of its own."""
     for book in BOOK_PAGES:
-        if book["asin"] == asin:
+        if book["asin"] == asin or asin in book.get("also_asins", ()):
             return book["path"]
     return ""
 
+def _book_inline(parts):
+    bits = []
+    for part in parts:
+        if isinstance(part, tuple):
+            bits.append(f"<strong>{E(part[1])}</strong>")
+        else:
+            bits.append(E(part))
+    return "".join(bits)
+
 def _book_li(item):
+    if isinstance(item, list):
+        return f"<li>{_book_inline(item)}</li>"
     if isinstance(item, tuple):
         label, rest = item
         return f"<li><strong>{E(label)}</strong> {E(rest)}</li>"
@@ -2757,10 +2952,42 @@ def _book_inside(book):
             f'<figcaption>{E(caption)}</figcaption></figure>')
     return f'<div class="inside-grid spreads">{"".join(figs)}</div>'
 
+def _book_amazon_link(label, asin):
+    url = own_amazon_link(f"https://www.amazon.com/dp/{asin}")
+    return (f'<a class="btn" href="{E(url)}" data-own-product rel="noopener" target="_blank">'
+            f'{E(label)}</a>')
+
 def _book_amazon(book, label):
-    url = own_amazon_link(f"https://www.amazon.com/dp/{book['asin']}")
-    return (f'<p><a class="btn" href="{E(url)}" data-own-product rel="noopener" target="_blank">'
-            f'{E(label)}</a></p>')
+    return f"<p>{_book_amazon_link(label, book['asin'])}</p>"
+
+def _book_amazon_links(links):
+    return "<p>" + " · ".join(_book_amazon_link(label, asin) for label, asin in links) + "</p>"
+
+def _book_table(headers, rows):
+    head = "".join(
+        '<th scope="col"><span class="sr-only">Spec</span></th>' if not header else f'<th scope="col">{E(header)}</th>'
+        for header in headers)
+    body = ""
+    for row in rows:
+        cells = f'<th scope="row">{E(row[0])}</th>'
+        for i, cell in enumerate(row[1:], start=1):
+            cells += f'<td data-label="{E(headers[i] or row[0])}">{E(cell)}</td>'
+        body += f"<tr>{cells}</tr>\n"
+    return (f'<div class="table-wrap"><table class="tp-table"><thead><tr>{head}</tr></thead>'
+            f'<tbody>\n{body}</tbody></table></div>')
+
+def _book_shopmore(lead):
+    return ("<p>See all of our printed planners and journals on the "
+            '<a href="shop/">shop page</a>. '
+            f'{E(lead)} '
+            f'<a href="{E(PRINT_DROP_URL)}" rel="noopener" target="_blank">The Print Drop</a> '
+            "is our free tool for making custom planner pages.</p>")
+
+def _book_closing(book):
+    end = book["amazon_end"]
+    if isinstance(end, list):
+        return _book_amazon_links(end)
+    return _book_amazon(book, end)
 
 def _book_blocks(book):
     parts = []
@@ -2778,10 +3005,16 @@ def _book_blocks(book):
             parts.append(f"<p><em>{E(block[1])}</em></p>")
         elif kind == "amazon":
             parts.append(_book_amazon(book, block[1]))
+        elif kind == "amazons":
+            parts.append(_book_amazon_links(block[1]))
         elif kind == "tip":
             parts.append(f'<p><a class="btn" href="{E(book["tip_url"])}" rel="noopener" target="_blank">{E(block[1])}</a></p>')
         elif kind == "inside":
             parts.append(_book_inside(book))
+        elif kind == "table":
+            parts.append(_book_table(block[1], block[2]))
+        elif kind == "shopmore":
+            parts.append(_book_shopmore(block[1]))
         else:
             raise SystemExit(f"{book['path']}: unknown block {kind}")
     return "\n".join(parts)
@@ -2794,21 +3027,35 @@ def _book_faq_html(book):
 
 def _book_jsonld(book):
     """Book markup from the approved draft. No price and no offers."""
-    return {
+    data = {
         "@context": "https://schema.org",
         "@type": "Book",
         "name": book["schema_name"],
         "author": {"@type": "Organization", "name": "Stationery Drop Watch"},
         "publisher": {"@type": "Organization", "name": "Stationery Drop Watch LLC"},
-        "bookFormat": "https://schema.org/Paperback",
-        "numberOfPages": book["pages"],
-        "inLanguage": "en",
-        "datePublished": book["published"],
-        "description": book["schema_desc"],
-        "image": BASE + "assets/shop/inside/" + book["schema_image"],
-        "url": url_for(book["path"]),
-        "sameAs": f"https://www.amazon.com/dp/{book['asin']}",
     }
+    if book.get("editions"):
+        # One work with an edition for each size. The draft leaves format, page count and
+        # date off the parent and puts them on workExample.
+        data["inLanguage"] = "en"
+        data["description"] = book["schema_desc"]
+        data["image"] = BASE + "assets/shop/inside/" + book["schema_image"]
+        data["url"] = url_for(book["path"])
+        data["workExample"] = [
+            {"@type": "Book", "name": edition["name"], "bookFormat": "https://schema.org/Paperback",
+             "numberOfPages": edition["pages"], "datePublished": edition["published"],
+             "sameAs": f"https://www.amazon.com/dp/{edition['asin']}"}
+            for edition in book["editions"]]
+        return data
+    data["bookFormat"] = "https://schema.org/Paperback"
+    data["numberOfPages"] = book["pages"]
+    data["inLanguage"] = "en"
+    data["datePublished"] = book["published"]
+    data["description"] = book["schema_desc"]
+    data["image"] = BASE + "assets/shop/inside/" + book["schema_image"]
+    data["url"] = url_for(book["path"])
+    data["sameAs"] = f"https://www.amazon.com/dp/{book['asin']}"
+    return data
 
 def _book_faq_ld(book):
     return {
@@ -2830,7 +3077,7 @@ def build_book_page(book):
 <p class="lede">{E(book["lede"])}</p>
 {_book_blocks(book)}
 {_book_faq_html(book)}
-{_book_amazon(book, book["amazon_end"])}
+{_book_closing(book)}
 </article>"""
     return fname, page(
         fname, book["title"], book["desc"], body,
