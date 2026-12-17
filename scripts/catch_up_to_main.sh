@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Move this run's checkout onto the latest main code while keeping this run's checked data files.
+# Used before a mid-run site publish (stock and ink restock pings): a run that started on an
+# older main must not deploy old templates over a newer code deploy (Dec 16, 2026, PR #261).
+# Only the checker's own output files are carried over. Nothing is committed.
+set -euo pipefail
+git fetch --no-tags --depth=1 origin main
+if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+  echo "Already on the latest main ($(git rev-parse --short HEAD))."
+  exit 0
+fi
+results=$(mktemp -d)
+for f in data/stock.json data/changes.json data/robots-blocks.json data/dead-links.json \
+         data/inks/stock.json data/inks/changes.json data/inks/retired.json; do
+  if [ -f "$f" ]; then
+    mkdir -p "$results/$(dirname "$f")"
+    cp "$f" "$results/$f"
+  fi
+done
+echo "Main moved during this run; moving from $(git rev-parse --short HEAD) to $(git rev-parse --short origin/main) with this run's data."
+git reset --hard origin/main
+git clean -fd -- site
+cp -a "$results/." .

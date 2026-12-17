@@ -246,6 +246,88 @@ class FreshArtifactTests(unittest.TestCase):
         self.assertIn("python scripts/checker.py", checker)
         self.assertNotIn("data/stock.json", (ROOT / "scripts" / "require_fresh_pages_artifact.py").read_text().split('"""', 2)[2])
 
+    # Dec 16, 2026: checker run 49958000491 started on 1ce3165, PR #261 (2dde778) deployed, then the
+    # run's artifact put the old code back. An artifact built before a code commit must not deploy.
+    def _commit(self, sha, message, author="Excelsior88"):
+        return {"sha": sha, "commit": {"message": message, "author": {"name": author}}}
+
+    def _compare(self, *commits, status="ahead"):
+        return {"status": status, "total_commits": len(commits), "commits": list(commits)}
+
+    def test_newer_code_commit_on_main_supersedes_the_artifact(self):
+        pr = self._commit("2dde7782a2c360c03dea9bcba82f6ffe03fc783c",
+                          "Make See inside spreads readable (#261)", author="Excelsior88")
+        files = {pr["sha"]: ["scripts/build_site.py", "site/shop/inside/a.jpg"]}
+        newer = guard.newer_code_commits(self._compare(pr), files.__getitem__)
+        self.assertEqual(len(newer), 1)
+        self.assertTrue(newer[0].startswith("2dde778"))
+
+    def test_data_commits_still_deploy(self):
+        stock = self._commit("a" * 40, "data: stock update 2026-12-17T02:32Z", author="drop-watch-bot")
+        ink = self._commit("b" * 40, "data: ink discovery 2026-12-17T03:00Z", author="drop-watch-bot")
+        data_only = self._commit("c" * 40, "Fix a stock row by hand")
+
+        def files_for(sha):
+            if sha != "c" * 40:
+                raise AssertionError("bot data commits need no file lookup")
+            return ["data/stock.json"]
+
+        self.assertEqual(guard.newer_code_commits(self._compare(stock, ink, data_only), files_for), [])
+        self.assertEqual(guard.newer_code_commits(self._compare(status="identical"), files_for), [])
+
+    def test_bot_identity_alone_is_not_a_data_commit(self):
+        merge = self._commit("d" * 40, "Merge main; keep the new template", author="drop-watch-bot")
+        newer = guard.newer_code_commits(self._compare(merge), lambda sha: ["scripts/build_site.py"])
+        self.assertEqual(len(newer), 1)
+
+    def test_source_not_on_main_or_unchecked_history_is_refused(self):
+        for compare in (self._compare(status="diverged"), self._compare(status="behind"),
+                        {"status": "ahead", "total_commits": 300, "commits": []}):
+            with self.subTest(compare=compare["status"]):
+                with self.assertRaises(guard.DeployRefused):
+                    guard.newer_code_commits(compare, lambda sha: [])
+
+    def test_current_reads_the_artifact_source_and_falls_back_to_head_sha(self):
+        out = self.tmp / "out"
+        (out / "data").mkdir(parents=True)
+        built = "e" * 40
+        (out / "data" / "build-source.json").write_text(json.dumps({"sha": built}))
+        seen = []
+        source, newer = guard.current(out, HEAD, compare_fn=lambda sha: seen.append(sha) or self._compare(status="identical"),
+                                      files_fn=lambda sha: [])
+        self.assertEqual((source, newer, seen), (built, [], [built]))
+        bare = self.tmp / "bare"
+        bare.mkdir()
+        source, _ = guard.current(bare, HEAD, compare_fn=lambda sha: self._compare(status="identical"), files_fn=list)
+        self.assertEqual(source, HEAD)
+        (out / "data" / "build-source.json").write_text("{")
+        with self.assertRaises(guard.DeployRefused):
+            guard.current(out, HEAD, compare_fn=lambda sha: self._compare(status="identical"), files_fn=list)
+        with self.assertRaises(guard.DeployRefused):
+            guard.current(bare, "", compare_fn=lambda sha: self._compare(status="identical"), files_fn=list)
+
+    def test_cli_current_refuses_manual_dispatch(self):
+        script = ROOT / "scripts" / "require_fresh_pages_artifact.py"
+        env = os.environ.copy()
+        env.update(DEPLOY_EVENT="workflow_dispatch", DEPLOY_HEAD_SHA=HEAD)
+        refused = subprocess.run([sys.executable, str(script), "current", str(self.tmp)], cwd=self.tmp, env=env,
+                                 capture_output=True, text=True)
+        self.assertEqual(refused.returncode, 1)
+        self.assertIn("manual dispatch", refused.stderr)
+
+    def test_workflows_record_and_check_the_build_source(self):
+        workflow = (ROOT / ".github" / "workflows" / "cloudflare-pages.yml").read_text()
+        checker = (ROOT / ".github" / "workflows" / "check-and-deploy.yml").read_text()
+        self.assertIn("require_fresh_pages_artifact.py current out", workflow)
+        self.assertLess(workflow.index("require_fresh_pages_artifact.py current out"),
+                        workflow.index("pages deploy out"))
+        self.assertEqual(workflow.count("steps.current.outputs.superseded == 'false'"), 2)
+        self.assertIn("site/data/build-source.json", checker)
+        self.assertLess(checker.index("site/data/build-source.json"), checker.index("upload-pages-artifact"))
+        # Both mid-run restock publishes build on the latest main code first.
+        self.assertEqual(checker.count("bash scripts/catch_up_to_main.sh"), 2)
+        self.assertEqual(checker.count("pages deploy out"), 2)
+
     def _bytes_tar(self, payload):
         path = self.tmp / "corrupt.tar"
         path.write_bytes(payload)
