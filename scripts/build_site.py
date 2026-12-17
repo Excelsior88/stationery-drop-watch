@@ -6957,7 +6957,9 @@ AMAZON_LIST_PRICES = {}
 SHOP_LABELS = {"B0HRTLMZ1M": "2027 Planner, Blush", "B0HSTYDQ8K": "Habit & Mood Tracker Journal", "B0HQ5X3C7D": "Reading Journal",
                "B0HWCRKFQS": "The Raised-Bed Garden Planner",
                "B0HV12KYY5": "Dump First, Sort Later", "B0HW2G7T4F": "5-Minute Shutdown", "B0HRTTCH4D": "2027 Planner for Men", "B0HQW8273V": "Level Up! My 2027 Planner"}
-SHOP_ORDER = ("B0HRTLMZ1M", "B0HSTYDQ8K", "B0HQ5X3C7D", "B0HWCRKFQS", "B0HV12KYY5", "B0HW2G7T4F", "B0HRTTCH4D", "B0HQW8273V")
+# Order approved by the owner Dec 16, 2026 (t3391u): Dump First, 5-Minute Shutdown, Reading Journal, Raised-Bed Garden,
+# Level Up!, 2027 for Men, Habit & Mood, 2027 Blush. SHOP_SPECS (Sizes and formats table) follows the same order.
+SHOP_ORDER = ("B0HV12KYY5", "B0HW2G7T4F", "B0HQ5X3C7D", "B0HWCRKFQS", "B0HQW8273V", "B0HRTTCH4D", "B0HSTYDQ8K", "B0HRTLMZ1M")
 # Optional note under the detail bullets. The 8.5x11 planners and the 6x9 Habit & Mood Tracker
 # remain linked notes on the A5 cards, not featured cards of their own. Link text matches the
 # owner-approved phrasing ("Also available in 6x9" is the owner's wording, Nov 25).
@@ -7579,17 +7581,17 @@ SHOP_DESC = ("Our 2027 A5 dot grid planners, a reading journal and a habit track
 # B0HPBDNS7F: Amazon's Format swatch says Hardcover while its description text says "paperback"; the swatch (and the Dimensions) win.
 # (asin, title, edition, binding, trim, pages, interior, dated or undated)
 SHOP_SPECS = (
-    ("B0HRTLMZ1M", "2027 Planner, Blush", "A5 edition", "Paperback", "5.83 x 8.27 in (A5)", "174", "Color", "Dated Jan 1 to Dec 31, 2027, Monday start"),
-    ("B0HPBDNS7F", "2027 Planner, Blush", "8.5x11 edition", "Hardcover", "8.5 x 11 in", "172", "Black and white", "Dated Jan 1 to Dec 31, 2027, Sunday start"),
-    ("B0HSTYDQ8K", "Habit & Mood Tracker Journal", "A5 edition", "Paperback", "5.83 x 8.27 in (A5)", "168", "Black and white, white paper", "Undated, 12 months"),
-    ("B0HQ5TLDK3", "Habit & Mood Tracker Journal", "6x9 edition", "Paperback", "6 x 9 in", "166", "\u2014", "Undated, 12 months"),
-    ("B0HQ5X3C7D", "Reading Journal", "", "Paperback", "7 x 10 in", "152", "White paper", "Undated"),
-    ("B0HWCRKFQS", "The Raised-Bed Garden Planner", "", "Paperback", "7 x 10 in", "200", "Black and white, cream paper", "Undated, write-in dates"),
     ("B0HV12KYY5", "Dump First, Sort Later", "", "Paperback", "5.83 x 8.27 in (A5)", "194", "Black and white, cream paper", "Undated"),
     ("B0HW2G7T4F", "5-Minute Shutdown", "", "Paperback", "5.83 x 8.27 in (A5)", "128", "\u2014", "Undated, 120 nights"),
+    ("B0HQ5X3C7D", "Reading Journal", "", "Paperback", "7 x 10 in", "152", "White paper", "Undated"),
+    ("B0HWCRKFQS", "The Raised-Bed Garden Planner", "", "Paperback", "7 x 10 in", "200", "Black and white, cream paper", "Undated, write-in dates"),
+    ("B0HQW8273V", "Level Up! My 2027 Planner", "", "Paperback", "8.5 x 11 in", "168", "Full color", "Dated Jan to Dec 2027, Monday start"),
     ("B0HRTTCH4D", "2027 Planner for Men", "A5 edition", "Paperback", "5.83 x 8.27 in (A5)", "174", "Color", "Dated Jan 1 to Dec 31, 2027, Monday start"),
     ("B0HP9PXSR1", "2027 Planner for Men", "8.5x11 edition", "Paperback", "8.5 x 11 in", "172", "Black and gray ink on white paper", "Dated weekly pages, Dec 27, 2026 to Jan 1, 2028, Sunday start"),
-    ("B0HQW8273V", "Level Up! My 2027 Planner", "", "Paperback", "8.5 x 11 in", "168", "Full color", "Dated Jan to Dec 2027, Monday start"),
+    ("B0HSTYDQ8K", "Habit & Mood Tracker Journal", "A5 edition", "Paperback", "5.83 x 8.27 in (A5)", "168", "Black and white, white paper", "Undated, 12 months"),
+    ("B0HQ5TLDK3", "Habit & Mood Tracker Journal", "6x9 edition", "Paperback", "6 x 9 in", "166", "\u2014", "Undated, 12 months"),
+    ("B0HRTLMZ1M", "2027 Planner, Blush", "A5 edition", "Paperback", "5.83 x 8.27 in (A5)", "174", "Color", "Dated Jan 1 to Dec 31, 2027, Monday start"),
+    ("B0HPBDNS7F", "2027 Planner, Blush", "8.5x11 edition", "Hardcover", "8.5 x 11 in", "172", "Black and white", "Dated Jan 1 to Dec 31, 2027, Sunday start"),
 )
 
 # Visible FAQ and FAQPage data come from this one list, so the two always match word for word.
@@ -7626,13 +7628,15 @@ def shop_specs_html():
                  f'<td data-label="Binding">{E(binding)}</td><td data-label="Trim size">{E(trim)}</td>'
                  f'<td data-label="Pages">{E(pages)}</td><td data-label="Interior">{E(interior)}</td>'
                  f'<td data-label="Dated or undated">{E(dating)}</td><td data-label="Where to buy">{link}</td></tr>\n')
-    return ('<h2 id="sizes-and-formats">Sizes and formats</h2>\n'
+    # Folded, closed by default (owner, Dec 16, 2026, 11:51 PM ET), with the heading as the toggle (guide-fold style).
+    return ('<details class="guide-fold shop-specs-fold"><summary><h2 id="sizes-and-formats">Sizes and formats</h2></summary>\n'
+            '<div class="guide-fold-body">\n'
             '<p class="muted">Every printed book on this page, with its other editions. Details are read from each book\'s Amazon page. '
             'A dash means that page does not say.</p>\n'
             '<div class="table-wrap"><table class="tp-table">\n'
             '<thead><tr><th scope="col">Book</th><th scope="col">Binding</th><th scope="col">Trim size</th><th scope="col">Pages</th>'
             '<th scope="col">Interior</th><th scope="col">Dated or undated</th><th scope="col">Where to buy</th></tr></thead>\n'
-            f'<tbody>\n{rows}</tbody></table></div>')
+            f'<tbody>\n{rows}</tbody></table></div>\n</div></details>')
 
 def shop_faq_parts():
     html_ = ('<section class="card faq" id="shop-faq"><h2>Questions about our planners and journals</h2>'
