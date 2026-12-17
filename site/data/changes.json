@@ -9690,5 +9690,15 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T07:22:01+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Hunter's Moon",
+  "url": "https://www.penboutique.com/products/field-notes-gift-set-hunter-s-moon-2-pack-72nd-quarterly-limited-edition",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
