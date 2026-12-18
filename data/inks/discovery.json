@@ -1132,49 +1132,49 @@
  },
  "shops": {
   "atlas": {
-   "last_ok": "2026-12-17T17:15:17+00:00",
+   "last_ok": "2026-12-18T16:49:49+00:00",
    "products_scanned": 8847,
    "candidates": 114,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "dromgooles": {
-   "last_ok": "2026-12-17T17:15:17+00:00",
-   "products_scanned": 11517,
+   "last_ok": "2026-12-18T16:49:49+00:00",
+   "products_scanned": 11521,
    "candidates": 40,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "goldspot": {
-   "last_ok": "2026-12-17T17:15:17+00:00",
-   "products_scanned": 8073,
+   "last_ok": "2026-12-18T16:49:49+00:00",
+   "products_scanned": 8076,
    "candidates": 190,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "penboutique": {
-   "last_ok": "2026-12-17T17:15:17+00:00",
-   "products_scanned": 11368,
+   "last_ok": "2026-12-18T16:49:49+00:00",
+   "products_scanned": 11378,
    "candidates": 604,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "goulet": {
-   "last_ok": "2026-12-17T17:15:17+00:00",
+   "last_ok": "2026-12-18T16:49:49+00:00",
    "products_scanned": 3572,
    "candidates": 32,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "cultpens": {
-   "last_ok": "2026-12-17T17:15:17+00:00",
-   "products_scanned": 10990,
+   "last_ok": "2026-12-18T16:49:49+00:00",
+   "products_scanned": 11005,
    "candidates": 53,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "yoseka": {
-   "last_ok": "2026-12-17T17:15:17+00:00",
-   "products_scanned": 16076,
+   "last_ok": "2026-12-18T16:49:49+00:00",
+   "products_scanned": 16079,
    "candidates": 17,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "wonder": {
-   "last_ok": "2026-12-17T17:15:17+00:00",
+   "last_ok": "2026-12-18T16:49:49+00:00",
    "products_scanned": 10011,
    "candidates": 11,
    "baseline_at": "2026-11-22T03:27:08+00:00"
@@ -1186,5 +1186,5 @@
    "baseline_at": "2026-11-22T03:27:08+00:00"
   }
  },
- "last_run": "2026-12-17T17:15:17+00:00"
+ "last_run": "2026-12-18T16:49:49+00:00"
 }
