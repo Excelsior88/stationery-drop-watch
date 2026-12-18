@@ -11243,5 +11243,54 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T21:18:21+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Hardcover Medium (A5) · ruled · Navy",
+  "url": "https://laywines.com/products/leuchtturm1917-medium-hardcover-notebook-1?variant=49696206651691",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T21:22:17+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Pitch Black Note Book · Dot-Graph",
+  "url": "https://www.jennibick.com/products/field-notes-pitch-black-notebook-set-of-2?variant=41520721461347",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T21:26:17+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks Mega · Sneaker: Lime Green",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-sneaker-lime-green-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T21:26:46+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Birds and Trees of North America · Pack B",
+  "url": "https://hunterpaperco.com/products/field-notes-birds-trees-of-north-america-pocket-notebooks-3-pack?variant=56621155516802",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T21:27:12+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Rhodiarama hardcover A5 · lined · Raspberry",
+  "url": "https://goldspot.com/products/rhodia-rhodiarama-a5-webbies-notebook-in-raspberry-5-5-x-8-25",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
