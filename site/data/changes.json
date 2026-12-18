@@ -10581,5 +10581,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_tiesheep/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T12:23:13+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · Colors: Pink Sapphire",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-colours-pink-sapphire-january-start",
+  "from": "preorder",
+  "to": "sold_out"
  }
 ]
