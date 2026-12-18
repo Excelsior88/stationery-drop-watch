@@ -10825,5 +10825,42 @@
   "url": "https://hunterpaperco.com/products/hobonichi-techo-a5-cousin-cover-colours-mango-latte",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T17:48:00+00:00",
+  "store_id": "baum",
+  "store": "Baum-kuchen",
+  "label": "Weeks Mega · Colors: Poppy Red",
+  "url": "https://www.baum-kuchen.net/products/hobonichi-2027-weeks-mega-english?variant=43546097418307",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T17:49:05+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-bow-tie-sheep-sheep-sheep",
+  "from": "coming_soon",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T17:48:13+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Original A6 book (English)",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-2027-english-original-book-a6-size-daily-jan-start-mon-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T17:56:29+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "A5 lined · Majestic Skies",
+  "url": "https://www.archerandolive.com/products/majestic-skies-dot-grid-notebook?variant=47672069619867",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
