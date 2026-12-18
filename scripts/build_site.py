@@ -228,7 +228,7 @@ def explore_items():
     and the shop, which it has not indexed yet (audit Dec 14, 2026). Same list on the home page and Hobonichi pages."""
     items = [(DOTGRID_SLUG + "/", "Dot grid journal restock tracker: Leuchtturm1917, Scribbles That Matter and Archer and Olive")]
     if "everyday" in LIVE:
-        items.append((EVERYDAY_SLUG + "/", "Everyday notebooks restock tracker: ruled, squared and blank"))
+        items.append((EVERYDAY_SLUG + "/", "Everyday notebooks restock tracker: ruled, squared, blank, and 2027 planners"))
     if "fieldnotes" in LIVE:
         items.append((FIELDNOTES_SLUG + "/", "Field Notes restock tracker: Quarterly and limited editions"))
     items += [("where-to-buy-hobonichi-2027/", "Where to buy the Techo 2027, shop by shop"),
@@ -1656,7 +1656,7 @@ def build_hobo_tracker():
 HUB_TRACKERS = {  # one line per tracker card on the hub homepage
     "hobonichi": ("Hobonichi Techo 2027", "Original A6, Cousin A5, the English Planner A6, HON, Weeks, Weeks Mega and covers, at the official store and independent shops."),
     "dotgrid": ("Dot grid journals", ""),  # short homepage blurb is filled in below; official-store detail stays on the hub
-    "everyday": ("Everyday notebooks", "Leuchtturm1917, Rhodia, and Archer and Olive notebooks with ruled, squared, lined, graph and blank pages."),
+    "everyday": ("Everyday notebooks", "Leuchtturm1917, Rhodia, and Archer and Olive notebooks with ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners."),
     "fieldnotes": ("Field Notes", "Quarterly and limited editions, special series and core memo books, pack by pack, at independent shops."),
 }
 HUB_FAQ = ("How often do you check the shops?", "What do you track?",
@@ -3132,7 +3132,7 @@ def build_contact():
 # --- Product restock pages (one indexable page per tracked product group) ---------------------
 # Every status on these pages comes from data/stock.json exactly as the checker wrote it.
 def _is_a6_book(p):
-    return p.get("canonical") in ("original-a6-en", "original-a6-jp", "original-a6-jp-one-piece") or (
+    return p.get("canonical") in ("original-a6-en", "original-a6-jp", "original-a6-jp-one-piece", "original-a6-avec-jp") or (
         p["type"] == "Book" and not p.get("canonical") and "a6" in p["label"].lower()
         and "planner book" not in p["label"].lower())
 
@@ -3141,6 +3141,7 @@ GROUPS = [
          match=_is_a6_book,
          desc="Is the Hobonichi Original A6 in stock? Live status for the English and Japanese books at {shops} shops, with a link to each shop's listing.",
          intro="The Original is Hobonichi's A6 one-page-a-day book, sold in an English and a Japanese edition. "
+               "The Japanese Avec is the same Original split into two books, January to June and July to December. "
                "Below is what each shop we track reported at its last check: in stock, on preorder, sold out, or not on sale yet. "
                "If a check failed we say \"Couldn't check\" rather than guess."),
     dict(slug="hobonichi-techo-2027-planner-a6", short="Planner A6", product="Hobonichi Techo 2027 Planner (A6)",
@@ -3176,7 +3177,7 @@ GROUPS = [
          match=lambda p: p["type"] == "Cover",
          desc="Are Hobonichi Techo 2027 covers in stock? Live status for the tracked A6 and A5 covers at {shops} shops, with a link to each listing. Check each shop's page.",
          intro="Popular Hobonichi covers can sell out within minutes of a drop. "
-               "We track the covers that sold best in Hobonichi's first-week overseas ranking, plus more: A6 covers for the Original and A5 covers for the Cousin. Weeks covers are on the Weeks page. "
+               "We track the covers that sold best in Hobonichi's first-week overseas ranking, plus more: A6 covers for the Original, A5 covers for the Cousin, and 5-year techo covers in both sizes. Weeks covers are on the Weeks page. "
                "Here's what each shop reported at its last check."),
     dict(slug=DOTGRID_SLUG, short="Dot grid journals", product="Dot grid journal", section="dotgrid", featured=True,
          search_hint="Ice Castle, 8x8, kraft…",
@@ -3228,11 +3229,12 @@ GROUPS = [
                "We check the exact variant named in each row, so \"In stock\" means that ruling and color. "
                f'Dot grid pages are on the <a href="{DOTGRID_SLUG}/">dot grid journal restock tracker</a>.',
          title="Everyday notebooks restock tracker: ruled, squared, blank",
-         desc="Are Leuchtturm1917, Rhodia, and Archer and Olive everyday notebooks in stock? Ruled, squared, lined, graph and blank at {nshops}.",
+         desc="Are Leuchtturm1917, Rhodia, and Archer and Olive notebooks in stock? Ruled, squared, blank, and 2027 planners at {nshops}.",
          intro="Everyday notebooks are the ones you keep reaching for: ruled, squared, lined, graph and blank pages for notes, lists and sketches. "
                "Popular colors and designs still sell out, one ruling at a time. "
                "We track Leuchtturm1917 Medium (A5) hardcovers, Rhodia Webnotebooks, Rhodiarama hardcovers and top-staplebound pads, "
-               "and Archer and Olive A5 lined and blank notebooks. Dot grid notebooks have their own page.",
+               "and Archer and Olive A5 lined and blank notebooks. "
+               "The same page tracks Leuchtturm1917 2027 daily and weekly planners, color by color. Dot grid notebooks have their own page.",
          after_lede=lambda: f'<p class="small">Looking for dot grid? See the <a href="{DOTGRID_SLUG}/">dot grid journal restock tracker</a>, '
                             f'including the <a href="{DOTGRID_SLUG}/leuchtturm1917-hardcover-a5-dotted/">Leuchtturm1917 Hardcover Medium (A5) dotted</a>.</p>'),
     # Field Notes (owner t3038u, t3041s13725): one card per edition or product, grouped in category accordions.
@@ -3361,7 +3363,7 @@ def fold_blocks_html(g, order, sections, link_sections, ls):
     nav = f'<nav class="brand-jump" aria-label="Browse by category"><span class="brand-jump-label">Categories</span>{"".join(pills)}</nav>'
     return nav + "".join(blocks) + region_legend(l["store_id"] for l in ls)
 
-def list_filter(ls, hint):
+def list_filter(ls, hint, require_two_languages=False):
     """Search, store, and status for a shop list. The table stays in the HTML, so it works with no JavaScript."""
     if len(ls) < 2:
         return ""
@@ -3379,7 +3381,9 @@ def list_filter(ls, hint):
                   + "".join(f'<option value="{E(v)}">{E(v)}</option>' for v in sizes) + '</select></label>') if len(sizes) >= 2 else ""
     lang_label = ""
     lang_note = ""
-    if show_language_filter(ls, listing_language):
+    # Everyday notebooks name "English" on some Leuchtturm planner titles and on no other language.
+    # A filter whose only choice is English does not change what a visitor sees.
+    if show_language_filter(ls, listing_language) and not (require_two_languages and len(langs) < 2):
         lang_label = (f'<label>Language<select data-filter="lang"><option value="">All languages</option>'
                       + "".join(f'<option value="{E(v)}">{E(v)}</option>' for v in langs) + '</select></label>')
         if any(not listing_language(l) for l in ls):
@@ -3698,7 +3702,8 @@ def build_group(g, oe=None):
     else:
         others += f'<li><a href="{HOBO_TRACKER}#tracker">Hobonichi tracker (every listing)</a></li>'
         shop_nav = dg_tracker = ""
-    card_filter = list_filter(ls + link_listings(g["match"]), g.get("search_hint") or "Shop or design")
+    card_filter = list_filter(ls + link_listings(g["match"]), g.get("search_hint") or "Shop or design",
+                              require_two_languages=(g.get("section") == "everyday"))
     ds = designs_of(g["slug"])
     links = "".join(f'<li><a href="{design_fname(d)}">{E(d["name"])}</a></li>' for d in ds)
     design_nav = (f'<details class="design-fold"><summary>Design pages ({len(ds)})</summary>'
@@ -4488,7 +4493,7 @@ FAQ = [
 
 FAQ_TRACKS = {  # one sentence per live section for "What do you track?"
     "dotgrid": "On a separate dot grid journals page, we track a focused set of flagship dot grid notebooks from {dg}, size by size and color by color, plus Archer and Olive's dot grid refills.{dg_lo}",
-    "everyday": "On a separate everyday notebooks page, we track Leuchtturm1917, Rhodia, and Archer and Olive everyday notebooks: ruled, squared, lined, graph and blank pages.",
+    "everyday": "On a separate everyday notebooks page, we track Leuchtturm1917, Rhodia, and Archer and Olive everyday notebooks: ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners.",
     "fieldnotes": "On a separate Field Notes page, we track Field Notes memo books, notebooks and planners pack by pack: Quarterly and limited editions, special series and the core line.",
 }
 
@@ -7773,7 +7778,7 @@ def build_llms_txt(updated=None):
           f"- [Hobonichi tracker]({url_for(HOBO_TRACKER)}): Hobonichi Techo 2027 planners and covers.",
           *llms_hobonichi_lines(),
           f"- [Dot grid journals]({url_for(DOTGRID_SLUG + '/')}): flagship dot grid notebooks, size by size and color by color.",
-          *([f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): Leuchtturm1917, Rhodia, and Archer and Olive notebooks with ruled, squared, lined, graph and blank pages."] if "everyday" in LIVE else []),
+          *([f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): Leuchtturm1917, Rhodia, and Archer and Olive notebooks with ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners."] if "everyday" in LIVE else []),
           *([f"- [Field Notes]({url_for(FIELDNOTES_SLUG + '/')}): Field Notes Quarterly and limited editions, special series and core memo books, pack by pack."] if "fieldnotes" in LIVE else []),
           *([f"- [Limited-edition inks]({url_for(INK_SLUG + '/')}): limited, seasonal and shop-exclusive fountain pen inks, at each brand's own dealers."] if INK_LIVE else [])
          ]
