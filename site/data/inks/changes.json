@@ -944,5 +944,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "sailor-pen-show-2026"
+ },
+ {
+  "at": "2026-12-18T08:00:00+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Sugar Velvet",
+  "url": "https://www.atlasstationers.com/products/robert-oster-sugar-velvet-50ml-bottled-ink-atlas-exclusive",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "robert-oster-atlas-exclusives"
  }
 ]
