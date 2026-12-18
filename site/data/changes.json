@@ -10698,5 +10698,14 @@
   "url": "https://www.jennibick.com/products/hobonichi-techo-2027-english-original-book-a6-size-daily-jan-start-mon-start",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T15:55:17+00:00",
+  "store_id": "bosc",
+  "store": "Bosc Paper Supply Co.",
+  "label": "Berries & Vines · A5 dot grid",
+  "url": "https://boscpapersupplyco.com/products/berries-vines-dot-grid-notebook",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
