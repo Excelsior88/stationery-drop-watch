@@ -10310,5 +10310,24 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakermorange/#japanese-edition",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T23:51:51+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "56-Week Planner",
+  "url": "https://www.jennibick.com/products/field-notes-56-week-planner",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T23:55:50+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Yoshie Watanabe: Petit Bloom",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-yoshie-watanabe-petit-bloom-4580812709798",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
