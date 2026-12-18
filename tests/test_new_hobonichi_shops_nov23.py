@@ -60,7 +60,7 @@ class NewHobonichiShopsTests(unittest.TestCase):
 
     def test_counts_per_shop(self):
         counts = {sid: len(self.stores[sid]["products"]) for sid in NEW}
-        self.assertEqual(counts, {"hunterpaper": 78, "zakkajoy": 29, "colorswatch": 18, "greenstar": 4})  # Dec 7, 2026: new Weeks, Weeks Mega and HON designs
+        self.assertEqual(counts, {"hunterpaper": 87, "zakkajoy": 29, "colorswatch": 18, "greenstar": 4})  # Dec 18, 2026: Hunter Paper Co +9 Hobonichi covers, Avec, Day-Free and Weeksdays; Dec 7, 2026: new Weeks, Weeks Mega and HON designs
 
     def test_shop_totals_leave_out_link_only_shops(self):
         self.assertFalse(site.COUNT_LINK_ONLY_IN_SHOP_TOTALS)
