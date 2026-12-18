@@ -72,6 +72,15 @@ class WonderPensPreviewTests(unittest.TestCase):
         plain = shopify("Hobonichi Techo Weeks 2027 - Colors: Sea Glass", False, ["Hobonichi"])
         self.assertEqual(checker.classify_shopify(plain)[0], "sold_out")
 
+    def test_placeholder_variant_name_is_left_off_the_title(self):
+        js = shopify("LEUCHTTURM1917 Daily Planner 2027 Hardcover Pocket A6 Cherry", True, [])
+        _status, _avail, _total, title = checker.classify_shopify_variant(js, 48774502711541)
+        self.assertEqual(title, "LEUCHTTURM1917 Daily Planner 2027 Hardcover Pocket A6 Cherry")
+        named = shopify("Weekly Planner", True, [])
+        named["variants"][0]["title"] = "Black"
+        named["variants"][0]["public_title"] = "Black"
+        self.assertEqual(checker.classify_shopify_variant(named, 48774502711541)[3], "Weekly Planner · Black")
+
     def test_coming_soon_to_sold_out_is_logged_and_is_not_a_restock_alert(self):
         old = row("coming_soon", "2026-11-09T03:56:07+00:00")
         rec = row("sold_out", "2026-11-20T03:20:09+00:00")

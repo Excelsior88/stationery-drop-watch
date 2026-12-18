@@ -3363,7 +3363,7 @@ def fold_blocks_html(g, order, sections, link_sections, ls):
     nav = f'<nav class="brand-jump" aria-label="Browse by category"><span class="brand-jump-label">Categories</span>{"".join(pills)}</nav>'
     return nav + "".join(blocks) + region_legend(l["store_id"] for l in ls)
 
-def list_filter(ls, hint):
+def list_filter(ls, hint, require_two_languages=False):
     """Search, store, and status for a shop list. The table stays in the HTML, so it works with no JavaScript."""
     if len(ls) < 2:
         return ""
@@ -3381,7 +3381,9 @@ def list_filter(ls, hint):
                   + "".join(f'<option value="{E(v)}">{E(v)}</option>' for v in sizes) + '</select></label>') if len(sizes) >= 2 else ""
     lang_label = ""
     lang_note = ""
-    if show_language_filter(ls, listing_language):
+    # Everyday notebooks name "English" on some Leuchtturm planner titles and on no other language.
+    # A filter whose only choice is English does not change what a visitor sees.
+    if show_language_filter(ls, listing_language) and not (require_two_languages and len(langs) < 2):
         lang_label = (f'<label>Language<select data-filter="lang"><option value="">All languages</option>'
                       + "".join(f'<option value="{E(v)}">{E(v)}</option>' for v in langs) + '</select></label>')
         if any(not listing_language(l) for l in ls):
@@ -3700,7 +3702,8 @@ def build_group(g, oe=None):
     else:
         others += f'<li><a href="{HOBO_TRACKER}#tracker">Hobonichi tracker (every listing)</a></li>'
         shop_nav = dg_tracker = ""
-    card_filter = list_filter(ls + link_listings(g["match"]), g.get("search_hint") or "Shop or design")
+    card_filter = list_filter(ls + link_listings(g["match"]), g.get("search_hint") or "Shop or design",
+                              require_two_languages=(g.get("section") == "everyday"))
     ds = designs_of(g["slug"])
     links = "".join(f'<li><a href="{design_fname(d)}">{E(d["name"])}</a></li>' for d in ds)
     design_nav = (f'<details class="design-fold"><summary>Design pages ({len(ds)})</summary>'
