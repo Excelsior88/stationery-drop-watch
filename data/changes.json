@@ -10788,5 +10788,24 @@
   "url": "https://boscpapersupplyco.com/products/berries-vines-dot-grid-notebook",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T16:17:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A5 cover · minä perhonen: felice (Blue)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cc27_minafelice/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T16:26:24+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "A5 lined · Keeper of the Bees in Soft Teal",
+  "url": "https://www.archerandolive.com/products/keeper-of-the-bees-in-soft-teal-notebook?variant=47636131610779",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
