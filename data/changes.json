@@ -10725,5 +10725,41 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wc27_minafelice/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T14:47:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A5 cover · minä perhonen: felice (Blue)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cc27_minafelice/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T14:48:06+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Original A6 book (English)",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-2027-english-original-book-a6-size-daily-jan-start-mon-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T14:53:56+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks Mega · Colors: Poppy Red",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-colours-poppy-red-january-start",
+  "from": "preorder",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T14:55:19+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "HON A5 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room",
+  "url": "https://hunterpaperco.com/products/hobonichi-techo-a5-hon-2027-yumi-kitagishi-white-cat-and-rabbits-tea-room-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
