@@ -10781,5 +10781,61 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T18:51:04+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry!",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-one-piece-magazine-very-very-merry",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T18:51:54+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Explore America · Series A · Northern California",
+  "url": "https://www.jennibick.com/products/field-notes-explore-america-series-a-memo-book-set-of-3",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T19:17:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T19:17:53+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Original A6 book (Japanese)",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-a6-original-planner-book-only-japanese-sunday-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T19:23:24+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Colors: Midnight Blue",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-colors-midnight-blue",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T19:26:29+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Classic Webnotebook A5 · lined · Black",
+  "url": "https://www.dromgooles.com/products/rhodia-webnotebook-a5-lined-black",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
