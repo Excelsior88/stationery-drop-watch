@@ -11302,5 +11302,50 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T22:08:07+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks cover · minä perhonen: felice (Blue)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wc27_minafelice/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T22:08:07+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T22:11:49+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-yoshie-watanabe-petit-bloom",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T22:14:17+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · Paper Series: Frosty Jade",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-paper-series-frosty-jade-january-start",
+  "from": "preorder",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T22:15:04+00:00",
+  "store_id": "greenstar",
+  "store": "Greenstar Paperie",
+  "label": "HON A6 · Slash (Navy)",
+  "url": "https://www.greenstarpaperie.com/products/hobonichi-techo-hon-2027-a6-slash-navy",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]

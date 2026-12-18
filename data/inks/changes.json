@@ -1069,5 +1069,27 @@
   "from": "sold_out",
   "to": "in_stock",
   "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-18T22:23:16+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Brrr",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-pigment-shimmer-bottled-ink-in-brrr-50-ml",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-18T22:23:19+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Let It Snow",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-chameleon-bottled-ink-in-let-it-snow-50-ml",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
