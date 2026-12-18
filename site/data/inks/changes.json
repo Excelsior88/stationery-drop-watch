@@ -966,5 +966,60 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "herbin-1798-15ml"
+ },
+ {
+  "at": "2026-12-18T22:03:10+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Chaos",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-extreme-sheen-bottled-ink-in-chaos-50-ml",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-18T22:03:12+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Laurel",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-extreme-sheen-bottled-ink-in-laurel-50-ml",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-18T22:03:15+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Dream Catcher",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-extreme-sheen-bottled-ink-in-dream-catcher-50-ml",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-18T22:03:36+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Celestial Skies",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-shimmer-bottled-ink-in-celestial-skies-50-ml",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-18T22:03:39+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Overcast",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-standard-bottled-ink-in-overcast-50-ml",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]

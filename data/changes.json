@@ -11292,5 +11292,15 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T21:54:32+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Week Planner Medium (A5) 2027 · Sunflower",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-week-planner-sunflower?variant=44085213593699",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
