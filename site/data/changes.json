@@ -10873,5 +10873,41 @@
   "url": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-colours-pink-sapphire-january-start",
   "from": "preorder",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T20:37:20+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "Weeks · Smooth: Lavender Milk",
+  "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-english-weeks-smooth-lavender-milk",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T20:37:20+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Shirt Fabric: Graph Plaid",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-shirt-fabric-graph-plaid",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T20:37:22+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-akiko-miyakoshi-once-in-spring",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T20:39:22+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "A5 cover · Colors: Misty Cedar",
+  "url": "https://www.dromgooles.com/products/hobonichi-a5-cousin-cover-only-colors-misty-cedar",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]

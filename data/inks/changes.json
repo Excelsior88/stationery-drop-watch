@@ -1003,5 +1003,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "robert-oster-atlas-exclusives"
+ },
+ {
+  "at": "2026-12-18T20:48:06+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Améthyste de l'Oural",
+  "url": "https://www.penboutique.com/products/j-herbin-1798-anniversary-bottled-ink-amethyste-de-loural-15ml",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "herbin-1798-15ml"
  }
 ]
