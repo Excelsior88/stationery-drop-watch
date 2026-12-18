@@ -10626,5 +10626,23 @@
   "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-v-a-series-welcome-to-the-v-a",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T14:17:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Slash (Navy) (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_slashnv/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T14:17:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks cover · minä perhonen: felice (Blue)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wc27_minafelice/",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
