@@ -10936,5 +10936,23 @@
   "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-v-a-series-leicester-january-start",
   "from": "preorder",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T20:10:22+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:17:18+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks Mega · Colors: Pink Sapphire",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-colours-pink-sapphire-january-start",
+  "from": "preorder",
+  "to": "sold_out"
  }
 ]
