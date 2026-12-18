@@ -10689,5 +10689,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wc27_minafelice/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T13:50:00+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "A6 cover · tanakadaisuke: White Handkerchief Diary",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-a6-original-cover-tanakadaisuke-white-handkerchief-diary",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T13:53:06+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · V&A: Welcome to the V&A",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-v-a-series-welcome-to-the-v-a",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
