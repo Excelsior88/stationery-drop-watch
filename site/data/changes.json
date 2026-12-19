@@ -11621,5 +11621,24 @@
   "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-liberty-fabrics-floral-remedy",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T16:48:25+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Paper Series: Frosty Jade",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-paper-series-frosty-jade",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T16:53:49+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Navy",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-navy-softcover?variant=44083466862691",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
