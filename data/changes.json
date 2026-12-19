@@ -11758,5 +11758,43 @@
   "url": "https://www.archerandolive.com/products/reading-season-notebook?variant=48548116431003",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:01:14+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:01:14+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T18:02:18+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Forest Green",
+  "url": "https://laywines.com/products/leuchtturm1917-weekly-planner-notebook-dotted-medium-a5-2027?variant=55508168114475",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:05:00+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Original Kraft · Graph",
+  "url": "https://www.jennibick.com/products/field-notes-original-kraft-memo-book-set-of-3?variant=41520805216355",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
