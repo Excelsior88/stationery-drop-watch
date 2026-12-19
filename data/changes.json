@@ -11439,5 +11439,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T04:26:11+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Storybook in Plum · A5 dot grid",
+  "url": "https://www.archerandolive.com/products/storybook-in-plum-notebook?variant=47636146880667",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
