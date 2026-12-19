@@ -12005,5 +12005,23 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T23:45:29+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Colors: Pink Sapphire",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-colours-pink-sapphire-4580812709712",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T23:47:19+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Smooth: Café au Lait",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-smooth-caf-au-lait-4580812709965",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
