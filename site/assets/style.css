@@ -176,6 +176,10 @@ button:hover,.btn:hover{background:var(--accent-2);color:#fff}
 .signup-strip.signup-bar .strip-agree{margin:4px 0 0;font:400 .75rem/1.4 var(--sans)}
 .signup-strip.signup-bar .strip-trackers{margin-top:0}
 .signup-strip.signup-bar .strip-check{margin-bottom:2px;font:400 .88rem var(--sans)}
+.signup-strip.signup-bar .strip-cadence{margin-top:4px}
+.signup-strip.signup-bar .strip-radio{margin-bottom:4px}
+.signup-strip.signup-bar .strip-radio-label{font-size:.88rem}
+.signup-strip.signup-bar .strip-radio-desc{font-size:.75rem}
 .tip-line{font-size:1rem;line-height:1.5}
 /* Owner-approved 1rem (PR #166): keep it 1rem inside .prose/.faq too, where p is 1.125rem at 1200px+. */
 p.muted.tip-line{font-size:1rem}
@@ -723,7 +727,14 @@ a.brand-pill.is-empty{opacity:.45;pointer-events:none}
 .signup-strip .strip-trackers legend{font:600 .85rem var(--sans);color:var(--ink-2);padding:0;margin:0 0 2px;float:none;width:100%}
 .signup-strip .strip-check{display:inline-flex;align-items:center;gap:6px;margin:0 16px 6px 0;font:400 .95rem var(--sans);color:var(--ink);cursor:pointer}
 .signup-strip .strip-check input{flex:0 0 auto;width:18px;height:18px;margin:0;accent-color:var(--accent)}
-@media (min-width:901px){.signup-strip .signup-form{flex-wrap:wrap}.signup-strip input[type=email]{flex:1 1 220px}.signup-strip .strip-trackers{order:3}}
+.signup-strip .strip-cadence{flex:1 1 100%;border:0;margin:8px 0 0;padding:0;display:block;min-width:0}
+.signup-strip .strip-cadence legend{font:600 .85rem var(--sans);color:var(--ink-2);padding:0;margin:0 0 6px;float:none;width:100%}
+.signup-strip .strip-radio{display:flex;align-items:flex-start;gap:8px;margin:0 0 8px;font:400 .95rem var(--sans);color:var(--ink);cursor:pointer}
+.signup-strip .strip-radio input{flex:0 0 auto;width:18px;height:18px;margin:3px 0 0;accent-color:var(--accent)}
+.signup-strip .strip-radio-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.signup-strip .strip-radio-label{font:600 .95rem/1.3 var(--sans);color:var(--ink)}
+.signup-strip .strip-radio-desc{font:400 .82rem/1.4 var(--sans);color:var(--ink-2)}
+@media (min-width:901px){.signup-strip .signup-form{flex-wrap:wrap}.signup-strip input[type=email]{flex:1 1 220px}.signup-strip .strip-trackers,.signup-strip .strip-cadence{order:3}}
 
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .signup-strip .hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}

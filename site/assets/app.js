@@ -500,7 +500,10 @@
         btn.disabled = true; status.hidden = true;
         for (let i = 0; i < 40 && !tokenOf(); i++) await new Promise(r => setTimeout(r, 250));
         try {
-          const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+          const payload = new FormData(form);
+          const picked = form.querySelector("input[name=cadence]:checked");
+          payload.set("cadence", picked && picked.value === "daily" ? "daily" : "instant");
+          const res = await fetch(form.action, { method: "POST", body: payload, headers: { Accept: "application/json" } });
           const data = await res.json().catch(() => ({}));
           say(data.message || "Something went wrong. Please try again.", !!data.ok);
           if (data.ok && data.rejoin === true) addRejoin();

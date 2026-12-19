@@ -1,11 +1,13 @@
 // POST /api/subscribe: restock-alert signup.
 // Flow: honeypot -> same-origin check -> email + tag validation -> Cloudflare Turnstile siteverify -> Kit API v4.
 // Kit: create the subscriber as "inactive", add it to the double opt-in form (this is the call that makes Kit send its
-// confirmation email), then apply the chosen tag ids. Tags can be applied before confirmation (checked Nov 22, 2026).
+// confirmation email), then apply the chosen tracker tag ids and the matching cadence tag. Tags can be applied before confirmation (checked Nov 22, 2026).
 // Secrets (Pages environment secrets, never committed): KIT_API_KEY, TURNSTILE_SECRET.
 const KIT_API = "https://api.kit.com/v4";
 const KIT_FORM_ID = "10225471";
 const TAGS = { "26280763": "Hobonichi", "26280764": "Dot grid journals", "26280765": "Limited-edition inks", "27283429": "Everyday notebooks", "27299974": "Field Notes" };
+// Cadence tags: instant-alerts 27596425, daily-roundup 27596334. Applied only for new / unconfirmed (inactive) subscribers.
+const CADENCE_TAGS = { instant: "27596425", daily: "27596334" };
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 const KIT_HOSTED_FORM = "https://stationery-drop-watch.kit.com/ada05fa216";
@@ -55,10 +57,14 @@ async function readBody(request) {
   if (ct.includes("application/json")) {
     const j = await request.json();
     const tags = Array.isArray(j.tags) ? j.tags : Array.isArray(j["tags[]"]) ? j["tags[]"] : [];
-    return { email: j.email_address || j.email, tags, token: j["cf-turnstile-response"] || j.token, trap: j.website };
+    return { email: j.email_address || j.email, tags, token: j["cf-turnstile-response"] || j.token, trap: j.website, cadence: j.cadence };
   }
   const f = await request.formData();
-  return { email: f.get("email_address"), tags: f.getAll("tags[]").concat(f.getAll("tags")), token: f.get("cf-turnstile-response"), trap: f.get("website") };
+  return { email: f.get("email_address"), tags: f.getAll("tags[]").concat(f.getAll("tags")), token: f.get("cf-turnstile-response"), trap: f.get("website"), cadence: f.get("cadence") };
+}
+
+function cadenceOf(value) {
+  return String(value || "").trim().toLowerCase() === "daily" ? "daily" : "instant";
 }
 
 async function kit(env, path, body) {
@@ -127,6 +133,9 @@ export async function onRequest(context) {
       const tagged = await kit(env, `/tags/${t}/subscribers/${sub.id}`, {});
       if (tagged.status !== 200 && tagged.status !== 201) return reply(request, 502, false, MSG.upstream);
     }
+    const cadenceTag = CADENCE_TAGS[cadenceOf(body.cadence)];
+    const cadenceTagged = await kit(env, `/tags/${cadenceTag}/subscribers/${sub.id}`, {});
+    if (cadenceTagged.status !== 200 && cadenceTagged.status !== 201) return reply(request, 502, false, MSG.upstream);
   } catch (_) {
     return reply(request, 502, false, MSG.upstream);
   }
