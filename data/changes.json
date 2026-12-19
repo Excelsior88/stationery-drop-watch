@@ -11963,5 +11963,44 @@
   "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-v-a-series-welcome-to-the-v-a-january-start",
   "from": "preorder",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T20:58:31+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T21:04:44+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Black",
+  "url": "https://www.buchanst.com/products/leuchtturm1917-2027-weekly-planner-notebook-english-a5-lined-hardcover-black?variant=53747720847639",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T21:09:24+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Sunflower",
+  "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-sunflower?variant=49716194738416",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T21:09:37+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Forest Green",
+  "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-forest-green?variant=49716205748464",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
