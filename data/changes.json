@@ -11740,5 +11740,23 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T17:49:06+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · V&A: Leicester",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-v-a-series-leicester",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T17:50:25+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Reading Season · 8x8 dot grid",
+  "url": "https://www.archerandolive.com/products/reading-season-notebook?variant=48548116431003",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
