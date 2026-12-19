@@ -11958,5 +11958,42 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T22:47:43+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T22:47:43+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T22:51:45+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "A6 5-year cover · Hiroko Kubota: The Sea's Dream at Dawn",
+  "url": "https://yosekastationery.com/products/hobonichi-5-year-techo-leather-cover-2027-a6-hiroko-kubota-the-sea-s-dream-at-dawn",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T22:53:04+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Indigo",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-indigo-hardcover-ruled-pages?variant=44077292028003",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
