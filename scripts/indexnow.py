@@ -13,6 +13,12 @@ so pages are compared by a *content fingerprint*, not by their served HTML:
   changed      Compare two fingerprint files and print the URLs that are new, changed or removed.
   ping         Same comparison, then POST those URLs to api.indexnow.org (or print them with --dry-run).
                Exits 0 on any network or HTTP error: a ping must never fail a deploy.
+  fetch        Download the live /data/indexnow-pages.json (the previous deploy's fingerprints).
+               Retries transient errors. Always exits 0: a miss is a baseline, never a failed deploy.
+  preserve     Mid-run restock publishes rebuild site/ without fingerprints (the file is never
+               committed). Copy the live manifest into the upload so that publish does not 404
+               the next Pages deploy's fetch. If the live file is already gone, fingerprint this
+               build so the file is present. Always exits 0.
 
 Standard library only (the deploy job has no pip install).
 """
@@ -25,6 +31,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -36,9 +43,12 @@ KEY = "e17e837930352dd6bc6624c25bca8822"   # public by design; served at /<key>.
 KEY_LOCATION = f"{BASE}{KEY}.txt"
 ENDPOINT = "https://api.indexnow.org/indexnow"
 MANIFEST_REL = "data/indexnow-pages.json"
+LIVE_MANIFEST_URL = f"{BASE}{MANIFEST_REL}"
 VERSION = 1
 MAX_URLS = 200       # the site has ~95 sitemap pages; more than this in one deploy means something is off
 FIXED_TIME = "2026-01-01T00:00:00+00:00"
+FETCH_ATTEMPTS = 4
+FETCH_TIMEOUT = 20
 
 # Checker-written fields that change between stock runs and are not page content.
 VOLATILE_ROW_FIELDS = {
@@ -150,6 +160,79 @@ def load(path):
         return None
 
 
+def usable_manifest(data):
+    """True when data is a fingerprint file this deploy can diff against."""
+    return (isinstance(data, dict) and data.get("version") == VERSION
+            and data.get("host") == HOST and isinstance(data.get("pages"), dict))
+
+
+def live_manifest_url(run_id=""):
+    if run_id:
+        return f"{LIVE_MANIFEST_URL}?run={run_id}"
+    return LIVE_MANIFEST_URL
+
+
+def fetch_live_manifest(dest, run_id="", attempts=FETCH_ATTEMPTS, timeout=FETCH_TIMEOUT,
+                        opener=None, sleeper=None):
+    """Download the live fingerprint file to dest. Returns True on success. Never raises."""
+    dest = Path(dest)
+    opener = opener or urllib.request.urlopen
+    sleeper = sleeper or time.sleep
+    url = live_manifest_url(run_id)
+    last_error = None
+    for attempt in range(1, attempts + 1):
+        try:
+            req = urllib.request.Request(
+                url, headers={"Cache-Control": "no-cache",
+                              "User-Agent": "stationery-drop-watch-indexnow"})
+            with opener(req, timeout=timeout) as resp:
+                raw = resp.read()
+            data = json.loads(raw)
+            if not usable_manifest(data):
+                raise ValueError("live IndexNow manifest is not usable")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(raw if raw.endswith(b"\n") else raw + b"\n")
+            print(f"IndexNow: read live fingerprints ({len(data['pages'])} pages).")
+            return True
+        except Exception as exc:  # HTTP, network, or bad JSON: retry, then treat as a baseline
+            last_error = exc
+            print(f"IndexNow: live fingerprints fetch failed "
+                  f"({exc.__class__.__name__}: {exc}); attempt {attempt}/{attempts}.")
+            if attempt < attempts:
+                sleeper(2 ** (attempt - 1))
+    if dest.exists():
+        dest.unlink()
+    print("No live page fingerprints; this deploy is the IndexNow baseline.")
+    if last_error is not None:
+        print(f"IndexNow: last fetch error was {last_error.__class__.__name__}: {last_error}")
+    return False
+
+
+def preserve_live_baseline(dest, fingerprint_fn=None):
+    """Keep /data/indexnow-pages.json on a mid-run restock publish. Never raises.
+
+    Those publishes copy site/ after build_site.py. The fingerprint file is gitignored, so a
+    restock deploy would otherwise drop it and the following Pages deploy would read a 404.
+    Prefer the live file (the previous Pages deploy's baseline). If that fetch fails, write
+    this build's fingerprints so the URL still answers.
+    """
+    dest = Path(dest)
+    if fetch_live_manifest(dest):
+        print("IndexNow: kept the live page fingerprints on this restock publish.")
+        return True
+    try:
+        manifest = (fingerprint_fn or build_fingerprint)()
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(json.dumps(manifest, indent=1) + "\n")
+        print(f"IndexNow: live fingerprints were missing; wrote {len(manifest['pages'])} pages "
+              "for this restock publish.")
+        return True
+    except Exception as exc:
+        print(f"::warning::IndexNow fingerprints missing from this restock publish "
+              f"({exc.__class__.__name__}: {exc}).")
+        return False
+
+
 def ping(urls, dry_run=False, timeout=20):
     """POST to IndexNow. Returns the HTTP status (0 if not sent). Never raises."""
     if not urls:
@@ -185,6 +268,11 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("fingerprint")
     f.add_argument("--out", default=str(ROOT / "site" / MANIFEST_REL))
+    fetch = sub.add_parser("fetch")
+    fetch.add_argument("--out", required=True)
+    fetch.add_argument("--run-id", default="")
+    preserve = sub.add_parser("preserve")
+    preserve.add_argument("--out", default=str(ROOT / "site" / MANIFEST_REL))
     for name in ("changed", "ping"):
         p = sub.add_parser(name)
         p.add_argument("--old", required=True)
@@ -197,6 +285,12 @@ def main(argv=None):
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(m, indent=1) + "\n")
         print(f"IndexNow fingerprints: {len(m['pages'])} pages -> {a.out}")
+        return 0
+    if a.cmd == "fetch":
+        fetch_live_manifest(a.out, run_id=a.run_id)
+        return 0
+    if a.cmd == "preserve":
+        preserve_live_baseline(a.out)
         return 0
     old, new = load(a.old), load(a.new)
     if old is None:

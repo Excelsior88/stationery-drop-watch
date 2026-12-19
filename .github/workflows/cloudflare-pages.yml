@@ -138,11 +138,11 @@ jobs:
       # IndexNow (scripts/indexnow.py): the fingerprints live on the site now are the previous deploy's.
       # Missing (first deploy) means this deploy is the baseline and nothing is sent. Neither step may soften errors with a workflow flag
       # (tests/test_require_fresh_pages_artifact.py), so both end in `|| echo` and cannot fail.
+      # fetch retries a transient 404/5xx; a restock publish that omitted the file is a real miss, not a blip.
       - name: IndexNow - read the live page fingerprints
         if: success() && steps.gate.outputs.enabled == 'true' && (github.event_name != 'workflow_run' || steps.artifact.outputs.present == 'true')
         run: |
-          curl -fsS --max-time 20 -H 'Cache-Control: no-cache' -o /tmp/indexnow-prev.json \
-            "https://stationerydropwatch.com/data/indexnow-pages.json?run=${{ github.run_id }}" \
+          python3 scripts/indexnow.py fetch --out /tmp/indexnow-prev.json --run-id "${{ github.run_id }}" \
             || echo "No live page fingerprints; this deploy is the IndexNow baseline."
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0

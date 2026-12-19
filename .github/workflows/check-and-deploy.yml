@@ -131,6 +131,10 @@ jobs:
             exit "$code"
           fi
           python scripts/build_site.py
+          # This publish is a stock update. Keep the live IndexNow baseline on the site:
+          # site/data/indexnow-pages.json is never committed, and build_site.py does not write it.
+          python scripts/indexnow.py preserve --out site/data/indexnow-pages.json \
+            || echo "::warning::IndexNow fingerprints missing from this restock publish."
           stage=$(mktemp -d)
           mkdir -p "$stage/out"
           cp -a site/. "$stage/out/"
@@ -250,6 +254,9 @@ jobs:
             exit "$code"
           fi
           python scripts/build_site.py
+          # Same as the stock restock publish: keep the live IndexNow baseline on the site.
+          python scripts/indexnow.py preserve --out site/data/indexnow-pages.json \
+            || echo "::warning::IndexNow fingerprints missing from this restock publish."
           stage=$(mktemp -d)
           mkdir -p "$stage/out"
           cp -a site/. "$stage/out/"
@@ -468,7 +475,8 @@ jobs:
 
       # IndexNow: stock-independent page fingerprints (scripts/indexnow.py), shipped with the site as
       # data/indexnow-pages.json after the data commit, so they are never committed. cloudflare-pages.yml
-      # compares them with the live copy after a deploy. A failure here never blocks the deploy.
+      # compares them with the live copy after a deploy. A mid-run restock publish keeps the live
+      # copy (indexnow.py preserve) so that later fetch does not 404. A failure here never blocks the deploy.
       - name: IndexNow page fingerprints
         if: success() && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true'
         continue-on-error: true

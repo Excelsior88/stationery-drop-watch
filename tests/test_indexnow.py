@@ -145,5 +145,106 @@ class ManifestTests(unittest.TestCase):
             self.assertEqual(ix.main(["ping", "--old", f"{t}/missing.json", "--new", f"{t}/missing2.json"]), 0)
 
 
+class LiveManifestTests(unittest.TestCase):
+    """The live fingerprint file is the previous deploy's baseline. Fetch retries; preserve keeps it on restock publishes."""
+
+    MANIFEST = {"version": ix.VERSION, "host": ix.HOST, "pages": {B: "abc"}}
+
+    def _response(self, payload):
+        class R:
+            def __enter__(self):
+                return self
+            def __exit__(self, *a):
+                return False
+            def read(self):
+                return payload if isinstance(payload, bytes) else json.dumps(payload).encode()
+        return R()
+
+    def test_fetch_retries_a_404_then_writes_the_manifest(self):
+        calls = []
+        sleeps = []
+
+        def opener(req, timeout):
+            calls.append(req.full_url)
+            if len(calls) < 3:
+                raise OSError("HTTP 404")
+            return self._response(self.MANIFEST)
+
+        with tempfile.TemporaryDirectory() as t:
+            dest = Path(t) / "prev.json"
+            self.assertTrue(ix.fetch_live_manifest(dest, run_id="50415701488", attempts=4,
+                                                   opener=opener, sleeper=sleeps.append))
+            self.assertEqual(json.loads(dest.read_text()), self.MANIFEST)
+        self.assertEqual(len(calls), 3)
+        self.assertTrue(all("indexnow-pages.json?run=50415701488" in u for u in calls))
+        self.assertEqual(sleeps, [1, 2])
+
+    def test_fetch_gives_up_without_failing_and_cli_exits_0(self):
+        def opener(req, timeout):
+            raise OSError("HTTP 404")
+
+        with tempfile.TemporaryDirectory() as t:
+            dest = Path(t) / "prev.json"
+            dest.write_text("stale")
+            self.assertFalse(ix.fetch_live_manifest(dest, attempts=2, opener=opener, sleeper=lambda s: None))
+            self.assertFalse(dest.exists())
+            with mock.patch.object(ix, "fetch_live_manifest", return_value=False) as fetch:
+                self.assertEqual(ix.main(["fetch", "--out", str(dest), "--run-id", "1"]), 0)
+                fetch.assert_called_once()
+
+    def test_fetch_rejects_html_and_a_foreign_manifest(self):
+        cases = [b"<html>404</html>", {"version": 0, "host": ix.HOST, "pages": {}},
+                 {"version": ix.VERSION, "host": "example.com", "pages": {}}]
+        for payload in cases:
+            with self.subTest(payload=payload):
+                with tempfile.TemporaryDirectory() as t:
+                    dest = Path(t) / "prev.json"
+                    self.assertFalse(ix.fetch_live_manifest(
+                        dest, attempts=1, opener=lambda req, timeout, p=payload: self._response(p),
+                        sleeper=lambda s: None))
+                    self.assertFalse(dest.exists())
+
+    def test_preserve_keeps_the_live_baseline(self):
+        with tempfile.TemporaryDirectory() as t:
+            dest = Path(t) / "site" / "data" / "indexnow-pages.json"
+            with mock.patch.object(ix, "fetch_live_manifest", return_value=True) as fetch:
+                dest.parent.mkdir(parents=True)
+                dest.write_text(json.dumps(self.MANIFEST))
+                self.assertTrue(ix.preserve_live_baseline(dest, fingerprint_fn=lambda: (_ for _ in ()).throw(AssertionError("no rebuild"))))
+                fetch.assert_called_once_with(dest)
+            self.assertEqual(json.loads(dest.read_text()), self.MANIFEST)
+
+    def test_preserve_fingerprints_when_the_live_file_is_gone(self):
+        built = {"version": ix.VERSION, "host": ix.HOST, "pages": {B: "new"}}
+        with tempfile.TemporaryDirectory() as t:
+            dest = Path(t) / "indexnow-pages.json"
+            with mock.patch.object(ix, "fetch_live_manifest", return_value=False):
+                self.assertTrue(ix.preserve_live_baseline(dest, fingerprint_fn=lambda: built))
+            self.assertEqual(json.loads(dest.read_text()), built)
+
+    def test_preserve_never_raises_when_fingerprint_fails(self):
+        with tempfile.TemporaryDirectory() as t:
+            dest = Path(t) / "missing.json"
+            with mock.patch.object(ix, "fetch_live_manifest", return_value=False):
+                self.assertFalse(ix.preserve_live_baseline(dest, fingerprint_fn=lambda: (_ for _ in ()).throw(RuntimeError("build"))))
+            self.assertFalse(dest.exists())
+            with mock.patch.object(ix, "preserve_live_baseline", return_value=False):
+                self.assertEqual(ix.main(["preserve", "--out", str(dest)]), 0)
+
+    def test_workflows_keep_the_live_manifest_on_every_publish_path(self):
+        pages = (REPO / ".github/workflows/cloudflare-pages.yml").read_text()
+        checker = (REPO / ".github/workflows/check-and-deploy.yml").read_text()
+        self.assertIn("python3 scripts/indexnow.py fetch --out /tmp/indexnow-prev.json", pages)
+        self.assertNotIn("curl -fsS --max-time 20 -H 'Cache-Control: no-cache' -o /tmp/indexnow-prev.json", pages)
+        self.assertNotIn("continue-on-error", pages)
+        self.assertEqual(checker.count("python scripts/indexnow.py preserve --out site/data/indexnow-pages.json"), 2)
+        stock = checker.split("name: Ping stock restocks", 1)[1].split("name: Run ink checker", 1)[0]
+        ink = checker.split("name: Ping ink restocks", 1)[1].split("name: Commit alerted stock", 1)[0]
+        for block in (stock, ink):
+            self.assertLess(block.index("python scripts/build_site.py"), block.index("indexnow.py preserve"))
+            self.assertLess(block.index("indexnow.py preserve"), block.index("pages deploy out"))
+        self.assertIn("python scripts/indexnow.py fingerprint", checker)
+
+
 if __name__ == "__main__":
     unittest.main()
