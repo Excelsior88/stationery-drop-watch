@@ -32,23 +32,31 @@ const post = (fields, headers = {}) => {
 const base = [["email_address", "A@B.co"], ["tags[]", "26280763"], ["tags[]", "26280765"], ["cf-turnstile-response", "tok"]];
 const reset = () => { calls = []; state = "inactive"; turnstileOk = true; turnstileHostname = "stationerydropwatch.com"; };
 
-// happy path: siteverify, create inactive, add to form, tag twice
+// happy path: siteverify, create inactive, add to form, tracker tags, default instant cadence tag
 reset();
 let r = await post(base); let j = await r.json();
 assert.equal(r.status, 200); assert.equal(j.ok, true);
-assert.equal(calls.length, 5);
+assert.equal(calls.length, 6);
 assert.ok(calls[0].url.includes("siteverify"));
 assert.equal(JSON.parse(calls[1].init.body).state, "inactive");
 assert.equal(JSON.parse(calls[1].init.body).email_address, "a@b.co");
 assert.ok(calls[2].url.endsWith("/forms/10225471/subscribers/7"));
-assert.deepEqual(calls.slice(3).map(c => c.url.match(/tags\/(\d+)/)[1]), ["26280763", "26280765"]);
+assert.deepEqual(calls.slice(3).map(c => c.url.match(/tags\/(\d+)/)[1]), ["26280763", "26280765", "27596425"]);
 assert.equal(calls[1].init.headers["X-Kit-Api-Key"], "k");
+
+// cadence=daily applies daily-roundup; invalid or missing cadence defaults to instant-alerts
+reset(); r = await post([...base, ["cadence", "daily"]]); assert.equal(r.status, 200);
+assert.deepEqual(calls.slice(3).map(c => c.url.match(/tags\/(\d+)/)[1]), ["26280763", "26280765", "27596334"]);
+reset(); r = await post([...base, ["cadence", "weekly"]]); assert.equal(r.status, 200);
+assert.deepEqual(calls.slice(3).map(c => c.url.match(/tags\/(\d+)/)[1]), ["26280763", "26280765", "27596425"]);
+reset(); r = await post([...base, ["cadence", "INSTANT"]]); assert.equal(r.status, 200);
+assert.equal(calls.slice(3).map(c => c.url.match(/tags\/(\d+)/)[1]).at(-1), "27596425");
 
 // unknown tag ids are dropped; only unknown -> 400 and no Kit call
 reset(); r = await post([["email_address", "a@b.co"], ["tags[]", "999"], ["cf-turnstile-response", "t"]]);
 assert.equal(r.status, 400); assert.equal(calls.length, 0);
 reset(); await post([["email_address", "a@b.co"], ["tags[]", "999"], ["tags[]", "26280764"], ["cf-turnstile-response", "t"]]);
-assert.deepEqual(calls.slice(3).map(c => c.url.match(/tags\/(\d+)/)[1]), ["26280764"]);
+assert.deepEqual(calls.slice(3).map(c => c.url.match(/tags\/(\d+)/)[1]), ["26280764", "27596425"]);
 
 // bad email, no token, failed turnstile, honeypot
 reset(); r = await post([["email_address", "nope"], ["tags[]", "26280763"], ["cf-turnstile-response", "t"]]); assert.equal(r.status, 400); assert.equal(calls.length, 0);
@@ -66,8 +74,8 @@ assert.equal(r.status, 400); assert.equal(j.ok, false); assert.match(j.message, 
 reset(); turnstileHostname = "www.stationerydropwatch.com"; r = await post(base); assert.equal(r.status, 400); assert.equal(calls.length, 1);
 reset(); turnstileHostname = "stationery-drop-watch.pages.dev"; r = await post(base); assert.equal(r.status, 400); assert.equal(calls.length, 1);
 
-// already active: no form add, no tag changes
-reset(); state = "active"; r = await post(base); assert.equal(r.status, 200); assert.equal(calls.length, 2);
+// already active: no form add, no tag changes (including cadence)
+reset(); state = "active"; r = await post([...base, ["cadence", "daily"]]); assert.equal(r.status, 200); assert.equal(calls.length, 2);
 
 // unsubscribed before: change nothing, and give the same reply as a new or active address (no "you unsubscribed" leak).
 // The shared reply sets rejoin: true; the page script turns that into a link to the Kit signup page.

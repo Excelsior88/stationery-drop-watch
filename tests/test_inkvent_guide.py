@@ -48,7 +48,8 @@ class InkventGuideTests(unittest.TestCase):
         self.assertLessEqual(len(htmllib.unescape(desc)), 160)
         self.assertIn(f'<link rel="canonical" href="https://stationerydropwatch.com/{SLUG}/">', html)
         text = visible(html) + desc
-        self.assertNotIn("\u2014", html)  # no em dashes anywhere on the page
+        # Cadence descriptions on the signup box use the owner-approved em dash; the rest of the page still has none.
+        self.assertNotIn("\u2014", re.sub(r'<fieldset class="strip-cadence">.*?</fieldset>', "", html, flags=re.S))
         self.assertNotIn("\u2013", text)  # nor en dashes in the visible text
         self.assertNotIn(" bullet journal", text.lower())
         self.assertNotRegex(html, BANNED)

@@ -21,11 +21,31 @@ class KitSignup(unittest.TestCase):
         self.assertIn('method="post"', doc)
         self.assertIn('name="email_address"', doc)
         self.assertEqual(len(re.findall(r'name="tags\[\]"', doc)), 5)
-        self.assertEqual(len(re.findall(r" checked>", doc)), 5)
+        self.assertEqual(len(re.findall(r'type="checkbox"[^>]* checked>', doc)), 5)
         self.assertNotIn("buttondown", doc.lower())
         self.assertIn("Dot grid journals", doc)
         self.assertIn("Limited-edition inks", doc)
         self.assertNotIn("bullet journal", doc.lower())
+
+    def test_cadence_radios_default_to_instant(self):
+        self.assertEqual(site.KIT_CADENCE_TAGS, (("instant-alerts", "27596425"), ("daily-roundup", "27596334")))
+        doc = site.signup()
+        self.assertIn('name="cadence" value="instant"', doc)
+        self.assertIn('id="alerts-cadence-instant" checked>', doc)
+        self.assertIn('name="cadence" value="daily" id="alerts-cadence-daily">', doc)
+        self.assertIn("Instant alerts", doc)
+        self.assertIn("Every restock right away — can mean multiple emails per day when items drop.", doc)
+        self.assertIn("Daily roundup", doc)
+        self.assertIn("Once-a-day evening roundup (8:30 PM ET) — a single email covering only the trackers you picked, with what's still in stock and what's already sold out.", doc)
+        self.assertEqual(len(re.findall(r'name="cadence"', doc)), 2)
+        bottom = site.signup(placement="bottom")
+        self.assertIn('id="alerts-bottom-cadence-instant"', bottom)
+        self.assertIn('id="alerts-bottom-cadence-daily"', bottom)
+        js = (ROOT / "site/assets/app.js").read_text()
+        self.assertIn('payload.set("cadence"', js)
+        src = (ROOT / "site/functions/api/subscribe.js").read_text()
+        self.assertIn('"27596425"', src)
+        self.assertIn('"27596334"', src)
 
     def test_tracker_bar_sits_under_the_intro_and_ids_stay_unique(self):
         doc = site.build_hobo_tracker()
@@ -115,6 +135,8 @@ class TurnstileSignupTests(unittest.TestCase):
         if not shutil.which("node"):
             self.skipTest("node not installed")
         r = subprocess.run(["node", str(ROOT / "tests/subscribe_function_test.mjs")], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        r = subprocess.run(["node", str(ROOT / "tests/email_prefs_function_test.mjs")], capture_output=True, text=True, timeout=60)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 

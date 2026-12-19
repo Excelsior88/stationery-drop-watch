@@ -894,6 +894,8 @@ TURNSTILE_SITEKEY = os.environ.get("SDW_TURNSTILE_SITEKEY", "0x4AAAAAAGM1G3F90gZ
 # site/functions/api/subscribe.js allows the same ids.
 KIT_TAGS = (("hobonichi", "26280763", "Hobonichi"), ("dot-grid", "26280764", "Dot grid journals"), ("inks", "26280765", "Limited-edition inks"),
             ("everyday-notebooks", "27283429", "Everyday notebooks"), ("field-notes", "27299974", "Field Notes"))
+# Cadence tags (created in Kit for the signup radio and /api/email-prefs). The form posts cadence=instant|daily, not these ids.
+KIT_CADENCE_TAGS = (("instant-alerts", "27596425"), ("daily-roundup", "27596334"))
 # Site section -> Kit tag slug (the tracker page pre-ticks its own tag).
 SECTION_KIT_TAG = {"hobonichi": "hobonichi", "dotgrid": "dot-grid", "inks": "inks", "everyday": "everyday-notebooks",
                    "fieldnotes": "field-notes"}
@@ -940,8 +942,8 @@ def signup_for(subject=None, back=None, section=None, placement="top", compact=F
     return signup(label=label, note=LIST_LINE, placement=placement, kicker=TAGLINE, preselect=pre, compact=compact)
 
 def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE, preselect=None, compact=False):
-    """Kit's HTML form (form 10225471): a plain POST to /api/subscribe with email_address and one
-    tags[] checkbox per tracker, so it works without JavaScript. Kit's form is double opt-in. The top box is always
+    """Kit's HTML form (form 10225471): a plain POST to /api/subscribe with email_address, one
+    tags[] checkbox per tracker, and cadence (instant or daily), so it works without JavaScript. Kit's form is double opt-in. The top box is always
     id="alerts", so "#alerts" links work on every page. A bottom repeat uses id="alerts-bottom" and distinct field ids so
     the markup stays valid. Every box carries the TAGLINE kicker except the home hero, whose h1 already says it.
     preselect is a tag slug to tick by default on a tracker page; otherwise every tracker is ticked.
@@ -960,6 +962,16 @@ def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE
         f'<label class="strip-check"><input type="checkbox" name="tags[]" value="{tid}" id="{sid}-tag-{slug}"'
         f'{" checked" if (preselect is None or preselect == slug) else ""}> {E(name)}</label>'
         for slug, tid, name in KIT_TAGS)
+    # Owner-approved cadence copy. Instant is the default. Distinct ids so a top box and a bottom repeat stay valid.
+    cadence = (
+        f'<fieldset class="strip-cadence"><legend>How often should we email you?</legend>'
+        f'<label class="strip-radio"><input type="radio" name="cadence" value="instant" id="{sid}-cadence-instant" checked>'
+        f'<span class="strip-radio-copy"><span class="strip-radio-label">Instant alerts</span>'
+        f'<span class="strip-radio-desc">Every restock right away — can mean multiple emails per day when items drop.</span></span></label>'
+        f'<label class="strip-radio"><input type="radio" name="cadence" value="daily" id="{sid}-cadence-daily">'
+        f'<span class="strip-radio-copy"><span class="strip-radio-label">Daily roundup</span>'
+        f'<span class="strip-radio-desc">Once-a-day evening roundup (8:30 PM ET) — a single email covering only the trackers you picked, with what\'s still in stock and what\'s already sold out.</span></span></label>'
+        f'</fieldset>')
     # Two boxes can sit on one page: give the bottom repeat its own accessible names (audit Dec 14, 2026).
     where = "" if placement == "top" else " (repeat at the bottom of the page)"
     return f"""<section class="signup-strip{extra}" id="{sid}" aria-label="{E(label + where)}">
@@ -967,6 +979,7 @@ def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE
     <label class="strip-label" for="{eid}">{E(label)}</label>
     <input id="{eid}" type="email" name="email_address" aria-label="{E(label + where)}" placeholder="you@example.com" required autocomplete="email">
     <fieldset class="strip-trackers"><legend>Email me about</legend>{boxes}</fieldset>
+    {cadence}
     <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="compact"></div>
     <button type="submit">Notify me</button>
