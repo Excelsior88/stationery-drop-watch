@@ -11647,5 +11647,15 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T15:51:46+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "National Parks · Series B",
+  "url": "https://www.atlasstationers.com/products/field-notes-national-parks-series-b",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
