@@ -11925,5 +11925,43 @@
   "url": "https://www.jennibick.com/products/hobonichi-techo-2027-english-original-book-a6-size-daily-jan-start-mon-start",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T20:38:08+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T20:38:41+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Hardcover Medium (A5) · ruled · Black",
+  "url": "https://laywines.com/products/leuchtturm1917-medium-hardcover-notebook-1?variant=49696206618923",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T20:43:20+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Sage",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-sage-hardcover-ruled-pages?variant=44077288423523",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T20:44:06+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · V&A: Welcome to the V&A",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-v-a-series-welcome-to-the-v-a-january-start",
+  "from": "preorder",
+  "to": "sold_out"
  }
 ]
