@@ -12002,5 +12002,24 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T21:18:34+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T21:23:54+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Rhodiarama hardcover A5 · lined · Purple",
+  "url": "https://www.atlasstationers.com/products/rhodia-rhodiarama-a5-hard-cover-notebook-ruled?variant=42872021844129",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
