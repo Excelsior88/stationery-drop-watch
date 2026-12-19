@@ -6,7 +6,7 @@
   "preorder": 16,
   "coming_soon": 0,
   "sold_out": 1472,
-  "unknown": 1
+  "unknown": 0
  },
  "not_checked": [
   {
@@ -41669,26 +41669,6 @@
    "error": null,
    "first_seen": "2026-12-18T20:20:39+00:00",
    "status_since": "2026-12-18T20:20:39+00:00"
-  },
-  {
-   "store_id": "minimaru",
-   "store": "Minimaru",
-   "canonical": "cover-a5-5y-moomin",
-   "label": "A5 5-year cover · Moomin: Written Memories",
-   "type": "Cover",
-   "url": "https://minimaru.com/products/hobonichi-techo-a5-5-year-cover-moomin-written-memories-large-5-year-techo-4573630240413",
-   "checked_at": "2026-12-19T15:57:59+00:00",
-   "status": "unknown",
-   "method": null,
-   "available_variants": null,
-   "total_variants": null,
-   "title": "Hobonichi Techo A5 5-Year Cover - Moomin: Written Memories [Large 5-Year Techo]",
-   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
-   "gone": true,
-   "first_seen_gone": "2026-12-19T02:28:00+00:00",
-   "gone_confirmed": true,
-   "first_seen": "2026-12-18T20:20:42+00:00",
-   "status_since": "2026-12-18T20:20:42+00:00"
   },
   {
    "store_id": "minimaru",
