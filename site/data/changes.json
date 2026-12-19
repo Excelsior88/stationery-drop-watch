@@ -11302,5 +11302,24 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_classicfgreen/#japanese-edition",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T00:24:29+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Daily Planner Medium (A5) 2027 · Black",
+  "url": "https://www.atlasstationers.com/products/daily-planner-2027-12-months-english?variant=54224295788908",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T00:27:36+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · White Line: Black",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-white-line-black-4580812709699",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
