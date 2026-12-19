@@ -299,6 +299,22 @@
    ],
    "candidates_checked_at": "2026-12-17T10:57:53+00:00",
    "cleared_because": "listing removed from stores.json"
+  },
+  "https://minimaru.com/products/hobonichi-techo-a5-5-year-cover-moomin-written-memories-large-5-year-techo-4573630240413": {
+   "url": "https://minimaru.com/products/hobonichi-techo-a5-5-year-cover-moomin-written-memories-large-5-year-techo-4573630240413",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "canonical": "cover-a5-5y-moomin",
+   "label": "A5 5-year cover · Moomin: Written Memories",
+   "source_title": "Hobonichi Techo A5 5-Year Cover - Moomin: Written Memories [Large 5-Year Techo]",
+   "status": "gone",
+   "first_seen_gone": "2026-12-19T02:28:00+00:00",
+   "confirmed_at": "2026-12-19T03:02:44+00:00",
+   "last_seen_gone": "2026-12-19T03:02:44+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-19T03:02:44+00:00"
   }
  },
  "events": [
@@ -659,6 +675,17 @@
    "label": "Weeks · tanakadaisuke: Starlight",
    "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-tanakadaisuke-starlight-4580812709897",
    "because": "listing removed from stores.json",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-19T03:02:44+00:00",
+   "kind": "gone",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "label": "A5 5-year cover · Moomin: Written Memories",
+   "url": "https://minimaru.com/products/hobonichi-techo-a5-5-year-cover-moomin-written-memories-large-5-year-techo-4573630240413",
+   "first_seen_gone": "2026-12-19T02:28:00+00:00",
+   "candidates": [],
    "review": "pending"
   }
  ]
