@@ -11808,5 +11808,41 @@
   "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-colors-midnight-blue",
   "from": "coming_soon",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T20:18:03+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T20:20:45+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Colors: Poppy Red",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-colors-poppy-red-english-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T20:21:06+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Smooth: Café au Lait",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-smooth-cafe-au-lait",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T20:18:31+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Original A6 book (English)",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-2027-english-original-book-a6-size-daily-jan-start-mon-start",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
