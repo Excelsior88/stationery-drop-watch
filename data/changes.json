@@ -11610,5 +11610,24 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_classicfgreen/#japanese-edition",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T13:16:13+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · V&A: Welcome to the V&A",
+  "url": "https://www.penboutique.com/products/hobonichi-weeks-2027-va-series-welcome-to-the-va",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T13:20:42+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Composition (B5) 2027 · Black",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-black-hardcover-ruled-pages?variant=44075549818979",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
