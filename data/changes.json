@@ -11796,5 +11796,42 @@
   "section": "fieldnotes",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:22:52+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Leuchtturm1917 · Hardcover Medium (A5) dotted notebook",
+  "url": "https://www.atlasstationers.com/products/leuchtturm-a5-hardcover-notebook-dot-grid?variant=42872582865057",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:27:24+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Black",
+  "url": "https://www.buchanst.com/products/leuchtturm1917-2027-weekly-planner-notebook-english-a5-lined-softcover-black?variant=53748106133783",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:35:27+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "A6 cover · Colors: Black x Clear Blue",
+  "url": "https://www.dromgooles.com/products/hobonichi-a6-techo-cover-only-black-x-clear-blue",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:28:44+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · Moomin: At the Table",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-moomin-at-the-table",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
