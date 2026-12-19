@@ -11833,5 +11833,25 @@
   "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-moomin-at-the-table",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:54:25+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Indigo",
+  "url": "https://www.atlasstationers.com/products/weekly-planner-notebook-2027-12-months-dotted-english?variant=54224293790060",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:56:46+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Paletas · Pack A",
+  "url": "https://hunterpaperco.com/products/field-notes-summer-2026-paletas-3-pack?variant=56781012894082",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
