@@ -11657,5 +11657,50 @@
   "section": "fieldnotes",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T16:17:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T16:17:59+00:00",
+  "store_id": "baum",
+  "store": "Baum-kuchen",
+  "label": "Weeks Mega · Colors: Pink Sapphire",
+  "url": "https://www.baum-kuchen.net/products/hobonichi-2027-weeks-mega-english?variant=43546097483843",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T16:19:21+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Hardcover Medium (A5) · dotted · Powder",
+  "url": "https://www.penboutique.com/products/leuchtturm-1917-hardcover-notebook-a5-dotted?variant=41769475145846",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T16:25:02+00:00",
+  "store_id": "zakkajoy",
+  "store": "Zakka Joy",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry!",
+  "url": "https://zakkajoy.com/products/hobonichi-techo-weeks-2027-planner-one-piece-very-very-merry",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T16:25:42+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · Liberty Fabrics: Floral Remedy",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-liberty-fabrics-floral-remedy",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
