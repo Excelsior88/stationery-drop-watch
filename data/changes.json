@@ -12570,5 +12570,23 @@
   "section": "fieldnotes",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T17:38:53+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · Colors: Sea Glass",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-colours-sea-glass-january-start",
+  "from": "preorder",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T17:42:39+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · Yoshie Watanabe: Petit Bloom",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-yoshie-watanabe-petit-bloom",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
