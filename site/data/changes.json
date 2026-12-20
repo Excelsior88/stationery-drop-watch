@@ -12621,5 +12621,43 @@
   "section": "fieldnotes",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T21:30:08+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-20T21:30:18+00:00",
+  "store_id": "baum",
+  "store": "Baum-kuchen",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://www.baum-kuchen.net/products/hobonichi-2027-weeks-colors-english?variant=43546068385859",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-20T21:36:25+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Indigo",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-indigo-softcover?variant=44083454771299",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T21:41:47+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Black",
+  "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-softcover-medium-a5-black?variant=49926543507699",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
