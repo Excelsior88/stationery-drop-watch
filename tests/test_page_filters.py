@@ -176,14 +176,14 @@ class PageFilterMarkupTests(unittest.TestCase):
                 continue
             expected = self.expected_signup_label(name)
             labels = [html.unescape(x) for x in re.findall(r'class="strip-label"[^>]*>(.*?)</label>', doc)]
-            self.assertEqual(labels, [expected, expected], name)
+            self.assertEqual(labels, [expected], name)
             for label in labels:
                 self.assertNotIn("next time", label)
                 self.assertNotRegex(label, r"\bis back\b")
             kickers = re.findall(r'class="strip-kicker">(.*?)</p>', doc)
-            self.assertEqual(kickers, [site.TAGLINE, site.TAGLINE], name)
+            self.assertEqual(kickers, [site.TAGLINE], name)
             notes = re.findall(r'class="strip-note">(.*?)</p>', doc)
-            self.assertEqual(len(notes), 2, name)
+            self.assertEqual(len(notes), 1, name)
             for note in notes:
                 self.assertIn(site.LIST_LINE, html.unescape(note), name)
                 self.assertIn("Emails are sent via", note, name)
@@ -202,7 +202,7 @@ class PageFilterMarkupTests(unittest.TestCase):
             forms = re.findall(
                 r'<form class="signup-form kit-signup-form" action="([^"]+)" method="post" data-turnstile="1">(.*?)</form>',
                 doc, flags=re.S)
-            self.assertEqual(len(forms), 2, name)
+            self.assertEqual(len(forms), 1, name)
             for href, body in forms:
                 self.assertEqual(href, action, name)
                 self.assertIn('type="email" name="email_address"', body, name)
@@ -210,9 +210,9 @@ class PageFilterMarkupTests(unittest.TestCase):
                                  sorted(t[1] for t in site.KIT_TAGS), name)
                 self.assertNotIn('name="embed"', body, name)
             self.assertIn('id="alerts"', doc, name)
-            self.assertIn('id="alerts-bottom"', doc, name)
+            self.assertNotIn('id="alerts-bottom"', doc, name)
             self.assertIn('id="email-top"', doc, name)
-            self.assertIn('id="email-bottom"', doc, name)
+            self.assertNotIn('id="email-bottom"', doc, name)
         for g in site.GROUPS:
             ls = site.group_listings(g)
             tracked, checked, _ = site.shop_sets(ls)

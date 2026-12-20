@@ -158,7 +158,7 @@ button,.btn{font:600 .95rem var(--sans);background:var(--accent);color:#fff;bord
 button:hover,.btn:hover{background:var(--accent-2);color:#fff}
 .btn-ghost{display:inline-block;font-weight:600;font-size:.9rem;padding:8px 14px;border:1.5px solid var(--ink);border-radius:10px;color:var(--ink);text-decoration:none}
 .btn-ghost:hover{background:var(--ink);color:var(--paper)}
-/* Signup box: signup() in build_site.py, under the page intro; tracker/product/design pages also repeat it at the bottom */
+/* Signup box: signup() in build_site.py, under the page intro. At most one box per page. */
 .signup-strip{margin:12px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#fff7ea,#fffdf8);max-width:640px}
 .signup-strip .signup-form{margin-top:0;align-items:center;gap:6px}
 .signup-strip .strip-kicker{margin:0 0 2px;font:500 .9rem/1.25 var(--serif);color:var(--ink-2)}
@@ -168,7 +168,6 @@ button:hover,.btn:hover{background:var(--accent-2);color:#fff}
 .signup-strip .strip-fine{margin:6px 0 0}
 .signup-strip .strip-note{margin:0;font:400 .8rem/1.38 var(--sans);color:var(--ink-2)}
 .signup-strip .strip-agree{margin:2px 0 0;font:400 .8rem/1.38 var(--sans);color:var(--ink-2);overflow-wrap:break-word}
-.signup-strip-bottom{margin:22px 0 8px}
 /* Compact bar under a tracker intro and on the Spring 2027 guides. Same form, tighter rhythm. */
 .signup-strip.signup-bar{margin:8px 0 10px;padding:8px 12px}
 .signup-strip.signup-bar .strip-kicker{margin:0 0 2px;font:500 .84rem/1.25 var(--serif);color:var(--ink-2)}

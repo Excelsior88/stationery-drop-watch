@@ -42,10 +42,14 @@ class LlmsTests(unittest.TestCase):
 
 
 class AccessibilityTests(unittest.TestCase):
-    def test_two_signup_boxes_have_distinct_names(self):
-        top, bottom = site.signup(), site.signup(placement="bottom")
-        names = lambda doc: re.findall(r'aria-label="([^"]+)"', doc)
-        self.assertTrue(set(names(top)).isdisjoint(names(bottom)))
+    def test_signup_box_has_no_bottom_repeat_names(self):
+        doc = site.signup()
+        self.assertNotIn("repeat at the bottom of the page", doc)
+        self.assertEqual(doc.count('class="signup-form kit-signup-form"'), 1)
+        tracker = site.build_hobo_tracker()
+        self.assertEqual(tracker.count('class="signup-form kit-signup-form"'), 1)
+        self.assertNotIn('id="email-bottom"', tracker)
+        self.assertNotIn('id="alerts-bottom"', tracker)
 
     def test_no_empty_table_header_cells(self):
         for build in (site.build_vs, site.build_japanese_edition, site.build_dotgrid_guide):

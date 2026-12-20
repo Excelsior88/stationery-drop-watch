@@ -919,8 +919,7 @@ SECTION_KIT_TAG = {"hobonichi": "hobonichi", "dotgrid": "dot-grid", "inks": "ink
 KIT_PRIVACY_URL = "https://kit.com/privacy"
 
 # Page types: trackers (home + GROUPS) use hero + .layout with a sidebar; guides and info pages use article.prose.
-# Guides, the homepage, about, follow and the shop keep one signup box under the intro.
-# Tracker, product and design pages add a compact repeat at the bottom (id="alerts-bottom").
+# Every page that offers email signup has at most one signup box, under the intro.
 SIGNUP_ACTION = KIT_SIGNUP_ACTION
 
 # One Kit list with a tag per tracker (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes): a subscriber gets restock emails
@@ -950,36 +949,34 @@ SIGNUP_LABELS = {
     "fieldnotes": "Get an email when Field Notes restock",
 }
 
-def signup_for(subject=None, back=None, section=None, placement="top", compact=False):
+def signup_for(subject=None, back=None, section=None, compact=False):
     """Signup box for a product, design, or tracker page. Label is brand-level, never a single item.
     subject and back stay on the signature so older callers still work; section picks the label.
-    compact is the short bar under a tracker intro. The bottom repeat stays the full box."""
+    compact is the short bar under a tracker intro."""
     label = SIGNUP_LABELS.get(section, ONE_LIST_LABEL)
     pre = SECTION_KIT_TAG.get(section)
-    return signup(label=label, note=LIST_LINE, placement=placement, kicker=TAGLINE, preselect=pre, compact=compact)
+    return signup(label=label, note=LIST_LINE, kicker=TAGLINE, preselect=pre, compact=compact)
 
-def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE, preselect=None, compact=False):
+def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None, compact=False):
     """Kit's HTML form (form 10225471): a plain POST to /api/subscribe with email_address, one
-    tags[] checkbox per tracker, and cadence (instant or daily), so it works without JavaScript. Kit's form is double opt-in. The top box is always
-    id="alerts", so "#alerts" links work on every page. A bottom repeat uses id="alerts-bottom" and distinct field ids so
-    the markup stays valid. Every box carries the TAGLINE kicker except the home hero, whose h1 already says it.
+    tags[] checkbox per tracker, and cadence (instant or daily), so it works without JavaScript. Kit's form is double opt-in. The box is always
+    id="alerts", so "#alerts" links work on every page. Every page has at most one signup form.
+    Every box carries the TAGLINE kicker except the home hero, whose h1 already says it.
     preselect is a tag slug to tick by default on a tracker page; otherwise every tracker is ticked.
     compact adds signup-bar (tighter padding) and does not change fields or ids."""
     d_label, d_note = SIGNUP_COPY[kind]
     label, note = label or d_label, note or d_note
-    sid = "alerts" if placement == "top" else "alerts-bottom"
-    eid = "email-top" if placement == "top" else "email-bottom"
-    extra = " signup-strip-bottom" if placement == "bottom" else ""
-    if compact:
-        extra += " signup-bar"
+    sid = "alerts"
+    eid = "email-top"
+    extra = " signup-bar" if compact else ""
     kicker_html = f'<p class="strip-kicker">{E(kicker)}</p>\n  ' if kicker else ""
-    # Owner approved, card t2552s11381, 2026-12-05: one tip line directly below the top sign-up box (not the bottom repeat).
-    tip = f"\n{TIP_LINE}" if placement == "top" else ""
+    # Owner approved, card t2552s11381, 2026-12-05: one tip line directly below the sign-up box.
+    tip = f"\n{TIP_LINE}"
     boxes = "".join(
         f'<label class="strip-check"><input type="checkbox" name="tags[]" value="{tid}" id="{sid}-tag-{slug}"'
         f'{" checked" if (preselect is None or preselect == slug) else ""}> {E(name)}</label>'
         for slug, tid, name in KIT_TAGS)
-    # Owner-approved cadence copy. Instant is the default. Distinct ids so a top box and a bottom repeat stay valid.
+    # Owner-approved cadence copy. Instant is the default.
     cadence = (
         f'<fieldset class="strip-cadence"><legend>How often should we email you?</legend>'
         f'<div class="strip-cadence-options">'
@@ -990,12 +987,10 @@ def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE
         f'<span class="strip-radio-copy"><span class="strip-radio-label">Daily roundup</span>'
         f'<span class="strip-radio-desc">Once-a-day evening roundup (8:30 PM ET) — a single email covering only the trackers you picked, with what\'s still in stock and what\'s already sold out.</span></span></label>'
         f'</div></fieldset>')
-    # Two boxes can sit on one page: give the bottom repeat its own accessible names (audit Dec 14, 2026).
-    where = "" if placement == "top" else " (repeat at the bottom of the page)"
-    return f"""<section class="signup-strip{extra}" id="{sid}" aria-label="{E(label + where)}">
+    return f"""<section class="signup-strip{extra}" id="{sid}" aria-label="{E(label)}">
   {kicker_html}<form class="signup-form kit-signup-form" action="{SIGNUP_ACTION}" method="post" data-turnstile="1">
     <label class="strip-label" for="{eid}">{E(label)}</label>
-    <input id="{eid}" type="email" name="email_address" aria-label="{E(label + where)}" placeholder="you@example.com" required autocomplete="email">
+    <input id="{eid}" type="email" name="email_address" aria-label="{E(label)}" placeholder="you@example.com" required autocomplete="email">
     <fieldset class="strip-trackers"><legend>Email me about</legend>{boxes}</fieldset>
     {cadence}
     <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1687,7 +1682,6 @@ def build_hobo_tracker():
     {soon_block()}
   </div>
 </div>
-{signup_for(section="hobonichi", placement="bottom")}
 {stock_data(rows)}
 """
     n_shops = len({p['store_id'] for p in prods if p['store_id'] in HOBO_SHOPS} | ({r['store_id'] for r in LINK_ROWS if section_of(r) == "hobonichi"} if COUNT_LINK_ONLY_IN_SHOP_TOTALS else set()))
@@ -3622,10 +3616,10 @@ def design_seo_desc(d, shops):
                 return core + extra
     return cores[-1]
 
-def group_signup(g, buy, placement="top"):
+def group_signup(g, buy):
     """Section, product and design trackers use a brand-level label, never a single item.
-    The top box is the compact bar under the intro. The bottom repeat stays the full box."""
-    return signup_for(section=g_sec(g), placement=placement, compact=(placement == "top"))
+    The box is the compact bar under the intro."""
+    return signup_for(section=g_sec(g), compact=True)
 
 
 def dotgrid_brand_of(cid):
@@ -3854,7 +3848,6 @@ def build_group(g, oe=None):
     {"" if ext else guides_block()}
   </div>
 </div>
-{group_signup(g, buy, placement="bottom")}
 </div>"""
     fname = g["slug"] + "/"
     # Weeks repeats every listing name and URL in the tables. A second ItemList of the same pairs
@@ -4638,7 +4631,6 @@ def build_design(d, oe=None):
     {section_guides(sec)}
   </aside>
 </div>
-{signup_for(section=sec, placement="bottom")}
 </div>"""
     items = {"@context": "https://schema.org", "@type": "ItemList", "name": h1.replace(" restock tracker", "").replace(": link only", "") + (": listings we track" if ls or not lsl else ": shop links (stock not checked)"),
              "numberOfItems": len(ls), "itemListElement": [
@@ -8573,7 +8565,6 @@ def build_inks():
     {retired_html}
     {how}
     {faq_html}
-    {signup_for(section="inks", placement="bottom")}
   </div>
 </div>
 </div>"""
