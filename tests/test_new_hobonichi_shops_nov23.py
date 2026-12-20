@@ -42,7 +42,10 @@ class NewHobonichiShopsTests(unittest.TestCase):
             self.assertNotIn("brand", s)
             self.assertEqual(s["cols"], ["hobonichi"])
             self.assertTrue(s["products"])
-            self.assertNotIn(f'"{sid}"', self.ink_text)  # no ink rows
+            if sid == "greenstar":
+                self.assertNotIn(f'"{sid}"', self.ink_text)  # still Hobonichi only
+            # Hunter Paper Co., Zakka Joy and ColorSwatch later joined the ink tracker
+            # on each brand's own dealer list (Wave 1, Dec 20, 2026).
 
     def test_each_listing_is_a_tracked_hobonichi_product_on_the_shops_own_host(self):
         for sid, (_n, _c, host) in NEW.items():

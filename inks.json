@@ -24,7 +24,8 @@
     "dromgooles",
     "penboutique",
     "wonder",
-    "cultpens"
+    "cultpens",
+    "hunterpaper"
    ]
   },
   "robert-oster": {
@@ -48,6 +49,45 @@
     "atlas",
     "goldspot",
     "dromgooles"
+   ]
+  },
+  "wearingeul": {
+   "name": "Wearingeul",
+   "vendor_rx": "\\bwearingeul\\b",
+   "dealer_list": "https://wearingeul.com/Locations",
+   "shops": [
+    "atlas",
+    "bobo",
+    "buchan",
+    "colorswatch",
+    "cultpens",
+    "dromgooles",
+    "goldspot",
+    "goulet",
+    "jennibick",
+    "mlovewell",
+    "papermouse",
+    "penboutique",
+    "wonder",
+    "zakkajoy"
+   ]
+  },
+  "ferris-wheel-press": {
+   "name": "Ferris Wheel Press",
+   "vendor_rx": "\\bferris\\s*wheel\\b",
+   "dealer_list": "https://ferriswheelpress.com/pages/find-us-in-store",
+   "shops": [
+    "laywines",
+    "atlas",
+    "buchan",
+    "colorswatch",
+    "cultpens",
+    "goulet",
+    "jennibick",
+    "papermouse",
+    "penboutique",
+    "wonder",
+    "zakkajoy"
    ]
   }
  },
@@ -1134,6 +1174,11 @@
      "store_id": "yoseka",
      "url": "https://yosekastationery.com/products/sailor-s-voyage-20th-anniversary-ink-set-limited-edition",
      "source_title": "Sailor’s Voyage 20th Anniversary Ink Set - 20mL - Set of 4 - Limited Edition"
+    },
+    {
+     "store_id": "hunterpaper",
+     "url": "https://hunterpaperco.com/products/sailor-studio-ink-voyage-set",
+     "source_title": "Sailor Studio Ink Voyage Set"
     }
    ]
   },
@@ -2216,6 +2261,1800 @@
      "store_id": "dromgooles",
      "url": "https://www.dromgooles.com/products/sailor-x-plus-pro-gear-casual-l-fountain-pen-and-ink-set-mizutama-20th-anniversary-limited-edition",
      "source_title": "Sailor x PLUS Pro Gear Casual L Fountain Pen and Ink Set - Mizutama: 20th Anniversary (Limited Edition)"
+    }
+   ]
+  },
+  {
+   "id": "wearingeul-night-before-christmas",
+   "brand": "wearingeul",
+   "name": "Wearingeul The Night Before Christmas (Winter limited edition, 30ml)",
+   "kind": "Bottled ink, 30ml",
+   "added": "2026-12-20",
+   "note": "Wearingeul's winter-only limited edition after Nikolai Gogol.",
+   "listings": [
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/wearingeul-the-night-before-christmas-30ml-bottled-ink",
+     "source_title": "Wearingeul The Night Before Christmas - 30ml Bottled Ink (Limited Edition)"
+    },
+    {
+     "store_id": "bobo",
+     "url": "https://bobodesignstudio.com/products/winter-limited-edition-the-night-before-christmas-nikolai-gogol-ink-30ml",
+     "source_title": "Winter limited Edition-The Night Before Christmas (Nikolai Gogol) - Ink 30ml"
+    },
+    {
+     "store_id": "dromgooles",
+     "url": "https://www.dromgooles.com/products/wearingeul-the-night-before-christmas-30ml-bottled-ink-christmas-edition",
+     "source_title": "Wearingeul The Night Before Christmas (30ml) Bottled Ink (Christmas Edition)"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/wearingeul-christmas-edition-ink-in-the-night-before-christmas-30-ml",
+     "source_title": "Wearingeul Christmas Edition Ink in The Night Before Christmas - 30 ml"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/wearingeul-the-night-before-christmas-30ml-bottled-ink-limited-edition",
+     "source_title": "Wearingeul The Night Before Christmas - 30ml Bottled Ink (Limited Edition)"
+    },
+    {
+     "store_id": "mlovewell",
+     "url": "https://www.mlovewell.com/products/wearingeul-fountain-pen-ink-the-night-before-christmas",
+     "source_title": "Wearingeul Fountain Pen Ink - The Night Before Christmas"
+    },
+    {
+     "store_id": "papermouse",
+     "url": "https://www.thepapermouse.com/products/the-night-before-christmas-holiday-edition-fountain-pen-ink?variant=68168095564005",
+     "source_title": "The Night Before Christmas | Holiday Edition | Fountain Pen Ink",
+     "variant_id": 68168095564005,
+     "variant_title": "30 ml Bottle"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wearingeul-the-night-before-christmas-ink-30ml",
+     "source_title": "Wearingeul Christmas 2026 Limited Edition Ink Bottle - The Night Before Christmas - 30ml"
+    },
+    {
+     "store_id": "wonder",
+     "url": "https://wonderpens.ca/products/wearingeul-fountain-pen-ink-30ml-christmas-edition-the-night-before-christmas",
+     "source_title": "Wearingeul Fountain Pen Ink (30mL) - Christmas Edition - The Night Before Christmas"
+    },
+    {
+     "store_id": "zakkajoy",
+     "url": "https://zakkajoy.com/products/the-night-before-christmas-bottled-ink",
+     "source_title": "The Night Before Christmas Bottled Ink"
+    }
+   ]
+  },
+  {
+   "id": "wearingeul-kidnapped-santa-claus",
+   "brand": "wearingeul",
+   "name": "Wearingeul A Kidnapped Santa Claus (Christmas edition, 30ml)",
+   "kind": "Bottled ink, 30ml",
+   "added": "2026-12-20",
+   "note": "Wearingeul's Christmas edition after L. Frank Baum. Goulet's listing spells Claus as Clause.",
+   "listings": [
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/wearingeul-a-kidnapped-santa-claus-30ml-bottled-ink",
+     "source_title": "Wearingeul A Kidnapped Santa Claus - 30ml Bottled Ink"
+    },
+    {
+     "store_id": "colorswatch",
+     "url": "https://mycolorswatch.com/products/tinta-30ml-a-kidnapped-santa-claus",
+     "source_title": "Tinta 30mL - A Kidnapped Santa Claus"
+    },
+    {
+     "store_id": "dromgooles",
+     "url": "https://www.dromgooles.com/products/wearingeul-a-kidnapped-santa-claus-30ml-bottled-ink-christmas-edition",
+     "source_title": "Wearingeul A Kidnapped Santa Claus (30ml) Bottled Ink (Christmas Edition)"
+    },
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/wearingeul-christmas-edition-ink-in-a-kidnapped-santa-claus-30ml",
+     "source_title": "Wearingeul Christmas Edition Ink in A Kidnapped Santa Claus - 30mL"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/wearingeul-a-kidnapped-santa-clause-30ml-bottled-ink-special-edition",
+     "source_title": "Wearingeul A Kidnapped Santa Clause - 30ml Bottled Ink (Special Edition)"
+    },
+    {
+     "store_id": "mlovewell",
+     "url": "https://www.mlovewell.com/products/wearingeul-fountain-pen-ink-a-kidnapped-santa-claus",
+     "source_title": "Wearingeul Fountain Pen Ink - A Kidnapped Santa Claus"
+    },
+    {
+     "store_id": "papermouse",
+     "url": "https://www.thepapermouse.com/products/a-kidnapped-santa-claus-holiday-edition-fountain-pen-ink?variant=68168063385829",
+     "source_title": "A Kidnapped Santa Claus | Holiday Edition | Fountain Pen Ink",
+     "variant_id": 68168063385829,
+     "variant_title": "30 ml Bottle"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wearingeul-the-color-of-literature-ink-bottle-a-kidnapped-santa-claus-lyman-frank-baum-christmas-edition-30ml",
+     "source_title": "Wearingeul The Color of Literature Ink Bottle - A Kidnapped Santa Claus (Christmas Edition) - 30ml"
+    }
+   ]
+  },
+  {
+   "id": "wearingeul-hope-april-fools",
+   "brand": "wearingeul",
+   "name": "Wearingeul Hope (Pandora's Box, April Fool's / limited edition)",
+   "kind": "Bottled ink",
+   "added": "2026-12-20",
+   "note": "Shops list this as Wearingeul's April Fool's or limited Hope ink from Pandora's Box.",
+   "listings": [
+    {
+     "store_id": "buchan",
+     "url": "https://www.buchanst.com/products/wearingeul-fountain-pen-ink-10ml-hope-pandoras-box-april-fools-edition",
+     "source_title": "Wearingeul - Fountain Pen Ink 10ml - Hope (Pandora's Box) - April Fool's Edition"
+    },
+    {
+     "store_id": "dromgooles",
+     "url": "https://www.dromgooles.com/products/wearingeul-pandoras-box-hope-10ml-bottled-ink-april-fools-edition",
+     "source_title": "Wearingeul Pandora's Box: Hope (10ml) Bottled Ink (April Fools Edition)"
+    },
+    {
+     "store_id": "mlovewell",
+     "url": "https://www.mlovewell.com/products/wearingeul-fountain-pen-ink-hope",
+     "source_title": "Wearingeul Fountain Pen Ink - Hope (Limited Edition)"
+    }
+   ]
+  },
+  {
+   "id": "fwp-coca-cola-sets",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press x Coca-Cola pen and ink sets (limited edition)",
+   "kind": "Pen and ink set",
+   "added": "2026-12-20",
+   "note": "Coca-Cola collaboration limited-edition pen and ink sets.",
+   "listings": [
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-coca-cola-red-masque-premium-pen-and-38ml-ink-set",
+     "source_title": "Ferris Wheel Press x Coca-Cola Red Masque Fountain Pen and 38ml Ink Set",
+     "color": "Ferris Wheel Press x Coca-Cola Red Masque Fountain Pen and 38ml Ink Set"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-coca-cola-black-masque-fountain-pen-and-38ml-ink-set",
+     "source_title": "Ferris Wheel Press x Coca-Cola Midnight Black Masque Fountain Pen and 38ml Ink Set",
+     "color": "Ferris Wheel Press x Coca-Cola Midnight Black Masque Fountain Pen and 38ml Ink Set"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-x-coca-cola-masque-pen-38ml-ink-set-georgia-green-limited-edition",
+     "source_title": "Ferris Wheel Press x Coca Cola Masque Pen & 38ml Ink Set - Georgia Green (Limited Edition)",
+     "color": "Ferris Wheel Press x Coca Cola Masque Pen & 38ml Ink Set - Georgia Green (Limited Edition)"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-x-coca-cola-masque-pen-38ml-ink-set-midnight-black-limited-edition",
+     "source_title": "Ferris Wheel Press x Coca Cola Masque Pen & 38ml Ink Set - Midnight Black (Limited Edition)",
+     "color": "Ferris Wheel Press x Coca Cola Masque Pen & 38ml Ink Set - Midnight Black (Limited Edition)"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-x-coca-cola-masque-pen-38ml-ink-set-coca-cola-red-limited-edition",
+     "source_title": "Ferris Wheel Press x Coca Cola Masque Pen & 38ml Ink Set - Coca-Cola Red (Limited Edition)",
+     "color": "Ferris Wheel Press x Coca Cola Masque Pen & 38ml Ink Set - Coca-Cola Red (Limited Edition)"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-coca-cola-masque-gift-set-georgia-green-limited-edition",
+     "source_title": "Ferris Wheel Press x Coca-Cola Masque Gift Set - Georgia Green (Limited Edition)",
+     "color": "Ferris Wheel Press x Coca-Cola Masque Gift Set - Georgia Green (Limited Edition)"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-coca-cola-masque-gift-set-red-limited-edition",
+     "source_title": "Ferris Wheel Press x Coca-Cola Masque Gift Set - Red (Limited Edition)",
+     "color": "Ferris Wheel Press x Coca-Cola Masque Gift Set - Red (Limited Edition)"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-coca-cola-masque-gift-set-midnight-black-limited-edition",
+     "source_title": "Ferris Wheel Press x Coca-Cola Masque Gift Set - Midnight Black (Limited Edition)",
+     "color": "Ferris Wheel Press x Coca-Cola Masque Gift Set - Midnight Black (Limited Edition)"
+    }
+   ],
+   "display": "colors"
+  },
+  {
+   "id": "fwp-batman-38ml",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press x Batman inks (38ml)",
+   "kind": "Single bottles, 38ml",
+   "added": "2026-12-20",
+   "note": "Batman collaboration inks, one 38ml bottle at a time.",
+   "listings": [
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-batman-collection-batman-signature-ink-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press x Batman Collection Batman Signature Ink - 38ml Bottled Ink",
+     "color": "Batman Signature"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-batman-collection-the-joker-ink-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press x Batman Collection The Joker Ink - 38ml Bottled Ink",
+     "color": "The Joker"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-batman-collection-batman-limited-edition-ink-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press x Batman Collection Batman Limited Edition Ink - 38ml Bottled Ink",
+     "color": "Batman Limited Edition"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-x-warner-bros-batman-fountain-pen-ink-38ml-joker",
+     "source_title": "Ferris Wheel Press x Warner Bros. Batman Fountain Pen Ink 38ml Joker",
+     "color": "The Joker"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-x-warner-bros-batman-fountain-pen-ink-38ml-bat-signal",
+     "source_title": "Ferris Wheel Press x Warner Bros. Batman Fountain Pen Ink 38ml Bat Signal",
+     "color": "Bat Signal"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-x-warner-bros-batman-fountain-pen-ink-38ml-batman",
+     "source_title": "Ferris Wheel Press x Warner Bros. Batman Fountain Pen Ink 38ml Batman",
+     "color": "Batman Signature"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-batman-38ml-bottled-ink-limited-edition",
+     "source_title": "Ferris Wheel Press Batman Signature - 38ml Bottled Ink (LIMITED Edition)",
+     "color": "Batman Limited Edition"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-the-joker-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press The Joker - 38ml Bottled Ink",
+     "color": "The Joker"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-batman-signature-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Batman Signature - 38ml Bottled Ink",
+     "color": "Batman Signature"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/the-joker-fountain-pen-ink",
+     "source_title": "Ferris Wheel Press - The Joker Ink  Bottle- 38ml",
+     "color": "The Joker"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-ink-bottle-batman-38ml-limited-edition",
+     "source_title": "Ferris Wheel Press Ink Bottle - Batman - 38ml (Limited Edition)",
+     "color": "Batman Limited Edition"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-batman-signature-ink-bottle-shadows-over-gotham-city-38ml",
+     "source_title": "Ferris Wheel Press x Batman Signature Ink Bottle - Shadows Over Gotham City - 38ml ( LIMITED PRODUCTION)",
+     "color": "Shadows Over Gotham City"
+    }
+   ],
+   "display": "colors"
+  },
+  {
+   "id": "fwp-batman-sets",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press x Batman pen and ink sets",
+   "kind": "Pen and ink set",
+   "added": "2026-12-20",
+   "note": "Batman collaboration pen and ink sets.",
+   "listings": [
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-batman-the-joker-marquise-pen-and-38ml-ink-set",
+     "source_title": "Ferris Wheel Press x Batman The Joker Marquise Pen and 38ml Ink Set",
+     "color": "Ferris Wheel Press x Batman The Joker Marquise Pen and 38ml Ink Set"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-batman-batman-marquise-pen-and-38ml-ink-set",
+     "source_title": "Ferris Wheel Press x Batman Batman Marquise Pen and 38ml Ink Set",
+     "color": "Ferris Wheel Press x Batman Batman Marquise Pen and 38ml Ink Set"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-x-warner-bros-batman-pen-and-ink-set-joker",
+     "source_title": "Ferris Wheel Press x Warner Bros. Batman Pen and Ink Set Joker",
+     "color": "Ferris Wheel Press x Warner Bros. Batman Pen and Ink Set Joker"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-x-warner-bros-batman-pen-and-ink-set-batman",
+     "source_title": "Ferris Wheel Press x Warner Bros. Batman Pen and Ink Set Batman",
+     "color": "Ferris Wheel Press x Warner Bros. Batman Pen and Ink Set Batman"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-batman-edition-marquise-fountain-pen-ink-set-joker-special-edition",
+     "source_title": "Ferris Wheel Press Batman Edition Marquise Fountain Pen & Ink Set - Joker (Special Edition)",
+     "color": "Ferris Wheel Press Batman Edition Marquise Fountain Pen & Ink Set - Joker (Special Edition)"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-batman-edition-marquise-fountain-pen-ink-set-batman-special-edition",
+     "source_title": "Ferris Wheel Press Batman Edition Marquise Fountain Pen & Ink Set - Batman (Special Edition)",
+     "color": "Ferris Wheel Press Batman Edition Marquise Fountain Pen & Ink Set - Batman (Special Edition)"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/the-joker-marquise-fountain-pen-and-38ml-ink-set",
+     "source_title": "Ferris Wheel Press The Joker Marquise Fountain Pen & 38ml Ink Set",
+     "color": "Ferris Wheel Press The Joker Marquise Fountain Pen & 38ml Ink Set"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-batman-marquise-pen-38ml-set-38ml",
+     "source_title": "Ferris Wheel Press x Batman Marquise Fountain Pen & 38ml Ink Set - Shadows Over Gotham",
+     "color": "Ferris Wheel Press x Batman Marquise Fountain Pen & 38ml Ink Set - Shadows Over Gotham"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-the-joker-marquise-pen-38ml-ink-set-shadows-over-gotham",
+     "source_title": "Ferris Wheel Press x The Joker Marquise Pen & 38ml Ink Set - Shadows Over Gotham",
+     "color": "Ferris Wheel Press x The Joker Marquise Pen & 38ml Ink Set - Shadows Over Gotham"
+    }
+   ],
+   "display": "colors"
+  },
+  {
+   "id": "fwp-lotr-signature-38ml",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press x The Lord of the Rings signature inks (38ml)",
+   "kind": "Single bottles, 38ml",
+   "added": "2026-12-20",
+   "note": "Lord of the Rings collaboration signature inks, one 38ml bottle at a time.",
+   "listings": [
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-the-lord-of-the-rings-galadriel-signature-ink-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press x The Lord of the Rings Galadriel Signature Ink - 38ml Bottled Ink",
+     "color": "Galadriel"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-the-lord-of-the-rings-boromir-signature-ink-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press x The Lord of the Rings Boromir Signature Ink - 38ml Bottled Ink",
+     "color": "Boromir"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-the-lord-of-the-rings-frodo-baggins-signature-ink-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press x The Lord of the Rings Frodo Baggins Signature Ink - 38ml Bottled Ink",
+     "color": "Frodo Baggins"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-the-lord-of-the-rings-gandalf-the-grey-signature-ink-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press x The Lord of the Rings Gandalf the Grey Signature Ink - 38ml Bottled Ink",
+     "color": "Gandalf the Grey"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-the-lord-of-the-rings-nazgul-signature-ink-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press x The Lord of the Rings Nazgûl Signature Ink - 38ml Bottled Ink",
+     "color": "Nazgûl"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-the-lord-of-the-rings-balrog-signature-ink-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press x The Lord of the Rings Balrog Signature Ink - 38ml Bottled Ink",
+     "color": "Balrog"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-lord-of-the-rings-fountain-pen-ink-38ml-balrog",
+     "source_title": "Ferris Wheel Press Lord of the Rings Fountain Pen Ink 38ml Balrog",
+     "color": "Balrog"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-lord-of-the-rings-fountain-pen-ink-38ml-nazgul",
+     "source_title": "Ferris Wheel Press Lord of the Rings Fountain Pen Ink 38ml Nazgûl",
+     "color": "Nazgûl"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-lord-of-the-rings-fountain-pen-ink-38ml-boromir",
+     "source_title": "Ferris Wheel Press Lord of the Rings Fountain Pen Ink 38ml Boromir",
+     "color": "Boromir"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-lord-of-the-rings-fountain-pen-ink-38ml-gandalf-the-grey",
+     "source_title": "Ferris Wheel Press Lord of the Rings Fountain Pen Ink 38ml Gandalf the Grey",
+     "color": "Gandalf the Grey"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-lord-of-the-rings-fountain-pen-ink-38ml-frodo-baggins",
+     "source_title": "Ferris Wheel Press Lord of the Rings Fountain Pen Ink 38ml Frodo Baggins",
+     "color": "Frodo Baggins"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-balrog-38ml-signature-bottled-ink",
+     "source_title": "Ferris Wheel Press Lord of the Rings Balrog - 38ml Signature Bottled Ink",
+     "color": "Balrog"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-boromir-38ml-signature-bottled-ink",
+     "source_title": "Ferris Wheel Press Lord of the Rings Boromir - 38ml Signature Bottled Ink",
+     "color": "Boromir"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-frodo-baggins-38ml-signature-bottled-ink",
+     "source_title": "Ferris Wheel Press Lord of the Rings Frodo Baggins - 38ml Signature Bottled Ink",
+     "color": "Frodo Baggins"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-gandalf-the-grey-38ml-signature-bottled-ink",
+     "source_title": "Ferris Wheel Press Lord of the Rings Gandalf the Grey - 38ml Signature Bottled Ink",
+     "color": "Gandalf the Grey"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-nazgul-38ml-signature-bottled-ink",
+     "source_title": "Ferris Wheel Press Lord of the Rings Nazgûl - 38ml Signature Bottled Ink",
+     "color": "Nazgûl"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-galadriel-38ml-signature-bottled-ink",
+     "source_title": "Ferris Wheel Press Lord of the Rings Galadriel - 38ml Signature Bottled Ink",
+     "color": "Galadriel"
+    },
+    {
+     "store_id": "jennibick",
+     "url": "https://www.jennibick.com/products/balrog-signature-ink",
+     "source_title": "Balrog Signature Ink",
+     "color": "Balrog"
+    },
+    {
+     "store_id": "jennibick",
+     "url": "https://www.jennibick.com/products/boromir-signature-ink",
+     "source_title": "Boromir Signature Ink",
+     "color": "Boromir"
+    },
+    {
+     "store_id": "jennibick",
+     "url": "https://www.jennibick.com/products/frodo-baggins-signature-ink",
+     "source_title": "Frodo Baggins Signature Ink",
+     "color": "Frodo Baggins"
+    },
+    {
+     "store_id": "jennibick",
+     "url": "https://www.jennibick.com/products/gandalf-the-grey-signature-ink",
+     "source_title": "Gandalf the Grey Signature Ink",
+     "color": "Gandalf the Grey"
+    },
+    {
+     "store_id": "jennibick",
+     "url": "https://www.jennibick.com/products/nazgul-signature-ink",
+     "source_title": "Nazgûl Signature Ink",
+     "color": "Nazgûl"
+    },
+    {
+     "store_id": "jennibick",
+     "url": "https://www.jennibick.com/products/galadriel-signature-ink",
+     "source_title": "Galadriel Signature Ink",
+     "color": "Galadriel"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-galadriel-signature-ink",
+     "source_title": "Ferris Wheel Press x Lord of the Rings Ink Bottle - Galadriel Signature Ink - 38 ml (Limited Edition)",
+     "color": "Galadriel"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-lord-of-the-rings-ink-bottle-gandalf-the-grey-signature-ink-38-ml",
+     "source_title": "on sale: Ferris Wheel Press x Lord of the Rings Ink Bottle - Gandalf the Grey Signature Ink - 38 ml",
+     "color": "Gandalf the Grey"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-lord-of-the-rings-ink-bottle-nazgul-signature-ink-38-ml",
+     "source_title": "Ferris Wheel Press x Lord of the Rings Ink Bottle - Nazgûl Signature Ink - 38 ml",
+     "color": "Nazgûl"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-lord-of-the-rings-ink-bottle-boromir-signature-ink-38-ml",
+     "source_title": "Ferris Wheel Press x Lord of the Rings Ink Bottle - Boromir Signature Ink - 38 ml",
+     "color": "Boromir"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-lord-of-the-rings-ink-bottle-balrog-signature-ink-38-ml",
+     "source_title": "Ferris Wheel Press x Lord of the Rings Ink Bottle - Balrog Signature Ink - 38 ml",
+     "color": "Balrog"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-lord-of-the-rings-ink-bottle-frodo-baggins-signature-ink-38-ml",
+     "source_title": "Ferris Wheel Press x Lord of the Rings Ink Bottle - Frodo Baggins Signature Ink - 38 ml",
+     "color": "Frodo Baggins"
+    }
+   ],
+   "display": "colors"
+  },
+  {
+   "id": "fwp-lotr-sets",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press x The Lord of the Rings pen and ink sets",
+   "kind": "Pen and ink set",
+   "added": "2026-12-20",
+   "note": "Lord of the Rings collaboration pen and ink sets.",
+   "listings": [
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-the-lord-of-the-rings-galadriel-bijou-fountain-pen-and-ink-set",
+     "source_title": "Ferris Wheel Press x The Lord of the Rings Galadriel Bijou Fountain Pen and Ink Set",
+     "color": "Ferris Wheel Press x The Lord of the Rings Galadriel Bijou Fountain Pen and Ink Set"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-the-lord-of-the-rings-nazgul-bijou-fountain-pen-and-ink-set",
+     "source_title": "Ferris Wheel Press x The Lord of the Rings Nazgûl Bijou Fountain Pen and Ink Set",
+     "color": "Ferris Wheel Press x The Lord of the Rings Nazgûl Bijou Fountain Pen and Ink Set"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-lord-of-the-rings-pen-and-ink-set-nazgul",
+     "source_title": "Ferris Wheel Press Lord of the Rings Pen and Ink Set Nazgûl",
+     "color": "Ferris Wheel Press Lord of the Rings Pen and Ink Set Nazgûl"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-lord-of-the-rings-pen-and-ink-set-galadriel",
+     "source_title": "Ferris Wheel Press Lord of the Rings Pen and Ink Set Galadriel",
+     "color": "Ferris Wheel Press Lord of the Rings Pen and Ink Set Galadriel"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-lord-of-the-rings-bijou-fountain-pen-and-28ml-ink-set-sauron",
+     "source_title": "Ferris Wheel Press Lord of the Rings Bijou Fountain Pen and 28ml Ink Set Sauron",
+     "color": "Ferris Wheel Press Lord of the Rings Bijou Fountain Pen and 28ml Ink Set Sauron"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-lord-of-the-rings-bijou-fountain-pen-and-28ml-ink-set-gandalf",
+     "source_title": "Ferris Wheel Press Lord of the Rings Bijou Fountain Pen and 28ml Ink Set Gandalf",
+     "color": "Ferris Wheel Press Lord of the Rings Bijou Fountain Pen and 28ml Ink Set Gandalf"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-bijou-fountain-pen-ink-set-galadriel-special-edition",
+     "source_title": "Ferris Wheel Press Lord of the Rings Bijou Fountain Pen & Ink Set - Galadriel (Special Edition)",
+     "color": "Ferris Wheel Press Lord of the Rings Bijou Fountain Pen & Ink Set - Galadriel (Special Edition)"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-bijou-fountain-pen-ink-set-nazgul-special-edition",
+     "source_title": "Ferris Wheel Press Lord of the Rings Bijou Fountain Pen & Ink Set - Nazgûl (Special Edition)",
+     "color": "Ferris Wheel Press Lord of the Rings Bijou Fountain Pen & Ink Set - Nazgûl (Special Edition)"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-bijou-fountain-pen-ink-set-sauron",
+     "source_title": "Ferris Wheel Press Lord of the Rings Bijou Fountain Pen & Ink Set - Sauron",
+     "color": "Ferris Wheel Press Lord of the Rings Bijou Fountain Pen & Ink Set - Sauron"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-bijou-fountain-pen-ink-set-gandalf",
+     "source_title": "Ferris Wheel Press Lord of the Rings Bijou Fountain Pen & Ink Set - Gandalf",
+     "color": "Ferris Wheel Press Lord of the Rings Bijou Fountain Pen & Ink Set - Gandalf"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-bijou-fountain-pen-ink-set-ringbearer",
+     "source_title": "Ferris Wheel Press Lord of the Rings Bijou Fountain Pen & Ink Set - Ringbearer",
+     "color": "Ferris Wheel Press Lord of the Rings Bijou Fountain Pen & Ink Set - Ringbearer"
+    },
+    {
+     "store_id": "jennibick",
+     "url": "https://www.jennibick.com/products/nazgul-bijou-fountain-pen-and-ink-set",
+     "source_title": "Nazgûl Bijou Fountain Pen and Ink Set",
+     "color": "Nazgûl Bijou Fountain Pen and Ink Set"
+    },
+    {
+     "store_id": "jennibick",
+     "url": "https://www.jennibick.com/products/galadriel-bijou-fountain-pen-and-ink-set",
+     "source_title": "Galadriel Bijou Fountain Pen and Ink Set",
+     "color": "Galadriel Bijou Fountain Pen and Ink Set"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-lord-of-the-rings-bijou-fountain-pen-ink-set-galadriel-bijou",
+     "source_title": "Ferris Wheel Press x Lord of The Rings Bijou Fountain Pen & Ink Set - Galadriel Bijou (Limited Edition)",
+     "color": "Ferris Wheel Press x Lord of The Rings Bijou Fountain Pen & Ink Set - Galadriel Bijou (Limited Edition)"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-lord-of-the-rings-bijou-fountain-pen-ink-set-nazgul-bijou",
+     "source_title": "Ferris Wheel Press x Lord of The Rings Bijou Fountain Pen & Ink Set -Nazgûl Bijou",
+     "color": "Ferris Wheel Press x Lord of The Rings Bijou Fountain Pen & Ink Set -Nazgûl Bijou"
+    }
+   ],
+   "display": "colors"
+  },
+  {
+   "id": "fwp-twilight-symphony-20ml",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press Twilight Symphony (2026 limited edition, 20ml)",
+   "kind": "Bottled ink, 20ml",
+   "added": "2026-12-20",
+   "note": "Ferris Wheel Press's 2026 limited-edition everlasting ink.",
+   "listings": [
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-twilight-symphony-20ml-bottled-ink-2026-limited-edition",
+     "source_title": "Ferris Wheel Press Twilight Symphony - 20ml Bottled Ink (2026 Limited Edition)"
+    },
+    {
+     "store_id": "colorswatch",
+     "url": "https://mycolorswatch.com/products/tinta-ferritales-de-20ml-twilight-symphony",
+     "source_title": "Tinta Ferritales de 20mL - The Twilight Symphony"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-2026-limited-edition-fountain-pen-ink-twilight-symphony",
+     "source_title": "Ferris Wheel Press 2026 Limited Edition Fountain Pen Ink Twilight Symphony"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-twilight-symphony-20ml-bottled-ink-limited-edition",
+     "source_title": "Ferris Wheel Press The Twilight Symphony - 20ml Bottled Ink (Limited Edition)"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-ink-bottle-twilight-symphony-20ml-limited-edition",
+     "source_title": "Ferris Wheel Press Ink Bottle - Twilight Symphony - 20ml (Limited Edition)"
+    },
+    {
+     "store_id": "zakkajoy",
+     "url": "https://zakkajoy.com/products/the-twilight-symphony-everlasting-fountain-pen-ink",
+     "source_title": "The Twilight Symphony Everlasting Fountain Pen Ink"
+    }
+   ]
+  },
+  {
+   "id": "fwp-eightfold-fortune-20ml",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press Eightfold Fortune (2026 Lunar New Year, 20ml)",
+   "kind": "Bottled ink, 20ml",
+   "added": "2026-12-20",
+   "note": "Ferris Wheel Press's 2026 Lunar New Year special edition.",
+   "listings": [
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-2026-lunar-new-year-eightfold-fortune-20ml-bottled-ink-special-edition",
+     "source_title": "Ferris Wheel Press 2026 Lunar New Year - Eightfold Fortune - 20ml Bottled Ink (Special Edition)"
+    },
+    {
+     "store_id": "buchan",
+     "url": "https://www.buchanst.com/products/ferris-wheel-press-2026-lunar-new-years-special-edition-20ml-eightfold-fortune",
+     "source_title": "Ferris Wheel Press - 2026 Lunar New Years Special Edition -  20ml - Eightfold Fortune"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-curious-collaborations-special-edition-lunar-new-year-eightfold-fortune-ink",
+     "source_title": "Ferris Wheel Press Curious Collaborations Special Edition Lunar New Year Eightfold Fortune Ink"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-eightfold-fortune-20ml-bottled-ink-lunar-new-year-edition",
+     "source_title": "Ferris Wheel Press Eightfold Fortune - 20ml Bottled Ink (Lunar New Year Edition)"
+    }
+   ]
+  },
+  {
+   "id": "fwp-serpentine-blooms",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press Serpentine Blooms (Year of the Snake special edition)",
+   "kind": "Bottled ink",
+   "added": "2026-12-20",
+   "note": "Fête Chinoise Year of the Snake special edition from Ferris Wheel Press.",
+   "listings": [
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-year-of-the-snake-serpentine-blooms-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Year of the Snake - Serpentine Blooms - 38ml Bottled Ink"
+    },
+    {
+     "store_id": "papermouse",
+     "url": "https://www.thepapermouse.com/products/serpentine-blooms-fountain-pen-ink-fete-chinoise-year-of-the-snake-limited-edition?variant=46482654986469",
+     "source_title": "Serpentine Blooms | Fountain Pen Ink | Fete Chinoise | Year of the Snake Limited Edition",
+     "variant_id": 46482654986469,
+     "variant_title": "38 ml Bottle"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-lny-x-fete-chinoise-ink-bottle-serpentine-blooms-38ml",
+     "source_title": "Ferris Wheel Press LNY x  Fête Chinoise Ink Bottle - Serpentine Blooms - 38ml"
+    },
+    {
+     "store_id": "zakkajoy",
+     "url": "https://zakkajoy.com/products/serpentine-blooms-fountain-pen-ink",
+     "source_title": "Serpentine Blooms Fountain Pen Ink"
+    }
+   ]
+  },
+  {
+   "id": "fwp-lotr-ferritales-28ml",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press x The Lord of the Rings FerriTales inks (28ml)",
+   "kind": "Single bottles, 28ml",
+   "added": "2026-12-20",
+   "note": "Lord of the Rings collaboration FerriTales inks in 28ml bottles.",
+   "listings": [
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-lord-of-the-rings-shadows-of-mordor-bottled-ink-special-edition?variant=52657356505452",
+     "source_title": "Ferris Wheel Press x Lord of The Rings - Shadows of Mordor Bottled Ink (Special Edition)",
+     "color": "Shadows of Mordor",
+     "variant_id": 52657356505452,
+     "variant_title": "28ml"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-lord-of-the-rings-dawning-silver-bottled-ink-special-edition?variant=52657321836908",
+     "source_title": "Ferris Wheel Press x Lord of The Rings - Dawning Silver Bottled Ink (Special Edition)",
+     "color": "Dawning Silver",
+     "variant_id": 52657321836908,
+     "variant_title": "28ml"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-lord-of-the-rings-verdant-voyage-bottled-ink-special-edition?variant=52657287692652",
+     "source_title": "Ferris Wheel Press x Lord of The Rings - Verdant Voyage Bottled Ink (Special Edition)",
+     "color": "Verdant Voyage",
+     "variant_id": 52657287692652,
+     "variant_title": "28ml"
+    },
+    {
+     "store_id": "buchan",
+     "url": "https://www.buchanst.com/products/ferris-wheel-press-x-warner-brothers-the-lord-of-the-rings-fountain-pen-ink-verdant-voyage-28-ml",
+     "source_title": "Ferris Wheel Press X Warner Brothers - The Lord of the Rings - Fountain Pen Ink - Verdant Voyage 28 mL",
+     "color": "Verdant Voyage"
+    },
+    {
+     "store_id": "buchan",
+     "url": "https://www.buchanst.com/products/ferris-wheel-press-x-warner-brothers-the-lord-of-the-rings-fountain-pen-ink-dawning-silver-28-ml",
+     "source_title": "Ferris Wheel Press X Warner Brothers - The Lord of the Rings - Fountain Pen Ink - Dawning Silver 28 mL",
+     "color": "Dawning Silver"
+    },
+    {
+     "store_id": "buchan",
+     "url": "https://www.buchanst.com/products/ferris-wheel-press-x-warner-brothers-the-lord-of-the-rings-fountain-pen-ink-shadows-of-mordor-28-ml",
+     "source_title": "Ferris Wheel Press X Warner Brothers - The Lord of the Rings - Fountain Pen Ink - Shadows of Mordor 28 mL",
+     "color": "Shadows of Mordor"
+    },
+    {
+     "store_id": "colorswatch",
+     "url": "https://mycolorswatch.com/products/tinta-28ml-dawning-silver-lord-of-the-rings",
+     "source_title": "Tinta 28mL - Dawning Silver (Lord of the Rings)",
+     "color": "Dawning Silver"
+    },
+    {
+     "store_id": "colorswatch",
+     "url": "https://mycolorswatch.com/products/tinta-28ml-verdant-voyage-lord-of-the-rings",
+     "source_title": "Tinta 28mL - Verdant Voyage (Lord of the Rings)",
+     "color": "Verdant Voyage"
+    },
+    {
+     "store_id": "colorswatch",
+     "url": "https://mycolorswatch.com/products/tinta-28ml-shadows-of-mordor-lord-of-the-rings",
+     "source_title": "Tinta 28mL - Shadows of Mordor (Lord of the Rings)",
+     "color": "Shadows of Mordor"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-lord-of-the-rings-fountain-pen-ink-28ml-shadows-of-mordor",
+     "source_title": "Ferris Wheel Press Lord of the Rings Fountain Pen Ink 28ml Shadows of Mordor",
+     "color": "Shadows of Mordor"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-lord-of-the-rings-fountain-pen-ink-28ml-dawning-silver",
+     "source_title": "Ferris Wheel Press Lord of the Rings Fountain Pen Ink 28ml Dawning Silver",
+     "color": "Dawning Silver"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-lord-of-the-rings-fountain-pen-ink-28ml-verdant-voyage",
+     "source_title": "Ferris Wheel Press Lord of the Rings Fountain Pen Ink 28ml Verdant Voyage",
+     "color": "Verdant Voyage"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-shadow-of-mordor-28ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Lord of the Rings Shadows of Mordor - 28ml Bottled Ink",
+     "color": "Shadows of Mordor"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-dawning-silver-28ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Lord of the Rings Dawning Silver - 28ml Bottled Ink",
+     "color": "Dawning Silver"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-verdant-voyage-28ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Lord of the Rings Verdant Voyage - 28ml Bottled Ink",
+     "color": "Verdant Voyage"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-ink-bottle-shadow-of-mordor-28-ml",
+     "source_title": "Ferris Wheel Press x Lord of the Rings Ink Bottle - Shadow of Mordor - 28 ml",
+     "color": "Shadows of Mordor"
+    },
+    {
+     "store_id": "wonder",
+     "url": "https://wonderpens.ca/products/ferris-wheel-press-fountain-pen-ink-the-lord-of-the-rings-verdant-voyage-28ml",
+     "source_title": "Ferris Wheel Press Fountain Pen Ink (28mL) - The Lord of the Rings - Verdant Voyage",
+     "color": "Verdant Voyage"
+    },
+    {
+     "store_id": "wonder",
+     "url": "https://wonderpens.ca/products/ferris-wheel-press-fountain-pen-ink-the-lord-of-the-rings-dawning-silver-28ml",
+     "source_title": "Ferris Wheel Press Fountain Pen Ink (28mL) - The Lord of the Rings - Dawning Silver",
+     "color": "Dawning Silver"
+    },
+    {
+     "store_id": "wonder",
+     "url": "https://wonderpens.ca/products/ferris-wheel-press-fountain-pen-ink-the-lord-of-the-rings-shadows-of-mordor-28ml",
+     "source_title": "Ferris Wheel Press Fountain Pen Ink (28mL) - The Lord of the Rings - Shadows of Mordor",
+     "color": "Shadows of Mordor"
+    }
+   ],
+   "display": "colors"
+  },
+  {
+   "id": "fwp-superman-28ml",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press x Superman inks (28ml)",
+   "kind": "Single bottles, 28ml",
+   "added": "2026-12-20",
+   "note": "Superman collaboration inks in 28ml bottles.",
+   "listings": [
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-superman-scarlet-metropolis-bottled-ink-special-edition?variant=52218839761260",
+     "source_title": "Ferris Wheel Press Superman - Scarlet Metropolis Bottled Ink (Special Edition)(Doorbuster)",
+     "color": "Scarlet Metropolis",
+     "variant_id": 52218839761260,
+     "variant_title": "28ml"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-superman-frozen-fortress-bottled-ink-special-edition?variant=52218839597420",
+     "source_title": "Ferris Wheel Press Superman - Frozen Fortress Bottled Ink (Special Edition)(Doorbuster)",
+     "color": "Frozen Fortress",
+     "variant_id": 52218839597420,
+     "variant_title": "28ml"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-superman-heroic-blue-bottled-ink-special-edition?variant=52218827800940",
+     "source_title": "Ferris Wheel Press Superman - Heroic Blue Bottled Ink (Special Edition)(Doorbuster)",
+     "color": "Heroic Blue",
+     "variant_id": 52218827800940,
+     "variant_title": "28ml"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-superman-fountain-pen-ink-28ml-scarlet-metropolis",
+     "source_title": "Ferris Wheel Press Superman Fountain Pen Ink 28ml Scarlet Metropolis",
+     "color": "Scarlet Metropolis"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-superman-fountain-pen-ink-28ml-frozen-fortress",
+     "source_title": "Ferris Wheel Press Superman Fountain Pen Ink 28ml Frozen Fortress",
+     "color": "Frozen Fortress"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-ink-bottle-scarlet-metropolis-28ml",
+     "source_title": "Ferris Wheel Press x Superman Ink Bottle - Scarlet Metropolis - 28ml",
+     "color": "Scarlet Metropolis"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-ink-bottle-heroic-blue-28-ml",
+     "source_title": "Ferris Wheel Press x Superman Ink Bottle - Heroic Blue - 28 ml",
+     "color": "Heroic Blue"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-ink-bottle-frozen-fortress-28-ml",
+     "source_title": "On Sale: Ferris Wheel Press x Superman Ink Bottle - Frozen Fortress (28 ml)",
+     "color": "Frozen Fortress"
+    },
+    {
+     "store_id": "wonder",
+     "url": "https://wonderpens.ca/products/ferris-wheel-press-fountain-pen-ink-superman-scarlet-metropolis-28ml",
+     "source_title": "Ferris Wheel Press Fountain Pen Ink - Superman - Scarlet Metropolis - 28mL",
+     "color": "Scarlet Metropolis"
+    },
+    {
+     "store_id": "wonder",
+     "url": "https://wonderpens.ca/products/ferris-wheel-press-fountain-pen-ink-superman-frozen-fortress-28ml",
+     "source_title": "Ferris Wheel Press Fountain Pen Ink - Superman - Frozen Fortress - 28mL",
+     "color": "Frozen Fortress"
+    },
+    {
+     "store_id": "wonder",
+     "url": "https://wonderpens.ca/products/ferris-wheel-press-fountain-pen-ink-superman-heroic-blue-28ml",
+     "source_title": "Ferris Wheel Press Fountain Pen Ink - Superman - Heroic Blue - 28mL",
+     "color": "Heroic Blue"
+    }
+   ],
+   "display": "colors"
+  },
+  {
+   "id": "fwp-blue-revelry",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press Blue Revelry (2025 limited edition, 38ml)",
+   "kind": "Bottled ink, 38ml",
+   "added": "2026-12-20",
+   "note": "Ferris Wheel Press's 2025 limited-edition ink for its 15th anniversary.",
+   "listings": [
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-blue-revelry-38ml-bottled-ink-special-edition",
+     "source_title": "Ferris Wheel Press - Blue Revelry - 38ml Bottled Ink (Special Edition)"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-blue-revelry-38ml-bottled-ink-limited-edition",
+     "source_title": "Ferris Wheel Press Blue Revelry - 38ml Bottled Ink (Limited Edition)"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-ink-bottle-blue-revelry-38ml",
+     "source_title": "Ferris Wheel Press Ink Bottle - Blue Revelry  - 38ml"
+    }
+   ]
+  },
+  {
+   "id": "fwp-eightfold-fortune-85ml",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press Eightfold Fortune (2026 Lunar New Year, 85ml)",
+   "kind": "Bottled ink, 85ml",
+   "added": "2026-12-20",
+   "note": "The 85ml bottle of Ferris Wheel Press's 2026 Lunar New Year special edition.",
+   "listings": [
+    {
+     "store_id": "buchan",
+     "url": "https://www.buchanst.com/products/ferris-wheel-press-2026-lunar-new-years-special-edition-85ml-eightfold-fortune",
+     "source_title": "Ferris Wheel Press - 2026 Lunar New Years Special Edition -  85ml - Eightfold Fortune"
+    }
+   ]
+  },
+  {
+   "id": "fwp-harry-potter-38ml",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press x Harry Potter inks (38ml)",
+   "kind": "Single bottles, 38ml",
+   "added": "2026-12-20",
+   "note": "Warner Bros. Harry Potter collaboration inks, one 38ml bottle at a time.",
+   "listings": [
+    {
+     "store_id": "buchan",
+     "url": "https://www.buchanst.com/products/ferris-wheel-press-harry-potter-fountain-pen-ink-38-ml-gryffindor-limited-edition",
+     "source_title": "Ferris Wheel Press - Harry Potter Fountain Pen Ink 38 mL - Gryffindor (Limited Edition)",
+     "color": "Gryffindor"
+    },
+    {
+     "store_id": "colorswatch",
+     "url": "https://mycolorswatch.com/products/tinta-38ml-the-sorceres-stone-harry-potter",
+     "source_title": "Tinta 38mL - The Sorcerer's Stone (Harry Potter)",
+     "color": "The Sorcerer's Stone"
+    },
+    {
+     "store_id": "colorswatch",
+     "url": "https://mycolorswatch.com/products/tinta-38ml-gryffindor-house-harry-potter",
+     "source_title": "Tinta 38mL - Gryffindor House (Harry Potter)",
+     "color": "Gryffindor"
+    },
+    {
+     "store_id": "colorswatch",
+     "url": "https://mycolorswatch.com/products/tinta-38ml-slytherin-house-harry-potter",
+     "source_title": "Tinta 38mL - Slytherin House (Harry Potter)",
+     "color": "Slytherin"
+    },
+    {
+     "store_id": "colorswatch",
+     "url": "https://mycolorswatch.com/products/tinta-38ml-ravenclaw-house-harry-potter",
+     "source_title": "Tinta 38mL - Ravenclaw House (Harry Potter)",
+     "color": "Ravenclaw"
+    },
+    {
+     "store_id": "colorswatch",
+     "url": "https://mycolorswatch.com/products/tinta-38ml-hufflepuff-house-harry-potter",
+     "source_title": "Tinta 38mL - Hufflepuff House (Harry Potter)",
+     "color": "Hufflepuff"
+    },
+    {
+     "store_id": "colorswatch",
+     "url": "https://mycolorswatch.com/products/tinta-38ml-the-golden-snitch-harry-potter",
+     "source_title": "Tinta 38mL - The Golden Snitch (Harry Potter)",
+     "color": "The Golden Snitch"
+    },
+    {
+     "store_id": "colorswatch",
+     "url": "https://mycolorswatch.com/products/tinta-38ml-the-mirror-of-erised-harry-potter",
+     "source_title": "Tinta 38mL - The Mirror of Erised (Harry Potter)",
+     "color": "The Mirror of Erised"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-dementor-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Harry Potter Dementor - 38ml Bottled Ink",
+     "color": "Dementor"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-severus-snape-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Harry Potter Severus Snape - 38ml Bottled Ink",
+     "color": "Severus Snape"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-albus-dumbledore-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Harry Potter Albus Dumbledore - 38ml Bottled Ink",
+     "color": "Albus Dumbledore"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Harry Potter - 38ml Bottled Ink",
+     "color": "Harry Potter"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-the-golden-snitch-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Harry Potter The Golden Snitch - 38ml Bottled Ink",
+     "color": "The Golden Snitch"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-the-sorting-hat-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Harry Potter The Sorting Hat - 38ml Bottled Ink",
+     "color": "The Sorting Hat"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-the-sorcerers-stone-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Harry Potter The Sorcerer's Stone - 38ml Bottled Ink",
+     "color": "The Sorcerer's Stone"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-the-mirror-of-erised-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Harry Potter The Mirror of Erised - 38ml Bottled Ink",
+     "color": "The Mirror of Erised"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-gryffindor-house-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Harry Potter Gryffindor House - 38ml Bottled Ink",
+     "color": "Gryffindor"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-slytherin-house-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Harry Potter Slytherin House - 38ml Bottled Ink",
+     "color": "Slytherin"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-ravenclaw-house-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Harry Potter Ravenclaw House - 38ml Bottled Ink",
+     "color": "Ravenclaw"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-hufflepuff-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Harry Potter Hufflepuff House - 38ml Bottled Ink",
+     "color": "Hufflepuff"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-wb-harry-potter-fountain-pen-ink-dementor-38ml",
+     "source_title": "Ferris Wheel Press x WB Harry Potter  Fountain Pen Ink - Dementor - 38ml",
+     "color": "Dementor"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-wb-harry-potter-fountain-pen-ink-albus-dumbledore-38ml",
+     "source_title": "Ferris Wheel Press x WB Harry Potter Fountain Pen Ink - Albus Dumbledore - 38ml",
+     "color": "Albus Dumbledore"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-wb-harry-potter-fountain-pen-ink-38ml",
+     "source_title": "Ferris Wheel Press x WB Harry Potter Fountain Pen Ink - 38ml",
+     "color": "Harry Potter"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-wb-harry-potter-fountain-pen-ink-severus-snape-38ml",
+     "source_title": "Ferris Wheel Press x WB Harry Potter  Fountain Pen Ink - Severus Snape - 38ml",
+     "color": "Severus Snape"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wb-x-ferris-wheel-press-ink-bottle-harry-potter-the-sorcerers-stone-2545-38ml",
+     "source_title": "On Sale: Ferris Wheel Press x WB Ink Bottle - Harry Potter The Sorcerer's Stone - 2545 - 38ml",
+     "color": "The Sorcerer's Stone"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wb-x-ferris-wheel-press-ink-bottle-harry-potter-the-mirror-of-erised-2544-38ml",
+     "source_title": "On Sale: Ferris Wheel Press x WB Ink Bottle - Harry Potter The Mirror of Erised - 2544 - 38ml",
+     "color": "The Mirror of Erised"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wb-x-ferris-wheel-press-ink-bottle-harry-potter-the-sorting-hat-2543-38ml",
+     "source_title": "On Sale: Ferris Wheel Press x WB Ink Bottle - Harry Potter The Sorting Hat - 2543 - 38ml",
+     "color": "The Sorting Hat"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wb-x-ferris-wheel-press-ink-bottle-harry-potter-the-golden-snitch-2542-38ml",
+     "source_title": "On Sale: Ferris Wheel Press x WB Ink Bottle - Harry Potter The Golden Snitch - 2542 - 38ml",
+     "color": "The Golden Snitch"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wb-x-ferris-wheel-press-ink-bottle-harry-potter-hufflepuff-house-2541-38ml",
+     "source_title": "On Sale: Ferris Wheel Press x WB Ink Bottle - Harry Potter Hufflepuff House - 2541 - 38ml",
+     "color": "Hufflepuff"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wb-x-ferris-wheel-press-ink-bottle-harry-potter-ravenclaw-house-2540-38ml",
+     "source_title": "On Sale: Ferris Wheel Press x WB Ink Bottle - Harry Potter Ravenclaw House - 2540 - 38ml",
+     "color": "Ravenclaw"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wb-x-ferris-wheel-press-ink-bottle-harry-potter-slytherin-house-2539-38ml",
+     "source_title": "On Sale: Ferris Wheel Press x WB Ink Bottle - Harry Potter Slytherin House - 2539 - 38ml",
+     "color": "Slytherin"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wb-x-ferris-wheel-press-ink-bottle-harry-potter-gryffindor-house-2538-38ml",
+     "source_title": "On Sale: Ferris Wheel Press x WB Ink Bottle - Harry Potter Gryffindor House 2538 - 38ml",
+     "color": "Gryffindor"
+    }
+   ],
+   "display": "colors"
+  },
+  {
+   "id": "fwp-harry-potter-sets",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press x Harry Potter pen and ink sets",
+   "kind": "Pen and ink set",
+   "added": "2026-12-20",
+   "note": "Warner Bros. Harry Potter collaboration pen and ink sets.",
+   "listings": [
+    {
+     "store_id": "buchan",
+     "url": "https://www.buchanst.com/products/ferris-wheel-press-harry-potter-dabbler-pen-ink-set-hufflepuff-limited-edition",
+     "source_title": "Ferris Wheel Press - Harry Potter Dabbler Pen & Ink Set - Hufflepuff (Limited Edition)",
+     "color": "Ferris Wheel Press - Harry Potter Dabbler Pen & Ink Set - Hufflepuff (Limited Edition)"
+    },
+    {
+     "store_id": "buchan",
+     "url": "https://www.buchanst.com/products/ferris-wheel-press-harry-potter-dabbler-pen-ink-set-ravenclaw-limited-edition",
+     "source_title": "Ferris Wheel Press - Harry Potter Dabbler Pen & Ink Set - Ravenclaw (Limited Edition)",
+     "color": "Ferris Wheel Press - Harry Potter Dabbler Pen & Ink Set - Ravenclaw (Limited Edition)"
+    },
+    {
+     "store_id": "buchan",
+     "url": "https://www.buchanst.com/products/ferris-wheel-press-harry-potter-carousel-fountain-pen-ink-set-ravenclaw-limited-edition",
+     "source_title": "Ferris Wheel Press - Harry Potter Carousel Fountain Pen & Ink Set - Ravenclaw (Limited Edition)",
+     "color": "Ferris Wheel Press - Harry Potter Carousel Fountain Pen & Ink Set - Ravenclaw (Limited Edition)"
+    },
+    {
+     "store_id": "buchan",
+     "url": "https://www.buchanst.com/products/ferris-wheel-press-harry-potter-carousel-fountain-pen-ink-set-hufflepuff-limited-edition",
+     "source_title": "Ferris Wheel Press - Harry Potter Carousel Fountain Pen & Ink Set - Hufflepuff (Limited Edition)",
+     "color": "Ferris Wheel Press - Harry Potter Carousel Fountain Pen & Ink Set - Hufflepuff (Limited Edition)"
+    },
+    {
+     "store_id": "buchan",
+     "url": "https://www.buchanst.com/products/ferris-wheel-press-harry-potter-carousel-fountain-pen-ink-set-slytherin-limited-edition",
+     "source_title": "Ferris Wheel Press - Harry Potter Carousel Fountain Pen & Ink Set - Slytherin (Limited Edition)",
+     "color": "Ferris Wheel Press - Harry Potter Carousel Fountain Pen & Ink Set - Slytherin (Limited Edition)"
+    },
+    {
+     "store_id": "colorswatch",
+     "url": "https://mycolorswatch.com/products/carousel-pen-and-ink-set-hufflepuff-harry-potter",
+     "source_title": "Carousel Pen and Ink Set - Hufflepuff (Harry Potter)",
+     "color": "Carousel Pen and Ink Set - Hufflepuff (Harry Potter)"
+    },
+    {
+     "store_id": "colorswatch",
+     "url": "https://mycolorswatch.com/products/carousel-pen-and-ink-set-slytherin-harry-potter-copy",
+     "source_title": "Carousel Pen and Ink Set - Slytherin (Harry Potter)",
+     "color": "Carousel Pen and Ink Set - Slytherin (Harry Potter)"
+    },
+    {
+     "store_id": "colorswatch",
+     "url": "https://mycolorswatch.com/products/carousel-pen-and-ink-set-gryffindor-harry-potter",
+     "source_title": "Carousel Pen and Ink Set - Gryffindor (Harry Potter)",
+     "color": "Carousel Pen and Ink Set - Gryffindor (Harry Potter)"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-masque-fountain-pen-38ml-ink-set-dementor-limited-edition",
+     "source_title": "Ferris Wheel Press Harry Potter Limited Masque Fountain Pen & 38ml Ink Set - Dementor (Limited Edition)",
+     "color": "Ferris Wheel Press Harry Potter Limited Masque Fountain Pen & 38ml Ink Set - Dementor (Limited Edition)"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-masque-fountain-pen-38ml-ink-set-severus-snape-limited-edition",
+     "source_title": "Ferris Wheel Press Harry Potter Masque Fountain Pen & 38ml Ink Set - Severus Snape (Limited Edition)",
+     "color": "Ferris Wheel Press Harry Potter Masque Fountain Pen & 38ml Ink Set - Severus Snape (Limited Edition)"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-masque-fountain-pen-38ml-ink-set-albus-dumbledore-limited-edition",
+     "source_title": "Ferris Wheel Press Harry Potter Masque Fountain Pen & 38ml Ink Set - Albus Dumbledore (Limited Edition)",
+     "color": "Ferris Wheel Press Harry Potter Masque Fountain Pen & 38ml Ink Set - Albus Dumbledore (Limited Edition)"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-masque-fountain-pen-38ml-ink-set-harry-potter-limited-edition",
+     "source_title": "Ferris Wheel Press Harry Potter Masque Fountain Pen & 38ml Ink Set - Harry Potter (Limited Edition)",
+     "color": "Ferris Wheel Press Harry Potter Masque Fountain Pen & 38ml Ink Set - Harry Potter (Limited Edition)"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-masque-resin-fountain-pen-10ml-ink-set-dementor",
+     "source_title": "Ferris Wheel Press Harry Potter Masque Resin Fountain Pen & 10ml Ink Set - Dementor",
+     "color": "Ferris Wheel Press Harry Potter Masque Resin Fountain Pen & 10ml Ink Set - Dementor"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-masque-resin-fountain-pen-10ml-ink-set-severus-snape",
+     "source_title": "Ferris Wheel Press Harry Potter Masque Resin Fountain Pen & 10ml Ink Set - Severus Snape",
+     "color": "Ferris Wheel Press Harry Potter Masque Resin Fountain Pen & 10ml Ink Set - Severus Snape"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-masque-resin-fountain-pen-10ml-ink-set-albus-dumbledore",
+     "source_title": "Ferris Wheel Press Harry Potter Masque Resin Fountain Pen & 10ml Ink Set - Albus Dumbledore",
+     "color": "Ferris Wheel Press Harry Potter Masque Resin Fountain Pen & 10ml Ink Set - Albus Dumbledore"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-masque-resin-fountain-pen-10ml-ink-set-harry-potter",
+     "source_title": "Ferris Wheel Press Harry Potter Masque Resin Fountain Pen & 10ml Ink Set - Harry Potter",
+     "color": "Ferris Wheel Press Harry Potter Masque Resin Fountain Pen & 10ml Ink Set - Harry Potter"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-carousel-fountain-pen-ink-set-gryffindor-special-edition",
+     "source_title": "Ferris Wheel Press Harry Potter Carousel Fountain Pen & Ink Set - Gryffindor (Special Edition)",
+     "color": "Ferris Wheel Press Harry Potter Carousel Fountain Pen & Ink Set - Gryffindor (Special Edition)"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-carousel-fountain-pen-ink-set-ravenclaw-special-edition",
+     "source_title": "Ferris Wheel Press Harry Potter Carousel Fountain Pen & Ink Set - Ravenclaw (Special Edition)",
+     "color": "Ferris Wheel Press Harry Potter Carousel Fountain Pen & Ink Set - Ravenclaw (Special Edition)"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-carousel-fountain-pen-ink-set-slytherin-special-edition",
+     "source_title": "Ferris Wheel Press Harry Potter Carousel Fountain Pen & Ink Set - Slytherin (Special Edition)",
+     "color": "Ferris Wheel Press Harry Potter Carousel Fountain Pen & Ink Set - Slytherin (Special Edition)"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-harry-potter-carousel-fountain-pen-ink-set-hufflepuff",
+     "source_title": "Ferris Wheel Press Harry Potter Carousel Fountain Pen & Ink Set - Hufflepuff (Special Edition)",
+     "color": "Ferris Wheel Press Harry Potter Carousel Fountain Pen & Ink Set - Hufflepuff (Special Edition)"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-wb-harry-potter-masque-resin-fountain-pen-and-10ml-ink-set-harry-potter",
+     "source_title": "Ferris Wheel Press x WB Harry Potter Masque Resin Fountain Pen and 10ml Ink Set - Harry Potter",
+     "color": "Ferris Wheel Press x WB Harry Potter Masque Resin Fountain Pen and 10ml Ink Set - Harry Potter"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-wb-harry-potter-masque-resin-fountain-pen-and-10ml-ink-set-albus-dumbledore",
+     "source_title": "Ferris Wheel Press x WB Harry Potter Masque Resin Fountain Pen and 10ml Ink Set - Albus Dumbledore",
+     "color": "Ferris Wheel Press x WB Harry Potter Masque Resin Fountain Pen and 10ml Ink Set - Albus Dumbledore"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-wb-harry-potter-limited-masque-fountain-pen-and-38ml-ink-set-dementor",
+     "source_title": "Ferris Wheel Press x WB Harry Potter Limited Masque Fountain Pen and 38ml Ink Set - Dementor",
+     "color": "Ferris Wheel Press x WB Harry Potter Limited Masque Fountain Pen and 38ml Ink Set - Dementor"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-wb-harry-potter-limited-masque-fountain-pen-and-38ml-ink-set-severus-snape",
+     "source_title": "Ferris Wheel Press x WB Harry Potter Limited Masque Fountain Pen and 38ml Ink Set - Severus Snape",
+     "color": "Ferris Wheel Press x WB Harry Potter Limited Masque Fountain Pen and 38ml Ink Set - Severus Snape"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-wb-harry-potter-limited-masque-fountain-pen-and-38ml-ink-set-harry-potter",
+     "source_title": "Ferris Wheel Press x WB Harry Potter Limited Masque Fountain Pen and 38ml Ink Set - Harry Potter",
+     "color": "Ferris Wheel Press x WB Harry Potter Limited Masque Fountain Pen and 38ml Ink Set - Harry Potter"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-wb-harry-potter-limited-masque-fountain-pen-and-38ml-ink-set-albus-dumbledore",
+     "source_title": "Ferris Wheel Press x WB Harry Potter Limited Masque Fountain Pen and 38ml Ink Set - Albus Dumbledore",
+     "color": "Ferris Wheel Press x WB Harry Potter Limited Masque Fountain Pen and 38ml Ink Set - Albus Dumbledore"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-wb-harry-potter-masque-resin-fountain-pen-and-10ml-ink-set-dementor",
+     "source_title": "Ferris Wheel Press x WB Harry Potter Masque Resin Fountain Pen and 10ml Ink Set - Dementor",
+     "color": "Ferris Wheel Press x WB Harry Potter Masque Resin Fountain Pen and 10ml Ink Set - Dementor"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-harry-potter-severus-snape-masque-resin-fountain-pen-ink-set",
+     "source_title": "Ferris Wheel Press x WB Harry Potter Masque Resin Fountain Pen and 10ml Ink Set - Severus Snape",
+     "color": "Ferris Wheel Press x WB Harry Potter Masque Resin Fountain Pen and 10ml Ink Set - Severus Snape"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wb-x-ferris-wheel-press-carousel-writing-set-harry-potter-houses-of-hogwarts-slytherin-2539",
+     "source_title": "Ferris Wheel Press x WB Carousel Writing Set - Harry Potter Houses of Hogwarts: Slytherin - 2539",
+     "color": "Ferris Wheel Press x WB Carousel Writing Set - Harry Potter Houses of Hogwarts: Slytherin - 2539"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wb-x-ferris-wheel-press-carousel-writing-set-harry-potter-houses-of-hogwarts-ravenclaw-2540",
+     "source_title": "Ferris Wheel Press x WB Carousel Writing Set - Harry Potter Houses of Hogwarts: Ravenclaw - 2540",
+     "color": "Ferris Wheel Press x WB Carousel Writing Set - Harry Potter Houses of Hogwarts: Ravenclaw - 2540"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wb-x-ferris-wheel-press-carousel-writing-set-harry-potter-houses-of-hogwarts-hufflepuff-2541",
+     "source_title": "Ferris Wheel Press x WB Carousel Writing Set - Harry Potter Houses of Hogwarts: Hufflepuff - 2541",
+     "color": "Ferris Wheel Press x WB Carousel Writing Set - Harry Potter Houses of Hogwarts: Hufflepuff - 2541"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wb-x-ferris-wheel-press-carousel-writing-set-harry-potter-houses-of-hogwarts-gryffindor-1",
+     "source_title": "Ferris Wheel Press x WB Carousel Writing Set - Harry Potter Houses of Hogwarts: Gryffindor - 2538",
+     "color": "Ferris Wheel Press x WB Carousel Writing Set - Harry Potter Houses of Hogwarts: Gryffindor - 2538"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wb-x-ferris-wheel-press-dabbler-fountain-pen-and-ink-set-harry-potter-houses-of-hogwarts-hufflepuff",
+     "source_title": "On Sale: Ferris Wheel Press x WB Dabbler Pen and Ink Set - Harry Potter Houses of Hogwarts: Hufflepuff",
+     "color": "On Sale: Ferris Wheel Press x WB Dabbler Pen and Ink Set - Harry Potter Houses of Hogwarts: Hufflepuff"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wb-x-ferris-wheel-press-dabbler-fountain-pen-and-ink-set-harry-potter-houses-of-hogwarts-ravenclaw",
+     "source_title": "On Sale: Ferris Wheel Press x WB Dabbler Pen and Ink Set - Harry Potter Houses of Hogwarts: Ravenclaw - 2540",
+     "color": "On Sale: Ferris Wheel Press x WB Dabbler Pen and Ink Set - Harry Potter Houses of Hogwarts: Ravenclaw - 2540"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wb-x-ferris-wheel-press-dabbler-fountain-pen-and-ink-set-harry-potter-houses-of-hogwarts-slytherin-2539",
+     "source_title": "On Sale: Ferris Wheel Press x WB Dabbler Pen and Ink Set - Harry Potter Houses of Hogwarts: Slytherin - 2539",
+     "color": "On Sale: Ferris Wheel Press x WB Dabbler Pen and Ink Set - Harry Potter Houses of Hogwarts: Slytherin - 2539"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/wb-x-ferris-wheel-press-dabbler-fountain-pen-and-ink-set-harry-potter-houses-of-hogwarts-gryffindor-2538",
+     "source_title": "On Sale: Ferris Wheel Press x WB Dabbler Pen and Ink Set - Harry Potter Houses of Hogwarts: Gryffindor - 2538",
+     "color": "On Sale: Ferris Wheel Press x WB Dabbler Pen and Ink Set - Harry Potter Houses of Hogwarts: Gryffindor - 2538"
+    }
+   ],
+   "display": "colors"
+  },
+  {
+   "id": "fwp-lotr-ferritales-10ml",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press x The Lord of the Rings FerriTales inks (10ml)",
+   "kind": "Single bottles, 10ml",
+   "added": "2026-12-20",
+   "note": "Lord of the Rings collaboration FerriTales inks in 10ml bottles.",
+   "listings": [
+    {
+     "store_id": "buchan",
+     "url": "https://www.buchanst.com/products/ferris-wheel-press-x-warner-brothers-the-lord-of-the-rings-fountain-pen-ink-verdant-voyage-10-ml",
+     "source_title": "Ferris Wheel Press X Warner Brothers - The Lord of the Rings - Fountain Pen Ink - Verdant Voyage 10 mL",
+     "color": "Verdant Voyage"
+    },
+    {
+     "store_id": "buchan",
+     "url": "https://www.buchanst.com/products/ferris-wheel-press-x-warner-brothers-the-lord-of-the-rings-fountain-pen-ink-dawning-silver-10-ml",
+     "source_title": "Ferris Wheel Press X Warner Brothers - The Lord of the Rings - Fountain Pen Ink - Dawning Silver 10 mL",
+     "color": "Dawning Silver"
+    },
+    {
+     "store_id": "buchan",
+     "url": "https://www.buchanst.com/products/ferris-wheel-press-x-warner-brothers-the-lord-of-the-rings-fountain-pen-ink-shadows-of-mordor-10-ml",
+     "source_title": "Ferris Wheel Press X Warner Brothers - The Lord of the Rings - Fountain Pen Ink - Shadows of Mordor 10 mL",
+     "color": "Shadows of Mordor"
+    },
+    {
+     "store_id": "colorswatch",
+     "url": "https://mycolorswatch.com/products/tinta-10ml-shadows-of-mordor-lord-of-the-rings",
+     "source_title": "Tinta 10mL - Shadows of Mordor (Lord of the Rings)",
+     "color": "Shadows of Mordor"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-lord-of-the-rings-fountain-pen-ink-10ml-shadows-of-mordor",
+     "source_title": "Ferris Wheel Press Lord of the Rings Fountain Pen Ink 10ml Shadows of Mordor",
+     "color": "Shadows of Mordor"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-lord-of-the-rings-fountain-pen-ink-10ml-dawning-silver",
+     "source_title": "Ferris Wheel Press Lord of the Rings Fountain Pen Ink 10ml Dawning Silver",
+     "color": "Dawning Silver"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-lord-of-the-rings-fountain-pen-ink-10ml-verdant-voyage",
+     "source_title": "Ferris Wheel Press Lord of the Rings Fountain Pen Ink 10ml Verdant Voyage",
+     "color": "Verdant Voyage"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-verdant-voyage-10ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Lord of the Rings Verdant Voyage - 10ml Bottled Ink",
+     "color": "Verdant Voyage"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-dawning-silver-10ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Lord of the Rings Dawning Silver - 10ml Bottled Ink",
+     "color": "Dawning Silver"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-shadow-of-mordor-10ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Lord of the Rings Shadows of Mordor - 10ml Bottled Ink",
+     "color": "Shadows of Mordor"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-ink-bottle-shadow-of-mordor-10ml",
+     "source_title": "Ferris Wheel Press x Lord of the Rings Ink Bottle - Shadow of Mordor - 10ml",
+     "color": "Shadows of Mordor"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-ink-bottle-dawning-silver-10ml",
+     "source_title": "Ferris Wheel Press x Lord of the Rings Ink Bottle - Dawning Silver - 10ml",
+     "color": "Dawning Silver"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-ink-bottle-verdant-voyage-10ml",
+     "source_title": "Ferris Wheel Press x Lord of the Rings Ink Bottle - Verdant Voyage - 10ml",
+     "color": "Verdant Voyage"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-lord-of-the-rings-shadows-of-mordor-bottled-ink-special-edition?variant=52657356538220",
+     "source_title": "Ferris Wheel Press x Lord of The Rings - Shadows of Mordor Bottled Ink (Special Edition)",
+     "color": "Shadows of Mordor",
+     "variant_id": 52657356538220,
+     "variant_title": "10ml"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-lord-of-the-rings-dawning-silver-bottled-ink-special-edition?variant=52657321869676",
+     "source_title": "Ferris Wheel Press x Lord of The Rings - Dawning Silver Bottled Ink (Special Edition)",
+     "color": "Dawning Silver",
+     "variant_id": 52657321869676,
+     "variant_title": "10ml"
+    },
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-lord-of-the-rings-verdant-voyage-bottled-ink-special-edition?variant=52657287725420",
+     "source_title": "Ferris Wheel Press x Lord of The Rings - Verdant Voyage Bottled Ink (Special Edition)",
+     "color": "Verdant Voyage",
+     "variant_id": 52657287725420,
+     "variant_title": "10ml"
+    }
+   ],
+   "display": "colors"
+  },
+  {
+   "id": "fwp-superman-sets",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press x Superman pen and ink sets",
+   "kind": "Pen and ink set",
+   "added": "2026-12-20",
+   "note": "Superman collaboration pen and ink sets.",
+   "listings": [
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-superman-marquise-fountain-pen-and-29ml-ink-set-the-voice-of-metropolis",
+     "source_title": "Ferris Wheel Press Superman Marquise Fountain Pen and 29ml Ink Set The Voice of Metropolis",
+     "color": "Ferris Wheel Press Superman Marquise Fountain Pen and 29ml Ink Set The Voice of Metropolis"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-superman-marquise-fountain-pen-and-29ml-ink-set-fortress-of-solitude",
+     "source_title": "Ferris Wheel Press Superman Marquise Fountain Pen and 29ml Ink Set Fortress of Solitude",
+     "color": "Ferris Wheel Press Superman Marquise Fountain Pen and 29ml Ink Set Fortress of Solitude"
+    },
+    {
+     "store_id": "cultpens",
+     "url": "https://cultpens.com/products/ferris-wheel-press-superman-marquise-fountain-pen-and-29ml-ink-set-a-view-from-above",
+     "source_title": "Ferris Wheel Press Superman Marquise Fountain Pen and 29ml Ink Set A View From Above",
+     "color": "Ferris Wheel Press Superman Marquise Fountain Pen and 29ml Ink Set A View From Above"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-superman-edition-marquise-fountain-pen-ink-set-a-view-from-above",
+     "source_title": "Ferris Wheel Press Superman Edition Marquise Fountain Pen & Ink Set - A View From Above",
+     "color": "Ferris Wheel Press Superman Edition Marquise Fountain Pen & Ink Set - A View From Above"
+    },
+    {
+     "store_id": "papermouse",
+     "url": "https://www.thepapermouse.com/products/the-voice-of-metropolis-superman-pen-and-ink-set-limited-edition",
+     "source_title": "The Voice of Metropolis | Superman Pen and Ink Set | Limited Edition",
+     "color": "The Voice of Metropolis | Superman Pen and Ink Set | Limited Edition"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-superman-gift-set-a-view-from-above",
+     "source_title": "Ferris Wheel Press x Superman Marquise Gift Set - A View from Above ( Fountain Pen and Ink Bottle)",
+     "color": "Ferris Wheel Press x Superman Marquise Gift Set - A View from Above ( Fountain Pen and Ink Bottle)"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-superman-gift-set-fortress-of-solitude",
+     "source_title": "Ferris Wheel Press x Superman Marquise Gift Set - Fortress of Solitude ( Fountain pen and Ink bottle set)",
+     "color": "Ferris Wheel Press x Superman Marquise Gift Set - Fortress of Solitude ( Fountain pen and Ink bottle set)"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-superman-gift-set-the-voice-of-metropolis",
+     "source_title": "Ferris Wheel Press x Superman Marquise Gift Set - The Voice of Metropolis ( fountain pen and ink bottle )",
+     "color": "Ferris Wheel Press x Superman Marquise Gift Set - The Voice of Metropolis ( fountain pen and ink bottle )"
+    },
+    {
+     "store_id": "wonder",
+     "url": "https://wonderpens.ca/products/ferris-wheel-press-marquise-fountain-pen-and-ink-set-the-voice-of-metropolis",
+     "source_title": "Ferris Wheel Press - Marquise Fountain Pen and Ink Set - The Voice of Metropolis",
+     "color": "Ferris Wheel Press - Marquise Fountain Pen and Ink Set - The Voice of Metropolis"
+    },
+    {
+     "store_id": "wonder",
+     "url": "https://wonderpens.ca/products/ferris-wheel-press-marquise-fountain-pen-and-ink-set-fortress-of-solitude",
+     "source_title": "Ferris Wheel Press - Marquise Fountain Pen and Ink Set - Fortress of Solitude",
+     "color": "Ferris Wheel Press - Marquise Fountain Pen and Ink Set - Fortress of Solitude"
+    },
+    {
+     "store_id": "wonder",
+     "url": "https://wonderpens.ca/products/ferris-wheel-press-fountain-pen-and-ink-set-a-view-from-above",
+     "source_title": "Ferris Wheel Press - Marquise Fountain Pen and Ink Set - A View from Above",
+     "color": "Ferris Wheel Press - Marquise Fountain Pen and Ink Set - A View from Above"
+    }
+   ],
+   "display": "colors"
+  },
+  {
+   "id": "fwp-demon-slayer-sets",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press x Demon Slayer pen and ink sets",
+   "kind": "Pen and ink set",
+   "added": "2026-12-20",
+   "note": "Demon Slayer collaboration pen and ink sets.",
+   "listings": [
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-demon-slayer-masque-fountain-pen-38ml-ink-set-muzan-kibutsuji-limited-edition",
+     "source_title": "Ferris Wheel Press Demon Slayer Masque Fountain Pen & 38ml Ink Set - Muzan Kibutsuji (Limited Edition)",
+     "color": "Ferris Wheel Press Demon Slayer Masque Fountain Pen & 38ml Ink Set - Muzan Kibutsuji (Limited Edition)"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-demon-slayer-masque-fountain-pen-38ml-ink-set-tanjiro-kamado-limited-edition",
+     "source_title": "Ferris Wheel Press Demon Slayer Masque Fountain Pen & 38ml Ink Set - Tanjiro Kamado (Limited Edition)",
+     "color": "Ferris Wheel Press Demon Slayer Masque Fountain Pen & 38ml Ink Set - Tanjiro Kamado (Limited Edition)"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-demon-slayer-masque-fountain-pen-38ml-ink-set-nezuko-kamado-limited-edition",
+     "source_title": "Ferris Wheel Press Demon Slayer Masque Fountain Pen & 38ml Ink Set - Nezuko Kamado (Limited Edition)",
+     "color": "Ferris Wheel Press Demon Slayer Masque Fountain Pen & 38ml Ink Set - Nezuko Kamado (Limited Edition)"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-demon-slayer-masque-resin-fountain-pen-10ml-ink-set-nezuko-kamado",
+     "source_title": "Ferris Wheel Press Demon Slayer Masque Resin Fountain Pen & 10ml Ink Set - Nezuko Kamado",
+     "color": "Ferris Wheel Press Demon Slayer Masque Resin Fountain Pen & 10ml Ink Set - Nezuko Kamado"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-demon-slayer-masque-resin-fountain-pen-10ml-ink-set-tanjiro-kamado",
+     "source_title": "Ferris Wheel Press Demon Slayer Masque Resin Fountain Pen & 10ml Ink Set - Tanjiro Kamado",
+     "color": "Ferris Wheel Press Demon Slayer Masque Resin Fountain Pen & 10ml Ink Set - Tanjiro Kamado"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-demon-slayer-masque-resin-fountain-pen-10ml-ink-set-muzan-kibutsuji",
+     "source_title": "Ferris Wheel Press Demon Slayer Masque Resin Fountain Pen & 10ml Ink Set - Muzan Kibutsuji",
+     "color": "Ferris Wheel Press Demon Slayer Masque Resin Fountain Pen & 10ml Ink Set - Muzan Kibutsuji"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-demon-slayer-masque-fountain-pen-10ml-ink-set-muzan-kibutsuji",
+     "source_title": "Ferris Wheel Press x Demon Slayer Masque Fountain Pen and 10ml Ink Set - Muzan Kibutsuji (Limited Edition)",
+     "color": "Ferris Wheel Press x Demon Slayer Masque Fountain Pen and 10ml Ink Set - Muzan Kibutsuji (Limited Edition)"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-demon-slayer-masque-gift-set-tanjiro-kamado-limited-edition",
+     "source_title": "Ferris Wheel Press x Demon Slayer Masque Fountain Pen and 38ml Ink Set - Tanjiro Kamado (Limited Edition)",
+     "color": "Ferris Wheel Press x Demon Slayer Masque Fountain Pen and 38ml Ink Set - Tanjiro Kamado (Limited Edition)"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-demon-slayer-masque-gift-set-nezuko-kamado-limited-edition",
+     "source_title": "Ferris Wheel Press x Demon Slayer Masque Fountain Pen and 38ml Ink Set - Nezuko Kamado (Limited Edition)",
+     "color": "Ferris Wheel Press x Demon Slayer Masque Fountain Pen and 38ml Ink Set - Nezuko Kamado (Limited Edition)"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-demon-slayer-masque-fountain-pen-38ml-ink-set-muzan-kibutsuji-limited-edition",
+     "source_title": "Ferris Wheel Press x Demon Slayer Masque Fountain Pen and 38ml Ink Set - Muzan Kibutsuji (Limited Edition)",
+     "color": "Ferris Wheel Press x Demon Slayer Masque Fountain Pen and 38ml Ink Set - Muzan Kibutsuji (Limited Edition)"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-demon-slayer-masque-fountain-pen-and-10ml-ink-set-nezuko-kamado-limited-edition",
+     "source_title": "Ferris Wheel Press x Demon Slayer Masque Fountain Pen and 10ml Ink Set - Nezuko Kamado (Limited Edition)",
+     "color": "Ferris Wheel Press x Demon Slayer Masque Fountain Pen and 10ml Ink Set - Nezuko Kamado (Limited Edition)"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-x-demon-slayer-masque-fountain-pen-and-10ml-ink-set-tanjiro-kamado-limited-edition",
+     "source_title": "Ferris Wheel Press x Demon Slayer Masque Fountain Pen and 10ml Ink Set - Tanjiro Kamado (Limited Edition)",
+     "color": "Ferris Wheel Press x Demon Slayer Masque Fountain Pen and 10ml Ink Set - Tanjiro Kamado (Limited Edition)"
+    }
+   ],
+   "display": "colors"
+  },
+  {
+   "id": "fwp-demon-slayer-38ml",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press x Demon Slayer inks (38ml)",
+   "kind": "Single bottles, 38ml",
+   "added": "2026-12-20",
+   "note": "Demon Slayer collaboration inks, one 38ml bottle at a time.",
+   "listings": [
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-demon-slayer-tanjiro-kamado-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Demon Slayer Tanjiro Kamado - 38ml Bottled Ink",
+     "color": "Tanjiro Kamado"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-demon-slayer-nezuko-kamado-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Demon Slayer Nezuko Kamado - 38ml Bottled Ink",
+     "color": "Nezuko Kamado"
+    },
+    {
+     "store_id": "goulet",
+     "url": "https://www.gouletpens.com/products/ferris-wheel-press-demon-slayer-muzan-kibutsuji-38ml-bottled-ink",
+     "source_title": "Ferris Wheel Press Demon Slayer Muzan Kibutsuji - 38ml Bottled Ink",
+     "color": "Muzan Kibutsuji"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-signature-ink-bottle-demon-slayer-muzan-kibutsuji-38ml",
+     "source_title": "Ferris Wheel Press Signature Ink Bottle - Demon Slayer Muzan Kibutsuji - 38ml",
+     "color": "Muzan Kibutsuji"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-signature-ink-bottle-demon-slayer-nezuko-kamado-38ml",
+     "source_title": "Ferris Wheel Press Signature Ink Bottle - Demon Slayer Nezuko Kamado - 38ml",
+     "color": "Nezuko Kamado"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-signature-ink-bottle-demon-slayer-tanjiro-kamado-38ml",
+     "source_title": "Ferris Wheel Press Signature Ink Bottle - Demon Slayer Tanjiro Kamado - 38ml",
+     "color": "Tanjiro Kamado"
+    }
+   ],
+   "display": "colors"
+  },
+  {
+   "id": "fwp-superman-10ml",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press x Superman inks (10ml)",
+   "kind": "Single bottles, 10ml",
+   "added": "2026-12-20",
+   "note": "Superman collaboration inks in 10ml bottles.",
+   "listings": [
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-ink-bottle-heroic-blue-28ml",
+     "source_title": "Ferris Wheel Press x Superman Ink Bottle - Heroic Blue - 10 ml",
+     "color": "Heroic Blue"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-ink-bottle-frozen-fortress-10-ml",
+     "source_title": "Ferris Wheel Press x Superman Ink Bottle - Frozen Fortress - 10 ml",
+     "color": "Frozen Fortress"
+    },
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-ink-bottle-scarlet-metropolis-10ml",
+     "source_title": "Ferris Wheel Press x Superman Ink Bottle - Scarlet Metropolis - 10ml",
+     "color": "Scarlet Metropolis"
+    },
+    {
+     "store_id": "wonder",
+     "url": "https://wonderpens.ca/products/ferris-wheel-press-fountain-pen-ink-superman-scarlet-metropolis-10ml-mini-bottle",
+     "source_title": "Ferris Wheel Press Fountain Pen Ink - Superman - Scarlet Metropolis - 10mL (Mini Bottle)",
+     "color": "Scarlet Metropolis"
+    },
+    {
+     "store_id": "wonder",
+     "url": "https://wonderpens.ca/products/ferris-wheel-press-fountain-pen-ink-superman-frozen-fortress-10ml-mini-bottle",
+     "source_title": "Ferris Wheel Press Fountain Pen Ink - Superman - Frozen Fortress - 10mL (Mini Bottle)",
+     "color": "Frozen Fortress"
+    }
+   ],
+   "display": "colors"
+  },
+  {
+   "id": "fwp-aurorealis",
+   "brand": "ferris-wheel-press",
+   "name": "Ferris Wheel Press Aurorealis (2024 limited edition, 38ml)",
+   "kind": "Bottled ink, 38ml",
+   "added": "2026-12-20",
+   "note": "Ferris Wheel Press's 2024 limited-edition ink.",
+   "listings": [
+    {
+     "store_id": "penboutique",
+     "url": "https://www.penboutique.com/products/ferris-wheel-press-ink-bottle-aurorealis-2024-limited-edition",
+     "source_title": "Ferris Wheel Press Ink Bottle -  Aurorealis  (2024 Limited Edition) - 38ml"
     }
    ]
   }

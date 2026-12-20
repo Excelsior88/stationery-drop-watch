@@ -379,13 +379,13 @@ class CatalogFixTests(unittest.TestCase):
         saved = {p["url"]: p for p in self.stock["products"]}
         history = {
             "https://www.penboutique.com/products/hobonichi-hon-a6-2027-english-slash-navy":
-                ("2026-11-09T03:56:07+00:00", "2026-11-09T03:56:07+00:00"),
+                ("2026-11-09T03:56:07+00:00", "2026-12-01T21:18:34+00:00"),
             "https://www.penboutique.com/products/hobonichi-hon-light-hardcover-japanese-book-slash-navy-a6-january-start":
-                ("2026-11-09T03:56:10+00:00", "2026-11-09T23:48:26+00:00"),
+                ("2026-11-09T03:56:10+00:00", "2026-12-01T21:18:37+00:00"),
             "https://www.penboutique.com/products/hobonichi-hon-a6-2027-bow-tie-sheep-sheep-sheep":
-                ("2026-11-15T01:03:06+00:00", "2026-11-15T01:03:06+00:00"),
+                ("2026-11-15T01:03:06+00:00", "2026-12-01T21:18:44+00:00"),
             "https://www.penboutique.com/products/hobonichi-hon-light-hardcover-japanese-book-bow-tie-sheep-sheep-sheep-a6-january-start":
-                ("2026-11-15T01:03:04+00:00", "2026-11-15T01:03:04+00:00"),
+                ("2026-11-15T01:03:04+00:00", "2026-12-01T21:18:42+00:00"),
         }
         for url, (first, since) in history.items():
             row = saved[url]
