@@ -1672,7 +1672,7 @@ def build_hobo_tracker():
 HUB_TRACKERS = {  # one line per tracker card on the hub homepage
     "hobonichi": ("Hobonichi Techo 2027", "Original A6, Cousin A5, the English Planner A6, HON, Weeks, Weeks Mega and covers, at the official store and independent shops."),
     "dotgrid": ("Dot grid journals", ""),  # short homepage blurb is filled in below; official-store detail stays on the hub
-    "everyday": ("Everyday notebooks", "Leuchtturm1917, Rhodia, and Archer and Olive notebooks with ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners."),
+    "everyday": ("Everyday notebooks", "Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE notebooks, plus Leuchtturm1917 2027 planners."),
     "fieldnotes": ("Field Notes", "Quarterly and limited editions, special series and core memo books, pack by pack, at independent shops."),
 }
 HUB_FAQ = ("How often do you check the shops?", "What do you track?",
@@ -3245,12 +3245,16 @@ GROUPS = [
                "We check the exact variant named in each row, so \"In stock\" means that ruling and color. "
                f'Dot grid pages are on the <a href="{DOTGRID_SLUG}/">dot grid journal restock tracker</a>.',
          title="Everyday notebooks restock tracker: ruled, squared, blank",
-         desc="Are Leuchtturm1917, Rhodia, and Archer and Olive notebooks in stock? Ruled, squared, blank, and 2027 planners at {nshops}.",
+         desc="Are everyday notebooks in stock? Ruled, squared, lined, graph and blank pages at {nshops}, checked about every 30 minutes.",
          intro="Everyday notebooks are the ones you keep reaching for: ruled, squared, lined, graph and blank pages for notes, lists and sketches. "
                "Popular colors and designs still sell out, one ruling at a time. "
-               "We track Leuchtturm1917 Medium (A5) hardcovers, Rhodia Webnotebooks, Rhodiarama hardcovers and top-staplebound pads, "
-               "and Archer and Olive A5 lined and blank notebooks. "
-               "The same page tracks Leuchtturm1917 2027 daily and weekly planners, color by color. Dot grid notebooks have their own page.",
+               "We track Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy and the other notebook lines below. "
+               "That includes Leuchtturm1917 Medium (A5) hardcovers, Rhodia Webnotebooks, Rhodiarama hardcovers and top-staplebound pads, "
+               "Archer and Olive A5 lined and blank notebooks, Hobonichi graph, lined and blank notebooks, "
+               "Stalogy 365 Days and 1/2 Year notebooks, Maruman Mnemosyne, Tomoe River notebooks from Sanzen and Sakae TP, "
+               "Nakabayashi Yu-Sari, Sakae Iroful and LIFE Noble notebooks. "
+               "The same page tracks Leuchtturm1917 2027 daily and weekly planners, color by color. "
+               "Flagship dot grid journals have their own page.",
          after_lede=lambda: f'<p class="small">Looking for dot grid? See the <a href="{DOTGRID_SLUG}/">dot grid journal restock tracker</a>, '
                             f'including the <a href="{DOTGRID_SLUG}/leuchtturm1917-hardcover-a5-dotted/">Leuchtturm1917 Hardcover Medium (A5) dotted</a>.</p>'),
     # Field Notes (owner t3038u, t3041s13725): one card per edition or product, grouped in category accordions.
@@ -3295,7 +3299,19 @@ def listing_group_id(l):
 # Archer and Olive stays together at the top, including the refill notebooks.
 DOTGRID_BRAND_ORDER = ("archerandolive", "leuchtturm1917", "scribblesthatmatter", "rhodia", "notebooktherapy")
 # Everyday notebooks use the same accordion, in the owner's brand order. Empty brands are omitted.
-EVERYDAY_BRAND_ORDER = ("leuchtturm1917", "rhodia", "archerandolive")
+EVERYDAY_BRAND_ORDER = ("leuchtturm1917", "rhodia", "archerandolive", "hobonichi", "stalogy", "mnemosyne", "tomoe-river", "yusari", "iroful", "life")
+EVERYDAY_BRAND_NAMES = {
+    "leuchtturm1917": "Leuchtturm1917",
+    "rhodia": "Rhodia",
+    "archerandolive": "Archer and Olive",
+    "hobonichi": "Hobonichi",
+    "stalogy": "Stalogy",
+    "mnemosyne": "Maruman Mnemosyne",
+    "tomoe-river": "Tomoe River",
+    "yusari": "Nakabayashi Yu-Sari",
+    "iroful": "Sakae Iroful",
+    "life": "LIFE",
+}
 BRAND_PAGE_ORDER = {DOTGRID_SLUG: DOTGRID_BRAND_ORDER, EVERYDAY_SLUG: EVERYDAY_BRAND_ORDER}
 
 def brand_group_key(cid, brand_order):
@@ -3561,6 +3577,8 @@ def dotgrid_brand_name(brand):
             return bare_shop_name(s["name"])
     if brand in RETAILER_ONLY_DOTGRID_BRANDS:
         return RETAILER_ONLY_DOTGRID_BRANDS[brand]
+    if brand in EVERYDAY_BRAND_NAMES:
+        return EVERYDAY_BRAND_NAMES[brand]
     return brand.replace("-", " ").title() if brand else "Other designs"
 
 def brand_tally(ls):
@@ -4509,7 +4527,7 @@ FAQ = [
 
 FAQ_TRACKS = {  # one sentence per live section for "What do you track?"
     "dotgrid": "On a separate dot grid journals page, we track a focused set of flagship dot grid notebooks from {dg}, size by size and color by color, plus Archer and Olive's dot grid refills.{dg_lo}",
-    "everyday": "On a separate everyday notebooks page, we track Leuchtturm1917, Rhodia, and Archer and Olive everyday notebooks: ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners.",
+    "everyday": "On a separate everyday notebooks page, we track Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Maruman Mnemosyne, Tomoe River, Nakabayashi Yu-Sari, Sakae Iroful and LIFE everyday notebooks: ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners.",
     "fieldnotes": "On a separate Field Notes page, we track Field Notes memo books, notebooks and planners pack by pack: Quarterly and limited editions, special series and the core line.",
 }
 
@@ -7788,7 +7806,7 @@ def build_llms_txt(updated=None):
     books = {b["id"]: b for b in json.loads((ROOT / "content/editor_picks.json").read_text())["books"]}
     L = ["# Stationery Drop Watch", "",
          f"> Stationery Drop Watch is a free restock tracker. It checks {N_STORES} shops {CHECK_FREQ} for Hobonichi Techo 2027, dot grid "
-         "journals, everyday notebooks (Leuchtturm1917, Rhodia, and Archer and Olive), Field Notes memo books and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't "
+         "journals, everyday notebooks (Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE), Field Notes memo books and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't "
          "resell Hobonichi or any other brand's products.", "",
          "This file lists no prices on purpose. Prices and availability change, so follow a product link to see the current price.", "",
          f"Last updated: {updated}", "",
@@ -7797,7 +7815,7 @@ def build_llms_txt(updated=None):
           f"- [Hobonichi tracker]({url_for(HOBO_TRACKER)}): Hobonichi Techo 2027 planners and covers.",
           *llms_hobonichi_lines(),
           f"- [Dot grid journals]({url_for(DOTGRID_SLUG + '/')}): flagship dot grid notebooks, size by size and color by color.",
-          *([f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): Leuchtturm1917, Rhodia, and Archer and Olive notebooks with ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners."] if "everyday" in LIVE else []),
+          *([f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE notebooks with ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners."] if "everyday" in LIVE else []),
           *([f"- [Field Notes]({url_for(FIELDNOTES_SLUG + '/')}): Field Notes Quarterly and limited editions, special series and core memo books, pack by pack."] if "fieldnotes" in LIVE else []),
           *([f"- [Limited-edition inks]({url_for(INK_SLUG + '/')}): limited, seasonal and shop-exclusive fountain pen inks, at each brand's own dealers."] if INK_LIVE else [])
          ]
@@ -8109,7 +8127,7 @@ def build_sold_out():
     count = f"{n} item{'s' if n != 1 else ''}"
     note = (f'<p class="muted small">Left out this run: {skipped} item{"s" if skipped != 1 else ""} we couldn\'t check at every shop, '
             'so we can\'t say they\'re sold out everywhere.</p>') if skipped else ""
-    short = {"hobonichi": "Hobonichi", "dotgrid": "dot grid", "everyday": "everyday notebooks", "fieldnotes": "Field Notes"}
+    short = {"hobonichi": "Hobonichi", "dotgrid": "dot grid", "everyday": "everyday", "fieldnotes": "Field Notes"}
     secs_present = list(dict.fromkeys(x["sec"] for x in items))
     title_names = [short.get(sec, SEC_LABEL.get(sec, sec)) for sec in secs_present]
     titled = names_and(title_names)

@@ -784,7 +784,8 @@ def check_hobonichi(store):
     for p in store["products"]:
         rec = dict(store_id=store["id"], store=store["name"], canonical=p.get("canonical"), label=p["label"],
                    type=p["type"], url=p["url"], checked_at=t, status="unknown", method="1101 items.json",
-                   available_variants=None, total_variants=None, title=p.get("source_title"), error=err)
+                   available_variants=None, total_variants=None, title=p.get("source_title"), error=err,
+                   **({"section": p["section"]} if p.get("section") else {}))
         it = feed.get(p["source_key"])
         if it is not None:
             sales_by_key = it.get("sales") or {}

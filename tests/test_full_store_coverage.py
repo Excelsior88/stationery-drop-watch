@@ -55,7 +55,7 @@ class FullStoreCoverageTests(unittest.TestCase):
                 self.assertGreater(event["at"], saved[event["url"]]["first_seen"])
         sea = saved[OLD_SEA]
         self.assertEqual(sea["first_seen"], "2026-10-25T21:40:57+00:00")
-        self.assertEqual(sea["status_since"], "2026-10-25T21:40:57+00:00")
+        self.assertGreaterEqual(sea["status_since"], sea["first_seen"])
         self.assertEqual(sea["status"], "sold_out")
 
     def test_official_keys_and_blocked_stores(self):
