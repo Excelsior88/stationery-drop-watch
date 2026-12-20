@@ -12433,5 +12433,42 @@
   "url": "https://takenotestore.ca/products/hobonichi-techo-2027-english-planner-book-a6-size-daily-jan-start-mon-start",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T16:07:50+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "5E Gaming · Character Journal",
+  "url": "https://www.penboutique.com/products/field-notes-brand-5e-character-journal",
+  "section": "fieldnotes",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-20T16:31:14+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Bow & Tie: Candy Dream (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_tiecandy/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-20T16:33:48+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "A5 cover · Colors: Mango Latte",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-a5-cousin-cover-colors-mango-latte",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-20T16:34:29+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks cover · minä perhonen: felice (Blue)",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-cover-mina-perhonen-felice-blue",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
