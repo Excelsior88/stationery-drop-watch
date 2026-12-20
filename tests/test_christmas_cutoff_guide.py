@@ -262,7 +262,7 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         html = doc()
         self.assertIn(
             '<p class="eyebrow">Guide · Christmas delivery 2026 · checked '
-            '<time class="time-instant" datetime="2026-12-19T07:17:00-05:00">Dec 19, 7:17 AM ET</time>'
+            '<time class="time-instant" datetime="2026-12-20T07:17:00-05:00">Dec 20, 7:17 AM ET</time>'
             ', 15 shops have posted a cutoff</p>',
             html,
         )
