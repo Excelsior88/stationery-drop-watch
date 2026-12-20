@@ -12269,5 +12269,41 @@
   "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-mega-eng-colours-canaria-yellow-4580812710060",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T07:17:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T07:17:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Poppy Red (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T07:23:22+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks Mega · Colors: Poppy Red",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-mega-colors-poppy-red",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T07:25:49+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-hiroko-kubota-meteor-shower-in-the-light-blue-forest-4580812709767",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
