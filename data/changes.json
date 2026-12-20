@@ -12149,5 +12149,33 @@
   "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-paper-series-black-argyle",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T00:47:58+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T00:47:58+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T00:53:58+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Cherry",
+  "url": "https://www.buchanst.com/products/leuchtturm1917-2027-weekly-planner-notebook-english-a6-lined-softcover-black-copy?variant=53751350722839",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
