@@ -12551,5 +12551,24 @@
   "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-cover-mina-perhonen-felice-blue",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T17:05:59+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · V&A: Leicester",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-v-a-series-leicester-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T17:14:27+00:00",
+  "store_id": "zakkajoy",
+  "store": "Zakka Joy",
+  "label": "Original Kraft · Mixed",
+  "url": "https://zakkajoy.com/products/original-kraft-field-notes?variant=42949639241797",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
