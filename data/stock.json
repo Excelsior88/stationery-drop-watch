@@ -2606,7 +2606,7 @@
    "currency": "USD",
    "price_cents": 3900,
    "first_seen": "2026-10-25T21:40:49+00:00",
-   "status_since": "2026-12-01T21:17:45+00:00"
+   "status_since": "2026-10-25T21:40:49+00:00"
   },
   {
    "store_id": "papermouse",
@@ -2625,7 +2625,7 @@
    "currency": "USD",
    "price_cents": 6200,
    "first_seen": "2026-10-25T21:40:52+00:00",
-   "status_since": "2026-12-01T21:17:47+00:00"
+   "status_since": "2026-10-25T21:40:52+00:00"
   },
   {
    "store_id": "papermouse",
@@ -2663,7 +2663,7 @@
    "currency": "USD",
    "price_cents": 3400,
    "first_seen": "2026-10-25T21:40:57+00:00",
-   "status_since": "2026-12-01T21:17:53+00:00"
+   "status_since": "2026-11-15T01:47:47+00:00"
   },
   {
    "store_id": "papermouse",
@@ -2682,7 +2682,7 @@
    "currency": "USD",
    "price_cents": 3400,
    "first_seen": "2026-10-25T21:41:00+00:00",
-   "status_since": "2026-12-01T21:17:55+00:00"
+   "status_since": "2026-11-27T11:47:59+00:00"
   },
   {
    "store_id": "papermouse",
@@ -2720,7 +2720,7 @@
    "currency": "USD",
    "price_cents": 3800,
    "first_seen": "2026-10-25T21:41:05+00:00",
-   "status_since": "2026-12-01T21:18:00+00:00"
+   "status_since": "2026-10-25T21:41:05+00:00"
   },
   {
    "store_id": "papermouse",
@@ -2739,7 +2739,7 @@
    "currency": "USD",
    "price_cents": 4100,
    "first_seen": "2026-10-25T21:41:08+00:00",
-   "status_since": "2026-12-01T21:18:03+00:00"
+   "status_since": "2026-11-16T00:17:58+00:00"
   },
   {
    "store_id": "papermouse",
@@ -2758,7 +2758,7 @@
    "currency": "USD",
    "price_cents": 3800,
    "first_seen": "2026-11-09T02:20:07+00:00",
-   "status_since": "2026-12-01T21:18:06+00:00"
+   "status_since": "2026-11-09T02:20:07+00:00"
   },
   {
    "store_id": "papermouse",
@@ -2796,7 +2796,7 @@
    "currency": "USD",
    "price_cents": 3400,
    "first_seen": "2026-11-09T03:15:23+00:00",
-   "status_since": "2026-12-01T21:18:11+00:00"
+   "status_since": "2026-11-09T03:15:23+00:00"
   },
   {
    "store_id": "papermouse",
@@ -2872,7 +2872,7 @@
    "currency": "USD",
    "price_cents": 3400,
    "first_seen": "2026-11-09T03:56:09+00:00",
-   "status_since": "2026-12-01T21:18:21+00:00"
+   "status_since": "2026-11-09T03:56:09+00:00"
   },
   {
    "store_id": "papermouse",
@@ -2891,7 +2891,7 @@
    "currency": "USD",
    "price_cents": 3800,
    "first_seen": "2026-11-09T03:56:12+00:00",
-   "status_since": "2026-12-01T21:18:24+00:00"
+   "status_since": "2026-11-09T03:56:12+00:00"
   },
   {
    "store_id": "papermouse",
@@ -2929,7 +2929,7 @@
    "currency": "USD",
    "price_cents": 3800,
    "first_seen": "2026-11-15T01:02:27+00:00",
-   "status_since": "2026-12-01T21:18:29+00:00"
+   "status_since": "2026-11-15T01:02:27+00:00"
   },
   {
    "store_id": "papermouse",
@@ -2948,7 +2948,7 @@
    "currency": "USD",
    "price_cents": 7000,
    "first_seen": "2026-11-09T03:56:14+00:00",
-   "status_since": "2026-12-01T21:18:32+00:00"
+   "status_since": "2026-11-09T03:56:14+00:00"
   },
   {
    "store_id": "papermouse",
@@ -2986,7 +2986,7 @@
    "currency": "USD",
    "price_cents": 7700,
    "first_seen": "2026-11-15T01:02:29+00:00",
-   "status_since": "2026-12-01T21:18:37+00:00"
+   "status_since": "2026-11-15T01:02:29+00:00"
   },
   {
    "store_id": "papermouse",
@@ -3005,7 +3005,7 @@
    "currency": "USD",
    "price_cents": 6100,
    "first_seen": "2026-11-15T01:02:32+00:00",
-   "status_since": "2026-12-01T21:18:40+00:00"
+   "status_since": "2026-11-15T01:02:32+00:00"
   },
   {
    "store_id": "papermouse",
@@ -3024,7 +3024,7 @@
    "currency": "USD",
    "price_cents": 14500,
    "first_seen": "2026-11-10T00:12:34+00:00",
-   "status_since": "2026-12-01T21:18:42+00:00"
+   "status_since": "2026-11-10T00:12:34+00:00"
   },
   {
    "store_id": "papermouse",
@@ -3043,7 +3043,7 @@
    "currency": "USD",
    "price_cents": 16700,
    "first_seen": "2026-11-10T00:12:37+00:00",
-   "status_since": "2026-12-01T21:18:45+00:00"
+   "status_since": "2026-11-10T00:12:37+00:00"
   },
   {
    "store_id": "papermouse",
@@ -3062,7 +3062,7 @@
    "currency": "USD",
    "price_cents": 13000,
    "first_seen": "2026-11-10T00:34:18+00:00",
-   "status_since": "2026-12-01T21:18:48+00:00"
+   "status_since": "2026-11-10T00:34:18+00:00"
   },
   {
    "store_id": "papermouse",
@@ -3081,7 +3081,7 @@
    "currency": "USD",
    "price_cents": 6100,
    "first_seen": "2026-11-10T01:26:14+00:00",
-   "status_since": "2026-12-01T21:18:50+00:00"
+   "status_since": "2026-11-10T01:26:14+00:00"
   },
   {
    "store_id": "papermouse",
@@ -3100,7 +3100,7 @@
    "currency": "USD",
    "price_cents": 4800,
    "first_seen": "2026-11-10T01:26:17+00:00",
-   "status_since": "2026-12-01T21:18:53+00:00"
+   "status_since": "2026-11-10T01:26:17+00:00"
   },
   {
    "store_id": "papermouse",
@@ -3119,7 +3119,7 @@
    "currency": "USD",
    "price_cents": 6800,
    "first_seen": "2026-11-10T01:26:20+00:00",
-   "status_since": "2026-12-01T21:18:55+00:00"
+   "status_since": "2026-11-10T01:26:20+00:00"
   },
   {
    "store_id": "papermouse",
@@ -3138,7 +3138,7 @@
    "currency": "USD",
    "price_cents": 11000,
    "first_seen": "2026-11-10T01:26:22+00:00",
-   "status_since": "2026-12-01T21:18:58+00:00"
+   "status_since": "2026-11-10T01:26:22+00:00"
   },
   {
    "store_id": "papermouse",
@@ -3195,7 +3195,7 @@
    "currency": "USD",
    "price_cents": 5900,
    "first_seen": "2026-11-10T01:26:30+00:00",
-   "status_since": "2026-12-01T21:19:06+00:00"
+   "status_since": "2026-11-10T01:26:30+00:00"
   },
   {
    "store_id": "papermouse",
@@ -4948,7 +4948,7 @@
    "currency": "USD",
    "price_cents": 3600,
    "first_seen": "2026-10-25T21:40:49+00:00",
-   "status_since": "2026-12-01T21:17:44+00:00"
+   "status_since": "2026-11-23T20:47:43+00:00"
   },
   {
    "store_id": "atlas",
@@ -5005,7 +5005,7 @@
    "currency": "USD",
    "price_cents": 3600,
    "first_seen": "2026-10-25T21:40:57+00:00",
-   "status_since": "2026-12-01T21:17:52+00:00"
+   "status_since": "2026-10-25T21:40:57+00:00"
   },
   {
    "store_id": "atlas",
@@ -5024,7 +5024,7 @@
    "currency": "USD",
    "price_cents": 3600,
    "first_seen": "2026-10-25T21:41:00+00:00",
-   "status_since": "2026-12-01T21:17:55+00:00"
+   "status_since": "2026-11-06T23:17:52+00:00"
   },
   {
    "store_id": "atlas",
@@ -5043,7 +5043,7 @@
    "currency": "USD",
    "price_cents": 4000,
    "first_seen": "2026-11-09T02:19:57+00:00",
-   "status_since": "2026-12-01T21:17:57+00:00"
+   "status_since": "2026-11-09T02:19:57+00:00"
   },
   {
    "store_id": "atlas",
@@ -5062,7 +5062,7 @@
    "currency": "USD",
    "price_cents": 4400,
    "first_seen": "2026-11-09T03:15:10+00:00",
-   "status_since": "2026-12-01T21:18:00+00:00"
+   "status_since": "2026-11-09T03:15:10+00:00"
   },
   {
    "store_id": "atlas",
@@ -5081,7 +5081,7 @@
    "currency": "USD",
    "price_cents": 4000,
    "first_seen": "2026-11-09T03:15:13+00:00",
-   "status_since": "2026-12-01T21:18:03+00:00"
+   "status_since": "2026-11-09T03:15:13+00:00"
   },
   {
    "store_id": "atlas",
@@ -5100,7 +5100,7 @@
    "currency": "USD",
    "price_cents": 4000,
    "first_seen": "2026-11-09T03:55:51+00:00",
-   "status_since": "2026-12-01T21:18:05+00:00"
+   "status_since": "2026-11-09T03:55:51+00:00"
   },
   {
    "store_id": "atlas",
@@ -5119,7 +5119,7 @@
    "currency": "USD",
    "price_cents": 3600,
    "first_seen": "2026-11-09T03:55:54+00:00",
-   "status_since": "2026-12-01T21:18:08+00:00"
+   "status_since": "2026-11-09T03:55:54+00:00"
   },
   {
    "store_id": "atlas",
@@ -5138,7 +5138,7 @@
    "currency": "USD",
    "price_cents": 4000,
    "first_seen": "2026-11-09T03:55:57+00:00",
-   "status_since": "2026-12-01T21:18:10+00:00"
+   "status_since": "2026-11-09T03:55:57+00:00"
   },
   {
    "store_id": "atlas",
@@ -5157,7 +5157,7 @@
    "currency": "USD",
    "price_cents": 4000,
    "first_seen": "2026-11-15T01:02:35+00:00",
-   "status_since": "2026-12-01T21:18:13+00:00"
+   "status_since": "2026-11-15T01:02:35+00:00"
   },
   {
    "store_id": "atlas",
@@ -5176,7 +5176,7 @@
    "currency": "USD",
    "price_cents": 4000,
    "first_seen": "2026-11-15T01:02:37+00:00",
-   "status_since": "2026-12-01T21:18:16+00:00"
+   "status_since": "2026-11-15T01:02:37+00:00"
   },
   {
    "store_id": "atlas",
@@ -5195,7 +5195,7 @@
    "currency": "USD",
    "price_cents": 7300,
    "first_seen": "2026-11-09T03:55:59+00:00",
-   "status_since": "2026-12-01T21:18:18+00:00"
+   "status_since": "2026-11-09T03:55:59+00:00"
   },
   {
    "store_id": "atlas",
@@ -5214,7 +5214,7 @@
    "currency": "USD",
    "price_cents": 5800,
    "first_seen": "2026-11-09T03:56:02+00:00",
-   "status_since": "2026-12-01T21:18:21+00:00"
+   "status_since": "2026-11-09T03:56:02+00:00"
   },
   {
    "store_id": "atlas",
@@ -5233,7 +5233,7 @@
    "currency": "USD",
    "price_cents": 8000,
    "first_seen": "2026-11-15T01:02:40+00:00",
-   "status_since": "2026-12-01T21:18:23+00:00"
+   "status_since": "2026-11-15T01:02:40+00:00"
   },
   {
    "store_id": "atlas",
@@ -5252,7 +5252,7 @@
    "currency": "USD",
    "price_cents": 6400,
    "first_seen": "2026-11-15T01:02:43+00:00",
-   "status_since": "2026-12-01T21:18:26+00:00"
+   "status_since": "2026-11-15T01:02:43+00:00"
   },
   {
    "store_id": "atlas",
@@ -5271,7 +5271,7 @@
    "currency": "USD",
    "price_cents": 15000,
    "first_seen": "2026-11-10T00:12:40+00:00",
-   "status_since": "2026-12-01T21:18:29+00:00"
+   "status_since": "2026-11-10T00:12:40+00:00"
   },
   {
    "store_id": "atlas",
@@ -5290,7 +5290,7 @@
    "currency": "USD",
    "price_cents": 17200,
    "first_seen": "2026-11-10T00:12:42+00:00",
-   "status_since": "2026-12-01T21:18:31+00:00"
+   "status_since": "2026-11-10T00:12:42+00:00"
   },
   {
    "store_id": "atlas",
@@ -5309,7 +5309,7 @@
    "currency": "USD",
    "price_cents": 13500,
    "first_seen": "2026-11-10T00:34:21+00:00",
-   "status_since": "2026-12-01T21:18:34+00:00"
+   "status_since": "2026-11-10T00:34:21+00:00"
   },
   {
    "store_id": "atlas",
@@ -5328,7 +5328,7 @@
    "currency": "USD",
    "price_cents": 6400,
    "first_seen": "2026-11-10T01:26:14+00:00",
-   "status_since": "2026-12-01T21:18:36+00:00"
+   "status_since": "2026-11-10T01:26:14+00:00"
   },
   {
    "store_id": "atlas",
@@ -5347,7 +5347,7 @@
    "currency": "USD",
    "price_cents": 5000,
    "first_seen": "2026-11-10T01:26:17+00:00",
-   "status_since": "2026-12-01T21:18:39+00:00"
+   "status_since": "2026-11-10T01:26:17+00:00"
   },
   {
    "store_id": "atlas",
@@ -5385,7 +5385,7 @@
    "currency": "USD",
    "price_cents": 11500,
    "first_seen": "2026-11-10T01:26:22+00:00",
-   "status_since": "2026-12-01T21:18:44+00:00"
+   "status_since": "2026-11-10T01:26:22+00:00"
   },
   {
    "store_id": "atlas",
@@ -5404,7 +5404,7 @@
    "currency": "USD",
    "price_cents": 4000,
    "first_seen": "2026-11-10T01:26:25+00:00",
-   "status_since": "2026-12-01T21:18:47+00:00"
+   "status_since": "2026-11-10T01:26:25+00:00"
   },
   {
    "store_id": "atlas",
@@ -5423,7 +5423,7 @@
    "currency": "USD",
    "price_cents": 4000,
    "first_seen": "2026-11-10T01:26:28+00:00",
-   "status_since": "2026-12-01T21:18:50+00:00"
+   "status_since": "2026-11-10T01:26:28+00:00"
   },
   {
    "store_id": "atlas",
@@ -5461,7 +5461,7 @@
    "currency": "USD",
    "price_cents": 4400,
    "first_seen": "2026-11-10T01:26:33+00:00",
-   "status_since": "2026-12-01T21:18:55+00:00"
+   "status_since": "2026-11-10T01:26:33+00:00"
   },
   {
    "store_id": "atlas",
@@ -5480,7 +5480,7 @@
    "currency": "USD",
    "price_cents": 6200,
    "first_seen": "2026-11-10T01:26:36+00:00",
-   "status_since": "2026-12-01T21:18:57+00:00"
+   "status_since": "2026-11-10T01:26:36+00:00"
   },
   {
    "store_id": "atlas",
@@ -5499,7 +5499,7 @@
    "currency": "USD",
    "price_cents": 5100,
    "first_seen": "2026-11-10T01:26:38+00:00",
-   "status_since": "2026-12-01T21:19:00+00:00"
+   "status_since": "2026-11-10T01:26:38+00:00"
   },
   {
    "store_id": "atlas",
@@ -5518,7 +5518,7 @@
    "currency": "USD",
    "price_cents": 4300,
    "first_seen": "2026-11-10T01:26:41+00:00",
-   "status_since": "2026-12-01T21:19:03+00:00"
+   "status_since": "2026-11-20T15:19:02+00:00"
   },
   {
    "store_id": "atlas",
@@ -5556,7 +5556,7 @@
    "currency": "USD",
    "price_cents": 4300,
    "first_seen": "2026-11-10T01:26:46+00:00",
-   "status_since": "2026-12-01T21:19:08+00:00"
+   "status_since": "2026-11-20T21:19:08+00:00"
   },
   {
    "store_id": "atlas",
@@ -10589,7 +10589,7 @@
    "currency": "USD",
    "price_cents": 4200,
    "first_seen": "2026-10-25T21:40:52+00:00",
-   "status_since": "2026-12-01T21:17:47+00:00"
+   "status_since": "2026-11-02T01:16:49+00:00"
   },
   {
    "store_id": "bobo",
@@ -10608,7 +10608,7 @@
    "currency": "USD",
    "price_cents": 5200,
    "first_seen": "2026-10-25T21:40:55+00:00",
-   "status_since": "2026-12-01T21:17:49+00:00"
+   "status_since": "2026-11-25T00:06:47+00:00"
   },
   {
    "store_id": "bobo",
@@ -10627,7 +10627,7 @@
    "currency": "USD",
    "price_cents": 4600,
    "first_seen": "2026-10-25T21:40:57+00:00",
-   "status_since": "2026-12-01T21:17:52+00:00"
+   "status_since": "2026-10-25T21:40:57+00:00"
   },
   {
    "store_id": "bobo",
@@ -10646,7 +10646,7 @@
    "currency": "USD",
    "price_cents": 4400,
    "first_seen": "2026-10-25T21:41:00+00:00",
-   "status_since": "2026-12-01T21:17:55+00:00"
+   "status_since": "2026-10-25T21:41:00+00:00"
   },
   {
    "store_id": "bobo",
@@ -10665,7 +10665,7 @@
    "currency": "USD",
    "price_cents": 4000,
    "first_seen": "2026-11-09T03:55:41+00:00",
-   "status_since": "2026-12-01T21:17:57+00:00"
+   "status_since": "2026-11-09T03:55:41+00:00"
   },
   {
    "store_id": "bobo",
@@ -10684,7 +10684,7 @@
    "currency": "USD",
    "price_cents": 4200,
    "first_seen": "2026-11-09T03:55:44+00:00",
-   "status_since": "2026-12-01T21:18:00+00:00"
+   "status_since": "2026-11-09T03:55:44+00:00"
   },
   {
    "store_id": "bobo",
@@ -10703,7 +10703,7 @@
    "currency": "USD",
    "price_cents": 4500,
    "first_seen": "2026-11-10T01:26:14+00:00",
-   "status_since": "2026-12-01T21:18:02+00:00"
+   "status_since": "2026-11-10T01:26:14+00:00"
   },
   {
    "store_id": "bobo",
@@ -10722,7 +10722,7 @@
    "currency": "USD",
    "price_cents": 4200,
    "first_seen": "2026-11-10T01:26:17+00:00",
-   "status_since": "2026-12-01T21:18:05+00:00"
+   "status_since": "2026-11-10T01:26:17+00:00"
   },
   {
    "store_id": "bobo",
@@ -10741,7 +10741,7 @@
    "currency": "USD",
    "price_cents": 4200,
    "first_seen": "2026-11-10T01:26:20+00:00",
-   "status_since": "2026-12-01T21:18:08+00:00"
+   "status_since": "2026-11-10T01:26:20+00:00"
   },
   {
    "store_id": "bobo",
@@ -11026,7 +11026,7 @@
    "currency": "USD",
    "price_cents": 4600,
    "first_seen": "2026-10-25T21:41:00+00:00",
-   "status_since": "2026-12-01T21:17:49+00:00"
+   "status_since": "2026-10-25T21:41:00+00:00"
   },
   {
    "store_id": "baum",
@@ -11425,7 +11425,7 @@
    "currency": "USD",
    "price_cents": 7000,
    "first_seen": "2026-11-22T06:26:17+00:00",
-   "status_since": "2026-12-01T21:18:02+00:00"
+   "status_since": "2026-11-22T06:26:17+00:00"
   },
   {
    "store_id": "baum",
@@ -11461,7 +11461,7 @@
    "title": "Hobonichi 2027 - Japanese Original Book - One Piece Edition [A6 size/Daily/Jan start/Mon start]",
    "error": null,
    "first_seen": "2026-10-25T21:40:49+00:00",
-   "status_since": "2026-12-01T21:17:44+00:00"
+   "status_since": "2026-10-31T19:06:20+00:00"
   },
   {
    "store_id": "wonder",
@@ -11495,7 +11495,7 @@
    "title": "PREVIEW - Hobonichi 2027 - English Weeks - Colors: Canaria Yellow",
    "error": null,
    "first_seen": "2026-10-25T21:40:55+00:00",
-   "status_since": "2026-12-01T21:17:49+00:00"
+   "status_since": "2026-11-20T05:08:04+00:00"
   },
   {
    "store_id": "wonder",
@@ -11512,7 +11512,7 @@
    "title": "PREVIEW - Hobonichi 2027 - English Weeks - Moomin: At the Table",
    "error": null,
    "first_seen": "2026-10-25T21:40:57+00:00",
-   "status_since": "2026-12-01T21:17:52+00:00"
+   "status_since": "2026-11-20T05:08:07+00:00"
   },
   {
    "store_id": "wonder",
@@ -11529,7 +11529,7 @@
    "title": "PREVIEW - Hobonichi 2027 - English Weeks - Yumi Kitagishi: White Cat Wallpaper",
    "error": null,
    "first_seen": "2026-10-25T21:41:00+00:00",
-   "status_since": "2026-12-01T21:17:55+00:00"
+   "status_since": "2026-11-20T05:08:09+00:00"
   },
   {
    "store_id": "wonder",
@@ -11546,7 +11546,7 @@
    "title": "PREVIEW - Hobonichi 2027 - English MEGA Weeks - Colors: Midnight Blue",
    "error": null,
    "first_seen": "2026-10-25T21:41:03+00:00",
-   "status_since": "2026-12-01T21:17:57+00:00"
+   "status_since": "2026-11-20T05:08:12+00:00"
   },
   {
    "store_id": "wonder",
@@ -11563,7 +11563,7 @@
    "title": "PREVIEW - Hobonichi 2027 - English MEGA Weeks - Bow & Tie: Candy Dream",
    "error": null,
    "first_seen": "2026-10-25T21:41:05+00:00",
-   "status_since": "2026-12-01T21:18:00+00:00"
+   "status_since": "2026-11-20T05:08:15+00:00"
   },
   {
    "store_id": "wonder",
@@ -11580,7 +11580,7 @@
    "title": "PREVIEW - Hobonichi 2027 - A6 Cover - Moomin: My Yard (Pale Mint)",
    "error": null,
    "first_seen": "2026-10-25T21:41:08+00:00",
-   "status_since": "2026-12-01T21:18:02+00:00"
+   "status_since": "2026-10-25T21:41:08+00:00"
   },
   {
    "store_id": "wonder",
@@ -11614,7 +11614,7 @@
    "title": "PREVIEW - Hobonichi 2027 - English Weeks - Colors: Pink Sapphire",
    "error": null,
    "first_seen": "2026-11-09T03:15:15+00:00",
-   "status_since": "2026-12-01T21:18:08+00:00"
+   "status_since": "2026-11-20T05:08:22+00:00"
   },
   {
    "store_id": "wonder",
@@ -11648,7 +11648,7 @@
    "title": "PREVIEW - Hobonichi 2027 - English Weeks - V&A Series: Welcome to the V&A",
    "error": null,
    "first_seen": "2026-11-09T03:15:20+00:00",
-   "status_since": "2026-12-01T21:18:13+00:00"
+   "status_since": "2026-11-20T05:08:28+00:00"
   },
   {
    "store_id": "wonder",
@@ -11665,7 +11665,7 @@
    "title": "PREVIEW - Hobonichi 2027 - English Weeks - V&A Series: Leicester",
    "error": null,
    "first_seen": "2026-11-09T03:15:23+00:00",
-   "status_since": "2026-12-01T21:18:15+00:00"
+   "status_since": "2026-11-20T05:08:30+00:00"
   },
   {
    "store_id": "wonder",
@@ -11699,7 +11699,7 @@
    "title": "PREVIEW - Hobonichi 2027 - English Weeks - Paper Series: Frosty Jade",
    "error": null,
    "first_seen": "2026-11-09T03:56:04+00:00",
-   "status_since": "2026-12-01T21:18:21+00:00"
+   "status_since": "2026-11-20T05:08:35+00:00"
   },
   {
    "store_id": "wonder",
@@ -11750,7 +11750,7 @@
    "title": "PREVIEW - Hobonichi 2027 - English Weeks - Hiroko Kubota: Meteor Shower in the Light Blue Forest",
    "error": null,
    "first_seen": "2026-11-15T01:02:48+00:00",
-   "status_since": "2026-12-01T21:18:29+00:00"
+   "status_since": "2026-11-24T17:48:30+00:00"
   },
   {
    "store_id": "wonder",
@@ -11767,7 +11767,7 @@
    "title": "PREVIEW - Hobonichi 2027 - A5 HON ENGLISH - Slash (Navy)",
    "error": null,
    "first_seen": "2026-11-09T03:56:09+00:00",
-   "status_since": "2026-12-01T21:18:31+00:00"
+   "status_since": "2026-11-20T05:08:46+00:00"
   },
   {
    "store_id": "wonder",
@@ -11818,7 +11818,7 @@
    "title": "PREVIEW - Hobonichi 2027 - A6 HON ENGLISH - VBow & Tie: Sheep Sheep Sheep",
    "error": null,
    "first_seen": "2026-11-15T01:02:53+00:00",
-   "status_since": "2026-12-01T21:18:39+00:00"
+   "status_since": "2026-11-20T05:08:54+00:00"
   },
   {
    "store_id": "wonder",
@@ -11835,7 +11835,7 @@
    "title": "PREVIEW - Hobonichi 2027 - A6 Cover - beautiful people: Nothing to Hide (Green)",
    "error": null,
    "first_seen": "2026-11-10T00:12:45+00:00",
-   "status_since": "2026-12-01T21:18:42+00:00"
+   "status_since": "2026-11-20T05:08:56+00:00"
   },
   {
    "store_id": "wonder",
@@ -11852,7 +11852,7 @@
    "title": "PREVIEW - Hobonichi 2027 - A5 Cover - beautiful people: Nothing to Hide (Pink)",
    "error": null,
    "first_seen": "2026-11-10T00:12:48+00:00",
-   "status_since": "2026-12-01T21:18:44+00:00"
+   "status_since": "2026-11-20T05:08:59+00:00"
   },
   {
    "store_id": "wonder",
@@ -11869,7 +11869,7 @@
    "title": "PREVIEW - Hobonichi 2027 - Weeks Cover - beautiful people: Nothing to Hide (Yellow)",
    "error": null,
    "first_seen": "2026-11-10T00:34:23+00:00",
-   "status_since": "2026-12-01T21:18:47+00:00"
+   "status_since": "2026-11-20T05:09:01+00:00"
   },
   {
    "store_id": "wonder",
@@ -11886,7 +11886,7 @@
    "title": "PREVIEW - Hobonichi 2027 - A6 Cover - Yumi Kitagishi: White Cat House",
    "error": null,
    "first_seen": "2026-11-10T01:26:14+00:00",
-   "status_since": "2026-12-01T21:18:49+00:00"
+   "status_since": "2026-11-20T05:09:04+00:00"
   },
   {
    "store_id": "wonder",
@@ -11903,7 +11903,7 @@
    "title": "PREVIEW - Hobonichi 2027 - A6 Cover - Tragen: Black",
    "error": null,
    "first_seen": "2026-11-10T01:26:17+00:00",
-   "status_since": "2026-12-01T21:18:52+00:00"
+   "status_since": "2026-11-10T01:26:17+00:00"
   },
   {
    "store_id": "wonder",
@@ -11920,7 +11920,7 @@
    "title": "PREVIEW - Hobonichi 2027 - A6 Cover - minä perhonen: felice (Blue)",
    "error": null,
    "first_seen": "2026-11-10T01:26:20+00:00",
-   "status_since": "2026-12-01T21:18:55+00:00"
+   "status_since": "2026-11-20T05:09:09+00:00"
   },
   {
    "store_id": "wonder",
@@ -11971,7 +11971,7 @@
    "title": "PREVIEW - Hobonichi 2027 - English Weeks - Leather: Forest Green",
    "error": null,
    "first_seen": "2026-11-10T01:26:27+00:00",
-   "status_since": "2026-12-01T21:19:03+00:00"
+   "status_since": "2026-11-20T05:09:17+00:00"
   },
   {
    "store_id": "wonder",
@@ -11988,7 +11988,7 @@
    "title": "PREVIEW - Hobonichi 2027 - English MEGA Weeks - Colors: Sea Glass",
    "error": null,
    "first_seen": "2026-11-10T01:26:30+00:00",
-   "status_since": "2026-12-01T21:19:05+00:00"
+   "status_since": "2026-11-20T05:09:19+00:00"
   },
   {
    "store_id": "wonder",
@@ -13963,7 +13963,7 @@
    "title": "Hobonichi A6 Planner English Book 2027",
    "error": null,
    "first_seen": "2026-11-27T00:28:39+00:00",
-   "status_since": "2026-12-01T21:17:44+00:00"
+   "status_since": "2026-11-27T00:28:39+00:00"
   },
   {
    "store_id": "laywines",
@@ -13980,7 +13980,7 @@
    "title": "Hobonichi A6 Cover Moomin: My Yard (Pale Mint)",
    "error": null,
    "first_seen": "2026-11-27T00:29:18+00:00",
-   "status_since": "2026-12-01T21:17:47+00:00"
+   "status_since": "2026-11-27T00:29:18+00:00"
   },
   {
    "store_id": "laywines",
@@ -14014,7 +14014,7 @@
    "title": "Hobonichi A6 Cover Yoshie Watanabe: Petit Bloom",
    "error": null,
    "first_seen": "2026-11-27T00:29:44+00:00",
-   "status_since": "2026-12-01T21:17:52+00:00"
+   "status_since": "2026-11-29T22:18:00+00:00"
   },
   {
    "store_id": "laywines",
@@ -14031,7 +14031,7 @@
    "title": "Hobonichi A6 Cover Colors: Blue Parasol",
    "error": null,
    "first_seen": "2026-11-27T00:29:52+00:00",
-   "status_since": "2026-12-01T21:17:55+00:00"
+   "status_since": "2026-11-27T00:29:52+00:00"
   },
   {
    "store_id": "laywines",
@@ -14048,7 +14048,7 @@
    "title": "Hobonichi A5 Cover Moomin: My Yard (Pink Gray)",
    "error": null,
    "first_seen": "2026-11-27T00:30:10+00:00",
-   "status_since": "2026-12-01T21:17:57+00:00"
+   "status_since": "2026-11-27T00:30:10+00:00"
   },
   {
    "store_id": "laywines",
@@ -16269,7 +16269,7 @@
    "currency": "USD",
    "price_cents": 3900,
    "first_seen": "2026-10-25T21:40:55+00:00",
-   "status_since": "2026-12-01T21:17:49+00:00"
+   "status_since": "2026-11-07T18:17:45+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16307,7 +16307,7 @@
    "currency": "USD",
    "price_cents": 3400,
    "first_seen": "2026-10-25T21:41:00+00:00",
-   "status_since": "2026-12-01T21:17:55+00:00"
+   "status_since": "2026-11-23T06:18:02+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16345,7 +16345,7 @@
    "currency": "USD",
    "price_cents": 3800,
    "first_seen": "2026-10-25T21:41:05+00:00",
-   "status_since": "2026-12-01T21:18:00+00:00"
+   "status_since": "2026-12-01T01:18:04+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16573,7 +16573,7 @@
    "currency": "USD",
    "price_cents": 7000,
    "first_seen": "2026-11-09T03:56:04+00:00",
-   "status_since": "2026-12-01T21:18:31+00:00"
+   "status_since": "2026-11-09T03:56:04+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16592,7 +16592,7 @@
    "currency": "USD",
    "price_cents": 5500,
    "first_seen": "2026-11-09T03:56:07+00:00",
-   "status_since": "2026-12-01T21:18:34+00:00"
+   "status_since": "2026-11-09T03:56:07+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16611,7 +16611,7 @@
    "currency": "USD",
    "price_cents": 4500,
    "first_seen": "2026-11-09T03:56:10+00:00",
-   "status_since": "2026-12-01T21:18:37+00:00"
+   "status_since": "2026-11-09T23:48:26+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16630,7 +16630,7 @@
    "currency": "USD",
    "price_cents": 7700,
    "first_seen": "2026-11-15T01:03:01+00:00",
-   "status_since": "2026-12-01T21:18:39+00:00"
+   "status_since": "2026-11-15T01:03:01+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16649,7 +16649,7 @@
    "currency": "USD",
    "price_cents": 5300,
    "first_seen": "2026-11-15T01:03:04+00:00",
-   "status_since": "2026-12-01T21:18:42+00:00"
+   "status_since": "2026-11-15T01:03:04+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16668,7 +16668,7 @@
    "currency": "USD",
    "price_cents": 6100,
    "first_seen": "2026-11-15T01:03:06+00:00",
-   "status_since": "2026-12-01T21:18:44+00:00"
+   "status_since": "2026-11-15T01:03:06+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16687,7 +16687,7 @@
    "currency": "USD",
    "price_cents": 14500,
    "first_seen": "2026-11-10T00:12:51+00:00",
-   "status_since": "2026-12-01T21:18:47+00:00"
+   "status_since": "2026-11-10T00:12:51+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16706,7 +16706,7 @@
    "currency": "USD",
    "price_cents": 16700,
    "first_seen": "2026-11-10T00:12:53+00:00",
-   "status_since": "2026-12-01T21:18:50+00:00"
+   "status_since": "2026-11-10T00:12:53+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16725,7 +16725,7 @@
    "currency": "USD",
    "price_cents": 13000,
    "first_seen": "2026-11-10T00:34:26+00:00",
-   "status_since": "2026-12-01T21:18:52+00:00"
+   "status_since": "2026-11-10T00:34:26+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16744,7 +16744,7 @@
    "currency": "USD",
    "price_cents": 6100,
    "first_seen": "2026-11-10T01:26:14+00:00",
-   "status_since": "2026-12-01T21:18:55+00:00"
+   "status_since": "2026-11-10T01:26:14+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16782,7 +16782,7 @@
    "currency": "USD",
    "price_cents": 6800,
    "first_seen": "2026-11-10T01:26:20+00:00",
-   "status_since": "2026-12-01T21:19:00+00:00"
+   "status_since": "2026-11-10T01:26:20+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16801,7 +16801,7 @@
    "currency": "USD",
    "price_cents": 11000,
    "first_seen": "2026-11-10T01:26:22+00:00",
-   "status_since": "2026-12-01T21:19:03+00:00"
+   "status_since": "2026-11-10T01:26:22+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16820,7 +16820,7 @@
    "currency": "USD",
    "price_cents": 3250,
    "first_seen": "2026-11-10T01:56:18+00:00",
-   "status_since": "2026-12-01T21:19:05+00:00"
+   "status_since": "2026-11-10T01:56:18+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16839,7 +16839,7 @@
    "currency": "USD",
    "price_cents": 2650,
    "first_seen": "2026-11-10T01:56:21+00:00",
-   "status_since": "2026-12-01T21:19:08+00:00"
+   "status_since": "2026-11-10T01:56:21+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16858,7 +16858,7 @@
    "currency": "USD",
    "price_cents": 2650,
    "first_seen": "2026-11-10T01:56:23+00:00",
-   "status_since": "2026-12-01T21:19:08+00:00"
+   "status_since": "2026-11-10T01:56:23+00:00"
   },
   {
    "store_id": "penboutique",
@@ -16877,7 +16877,7 @@
    "currency": "USD",
    "price_cents": 2650,
    "first_seen": "2026-11-10T01:56:26+00:00",
-   "status_since": "2026-12-01T21:19:08+00:00"
+   "status_since": "2026-11-10T01:56:26+00:00"
   },
   {
    "store_id": "penboutique",
@@ -19355,7 +19355,7 @@
    "currency": "USD",
    "price_cents": 3900,
    "first_seen": "2026-10-25T21:40:54+00:00",
-   "status_since": "2026-12-01T21:17:50+00:00"
+   "status_since": "2026-10-25T21:40:54+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19374,7 +19374,7 @@
    "currency": "USD",
    "price_cents": 3900,
    "first_seen": "2026-10-25T21:40:56+00:00",
-   "status_since": "2026-12-01T21:17:52+00:00"
+   "status_since": "2026-10-25T21:40:56+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19393,7 +19393,7 @@
    "currency": "USD",
    "price_cents": 3400,
    "first_seen": "2026-10-25T21:40:59+00:00",
-   "status_since": "2026-12-01T21:17:55+00:00"
+   "status_since": "2026-11-14T18:47:47+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19412,7 +19412,7 @@
    "currency": "USD",
    "price_cents": 3400,
    "first_seen": "2026-10-25T21:41:02+00:00",
-   "status_since": "2026-12-01T21:17:58+00:00"
+   "status_since": "2026-11-27T12:47:53+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19431,7 +19431,7 @@
    "currency": "USD",
    "price_cents": 3800,
    "first_seen": "2026-10-25T21:41:04+00:00",
-   "status_since": "2026-12-01T21:18:00+00:00"
+   "status_since": "2026-11-20T21:48:09+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19488,7 +19488,7 @@
    "currency": "USD",
    "price_cents": 4900,
    "first_seen": "2026-10-25T21:41:12+00:00",
-   "status_since": "2026-12-01T21:18:08+00:00"
+   "status_since": "2026-10-25T21:41:12+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19507,7 +19507,7 @@
    "currency": "USD",
    "price_cents": 3800,
    "first_seen": "2026-11-09T02:20:08+00:00",
-   "status_since": "2026-12-01T21:18:11+00:00"
+   "status_since": "2026-11-09T02:20:08+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19526,7 +19526,7 @@
    "currency": "USD",
    "price_cents": 3400,
    "first_seen": "2026-11-09T03:15:22+00:00",
-   "status_since": "2026-12-01T21:18:13+00:00"
+   "status_since": "2026-11-27T17:48:12+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19545,7 +19545,7 @@
    "currency": "USD",
    "price_cents": 3400,
    "first_seen": "2026-11-09T03:15:25+00:00",
-   "status_since": "2026-12-01T21:18:16+00:00"
+   "status_since": "2026-11-10T17:18:17+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19564,7 +19564,7 @@
    "currency": "USD",
    "price_cents": 4200,
    "first_seen": "2026-11-09T03:15:28+00:00",
-   "status_since": "2026-12-01T21:18:18+00:00"
+   "status_since": "2026-11-10T16:43:15+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19583,7 +19583,7 @@
    "currency": "USD",
    "price_cents": 3800,
    "first_seen": "2026-11-09T03:15:30+00:00",
-   "status_since": "2026-12-01T21:18:21+00:00"
+   "status_since": "2026-11-10T16:43:17+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19602,7 +19602,7 @@
    "currency": "USD",
    "price_cents": 3800,
    "first_seen": "2026-11-09T03:56:08+00:00",
-   "status_since": "2026-12-01T21:18:24+00:00"
+   "status_since": "2026-11-26T11:48:21+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19640,7 +19640,7 @@
    "currency": "USD",
    "price_cents": 3800,
    "first_seen": "2026-11-09T03:56:13+00:00",
-   "status_since": "2026-12-01T21:18:29+00:00"
+   "status_since": "2026-11-19T19:20:23+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19659,7 +19659,7 @@
    "currency": "USD",
    "price_cents": 3800,
    "first_seen": "2026-11-15T01:03:09+00:00",
-   "status_since": "2026-12-01T21:18:31+00:00"
+   "status_since": "2026-11-15T01:03:09+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19697,7 +19697,7 @@
    "currency": "USD",
    "price_cents": 7000,
    "first_seen": "2026-11-09T03:56:16+00:00",
-   "status_since": "2026-12-01T21:18:37+00:00"
+   "status_since": "2026-11-25T17:18:34+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19735,7 +19735,7 @@
    "currency": "USD",
    "price_cents": 7700,
    "first_seen": "2026-11-15T01:03:14+00:00",
-   "status_since": "2026-12-01T21:18:42+00:00"
+   "status_since": "2026-11-15T01:03:14+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19754,7 +19754,7 @@
    "currency": "USD",
    "price_cents": 6100,
    "first_seen": "2026-11-15T01:03:17+00:00",
-   "status_since": "2026-12-01T21:18:44+00:00"
+   "status_since": "2026-11-15T01:03:17+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19773,7 +19773,7 @@
    "currency": "USD",
    "price_cents": 14500,
    "first_seen": "2026-11-10T00:12:56+00:00",
-   "status_since": "2026-12-01T21:18:47+00:00"
+   "status_since": "2026-11-10T00:12:56+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19792,7 +19792,7 @@
    "currency": "USD",
    "price_cents": 16700,
    "first_seen": "2026-11-10T00:12:59+00:00",
-   "status_since": "2026-12-01T21:18:50+00:00"
+   "status_since": "2026-11-23T22:18:46+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19811,7 +19811,7 @@
    "currency": "USD",
    "price_cents": 13000,
    "first_seen": "2026-11-10T00:34:29+00:00",
-   "status_since": "2026-12-01T21:18:52+00:00"
+   "status_since": "2026-11-10T00:34:29+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19830,7 +19830,7 @@
    "currency": "USD",
    "price_cents": 6100,
    "first_seen": "2026-11-10T01:26:17+00:00",
-   "status_since": "2026-12-01T21:18:55+00:00"
+   "status_since": "2026-11-10T01:26:17+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19868,7 +19868,7 @@
    "currency": "USD",
    "price_cents": 6800,
    "first_seen": "2026-11-10T01:26:22+00:00",
-   "status_since": "2026-12-01T21:19:00+00:00"
+   "status_since": "2026-11-10T01:26:22+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19925,7 +19925,7 @@
    "currency": "USD",
    "price_cents": 4200,
    "first_seen": "2026-11-10T01:26:30+00:00",
-   "status_since": "2026-12-01T21:19:08+00:00"
+   "status_since": "2026-11-19T18:49:14+00:00"
   },
   {
    "store_id": "yoseka",
@@ -19944,7 +19944,7 @@
    "currency": "USD",
    "price_cents": 5900,
    "first_seen": "2026-11-10T01:26:33+00:00",
-   "status_since": "2026-12-01T21:19:11+00:00"
+   "status_since": "2026-11-10T16:43:57+00:00"
   },
   {
    "store_id": "yoseka",
@@ -21813,7 +21813,7 @@
    "currency": "USD",
    "price_cents": 3900,
    "first_seen": "2026-10-25T21:41:08+00:00",
-   "status_since": "2026-12-01T21:18:11+00:00"
+   "status_since": "2026-11-14T23:48:17+00:00"
   },
   {
    "store_id": "jennibick",
@@ -21832,7 +21832,7 @@
    "currency": "USD",
    "price_cents": 3400,
    "first_seen": "2026-10-25T21:41:11+00:00",
-   "status_since": "2026-12-01T21:18:13+00:00"
+   "status_since": "2026-11-13T21:18:21+00:00"
   },
   {
    "store_id": "jennibick",
@@ -21851,7 +21851,7 @@
    "currency": "USD",
    "price_cents": 3400,
    "first_seen": "2026-10-25T21:41:14+00:00",
-   "status_since": "2026-12-01T21:18:16+00:00"
+   "status_since": "2026-10-25T21:41:14+00:00"
   },
   {
    "store_id": "jennibick",
@@ -21870,7 +21870,7 @@
    "currency": "USD",
    "price_cents": 3800,
    "first_seen": "2026-10-25T21:41:16+00:00",
-   "status_since": "2026-12-01T21:18:19+00:00"
+   "status_since": "2026-11-21T13:48:21+00:00"
   },
   {
    "store_id": "jennibick",
@@ -21927,7 +21927,7 @@
    "currency": "USD",
    "price_cents": 3400,
    "first_seen": "2026-11-09T03:15:37+00:00",
-   "status_since": "2026-12-01T21:18:26+00:00"
+   "status_since": "2026-11-09T03:15:37+00:00"
   },
   {
    "store_id": "jennibick",
@@ -21946,7 +21946,7 @@
    "currency": "USD",
    "price_cents": 3400,
    "first_seen": "2026-11-09T03:15:39+00:00",
-   "status_since": "2026-12-01T21:18:29+00:00"
+   "status_since": "2026-11-09T03:15:39+00:00"
   },
   {
    "store_id": "jennibick",
@@ -21984,7 +21984,7 @@
    "currency": "USD",
    "price_cents": 3800,
    "first_seen": "2026-11-09T03:15:45+00:00",
-   "status_since": "2026-12-01T21:18:34+00:00"
+   "status_since": "2026-11-09T03:15:45+00:00"
   },
   {
    "store_id": "jennibick",
@@ -22003,7 +22003,7 @@
    "currency": "USD",
    "price_cents": 3800,
    "first_seen": "2026-11-09T03:56:28+00:00",
-   "status_since": "2026-12-01T21:18:37+00:00"
+   "status_since": "2026-12-01T04:18:45+00:00"
   },
   {
    "store_id": "jennibick",
@@ -22022,7 +22022,7 @@
    "currency": "USD",
    "price_cents": 3400,
    "first_seen": "2026-11-09T03:56:30+00:00",
-   "status_since": "2026-12-01T21:18:40+00:00"
+   "status_since": "2026-11-09T03:56:30+00:00"
   },
   {
    "store_id": "jennibick",
@@ -22041,7 +22041,7 @@
    "currency": "USD",
    "price_cents": 3800,
    "first_seen": "2026-11-09T03:56:33+00:00",
-   "status_since": "2026-12-01T21:18:42+00:00"
+   "status_since": "2026-11-09T03:56:33+00:00"
   },
   {
    "store_id": "jennibick",
@@ -22098,7 +22098,7 @@
    "currency": "USD",
    "price_cents": 7000,
    "first_seen": "2026-11-09T03:56:35+00:00",
-   "status_since": "2026-12-01T21:18:50+00:00"
+   "status_since": "2026-11-12T01:10:28+00:00"
   },
   {
    "store_id": "jennibick",
@@ -22117,7 +22117,7 @@
    "currency": "USD",
    "price_cents": 7700,
    "first_seen": "2026-11-15T01:03:25+00:00",
-   "status_since": "2026-12-01T21:18:53+00:00"
+   "status_since": "2026-11-15T01:03:25+00:00"
   },
   {
    "store_id": "jennibick",
@@ -22136,7 +22136,7 @@
    "currency": "USD",
    "price_cents": 14500,
    "first_seen": "2026-11-10T00:13:02+00:00",
-   "status_since": "2026-12-01T21:18:55+00:00"
+   "status_since": "2026-11-10T00:13:02+00:00"
   },
   {
    "store_id": "jennibick",
@@ -22155,7 +22155,7 @@
    "currency": "USD",
    "price_cents": 16700,
    "first_seen": "2026-11-10T00:13:05+00:00",
-   "status_since": "2026-12-01T21:18:58+00:00"
+   "status_since": "2026-11-10T00:13:05+00:00"
   },
   {
    "store_id": "jennibick",
@@ -22174,7 +22174,7 @@
    "currency": "USD",
    "price_cents": 13000,
    "first_seen": "2026-11-10T00:34:32+00:00",
-   "status_since": "2026-12-01T21:19:00+00:00"
+   "status_since": "2026-11-10T00:34:32+00:00"
   },
   {
    "store_id": "jennibick",
@@ -22193,7 +22193,7 @@
    "currency": "USD",
    "price_cents": 6100,
    "first_seen": "2026-11-10T01:26:18+00:00",
-   "status_since": "2026-12-01T21:19:03+00:00"
+   "status_since": "2026-11-10T01:26:18+00:00"
   },
   {
    "store_id": "jennibick",
@@ -22212,7 +22212,7 @@
    "currency": "USD",
    "price_cents": 4800,
    "first_seen": "2026-11-10T01:26:20+00:00",
-   "status_since": "2026-12-01T21:19:06+00:00"
+   "status_since": "2026-11-20T20:49:02+00:00"
   },
   {
    "store_id": "jennibick",
@@ -22231,7 +22231,7 @@
    "currency": "USD",
    "price_cents": 6800,
    "first_seen": "2026-11-10T01:26:23+00:00",
-   "status_since": "2026-12-01T21:19:08+00:00"
+   "status_since": "2026-11-29T18:19:06+00:00"
   },
   {
    "store_id": "jennibick",
@@ -22250,7 +22250,7 @@
    "currency": "USD",
    "price_cents": 11000,
    "first_seen": "2026-11-10T01:26:25+00:00",
-   "status_since": "2026-12-01T21:19:11+00:00"
+   "status_since": "2026-11-10T01:26:25+00:00"
   },
   {
    "store_id": "jennibick",
@@ -25705,7 +25705,7 @@
    "currency": "USD",
    "price_cents": 3250,
    "first_seen": "2026-11-10T01:56:18+00:00",
-   "status_since": "2026-12-01T21:18:08+00:00"
+   "status_since": "2026-11-24T14:18:19+00:00"
   },
   {
    "store_id": "goulet",
@@ -26320,7 +26320,7 @@
    "currency": "USD",
    "price_cents": 2995,
    "first_seen": "2026-11-10T01:56:21+00:00",
-   "status_since": "2026-12-01T21:18:13+00:00"
+   "status_since": "2026-11-10T01:56:21+00:00"
   },
   {
    "store_id": "lovenotebooks",
@@ -26559,7 +26559,7 @@
    "title": "Hobonichi 2027 Weeks: Colors - Midnight Blue [ENG]",
    "error": null,
    "first_seen": "2026-11-10T01:26:36+00:00",
-   "status_since": "2026-12-01T21:18:29+00:00"
+   "status_since": "2026-11-10T01:26:36+00:00"
   },
   {
    "store_id": "journalshop",
@@ -26576,7 +26576,7 @@
    "title": "Hobonichi 2027 Weeks: Colors - Canaria Yellow [ENG]",
    "error": null,
    "first_seen": "2026-11-10T01:26:38+00:00",
-   "status_since": "2026-12-01T21:18:32+00:00"
+   "status_since": "2026-11-10T01:26:38+00:00"
   },
   {
    "store_id": "journalshop",
@@ -26593,7 +26593,7 @@
    "title": "Hobonichi 2027 Weeks: Moomin - At the Table [ENG]",
    "error": null,
    "first_seen": "2026-11-10T01:26:41+00:00",
-   "status_since": "2026-12-01T21:18:35+00:00"
+   "status_since": "2026-11-29T15:48:45+00:00"
   },
   {
    "store_id": "journalshop",
@@ -26610,7 +26610,7 @@
    "title": "Hobonichi 2027 Weeks: Yumi Kitagishi - White Cat Wallpaper [ENG]",
    "error": null,
    "first_seen": "2026-11-10T01:26:44+00:00",
-   "status_since": "2026-12-01T21:18:37+00:00"
+   "status_since": "2026-11-10T01:26:44+00:00"
   },
   {
    "store_id": "journalshop",
@@ -26627,7 +26627,7 @@
    "title": "Hobonichi 2027 Weeks: tanakadaisuke - Starlight [ENG]",
    "error": null,
    "first_seen": "2026-11-10T01:26:46+00:00",
-   "status_since": "2026-12-01T21:18:40+00:00"
+   "status_since": "2026-11-10T01:26:46+00:00"
   },
   {
    "store_id": "journalshop",
@@ -26644,7 +26644,7 @@
    "title": "Hobonichi 2027 Weeks: Colors - Pink Sapphire [ENG]",
    "error": null,
    "first_seen": "2026-11-10T01:26:49+00:00",
-   "status_since": "2026-12-01T21:18:42+00:00"
+   "status_since": "2026-11-10T01:26:49+00:00"
   },
   {
    "store_id": "journalshop",
@@ -26661,7 +26661,7 @@
    "title": "Hobonichi 2027 Weeks: Colors - Sea Glass [ENG]",
    "error": null,
    "first_seen": "2026-11-10T01:26:52+00:00",
-   "status_since": "2026-12-01T21:18:45+00:00"
+   "status_since": "2026-11-10T01:26:52+00:00"
   },
   {
    "store_id": "journalshop",
@@ -26678,7 +26678,7 @@
    "title": "Hobonichi 2027 Weeks: V&A Series - Welcome to the V&A [ENG]",
    "error": null,
    "first_seen": "2026-11-10T01:26:54+00:00",
-   "status_since": "2026-12-01T21:18:48+00:00"
+   "status_since": "2026-11-10T01:26:54+00:00"
   },
   {
    "store_id": "journalshop",
@@ -26695,7 +26695,7 @@
    "title": "Hobonichi 2027 Weeks: V&A Series - Leicester [ENG]",
    "error": null,
    "first_seen": "2026-11-10T01:26:57+00:00",
-   "status_since": "2026-12-01T21:18:50+00:00"
+   "status_since": "2026-11-10T01:26:57+00:00"
   },
   {
    "store_id": "journalshop",
@@ -26712,7 +26712,7 @@
    "title": "Hobonichi 2027 Weeks: Shirt Fabric - Graph Plaid [ENG]",
    "error": null,
    "first_seen": "2026-11-10T01:27:00+00:00",
-   "status_since": "2026-12-01T21:18:53+00:00"
+   "status_since": "2026-11-10T01:27:00+00:00"
   },
   {
    "store_id": "journalshop",
@@ -26729,7 +26729,7 @@
    "title": "Hobonichi 2027 Weeks: Paper Series - Frosty Jade [ENG]",
    "error": null,
    "first_seen": "2026-11-10T01:27:02+00:00",
-   "status_since": "2026-12-01T21:18:56+00:00"
+   "status_since": "2026-11-10T01:27:02+00:00"
   },
   {
    "store_id": "journalshop",
@@ -26763,7 +26763,7 @@
    "title": "Hobonichi 2027 Weeks: Akiko Miyakoshi - Once, in Spring [ENG]",
    "error": null,
    "first_seen": "2026-11-15T01:03:41+00:00",
-   "status_since": "2026-12-01T21:19:01+00:00"
+   "status_since": "2026-11-15T01:03:41+00:00"
   },
   {
    "store_id": "journalshop",
@@ -26780,7 +26780,7 @@
    "title": "Hobonichi 2027 Weeks: Hiroko Kubota - Meteor Shower in the Light Blue Forest [ENG]",
    "error": null,
    "first_seen": "2026-11-15T01:03:44+00:00",
-   "status_since": "2026-12-01T21:19:04+00:00"
+   "status_since": "2026-11-15T01:03:44+00:00"
   },
   {
    "store_id": "journalshop",
@@ -26797,7 +26797,7 @@
    "title": "Hobonichi 2027 Weeks: Moomin - A Day in the Life of Snufkin [ENG]",
    "error": null,
    "first_seen": "2026-11-10T01:27:08+00:00",
-   "status_since": "2026-12-01T21:19:06+00:00"
+   "status_since": "2026-11-10T01:27:08+00:00"
   },
   {
    "store_id": "journalshop",
@@ -26814,7 +26814,7 @@
    "title": "Hobonichi 2027 Weeks: Bow & Tie - Sheep Sheep Sheep [ENG]",
    "error": null,
    "first_seen": "2026-11-10T01:27:10+00:00",
-   "status_since": "2026-12-01T21:19:09+00:00"
+   "status_since": "2026-11-10T01:27:10+00:00"
   },
   {
    "store_id": "journalshop",
@@ -26831,7 +26831,7 @@
    "title": "Hobonichi 2027 Weeks: Leather - Forest Green [ENG]",
    "error": null,
    "first_seen": "2026-11-10T01:27:13+00:00",
-   "status_since": "2026-12-01T21:19:12+00:00"
+   "status_since": "2026-11-10T01:27:13+00:00"
   },
   {
    "store_id": "journalshop",
@@ -26848,7 +26848,7 @@
    "title": "Hobonichi 2027 Weeks Mega: Colors - Midnight Blue [ENG]",
    "error": null,
    "first_seen": "2026-11-10T01:27:16+00:00",
-   "status_since": "2026-12-01T21:19:14+00:00"
+   "status_since": "2026-11-10T01:27:16+00:00"
   },
   {
    "store_id": "journalshop",
@@ -26865,7 +26865,7 @@
    "title": "Hobonichi 2027 Weeks Mega: Bow & Tie - Candy Dream [ENG]",
    "error": null,
    "first_seen": "2026-11-10T01:27:18+00:00",
-   "status_since": "2026-12-01T21:19:17+00:00"
+   "status_since": "2026-11-10T01:27:18+00:00"
   },
   {
    "store_id": "journalshop",
@@ -28465,7 +28465,7 @@
    "title": "Hobonichi Techo 2027 - A6 Cover Only - beautiful people: Nothing to Hide (Green)",
    "error": null,
    "first_seen": "2026-11-10T00:13:19+00:00",
-   "status_since": "2026-12-01T21:18:19+00:00"
+   "status_since": "2026-11-10T00:13:19+00:00"
   },
   {
    "store_id": "buchan",
@@ -28482,7 +28482,7 @@
    "title": "Hobonichi Techo 2027 - A5 Cover Only - Beautiful People: Nothing to Hide (Pink)",
    "error": null,
    "first_seen": "2026-11-10T00:13:21+00:00",
-   "status_since": "2026-12-01T21:18:21+00:00"
+   "status_since": "2026-11-10T00:13:21+00:00"
   },
   {
    "store_id": "buchan",
@@ -28499,7 +28499,7 @@
    "title": "Hobonichi Techo 2027 - Weeks Cover  - beautiful people: Nothing to Hide (Yellow)",
    "error": null,
    "first_seen": "2026-11-10T00:34:40+00:00",
-   "status_since": "2026-12-01T21:18:24+00:00"
+   "status_since": "2026-11-10T00:34:40+00:00"
   },
   {
    "store_id": "buchan",
@@ -28584,7 +28584,7 @@
    "title": "Hobonichi Techo 2027 - Weeks/Wallet Planner Book -  Canaria Yellow [English/Tall & Slim/Jan Start]",
    "error": null,
    "first_seen": "2026-11-10T01:26:54+00:00",
-   "status_since": "2026-12-01T21:18:37+00:00"
+   "status_since": "2026-11-10T01:26:54+00:00"
   },
   {
    "store_id": "buchan",
@@ -28618,7 +28618,7 @@
    "title": "Hobonichi Techo 2027 - Weeks/Wallet Planner Book - White Cat Wallpaper [English/Tall & Slim/Jan Start]",
    "error": null,
    "first_seen": "2026-11-10T01:26:59+00:00",
-   "status_since": "2026-12-01T21:18:42+00:00"
+   "status_since": "2026-11-10T01:26:59+00:00"
   },
   {
    "store_id": "buchan",
@@ -28635,7 +28635,7 @@
    "title": "Hobonichi Techo 2027 - Weeks/Wallet Planner Book - Starlight [English/Tall & Slim/Jan Start]",
    "error": null,
    "first_seen": "2026-11-10T01:27:02+00:00",
-   "status_since": "2026-12-01T21:18:45+00:00"
+   "status_since": "2026-11-10T01:27:02+00:00"
   },
   {
    "store_id": "buchan",
@@ -28652,7 +28652,7 @@
    "title": "Hobonichi Techo 2027 - Weeks/Wallet Planner Book -  Pink Sapphire [English/Tall & Slim/Jan Start]",
    "error": null,
    "first_seen": "2026-11-10T01:27:04+00:00",
-   "status_since": "2026-12-01T21:18:47+00:00"
+   "status_since": "2026-11-10T01:27:04+00:00"
   },
   {
    "store_id": "buchan",
@@ -28669,7 +28669,7 @@
    "title": "Hobonichi Techo 2027 - Weeks/Wallet Planner Book -  Sea Glass [English/Tall & Slim/Jan Start]",
    "error": null,
    "first_seen": "2026-11-10T01:27:07+00:00",
-   "status_since": "2026-12-01T21:18:50+00:00"
+   "status_since": "2026-11-10T01:27:07+00:00"
   },
   {
    "store_id": "buchan",
@@ -28686,7 +28686,7 @@
    "title": "Hobonichi Techo 2027 - Weeks/Wallet Planner Book - Welcome to the V&A [English/Tall & Slim/Jan Start]",
    "error": null,
    "first_seen": "2026-11-10T01:27:09+00:00",
-   "status_since": "2026-12-01T21:18:53+00:00"
+   "status_since": "2026-11-10T01:27:09+00:00"
   },
   {
    "store_id": "buchan",
@@ -28703,7 +28703,7 @@
    "title": "Hobonichi Techo 2027 - Weeks/Wallet Planner Book - Leicester [English/Tall & Slim/Jan Start]",
    "error": null,
    "first_seen": "2026-11-10T01:27:12+00:00",
-   "status_since": "2026-12-01T21:18:55+00:00"
+   "status_since": "2026-11-10T01:27:12+00:00"
   },
   {
    "store_id": "buchan",
@@ -28720,7 +28720,7 @@
    "title": "Hobonichi Techo 2027 - Weeks/Wallet Planner Book - Graph Plaid [English/Tall & Slim/Jan Start]",
    "error": null,
    "first_seen": "2026-11-10T01:27:15+00:00",
-   "status_since": "2026-12-01T21:18:58+00:00"
+   "status_since": "2026-11-10T01:27:15+00:00"
   },
   {
    "store_id": "buchan",
@@ -28737,7 +28737,7 @@
    "title": "Hobonichi Techo 2027 - Weeks/Wallet Planner Book - Frosty Jade [English/Tall & Slim/Jan Start]",
    "error": null,
    "first_seen": "2026-11-10T01:27:17+00:00",
-   "status_since": "2026-12-01T21:19:00+00:00"
+   "status_since": "2026-11-10T01:27:17+00:00"
   },
   {
    "store_id": "buchan",
@@ -28754,7 +28754,7 @@
    "title": "Hobonichi Techo 2027 - Weeks/Wallet Planner Book - Floral Remedy [English/Tall & Slim/Jan Start]",
    "error": null,
    "first_seen": "2026-11-10T01:27:20+00:00",
-   "status_since": "2026-12-01T21:19:03+00:00"
+   "status_since": "2026-11-10T01:27:20+00:00"
   },
   {
    "store_id": "buchan",
@@ -28771,7 +28771,7 @@
    "title": "Hobonichi Techo 2027 - Weeks/Wallet Planner Book - Once, in Spring [English/Tall & Slim/Jan Start]",
    "error": null,
    "first_seen": "2026-11-15T01:03:52+00:00",
-   "status_since": "2026-12-01T21:19:06+00:00"
+   "status_since": "2026-11-15T01:03:52+00:00"
   },
   {
    "store_id": "buchan",
@@ -28788,7 +28788,7 @@
    "title": "Hobonichi Techo 2027 - Weeks/Wallet Planner Book - Meteor Shower in the Light Blue Forest [English/Tall & Slim/Jan Start]",
    "error": null,
    "first_seen": "2026-11-15T01:03:55+00:00",
-   "status_since": "2026-12-01T21:19:08+00:00"
+   "status_since": "2026-11-15T01:03:55+00:00"
   },
   {
    "store_id": "buchan",
@@ -28805,7 +28805,7 @@
    "title": "Hobonichi Techo 2027 - Weeks/Wallet Planner Book - A Day in the Life of Snufkin [English/Tall & Slim/Jan Start]",
    "error": null,
    "first_seen": "2026-11-10T01:27:23+00:00",
-   "status_since": "2026-12-01T21:19:11+00:00"
+   "status_since": "2026-11-10T01:27:23+00:00"
   },
   {
    "store_id": "buchan",
@@ -28822,7 +28822,7 @@
    "title": "Hobonichi Techo 2027 - Weeks/Wallet Planner Book - Sheep Sheep Sheep [English/Tall & Slim/Jan Start]",
    "error": null,
    "first_seen": "2026-11-10T01:27:25+00:00",
-   "status_since": "2026-12-01T21:19:13+00:00"
+   "status_since": "2026-11-10T01:27:25+00:00"
   },
   {
    "store_id": "buchan",
@@ -28839,7 +28839,7 @@
    "title": "Hobonichi Techo 2027 - Weeks/Wallet Planner Book MEGA - Midnight Blue [English/Tall & Slim/Jan Start]",
    "error": null,
    "first_seen": "2026-11-10T01:27:28+00:00",
-   "status_since": "2026-12-01T21:19:16+00:00"
+   "status_since": "2026-11-23T22:41:42+00:00"
   },
   {
    "store_id": "buchan",
@@ -28856,7 +28856,7 @@
    "title": "Hobonichi Techo 2027 - Weeks/Wallet Planner Book MEGA - Candy Dream [English/Tall & Slim/Jan Start]",
    "error": null,
    "first_seen": "2026-11-10T01:27:30+00:00",
-   "status_since": "2026-12-01T21:19:19+00:00"
+   "status_since": "2026-11-10T01:27:30+00:00"
   },
   {
    "store_id": "buchan",
