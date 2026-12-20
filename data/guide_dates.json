@@ -1,7 +1,7 @@
 {
  "build_christmas_cutoffs": {
-  "date": "2026-12-19",
-  "hash": "f66917e536926d55"
+  "date": "2026-12-20",
+  "hash": "c130d977f001fcca"
  },
  "build_dotgrid_guide": {
   "date": "2026-12-15",
@@ -16,8 +16,8 @@
   "hash": "b7d6a2fc05a39e03"
  },
  "build_hobonichi": {
-  "date": "2026-12-14",
-  "hash": "d69c6f221b75cad1"
+  "date": "2026-12-20",
+  "hash": "c059c50c6beae7ad"
  },
  "build_inkvent": {
   "date": "2026-12-15",
@@ -28,8 +28,8 @@
   "hash": "e335e88700dc3d00"
  },
  "build_japanese_edition": {
-  "date": "2026-12-14",
-  "hash": "5160eaae56eef0d2"
+  "date": "2026-12-20",
+  "hash": "15312c0cbf28faea"
  },
  "build_tn_sizes": {
   "date": "2026-11-16",

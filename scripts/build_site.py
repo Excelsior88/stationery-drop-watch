@@ -1904,6 +1904,7 @@ def build_hobonichi():
   <h2>Ordering direct from Hobonichi (1101.com)</h2>
   <ul>
     <li>Normal dispatch is 1–3 business days, and up to 10 business days after a new release. Restocked items may take longer. Check the product page <a href="#s-1101">[Hobonichi]</a>.</li>
+    <li>New Year holidays: from December 26, 2026 to January 5, 2027 Japan time, the Hobonichi Store is closed. Orders for items in stock are still accepted while the Hobonichi Online Store is closed. Orders received during the closure are shipped in the order they were received. If items with different shipping dates are ordered together, nothing is shipped until all items in the order are available. For international orders and domestic (Japan) orders, the final shipment of the year is December 29 (for orders placed by December 27), and shipments after the holidays are from January 4 onward. Email inquiries sent after 5:00 PM on December 25 Japan time are answered starting January 6th, in the order they were received <a href="#s-new-year">[Hobonichi]</a>.</li>
     <li>Combined orders ship together once the latest item is ready <a href="#s-1101">[Hobonichi]</a>.</li>
     <li>International orders ship from Japan via FedEx. Customs and import fees vary by country, and Hobonichi cannot estimate them in advance <a href="#s-1101">[Hobonichi]</a>.</li>
     <li>EU customers: Hobonichi says it will temporarily suspend sales of 2027 paper products (Techo books, HON, Weeks, notebooks, memo pads, sticky notes, stickers) to the EU, including Northern Ireland, on its official site starting 11:00 AM JST on December 15, 2026 (9:00 PM ET on December 14). The suspension is scheduled to last until early to mid-January 2027, and the resumption date may change. Standalone covers are not affected <a href="#s-eu">[Hobonichi]</a>.</li>
@@ -1927,6 +1928,7 @@ def build_hobonichi():
   <li id="s-hon"><a href="https://www.1101.com/store/techo/en/magazine/hon/" rel="noopener" target="_blank">Hobonichi 2027 lineup page</a>, Hobonichi (official). One Piece sale time and which books have an April-start.</li>
   <li id="s-exclusive-end"><a href="https://www.1101.com/store/techo/en/information/#wQD2SxMBpY" rel="noopener" target="_blank">Notice Regarding the End of the 2027 Hobonichi Store Exclusive</a>, Hobonichi (official, September 29, 2026). The January-start bonus items are no longer available through the Hobonichi Online Store.</li>
   <li id="s-eu"><a href="https://www.1101.com/store/techo/en/information/#JvVidWHMnG" rel="noopener" target="_blank">Important Notice for Customers Shipping to the EU: Regarding the Purchase of Paper Products</a>, Hobonichi (official, December 1, 2026). The EU sales suspension for 2027 paper products and the Spring 2027 EU shipping limits.</li>
+  <li id="s-new-year"><a href="https://www.1101.com/store/techo/en/information/#Ob5V6v0Hrm" rel="noopener" target="_blank">Notice of shipping and inquiries during the New Year Holidays</a>, Hobonichi (official, December 16, 2026). Store closure from December 26, 2026 to January 5, 2027 Japan time, and the year-end shipping and inquiry schedule.</li>
   <li id="s-faq-april"><a href="https://www.1101.com/store/techo/en/faq/articles/4889929315230.html" rel="noopener" target="_blank">April-start editions</a>, Hobonichi FAQ (official). Which 2027 books come in April-start.</li>
   <li id="s-faq-spring"><a href="https://www.1101.com/store/techo/en/faq/articles/4889951964190.html" rel="noopener" target="_blank">Spring lineup guidance</a>, Hobonichi FAQ (official). How April-start overlaps with sold-out January-start items.</li>
   <li id="s-faq-restock"><a href="https://www.1101.com/store/techo/en/faq/articles/4889935437854.html" rel="noopener" target="_blank">Restock notices</a>, Hobonichi FAQ (official). Product-page restock decisions, and which items restock emails cover.</li>
@@ -5256,6 +5258,7 @@ def build_japanese_edition():
         (u_sun, "What are the types of techo that begin starting Sunday?", "help page, updated Aug 20, 2025"),
         (u_sale, "When will the April-start edition go on sale?", "help page"),
         (u_shop, "Hobonichi Techo 2027 shopping guide", "release dates, shipping, customs duties"),
+        ("https://www.1101.com/store/techo/en/information/#Ob5V6v0Hrm", "Notice of shipping and inquiries during the New Year Holidays", "December 16, 2026"),
         (u_eu, "Notice for Customers Shipping to the EU: Regarding the Purchase of Paper Products", "December 1, 2026"),
         (u_orig, "Original type guide, 2027", "daily quotes, holidays, month-opening pages"),
         (u_ob_jp, "Japanese Original book page, 2027 January-start", "specifications"),
@@ -5376,7 +5379,7 @@ def build_japanese_edition():
 </ul>
 <h3>Good for both January- and April-start orders</h3>
 <ul>
-  <li><strong>Shipping from the Hobonichi Store:</strong> international orders go by FedEx, to places FedEx serves. The shipping fee shows on the final confirmation screen before you pay. Most items ship within 1 to 3 business days of the order, and right after a new release it can take up to 10 business days {a(u_shop, "[Hobonichi]")}.</li>
+  <li><strong>Shipping from the Hobonichi Store:</strong> international orders go by FedEx, to places FedEx serves. The shipping fee shows on the final confirmation screen before you pay. Most items ship within 1 to 3 business days of the order, and right after a new release it can take up to 10 business days {a(u_shop, "[Hobonichi]")}. From December 26, 2026 to January 5, 2027 Japan time, the Hobonichi Store is closed for the year-end and New Year holidays. Orders for items in stock are still accepted during that closure. The shipping and inquiry schedule is in Hobonichi's December 16, 2026 notice {a("https://www.1101.com/store/techo/en/information/#Ob5V6v0Hrm", "[Hobonichi]")} and on the <a href="hobonichi-2027/#ordering-direct">2027 calendar</a>.</li>
   <li><strong>Customs duties and import taxes:</strong> depending on your country, they're paid at checkout, paid to the carrier on delivery, or you pick one at checkout. The checkout page shows which applies {a(u_shop, "[Hobonichi]")}.</li>
 </ul>
 <p>Our <a href="{WTB_SLUG}/">where-to-buy guide</a> covers the 2027 January-start books and the <a href="{HOBO_TRACKER}">Hobonichi restock tracker</a> shows live stock. For dates, see the <a href="hobonichi-2027/">2027 launch and restock calendar</a>.</p>
@@ -6453,6 +6456,19 @@ def christmas_ahead_sentence(now=None):
     verb = "is" if len(labels) == 1 else "are"
     return f"The earliest shop {word} still ahead {verb} {when} ({names_and(labels)})."
 
+def hobonichi_new_year_xmas_note():
+    """Visible note on the Christmas guide, outside the cutoff table.
+
+    Hobonichi's December 16, 2026 notice is a New Year shipping schedule. December 27
+    is not a Christmas delivery date, so the shop stays in the not-posted list.
+    A morning refresh that rewrites shop rows must keep the call to this function.
+    """
+    return """<section class="card" id="hobonichi-new-year">
+  <h2>Hobonichi posted a New Year shipping schedule, not a Christmas cutoff</h2>
+  <p>Hobonichi Online Store (official) has not posted a last day to order for Christmas delivery. It stays off the Christmas cutoff table. On December 16, 2026 it posted a separate notice, Notice of shipping and inquiries during the New Year Holidays. From December 26, 2026 to January 5, 2027 Japan time, the Hobonichi Store is closed. That schedule is not a Christmas delivery cutoff. <a href="#src-xmas-21">[21]</a> The shipping dates from that notice are on our <a href="/hobonichi-2027/#ordering-direct">2027 calendar</a>.</p>
+</section>"""
+
+
 def build_christmas_cutoffs():
     """Last day to order for Christmas delivery (2026): only dates each shop published, plus carrier dates."""
     fname = XMAS_SLUG + "/"
@@ -6649,11 +6665,12 @@ def build_christmas_cutoffs():
   {region_legend(list(XMAS_POSTED_IDS))}
   {table}
 </section>
+{hobonichi_new_year_xmas_note()}
 <section class="card" id="not-posted">
   <details class="guide-fold">
     <summary>Show {n_waiting} shops that haven't posted yet</summary>
     <div class="guide-fold-body">
-      <p>We looked for a 2026 holiday or Christmas last-order date on each of these shops, and none had posted a 2026 cutoff yet. A few still show an older year's schedule, or a shipping estimate that is not the shop's own last-order date. Those are not listed as 2026 cutoffs.</p>
+      <p>We looked for a 2026 holiday or Christmas last-order date on each of these shops, and none had posted a 2026 cutoff yet. A few still show an older year's schedule, or a shipping estimate that is not the shop's own last-order date. Those are not listed as 2026 cutoffs. Hobonichi Online Store (official) is listed here because it has not posted a Christmas delivery cutoff. Its December 16, 2026 notice is a New Year shipping schedule. See the note above.</p>
       {region_legend([sid for sid, _name in not_posted])}
       {waiting}
     </div>
@@ -6713,6 +6730,7 @@ def build_christmas_cutoffs():
   <li id="src-xmas-18"><a href="https://assets.ups.com/adobe/assets/urn:aaid:aem:e8548535-8096-4fa9-9cef-2b81aef7c26c/original/as/year-end-holiday-schedule-us-en.pdf" rel="noopener" target="_blank">2026 Year-End Holiday Schedule</a> (PDF), UPS. Last days to ship for December 24 delivery, read {checked}.</li>
   <li id="src-xmas-19"><a href="https://www.fedex.com/content/dam/fedex/us-united-states/services/2026_Peak_Last_Day_to_ship.pdf" rel="noopener" target="_blank">2026 Peak last day to ship</a> (PDF), FedEx. Arrival by December 24, 2026, read {checked}.</li>
   <li id="src-xmas-20"><a href="https://www.fedex.com/en-us/holiday/last-days-to-ship.html" rel="noopener" target="_blank">Last days to ship</a>, FedEx, read {checked}.</li>
+  <li id="src-xmas-21"><a href="https://www.1101.com/store/techo/en/information/#Ob5V6v0Hrm" rel="noopener" target="_blank">Notice of shipping and inquiries during the New Year Holidays</a>, Hobonichi (official, December 16, 2026). Year-end and New Year store closure and shipping schedule. This is not a Christmas delivery cutoff.</li>
 </ol>
 {related_block(fname)}
 </article>"""
