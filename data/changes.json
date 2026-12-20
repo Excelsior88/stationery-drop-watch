@@ -12804,5 +12804,25 @@
   "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-yumi-kitagishi-white-cat-wallpaper-january-start",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T23:25:38+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "Hobonichi · Graph notebook A6",
+  "url": "https://www.buchanst.com/products/hobonichi-a6-plain-notebook-grid",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T23:25:53+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "Hobonichi · Lined notebook A5",
+  "url": "https://www.buchanst.com/products/hobonichi-a5-plain-notebook-lined",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
