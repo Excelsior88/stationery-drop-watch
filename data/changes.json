@@ -12277,5 +12277,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T04:18:19+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Original A6 book (English)",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-2027-english-original-book-a6-size-daily-jan-start-mon-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T04:26:24+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Colors: Poppy Red",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-colors-poppy-red",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
