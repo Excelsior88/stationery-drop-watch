@@ -12673,5 +12673,34 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T21:03:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T21:07:58+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Original Kraft · Plain",
+  "url": "https://www.jennibick.com/products/field-notes-original-kraft-memo-book-set-of-3?variant=41520818454627",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T21:08:34+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "National Parks · Series E",
+  "url": "https://www.jennibick.com/products/field-notes-national-parks-series-e-memo-book-set-of-3",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
