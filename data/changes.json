@@ -12644,5 +12644,24 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T19:24:59+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · Liberty Fabrics: Floral Remedy",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-liberty-fabrics-floral-remedy-january-start",
+  "from": "preorder",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T19:27:59+00:00",
+  "store_id": "zakkajoy",
+  "store": "Zakka Joy",
+  "label": "Hobonichi · Blank notebook A5",
+  "url": "https://zakkajoy.com/products/hobonichi-blank-notebooks?variant=43490948677701",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
