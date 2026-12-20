@@ -382,10 +382,21 @@ class PageFilterMarkupTests(unittest.TestCase):
         oe = None
         for g in site.GROUPS:
             pages.append(site.build_group(g, oe))
+        extra_everyday = [q for q, _html, _plain in site.everyday_stock_faq()]
         for name, doc in pages:
             questions = re.findall(r'<details class="faq-item"><summary>(.*?)</summary>', doc)
-            self.assertEqual(questions[:3], [site.E(q) for q in shared], name)
-            self.assertEqual(len(questions), 4, name)
+            if name.startswith("everyday-notebooks"):
+                # Dec 16 AEO: live stock questions sit first, then the shared three, then the tracker note.
+                self.assertEqual(questions[:len(extra_everyday)], [site.E(q) for q in extra_everyday], name)
+                self.assertEqual(
+                    questions[len(extra_everyday):len(extra_everyday) + 3],
+                    [site.E(q) for q in shared],
+                    name,
+                )
+                self.assertEqual(len(questions), 4 + len(extra_everyday), name)
+            else:
+                self.assertEqual(questions[:3], [site.E(q) for q in shared], name)
+                self.assertEqual(len(questions), 4, name)
             self.assertNotIn('faq-item" open', doc, name)
             self.assertNotIn("<ul>\n        <li>Statuses are exactly", doc, name)
             for q in removed:

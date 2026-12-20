@@ -467,7 +467,14 @@ class ShopSeeInsideTests(unittest.TestCase):
             self.assertIn('class="shop-inside"><summary>Details</summary><ul class="small">', html)
             self.assertIn(button, html)
             self.assertGreater(html.rfind(button), html.find("<summary>Details</summary>"))
-            self.assertTrue(html.rstrip().endswith(f"{button}</a></div></li>"))
+            ending = html.rstrip()
+            buy = f"{button}</a>"
+            # Book cards may add the owner-approved "About this journal" link after the buy button.
+            self.assertTrue(
+                ending.endswith(f"{buy}</div></li>")
+                or (buy in ending and ending.endswith('About this journal</a></div></li>')),
+                ending[-180:],
+            )
             self.assertNotIn('<details class="shop-inside" open', html)
             if "<summary>See inside</summary>" in html:
                 self.assertIn("<summary>See inside</summary>", rest)

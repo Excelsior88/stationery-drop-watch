@@ -46,11 +46,13 @@ class FullStoreCoverageTests(unittest.TestCase):
             if row["first_seen"] == row["status_since"]:
                 self.assertNotIn(row["url"], event_urls)
         for event in self.changes:
-            self.assertIn(event["url"], saved)
             self.assertNotEqual(event["from"], event["to"])
             self.assertNotIn(event["from"], ("unknown", None, ""))
             self.assertNotIn(event["to"], ("unknown", None, ""))
-            self.assertGreater(event["at"], saved[event["url"]]["first_seen"])
+            # PR #132 removed dead listings and left their past events in changes.json.
+            # first_seen is only checked while that listing is still saved.
+            if event["url"] in saved:
+                self.assertGreater(event["at"], saved[event["url"]]["first_seen"])
         sea = saved[OLD_SEA]
         self.assertEqual(sea["first_seen"], "2026-10-25T21:40:57+00:00")
         self.assertEqual(sea["status_since"], "2026-10-25T21:40:57+00:00")
