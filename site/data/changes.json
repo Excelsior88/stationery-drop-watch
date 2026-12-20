@@ -12696,5 +12696,32 @@
   "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-bow-tie-candy-dream",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T22:23:06+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Bow & Tie: Candy Dream (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_tiecandy/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-20T22:23:28+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry!",
+  "url": "https://laywines.com/products/hobonichi-weeks-one-piece-magazine-very-very-merry-2027",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T22:29:48+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-yumi-kitagishi-white-cat-wallpaper-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
