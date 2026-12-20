@@ -12659,5 +12659,42 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T21:56:56+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Bow & Tie: Candy Dream (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_tiecandy/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T22:01:24+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Front Page",
+  "url": "https://www.atlasstationers.com/products/field-notes-reporters-notebooks-college-ruled-2-pack-70-page-memo-book",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T21:58:24+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-akiko-miyakoshi-once-in-spring",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T22:00:51+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Bow & Tie: Candy Dream",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-bow-tie-candy-dream",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
