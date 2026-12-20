@@ -65,7 +65,10 @@ class PrintDropCardTests(unittest.TestCase):
         self.assertEqual(doc.count('class="signup-strip'), 1)
 
     def test_icon_is_local(self):
-        self.assertTrue((site.SITE / site.PRINT_DROP_ICON.lstrip("/")).is_file())
+        # PRINT_DROP_ICON carries a cache-busting query (?v=...) so browsers fetch the current mark.
+        path = site.PRINT_DROP_ICON.split("?", 1)[0]
+        self.assertTrue(path.startswith("/assets/"))
+        self.assertTrue((site.SITE / path.lstrip("/")).is_file())
 
 
 if __name__ == "__main__":

@@ -7237,15 +7237,6 @@
   "to": "sold_out"
  },
  {
-  "at": "2026-12-14T04:23:47+00:00",
-  "store_id": "minimaru",
-  "store": "Minimaru",
-  "label": "Weeks · tanakadaisuke: Starlight",
-  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-tanakadaisuke-starlight-4580812709897",
-  "from": "sold_out",
-  "to": "in_stock"
- },
- {
   "at": "2026-12-14T04:23:50+00:00",
   "store_id": "minimaru",
   "store": "Minimaru",
@@ -7415,15 +7406,6 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/",
   "from": "sold_out",
   "to": "in_stock"
- },
- {
-  "at": "2026-12-14T10:23:42+00:00",
-  "store_id": "minimaru",
-  "store": "Minimaru",
-  "label": "Weeks · tanakadaisuke: Starlight",
-  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-tanakadaisuke-starlight-4580812709897",
-  "from": "in_stock",
-  "to": "sold_out"
  },
  {
   "at": "2026-12-14T10:47:41+00:00",
@@ -9161,6 +9143,3166 @@
   "label": "A5 blank · Storybook in Olive",
   "url": "https://www.archerandolive.com/products/storybook-in-olive-copy?variant=47128962662555",
   "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T14:51:45+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "HON A5 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room",
+  "url": "https://www.thejournalshop.com/products/hobonichi-2027-hon-a5-yumi-kitagishi-white-cat-and-rabbit-s-tea-room",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T15:17:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T15:17:45+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Colors: Midnight Blue",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-colors-midnight-blue",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T15:18:03+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · tanakadaisuke: Starlight",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-tanakadaisuke-starlight",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T15:18:17+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Shirt Fabric: Graph Plaid",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-shirt-fabric-graph-plaid",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T15:18:22+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Liberty Fabrics: Floral Remedy",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-liberty-fabrics-floral-remedy",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T15:18:24+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-akiko-miyakoshi-once-in-spring",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T15:18:35+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "HON A5 · Bow & Tie: Sheep Sheep Sheep",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-a5-hon-english-bow-tie-sheep-sheep-sheep",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T15:18:55+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-moomin-a-day-in-the-life-of-snufkin",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T15:18:58+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-bow-tie-sheep-sheep-sheep",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T15:19:09+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks Mega · Colors: Poppy Red",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-mega-weeks-colors-poppy-red",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T15:20:16+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Colors: Poppy Red",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-colors-poppy-red",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T15:20:24+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-a5-hon-english-hiroko-kubota-string-telephone-until-the-moon-is-full",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T15:20:42+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Smooth: Lavender Milk",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-smooth-lavender-milk",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T15:20:55+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "HON A6 · V&A Series: Vine",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-a6-hon-english-v-a-series-vine",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T15:20:58+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Yoshie Watanabe: Petit Bloom",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-yoshie-watanabe-petit-bloom",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T16:03:20+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T16:03:43+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · tanakadaisuke: Starlight",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-tanakadaisuke-starlight",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T16:48:36+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "HON A5 · Bow & Tie: Sheep Sheep Sheep",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-a5-hon-english-bow-tie-sheep-sheep-sheep",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T17:21:27+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "HON A6 · V&A Series: Vine",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-a6-hon-planner-v-a-series-vine-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T17:25:08+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · Paper Series: Black Argyle",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-paper-series-black-argyle",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T17:24:54+00:00",
+  "store_id": "leuchtturm-us",
+  "store": "Leuchtturm1917 (official)",
+  "label": "Hardcover Medium (A5) · ruled · Black",
+  "url": "https://www.leuchtturm1917.us/products/hardcover-notebook?variant=48072862236917",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T18:26:48+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Rhodiarama hardcover A5 · lined · Poppy",
+  "url": "https://www.dromgooles.com/products/rhodia-rhodiarama-webnotebook-a5-lined-hardcover-poppy",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T18:24:44+00:00",
+  "store_id": "leuchtturm-us",
+  "store": "Leuchtturm1917 (official)",
+  "label": "Hardcover Medium (A5) · dotted · Black",
+  "url": "https://www.leuchtturm1917.us/products/hardcover-notebook?variant=48072862597365",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T18:53:54+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · V&A: Welcome to the V&A",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-v-a-series-welcome-to-the-v-a",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T18:54:48+00:00",
+  "store_id": "leuchtturm-us",
+  "store": "Leuchtturm1917 (official)",
+  "label": "Hardcover Medium (A5) · dotted · Forest Green",
+  "url": "https://www.leuchtturm1917.us/products/hardcover-notebook?variant=48072865677557",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T19:22:37+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "No. 18 A4 pad · blank · Black",
+  "url": "https://www.jennibick.com/products/rhodia-classic-notepad-8-25-x-11-75-set-of-2?variant=12984313544803",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T19:50:42+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "Hardcover Medium (A5) · ruled · Navy",
+  "url": "https://www.thejournalshop.com/products/leuchtturm1917-classic-hardcover-notebook-a5?variant=42957432094954",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T19:50:42+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "Hardcover Medium (A5) · blank · Port Red",
+  "url": "https://www.thejournalshop.com/products/leuchtturm1917-classic-hardcover-notebook-a5?variant=42957432815850",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T19:50:42+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "Hardcover Medium (A5) · dotted · Rising Sun",
+  "url": "https://www.thejournalshop.com/products/leuchtturm1917-classic-hardcover-notebook-a5?variant=42957120012522",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T19:50:42+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "Hardcover Medium (A5) · dotted · Stone Blue",
+  "url": "https://www.thejournalshop.com/products/leuchtturm1917-classic-hardcover-notebook-a5?variant=42957120078058",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-16T20:52:23+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks Mega · Colors: Canaria Yellow",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-mega-colors-canaria-yellow",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T20:54:16+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "A6 cover · Yumi Kitagishi: White Cat House",
+  "url": "https://takenotestore.ca/products/hobonichi-cover-a6-yumi-kitagishi-white-cat-house",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T20:54:55+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · Natal Design: Lucky Swallow",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-natal-design-lucky-swallow",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T21:25:18+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · Colors: Poppy Red",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-colours-poppy-red-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T21:48:50+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-hiroko-kubota-meteor-shower-in-the-light-blue-forest",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-16T23:48:12+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T00:22:30+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "A5 cover · Moomin: My Yard (Pink Gray)",
+  "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-cousin-a5-planner-cover-moomin-my-yard-pink-gray",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T00:47:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T01:48:17+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · V&A: Welcome to the V&A",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-v-a-series-welcome-to-the-v-a-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T02:17:44+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · V&A: Welcome to the V&A (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_vawelcome/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T02:17:44+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · V&A: Welcome to the V&A (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_vawelcome/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T02:17:44+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Liberty Fabrics: Floral Remedy (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_libertyfloral/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T02:17:44+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T02:17:44+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T02:17:44+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Bow & Tie: Sheep Sheep Sheep (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_tiesheep/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T02:47:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Poppy Red (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorspred/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T02:47:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry! (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_opmmerry/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T02:50:45+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-a5-hon-planner-hiroko-kubota-string-telephone-until-the-moon-is-full-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T03:31:34+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry! (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_opmmerry/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T04:17:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry! (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_opmmerry/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T04:20:16+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "A5 cover · Colors: Mango Latte",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-a5-cousin-cover-colors-mango-latte",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T04:47:53+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Shirt Fabric: Graph Plaid (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T04:47:53+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Sneaker: Mandarin Orange (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakermorange/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T04:49:03+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-weeks-moomin-a-day-in-the-life-of-snufkin",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T05:17:44+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Shirt Fabric: Graph Plaid (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T05:53:27+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks Mega · Bow & Tie: Sheep Sheep Sheep",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-mega-bow-tie-sheep-sheep-sheep",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T06:47:43+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T07:22:01+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Hunter's Moon",
+  "url": "https://www.penboutique.com/products/field-notes-gift-set-hunter-s-moon-2-pack-72nd-quarterly-limited-edition",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T08:48:03+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T08:53:43+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Cousin A5 book (English)",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-english-cousin-book-a5-size-daily-jan-start-mon-start-4580812710428",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T09:17:42+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T10:05:19+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T10:21:07+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T10:26:50+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-hiroko-kubota-meteor-shower-in-the-light-blue-forest-january-start",
+  "from": "preorder",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T11:47:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T11:53:48+00:00",
+  "store_id": "presentandcorrect",
+  "store": "Present & Correct",
+  "label": "Original A6 book (English)",
+  "url": "https://www.presentandcorrect.com/products/hobonochi-techo-original-cousin?variant=56412577563003",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T12:17:44+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T12:17:44+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Lavender Milk (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothlavender/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T12:47:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T12:56:07+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Original Kraft · Mixed",
+  "url": "https://hunterpaperco.com/products/field-notes-original-kraft-notebooks-3-pack?variant=56620703383938",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T12:53:52+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Colors: Sea Glass",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-colours-sea-glass-4580812709743",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T13:17:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Lavender Milk (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothlavender/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T13:47:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T13:47:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Lavender Milk (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothlavender/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T14:17:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T14:17:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T14:19:19+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-bow-tie-sheep-sheep-sheep",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T14:47:43+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Lavender Milk (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothlavender/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T14:54:16+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-moomin-a-day-in-the-life-of-snufkin",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T15:17:43+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T15:17:43+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Lavender Milk (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothlavender/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T15:47:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T15:47:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T16:42:32+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Paper Series: Frosty Jade",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-paper-series-frosty-jade",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T16:52:16+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T17:17:41+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T17:47:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T18:17:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T18:19:40+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Hardcover Medium (A5) · squared · Black",
+  "url": "https://www.atlasstationers.com/products/leuchtturm-a5-hardcover-notebook-squared?variant=42872583782561",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T18:19:40+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Hardcover Medium (A5) · blank · Pacific Green",
+  "url": "https://www.atlasstationers.com/products/leuchtturm-a5-hardcover-notebook-plain?variant=42872584831137",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T18:19:40+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Hardcover Medium (A5) · blank · Port Red",
+  "url": "https://www.atlasstationers.com/products/leuchtturm-a5-hardcover-notebook-plain?variant=42872584863905",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T18:19:40+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Hardcover Medium (A5) · dotted · Powder",
+  "url": "https://www.atlasstationers.com/products/leuchtturm-a5-hardcover-notebook-dot-grid?variant=42872583225505",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T18:19:40+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Hardcover Medium (A5) · blank · Rising Sun",
+  "url": "https://www.atlasstationers.com/products/leuchtturm-a5-hardcover-notebook-plain?variant=42872584929441",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T18:25:54+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · MOTHER: Mr. Saturn Pattern",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-mother-mr-saturn-pattern",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T18:24:05+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Leuchtturm1917 · Hardcover Medium (A5) dotted notebook",
+  "url": "https://goldspot.com/products/leuchtturm-1917-navy-blue-hardcover-medium-dotted",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T18:47:52+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Shirt Fabric: Graph Plaid (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T18:47:52+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T18:47:52+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T18:51:41+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Pitch Black memo book · Ruled",
+  "url": "https://www.jennibick.com/products/field-notes-pitch-black-memo-book-set-of-3?variant=41520697213027",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T19:17:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T19:47:54+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Shirt Fabric: Graph Plaid (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T19:47:54+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T19:51:27+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Weeks Mega · Sneaker: Mandarin Orange",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-weeks-mega-sneaker-mandarin-orange",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T19:54:34+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://goldspot.com/products/rhodia-goalbook-dot-grid-notebook-in-peacock-5-75-x-8-25",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T19:54:44+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://goldspot.com/products/rhodia-goalbook-a5-size-dot-grid-sapphire-blue-cover-journal",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T19:54:49+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://goldspot.com/products/rhodia-goalbook-a5-size-dot-grid-turquoise-cover-journal",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T19:54:55+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://goldspot.com/products/rhodia-goalbook-a5-size-dot-grid-beige-cover-journal",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T20:17:42+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Shirt Fabric: Graph Plaid (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T20:17:42+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T20:17:42+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T20:49:58+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "A6 cover · Colors: Blue Parasol",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-a6-cover-colors-blue-parasol",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T20:49:09+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "HON A6 · Slash (Navy)",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-hon-2027-a6-slash-navy-english",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T21:04:13+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T21:19:44+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T21:26:27+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "National Parks · Series A",
+  "url": "https://www.mlovewell.com/products/national-parks-pocket-notebook-pack-a",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T22:17:43+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-17T23:17:57+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T23:17:57+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Sneaker: Mandarin Orange (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakermorange/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T23:51:51+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "56-Week Planner",
+  "url": "https://www.jennibick.com/products/field-notes-56-week-planner",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-17T23:55:50+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Yoshie Watanabe: Petit Bloom",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-yoshie-watanabe-petit-bloom-4580812709798",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T00:37:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Canaria Yellow (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorscyellow/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T00:52:36+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Canaria Yellow (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorscyellow/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T01:17:44+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T01:47:50+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T02:18:04+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kubota/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T02:18:04+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A5 · Slash (Navy) (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_slashnv/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T02:21:03+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "HON A5 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-hon-2027-a5-yumi-kitagishi-white-cat-and-rabbit-s-tea-room-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T02:47:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kubota/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T02:47:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T03:17:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kubota/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T03:47:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T04:47:42+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kubota/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T05:18:10+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T05:18:10+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T05:23:23+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "Weeks · Colors: Poppy Red",
+  "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-english-weeks-colors-poppy-red",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T05:48:05+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kubota/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T06:47:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kubota/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T07:17:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T07:47:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kubota/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T08:17:52+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kubota/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T08:17:52+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A5 · Slash (Navy) (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_slashnv/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T08:17:52+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T09:18:10+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T09:24:00+00:00",
+  "store_id": "presentandcorrect",
+  "store": "Present & Correct",
+  "label": "Original A6 book (English)",
+  "url": "https://www.presentandcorrect.com/products/hobonochi-techo-original-cousin?variant=56412577563003",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T09:47:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Slash (Navy) (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_slashnv/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T09:47:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Bow & Tie: Sheep Sheep Sheep (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_tiesheep/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T09:47:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T09:47:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Poppy Red (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T09:47:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A5 cover · minä perhonen: felice (Blue)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cc27_minafelice/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T09:47:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks cover · minä perhonen: felice (Blue)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wc27_minafelice/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T09:47:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T10:17:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T10:48:11+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Bow & Tie: Sheep Sheep Sheep (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_tiesheep/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T10:48:11+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T11:18:03+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Bow & Tie: Sheep Sheep Sheep (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_tiesheep/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T11:47:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Slash (Navy) (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_slashnv/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T11:47:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Bow & Tie: Sheep Sheep Sheep (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_tiesheep/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T12:23:13+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · Colors: Pink Sapphire",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-colours-pink-sapphire-january-start",
+  "from": "preorder",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T12:47:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Slash (Navy) (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_slashnv/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T12:47:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks cover · minä perhonen: felice (Blue)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wc27_minafelice/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T13:50:00+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "A6 cover · tanakadaisuke: White Handkerchief Diary",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-a6-original-cover-tanakadaisuke-white-handkerchief-diary",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T13:53:06+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · V&A: Welcome to the V&A",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-v-a-series-welcome-to-the-v-a",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T14:17:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Slash (Navy) (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_slashnv/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T14:17:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks cover · minä perhonen: felice (Blue)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wc27_minafelice/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T14:47:40+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A5 cover · minä perhonen: felice (Blue)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cc27_minafelice/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T14:48:06+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Original A6 book (English)",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-2027-english-original-book-a6-size-daily-jan-start-mon-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T14:53:56+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks Mega · Colors: Poppy Red",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-colours-poppy-red-january-start",
+  "from": "preorder",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T14:55:19+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "HON A5 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room",
+  "url": "https://hunterpaperco.com/products/hobonichi-techo-a5-hon-2027-yumi-kitagishi-white-cat-and-rabbits-tea-room-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T15:17:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A5 cover · minä perhonen: felice (Blue)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cc27_minafelice/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T15:18:12+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Original A6 book (English)",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-2027-english-original-book-a6-size-daily-jan-start-mon-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T15:55:17+00:00",
+  "store_id": "bosc",
+  "store": "Bosc Paper Supply Co.",
+  "label": "Berries & Vines · A5 dot grid",
+  "url": "https://boscpapersupplyco.com/products/berries-vines-dot-grid-notebook",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T16:17:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A5 cover · minä perhonen: felice (Blue)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cc27_minafelice/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T16:26:24+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "A5 lined · Keeper of the Bees in Soft Teal",
+  "url": "https://www.archerandolive.com/products/keeper-of-the-bees-in-soft-teal-notebook?variant=47636131610779",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T17:19:28+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-bow-tie-sheep-sheep-sheep",
+  "from": "in_stock",
+  "to": "coming_soon"
+ },
+ {
+  "at": "2026-12-18T17:25:23+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "A5 cover · Colors: Mango Latte",
+  "url": "https://hunterpaperco.com/products/hobonichi-techo-a5-cousin-cover-colours-mango-latte",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T17:48:00+00:00",
+  "store_id": "baum",
+  "store": "Baum-kuchen",
+  "label": "Weeks Mega · Colors: Poppy Red",
+  "url": "https://www.baum-kuchen.net/products/hobonichi-2027-weeks-mega-english?variant=43546097418307",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T17:49:05+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-bow-tie-sheep-sheep-sheep",
+  "from": "coming_soon",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T17:48:13+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Original A6 book (English)",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-2027-english-original-book-a6-size-daily-jan-start-mon-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T17:56:29+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "A5 lined · Majestic Skies",
+  "url": "https://www.archerandolive.com/products/majestic-skies-dot-grid-notebook?variant=47672069619867",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T18:51:04+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry!",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-one-piece-magazine-very-very-merry",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T18:51:54+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Explore America · Series A · Northern California",
+  "url": "https://www.jennibick.com/products/field-notes-explore-america-series-a-memo-book-set-of-3",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T19:17:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T19:17:53+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Original A6 book (Japanese)",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-a6-original-planner-book-only-japanese-sunday-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T19:23:24+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Colors: Midnight Blue",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-colors-midnight-blue",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T19:26:29+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Classic Webnotebook A5 · lined · Black",
+  "url": "https://www.dromgooles.com/products/rhodia-webnotebook-a5-lined-black",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T19:48:42+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · V&A: Welcome to the V&A",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-v-a-series-welcome-to-the-v-a",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T19:53:21+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · V&A: Leicester",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-v-a-series-leicester-january-start",
+  "from": "preorder",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T20:10:22+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:17:18+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks Mega · Colors: Pink Sapphire",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-colours-pink-sapphire-january-start",
+  "from": "preorder",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T20:37:20+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "Weeks · Smooth: Lavender Milk",
+  "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-english-weeks-smooth-lavender-milk",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T20:37:20+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Shirt Fabric: Graph Plaid",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-shirt-fabric-graph-plaid",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T20:37:22+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-akiko-miyakoshi-once-in-spring",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T20:39:22+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "A5 cover · Colors: Misty Cedar",
+  "url": "https://www.dromgooles.com/products/hobonichi-a5-cousin-cover-only-colors-misty-cedar",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T20:51:17+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Colors: Midnight Blue",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-colors-midnight-blue-english-january-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:51:28+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks Mega · Colors: Midnight Blue",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-mega-midnight-blue",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:51:30+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · tanakadaisuke: Starlight",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-light-hard-cover-english-book-tanakadaisuke-starlight-tall-slim-weeks-january-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:51:33+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Colors: Pink Sapphire",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-colors-pink-sapphire-english-january-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:51:35+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Colors: Sea Glass",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-colors-sea-glass-english-january-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:51:38+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · V&A: Welcome to the V&A",
+  "url": "https://www.penboutique.com/products/hobonichi-weeks-2027-va-series-welcome-to-the-va",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:51:41+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · V&A: Leicester",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-va-leicester",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:51:43+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Shirt Fabric: Graph Plaid",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-light-hard-cover-english-book-shirt-fabric-graph-plaid-tall-slim-weeks-january-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:51:46+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Paper Series: Frosty Jade",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-paper-series-frosty-jade",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:51:49+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Liberty Fabrics: Floral Remedy",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-light-hard-cover-english-book-liberty-fabrics-floral-remedy-tall-slim-weeks-january-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:51:51+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-akiko-miyakoshi-once-in-spring",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:51:54+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-hiroko-kubota-meteor-shower-light-blue-forest",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:53:41+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Cousin Avec A5 books, 2-book set (Japanese)",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-japanese-cousin-avec-refill-books-a5-daily-6-month-x-2-book-set-january-start-monday-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:53:46+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks Mega · Colors: Poppy Red",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-mega-poppy-red",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:53:51+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Colors: Poppy Red",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-colors-poppy-red-english-january-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:53:56+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "HON A6 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room",
+  "url": "https://www.penboutique.com/products/hobonichi-hon-a6-2027-english-january-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:54:04+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Natal Design: Lucky Swallow",
+  "url": "https://www.penboutique.com/products/hobonichi-light-hardcover-english-book-natal-design-lucky-swallow-tall-slim-weeks-jan-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:54:09+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Paper Series: Black Argyle",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-paper-series-black-argyle",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:54:12+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Smooth: Café au Lait",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-smooth-cafe-au-lait",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:54:15+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Smooth: Lavender Milk",
+  "url": "https://www.penboutique.com/products/hobonichi-light-hardcover-english-book-smooth-lavender-milk-tall-slim-weeks-jan-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:54:17+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks Mega · Sneaker: Lime Green",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-mega-sneaker-lime-green",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:54:20+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks Mega · Sneaker: Mandarin Orange",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-mega-sneaker-mandarin-orange",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:54:25+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "HON A5 · V&A Series: Vine",
+  "url": "https://www.penboutique.com/products/hobonichi-hon-a5-2027-va-vine-english",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:54:28+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "HON A6 · V&A Series: Vine",
+  "url": "https://www.penboutique.com/products/hobonichi-hon-a6-2027-va-vine-english",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:54:30+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.penboutique.com/products/hobonichi-weeks-2027-yoshie-watanabe-petit-bloom",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:56:12+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Day-Free A6 book (Japanese)",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-japanese-day-free-book-a6-monthly",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:56:25+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "A6 5-year cover · Moomin: Written Memories",
+  "url": "https://www.penboutique.com/products/hobonichi-5-year-techo-moomin-written-memories-leather-cover-a6",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T20:58:00+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Black",
+  "url": "https://www.buchanst.com/products/leuchtturm1917-2027-weekly-planner-notebook-a5-dotted-black?variant=53548549832983",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T21:18:21+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Hardcover Medium (A5) · ruled · Navy",
+  "url": "https://laywines.com/products/leuchtturm1917-medium-hardcover-notebook-1?variant=49696206651691",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T21:22:17+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Pitch Black Note Book · Dot-Graph",
+  "url": "https://www.jennibick.com/products/field-notes-pitch-black-notebook-set-of-2?variant=41520721461347",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T21:26:17+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks Mega · Sneaker: Lime Green",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-sneaker-lime-green-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T21:26:46+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Birds and Trees of North America · Pack B",
+  "url": "https://hunterpaperco.com/products/field-notes-birds-trees-of-north-america-pocket-notebooks-3-pack?variant=56621155516802",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T21:27:12+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Rhodiarama hardcover A5 · lined · Raspberry",
+  "url": "https://goldspot.com/products/rhodia-rhodiarama-a5-webbies-notebook-in-raspberry-5-5-x-8-25",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T21:54:32+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Week Planner Medium (A5) 2027 · Sunflower",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-week-planner-sunflower?variant=44085213593699",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T22:08:07+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks cover · minä perhonen: felice (Blue)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wc27_minafelice/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T22:08:07+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T22:11:49+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-yoshie-watanabe-petit-bloom",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T22:14:17+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · Paper Series: Frosty Jade",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-paper-series-frosty-jade-january-start",
+  "from": "preorder",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T22:15:04+00:00",
+  "store_id": "greenstar",
+  "store": "Greenstar Paperie",
+  "label": "HON A6 · Slash (Navy)",
+  "url": "https://www.greenstarpaperie.com/products/hobonichi-techo-hon-2027-a6-slash-navy",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T22:28:59+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · tanakadaisuke: Starlight",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-light-hard-cover-english-book-tanakadaisuke-starlight-tall-slim-weeks-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T22:48:22+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Leather: Forest Green (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_classicfgreen/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-18T23:17:49+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-18T23:47:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Leather: Forest Green (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_classicfgreen/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T00:24:29+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Daily Planner Medium (A5) 2027 · Black",
+  "url": "https://www.atlasstationers.com/products/daily-planner-2027-12-months-english?variant=54224295788908",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T00:27:36+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · White Line: Black",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-white-line-black-4580812709699",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T00:53:59+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Indigo",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-indigo-softcover?variant=44083454738531",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T01:18:15+00:00",
+  "store_id": "baum",
+  "store": "Baum-kuchen",
+  "label": "Weeks Mega · Colors: Pink Sapphire",
+  "url": "https://www.baum-kuchen.net/products/hobonichi-2027-weeks-mega-english?variant=43546097483843",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T02:18:19+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Colors: Sea Glass",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-colors-sea-glass-english-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T03:47:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T04:26:11+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Storybook in Plum · A5 dot grid",
+  "url": "https://www.archerandolive.com/products/storybook-in-plum-notebook?variant=47636146880667",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T04:47:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T04:54:35+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks Mega · Bow & Tie: Sheep Sheep Sheep",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-bow-tie-sheep-sheep-sheep-january-start",
+  "from": "preorder",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T05:18:14+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Colors: Pink Sapphire",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-colors-pink-sapphire-english-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T07:27:17+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Poppy Red (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T07:27:17+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T08:17:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Poppy Red (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T08:17:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T09:17:54+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "A6 cover · TRAGEN: Black",
+  "url": "https://laywines.com/products/hobonichi-a6-cover-tragen-black",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T09:47:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Poppy Red (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T09:56:05+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks Mega · Colors: Pink Sapphire",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-mega-eng-colours-pink-sapphire-4580812710053",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T10:47:55+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Bow & Tie: Candy Dream (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_tiecandy/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T10:47:55+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Poppy Red (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T11:17:55+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T11:25:33+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Moomin: At the Table",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-moomin-at-the-table-4580812709842",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T11:47:49+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A5 cover · Colors: Chiffon Greige",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cc27_colorscgreige/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T12:17:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A5 cover · Colors: Chiffon Greige",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cc27_colorscgreige/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T12:17:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T12:47:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Leather: Forest Green (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_classicfgreen/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T13:16:13+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · V&A: Welcome to the V&A",
+  "url": "https://www.penboutique.com/products/hobonichi-weeks-2027-va-series-welcome-to-the-va",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T13:20:42+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Composition (B5) 2027 · Black",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-black-hardcover-ruled-pages?variant=44075549818979",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T14:17:55+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T15:17:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T15:51:46+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "National Parks · Series B",
+  "url": "https://www.atlasstationers.com/products/field-notes-national-parks-series-b",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T16:17:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T16:17:59+00:00",
+  "store_id": "baum",
+  "store": "Baum-kuchen",
+  "label": "Weeks Mega · Colors: Pink Sapphire",
+  "url": "https://www.baum-kuchen.net/products/hobonichi-2027-weeks-mega-english?variant=43546097483843",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T16:19:21+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Hardcover Medium (A5) · dotted · Powder",
+  "url": "https://www.penboutique.com/products/leuchtturm-1917-hardcover-notebook-a5-dotted?variant=41769475145846",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T16:25:02+00:00",
+  "store_id": "zakkajoy",
+  "store": "Zakka Joy",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry!",
+  "url": "https://zakkajoy.com/products/hobonichi-techo-weeks-2027-planner-one-piece-very-very-merry",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T16:25:42+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · Liberty Fabrics: Floral Remedy",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-liberty-fabrics-floral-remedy",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T16:48:25+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Paper Series: Frosty Jade",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-paper-series-frosty-jade",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T16:53:49+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Navy",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-navy-softcover?variant=44083466862691",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T17:17:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T17:27:13+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "No. 18 A4 pad · graph · Black",
+  "url": "https://takenotestore.ca/products/rhodia-pad-no18-a4-grid-black",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T17:49:06+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · V&A: Leicester",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-v-a-series-leicester",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T17:50:25+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Reading Season · 8x8 dot grid",
+  "url": "https://www.archerandolive.com/products/reading-season-notebook?variant=48548116431003",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:01:14+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:01:14+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T18:02:18+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Forest Green",
+  "url": "https://laywines.com/products/leuchtturm1917-weekly-planner-notebook-dotted-medium-a5-2027?variant=55508168114475",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:05:00+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Original Kraft · Graph",
+  "url": "https://www.jennibick.com/products/field-notes-original-kraft-memo-book-set-of-3?variant=41520805216355",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:22:52+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Leuchtturm1917 · Hardcover Medium (A5) dotted notebook",
+  "url": "https://www.atlasstationers.com/products/leuchtturm-a5-hardcover-notebook-dot-grid?variant=42872582865057",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:27:24+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Black",
+  "url": "https://www.buchanst.com/products/leuchtturm1917-2027-weekly-planner-notebook-english-a5-lined-softcover-black?variant=53748106133783",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:35:27+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "A6 cover · Colors: Black x Clear Blue",
+  "url": "https://www.dromgooles.com/products/hobonichi-a6-techo-cover-only-black-x-clear-blue",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:28:44+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · Moomin: At the Table",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-moomin-at-the-table",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:54:25+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Indigo",
+  "url": "https://www.atlasstationers.com/products/weekly-planner-notebook-2027-12-months-dotted-english?variant=54224293790060",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T18:56:46+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Paletas · Pack A",
+  "url": "https://hunterpaperco.com/products/field-notes-summer-2026-paletas-3-pack?variant=56781012894082",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T19:17:49+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T19:17:53+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Colors: Midnight Blue",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-colors-midnight-blue",
+  "from": "in_stock",
+  "to": "coming_soon"
+ },
+ {
+  "at": "2026-12-19T19:47:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T19:47:51+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Colors: Midnight Blue",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-colors-midnight-blue",
+  "from": "coming_soon",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T20:18:03+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T20:20:45+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Colors: Poppy Red",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-colors-poppy-red-english-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T20:21:06+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Smooth: Café au Lait",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-smooth-cafe-au-lait",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T20:18:31+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Original A6 book (English)",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-2027-english-original-book-a6-size-daily-jan-start-mon-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T20:38:08+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T20:38:41+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Hardcover Medium (A5) · ruled · Black",
+  "url": "https://laywines.com/products/leuchtturm1917-medium-hardcover-notebook-1?variant=49696206618923",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T20:43:20+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Sage",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-sage-hardcover-ruled-pages?variant=44077288423523",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T20:44:06+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · V&A: Welcome to the V&A",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-v-a-series-welcome-to-the-v-a-january-start",
+  "from": "preorder",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T20:58:31+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T21:04:44+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Black",
+  "url": "https://www.buchanst.com/products/leuchtturm1917-2027-weekly-planner-notebook-english-a5-lined-hardcover-black?variant=53747720847639",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T21:09:24+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Sunflower",
+  "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-sunflower?variant=49716194738416",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T21:09:37+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Forest Green",
+  "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-forest-green?variant=49716205748464",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T21:18:34+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T21:23:54+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Rhodiarama hardcover A5 · lined · Purple",
+  "url": "https://www.atlasstationers.com/products/rhodia-rhodiarama-a5-hard-cover-notebook-ruled?variant=42872021844129",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T21:48:01+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T22:17:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T22:47:43+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T22:47:43+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T22:51:45+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "A6 5-year cover · Hiroko Kubota: The Sea's Dream at Dawn",
+  "url": "https://yosekastationery.com/products/hobonichi-5-year-techo-leather-cover-2027-a6-hiroko-kubota-the-sea-s-dream-at-dawn",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T22:53:04+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Indigo",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-indigo-hardcover-ruled-pages?variant=44077292028003",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T23:24:06+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Forest Green",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-forest-green-hardcover-dotted?variant=44083486294115",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-19T23:45:29+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Colors: Pink Sapphire",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-colours-pink-sapphire-4580812709712",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T23:47:19+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Smooth: Café au Lait",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-smooth-caf-au-lait-4580812709965",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-19T23:57:59+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-20T00:04:03+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-bow-tie-sheep-sheep-sheep",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T00:05:46+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Colors: Pink Sapphire",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-colours-pink-sapphire-4580812709712",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T00:18:22+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Canaria Yellow (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorscyellow/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T00:21:23+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Paper Series: Black Argyle",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-paper-series-black-argyle",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T00:47:58+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T00:47:58+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T00:53:58+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Cherry",
+  "url": "https://www.buchanst.com/products/leuchtturm1917-2027-weekly-planner-notebook-english-a6-lined-softcover-black-copy?variant=53751350722839",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T01:17:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T01:23:35+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "HON A6 · Hiroko Kubota: String Telephone Until the Moon is Full",
+  "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-hon-a6-english-hardcover-planner-book-hiroko-kubota-string-telephone-until-the-moon-is-full",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T01:25:50+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Hardcover Medium (A5) · dotted · Stone Blue",
+  "url": "https://goldspot.com/products/leuchtturm-1917-hardcover-dot-grid-notebook-in-stone-blue-a5",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T01:47:56+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-20T01:57:26+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Smooth: Café au Lait",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-smooth-caf-au-lait-4580812709965",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T02:17:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T02:27:21+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Weekly Planner Medium (A5) 2027 · Forest Green",
+  "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-hardcover-medium-a5-forest-green?variant=49927081558259",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T02:57:30+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-20T03:17:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T03:17:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-20T03:47:51+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · White Line: Black (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_whitelinebk/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T04:18:19+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Original A6 book (English)",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-2027-english-original-book-a6-size-daily-jan-start-mon-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T04:26:24+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Colors: Poppy Red",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-colors-poppy-red",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T05:18:07+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T05:18:07+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Poppy Red (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T05:22:13+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Pitch Black Note Book · Dot-Graph",
+  "url": "https://www.penboutique.com/products/field-notes-dot-graph-pitch-black-2-pack-4-x-7",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T06:17:59+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-20T06:17:59+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Poppy Red (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-20T06:56:09+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks Mega · Colors: Canaria Yellow",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-mega-eng-colours-canaria-yellow-4580812710060",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T07:17:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T07:17:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Poppy Red (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T07:23:22+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks Mega · Colors: Poppy Red",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-mega-colors-poppy-red",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T07:25:49+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-hiroko-kubota-meteor-shower-in-the-light-blue-forest-4580812709767",
   "from": "in_stock",
   "to": "sold_out"
  }

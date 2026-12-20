@@ -2,7 +2,7 @@
 """Build the static site in site/ from stores.json, data/*.json and content/*.json.
 Never invents data: every status shown comes from data/stock.json written by checker.py.
 A recent-restock row keeps the historical event time, and its status is the latest check."""
-import json, html, os, re, datetime as dt, shutil
+import json, html, os, re, datetime as dt, shutil, hashlib
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -228,7 +228,7 @@ def explore_items():
     and the shop, which it has not indexed yet (audit Dec 14, 2026). Same list on the home page and Hobonichi pages."""
     items = [(DOTGRID_SLUG + "/", "Dot grid journal restock tracker: Leuchtturm1917, Scribbles That Matter and Archer and Olive")]
     if "everyday" in LIVE:
-        items.append((EVERYDAY_SLUG + "/", "Everyday notebooks restock tracker: ruled, squared and blank"))
+        items.append((EVERYDAY_SLUG + "/", "Everyday notebooks restock tracker: ruled, squared, blank, and 2027 planners"))
     if "fieldnotes" in LIVE:
         items.append((FIELDNOTES_SLUG + "/", "Field Notes restock tracker: Quarterly and limited editions"))
     items += [("where-to-buy-hobonichi-2027/", "Where to buy the Techo 2027, shop by shop"),
@@ -894,6 +894,8 @@ TURNSTILE_SITEKEY = os.environ.get("SDW_TURNSTILE_SITEKEY", "0x4AAAAAAGM1G3F90gZ
 # site/functions/api/subscribe.js allows the same ids.
 KIT_TAGS = (("hobonichi", "26280763", "Hobonichi"), ("dot-grid", "26280764", "Dot grid journals"), ("inks", "26280765", "Limited-edition inks"),
             ("everyday-notebooks", "27283429", "Everyday notebooks"), ("field-notes", "27299974", "Field Notes"))
+# Cadence tags (created in Kit for the signup radio and /api/email-prefs). The form posts cadence=instant|daily, not these ids.
+KIT_CADENCE_TAGS = (("instant-alerts", "27596425"), ("daily-roundup", "27596334"))
 # Site section -> Kit tag slug (the tracker page pre-ticks its own tag).
 SECTION_KIT_TAG = {"hobonichi": "hobonichi", "dotgrid": "dot-grid", "inks": "inks", "everyday": "everyday-notebooks",
                    "fieldnotes": "field-notes"}
@@ -940,8 +942,8 @@ def signup_for(subject=None, back=None, section=None, placement="top", compact=F
     return signup(label=label, note=LIST_LINE, placement=placement, kicker=TAGLINE, preselect=pre, compact=compact)
 
 def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE, preselect=None, compact=False):
-    """Kit's HTML form (form 10225471): a plain POST to /api/subscribe with email_address and one
-    tags[] checkbox per tracker, so it works without JavaScript. Kit's form is double opt-in. The top box is always
+    """Kit's HTML form (form 10225471): a plain POST to /api/subscribe with email_address, one
+    tags[] checkbox per tracker, and cadence (instant or daily), so it works without JavaScript. Kit's form is double opt-in. The top box is always
     id="alerts", so "#alerts" links work on every page. A bottom repeat uses id="alerts-bottom" and distinct field ids so
     the markup stays valid. Every box carries the TAGLINE kicker except the home hero, whose h1 already says it.
     preselect is a tag slug to tick by default on a tracker page; otherwise every tracker is ticked.
@@ -960,6 +962,17 @@ def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE
         f'<label class="strip-check"><input type="checkbox" name="tags[]" value="{tid}" id="{sid}-tag-{slug}"'
         f'{" checked" if (preselect is None or preselect == slug) else ""}> {E(name)}</label>'
         for slug, tid, name in KIT_TAGS)
+    # Owner-approved cadence copy. Instant is the default. Distinct ids so a top box and a bottom repeat stay valid.
+    cadence = (
+        f'<fieldset class="strip-cadence"><legend>How often should we email you?</legend>'
+        f'<div class="strip-cadence-options">'
+        f'<label class="strip-radio"><input type="radio" name="cadence" value="instant" id="{sid}-cadence-instant" checked>'
+        f'<span class="strip-radio-copy"><span class="strip-radio-label">Instant alerts</span>'
+        f'<span class="strip-radio-desc">Every restock right away — can mean multiple emails per day when items drop.</span></span></label>'
+        f'<label class="strip-radio"><input type="radio" name="cadence" value="daily" id="{sid}-cadence-daily">'
+        f'<span class="strip-radio-copy"><span class="strip-radio-label">Daily roundup</span>'
+        f'<span class="strip-radio-desc">Once-a-day evening roundup (8:30 PM ET) — a single email covering only the trackers you picked, with what\'s still in stock and what\'s already sold out.</span></span></label>'
+        f'</div></fieldset>')
     # Two boxes can sit on one page: give the bottom repeat its own accessible names (audit Dec 14, 2026).
     where = "" if placement == "top" else " (repeat at the bottom of the page)"
     return f"""<section class="signup-strip{extra}" id="{sid}" aria-label="{E(label + where)}">
@@ -967,13 +980,16 @@ def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE
     <label class="strip-label" for="{eid}">{E(label)}</label>
     <input id="{eid}" type="email" name="email_address" aria-label="{E(label + where)}" placeholder="you@example.com" required autocomplete="email">
     <fieldset class="strip-trackers"><legend>Email me about</legend>{boxes}</fieldset>
+    {cadence}
     <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="compact"></div>
     <button type="submit">Notify me</button>
     <p class="signup-status" role="status" aria-live="polite" hidden></p>
   </form>
+  <div class="strip-fine">
   <p class="strip-note">{E(note)} Emails are sent via <a href="https://kit.com" target="_blank" rel="noopener">Kit</a>.</p>
   <p class="strip-agree">By signing up, you agree to our <a href="terms/">Terms</a> (personal use only, no reselling or bots) and <a href="privacy/">Privacy notice</a>.</p>
+  </div>
 </section>{tip}"""
 
 def spring_signup():
@@ -1656,7 +1672,7 @@ def build_hobo_tracker():
 HUB_TRACKERS = {  # one line per tracker card on the hub homepage
     "hobonichi": ("Hobonichi Techo 2027", "Original A6, Cousin A5, the English Planner A6, HON, Weeks, Weeks Mega and covers, at the official store and independent shops."),
     "dotgrid": ("Dot grid journals", ""),  # short homepage blurb is filled in below; official-store detail stays on the hub
-    "everyday": ("Everyday notebooks", "Leuchtturm1917, Rhodia, and Archer and Olive notebooks with ruled, squared, lined, graph and blank pages."),
+    "everyday": ("Everyday notebooks", "Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE notebooks, plus Leuchtturm1917 2027 planners."),
     "fieldnotes": ("Field Notes", "Quarterly and limited editions, special series and core memo books, pack by pack, at independent shops."),
 }
 HUB_FAQ = ("How often do you check the shops?", "What do you track?",
@@ -2471,6 +2487,619 @@ def build_tpt_page():
     desc = f"All {n} classroom printables in our Teachers Pay Teachers store: Level Up! planners and sets for grades 2-5, and Cute Pastel visual supports for PreK-2."
     return fname, page(fname, title, desc, body, ld=(crumbs_ld(("shop/", "Shop"), (fname, "Teachers Pay Teachers")), items_ld))
 
+# Detail pages for our undated printed books. Visible copy is the owner's approved text
+# (Dec 16-17, 2026). Do not reword it, add a price, or put an affiliate tag on the Amazon links.
+BOOK_PAGE_DATE = "2026-12-17"
+BOOK_PAGES = [
+    {
+        "path": "shop/raised-bed-garden-planner/",
+        "asin": "B0HWCRKFQS",
+        "crumb": "The Raised-Bed Garden Planner",
+        "h1": "The Raised-Bed Garden Planner",
+        "title": "Raised-Bed Garden Planner Journal",
+        "desc": "An undated 7 x 10 in garden planner for three seasons of raised beds: bed maps, seed-starting logs, weekly pages and free printable tip-in pages.",
+        "lede": "An undated planner for home gardeners who grow in raised beds, start seeds indoors and plan around their frost or heat dates. Three full seasons fit in one book, so last season's notes are right there when you plan the next one.",
+        "amazon_end": "View The Raised-Bed Garden Planner on Amazon",
+        "tip_url": "https://theprintdrop.com/tip-ins/raised-bed-garden-planner",
+        "pages": 200,
+        "published": "2026-12-16",
+        "schema_name": "The Raised-Bed Garden Planner: Seed Starting, Bed Maps & Harvest Notes for Three Seasons",
+        "schema_desc": "An undated 7 x 10 inch planner for home gardeners who grow in raised beds, start seeds indoors and plan around their frost or heat dates. It holds three full garden seasons in one book.",
+        "schema_image": "B0HWCRKFQS-my-garden-and-garden-layout-spread-p4-5.jpg",
+        "shots": [
+            ("my-garden-and-garden-layout-spread-p4-5", "My Garden and Garden Layout, pages 4-5",
+             "My Garden and Garden Layout, pages 4-5 of The Raised-Bed Garden Planner: growing zone, frost dates, hottest weeks and a list of beds beside a dot grid page to sketch the whole garden"),
+            ("soil-calculator-and-spacing-chart-spread-p6-7", "Soil and compost calculator and spacing chart, pages 6-7",
+             "Soil and compost calculator and spacing chart, pages 6-7 of The Raised-Bed Garden Planner: a quick-lookup table of common bed sizes beside a plants-per-square-foot and seed depth chart for 28 common crops"),
+            ("garden-week-spread-p40-41", "Garden week spread, pages 40-41",
+             "Garden week spread, pages 40-41 of The Raised-Bed Garden Planner: weekly pages with a weather, watering and feeding grid, a to-do list and notes"),
+        ],
+        "faq": [
+            ("Is The Raised-Bed Garden Planner dated?",
+             "No. It's undated, with write-in dates, so you can start it in any year and any season."),
+            ("What size is The Raised-Bed Garden Planner?",
+             "It's a 7 x 10 inch paperback with 200 pages of cream paper and a black and white interior."),
+            ("How many seasons does it cover?",
+             "Three full garden seasons. Each season gets the same 60 pages, including 8 bed maps, seed-starting and transplanting logs and 30 weekly pages, and a rotation chart at the back covers every bed across all three seasons."),
+            ("Does it work for mild-winter gardens?",
+             "Yes. Each season runs from your first seeds to your off-season, whether that's winter cold or summer heat, and the frost pages include a line for your hottest weeks."),
+            ("What if I have more than 8 beds?",
+             "Print the free Bed Map tip-in from The Print Drop, our free tool for making custom planner pages. Each sheet holds one bed with a first and a later planting, and it trims to fit inside the book."),
+            ("Where can I buy it?",
+             "It's sold as a paperback on Amazon."),
+        ],
+        "blocks": [
+            ("amazon", "View on Amazon"),
+            ("h2", "What it is"),
+            ("p", "A roomy 7 x 10 inch paperback garden planner. It's undated, with write-in dates, so you can start in any year. It's built for cold-winter and mild-winter gardens alike: each season runs from your first seeds to your off-season, whether that's winter cold or summer heat."),
+            ("h2", "What's inside"),
+            ("h3", "At the front (shared by all three seasons)"),
+            ("ul", [
+                "How to use the planner, with short, practical tips",
+                "My Garden: growing zone, frost dates, your hottest weeks and a list of your beds",
+                "A dot grid page to sketch your whole garden layout",
+                "Soil and compost calculator with a quick-lookup table of common bed sizes",
+                "Plants-per-square-foot and seed depth chart for 28 common crops, compiled from university extension guides",
+                "Crop families reference for rotation",
+                "Crop timing chart (4 pages, 75 rows) to copy timing from your seed packets once",
+                "Germination check log for testing older seed",
+                "Seed inventory (5 pages, 94 rows), with boxes to tick each season you sow from a packet",
+            ]),
+            ("h3", "The same 60 pages for each season"),
+            ("ul", [
+                "Season opener with goals and the crops you most want to grow",
+                "Frost or heat dates page, with a log of cold snaps and heat spikes",
+                "Spring countdown (weeks before and after your spring frost or warm-up date) and fall countdown (back from your first fall frost or cool-season start)",
+                "Bed plan: what grew in each bed last season and what goes there now",
+                "8 dot grid bed maps, one bed per page, with room for a first planting and a later succession or fall planting",
+                "Seed-starting log, hardening off and transplanting log with day-by-day boxes, and sowing and succession log",
+                "30 weekly pages with a weather, watering and feeding grid, a to-do list and notes",
+                "Pest and problem log, harvest notes, and a harvest totals and variety verdict page",
+                "Two-page season review: what thrived, what struggled, standout varieties, lessons learned, off-season bed prep and seeds to buy",
+                "2 dot grid notes pages",
+            ]),
+            ("h3", "At the back"),
+            ("ul", [
+                "Three-season rotation chart for every bed",
+                "A look back over all three seasons",
+            ]),
+            ("h2", "See inside"),
+            ("inside",),
+            ("h2", "Format and size"),
+            ("ul", [
+                "Paperback, 7 x 10 in",
+                "200 pages, cream paper",
+                "Black and white interior with pencil-style garden illustrations",
+                "Undated, write-in dates",
+            ]),
+            ("h2", "Who it's for"),
+            ("p", "Home gardeners who grow in raised beds, start seeds indoors, and want one place to keep three seasons of plans, plantings and harvest notes. It suits anyone who plans around a frost date, and gardeners whose off-season is summer heat rather than winter cold."),
+            ("h2", "Free companion pages"),
+            ("p", "Run out of room? The Print Drop, our free tool for making custom planner pages, has four free tip-in pages made to fit this planner:"),
+            ("ul", [
+                ("Bed Map:", "for more than the 8 beds the planner holds each season"),
+                ("Garden Layout:", "a fresh sketch when beds, paths or trellises change"),
+                ("Garden Week:", "extra weeks for mild-winter, early-start or long autumn seasons"),
+                ("Harvest Notes:", "twenty more rows when a season's harvest rows fill up"),
+            ]),
+            ("p", "Print at 100% on US Letter or A4, in cream (the book's page tone) or ink-saver white. Trim to 6.75 x 9.75 in and tape the hinge strip into your book. You can also open the Bed Map in the free studio, fill it in on screen and print it. No account needed."),
+            ("tip", "Get the free garden tip-ins"),
+        ],
+    },
+    {
+        "path": "shop/dump-first-sort-later/",
+        "asin": "B0HV12KYY5",
+        "crumb": "Dump First, Sort Later",
+        "h1": "Dump First, Sort Later",
+        "title": "Dump First, Sort Later Journal",
+        "desc": "An undated, neurodivergent-friendly A5 brain dump and task journal: 64 dump-and-triage spreads, task slicers and free printable add-on pages.",
+        "lede": "A low-friction place to set down what your brain is carrying. Most planners ask you to capture and organize at the same time. This one splits the jobs: get it all out of your head now, and sort it later, or not at all.",
+        "amazon_end": "View Dump First, Sort Later on Amazon",
+        "tip_url": "https://theprintdrop.com/tip-ins/dump-first-sort-later",
+        "pages": 194,
+        "published": "2026-12-06",
+        "schema_name": "Dump First, Sort Later: Undated Neurodivergent-Friendly Brain Dump and Task Journal for ADHD and AuDHD Brains",
+        "schema_desc": "An undated, neurodivergent-friendly brain dump and task journal. Every core spread puts a fast, messy brain dump on the left page and an optional, energy-based triage on the right.",
+        "schema_image": "B0HV12KYY5-brain-dump-and-triage-spread-p6-7.jpg",
+        "shots": [
+            ("brain-dump-and-triage-spread-p6-7", "Brain dump and gentle triage, pages 6-7",
+             "Brain dump and gentle triage, pages 6-7 of Dump First, Sort Later: an open 5 mm dot grid dump page facing an optional energy-based triage"),
+            ("sensory-check-and-idea-parking-spread-p166-167", "Sensory check and idea parking lot, pages 166-167",
+             "Sensory check and idea parking lot, pages 166-167 of Dump First, Sort Later: a tick-box sensory check with a gentle reset menu, facing parking stalls for ideas"),
+        ],
+        "faq": [
+            ("Is Dump First, Sort Later dated?",
+             "No. Nothing is dated, so you can start any day of the year, skip weeks or months, and pick up again on any blank spread."),
+            ("How does a brain dump and triage spread work?",
+             "The left page is an open 5 mm dot grid page for a fast, messy brain dump. The right page is an optional, energy-based triage with up to 3 focus moves, 4 low-battery wins and a compost bin for things you're letting go."),
+            ("What size is Dump First, Sort Later?",
+             "It's an A5 paperback, 5.83 x 8.27 inches, with 194 pages of black and white interior on cream paper."),
+            ("Who is it designed for?",
+             "It's a neurodivergent-friendly journal for ADHD and AuDHD brains, autistic adults, and anyone whose head feels like 47 open browser tabs. Every prompt is optional, and one word counts as an entry."),
+            ("Are there free add-on pages?",
+             "Yes. The Print Drop, our free tool for making custom planner pages, has four free printables made to fit it: a bookmark card, a Waiting On flap, a Stuck Decoder card and refill pages."),
+            ("Where can I buy it?",
+             "It's sold as a paperback on Amazon."),
+        ],
+        "blocks": [
+            ("amazon", "View on Amazon"),
+            ("h2", "What it is"),
+            ("p", "An undated, neurodivergent-friendly brain dump and task journal in A5. Every core spread puts a fast, messy brain dump on the left page and an optional, energy-based triage on the right. Nothing is dated, so you can start on a random Tuesday, skip a month, and pick up again on any blank spread."),
+            ("h2", "What's inside"),
+            ("ul", [
+                ("Quick-start pages:", "a permission slip with a 3-symbol key, a \"where should I flip?\" page and a filled-in sample spread"),
+                ("64 brain dump and triage spreads:", "an open 5 mm dot grid dump page with a battery check and timer prompt, facing a triage page with up to 3 focus moves, 4 low-battery wins and a compost bin for things you're letting go"),
+                ("64 micro-step task slicers", "(2 per page): name the big task, tick why you're stuck, write a 2-minute first step, list 3 tiny next slices and note when it's good enough"),
+                ("12 sensory check and idea parking spreads:", "a tick-box sensory check with a gentle reset menu, facing 6 parking stalls for shiny ideas and rabbit holes"),
+                ("Clean-slate reset pages", "for a no-guilt fresh start whenever old pages pile up"),
+                "A pen test page plus two spare dot grid pages",
+            ]),
+            ("h2", "Easy on busy brains"),
+            ("ul", [
+                "Simple shapes carry the meaning: square for action, circle for let it go, arrow for park it, plus battery bars for energy",
+                "Clear sans-serif type (body text 10 pt and up), left-aligned, with no all-caps headers",
+                "Low-demand wording. Every prompt is optional, and one word counts as an entry",
+                "Soft gray lines and dots on cream paper",
+            ]),
+            ("h2", "See inside"),
+            ("inside",),
+            ("h2", "Format and size"),
+            ("ul", [
+                "Paperback, A5 (5.83 x 8.27 in)",
+                "194 pages, black and white interior on cream paper",
+                "Matte cover",
+                "Undated, so you can start any day of the year",
+            ]),
+            ("h2", "Who it's for"),
+            ("p", "ADHD and AuDHD brains, autistic adults, and anyone whose head feels like 47 open browser tabs."),
+            ("h2", "Free companion pages"),
+            ("p", "The Print Drop, our free tool for making custom planner pages, has four free printables made to fit this journal:"),
+            ("ul", [
+                ("Hold My Place:", "a bookmark card with a Quick Flip index of the journal's pages on the front and Day Horizon on the back"),
+                ("Waiting On:", "a fold-out flap for things in someone else's hands, with nudge lines on the back"),
+                ("Stuck Decoder:", "a fold-out card with four ready first moves for each \"Stuck because\" box on the Task Slicer"),
+                ("Refill pages:", "spare Sensory Check and Clean-Slate Reset sheets"),
+            ]),
+            ("p", "Print at 100% on US Letter or A4, in cream (tinted to match the journal's pages) or ink-saver white. Cut along the lines and glue the hinge strip into place. Every piece fits inside the closed book. You can also design your own A5 pages in the free studio. No account needed."),
+            ("tip", "Get the free Dump First, Sort Later printables"),
+            ("em", "These pages are a self-help and organizing tool. They are not medical or mental health advice."),
+        ],
+    },
+    {
+        "path": "shop/5-minute-shutdown/",
+        "asin": "B0HW2G7T4F",
+        "crumb": "5-Minute Shutdown",
+        "h1": "5-Minute Shutdown",
+        "title": "5-Minute Shutdown Evening Journal",
+        "desc": "An undated A5 evening journal: 120 one-page nights with three short prompts to close the day in five minutes, plus free printable refill pages.",
+        "lede": "Close the day in five minutes. An undated, guided evening journal for the stretch between \"work is over\" and \"my brain is still running.\" Each night is one calm page with three short prompts and nothing to get right.",
+        "amazon_end": "View 5-Minute Shutdown on Amazon",
+        "tip_url": "https://theprintdrop.com/tip-ins/5-minute-shutdown",
+        "img_v": "1",
+        "pages": 128,
+        "published": "2026-12-13",
+        "schema_name": "5-Minute Shutdown: An End-of-Day Unwind Journal",
+        "schema_desc": "An undated, guided evening journal for closing the day in five minutes. Each night is one calm page with three short prompts: On my mind, Tomorrow's one thing and One small win.",
+        "schema_image": "B0HW2G7T4F-evening-unwind-menu-and-night-001-spread-p4-5.jpg",
+        "shots": [
+            ("evening-unwind-menu-and-night-001-spread-p4-5", "Evening Unwind Menu and Night 001, pages 4-5",
+             "Evening Unwind Menu and Night 001, pages 4-5 of 5-Minute Shutdown: the unwind menu beside Night 001, one page with On my mind, Tomorrow's one thing and One small win"),
+            ("night-spread-p6-7", "Night 002 and Night 003, pages 6-7",
+             "Night 002 and Night 003, pages 6-7 of 5-Minute Shutdown: two nightly pages, each with the three short prompts"),
+        ],
+        "faq": [
+            ("Is 5-Minute Shutdown dated?",
+             "No. It has 120 undated nights, so you can start any day and skip nights without guilt. There are no streaks to keep."),
+            ("What are the three nightly prompts?",
+             "On my mind, Tomorrow's one thing and One small win. Each night is one page."),
+            ("What size is 5-Minute Shutdown?",
+             "It's an A5 paperback, 5.83 x 8.27 inches, with 128 pages."),
+            ("How long does each night take?",
+             "It's designed to close the day in about five minutes. The prompts are short and there's nothing to get right."),
+            ("What happens after Night 120?",
+             "Print the free Night Refills from The Print Drop, our free tool for making custom planner pages. They match the nightly page and are headed \"Night ___\" so you can write your own number."),
+            ("Where can I buy it?",
+             "It's sold as a paperback on Amazon."),
+        ],
+        "blocks": [
+            ("amazon", "View on Amazon"),
+            ("h2", "What it is"),
+            ("p", "A compact A5 paperback with 120 undated nights, one page per night. Start any day, skip nights without guilt, and there are no streaks to keep."),
+            ("h2", "What's on every night's page"),
+            ("ul", [
+                ("On my mind:", "empty your head onto the page, with a small arrow circle beside each line to mark anything that should come with you into tomorrow"),
+                ("Tomorrow's one thing:", "pick one small thing and leave it at that"),
+                ("One small win:", "end on something that went okay"),
+            ]),
+            ("p", "Each page also has a date line with weekday letters to circle, a small round night illustration (five designs rotate through the book) and a short closing line at the bottom."),
+            ("h2", "What's inside"),
+            ("ul", [
+                "120 undated nights",
+                "A short How This Works page",
+                "An Evening Unwind Menu to pick from on low-energy nights",
+                "Two Small Wins Worth Keeping pages for copying over the wins you want to remember",
+                "A What Helped Me Unwind Most page to look back on",
+                "An Open Notes dot grid page",
+            ]),
+            ("h2", "See inside"),
+            ("inside",),
+            ("h2", "Format and size"),
+            ("ul", [
+                "Paperback, A5 (5.83 x 8.27 in)",
+                "128 pages",
+                "Undated, guided, one page per night",
+            ]),
+            ("h2", "Who it's for"),
+            ("p", "Overextended professionals, neurodivergent thinkers, and anyone whose evenings get crowded by bedtime thoughts or a to-do list that won't go quiet. The prompts are short and low-pressure, so it's easy to pick up when you're tired or can't decide where to start."),
+            ("h2", "Free companion pages"),
+            ("p", "The Print Drop, our free tool for making custom planner pages, has four free printables made to match this journal:"),
+            ("ul", [
+                ("Night Refills:", "the same nightly page, headed \"Night ___\" so you can keep going after Night 120 (5 sheets, 10 nights)"),
+                ("Brain-Dump Overflow:", "extra On my mind pages for heavy nights, 16 lines a side"),
+                ("Monthly Sleep & Mood Log:", "one row a night for bedtime, how rested you felt and your mood"),
+                ("Weekly Wind-Down Tracker:", "a loose card that doubles as a bookmark, one week per side"),
+            ]),
+            ("p", "Print at 100% on US Letter or A4, in cream (tinted to match the journal's pages) or ink-saver white. Cut along the lines and tape the hinge strip into your book. Every piece fits inside the closed book. You can also design your own A5 pages in the free studio. No account needed."),
+            ("tip", "Get the free 5-Minute Shutdown printables"),
+            ("em", "This journal is for personal reflection and organizing. It is not medical or mental health advice, diagnosis or treatment."),
+        ],
+    },
+    {
+        "path": "shop/reading-journal/",
+        "asin": "B0HQ5X3C7D",
+        "card": "Reading Journal",
+        "crumb": "Reading Journal",
+        "h1": "Reading Journal: A Record of Books Read",
+        "title": "Undated Reading Journal for 100 Books",
+        "desc": "An undated 7 x 10 in reading journal: 100 one-page book reviews, a monthly reading log, a genre tracker, TBR lists and a 100-book shelf to color in.",
+        "lede": "Keep a record of everything you read, one book at a time. An undated reading journal with 100 one-page book reviews, a monthly reading log, a genre tracker and a 100-book shelf to color in as you finish each book. Start it any time of year.",
+        "amazon_end": "View the Reading Journal on Amazon",
+        "pages": 152,
+        "published": "2026-11-03",
+        "schema_name": "Reading Journal: A Record of Books Read",
+        "schema_desc": "An undated reading journal with 100 one-page book reviews, a monthly reading log, a genre tracker and a 100-book shelf to color in as you finish each book.",
+        "schema_image": "B0HQ5X3C7D-book-review-spread-p24-25.jpg",
+        "shots": [
+            ("genre-tracker-books-read-log-spread-p12-13", "Genre tracker and books-read log, pages 12-13",
+             "Genre tracker and books-read log, pages 12-13 of the Reading Journal: a genre tracker beside the numbered Books I've Read index"),
+            ("book-review-spread-p24-25", "Book review pages, pages 24-25",
+             "Book review pages, pages 24-25 of the Reading Journal: two numbered one-page reviews with book details, a rating, thoughts and favorite quotes"),
+        ],
+        "faq": [
+            ("Is the Reading Journal dated?",
+             "No. It's undated, so you can start it any time of year."),
+            ("How many books can I review in it?",
+             "100. There are 100 numbered one-page reviews, and a Books I've Read index numbered 1 to 100 to match."),
+            ("What size is the Reading Journal?",
+             "It's a 7 x 10 inch paperback with 152 pages on white paper."),
+            ("Can I log audiobooks and ebooks?",
+             "Yes. Every review page has a format line for print, ebook or audio."),
+            ("Does it have a TBR list?",
+             "Yes. There are 4 To Be Read pages and 2 Books to Buy pages, plus a series tracker and pages for books borrowed and lent."),
+            ("Is it good for book clubs?",
+             "It has 6 pages of book club notes, 6 pages of quotes to keep, and a recommend line on every review page for who to pass a book on to."),
+            ("Where can I buy it?",
+             "It's sold as a paperback on Amazon."),
+        ],
+        "blocks": [
+            ("amazon", "View on Amazon"),
+            ("h2", "What it is"),
+            ("p", "A roomy 7 x 10 inch paperback with 152 pages on white paper. Nothing is dated, so you can start in January, in July or the day you finish your next book."),
+            ("h2", "What's on every review page"),
+            ("p", "Each of the 100 review pages is numbered to match the Books I've Read index, and has room for:"),
+            ("ul", [
+                ("The basics:", "title, author, genre, page count, format (print, ebook or audio), start and finish dates and a rating"),
+                ("Your take:", "why you picked it up, your thoughts, favorite characters and favorite quotes"),
+                ("Pass it on:", "would I recommend it? Yes, maybe or no, and who to pass it on to"),
+            ]),
+            ("h2", "What's inside"),
+            ("h3", "Before you start"),
+            ("ul", [
+                "A nameplate page and a short how-to-use guide",
+                "My reading goals: why reading matters to you this year, routines to build, and check-ins at 3, 6, 9 and 12 months",
+                "24 reading prompts to try",
+                "My 100-book shelf: color in a spine for every book you finish",
+            ]),
+            ("h3", "Logs and trackers"),
+            ("ul", [
+                "Monthly reading log (6 pages, two months to a page) for books and pages read",
+                "Genre tracker, from literary fiction and mystery to poetry, memoir and science",
+                "Books I've Read index, numbered 1 to 100 to match the review pages",
+                "To Be Read (4 pages) and Books to Buy (2 pages)",
+            ]),
+            ("h3", "At the back"),
+            ("ul", [
+                "Series tracker (2 pages)",
+                "Books borrowed and books lent",
+                "Book club notes (6 pages)",
+                "Quotes to keep (6 pages)",
+                "Words I looked up, authors to explore, and set aside (books you didn't finish, no guilt)",
+                "Page to screen, bookshops and libraries to visit, and reading sessions",
+                "My year in books: your top five, your own book awards, and goals for the year ahead",
+            ]),
+            ("h2", "See inside"),
+            ("inside",),
+            ("h2", "Format and size"),
+            ("ul", [
+                "Paperback, 7 x 10 in",
+                "152 pages, white paper",
+                "Undated, 100 numbered one-page reviews",
+            ]),
+            ("h2", "Who it's for"),
+            ("p", "Readers who want to remember what they read: book club members, readers working toward a yearly reading goal, anyone who keeps a long TBR list, and people who like to look back on a year in books. It covers print, ebooks and audiobooks, and there's a no-guilt page for the books you set aside."),
+            ("h2", "More from our shop"),
+            ("shopmore", "For extra pages in other sizes,"),
+        ],
+    },
+    {
+        "path": "shop/habit-and-mood-tracker-journal/",
+        "asin": "B0HSTYDQ8K",
+        "also_asins": ("B0HQ5TLDK3",),
+        "crumb": "Habit & Mood Tracker Journal",
+        "h1": "Habit & Mood Tracker Journal",
+        "title": "Undated Habit & Mood Tracker Journal",
+        "desc": "An undated 12-month habit and mood tracker journal in A5 or 6 x 9: a 10-habit tracker, 31-day mood log, monthly review and 52 weekly check-ins.",
+        "lede": "Keep track of your habits, your moods and your energy, one day at a time. An undated 12-month journal with a habit tracker, a mood tracker and a month review for every month, plus a two-page weekly check-in for all 52 weeks. Start any month you like.",
+        "amazon_end": [
+            ("View the A5 edition on Amazon", "B0HSTYDQ8K"),
+            ("View the 6 x 9 edition on Amazon", "B0HQ5TLDK3"),
+        ],
+        "schema_name": "Habit & Mood Tracker Journal: Undated - 12 Months",
+        "schema_desc": "An undated 12-month journal for your habits, moods and energy. Each month has a 10-habit tracker, a 31-day mood tracker and a month review, plus a two-page weekly check-in for all 52 weeks.",
+        "schema_image": "B0HSTYDQ8K-habit-and-mood-tracker-spread-p6-7.jpg",
+        "editions": [
+            {"name": "Habit & Mood Tracker Journal: Undated - 12 Months, A5 Size",
+             "pages": 168, "published": "2026-11-25", "asin": "B0HSTYDQ8K"},
+            {"name": "Habit & Mood Tracker Journal: Undated - 12 Months",
+             "pages": 166, "published": "2026-11-03", "asin": "B0HQ5TLDK3"},
+        ],
+        "shots": [
+            ("habit-and-mood-tracker-spread-p6-7", "Habit tracker and mood tracker, pages 6-7",
+             "Habit tracker and mood tracker, pages 6-7 of the Habit & Mood Tracker Journal: a 10-habit, 31-day tracker beside a 31-day mood, energy and sleep log"),
+            ("weekly-checkin-spread-p8-9", "Weekly check-in, pages 8-9",
+             "Weekly check-in, pages 8-9 of the Habit & Mood Tracker Journal: daily mood, energy, sleep, water and movement beside wins, gratitude and next-week notes"),
+        ],
+        "faq": [
+            ("Is the Habit & Mood Tracker Journal dated?",
+             "No. It's undated and covers 12 months. You write in your own dates, so you can start any month and your week can start on any day."),
+            ("What sizes does it come in?",
+             "Two paperback sizes: A5 (5.83 x 8.27 inches, 168 pages) and 6 x 9 inches (166 pages)."),
+            ("How many habits can I track?",
+             "Each month has a habit tracker with room for 10 habits across 31 days."),
+            ("What does the mood tracker include?",
+             "For each of 31 days you log mood, energy, sleep hours and a short note. There's also a year in pixels page to color one square a day for the whole year."),
+            ("Is there a weekly section?",
+             "Yes. All 52 weeks have a two-page check-in spread with daily mood, energy, sleep, water and movement, plus wins, gratitude and one thing to carry into next week."),
+            ("What's the difference between the A5 and 6 x 9 editions?",
+             "The contents are the same trackers and reviews. The A5 edition is slightly smaller, has 168 pages and 4 notes pages (3 dot grid, 1 lined). The 6 x 9 edition has 166 pages and 3 notes pages."),
+            ("Where can I buy it?",
+             "Both editions are sold as paperbacks on Amazon."),
+        ],
+        "blocks": [
+            ("amazons", [
+                ("View the A5 edition on Amazon", "B0HSTYDQ8K"),
+                ("View the 6 x 9 edition on Amazon", "B0HQ5TLDK3"),
+            ]),
+            ("h2", "What it is"),
+            ("p", "An undated paperback journal in two sizes, both with a soft blush arch cover: a compact A5 edition and a 6 x 9 inch edition. You write in your own dates, so your year can start in any month and your week can start on any day."),
+            ("h2", "Set up once"),
+            ("ul", [
+                ("Nameplate", "and a how-to-use page"),
+                ("My key:", "choose your mood colors, define a 1 to 5 energy scale, set habit marks (done, partly done, planned rest, not today) and your daily sleep, water and movement goals"),
+                ("Year in pixels:", "color one square a day for a whole year"),
+                ("What I want to build:", "how you want to feel, the habits you want and why, the smallest version of each, and what you want to let go of"),
+            ]),
+            ("h2", "Every month (12 in all)"),
+            ("ul", [
+                ["A ", ("b", "habit tracker"), " with room for 10 habits across 31 days"],
+                ["A ", ("b", "mood tracker"), " for 31 days: mood, energy, sleep hours and a short note"],
+                ["A ", ("b", "month review:"), " what went well, what was hard, what to change, a moment to remember, and what you're proud of"],
+                ["A ", ("b", "month in numbers"), " page: habit totals with keep, tweak or drop, a mood count, average sleep, and one thing to try next month"],
+            ]),
+            ("h2", "Every week (52 in all)"),
+            ("ul", [
+                ["A two-page ", ("b", "weekly check-in"), " spread: each day has mood, energy, sleep, water, movement and a note"],
+                "The facing page holds your wins, what lifted your mood, what drained you, three things you're grateful for, and one thing to carry into next week",
+            ]),
+            ("h2", "At the back"),
+            ("ul", [
+                ("Habit ideas", "to tick off and try"),
+                ("Make it stick:", "plan one habit at a time, with when, where, the smallest version and a small reward"),
+                ("Triggers and patterns:", "what happened, how you felt and what helped"),
+                ("My feel-better list", "for when you need calm or energy"),
+                [("b", "My year in review"), " and ", ("b", "Looking ahead")],
+                "Notes pages",
+            ]),
+            ("h2", "See inside"),
+            ("inside",),
+            ("h2", "Format and size"),
+            ("table", ["", "A5 edition", "6 x 9 edition"], [
+                ["Format", "Paperback", "Paperback"],
+                ["Size", "5.83 x 8.27 in (A5)", "6 x 9 in"],
+                ["Pages", "168", "166"],
+                ["Interior", "Black and white on white paper", ""],
+                ["Notes pages", "4 (3 dot grid, 1 lined)", "3"],
+            ]),
+            ("p", "Both editions are undated and cover 12 months and 52 weeks."),
+            ("h2", "Who it's for"),
+            ("p", "Anyone building new habits, keeping an eye on their moods and energy, or looking for patterns between sleep, movement and how they feel. It's a good fit if you like the trackers from dot grid journaling but would rather not draw the layouts yourself. Because it's undated, you can start in any month and pick it back up after a break without wasted pages."),
+            ("em", "This journal is for personal reflection and tracking. It is not medical or mental health advice, diagnosis or treatment."),
+            ("h2", "More from our shop"),
+            ("shopmore", "For extra tracker pages,"),
+        ],
+    },
+]
+
+def book_page_path(asin):
+    """Path of a book's detail page, or "" when that book has no page of its own."""
+    for book in BOOK_PAGES:
+        if book["asin"] == asin or asin in book.get("also_asins", ()):
+            return book["path"]
+    return ""
+
+def _book_inline(parts):
+    bits = []
+    for part in parts:
+        if isinstance(part, tuple):
+            bits.append(f"<strong>{E(part[1])}</strong>")
+        else:
+            bits.append(E(part))
+    return "".join(bits)
+
+def _book_li(item):
+    if isinstance(item, list):
+        return f"<li>{_book_inline(item)}</li>"
+    if isinstance(item, tuple):
+        label, rest = item
+        return f"<li><strong>{E(label)}</strong> {E(rest)}</li>"
+    return f"<li>{E(item)}</li>"
+
+def _book_inside(book):
+    """See-inside spreads. Shutdown's files keep the ?v=1 already used on /shop."""
+    ver = f"?v={book['img_v']}" if book.get("img_v") else ""
+    figs = []
+    for n, (stem, caption, alt) in enumerate(book["shots"]):
+        path = ROOT / "site/assets/shop/inside" / f"{book['asin']}-{stem}.jpg"
+        if not path.is_file():
+            raise SystemExit(f"missing inside image {path}")
+        w, h = _inside_dim(book["asin"], stem)
+        src = f"/assets/shop/inside/{book['asin']}-{stem}.jpg{ver}"
+        img = (f'<img src="{src}" alt="{E(alt)}" width="{w}" height="{h}" '
+               f'sizes="{inside_sizes("inside-grid spreads", n)}" loading="lazy" decoding="async">')
+        figs.append(f'<figure>{inside_zoom(src, img)}<figcaption>{E(caption)}</figcaption></figure>')
+    return f'<div class="inside-grid spreads">{"".join(figs)}</div>'
+
+def _book_amazon_link(label, asin):
+    url = own_amazon_link(f"https://www.amazon.com/dp/{asin}")
+    return (f'<a class="btn" href="{E(url)}" data-own-product rel="noopener" target="_blank">'
+            f'{E(label)}</a>')
+
+def _book_amazon(book, label):
+    return f"<p>{_book_amazon_link(label, book['asin'])}</p>"
+
+def _book_amazon_links(links):
+    return "<p>" + " · ".join(_book_amazon_link(label, asin) for label, asin in links) + "</p>"
+
+def _book_table(headers, rows):
+    head = "".join(
+        '<th scope="col"><span class="sr-only">Spec</span></th>' if not header else f'<th scope="col">{E(header)}</th>'
+        for header in headers)
+    body = ""
+    for row in rows:
+        cells = f'<th scope="row">{E(row[0])}</th>'
+        for i, cell in enumerate(row[1:], start=1):
+            cells += f'<td data-label="{E(headers[i] or row[0])}">{E(cell)}</td>'
+        body += f"<tr>{cells}</tr>\n"
+    return (f'<div class="table-wrap"><table class="tp-table"><thead><tr>{head}</tr></thead>'
+            f'<tbody>\n{body}</tbody></table></div>')
+
+def _book_shopmore(lead):
+    return ("<p>See all of our printed planners and journals on the "
+            '<a href="shop/">shop page</a>. '
+            f'{E(lead)} '
+            f'<a href="{E(PRINT_DROP_URL)}" rel="noopener" target="_blank">The Print Drop</a> '
+            "is our free tool for making custom planner pages.</p>")
+
+def _book_closing(book):
+    end = book["amazon_end"]
+    if isinstance(end, list):
+        return _book_amazon_links(end)
+    return _book_amazon(book, end)
+
+def _book_blocks(book):
+    parts = []
+    for block in book["blocks"]:
+        kind = block[0]
+        if kind == "h2":
+            parts.append(f"<h2>{E(block[1])}</h2>")
+        elif kind == "h3":
+            parts.append(f"<h3>{E(block[1])}</h3>")
+        elif kind == "p":
+            parts.append(f"<p>{E(block[1])}</p>")
+        elif kind == "ul":
+            parts.append("<ul>" + "".join(_book_li(item) for item in block[1]) + "</ul>")
+        elif kind == "em":
+            parts.append(f"<p><em>{E(block[1])}</em></p>")
+        elif kind == "amazon":
+            parts.append(_book_amazon(book, block[1]))
+        elif kind == "amazons":
+            parts.append(_book_amazon_links(block[1]))
+        elif kind == "tip":
+            parts.append(f'<p><a class="btn" href="{E(book["tip_url"])}" rel="noopener" target="_blank">{E(block[1])}</a></p>')
+        elif kind == "inside":
+            parts.append(_book_inside(book))
+        elif kind == "table":
+            parts.append(_book_table(block[1], block[2]))
+        elif kind == "shopmore":
+            parts.append(_book_shopmore(block[1]))
+        else:
+            raise SystemExit(f"{book['path']}: unknown block {kind}")
+    return "\n".join(parts)
+
+def _book_faq_html(book):
+    items = "".join(
+        f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>'
+        for q, a in book["faq"])
+    return f'<section class="card faq" id="book-faq"><h2>FAQ</h2>{items}</section>'
+
+def _book_jsonld(book):
+    """Book markup from the approved draft. No price and no offers."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Book",
+        "name": book["schema_name"],
+        "author": {"@type": "Organization", "name": "Stationery Drop Watch"},
+        "publisher": {"@type": "Organization", "name": "Stationery Drop Watch LLC"},
+    }
+    if book.get("editions"):
+        # One work with an edition for each size. The draft leaves format, page count and
+        # date off the parent and puts them on workExample.
+        data["inLanguage"] = "en"
+        data["description"] = book["schema_desc"]
+        data["image"] = BASE + "assets/shop/inside/" + book["schema_image"]
+        data["url"] = url_for(book["path"])
+        data["workExample"] = [
+            {"@type": "Book", "name": edition["name"], "bookFormat": "https://schema.org/Paperback",
+             "numberOfPages": edition["pages"], "datePublished": edition["published"],
+             "sameAs": f"https://www.amazon.com/dp/{edition['asin']}"}
+            for edition in book["editions"]]
+        return data
+    data["bookFormat"] = "https://schema.org/Paperback"
+    data["numberOfPages"] = book["pages"]
+    data["inLanguage"] = "en"
+    data["datePublished"] = book["published"]
+    data["description"] = book["schema_desc"]
+    data["image"] = BASE + "assets/shop/inside/" + book["schema_image"]
+    data["url"] = url_for(book["path"])
+    data["sameAs"] = f"https://www.amazon.com/dp/{book['asin']}"
+    return data
+
+def _book_faq_ld(book):
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in book["faq"]],
+    }
+
+def build_book_page(book):
+    """One book page, in the same shell as /shop/teachers-pay-teachers/."""
+    fname = book["path"]
+    body = f"""
+<article class="prose shop shop-wide">
+{crumbs(("shop/", "Shop"), (fname, book["crumb"]))}
+{eyebrow("Shop")}
+<h1>{E(book["h1"])}</h1>
+<p class="lede">{E(book["lede"])}</p>
+{_book_blocks(book)}
+{_book_faq_html(book)}
+{_book_closing(book)}
+</article>"""
+    return fname, page(
+        fname, book["title"], book["desc"], body,
+        ld=(crumbs_ld(("shop/", "Shop"), (fname, book["crumb"])), _book_jsonld(book), _book_faq_ld(book)))
+
 def build_about():
     n_checked = N_STORES  # same count as the FAQ and footer: shops the checker actually checks
     body = f"""
@@ -2489,7 +3118,7 @@ def build_about():
 <p>Stationery Drop Watch is operated by Stationery Drop Watch LLC, a Michigan limited liability company.</p>
 </section>
 <h2>How it works</h2>
-<p>A small script visits the public product pages of {n_checked} stores {CHECK_FREQ}, at a polite pace and following each store's robots.txt. It reads whether each listing can be bought right now. On a sold-out Hobonichi Store row, a short note passes on what Hobonichi's own store data says: a restock is planned, a restock is undecided, or sales have ended. Each brand family has its own section, never mixed: the <a href="{HOBO_TRACKER}">Hobonichi tracker</a> (the official store and independent shops){"".join(f', <a href="{SECTIONS[k]["slug"]}/">{E(SECTIONS[k]["name"])}</a> ({E(shop_names(k))})' for k in LIVE)}{f', and <a href="{INK_SLUG}/">limited-edition and anniversary fountain pen inks</a> (Diamine, Sailor, Robert Oster and Jacques Herbin, only at shops on each brand\'s own dealer list)' if INK_LIVE else ''}.{f' Separately, our <a href="{LAMY_SLUG}/">Lamy release calendar</a> lists Lamy&#x27;s special and limited edition pens, when each was first listed, and the authorized shops that sell them. It is not a tracker, and we don&#x27;t check stock on those links.' if LAMY_LIVE else ''} When a sold-out Hobonichi, dot grid journal, everyday notebook, Field Notes or limited-edition ink listing becomes available again, it shows up in <a href="index.html#restocked">Recent restocks</a>. Restocks from the Hobonichi, dot grid journal, limited-edition ink, everyday notebook and Field Notes trackers also go out by email to the people who picked that tracker. Ink restocks show on the inks page.</p>
+<p>A small script visits the public product pages of {n_checked} stores {CHECK_FREQ}, at a polite pace and following each store's robots.txt. It reads whether each listing can be bought right now. On a sold-out Hobonichi Store row, a short note passes on what Hobonichi's own store data says: a restock is planned, a restock is undecided, or sales have ended. Each brand family has its own section, never mixed: the <a href="{HOBO_TRACKER}">Hobonichi tracker</a> (the official store and independent shops){"".join(f', <a href="{SECTIONS[k]["slug"]}/">{E(SECTIONS[k]["name"])}</a> ({E(shop_names(k))})' for k in LIVE)}{f', and <a href="{INK_SLUG}/">limited-edition and anniversary fountain pen inks</a> (Diamine, Sailor, Robert Oster, Jacques Herbin, Wearingeul and Ferris Wheel Press, only at shops on each brand\'s own dealer list)' if INK_LIVE else ''}.{f' Separately, our <a href="{LAMY_SLUG}/">Lamy release calendar</a> lists Lamy&#x27;s special and limited edition pens, when each was first listed, and the authorized shops that sell them. It is not a tracker, and we don&#x27;t check stock on those links.' if LAMY_LIVE else ''} When a sold-out Hobonichi, dot grid journal, everyday notebook, Field Notes or limited-edition ink listing becomes available again, it shows up in <a href="index.html#restocked">Recent restocks</a>. Restocks from the Hobonichi, dot grid journal, limited-edition ink, everyday notebook and Field Notes trackers also go out by email to the people who picked that tracker. Ink restocks show on the inks page.</p>
 <p>We only show what the stores report. If a check fails, we say so instead of guessing.</p>
 <p>Clip, the paper clip with the magnifying glass on our <a href="index.html">home page</a>, is the site's mascot.</p>
 {TIP_ABOUT}
@@ -2521,7 +3150,7 @@ def build_contact():
 # --- Product restock pages (one indexable page per tracked product group) ---------------------
 # Every status on these pages comes from data/stock.json exactly as the checker wrote it.
 def _is_a6_book(p):
-    return p.get("canonical") in ("original-a6-en", "original-a6-jp", "original-a6-jp-one-piece") or (
+    return p.get("canonical") in ("original-a6-en", "original-a6-jp", "original-a6-jp-one-piece", "original-a6-avec-jp") or (
         p["type"] == "Book" and not p.get("canonical") and "a6" in p["label"].lower()
         and "planner book" not in p["label"].lower())
 
@@ -2530,6 +3159,7 @@ GROUPS = [
          match=_is_a6_book,
          desc="Is the Hobonichi Original A6 in stock? Live status for the English and Japanese books at {shops} shops, with a link to each shop's listing.",
          intro="The Original is Hobonichi's A6 one-page-a-day book, sold in an English and a Japanese edition. "
+               "The Japanese Avec is the same Original split into two books, January to June and July to December. "
                "Below is what each shop we track reported at its last check: in stock, on preorder, sold out, or not on sale yet. "
                "If a check failed we say \"Couldn't check\" rather than guess."),
     dict(slug="hobonichi-techo-2027-planner-a6", short="Planner A6", product="Hobonichi Techo 2027 Planner (A6)",
@@ -2565,7 +3195,7 @@ GROUPS = [
          match=lambda p: p["type"] == "Cover",
          desc="Are Hobonichi Techo 2027 covers in stock? Live status for the tracked A6 and A5 covers at {shops} shops, with a link to each listing. Check each shop's page.",
          intro="Popular Hobonichi covers can sell out within minutes of a drop. "
-               "We track the covers that sold best in Hobonichi's first-week overseas ranking, plus more: A6 covers for the Original and A5 covers for the Cousin. Weeks covers are on the Weeks page. "
+               "We track the covers that sold best in Hobonichi's first-week overseas ranking, plus more: A6 covers for the Original, A5 covers for the Cousin, and 5-year techo covers in both sizes. Weeks covers are on the Weeks page. "
                "Here's what each shop reported at its last check."),
     dict(slug=DOTGRID_SLUG, short="Dot grid journals", product="Dot grid journal", section="dotgrid", featured=True,
          search_hint="Ice Castle, 8x8, kraft…",
@@ -2617,11 +3247,16 @@ GROUPS = [
                "We check the exact variant named in each row, so \"In stock\" means that ruling and color. "
                f'Dot grid pages are on the <a href="{DOTGRID_SLUG}/">dot grid journal restock tracker</a>.',
          title="Everyday notebooks restock tracker: ruled, squared, blank",
-         desc="Are Leuchtturm1917, Rhodia, and Archer and Olive everyday notebooks in stock? Ruled, squared, lined, graph and blank at {nshops}.",
+         desc="Are everyday notebooks in stock? Ruled, squared, lined, graph and blank pages at {nshops}, checked about every 30 minutes.",
          intro="Everyday notebooks are the ones you keep reaching for: ruled, squared, lined, graph and blank pages for notes, lists and sketches. "
                "Popular colors and designs still sell out, one ruling at a time. "
-               "We track Leuchtturm1917 Medium (A5) hardcovers, Rhodia Webnotebooks, Rhodiarama hardcovers and top-staplebound pads, "
-               "and Archer and Olive A5 lined and blank notebooks. Dot grid notebooks have their own page.",
+               "We track Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy and the other notebook lines below. "
+               "That includes Leuchtturm1917 Medium (A5) hardcovers, Rhodia Webnotebooks, Rhodiarama hardcovers and top-staplebound pads, "
+               "Archer and Olive A5 lined and blank notebooks, Hobonichi graph, lined and blank notebooks, "
+               "Stalogy 365 Days and 1/2 Year notebooks, Maruman Mnemosyne, Tomoe River notebooks from Sanzen and Sakae TP, "
+               "Nakabayashi Yu-Sari, Sakae Iroful and LIFE Noble notebooks. "
+               "The same page tracks Leuchtturm1917 2027 daily and weekly planners, color by color. "
+               "Flagship dot grid journals have their own page.",
          after_lede=lambda: f'<p class="small">Looking for dot grid? See the <a href="{DOTGRID_SLUG}/">dot grid journal restock tracker</a>, '
                             f'including the <a href="{DOTGRID_SLUG}/leuchtturm1917-hardcover-a5-dotted/">Leuchtturm1917 Hardcover Medium (A5) dotted</a>.</p>'),
     # Field Notes (owner t3038u, t3041s13725): one card per edition or product, grouped in category accordions.
@@ -2666,7 +3301,19 @@ def listing_group_id(l):
 # Archer and Olive stays together at the top, including the refill notebooks.
 DOTGRID_BRAND_ORDER = ("archerandolive", "leuchtturm1917", "scribblesthatmatter", "rhodia", "notebooktherapy")
 # Everyday notebooks use the same accordion, in the owner's brand order. Empty brands are omitted.
-EVERYDAY_BRAND_ORDER = ("leuchtturm1917", "rhodia", "archerandolive")
+EVERYDAY_BRAND_ORDER = ("leuchtturm1917", "rhodia", "archerandolive", "hobonichi", "stalogy", "mnemosyne", "tomoe-river", "yusari", "iroful", "life")
+EVERYDAY_BRAND_NAMES = {
+    "leuchtturm1917": "Leuchtturm1917",
+    "rhodia": "Rhodia",
+    "archerandolive": "Archer and Olive",
+    "hobonichi": "Hobonichi",
+    "stalogy": "Stalogy",
+    "mnemosyne": "Maruman Mnemosyne",
+    "tomoe-river": "Tomoe River",
+    "yusari": "Nakabayashi Yu-Sari",
+    "iroful": "Sakae Iroful",
+    "life": "LIFE",
+}
 BRAND_PAGE_ORDER = {DOTGRID_SLUG: DOTGRID_BRAND_ORDER, EVERYDAY_SLUG: EVERYDAY_BRAND_ORDER}
 
 def brand_group_key(cid, brand_order):
@@ -2750,7 +3397,7 @@ def fold_blocks_html(g, order, sections, link_sections, ls):
     nav = f'<nav class="brand-jump" aria-label="Browse by category"><span class="brand-jump-label">Categories</span>{"".join(pills)}</nav>'
     return nav + "".join(blocks) + region_legend(l["store_id"] for l in ls)
 
-def list_filter(ls, hint):
+def list_filter(ls, hint, require_two_languages=False):
     """Search, store, and status for a shop list. The table stays in the HTML, so it works with no JavaScript."""
     if len(ls) < 2:
         return ""
@@ -2768,7 +3415,9 @@ def list_filter(ls, hint):
                   + "".join(f'<option value="{E(v)}">{E(v)}</option>' for v in sizes) + '</select></label>') if len(sizes) >= 2 else ""
     lang_label = ""
     lang_note = ""
-    if show_language_filter(ls, listing_language):
+    # Everyday notebooks name "English" on some Leuchtturm planner titles and on no other language.
+    # A filter whose only choice is English does not change what a visitor sees.
+    if show_language_filter(ls, listing_language) and not (require_two_languages and len(langs) < 2):
         lang_label = (f'<label>Language<select data-filter="lang"><option value="">All languages</option>'
                       + "".join(f'<option value="{E(v)}">{E(v)}</option>' for v in langs) + '</select></label>')
         if any(not listing_language(l) for l in ls):
@@ -2930,6 +3579,8 @@ def dotgrid_brand_name(brand):
             return bare_shop_name(s["name"])
     if brand in RETAILER_ONLY_DOTGRID_BRANDS:
         return RETAILER_ONLY_DOTGRID_BRANDS[brand]
+    if brand in EVERYDAY_BRAND_NAMES:
+        return EVERYDAY_BRAND_NAMES[brand]
     return brand.replace("-", " ").title() if brand else "Other designs"
 
 def brand_tally(ls):
@@ -3087,7 +3738,8 @@ def build_group(g, oe=None):
     else:
         others += f'<li><a href="{HOBO_TRACKER}#tracker">Hobonichi tracker (every listing)</a></li>'
         shop_nav = dg_tracker = ""
-    card_filter = list_filter(ls + link_listings(g["match"]), g.get("search_hint") or "Shop or design")
+    card_filter = list_filter(ls + link_listings(g["match"]), g.get("search_hint") or "Shop or design",
+                              require_two_languages=(g.get("section") == "everyday"))
     ds = designs_of(g["slug"])
     links = "".join(f'<li><a href="{design_fname(d)}">{E(d["name"])}</a></li>' for d in ds)
     design_nav = (f'<details class="design-fold"><summary>Design pages ({len(ds)})</summary>'
@@ -3877,7 +4529,7 @@ FAQ = [
 
 FAQ_TRACKS = {  # one sentence per live section for "What do you track?"
     "dotgrid": "On a separate dot grid journals page, we track a focused set of flagship dot grid notebooks from {dg}, size by size and color by color, plus Archer and Olive's dot grid refills.{dg_lo}",
-    "everyday": "On a separate everyday notebooks page, we track Leuchtturm1917, Rhodia, and Archer and Olive everyday notebooks: ruled, squared, lined, graph and blank pages.",
+    "everyday": "On a separate everyday notebooks page, we track Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Maruman Mnemosyne, Tomoe River, Nakabayashi Yu-Sari, Sakae Iroful and LIFE everyday notebooks: ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners.",
     "fieldnotes": "On a separate Field Notes page, we track Field Notes memo books, notebooks and planners pack by pack: Quarterly and limited editions, special series and the core line.",
 }
 
@@ -4012,6 +4664,7 @@ def build_sitemap():
     urls += [(url_for(slug + "/"), TAKEDOWN_DATE) for slug in (TN_SLUG,)]  # the indexed takedown notices
     hobo_mod = latest(*[p.get("status_since") for p in hobo_products()], GUIDES_LASTMOD)
     urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(JP_SLUG + "/"), latest(JP_PUBLISHED, guide_modified(build_japanese_edition))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for(FN_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("fieldnotes")], FN_GUIDE_PUBLISHED, guide_modified(build_field_notes_guide))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED, FN_GUIDE_PUBLISHED)), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-12-08"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], CONTENT_LASTMOD))]
+    urls += [(url_for(b["path"]), BOOK_PAGE_DATE) for b in BOOK_PAGES]
     def w3c(iso):
         """Every sitemap lastmod is a full W3C datetime, including dates that were stored as YYYY-MM-DD."""
         if len(iso) == 10:
@@ -4093,7 +4746,7 @@ def christmas_order_line(today=None):
 FN_GUIDE_SLUG = "field-notes-quarterly-editions"
 FN_GUIDE_PUBLISHED = "2026-12-13"  # planned live date; move it if the PR merges later
 XMAS_PUBLISHED = "2026-12-01"  # planned live date; move it if the PR merges later
-XMAS_CHECKED = "2026-12-16T07:15:00-05:00"  # Dec 16 7:15 AM ET morning refresh: every shop and carrier page was reopened around this instant; go-live recheck was Dec 1, 8:10 AM ET
+XMAS_CHECKED = "2026-12-19T07:17:00-05:00"  # Dec 19 7:17 AM ET morning refresh: every shop and carrier page was reopened around this instant; go-live recheck was Dec 1, 8:10 AM ET
 GUIDES = HOBO_GUIDES + [(DG_GUIDE_SLUG + "/", "Best dot grid journals compared"),
                         ("holiday-stationery-gift-guide-2026/", "Holiday gift guide 2026"),
                         (XMAS_SLUG + "/", "Christmas delivery order dates (2026)"),
@@ -5730,7 +6383,7 @@ def build_field_notes_guide():
 
 # Shops that published a 2026 Christmas last-order date, in the table order on the guide.
 # Quotes and URLs were read from each shop's own page at XMAS_CHECKED. Do not infer a missing date.
-XMAS_POSTED_IDS = ("laywines", "goulet", "yoseka", "mlovewell", "lovenotebooks", "baum", "blesket", "kinousa", "minimaru", "papermouse", "milligram", "penboutique", "jennibick")
+XMAS_POSTED_IDS = ("laywines", "goulet", "yoseka", "mlovewell", "lovenotebooks", "baum", "blesket", "kinousa", "minimaru", "papermouse", "milligram", "penboutique", "jennibick", "greenstar", "atlas")
 GUIDE_BLURBS[XMAS_SLUG + "/"] = (
     f"Last day to order for Christmas 2026: {len(XMAS_POSTED_IDS)} shops have posted a cutoff, "
     "the rest are marked not posted yet, plus USPS, UPS and FedEx ship-by dates.")
@@ -5812,7 +6465,7 @@ def hobonichi_new_year_xmas_note():
     """
     return """<section class="card" id="hobonichi-new-year">
   <h2>Hobonichi posted a New Year shipping schedule, not a Christmas cutoff</h2>
-  <p>Hobonichi Online Store (official) has not posted a last day to order for Christmas delivery. It stays off the Christmas cutoff table. On December 16, 2026 it posted a separate notice, Notice of shipping and inquiries during the New Year Holidays. From December 26, 2026 to January 5, 2027 Japan time, the Hobonichi Store is closed. That schedule is not a Christmas delivery cutoff. <a href="#src-xmas-19">[19]</a> The shipping dates from that notice are on our <a href="/hobonichi-2027/#ordering-direct">2027 calendar</a>.</p>
+  <p>Hobonichi Online Store (official) has not posted a last day to order for Christmas delivery. It stays off the Christmas cutoff table. On December 16, 2026 it posted a separate notice, Notice of shipping and inquiries during the New Year Holidays. From December 26, 2026 to January 5, 2027 Japan time, the Hobonichi Store is closed. That schedule is not a Christmas delivery cutoff. <a href="#src-xmas-21">[21]</a> The shipping dates from that notice are on our <a href="/hobonichi-2027/#ordering-direct">2027 calendar</a>.</p>
 </section>"""
 
 
@@ -5843,7 +6496,7 @@ def build_christmas_cutoffs():
         ("laywines",
          "The Standard cutoff to Canada territories, Monday, November 30, 2026, has passed, and so has the Monday, December 14, 2026 cutoff "
          "with Standard to the rest of Canada and with Standard International outside Canada. "
-         "Order by Thursday, December 17, 2026 with Standard to Toronto, the GTA, Montreal, Calgary and Vancouver.<br>"
+         "The Standard cutoff to Toronto, the GTA, Montreal, Calgary and Vancouver, Thursday, December 17, 2026, has passed too.<br>"
          "Order by Saturday, December 19, 2026 with Expedited, and Tuesday, December 22, 2026 with Express, to Canada excluding territories. "
          "GTA same-day: order by 11:00 a.m. (ET) on Thursday, December 24, 2026.<br>"
          '<span class="muted small">Dates are guidelines only, for delivery by Friday, December 25, 2026. A US-destination table is not posted.</span>',
@@ -5856,7 +6509,7 @@ def build_christmas_cutoffs():
          '<span class="muted small">FedEx processing: orders in by 11 AM ET ship the same business day.</span>',
          src(2, "[2]")),
         ("yoseka",
-         "Order by Wednesday, December 16, so the shop can ship in time for the holidays. "
+         "The order-by date, Wednesday, December 16, has passed. That date was so the shop could ship in time for the holidays. "
          "Shipping method is not stated. An international cutoff is not posted. "
          "Online shipping pauses from December 25 to January 1 and resumes on January 2.",
          src(3, "[3]")),
@@ -5866,8 +6519,9 @@ def build_christmas_cutoffs():
          "Delivery times are not guaranteed, and there may be shipping delays through January 2027.",
          src(4, "[4]")),
         ("lovenotebooks",
-         "The standard shipping cutoff, Monday, December 14, has passed. Order by Wednesday, December 16 with priority shipping; "
-         "Friday, December 18 with express shipping, for domestic USA shipments to arrive before Christmas. "
+         "The express shipping cutoff, Friday, December 18, has passed. "
+         "The priority shipping cutoff, Wednesday, December 16, has passed, and so has the standard shipping cutoff, Monday, December 14. "
+         "Those dates were for domestic USA shipments to arrive before Christmas. "
          "An international cutoff is not posted. Engraving adds three weeks. "
          "The calendar does not print the year; its page was last updated October 10, 2026.",
          src(5, "[5]")),
@@ -5878,7 +6532,7 @@ def build_christmas_cutoffs():
          "The announcement does not print the year; it was on the shop's homepage when we read it.",
          src(6, "[6]")),
         ("blesket",
-         "Order by Friday, December 18 to receive an online order before Christmas. Store pickup is available until "
+         "The online order-by date to receive an online order before Christmas, Friday, December 18, has passed. Store pickup is available until "
          "Wednesday, December 23. The store is closed from Thursday, December 24, 2026 to Monday, January 4, 2027. "
          "Shipping method is not stated. This is a Canada online cutoff, not a US cutoff.",
          src(7, "[7]")),
@@ -5887,43 +6541,60 @@ def build_christmas_cutoffs():
          "The banner does not print the year.",
          src(8, "[8]")),
         ("minimaru",
-         "<strong>Australia.</strong> Order by Wednesday, December 16 with Express Post to Victoria; the Parcel Post cutoff there, Tuesday, December 15, has passed; "
-         "Wednesday, December 16 with Express Post to NSW, ACT, Qld, SA and Tas; the Parcel Post cutoff there, Monday, December 14, has passed. "
+         "<strong>Australia.</strong> All of Minimaru's 2026 order-by dates have passed. "
+         "The Express Post cutoff to Victoria, Wednesday, December 16, has passed; the Parcel Post cutoff there, Tuesday, December 15, has passed. "
+         "The Express Post cutoff to NSW, ACT, Qld, SA and Tas, Wednesday, December 16, has passed; the Parcel Post cutoff there, Monday, December 14, has passed. "
          "The Express Post cutoff to Western Australia, Tuesday, December 15, has passed; the Parcel Post cutoff there, Friday, December 11, has passed. "
          "The Express Post cutoff to the Northern Territory, Tuesday, December 15, has passed; the Parcel Post cutoff there, Wednesday, December 9, has passed. "
-         "The Wednesday, December 16 dates end at midnight Melbourne and Sydney time, which is 8 AM ET on Wednesday, December 16.<br>"
+         "The shop says it will keep packing and shipping, but new orders may arrive after Christmas.<br>"
          "<strong>New Zealand.</strong> The Parcel Post cutoff, Wednesday, December 2, has passed. Express Post is not available.<br>"
          '<span class="muted small">Dates are for metro areas; outside a metro area, order a few days earlier. '
          "Lord Howe, Norfolk, Christmas and Cocos Islands have earlier cutoffs, so contact the shop first. "
          "A cutoff for other countries is not posted.</span>",
          src(9, "[9]")),
         ("papermouse",
-         "<strong>United States.</strong> Order by Wednesday, December 16 with Standard Shipping; Thursday, December 17 with USPS Priority Mail; "
-         "Friday, December 18 with USPS Priority Mail Express, to receive it by December 25.<br>"
+         "<strong>United States.</strong> The USPS Priority Mail Express cutoff, 4pm ET on Friday, December 18, has passed, and so have "
+         "the USPS Priority Mail cutoff, 4pm ET on Thursday, December 17, and the Standard Shipping cutoff, 4pm ET on Wednesday, December 16. "
+         "Those dates were to receive it by December 25.<br>"
          "<strong>In-store pickup.</strong> Order by 2 pm on Thursday, December 24.<br>"
          '<span class="muted small">The shop says these dates follow USPS guidelines, apply only to orders within the US, and are not a guarantee. '
          "An international cutoff is not posted. Order processing may take up to 5 to 7 business days in the holiday season.</span>",
          src(10, "[10]")),
         ("milligram",
-         "<strong>Australia.</strong> Order by Friday, December 18 with Express Shipping to VIC, NSW, QLD and SA; the Standard Shipping cutoff there, Tuesday, December 15, has passed; "
-         "Friday, December 18 with Express Shipping to NT and WA; the Standard Shipping cutoff there, Friday, December 11, has passed.<br>"
+         "<strong>Australia.</strong> The Express Shipping cutoff to VIC, NSW, QLD and SA, Friday, December 18, has passed; the Standard Shipping cutoff there, Tuesday, December 15, has passed; "
+         "the Express Shipping cutoff to NT and WA, Friday, December 18, has passed too; the Standard Shipping cutoff there, Friday, December 11, has passed.<br>"
          "<strong>New Zealand and international.</strong> The Express Shipping cutoff, Monday, December 14, has passed. A Standard Shipping date is not listed.<br>"
          '<span class="muted small">Orders must be placed before 11:59 pm on the date listed. Add 4 days for personalisation orders. '
          "The table does not print the year. The shop says it can no longer ship to the United States, as of Aug 26, 2025.</span>",
          src(11, "[11]")),
         ("penboutique",
-         "Order by Friday, December 18 with Ground, or Monday, December 21 with Expedited, for delivery by Christmas. "
+         "Order by Monday, December 21 with Expedited, for delivery by Christmas. "
+         "The Ground cutoff, Friday, December 18, has passed. "
          "An international cutoff is not posted.<br>"
          '<span class="muted small">The announcement does not print the year; the same homepage dates its Twelve Days of Christmas offers '
          "with weekdays (Friday, Dec 18), which match 2026.</span>",
          src(12, "[12]")),
         ("jennibick",
-         "Order by Thursday, December 17 with Standard Shipping; Monday, December 21 with 2 Day Air; "
-         "Tuesday, December 22 with Next Day Air, to get it by Christmas. "
+         "Order by Monday, December 21 with 2 Day Air; Tuesday, December 22 with Next Day Air, to get it by Christmas. "
+         "The Standard Shipping cutoff, Thursday, December 17, has passed. "
          "An international cutoff is not posted.<br>"
-         '<span class="muted small">The announcement bar does not print the year. It was not on the shop when we checked on Dec 14, 2026, '
-         "and the shop's Holiday Shipping Deadlines page had no dates when we read it.</span>",
+         '<span class="muted small">On our Dec 18, 2026 check the announcement bar reads "GET IT BY CHRISTMAS", '
+         '"MONDAY: Last day to order with 2-day air shipping" and "TUESDAY: Last day to order with next-day air shipping", '
+         'and no longer lists Standard Shipping. The shop\'s Holiday Gift Shop page says "ORDER BY DEC 22 WITH NEXT DAY AIR". '
+         "Neither prints the year.</span>",
          src(13, "[13]")),
+        ("greenstar",
+         "The online ordering deadline for delivery by Christmas, Tuesday, December 15, has passed. "
+         "The shop says orders placed after December 15 are not guaranteed to arrive by Christmas. "
+         "Shipping method is not stated. An international cutoff is not posted.<br>"
+         '<span class="muted small">The homepage banner and announcement bar do not print the year. Neither was on the shop when we checked on Dec 16, 2026.</span>',
+         src(14, "[14]")),
+        ("atlas",
+         "Order by Monday, December 21 with Express Shipping, if you need it by Christmas. "
+         "An international cutoff is not posted.<br>"
+         '<span class="muted small">The shop\'s shipping page says "Need it by Christmas? Order by 12/21 and choose Express Shipping." '
+         "It does not print the year; it first appeared on our Dec 18, 2026 check.</span>",
+         src(15, "[15]")),
     ]
     table = (
         '<div class="table-wrap"><table class="stock">'
@@ -5943,7 +6614,7 @@ def build_christmas_cutoffs():
     )
     faq = [
         ("How current are these dates?",
-         "We opened each shop's page and each carrier's page on Wednesday, Dec 16, 2026, around 7:15 AM ET. "
+         "We opened each shop's page and each carrier's page on Saturday, Dec 19, 2026, around 7:17 AM ET. "
          "A shop can change a cutoff after we read it, so confirm on the shop's page before you order."),
         ("Why do so many shops say not posted yet?",
          "We only list a date when the shop itself published a 2026 Christmas or holiday order cutoff. "
@@ -5975,7 +6646,7 @@ def build_christmas_cutoffs():
 {crumbs(("guides/", "Guides"), (fname, "Christmas delivery order dates (2026)"))}
 <p class="eyebrow">Guide · Christmas delivery 2026 · checked {checked}, {n_posted} shops have posted a cutoff</p>
 <h1>{title}</h1>
-<p class="lede">Some stationery shops have posted a last day to order if you want a Christmas delivery in 2026. This page lists only those dates, taken from each shop's own page, plus recommended ship-by dates from USPS, UPS and FedEx. We last opened every source on Wednesday, Dec 16, 2026, around 7:15 AM ET. Dates can change, so confirm on the shop's page before you order.</p>
+<p class="lede">Some stationery shops have posted a last day to order if you want a Christmas delivery in 2026. This page lists only those dates, taken from each shop's own page, plus recommended ship-by dates from USPS, UPS and FedEx. We last opened every source on Saturday, Dec 19, 2026, around 7:17 AM ET. Dates can change, so confirm on the shop's page before you order.</p>
 {signup()}
 <section class="card" id="quick">
   <h2>When is the last day to order stationery for Christmas delivery?</h2>
@@ -5983,7 +6654,7 @@ def build_christmas_cutoffs():
     <li>{E(christmas_ahead_sentence())}</li>
     <li><strong>{n_posted} shops we list</strong> have published a 2026 Christmas or holiday order cutoff. The other {n_waiting} have not posted one yet.</li>
     <li>This guide covers all {n_posted + n_waiting} shops we list. We stock-check {N_STORES} of them, and the rest are listed as links, so {n_posted} posted plus {n_waiting} not yet adds up to {n_posted + n_waiting}.</li>
-    <li>Kinokuniya USA's last day to order for Christmas delivery, Thursday, Dec 3, has passed. Baum-kuchen's, Monday, Dec 7, has passed too, and so has Goulet's FedEx Economy international option on the same day. Minimaru's Parcel Post cutoff to the Northern Territory, Wednesday, Dec 9, has passed. The Friday, Dec 11 cutoffs have passed too: Goulet's FedEx Priority international option, Minimaru's Parcel Post to Western Australia, and Milligram's Standard Shipping to NT and WA. The Monday, Dec 14 cutoffs have passed too: Laywine's Standard to the rest of Canada and Standard International, M.Lovewell's, Lovenotebooks' standard shipping, Minimaru's Parcel Post to NSW, ACT, Qld, SA and Tas, and Milligram's Express Shipping to New Zealand and international. The Tuesday, Dec 15 cutoffs have passed too: Goulet's US Standard, Minimaru's Parcel Post to Victoria and Express Post to Western Australia and the Northern Territory, and Milligram's Standard Shipping to VIC, NSW, QLD and SA.</li>
+    <li>Kinokuniya USA's last day to order for Christmas delivery, Thursday, Dec 3, has passed. Baum-kuchen's, Monday, Dec 7, has passed too, and so has Goulet's FedEx Economy international option on the same day. Minimaru's Parcel Post cutoff to the Northern Territory, Wednesday, Dec 9, has passed. The Friday, Dec 11 cutoffs have passed too: Goulet's FedEx Priority international option, Minimaru's Parcel Post to Western Australia, and Milligram's Standard Shipping to NT and WA. The Monday, Dec 14 cutoffs have passed too: Laywine's Standard to the rest of Canada and Standard International, M.Lovewell's, Lovenotebooks' standard shipping, Minimaru's Parcel Post to NSW, ACT, Qld, SA and Tas, and Milligram's Express Shipping to New Zealand and international. The Tuesday, Dec 15 cutoffs have passed too: Goulet's US Standard, Minimaru's Parcel Post to Victoria and Express Post to Western Australia and the Northern Territory, Milligram's Standard Shipping to VIC, NSW, QLD and SA, and Greenstar Paperie's online ordering deadline. The Wednesday, Dec 16 cutoffs have passed too: Yoseka's, Lovenotebooks' priority shipping, Minimaru's Express Post to Victoria and to NSW, ACT, Qld, SA and Tas, and The Paper Mouse's Standard Shipping. The Thursday, Dec 17 cutoffs have passed too: Laywine's Standard to Toronto, the GTA, Montreal, Calgary and Vancouver, The Paper Mouse's USPS Priority Mail, and Jenni Bick's Standard Shipping. The Friday, Dec 18 cutoffs have passed too: Lovenotebooks' express shipping, Blesket's online order-by date, The Paper Mouse's USPS Priority Mail Express, Milligram's Express Shipping to VIC, NSW, QLD and SA and to NT and WA, and Pen Boutique's Ground.</li>
     <li>The shop dates are what each shop's own page said when we read them. They are not a delivery guarantee.</li>
     <li>USPS, UPS and FedEx dates in the carrier section come from the carriers' own 2026 pages. They are not shop cutoffs.</li>
   </ul>
@@ -6009,15 +6680,15 @@ def build_christmas_cutoffs():
   <h2>When do USPS, UPS and FedEx say to ship? (Carrier dates, not shop dates)</h2>
   <p>These dates come from the carriers, not from the stationery shops. A shop may close its order window earlier so it can pack and hand the package off in time. Customs can add time to international shipments. The carriers say dates can change; confirm on their pages.</p>
   <h3>USPS</h3>
-  <p>Recommended send-by dates for expected delivery before December 25, 2026, from USPS {src(14, "[14]")} {src(15, "[15]")}:</p>
+  <p>Recommended send-by dates for expected delivery before December 25, 2026, from USPS {src(16, "[16]")} {src(17, "[17]")}:</p>
   <ul>
-    <li><strong>Contiguous United States.</strong> USPS Ground Advantage and First-Class Mail: Thursday, Dec. 17. Priority Mail: Friday, Dec. 18. Priority Mail Express: Saturday, Dec. 19.</li>
-    <li><strong>Alaska, Hawaii, Puerto Rico and U.S. territories.</strong> Ground Advantage (10 or more days): check your ZIP code on the USPS page. First-Class Mail: Dec. 17. Priority Mail: Dec. 18. Priority Mail Express: Dec. 19.</li>
-    <li><strong>International (the regions listed on the USPS page).</strong> The First-Class Package International Service and Priority Mail International date, Wednesday, Dec. 9, has passed. Priority Mail Express International: Wednesday, Dec. 16.</li>
+    <li><strong>Contiguous United States.</strong> The USPS Ground Advantage and First-Class Mail date, Thursday, Dec. 17, has passed, and so has the Priority Mail date, Friday, Dec. 18. Priority Mail Express: Saturday, Dec. 19.</li>
+    <li><strong>Alaska, Hawaii, Puerto Rico and U.S. territories.</strong> Ground Advantage (10 or more days): check your ZIP code on the USPS page. The First-Class Mail date, Thursday, Dec. 17, has passed, and so has the Priority Mail date, Dec. 18. Priority Mail Express: Dec. 19.</li>
+    <li><strong>International (the regions listed on the USPS page).</strong> The First-Class Package International Service and Priority Mail International date, Wednesday, Dec. 9, has passed, and so has the Priority Mail Express International date, Wednesday, Dec. 16.</li>
     <li>USPS also publishes recommended dates for military APO, FPO and DPO addresses on the same page.</li>
   </ul>
   <h3>UPS</h3>
-  <p>Last days to ship for December 24 delivery, from UPS's 2026 Year-End Holiday Schedule {src(16, "[16]")}:</p>
+  <p>Last days to ship for December 24 delivery, from UPS's 2026 Year-End Holiday Schedule {src(18, "[18]")}:</p>
   <ul>
     <li><strong>U.S. domestic.</strong> Ground: check ups.com/ctc. 3 Day Select: Dec. 21. 2nd Day Air: Dec. 22. Next Day Air: Dec. 23.</li>
     <li><strong>U.S. to Canada.</strong> Standard: check the UPS time-in-transit tool. Worldwide Expedited: Dec. 22. Express: Dec. 23.</li>
@@ -6025,10 +6696,10 @@ def build_christmas_cutoffs():
     <li>For other international destinations, UPS points to its time-in-transit tool.</li>
   </ul>
   <h3>FedEx</h3>
-  <p>Last days to ship for arrival by December 24, 2026, from FedEx {src(17, "[17]")} {src(18, "[18]")}. Dates are subject to change. International dates do not include customs time:</p>
+  <p>Last days to ship for arrival by December 24, 2026, from FedEx {src(19, "[19]")} {src(20, "[20]")}. Dates are subject to change. International dates do not include customs time:</p>
   <ul>
     <li><strong>U.S. domestic express and overnight.</strong> SameDay: Dec. 24. First Overnight, Priority Overnight and Standard Overnight Extra Hours: Dec. 23. 2Day and 2Day A.M.: Dec. 22. Express Saver: Dec. 21.</li>
-    <li><strong>FedEx Ground and Home Delivery, by transit time.</strong> 5-day: Dec. 17. 4-day: Dec. 18. 3-day: Dec. 21. 2-day: Dec. 22. 1-day: Dec. 23. Saturday, Dec. 19 and Sunday, Dec. 20 are blank on the Ground row of the 2026 chart.</li>
+    <li><strong>FedEx Ground and Home Delivery, by transit time.</strong> The 5-day date, Thursday, Dec. 17, has passed, and so has the 4-day date, Friday, Dec. 18. 3-day: Dec. 21. 2-day: Dec. 22. 1-day: Dec. 23. Saturday, Dec. 19 and Sunday, Dec. 20 are blank on the Ground row of the 2026 chart.</li>
     <li><strong>Freight.</strong> 1Day Freight: Dec. 23. 2Day Freight: Dec. 22. 3Day Freight: Dec. 21.</li>
     <li><strong>U.S. to Canada.</strong> International Next Flight, First and Priority: Dec. 23. Priority Distribution: Dec. 22. Economy and Connect Plus: Dec. 21.</li>
     <li><strong>U.S. to Mexico.</strong> International Next Flight, First and Priority: Dec. 22. Other listed services: Dec. 21.</li>
@@ -6051,13 +6722,15 @@ def build_christmas_cutoffs():
   <li id="src-xmas-10"><a href="https://www.thepapermouse.com/policies/shipping-policy" rel="noopener" target="_blank">2026 Holiday Shipping Schedule</a>, The Paper Mouse shipping policy. US Standard, USPS Priority Mail and Priority Mail Express order-by dates and the December 24 in-store pickup cutoff, read {checked}.</li>
   <li id="src-xmas-11"><a href="https://milligram.com/pages/shipping" rel="noopener" target="_blank">Shipping</a>, Milligram. Christmas Delivery table of Standard and Express order-by dates by region, and the note that it no longer ships to the United States, read {checked}. The table shows the weekday and date without a year; the weekdays match 2026.</li>
   <li id="src-xmas-12"><a href="https://www.penboutique.com/" rel="noopener" target="_blank">Pen Boutique homepage</a>. Announcement bar "Order by Dec 18 for Ground delivery by Christmas · Expedited by Dec 21" and the homepage "Arrives by Christmas" panel, read {checked}. Neither prints the year; the same homepage lists Friday, Dec 18 among its Twelve Days of Christmas offers.</li>
-  <li id="src-xmas-13"><a href="https://www.jennibick.com/" rel="noopener" target="_blank">Jenni Bick homepage</a>. Announcement bar "GET IT BY CHRISTMAS | 12/17 Last Day for Standard Shipping 12/21 Last Day for 2 Day Air | 12/22 Last Day for Next Day Air," read {checked}. The bar does not print the year; it first appeared on our Dec 15, 2026 check.</li>
-  <li id="src-xmas-14"><a href="https://www.usps.com/holiday/holiday-shipping-dates.htm" rel="noopener" target="_blank">2026 Holiday Shipping Dates</a>, USPS. Recommended send-by dates for expected delivery before December 25, 2026, read {checked}.</li>
-  <li id="src-xmas-15"><a href="https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm" rel="noopener" target="_blank">USPS recommends 2026 holiday mailing and shipping dates</a>, USPS newsroom, Sept. 22, 2026. It returned HTTP 404 on Dec 2 and loaded again with the same dates on Dec 3, read {checked}.</li>
-  <li id="src-xmas-16"><a href="https://assets.ups.com/adobe/assets/urn:aaid:aem:e8548535-8096-4fa9-9cef-2b81aef7c26c/original/as/year-end-holiday-schedule-us-en.pdf" rel="noopener" target="_blank">2026 Year-End Holiday Schedule</a> (PDF), UPS. Last days to ship for December 24 delivery, read {checked}.</li>
-  <li id="src-xmas-17"><a href="https://www.fedex.com/content/dam/fedex/us-united-states/services/2026_Peak_Last_Day_to_ship.pdf" rel="noopener" target="_blank">2026 Peak last day to ship</a> (PDF), FedEx. Arrival by December 24, 2026, read {checked}.</li>
-  <li id="src-xmas-18"><a href="https://www.fedex.com/en-us/holiday/last-days-to-ship.html" rel="noopener" target="_blank">Last days to ship</a>, FedEx, read {checked}.</li>
-  <li id="src-xmas-19"><a href="https://www.1101.com/store/techo/en/information/#Ob5V6v0Hrm" rel="noopener" target="_blank">Notice of shipping and inquiries during the New Year Holidays</a>, Hobonichi (official, December 16, 2026). Year-end and New Year store closure and shipping schedule. This is not a Christmas delivery cutoff.</li>
+  <li id="src-xmas-13"><a href="https://www.jennibick.com/" rel="noopener" target="_blank">Jenni Bick homepage</a>. Announcement bar "GET IT BY CHRISTMAS", "MONDAY: Last day to order with 2-day air shipping" and "TUESDAY: Last day to order with next-day air shipping," read {checked}. From Dec 15 to Dec 17, 2026 the bar read "12/17 Last Day for Standard Shipping 12/21 Last Day for 2 Day Air | 12/22 Last Day for Next Day Air." The shop's <a href="https://www.jennibick.com/pages/holiday-gift-shop" rel="noopener" target="_blank">Holiday Gift Shop</a> page says "ORDER BY DEC 22 WITH NEXT DAY AIR." Neither prints the year.</li>
+  <li id="src-xmas-14"><a href="https://greenstarpaperie.com/" rel="noopener" target="_blank">Greenstar Paperie homepage</a>. Announcement bar "HOLIDAY SHIPPING UPDATE: Orders placed after December 15 are not guaranteed to arrive by Christmas." and homepage banner "online ordering deadline for delivery by christmas is 12/15," read {checked}. Neither prints the year; both first appeared on our Dec 17, 2026 check.</li>
+  <li id="src-xmas-15"><a href="https://www.atlasstationers.com/pages/shipping" rel="noopener" target="_blank">Shipping</a>, Atlas Stationers. Page notice "Need it by Christmas? Order by 12/21 and choose Express Shipping," read {checked}. The notice does not print the year; it first appeared on our Dec 18, 2026 check.</li>
+  <li id="src-xmas-16"><a href="https://www.usps.com/holiday/holiday-shipping-dates.htm" rel="noopener" target="_blank">2026 Holiday Shipping Dates</a>, USPS. Recommended send-by dates for expected delivery before December 25, 2026, read {checked}.</li>
+  <li id="src-xmas-17"><a href="https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm" rel="noopener" target="_blank">USPS recommends 2026 holiday mailing and shipping dates</a>, USPS newsroom, Sept. 22, 2026. It returned HTTP 404 on Dec 2 and loaded again with the same dates on Dec 3, read {checked}.</li>
+  <li id="src-xmas-18"><a href="https://assets.ups.com/adobe/assets/urn:aaid:aem:e8548535-8096-4fa9-9cef-2b81aef7c26c/original/as/year-end-holiday-schedule-us-en.pdf" rel="noopener" target="_blank">2026 Year-End Holiday Schedule</a> (PDF), UPS. Last days to ship for December 24 delivery, read {checked}.</li>
+  <li id="src-xmas-19"><a href="https://www.fedex.com/content/dam/fedex/us-united-states/services/2026_Peak_Last_Day_to_ship.pdf" rel="noopener" target="_blank">2026 Peak last day to ship</a> (PDF), FedEx. Arrival by December 24, 2026, read {checked}.</li>
+  <li id="src-xmas-20"><a href="https://www.fedex.com/en-us/holiday/last-days-to-ship.html" rel="noopener" target="_blank">Last days to ship</a>, FedEx, read {checked}.</li>
+  <li id="src-xmas-21"><a href="https://www.1101.com/store/techo/en/information/#Ob5V6v0Hrm" rel="noopener" target="_blank">Notice of shipping and inquiries during the New Year Holidays</a>, Hobonichi (official, December 16, 2026). Year-end and New Year store closure and shipping schedule. This is not a Christmas delivery cutoff.</li>
 </ol>
 {related_block(fname)}
 </article>"""
@@ -6361,7 +7034,9 @@ AMAZON_LIST_PRICES = {}
 SHOP_LABELS = {"B0HRTLMZ1M": "2027 Planner, Blush", "B0HSTYDQ8K": "Habit & Mood Tracker Journal", "B0HQ5X3C7D": "Reading Journal",
                "B0HWCRKFQS": "The Raised-Bed Garden Planner",
                "B0HV12KYY5": "Dump First, Sort Later", "B0HW2G7T4F": "5-Minute Shutdown", "B0HRTTCH4D": "2027 Planner for Men", "B0HQW8273V": "Level Up! My 2027 Planner"}
-SHOP_ORDER = ("B0HRTLMZ1M", "B0HSTYDQ8K", "B0HQ5X3C7D", "B0HWCRKFQS", "B0HV12KYY5", "B0HW2G7T4F", "B0HRTTCH4D", "B0HQW8273V")
+# Order approved by the owner Dec 16, 2026 (t3391u): Dump First, 5-Minute Shutdown, Reading Journal, Raised-Bed Garden,
+# Level Up!, 2027 for Men, Habit & Mood, 2027 Blush. SHOP_SPECS (Sizes and formats table) follows the same order.
+SHOP_ORDER = ("B0HV12KYY5", "B0HW2G7T4F", "B0HQ5X3C7D", "B0HWCRKFQS", "B0HQW8273V", "B0HRTTCH4D", "B0HSTYDQ8K", "B0HRTLMZ1M")
 # Optional note under the detail bullets. The 8.5x11 planners and the 6x9 Habit & Mood Tracker
 # remain linked notes on the A5 cards, not featured cards of their own. Link text matches the
 # owner-approved phrasing ("Also available in 6x9" is the owner's wording, Nov 25).
@@ -6397,6 +7072,13 @@ SHOP_COMPANION = {
         "after": " made to fit this journal are available on The Print Drop, our free tool for making custom planner pages.",
         "url": "https://theprintdrop.com/tip-ins/5-minute-shutdown",
     },
+    # Owner approved Dec 16, 2026 at 5:10 PM ET. Page live at theprintdrop.com/tip-ins/raised-bed-garden-planner (curl 200).
+    # The card calls this book a planner, so the noun is planner.
+    "B0HWCRKFQS": {
+        "link_text": "Free companion printables",
+        "after": " made to fit this planner are available on The Print Drop, our free tool for making custom planner pages.",
+        "url": "https://theprintdrop.com/tip-ins/raised-bed-garden-planner",
+    },
 }
 # Shared regular price for Etsy printables that don't set their own.
 ETSY_PRICE = ("$6.99",)
@@ -6431,6 +7113,12 @@ def _local_img_dim(src):
 CF_IMG_WIDTHS = (160, 240, 320, 480, 640, 800, 960, 1200, 1600)
 CF_IMG_OPTS = "quality=75,format=auto,fit=scale-down,onerror=redirect"
 CF_IMG_MAX_SLOT = 1140  # .wrap is 1180px wide with 20px padding each side
+# See-inside page spreads hold small print, so they are re-rendered from the print files at 2400px and served sharper
+# (Dec 16, 2026): more widths, quality 85, a content-hash ?v= on every Cloudflare URL (the file names never change, so a
+# re-render would otherwise sit behind the day-long asset cache), and a tap-to-open link to the full-size file.
+INSIDE_IMG_PREFIX = "/assets/shop/inside/"
+INSIDE_IMG_WIDTHS = (480, 800, 1000, 1400, 1800, 2400)
+INSIDE_IMG_OPTS = "quality=85,format=auto,fit=scale-down,onerror=redirect"
 _CF_IMG_TAG = re.compile(r"<img\b[^>]*>")
 _CF_IMG_SRC = re.compile(r'^/assets/[^"?#]+\.(?:jpe?g|png|webp)(?:\?[^"#]*)?$', re.I)
 _CF_IMG_SIZE_CACHE = {}
@@ -6446,8 +7134,23 @@ def _cf_img_width(src):
         _CF_IMG_SIZE_CACHE[src] = dim[0] if dim else None
     return _CF_IMG_SIZE_CACHE[src]
 
-def cf_image_url(src, width):
-    return f"/cdn-cgi/image/width={width},{CF_IMG_OPTS}{src}"
+def cf_image_url(src, width, opts=CF_IMG_OPTS):
+    return f"/cdn-cgi/image/width={width},{opts}{src}"
+
+def inside_img_url(src):
+    """A See-inside file with ?v=<content hash>, so the URL changes whenever the picture does. Other files pass through."""
+    path = src.split("?")[0]
+    if not path.startswith(INSIDE_IMG_PREFIX):
+        return src
+    try:
+        digest = hashlib.sha256((ROOT / "site" / path.lstrip("/")).read_bytes()).hexdigest()[:10]
+    except OSError:
+        return src
+    return f"{path}?v={digest}"
+
+def inside_zoom(src, img_html):
+    """Wrap a See-inside <img> in a link to the full-size file (new tab), so small print on a spread can be read."""
+    return f'<a class="inside-zoom" href="{E(inside_img_url(src))}" target="_blank" rel="noopener">{img_html}</a>'
 
 def _cf_img_tag(m):
     tag = m.group(0)
@@ -6467,8 +7170,12 @@ def _cf_img_tag(m):
         source, natural = src, _cf_img_width(src)
     if not natural:
         return tag
-    widths = sorted({w for w in CF_IMG_WIDTHS if w < natural} | {w for _, w in old if w < natural} | {natural})
-    srcset = ", ".join(f"{cf_image_url(source, w)} {w}w" for w in widths)
+    opts, steps = CF_IMG_OPTS, CF_IMG_WIDTHS
+    if source.startswith(INSIDE_IMG_PREFIX):
+        opts, steps = INSIDE_IMG_OPTS, INSIDE_IMG_WIDTHS
+        source = inside_img_url(source)
+    widths = sorted({w for w in steps if w < natural} | {w for _, w in old if w < natural} | {natural})
+    srcset = ", ".join(f"{cf_image_url(source, w, opts)} {w}w" for w in widths)
     sizes = _cf_attr(tag, "sizes")
     if not sizes:
         shown = _cf_attr(tag, "width")
@@ -6568,7 +7275,7 @@ SHOP_INSIDE = {
     "B0HQ5X3C7D": [("genre-tracker-books-read-log-spread-p12-13", "Genre tracker and books-read log, pages 12-13"),
                    ("book-review-spread-p24-25", "Book review pages, pages 24-25")],
     # Owner preview spreads (pages 4-5, 6-7 and 40-41), gray mat cropped off, resized to 1000px wide. Dec 16, 2026.
-    # No companion line: theprintdrop.com/tip-ins/raised-bed-garden-planner returned 404 that morning.
+    # Companion line added the same day (5:10 PM ET) once theprintdrop.com/tip-ins/raised-bed-garden-planner returned 200.
     "B0HWCRKFQS": [("my-garden-and-garden-layout-spread-p4-5", "My Garden and Garden Layout, pages 4-5"),
                    ("soil-calculator-and-spacing-chart-spread-p6-7", "Soil and compost calculator and spacing chart, pages 6-7"),
                    ("garden-week-spread-p40-41", "Garden week spread, pages 40-41")],
@@ -6718,7 +7425,7 @@ def shop_cta_line():
         return "Planners, journals, and printable inserts we make, printed on Amazon and as PDFs on Etsy"
     return "2027 planners and journals we make, printed on Amazon and printable on Etsy"
 
-SHOP_LASTMOD = "2026-12-16"  # Dec 16: The Raised-Bed Garden Planner added to the shop card, sizes table and ItemList
+SHOP_LASTMOD = "2026-12-17"  # Dec 17: detail pages for The Raised-Bed Garden Planner, Dump First, Sort Later and 5-Minute Shutdown, each linked from its shop card
 
 def shop_lastmod():
     """Sitemap lastmod for /shop/: the day its content last changed. Bump SHOP_LASTMOD with any /shop change."""
@@ -6951,17 +7658,17 @@ SHOP_DESC = ("Our 2027 A5 dot grid planners, a reading journal and a habit track
 # B0HPBDNS7F: Amazon's Format swatch says Hardcover while its description text says "paperback"; the swatch (and the Dimensions) win.
 # (asin, title, edition, binding, trim, pages, interior, dated or undated)
 SHOP_SPECS = (
-    ("B0HRTLMZ1M", "2027 Planner, Blush", "A5 edition", "Paperback", "5.83 x 8.27 in (A5)", "174", "Color", "Dated Jan 1 to Dec 31, 2027, Monday start"),
-    ("B0HPBDNS7F", "2027 Planner, Blush", "8.5x11 edition", "Hardcover", "8.5 x 11 in", "172", "Black and white", "Dated Jan 1 to Dec 31, 2027, Sunday start"),
-    ("B0HSTYDQ8K", "Habit & Mood Tracker Journal", "A5 edition", "Paperback", "5.83 x 8.27 in (A5)", "168", "Black and white, white paper", "Undated, 12 months"),
-    ("B0HQ5TLDK3", "Habit & Mood Tracker Journal", "6x9 edition", "Paperback", "6 x 9 in", "166", "\u2014", "Undated, 12 months"),
-    ("B0HQ5X3C7D", "Reading Journal", "", "Paperback", "7 x 10 in", "152", "White paper", "Undated"),
-    ("B0HWCRKFQS", "The Raised-Bed Garden Planner", "", "Paperback", "7 x 10 in", "200", "Black and white, cream paper", "Undated, write-in dates"),
     ("B0HV12KYY5", "Dump First, Sort Later", "", "Paperback", "5.83 x 8.27 in (A5)", "194", "Black and white, cream paper", "Undated"),
     ("B0HW2G7T4F", "5-Minute Shutdown", "", "Paperback", "5.83 x 8.27 in (A5)", "128", "\u2014", "Undated, 120 nights"),
+    ("B0HQ5X3C7D", "Reading Journal", "", "Paperback", "7 x 10 in", "152", "White paper", "Undated"),
+    ("B0HWCRKFQS", "The Raised-Bed Garden Planner", "", "Paperback", "7 x 10 in", "200", "Black and white, cream paper", "Undated, write-in dates"),
+    ("B0HQW8273V", "Level Up! My 2027 Planner", "", "Paperback", "8.5 x 11 in", "168", "Full color", "Dated Jan to Dec 2027, Monday start"),
     ("B0HRTTCH4D", "2027 Planner for Men", "A5 edition", "Paperback", "5.83 x 8.27 in (A5)", "174", "Color", "Dated Jan 1 to Dec 31, 2027, Monday start"),
     ("B0HP9PXSR1", "2027 Planner for Men", "8.5x11 edition", "Paperback", "8.5 x 11 in", "172", "Black and gray ink on white paper", "Dated weekly pages, Dec 27, 2026 to Jan 1, 2028, Sunday start"),
-    ("B0HQW8273V", "Level Up! My 2027 Planner", "", "Paperback", "8.5 x 11 in", "168", "Full color", "Dated Jan to Dec 2027, Monday start"),
+    ("B0HSTYDQ8K", "Habit & Mood Tracker Journal", "A5 edition", "Paperback", "5.83 x 8.27 in (A5)", "168", "Black and white, white paper", "Undated, 12 months"),
+    ("B0HQ5TLDK3", "Habit & Mood Tracker Journal", "6x9 edition", "Paperback", "6 x 9 in", "166", "\u2014", "Undated, 12 months"),
+    ("B0HRTLMZ1M", "2027 Planner, Blush", "A5 edition", "Paperback", "5.83 x 8.27 in (A5)", "174", "Color", "Dated Jan 1 to Dec 31, 2027, Monday start"),
+    ("B0HPBDNS7F", "2027 Planner, Blush", "8.5x11 edition", "Hardcover", "8.5 x 11 in", "172", "Black and white", "Dated Jan 1 to Dec 31, 2027, Sunday start"),
 )
 
 # Visible FAQ and FAQPage data come from this one list, so the two always match word for word.
@@ -6998,13 +7705,15 @@ def shop_specs_html():
                  f'<td data-label="Binding">{E(binding)}</td><td data-label="Trim size">{E(trim)}</td>'
                  f'<td data-label="Pages">{E(pages)}</td><td data-label="Interior">{E(interior)}</td>'
                  f'<td data-label="Dated or undated">{E(dating)}</td><td data-label="Where to buy">{link}</td></tr>\n')
-    return ('<h2 id="sizes-and-formats">Sizes and formats</h2>\n'
+    # Folded, closed by default (owner, Dec 16, 2026, 11:51 PM ET), with the heading as the toggle (guide-fold style).
+    return ('<details class="guide-fold shop-specs-fold"><summary><h2 id="sizes-and-formats">Sizes and formats</h2></summary>\n'
+            '<div class="guide-fold-body">\n'
             '<p class="muted">Every printed book on this page, with its other editions. Details are read from each book\'s Amazon page. '
             'A dash means that page does not say.</p>\n'
             '<div class="table-wrap"><table class="tp-table">\n'
             '<thead><tr><th scope="col">Book</th><th scope="col">Binding</th><th scope="col">Trim size</th><th scope="col">Pages</th>'
             '<th scope="col">Interior</th><th scope="col">Dated or undated</th><th scope="col">Where to buy</th></tr></thead>\n'
-            f'<tbody>\n{rows}</tbody></table></div>')
+            f'<tbody>\n{rows}</tbody></table></div>\n</div></details>')
 
 def shop_faq_parts():
     html_ = ('<section class="card faq" id="shop-faq"><h2>Questions about our planners and journals</h2>'
@@ -7115,7 +7824,7 @@ def build_llms_txt(updated=None):
     books = {b["id"]: b for b in json.loads((ROOT / "content/editor_picks.json").read_text())["books"]}
     L = ["# Stationery Drop Watch", "",
          f"> Stationery Drop Watch is a free restock tracker. It checks {N_STORES} shops {CHECK_FREQ} for Hobonichi Techo 2027, dot grid "
-         "journals, everyday notebooks (Leuchtturm1917, Rhodia, and Archer and Olive), Field Notes memo books and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't "
+         "journals, everyday notebooks (Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE), Field Notes memo books and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't "
          "resell Hobonichi or any other brand's products.", "",
          "This file lists no prices on purpose. Prices and availability change, so follow a product link to see the current price.", "",
          f"Last updated: {updated}", "",
@@ -7124,7 +7833,7 @@ def build_llms_txt(updated=None):
           f"- [Hobonichi tracker]({url_for(HOBO_TRACKER)}): Hobonichi Techo 2027 planners and covers.",
           *llms_hobonichi_lines(),
           f"- [Dot grid journals]({url_for(DOTGRID_SLUG + '/')}): flagship dot grid notebooks, size by size and color by color.",
-          *([f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): Leuchtturm1917, Rhodia, and Archer and Olive notebooks with ruled, squared, lined, graph and blank pages."] if "everyday" in LIVE else []),
+          *([f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE notebooks with ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners."] if "everyday" in LIVE else []),
           *([f"- [Field Notes]({url_for(FIELDNOTES_SLUG + '/')}): Field Notes Quarterly and limited editions, special series and core memo books, pack by pack."] if "fieldnotes" in LIVE else []),
           *([f"- [Limited-edition inks]({url_for(INK_SLUG + '/')}): limited, seasonal and shop-exclusive fountain pen inks, at each brand's own dealers."] if INK_LIVE else [])
          ]
@@ -7134,6 +7843,7 @@ def build_llms_txt(updated=None):
     L += ["", "## Our planners, journals and printables", "",
          f"- [Shop]({url_for('shop/')}): every planner, journal and printable we make, with sizes and formats, and a short FAQ.",
          f"- [Teachers Pay Teachers resources]({url_for(TPT_PAGE_PATH)}): all {len(TPT_PRODUCTS)} classroom printables in our Teachers Pay Teachers store.",
+         *[f"- [{b['h1']}]({url_for(b['path'])}): {b['desc']}" for b in BOOK_PAGES],
          f"- [The Print Drop]({PRINT_DROP_URL}): our free beta tool for making custom planner pages you print at home.", "",
          "## Printed books on Amazon (sold and shipped by Amazon)", ""]
     for asin, title, edition, binding, trim, pages, interior, dating in SHOP_SPECS:
@@ -7188,7 +7898,7 @@ def build_shop():
         return ""
     def card(img, alt, title, sub, blurb, details, href, btn, own, price, inside=None, *,
              img_class="", dims=None, note="", templates=None, templates_label="Templates", card_id="",
-             also=None, companion=None, thumbs=None, sizes="", collapse_details=False):
+             also=None, companion=None, thumbs=None, sizes="", collapse_details=False, page_link=""):
         dl = "".join(f"<li>{E(d)}</li>" for d in details)
         attr = ' data-own-product' if own else ''
         ins = ""
@@ -7207,8 +7917,12 @@ def build_shop():
                 # whether or not a list price is on the card. Etsy womens/mens keys stay 2-up.
                 grid = "inside-grid" + (" spreads" if inside.startswith("B0") else "")
                 ver = f"?v={SHOP_INSIDE_VERSION[inside]}" if inside in SHOP_INSIDE_VERSION else ""
-                figs = "".join(f'<figure><img src="/assets/shop/inside/{inside}-{f}.jpg{ver}" alt="{E(title)}: {E(cap)}" width="{_inside_dim(inside, f)[0]}" height="{_inside_dim(inside, f)[1]}" sizes="{inside_sizes(grid, n)}" loading="lazy" decoding="async"><figcaption>{E(cap)}</figcaption></figure>'
-                               for n, (f, cap) in enumerate(SHOP_INSIDE[inside]))
+                figs = "".join(
+                    '<figure>' + inside_zoom(
+                        f"/assets/shop/inside/{inside}-{f}.jpg{ver}",
+                        f'<img src="/assets/shop/inside/{inside}-{f}.jpg{ver}" alt="{E(title)}: {E(cap)}" width="{_inside_dim(inside, f)[0]}" height="{_inside_dim(inside, f)[1]}" sizes="{inside_sizes(grid, n)}" loading="lazy" decoding="async">'
+                    ) + f'<figcaption>{E(cap)}</figcaption></figure>'
+                    for n, (f, cap) in enumerate(SHOP_INSIDE[inside]))
                 lead = ""
             ins = f'<details class="shop-inside"><summary>See inside</summary>{lead}<div class="{grid}">{figs}</div></details>'
         if templates:
@@ -7263,10 +7977,11 @@ def build_shop():
         if not img and thumb_html:
             media = thumb_html
             thumb_html = ""
+        more = f' <a class="btn-ghost" href="{E(page_link)}">About this journal</a>' if page_link else ""
         return f"""<li class="shop-card"{idattr}>
   {media}
   <div class="shop-body">{note_html}<h3>{E(title)}</h3>{sub_html}{price}<p>{E(blurb)}</p>{also_html}{list_html}
-  {ins}{thumb_html}{action}</div></li>"""
+  {ins}{thumb_html}{action}{more}</div></li>"""
     def amz_price(a):
         lp = AMAZON_LIST_PRICES.get(a)
         if not lp:
@@ -7276,7 +7991,8 @@ def build_shop():
                        books[a].get("blurb", ""), books[a].get("details", []), own_amazon_link(books[a]["url"]), "View on Amazon", True,
                        amz_price(a), a if a in SHOP_INSIDE or a in SHOP_SAMPLES else None,
                        dims=(books[a]["cover_w"], books[a]["cover_h"]) if books[a].get("cover_w") and books[a].get("cover_h") else None,
-                       also=SHOP_ALSO.get(a), companion=SHOP_COMPANION.get(a), collapse_details=True)
+                       also=SHOP_ALSO.get(a), companion=SHOP_COMPANION.get(a), collapse_details=True,
+                       page_link=book_page_path(a))
                   for a in SHOP_ORDER)
     def etsy_price_html(item):
         return '<p class="shop-price"><span class="muted">See price on Etsy</span></p>'
@@ -7429,7 +8145,7 @@ def build_sold_out():
     count = f"{n} item{'s' if n != 1 else ''}"
     note = (f'<p class="muted small">Left out this run: {skipped} item{"s" if skipped != 1 else ""} we couldn\'t check at every shop, '
             'so we can\'t say they\'re sold out everywhere.</p>') if skipped else ""
-    short = {"hobonichi": "Hobonichi", "dotgrid": "dot grid", "everyday": "everyday notebooks", "fieldnotes": "Field Notes"}
+    short = {"hobonichi": "Hobonichi", "dotgrid": "dot grid", "everyday": "everyday", "fieldnotes": "Field Notes"}
     secs_present = list(dict.fromkeys(x["sec"] for x in items))
     title_names = [short.get(sec, SEC_LABEL.get(sec, sec)) for sec in secs_present]
     titled = names_and(title_names)
@@ -7502,11 +8218,12 @@ def check_none_claim(fname, doc):
 # --- Limited-edition fountain pen ink tracker ----------------------------------------------------------
 # Rows come from data/inks/stock.json (scripts/ink_tracker.py), filtered to owner-approved inks in inks.json.
 # Only shop + brand pairs on each brand's own dealer list are tracked. Ink restock emails go to the Kit 'inks' tag.
-INK_HUB_LINE = "Diamine Inkvent, Sailor Manyo, Diamine 160th Anniversary and more, at shops on each brand's own dealer list."  # owner t2232s9959: don't imply Diamine 160th is limited
-INK_FAQ_TRACK = ("On a separate limited inks page, we track limited-edition and anniversary fountain pen inks from Diamine, Sailor, Robert Oster and Jacques Herbin, "
+INK_HUB_LINE = "Diamine Inkvent, Sailor Manyo, Wearingeul Christmas editions, Ferris Wheel Press collaborations and more, at shops on each brand's own dealer list."  # owner t2232s9959: don't imply Diamine 160th is limited
+INK_FAQ_TRACK = ("On a separate limited inks page, we track limited-edition and anniversary fountain pen inks from Diamine, Sailor, Robert Oster, Jacques Herbin, Wearingeul and Ferris Wheel Press, "
                  "only at shops on each brand's own dealer list. Ink restocks show on that page, and you can get them by email.")
 INK_DEALER_LABEL = {"diamine": "Diamine's retailer list", "sailor": "Sailor's dealer list", "robert-oster": "Robert Oster's where-to-buy page",
-                    "herbin": "Exaclair's Jacques Herbin retailer list"}
+                    "herbin": "Exaclair's Jacques Herbin retailer list", "wearingeul": "Wearingeul's locations page",
+                    "ferris-wheel-press": "Ferris Wheel Press's find-us-in-store page"}
 INK_INTRO = ("Limited, seasonal and shop-exclusive fountain pen inks, checked at shops that each brand lists as its own dealer. "
              "We show what each shop's product data says, including inks that aren't on sale yet.")
 
@@ -7521,7 +8238,7 @@ def ink_lastmod():
     return latest(*[r.get("status_since") for r in INK_ROWS], *[r.get("first_seen") for r in INK_ROWS],
                   *[c["at"] for c in INK_CHANGES], INK_CONTENT_LASTMOD)
 
-INK_CONTENT_LASTMOD = "2026-11-27"
+INK_CONTENT_LASTMOD = "2026-12-20"
 
 def ink_hero_facts(ls):
     """Same five tiles as the other trackers. The check time is the ink checker's own run."""
@@ -8351,6 +9068,10 @@ def main():
     _tpt_fname, _tpt_doc = build_tpt_page()
     (SITE / _tpt_fname).mkdir(parents=True, exist_ok=True)
     (SITE / _tpt_fname / "index.html").write_text(_tpt_doc)
+    for _book in BOOK_PAGES:
+        _b_fname, _b_doc = build_book_page(_book)
+        (SITE / _b_fname).mkdir(parents=True, exist_ok=True)
+        (SITE / _b_fname / "index.html").write_text(_b_doc)
     for flat in LEGACY_FLAT_PAGES:  # pre-Nov-21 flat files; /x.html now 301s to /x/ (cloudflare/_redirects)
         (SITE / flat).unlink(missing_ok=True)
     (SITE / "404.html").write_text(build_404())

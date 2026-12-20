@@ -71,7 +71,7 @@ class LinkOnlyAndNewShopsTests(unittest.TestCase):
                     self.assertNotRegex(p["source_title"], r"(?i)\b(jpn|japanese)\b", p["url"])
                 if "?variant=" in p["url"]:
                     self.assertEqual(p["url"].split("?variant=")[1], str(p["variant_id"]))
-        self.assertEqual({sid: len(self.stores[sid]["products"]) for sid in NEW}, {"minimaru": 60, "takenote": 37})  # Dec 7, 2026: +15 / +10 new Weeks, Weeks Mega and HON designs; Dec 8: dead Minimaru A5 V&A Blackthorn (404) removed, owner-approved; Dec 8: dead Minimaru A6 Colors Blue Parasol (404) removed, owner-approved; Dec 14: dead Minimaru A6 Colors Bordeaux Terracotta (404) removed, owner-approved; Dec 14: 12 dead Take Note Weeks, Weeks Mega and cover listings (404, not in products.json) removed, owner approval pending
+        self.assertEqual({sid: len(self.stores[sid]["products"]) for sid in NEW}, {"minimaru": 69, "takenote": 40})  # Dec 18, 2026: Minimaru +11 and Take Note +3 Hobonichi covers, Avec, Day-Free and Weeksdays; Dec 7, 2026: +15 / +10 new Weeks, Weeks Mega and HON designs; Dec 8: dead Minimaru A5 V&A Blackthorn (404) removed, owner-approved; Dec 8: dead Minimaru A6 Colors Blue Parasol (404) removed, owner-approved; Dec 14: dead Minimaru A6 Colors Bordeaux Terracotta (404) removed, owner-approved; Dec 14: 12 dead Take Note Weeks, Weeks Mega and cover listings (404, not in products.json) removed, owner approval pending; Dec 17: dead Minimaru Weeks tanakadaisuke: Starlight (404) removed, owner-approved; Dec 19: dead Minimaru A5 5-year cover Moomin: Written Memories (404) removed, owner-approved
 
     def test_checked_total_is_29_and_notebook_therapy_is_not_in_the_we_check_phrase(self):
         self.assertFalse(site.COUNT_LINK_ONLY_IN_SHOP_TOTALS)

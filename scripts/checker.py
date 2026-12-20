@@ -486,12 +486,23 @@ def variant_own_text(v):
     """
     return " ".join(str(v.get(k) or "") for k in ("public_title", "title", "option1", "option2", "option3"))
 
+# Shopify's placeholder name for a product that has only one variant. It is not a color or size.
+PLACEHOLDER_VARIANT_TITLES = {"default title", "default"}
+
+def variant_display_name(v):
+    """The variant name a visitor should see, or "" when Shopify only sent its placeholder."""
+    name = (v.get("public_title") or v.get("title") or "").strip()
+    return "" if name.lower() in PLACEHOLDER_VARIANT_TITLES else name
+
 def classify_shopify_variant(js, vid):
     """One size/paper option of a multi-variant product (e.g. a notebook sold in A5 and B5).
     Returns None if the variant id isn't on the product any more."""
     v = next((v for v in js.get("variants") or [] if v.get("id") == vid), None)
     if v is None: return None
-    title = re.sub(r"<[^>]+>", "", js.get("title", "")) + " · " + (v.get("public_title") or v.get("title") or "")
+    title = re.sub(r"<[^>]+>", "", js.get("title", ""))
+    vname = variant_display_name(v)
+    if vname:
+        title = title + " · " + vname
     tags = list(js.get("tags") or [])
     own = variant_own_text(v)
     if v.get("available"):
@@ -773,7 +784,8 @@ def check_hobonichi(store):
     for p in store["products"]:
         rec = dict(store_id=store["id"], store=store["name"], canonical=p.get("canonical"), label=p["label"],
                    type=p["type"], url=p["url"], checked_at=t, status="unknown", method="1101 items.json",
-                   available_variants=None, total_variants=None, title=p.get("source_title"), error=err)
+                   available_variants=None, total_variants=None, title=p.get("source_title"), error=err,
+                   **({"section": p["section"]} if p.get("section") else {}))
         it = feed.get(p["source_key"])
         if it is not None:
             sales_by_key = it.get("sales") or {}

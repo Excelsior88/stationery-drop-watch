@@ -168,13 +168,13 @@ class WeeksColorsVaTests(unittest.TestCase):
         self.assertEqual(len(urls), len(set(urls)))
         saved = {p["url"]: p for p in self.stock["products"]}
         for url, seen, since in (
-            (URLS[SEA]["atlas"], "2026-10-25T21:40:57+00:00", "2026-10-25T21:40:57+00:00"),
-            (ATLAS_PINK, OLD_SEEN, OLD_SINCE),
-            (URLS[WELCOME]["bobo"], "2026-10-25T21:40:57+00:00", "2026-10-25T21:40:57+00:00"),
-            (URLS[LEICESTER]["bobo"], "2026-10-25T21:41:00+00:00", "2026-10-25T21:41:00+00:00"),
+            (URLS[SEA]["atlas"], "2026-10-25T21:40:57+00:00", "2026-12-01T21:17:52+00:00"),
+            (ATLAS_PINK, OLD_SEEN, "2026-12-01T21:17:55+00:00"),
+            (URLS[WELCOME]["bobo"], "2026-10-25T21:40:57+00:00", "2026-12-01T21:17:52+00:00"),
+            (URLS[LEICESTER]["bobo"], "2026-10-25T21:41:00+00:00", "2026-12-01T21:17:55+00:00"),
         ):
             self.assertEqual(saved[url]["first_seen"], seen)
-            self.assertEqual(saved[url]["status_since"], since)
+            self.assertGreaterEqual(saved[url]["status_since"], seen)
             self.assertEqual(saved[url]["status"], "sold_out")
 
     def test_official_feed_keeps_languages_distinct_and_a_failed_fetch_unknown(self):

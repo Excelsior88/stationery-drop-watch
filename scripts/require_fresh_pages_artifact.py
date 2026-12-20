@@ -8,11 +8,19 @@ A scrape (schedule or workflow_dispatch) must have checked stock during that run
 A push rebuilds the site from the stock file already committed on main, so that check
 is older than the run and is still accepted. A check time after the run is refused
 either way.
+
+The artifact must also be built from main's current code. A checker run that started on an
+older main (PR #261 incident, Dec 16, 2026) is refused when main has gained a code commit
+since the commit the artifact records in data/build-source.json. Data commits by the stock
+bot do not count, so they still deploy.
 """
-import json, os, shutil, sys, tarfile, datetime as dt
+import json, os, re, shutil, sys, tarfile, urllib.request, datetime as dt
 from pathlib import Path
 
 SKEW = dt.timedelta(minutes=5)
+BUILD_SOURCE = Path("data") / "build-source.json"  # written by check-and-deploy.yml before the upload
+BOT_NAME = "drop-watch-bot"
+SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 
 
 class DeployRefused(Exception):
@@ -143,6 +151,86 @@ def accept(tar_path, out_dir, event_name, conclusion, branch, run_id, head_sha, 
     return stock_finished
 
 
+def _source_sha(out_dir, head_sha):
+    """The commit the artifact was built from. Older artifacts fall back to the run's head sha."""
+    path = Path(out_dir) / BUILD_SOURCE
+    if path.is_file():
+        try:
+            sha = json.loads(path.read_text()).get("sha")
+        except (OSError, json.JSONDecodeError, AttributeError):
+            raise DeployRefused("refusing deploy: artifact build-source.json is corrupt") from None
+        if not isinstance(sha, str) or not SHA_RE.match(sha):
+            raise DeployRefused("refusing deploy: artifact build-source.json has no commit sha")
+        return sha
+    if not head_sha or not SHA_RE.match(str(head_sha).strip()):
+        raise DeployRefused("refusing deploy: artifact has no build source and the run has no head sha")
+    return str(head_sha).strip()
+
+
+def _subject(commit):
+    return (((commit.get("commit") or {}).get("message") or "").splitlines() or [""])[0]
+
+
+def _is_bot_data_commit(commit):
+    """The stock or ink bot's "data: ..." commit (data/ plus the site/ pages built from it)."""
+    author = (((commit.get("commit") or {}).get("author") or {}).get("name")) or ""
+    return author == BOT_NAME and _subject(commit).startswith("data: ")
+
+
+def is_data_commit(commit, files):
+    """A bot data commit, or any commit that only touches data/."""
+    return _is_bot_data_commit(commit) or all(name.startswith("data/") for name in files)
+
+
+def newer_code_commits(compare, files_for):
+    """Commits on main after the artifact's source that change code. [] means safe to deploy.
+
+    compare is GitHub's compare response for source...main. files_for(sha) lists the files a
+    commit changed and is only called for commits that are not bot data commits.
+    """
+    status = compare.get("status")
+    if status == "identical":
+        return []
+    if status != "ahead":
+        raise DeployRefused(f"refusing deploy: artifact source is {status!r} of main, not an ancestor of it")
+    commits = compare.get("commits") or []
+    if int(compare.get("total_commits") or len(commits)) > len(commits):
+        raise DeployRefused("refusing deploy: main is too many commits ahead of the artifact source to check")
+    newer = []
+    for commit in commits:
+        if _is_bot_data_commit(commit):
+            continue  # no file lookup needed
+        sha = commit.get("sha") or ""
+        if not is_data_commit(commit, files_for(sha)):
+            newer.append(f"{sha[:7]} {_subject(commit)}")
+    return newer
+
+
+def _github(path):
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{path}",
+        headers={
+            "Authorization": f"Bearer {os.environ.get('GH_TOKEN', '')}",
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "stationery-drop-watch",
+            "X-GitHub-Api-Version": "2022-11-28",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.load(resp)
+    except Exception as exc:  # network, HTTP or JSON error: fail closed
+        raise DeployRefused(f"refusing deploy: could not compare the artifact source with main ({exc})") from None
+
+
+def current(out_dir, head_sha, compare_fn=None, files_fn=None):
+    """Return (source_sha, newer code commits on main). Non-empty means the artifact is superseded."""
+    source = _source_sha(out_dir, head_sha)
+    compare_fn = compare_fn or (lambda sha: _github(f"compare/{sha}...main?per_page=250"))
+    files_fn = files_fn or (lambda sha: [f.get("filename", "") for f in (_github(f"commits/{sha}").get("files") or [])])
+    return source, newer_code_commits(compare_fn(source), files_fn)
+
+
 def _from_env():
     return (
         os.environ.get("DEPLOY_EVENT", ""),
@@ -166,6 +254,23 @@ def main(argv):
             if len(argv) != 4:
                 raise DeployRefused("refusing deploy: accept needs an artifact tar and an output directory")
             accept(argv[2], argv[3], *_from_env())
+        elif command == "current":
+            # Run right before the deploy. Exit 0 either way; superseded=true skips the upload.
+            if len(argv) != 3:
+                raise DeployRefused("refusing deploy: current needs the output directory")
+            env = _from_env()
+            preflight(*env)
+            source, newer = current(argv[2], env[4])
+            superseded = bool(newer)
+            if superseded:
+                print(f"::warning::Not deploying: this artifact was built from {source[:7]}, and main has "
+                      f"newer code ({'; '.join(newer[:5])}). That code's own run deploys it.")
+            else:
+                print(f"Artifact source {source[:7]} has main's current code.")
+            out = os.environ.get("GITHUB_OUTPUT")
+            if out:
+                with open(out, "a", encoding="utf-8") as fh:
+                    fh.write(f"superseded={'true' if superseded else 'false'}\n")
         else:
             raise DeployRefused("refusing deploy: unknown command")
     except DeployRefused as exc:

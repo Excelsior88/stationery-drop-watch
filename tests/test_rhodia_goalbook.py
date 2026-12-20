@@ -70,7 +70,7 @@ class RhodiaGoalbookTests(unittest.TestCase):
     def test_ink_card_does_not_call_diamine_160th_limited(self):
         """Owner t2232s9959."""
         line = site.INK_HUB_LINE
-        self.assertEqual(line, "Diamine Inkvent, Sailor Manyo, Diamine 160th Anniversary and more, at shops on each brand's own dealer list.")
+        self.assertEqual(line, "Diamine Inkvent, Sailor Manyo, Wearingeul Christmas editions, Ferris Wheel Press collaborations and more, at shops on each brand's own dealer list.")
         self.assertNotIn("limited", line.lower())
         ink_names = " ".join(i["name"] for i in json.loads((ROOT / "inks.json").read_text())["inks"])
         for name in ("Diamine Inkvent", "Sailor Manyo", "Diamine 160th Anniversary"):

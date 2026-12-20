@@ -117,6 +117,8 @@ jobs:
             echo "::warning::Cloudflare secrets not set. Not pinging stock restocks before they are on the live site."
             exit 0
           fi
+          # Publish on the latest main code, not the code this run started on.
+          bash scripts/catch_up_to_main.sh
           set +e
           python scripts/dmca_publish_guard.py
           code=$?
@@ -129,6 +131,10 @@ jobs:
             exit "$code"
           fi
           python scripts/build_site.py
+          # This publish is a stock update. Keep the live IndexNow baseline on the site:
+          # site/data/indexnow-pages.json is never committed, and build_site.py does not write it.
+          python scripts/indexnow.py preserve --out site/data/indexnow-pages.json \
+            || echo "::warning::IndexNow fingerprints missing from this restock publish."
           stage=$(mktemp -d)
           mkdir -p "$stage/out"
           cp -a site/. "$stage/out/"
@@ -234,6 +240,8 @@ jobs:
             echo "::warning::Cloudflare secrets not set. Not pinging ink restocks before they are on the live site."
             exit 0
           fi
+          # Publish on the latest main code, not the code this run started on.
+          bash scripts/catch_up_to_main.sh
           set +e
           python scripts/dmca_publish_guard.py
           code=$?
@@ -246,6 +254,9 @@ jobs:
             exit "$code"
           fi
           python scripts/build_site.py
+          # Same as the stock restock publish: keep the live IndexNow baseline on the site.
+          python scripts/indexnow.py preserve --out site/data/indexnow-pages.json \
+            || echo "::warning::IndexNow fingerprints missing from this restock publish."
           stage=$(mktemp -d)
           mkdir -p "$stage/out"
           cp -a site/. "$stage/out/"
@@ -464,7 +475,8 @@ jobs:
 
       # IndexNow: stock-independent page fingerprints (scripts/indexnow.py), shipped with the site as
       # data/indexnow-pages.json after the data commit, so they are never committed. cloudflare-pages.yml
-      # compares them with the live copy after a deploy. A failure here never blocks the deploy.
+      # compares them with the live copy after a deploy. A mid-run restock publish keeps the live
+      # copy (indexnow.py preserve) so that later fetch does not 404. A failure here never blocks the deploy.
       - name: IndexNow page fingerprints
         if: success() && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true'
         continue-on-error: true
@@ -521,6 +533,15 @@ jobs:
       # That step did not build this artifact, and neither this workflow nor cloudflare-pages.yml
       # reads a GitHub Pages deployment. configure-pages stays because the artifact upload expects
       # it, and Cloudflare deploys this artifact.
+      # The commit site/ was built from. cloudflare-pages.yml refuses this artifact if main gained
+      # code after it (require_fresh_pages_artifact.py current). Not committed (.gitignore).
+      - name: Record the commit this site was built from
+        if: success() && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true' && steps.rebuild.outputs.skip_publish != 'true'
+        run: |
+          mkdir -p site/data
+          printf '{"sha": "%s"}\n' "$(git rev-parse HEAD)" > site/data/build-source.json
+          cat site/data/build-source.json
+
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
         if: success() && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true' && steps.rebuild.outputs.skip_publish != 'true'
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

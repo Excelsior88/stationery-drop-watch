@@ -67,6 +67,8 @@ class EverydayNotebooksTests(unittest.TestCase):
         for slug in ("leuchtturm1917-hardcover-a5-dotted", "leuchtturm1917-120g-a5-dotted", "leuchtturm1917-edition-2"):
             self.assertIn(see, text(f"dot-grid-journal-restock-tracker/{slug}/index.html"), slug)
         self.assertIn('href="/dot-grid-journal-restock-tracker/leuchtturm1917-hardcover-a5-dotted/"', page)
+        self.assertNotIn("Default Title", page)
+        self.assertNotIn('data-filter="lang"', page)
 
     def test_no_static_prices_or_designphil(self):
         page = text("everyday-notebooks/index.html")

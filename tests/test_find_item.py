@@ -163,8 +163,8 @@ class SearchIndexTests(unittest.TestCase):
     def test_compact_and_written_by_the_build(self):
         raw = raw_index(self.idx)
         zipped = len(gzip.compress(raw, mtime=0))
-        self.assertLess(len(raw), 80000)  # 74000 until Rhodia and Archer and Olive everyday rows (Dec 13, 2026); 66000 until the Field Notes tracker (Dec 12, 2026: 26 items, about 5.7 KB); 64000 until the Everyday notebooks tracker (Dec 12, 2026); 62000 until the Japanese-edition guide (Dec 10, 2026); 60000 until the 48 Japanese-edition official rows (Dec 8, 2026)
-        self.assertLess(zipped, 14000, zipped)  # 12000 until Rhodia and Archer and Olive everyday rows (Dec 13, 2026)
+        self.assertLess(len(raw), 120000)  # 95000 until the Dec 20, 2026 Hobonichi notebooks and everyday notebook lines; 80000 until the Dec 18, 2026 Hobonichi covers and Leuchtturm1917 2027 planners; 74000 until Rhodia and Archer and Olive everyday rows (Dec 13, 2026); 66000 until the Field Notes tracker (Dec 12, 2026: 26 items, about 5.7 KB); 64000 until the Everyday notebooks tracker (Dec 12, 2026); 62000 until the Japanese-edition guide (Dec 10, 2026); 60000 until the 48 Japanese-edition official rows (Dec 8, 2026)
+        self.assertLess(zipped, 18000, zipped)  # 14000 until the Dec 20, 2026 notebook lines; 12000 until Rhodia and Archer and Olive everyday rows (Dec 13, 2026)
         try:
             import brotli
         except ImportError:

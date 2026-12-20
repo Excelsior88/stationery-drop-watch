@@ -159,23 +159,28 @@ button:hover,.btn:hover{background:var(--accent-2);color:#fff}
 .btn-ghost{display:inline-block;font-weight:600;font-size:.9rem;padding:8px 14px;border:1.5px solid var(--ink);border-radius:10px;color:var(--ink);text-decoration:none}
 .btn-ghost:hover{background:var(--ink);color:var(--paper)}
 /* Signup box: signup() in build_site.py, under the page intro; tracker/product/design pages also repeat it at the bottom */
-.signup-strip{margin:16px 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#fff7ea,#fffdf8);max-width:640px}
-.signup-strip .signup-form{margin-top:0;align-items:center}
-.signup-strip .strip-kicker{margin:0 0 4px;font:500 .9rem/1.3 var(--serif);color:var(--ink-2)}
+.signup-strip{margin:12px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#fff7ea,#fffdf8);max-width:640px}
+.signup-strip .signup-form{margin-top:0;align-items:center;gap:6px}
+.signup-strip .strip-kicker{margin:0 0 2px;font:500 .9rem/1.25 var(--serif);color:var(--ink-2)}
 .signup-strip .strip-label{flex:1 1 100%;font:600 1rem var(--serif);color:var(--ink)}
 .signup-strip input[type=email]{flex:1 1 200px}
 .signup-strip button{flex:0 0 auto}
-.signup-strip .strip-note{margin:6px 0 0;font-size:.8rem;color:var(--ink-2)}
-.signup-strip .strip-agree{margin:8px 0 0;font:400 .8rem/1.45 var(--sans);color:var(--ink-2);overflow-wrap:break-word}
-.signup-strip-bottom{margin:28px 0 8px}
+.signup-strip .strip-fine{margin:6px 0 0}
+.signup-strip .strip-note{margin:0;font:400 .8rem/1.38 var(--sans);color:var(--ink-2)}
+.signup-strip .strip-agree{margin:2px 0 0;font:400 .8rem/1.38 var(--sans);color:var(--ink-2);overflow-wrap:break-word}
+.signup-strip-bottom{margin:22px 0 8px}
 /* Compact bar under a tracker intro and on the Spring 2027 guides. Same form, tighter rhythm. */
-.signup-strip.signup-bar{margin:8px 0 12px;padding:10px 12px}
+.signup-strip.signup-bar{margin:8px 0 10px;padding:8px 12px}
 .signup-strip.signup-bar .strip-kicker{margin:0 0 2px;font:500 .84rem/1.25 var(--serif);color:var(--ink-2)}
 .signup-strip.signup-bar .strip-label{font:600 1rem/1.3 var(--serif);color:var(--ink)}
-.signup-strip.signup-bar .strip-note{margin:4px 0 0;font:400 .75rem/1.4 var(--sans);color:var(--ink-2)}
-.signup-strip.signup-bar .strip-agree{margin:4px 0 0;font:400 .75rem/1.4 var(--sans)}
+.signup-strip.signup-bar .strip-fine{margin:4px 0 0}
+.signup-strip.signup-bar .strip-note{margin:0;font:400 .76rem/1.34 var(--sans);color:var(--ink-2)}
+.signup-strip.signup-bar .strip-agree{margin:2px 0 0;font:400 .76rem/1.34 var(--sans)}
 .signup-strip.signup-bar .strip-trackers{margin-top:0}
 .signup-strip.signup-bar .strip-check{margin-bottom:2px;font:400 .88rem var(--sans)}
+.signup-strip.signup-bar .strip-cadence{margin-top:4px}
+.signup-strip.signup-bar .strip-radio-label{font-size:.88rem}
+.signup-strip.signup-bar .strip-radio-desc{font-size:.76rem}
 .tip-line{font-size:1rem;line-height:1.5}
 /* Owner-approved 1rem (PR #166): keep it 1rem inside .prose/.faq too, where p is 1.125rem at 1200px+. */
 p.muted.tip-line{font-size:1rem}
@@ -437,8 +442,8 @@ nav a:focus-visible,button:focus-visible,.btn:focus-visible,.btn-ghost:focus-vis
 .hero-shops{font:600 clamp(1.15rem,2vw,1.5rem)/1.3 var(--serif);margin:0 0 .35em;color:var(--ink)}
 .hero .hero-shops{margin-bottom:.9em}
 .hero .suggest{margin:.15em 0 1.35em;font-size:1rem;font-weight:500;color:var(--ink-2)}
-.hero .signup-strip{border:1.5px solid var(--accent);padding:16px 18px;background:var(--card);box-shadow:0 10px 24px -18px rgba(168,69,46,.85)}
-.hero .signup-strip .strip-label{font-size:1.28rem}
+.hero .signup-strip{border:1.5px solid var(--accent);padding:12px 14px;background:var(--card);box-shadow:0 10px 24px -18px rgba(168,69,46,.85)}
+.hero .signup-strip .strip-label{font-size:1.18rem;line-height:1.25}
 .trust{list-style:none;margin:4px 0 14px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .trust li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
 .trust b,.trust b time{display:block;font:600 1.2rem/1.25 var(--serif);color:var(--ink);letter-spacing:0;text-transform:none;overflow-wrap:anywhere}
@@ -719,11 +724,23 @@ a.brand-pill.is-empty{opacity:.45;pointer-events:none}
   .book-cover img,.hub-card a{transform:none !important}
 }
 /* Kit signup: tracker checkboxes (signup() in build_site.py) */
-.signup-strip .strip-trackers{flex:1 1 100%;border:0;margin:2px 0 0;padding:0;display:block;min-width:0}
-.signup-strip .strip-trackers legend{font:600 .85rem var(--sans);color:var(--ink-2);padding:0;margin:0 0 2px;float:none;width:100%}
-.signup-strip .strip-check{display:inline-flex;align-items:center;gap:6px;margin:0 16px 6px 0;font:400 .95rem var(--sans);color:var(--ink);cursor:pointer}
-.signup-strip .strip-check input{flex:0 0 auto;width:18px;height:18px;margin:0;accent-color:var(--accent)}
-@media (min-width:901px){.signup-strip .signup-form{flex-wrap:wrap}.signup-strip input[type=email]{flex:1 1 220px}.signup-strip .strip-trackers{order:3}}
+.signup-strip .strip-trackers{flex:1 1 100%;border:0;margin:1px 0 0;padding:0;display:block;min-width:0}
+.signup-strip .strip-trackers legend{font:600 .82rem var(--sans);color:var(--ink-2);padding:0;margin:0 0 1px;float:none;width:100%}
+.signup-strip .strip-check{display:inline-flex;align-items:center;gap:6px;margin:0 14px 3px 0;min-height:28px;font:400 .92rem var(--sans);color:var(--ink);cursor:pointer}
+.signup-strip .strip-check input{flex:0 0 auto;width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:var(--accent)}
+.signup-strip .strip-cadence{flex:1 1 100%;border:0;margin:6px 0 0;padding:0;display:block;min-width:0}
+.signup-strip .strip-cadence legend{font:600 .82rem var(--sans);color:var(--ink-2);padding:0;margin:0 0 4px;float:none;width:100%}
+.signup-strip .strip-cadence-options{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;min-width:0}
+.signup-strip .strip-radio{display:flex;align-items:flex-start;gap:7px;margin:0;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:rgba(255,253,248,.85);font:400 .92rem var(--sans);color:var(--ink);cursor:pointer;min-width:0}
+.signup-strip .strip-radio:has(input:checked){border-color:var(--accent);background:#fff}
+.signup-strip .strip-radio input{flex:0 0 auto;width:18px;height:18px;min-height:0;padding:0;margin:2px 0 0;accent-color:var(--accent)}
+.signup-strip .strip-radio-copy{display:flex;flex-direction:column;gap:1px;min-width:0}
+.signup-strip .strip-radio-label{font:600 .9rem/1.25 var(--sans);color:var(--ink)}
+.signup-strip .strip-radio-desc{font:400 .78rem/1.34 var(--sans);color:var(--ink-2)}
+@media (max-width:700px){
+  .signup-strip .strip-cadence-options{grid-template-columns:1fr;gap:6px}
+}
+@media (min-width:901px){.signup-strip .signup-form{flex-wrap:wrap}.signup-strip input[type=email]{flex:1 1 220px}.signup-strip .strip-trackers,.signup-strip .strip-cadence{order:3}}
 
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .signup-strip .hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
@@ -870,6 +887,8 @@ a.dmca-revealed{font:inherit;color:inherit}
 .guide-fold>summary:hover{background:var(--paper-2)}
 .guide-fold>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .guide-fold-body{padding:4px 0 8px}
+/* /shop Sizes and formats: the h2 is the toggle label and keeps its own heading type. */
+.shop-specs-fold{margin-top:1.4em}.shop-specs-fold>summary>h2{margin:0}
 @media (max-width:640px){
   .guide-fold>summary{min-height:44px;flex-wrap:wrap;font-size:1.05rem}
 }

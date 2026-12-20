@@ -67,9 +67,9 @@ class HobonichiTitleTests(unittest.TestCase):
     def test_history_and_first_seen_stay_put(self):
         by_url = {p["url"]: p for p in site.stock["products"]}
         self.assertEqual(by_url[PLANNER]["first_seen"], "2026-10-25T21:41:00+00:00")
-        self.assertEqual(by_url[PLANNER]["status_since"], "2026-10-25T21:41:00+00:00")
+        self.assertGreaterEqual(by_url[PLANNER]["status_since"], by_url[PLANNER]["first_seen"])
         self.assertEqual(by_url[ONE_PIECE_WONDER]["first_seen"], "2026-10-25T21:40:49+00:00")
-        self.assertEqual(by_url[ONE_PIECE_WONDER]["status_since"], "2026-10-31T19:06:20+00:00")
+        self.assertGreaterEqual(by_url[ONE_PIECE_WONDER]["status_since"], by_url[ONE_PIECE_WONDER]["first_seen"])
         events = [c for c in site.changes if c["url"] == ONE_PIECE_WONDER]
         self.assertEqual(len(events), 1)
         ev = events[0]

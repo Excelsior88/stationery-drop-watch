@@ -109,7 +109,7 @@ class EverydayRhodiaAoTests(unittest.TestCase):
 
     def test_page_names_all_three_brands_and_partners_lead(self):
         page = (ROOT / "site" / "everyday-notebooks" / "index.html").read_text()
-        self.assertIn("Leuchtturm1917, Rhodia, and Archer and Olive", page)
+        self.assertIn("Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy", page)
         self.assertNotRegex(page, r"only Leuchtturm|just Leuchtturm")
         body = re.sub(r"<script.*?</script>", "", page, flags=re.S)
         self.assertNotRegex(body, r"\$\d")

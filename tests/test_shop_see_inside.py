@@ -277,7 +277,7 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertIn("Paperback", card(self.shop, "Level Up! My 2027 Planner"))
         self.assertIn("Front cover of the Level Up! 2027 printable planner", self.shop)
         self.assertIn("See price on Etsy", card(self.shop, "Level Up! My 2027 Kids Planner"))
-        self.assertEqual(site.shop_lastmod(), "2026-12-16")
+        self.assertEqual(site.shop_lastmod(), "2026-12-17")
         grid = card(self.shop, "Lines for the Grid Page")
         self.assertIn("https://www.etsy.com/listing/4614089507/lines-for-the-grid-page-printable-tip-in", grid)
         self.assertNotIn("$3.99", grid)
@@ -335,7 +335,7 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertNotIn("<details class=\"shop-inside\" open", holiday)
         self.assertNotIn("The Holiday Planner Pages", self.home)
         self.assertIn(
-            "https://stationerydropwatch.com/shop/</loc><lastmod>2026-12-16T00:00:00+00:00</lastmod>",
+            "https://stationerydropwatch.com/shop/</loc><lastmod>2026-12-17T00:00:00+00:00</lastmod>",
             site.build_sitemap())
 
     def test_happy_mail_and_seasonal_dashboards_follow_the_insert_card(self):
@@ -467,7 +467,14 @@ class ShopSeeInsideTests(unittest.TestCase):
             self.assertIn('class="shop-inside"><summary>Details</summary><ul class="small">', html)
             self.assertIn(button, html)
             self.assertGreater(html.rfind(button), html.find("<summary>Details</summary>"))
-            self.assertTrue(html.rstrip().endswith(f"{button}</a></div></li>"))
+            ending = html.rstrip()
+            buy = f"{button}</a>"
+            # Book cards may add the owner-approved "About this journal" link after the buy button.
+            self.assertTrue(
+                ending.endswith(f"{buy}</div></li>")
+                or (buy in ending and ending.endswith('About this journal</a></div></li>')),
+                ending[-180:],
+            )
             self.assertNotIn('<details class="shop-inside" open', html)
             if "<summary>See inside</summary>" in html:
                 self.assertIn("<summary>See inside</summary>", rest)

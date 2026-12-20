@@ -81,7 +81,8 @@ class IndexingBatchTests(unittest.TestCase):
         doc = site.build_inkvent()[1]
         text = lede(doc)
         self.assertTrue(text.startswith("Right now, ") or text.startswith("Every status below"))
-        self.assertNotIn("\u2014", doc)
+        # Cadence descriptions on the signup box use the owner-approved em dash; the rest of the page still has none.
+        self.assertNotIn("\u2014", re.sub(r'<fieldset class="strip-cadence">.*?</fieldset>', "", doc, flags=re.S))
         art = next(b for b in blocks(doc) if b["@type"] == "Article")
         check = site.iso_date_detroit(site.INK_STOCK["run_finished"])
         self.assertGreaterEqual(art["dateModified"], check)
@@ -162,9 +163,9 @@ class IndexingBatchTests(unittest.TestCase):
         title, _desc = meta(doc)
         items, _skipped = site.sold_out_everywhere()
         self.assertIn(str(len(items)), title)
-        self.assertIn("Hobonichi", title)
         self.assertLessEqual(len(site.title_core(title)), site.TITLE_LIMIT)
         text = lede(doc)
+        self.assertIn("Hobonichi", text)
         self.assertIn(str(len(items)), text)
         self.assertIn("sold out at every shop we track", text)
         il = next(b for b in blocks(doc) if b["@type"] == "ItemList")

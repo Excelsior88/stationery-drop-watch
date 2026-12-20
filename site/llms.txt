@@ -1,10 +1,10 @@
 # Stationery Drop Watch
 
-> Stationery Drop Watch is a free restock tracker. It checks 29 shops about every 30 minutes for Hobonichi Techo 2027, dot grid journals, everyday notebooks (Leuchtturm1917, Rhodia, and Archer and Olive), Field Notes memo books and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't resell Hobonichi or any other brand's products.
+> Stationery Drop Watch is a free restock tracker. It checks 29 shops about every 30 minutes for Hobonichi Techo 2027, dot grid journals, everyday notebooks (Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE), Field Notes memo books and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't resell Hobonichi or any other brand's products.
 
 This file lists no prices on purpose. Prices and availability change, so follow a product link to see the current price.
 
-Last updated: 2026-12-16
+Last updated: 2026-12-20
 
 ## Restock trackers (live stock, checked about every 30 minutes)
 
@@ -30,7 +30,7 @@ Last updated: 2026-12-16
 - [Hobonichi Weeks 2027 Hiroko Kubota: Meteor Shower in the Light Blue Forest](https://stationerydropwatch.com/hobonichi-weeks-2027/meteor-shower-in-the-light-blue-forest/): live stock for the Hiroko Kubota: Meteor Shower in the Light Blue Forest Weeks design.
 - [Hobonichi Weeks 2027 Leather: Forest Green](https://stationerydropwatch.com/hobonichi-weeks-2027/leather-forest-green/): live stock for the Leather: Forest Green Weeks design.
 - [Dot grid journals](https://stationerydropwatch.com/dot-grid-journal-restock-tracker/): flagship dot grid notebooks, size by size and color by color.
-- [Everyday notebooks](https://stationerydropwatch.com/everyday-notebooks/): Leuchtturm1917, Rhodia, and Archer and Olive notebooks with ruled, squared, lined, graph and blank pages.
+- [Everyday notebooks](https://stationerydropwatch.com/everyday-notebooks/): Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE notebooks with ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners.
 - [Field Notes](https://stationerydropwatch.com/field-notes-restock-tracker/): Field Notes Quarterly and limited editions, special series and core memo books, pack by pack.
 - [Limited-edition inks](https://stationerydropwatch.com/limited-edition-fountain-pen-ink/): limited, seasonal and shop-exclusive fountain pen inks, at each brand's own dealers.
 
@@ -43,7 +43,7 @@ Last updated: 2026-12-16
 - [2027 launch & restock calendar](https://stationerydropwatch.com/hobonichi-2027/): When the 2027 planners launched, the October wave, and when restocks usually land, with sources.
 - [Best dot grid journals compared](https://stationerydropwatch.com/best-dot-grid-journals/): Archer and Olive vs Leuchtturm1917 vs Scribbles That Matter vs Notebook Therapy: paper gsm, pages, size and features from each maker's own page, with live stock where we check it.
 - [Holiday gift guide 2026](https://stationerydropwatch.com/holiday-stationery-gift-guide-2026/): Hobonichi, Leuchtturm1917, Archer and Olive and other dot grid gifts, each with live stock from our last check, plus planners and printables we make.
-- [Christmas delivery order dates (2026)](https://stationerydropwatch.com/last-day-to-order-for-christmas-delivery-2026/): Last day to order for Christmas 2026: 13 shops have posted a cutoff, the rest are marked not posted yet, plus USPS, UPS and FedEx ship-by dates.
+- [Christmas delivery order dates (2026)](https://stationerydropwatch.com/last-day-to-order-for-christmas-delivery-2026/): Last day to order for Christmas 2026: 15 shops have posted a cutoff, the rest are marked not posted yet, plus USPS, UPS and FedEx ship-by dates.
 - [Where to buy Diamine Inkvent 2026](https://stationerydropwatch.com/where-to-buy-diamine-inkvent-2026/): Which shops have Diamine's 2026 Inkvent calendar and last year's Teal Edition 50 ml bottles right now, with what's inside and pen-care notes.
 - [Field Notes Quarterly Editions and where to buy](https://stationerydropwatch.com/field-notes-quarterly-editions/): What a Field Notes Quarterly Edition is, the current Daybook, recent editions and which are still in shops, how the subscription works, and where to buy, with live stock.
 
@@ -51,21 +51,26 @@ Last updated: 2026-12-16
 
 - [Shop](https://stationerydropwatch.com/shop/): every planner, journal and printable we make, with sizes and formats, and a short FAQ.
 - [Teachers Pay Teachers resources](https://stationerydropwatch.com/shop/teachers-pay-teachers/): all 24 classroom printables in our Teachers Pay Teachers store.
+- [The Raised-Bed Garden Planner](https://stationerydropwatch.com/shop/raised-bed-garden-planner/): An undated 7 x 10 in garden planner for three seasons of raised beds: bed maps, seed-starting logs, weekly pages and free printable tip-in pages.
+- [Dump First, Sort Later](https://stationerydropwatch.com/shop/dump-first-sort-later/): An undated, neurodivergent-friendly A5 brain dump and task journal: 64 dump-and-triage spreads, task slicers and free printable add-on pages.
+- [5-Minute Shutdown](https://stationerydropwatch.com/shop/5-minute-shutdown/): An undated A5 evening journal: 120 one-page nights with three short prompts to close the day in five minutes, plus free printable refill pages.
+- [Reading Journal: A Record of Books Read](https://stationerydropwatch.com/shop/reading-journal/): An undated 7 x 10 in reading journal: 100 one-page book reviews, a monthly reading log, a genre tracker, TBR lists and a 100-book shelf to color in.
+- [Habit & Mood Tracker Journal](https://stationerydropwatch.com/shop/habit-and-mood-tracker-journal/): An undated 12-month habit and mood tracker journal in A5 or 6 x 9: a 10-habit tracker, 31-day mood log, monthly review and 52 weekly check-ins.
 - [The Print Drop](https://theprintdrop.com/): our free beta tool for making custom planner pages you print at home.
 
 ## Printed books on Amazon (sold and shipped by Amazon)
 
-- [2027 Planner, Blush (A5 edition)](https://www.amazon.com/dp/B0HRTLMZ1M): Paperback, 5.83 x 8.27 in (A5), 174 pages. Interior: Color. Dated Jan 1 to Dec 31, 2027, Monday start.
-- [2027 Planner, Blush (8.5x11 edition)](https://www.amazon.com/dp/B0HPBDNS7F): Hardcover, 8.5 x 11 in, 172 pages. Interior: Black and white. Dated Jan 1 to Dec 31, 2027, Sunday start.
-- [Habit & Mood Tracker Journal (A5 edition)](https://www.amazon.com/dp/B0HSTYDQ8K): Paperback, 5.83 x 8.27 in (A5), 168 pages. Interior: Black and white, white paper. Undated, 12 months.
-- [Habit & Mood Tracker Journal (6x9 edition)](https://www.amazon.com/dp/B0HQ5TLDK3): Paperback, 6 x 9 in, 166 pages. Undated, 12 months.
-- [Reading Journal](https://www.amazon.com/dp/B0HQ5X3C7D): Paperback, 7 x 10 in, 152 pages. Interior: White paper. Undated.
-- [The Raised-Bed Garden Planner](https://www.amazon.com/dp/B0HWCRKFQS): Paperback, 7 x 10 in, 200 pages. Interior: Black and white, cream paper. Undated, write-in dates.
 - [Dump First, Sort Later](https://www.amazon.com/dp/B0HV12KYY5): Paperback, 5.83 x 8.27 in (A5), 194 pages. Interior: Black and white, cream paper. Undated.
 - [5-Minute Shutdown](https://www.amazon.com/dp/B0HW2G7T4F): Paperback, 5.83 x 8.27 in (A5), 128 pages. Undated, 120 nights.
+- [Reading Journal](https://www.amazon.com/dp/B0HQ5X3C7D): Paperback, 7 x 10 in, 152 pages. Interior: White paper. Undated.
+- [The Raised-Bed Garden Planner](https://www.amazon.com/dp/B0HWCRKFQS): Paperback, 7 x 10 in, 200 pages. Interior: Black and white, cream paper. Undated, write-in dates.
+- [Level Up! My 2027 Planner](https://www.amazon.com/dp/B0HQW8273V): Paperback, 8.5 x 11 in, 168 pages. Interior: Full color. Dated Jan to Dec 2027, Monday start.
 - [2027 Planner for Men (A5 edition)](https://www.amazon.com/dp/B0HRTTCH4D): Paperback, 5.83 x 8.27 in (A5), 174 pages. Interior: Color. Dated Jan 1 to Dec 31, 2027, Monday start.
 - [2027 Planner for Men (8.5x11 edition)](https://www.amazon.com/dp/B0HP9PXSR1): Paperback, 8.5 x 11 in, 172 pages. Interior: Black and gray ink on white paper. Dated weekly pages, Dec 27, 2026 to Jan 1, 2028, Sunday start.
-- [Level Up! My 2027 Planner](https://www.amazon.com/dp/B0HQW8273V): Paperback, 8.5 x 11 in, 168 pages. Interior: Full color. Dated Jan to Dec 2027, Monday start.
+- [Habit & Mood Tracker Journal (A5 edition)](https://www.amazon.com/dp/B0HSTYDQ8K): Paperback, 5.83 x 8.27 in (A5), 168 pages. Interior: Black and white, white paper. Undated, 12 months.
+- [Habit & Mood Tracker Journal (6x9 edition)](https://www.amazon.com/dp/B0HQ5TLDK3): Paperback, 6 x 9 in, 166 pages. Undated, 12 months.
+- [2027 Planner, Blush (A5 edition)](https://www.amazon.com/dp/B0HRTLMZ1M): Paperback, 5.83 x 8.27 in (A5), 174 pages. Interior: Color. Dated Jan 1 to Dec 31, 2027, Monday start.
+- [2027 Planner, Blush (8.5x11 edition)](https://www.amazon.com/dp/B0HPBDNS7F): Hardcover, 8.5 x 11 in, 172 pages. Interior: Black and white. Dated Jan 1 to Dec 31, 2027, Sunday start.
 
 ## Printable PDFs on Etsy (instant download, personal use)
 
