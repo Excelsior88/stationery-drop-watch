@@ -12131,5 +12131,23 @@
   "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-colours-pink-sapphire-4580812709712",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T00:18:22+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Canaria Yellow (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorscyellow/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T00:21:23+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Paper Series: Black Argyle",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-paper-series-black-argyle",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
