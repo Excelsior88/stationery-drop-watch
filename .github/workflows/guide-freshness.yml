@@ -1,0 +1,27 @@
+name: Guide freshness report
+
+# Non-breaking report: date-sensitive guides (Christmas cutoffs, Lamy releases)
+# are checked against data/guide_dates.json and the calendar. A stale guide
+# prints a warning and does not fail the workflow.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "20 12 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Report stale date-sensitive guides
+        continue-on-error: true
+        run: python scripts/check_guide_freshness.py

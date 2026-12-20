@@ -376,6 +376,7 @@ jobs:
             exit "$code"
           fi
           python scripts/build_site.py
+          python scripts/check_guide_freshness.py || echo "::warning::Guide freshness report failed; the deploy continues."
 
       # Find this run's new in_stock changes before the commit moves HEAD.
       # Not on a push: nothing was checked, and a count must not reach the webhook.

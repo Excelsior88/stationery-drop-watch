@@ -355,9 +355,13 @@ def region_legend(store_ids):
 def nshops(n, w="shop"):
     return f"{n} {w}" if n == 1 else f"{n} {w}s"
 
-def region_tag(store_id):
+def region_tag(store_id, compact=False):
     r = REGION.get(store_id, "")
-    return f' <span class="region" title="Shop based in {REGION_NAME[r]}">{r}</span>' if r else ""
+    if not r:
+        return ""
+    if compact:
+        return f' <span class="region">{r}</span>'
+    return f' <span class="region" title="Shop based in {REGION_NAME[r]}">{r}</span>'
 
 def countries_present(store_ids):
     """Country codes actually used by these shops, in REGION_NAME order. No invented countries."""
@@ -583,7 +587,7 @@ SHOP_NAME = "Our planners and journals"  # h1 of /shop; the breadcrumb and heade
 CHECK_FREQ = "about every 30 minutes"
 N_HOBO = N_SEC["hobonichi"]   # Hobonichi shops we check
 N_DG = N_SEC["dotgrid"]        # dot grid shops we check
-TITLE_SUFFIX = " · Stationery Drop Watch"
+TITLE_SUFFIX = " · Drop Watch"  # Dec 20, 2026 audit: shorter suffix so SERP titles stay under ~65 chars
 TITLE_LIMIT = 60  # search-result titles past this are cut off
 DESC_LIMIT = 155  # meta descriptions past this can be cut off in search results
 BRAND_SHORT = " · Drop Watch"
@@ -603,13 +607,13 @@ DESC_OVERRIDES = {
 }
 
 def seo_title(base, home=False):
-    """Document title: key phrase first, then one brand suffix, ' · Stationery Drop Watch' (Dec 14, 2026, owner
-    approved: one consistent suffix, the one already used most). The key phrase stays within TITLE_LIMIT; the suffix
-    is the part a search result cuts off first. A title that already names the site is left alone.
-    home=True keeps the home page title exactly as it was (owner, Dec 12, 2026: do not change it): the long suffix
-    only when the whole title fits in TITLE_LIMIT, else the short ' · Drop Watch'."""
+    """Document title: key phrase first, then one brand suffix, ' · Drop Watch' (Dec 20, 2026 audit:
+    the longer ' · Stationery Drop Watch' suffix truncated in search results). The key phrase stays
+    within TITLE_LIMIT; the suffix is the part a search result cuts off first. A title that already
+    names the site is left alone. home=True keeps the home page title exactly as it was (owner,
+    Dec 12, 2026: do not change it): `Hobonichi, dot grid and ink restock tracker · Drop Watch`."""
     text = " ".join(str(base).split())
-    for suffix in (TITLE_SUFFIX, BRAND_SHORT):
+    for suffix in (TITLE_SUFFIX, BRAND_SHORT, " · Stationery Drop Watch"):
         if text.endswith(suffix):
             text = text[: -len(suffix)].rstrip(" ·")
     text = TITLE_OVERRIDES.get(text, text)
@@ -625,7 +629,7 @@ def seo_title(base, home=False):
 
 def title_core(title):
     """The key phrase of a finished title, without the brand suffix."""
-    for suffix in (TITLE_SUFFIX, BRAND_SHORT):
+    for suffix in (TITLE_SUFFIX, BRAND_SHORT, " · Stationery Drop Watch"):
         if title.endswith(suffix):
             return title[: -len(suffix)]
     return title
@@ -783,6 +787,19 @@ def jsonld(obj):
     if PUBLIC_EMAIL in payload:  # keep the publisher address literal in the page source
         return "<!--email_off-->" + script + "<!--/email_off-->"
     return script
+
+def tracker_page_ld(name, fname, modified):
+    """CollectionPage JSON-LD with dateModified for a tracker hub or the Lamy calendar."""
+    day = modified or ""
+    if day and "T" in str(day):
+        day = iso_date_detroit(day)
+    elif day and len(str(day)) > 10:
+        day = str(day)[:10]
+    data = {"@context": "https://schema.org", "@type": "CollectionPage", "name": name,
+            "url": url_for(fname if str(fname).endswith("/") else str(fname) + "/")}
+    if day:
+        data["dateModified"] = day
+    return data
 
 def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE, og_alt=OG_ALT, noindex=False):
     url = url_for(fname)
@@ -1071,12 +1088,21 @@ def link_listings(match):
     """Link-only listings that a page's own matcher (group or design) covers."""
     return [r for r in LINK_ROWS if match(r)]
 
-def link_status_rows(ls):
+def link_status_rows(ls, compact=False):
     """Table rows for link-only listings: the shop's own page, no status and no check time."""
     rows = []
     for l in sorted(ls, key=lambda l: (shop_priority(l["store_id"]), l["store"], l["label"])):
-        rows.append(f"""<tr class="link-only-row" data-store="{E(l['store_id'])}" data-status="link_only" data-size="{E(listing_size(l))}" data-lang="{E(listing_language(l))}" data-country="{E(REGION.get(l['store_id'], ''))}"><td><a href="{E(l['url'])}" rel="noopener" target="_blank">{E(l['store'])}</a>{region_tag(l['store_id'])} <span class="sub">{E(l.get('title') or l['label'])}</span></td>
-  <td>{status_badge("link_only")} <span class="sub">{LINK_HINT}</span></td></tr>""")
+        size, lang = listing_size(l), listing_language(l)
+        country = REGION.get(l["store_id"], "")
+        attrs = [f'data-store="{E(l["store_id"])}"', 'data-status="link_only"']
+        if size or not compact:
+            attrs.append(f'data-size="{E(size)}"')
+        if lang or not compact:
+            attrs.append(f'data-lang="{E(lang)}"')
+        if country or not compact:
+            attrs.append(f'data-country="{E(country)}"')
+        rows.append(f'<tr class="link-only-row" {" ".join(attrs)}><td><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(l["store"])}</a>{region_tag(l["store_id"], compact=compact)} <span class="sub">{E(l.get("title") or l["label"])}</span></td>'
+                    f'<td>{status_badge("link_only")} <span class="sub">{LINK_HINT}</span></td></tr>')
     return "".join(rows)
 
 def link_note(ls):
@@ -1665,9 +1691,22 @@ def build_hobo_tracker():
 {stock_data(rows)}
 """
     n_shops = len({p['store_id'] for p in prods if p['store_id'] in HOBO_SHOPS} | ({r['store_id'] for r in LINK_ROWS if section_of(r) == "hobonichi"} if COUNT_LINK_ONLY_IN_SHOP_TOTALS else set()))
+    hobo_products_seen, hobo_item_rows = set(), []
+    for p in sorted(prods, key=lambda p: (p.get("canonical") or "~", p["store"])):
+        key = p.get("canonical") or p["url"]
+        if key in hobo_products_seen:
+            continue
+        hobo_products_seen.add(key)
+        hobo_item_rows.append(p)
+    hobo_items = {"@context": "https://schema.org", "@type": "ItemList",
+                  "name": "Hobonichi Techo 2027 restock tracker: listings we track",
+                  "numberOfItems": len(hobo_item_rows), "itemListElement": [
+                      {"@type": "ListItem", "position": i + 1, "name": p.get("label") or p.get("title") or "", "url": p["url"]}
+                      for i, p in enumerate(hobo_item_rows)]}
     return page(HOBO_TRACKER, "Hobonichi Techo 2027 restock tracker",
                 f"Is your Hobonichi Techo 2027 back in stock? Live restock status for Original A6, Cousin A5, Weeks and covers at {n_shops} shops, checked {CHECK_FREQ}.",
-                body, ld=(faq_ld, crumbs_ld((HOBO_TRACKER, "Hobonichi tracker"))))
+                body, ld=(tracker_page_ld("Hobonichi Techo 2027 restock tracker", HOBO_TRACKER, stock.get("run_finished")),
+                          faq_ld, crumbs_ld((HOBO_TRACKER, "Hobonichi tracker")), hobo_items))
 
 HUB_TRACKERS = {  # one line per tracker card on the hub homepage
     "hobonichi": ("Hobonichi Techo 2027", "Original A6, Cousin A5, the English Planner A6, HON, Weeks, Weeks Mega and covers, at the official store and independent shops."),
@@ -2106,6 +2145,7 @@ def build_terms():
 {dmca_agent_block()}
 {terms_heading(12)}
 <p>Any shop or brand can ask us at any time to remove its products or shop from our trackers, or to switch to link only, by emailing {mailto_email()}. We will honor every such request as promptly as possible.</p>
+<p>When a brand asks us to stop listing its products, we record that request on <a href="/transparency/">Transparency</a>. The notice for that removal is on the <a href="/{TN_SLUG}/">notice page</a>.</p>
 <section class="terms-callout">
 {terms_heading(13)}
 <p><strong>The Service is provided "as is" and "as available".</strong> To the fullest extent permitted by law, we make no warranties of any kind, express or implied, including warranties of accuracy, availability, merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that the Service will be uninterrupted, timely, secure, or error-free.</p>
@@ -2473,6 +2513,7 @@ def build_tpt_page():
 <p class="lede">All {n} printable classroom resources in the Stationery Drop Watch store on Teachers Pay Teachers, in two lines: Level Up! (video-game theme, grades 2-5) and Cute Pastel (PreK-2 and special education).</p>
 <p class="muted">Each card links to the product's own Teachers Pay Teachers page. Titles, grades, formats and page counts are copied from those pages. For current price and availability, check the Teachers Pay Teachers page. You can also <a href="{E(TPT_STORE)}" rel="noopener" target="_blank">see the whole store on Teachers Pay Teachers</a>, or go back to <a href="shop/">our shop</a>.</p>
 {sections}
+{shop_more_strip(fname)}
 </article>"""
     # Plain ListItems, not Product: the page shows no prices (see TPT_PRODUCTS), and a Product without
     # offers/review/aggregateRating is an "invalid item" in Google Search Console (audit Nov 29, 2026).
@@ -2993,6 +3034,18 @@ def _book_table(headers, rows):
     return (f'<div class="table-wrap"><table class="tp-table"><thead><tr>{head}</tr></thead>'
             f'<tbody>\n{body}</tbody></table></div>')
 
+def shop_more_strip(here=""):
+    """Compact cross-links among our shop detail pages so none of them sits on a single inbound link."""
+    items = [(b["path"], b["crumb"]) for b in BOOK_PAGES] + [(TPT_PAGE_PATH, "Teachers Pay Teachers")]
+    links = []
+    for path, label in items:
+        if path.rstrip("/") == here.rstrip("/"):
+            continue
+        links.append(f'<a href="/{path}">{E(label)}</a>')
+    return ('<nav class="shop-more" aria-label="More planners and printables">'
+            '<p class="eyebrow">More planners &amp; printables</p>'
+            f'<p>{" · ".join(links)}</p></nav>')
+
 def _book_shopmore(lead):
     return ("<p>See all of our printed planners and journals on the "
             '<a href="shop/">shop page</a>. '
@@ -3095,6 +3148,7 @@ def build_book_page(book):
 {_book_blocks(book)}
 {_book_faq_html(book)}
 {_book_closing(book)}
+{shop_more_strip(fname)}
 </article>"""
     return fname, page(
         fname, book["title"], book["desc"], body,
@@ -3333,7 +3387,7 @@ def brand_group_key(cid, brand_order):
 def dotgrid_group_key(cid):
     return brand_group_key(cid, DOTGRID_BRAND_ORDER)
 
-def status_rows(ls, oe=None):
+def status_rows(ls, oe=None, compact=False):
     order = {"in_stock": 0, "preorder": 1, "coming_soon": 2, "sold_out": 3, "unknown": 4}
     rows = []
     for l in sorted(ls, key=lambda l: (order.get(l["status"], 9), shop_priority(l["store_id"]), l["store"])):
@@ -3342,8 +3396,18 @@ def status_rows(ls, oe=None):
         note = official_note(l)
         if note:
             since_html += f' <span class="sub official-note">{E(note)}</span>'
-        rows.append(f"""<tr data-store="{E(l['store_id'])}" data-status="{E(l['status'])}" data-size="{E(listing_size(l))}" data-lang="{E(listing_language(l))}" data-country="{E(REGION.get(l['store_id'], ''))}"><td><a href="{E(l['url'])}" rel="noopener" target="_blank">{E(l['store'])}</a>{region_tag(l['store_id'])} <span class="sub">{E(l.get('title') or l['label'])}</span></td>
-  <td><span class="badge {E(l['status'])}">{E(STATUS[l['status']])}</span>{since_html}</td></tr>""")
+        size, lang = listing_size(l), listing_language(l)
+        country = REGION.get(l["store_id"], "")
+        attrs = [f'data-store="{E(l["store_id"])}"', f'data-status="{E(l["status"])}"']
+        if size or not compact:
+            attrs.append(f'data-size="{E(size)}"')
+        if lang or not compact:
+            attrs.append(f'data-lang="{E(lang)}"')
+        if country or not compact:
+            attrs.append(f'data-country="{E(country)}"')
+        region = region_tag(l["store_id"], compact=compact)
+        rows.append(f'<tr {" ".join(attrs)}><td><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(l["store"])}</a>{region} <span class="sub">{E(l.get("title") or l["label"])}</span></td>'
+                    f'<td><span class="badge {E(l["status"])}">{E(STATUS[l["status"]])}</span>{since_html}</td></tr>')
     return "".join(rows)
 
 # Category accordions (Field Notes, owner t3041u: "similar to the Hobonichi tracker"): a group sets folds=((key, name), ...)
@@ -3682,18 +3746,34 @@ def build_group(g, oe=None):
             parts.append(f"""<h2 class="shop-head" id="shop-{E(sid)}"><span><a href="{E(st['url'])}" rel="noopener" target="_blank">{E(st['name'])}</a>{region_tag(sid)}</span>{feat}
   <span class="muted small">{E(count_line(sls).capitalize())}</span></h2>""")
         meta = f"{E(count_line(sl, g.get('unit', 'listings')).capitalize())} · {checked_line(sl)}"
+        compact_rows = g["slug"] == EVERYDAY_SLUG
         if brand_mode:
             # Brand accordions (owner t3040u/t3041u): each product is a Hobonichi-style compare block inside its brand's family block.
             br = dotgrid_brand_of(cid)
             bs = brand_secs.setdefault(br, ([], []))
             bs[0].extend(sl)
             bs[0].extend(link_sections.get(cid, []))
-            bs[1].append(f"""<section class="compare group-sec" id="{E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')}">
+            cid_id = E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')
+            if g["slug"] == EVERYDAY_SLUG and br == "leuchtturm1917":
+                # Heaviest brand: keep the product searchable on the hub, full shop table on its own page.
+                store_ids = " ".join(sorted({l["store_id"] for l in sl}))
+                statuses = " ".join(sorted({l["status"] for l in sl}))
+                countries = " ".join(sorted({REGION.get(l["store_id"], "") for l in sl if REGION.get(l["store_id"])}))
+                sizes = " ".join(sorted({listing_size(l) for l in sl if listing_size(l)}))
+                langs = " ".join(sorted({listing_language(l) for l in sl if listing_language(l)}))
+                instock = sum(1 for l in sl if l["status"] == "in_stock")
+                shop_list = E(names_and(names_by_shop(sl)))
+                bs[1].append(f"""<section class="compare group-sec" id="{cid_id}" data-stores="{E(store_ids)}" data-status="{E(statuses)}" data-country="{E(countries)}" data-size="{E(sizes)}" data-lang="{E(langs)}" data-in-stock="{instock}" data-listings="{len(sl)}">
+  <header class="compare-head"><h3>{E(name)}</h3><p class="compare-tally">{meta}</p></header>
+  <p class="muted small">{E(count_line(sl, g.get('unit', 'listings')).capitalize())} at {shop_list}. <a href="/{EVERYDAY_SLUG}/leuchtturm1917/#{cid_id}">See every shop listing</a>.</p>
+</section>""")
+            else:
+                bs[1].append(f"""<section class="compare group-sec" id="{cid_id}">
   <header class="compare-head"><h3>{E(name)}</h3><p class="compare-tally">{meta}</p></header>
   {sold_html}
   <div class="table-wrap"><table class="stock">
     <thead><tr><th>Shop</th><th>Status</th></tr></thead>
-    <tbody>{status_rows(sl)}{link_status_rows(link_sections.get(cid, []))}</tbody>
+    <tbody>{status_rows(sl, compact=compact_rows)}{link_status_rows(link_sections.get(cid, []), compact=compact_rows)}</tbody>
   </table></div>
   {link_note(link_sections.get(cid, []))}
   {merged_note}
@@ -3780,11 +3860,30 @@ def build_group(g, oe=None):
     # Weeks repeats every listing name and URL in the tables. A second ItemList of the same pairs
     # was most of the page's embedded JSON. Other family pages keep the list.
     ld = [crumbs_ld(*hub_trail(g), (fname, g["short"]))]
+    if g["slug"] in (DOTGRID_SLUG, EVERYDAY_SLUG, FIELDNOTES_SLUG):
+        ld.insert(0, tracker_page_ld(g["h1"], fname, group_lastmod(g)))
     if g["slug"] != "hobonichi-weeks-2027":
-        ld.append({"@context": "https://schema.org", "@type": "ItemList", "name": g["h1"] + ": listings we track",
-                   "numberOfItems": len(ls), "itemListElement": [
-                       {"@type": "ListItem", "position": i + 1, "name": f"{l.get('title') or l['label']} at {l['store']}", "url": l["url"]}
-                       for i, l in enumerate(sorted(ls, key=lambda l: (l.get("canonical") or "~", l["store"])))]})
+        if g["slug"] == EVERYDAY_SLUG:
+            # Everyday notebooks lists 1,400+ SKUs. A product-level ItemList keeps crawlable names
+            # without repeating every shop URL that the tables already hold.
+            products = []
+            seen = set()
+            for l in sorted(ls, key=lambda l: (l.get("canonical") or "~", l["store"])):
+                key = l.get("canonical") or l["url"]
+                if key in seen:
+                    continue
+                seen.add(key)
+                products.append(l)
+            ld.append({"@context": "https://schema.org", "@type": "ItemList", "name": g["h1"] + ": listings we track",
+                       "numberOfItems": len(products), "itemListElement": [
+                           {"@type": "ListItem", "position": i + 1, "name": l.get("label") or l.get("title") or "",
+                            "url": url_for(fname) + "#" + re.sub(r"[^A-Za-z0-9]+", "-", l.get("canonical") or "other").strip("-")}
+                           for i, l in enumerate(products)]})
+        else:
+            ld.append({"@context": "https://schema.org", "@type": "ItemList", "name": g["h1"] + ": listings we track",
+                       "numberOfItems": len(ls), "itemListElement": [
+                           {"@type": "ListItem", "position": i + 1, "name": f"{l.get('title') or l['label']} at {l['store']}", "url": l["url"]}
+                           for i, l in enumerate(sorted(ls, key=lambda l: (l.get("canonical") or "~", l["store"])))]})
     ld.append(faq_ld)
     title = group_seo_title(g)
     return fname, page(fname, title, g["desc"].format(shops=shops, nshops=nshops(shops)), body, ld=tuple(ld),
@@ -3793,6 +3892,60 @@ def build_group(g, oe=None):
 def group_lastmod(g):
     ls = group_listings(g)
     return latest(*[l.get("status_since") for l in ls], *[l.get("first_seen") for l in ls], CONTENT_LASTMOD)
+
+def build_everyday_leuchtturm():
+    """Full Leuchtturm1917 everyday listings, linked from the hub accordion so the hub HTML stays smaller."""
+    g = next(x for x in GROUPS if x["slug"] == EVERYDAY_SLUG)
+    fname = EVERYDAY_SLUG + "/leuchtturm1917/"
+    ls = [l for l in group_listings(g) if dotgrid_brand_of(l.get("canonical") or "") == "leuchtturm1917"]
+    link_ls = [l for l in link_listings(g["match"]) if dotgrid_brand_of(l.get("canonical") or "") == "leuchtturm1917"]
+    sections = {}
+    for l in ls:
+        sections.setdefault(listing_group_id(l), []).append(l)
+    link_sections = {}
+    for l in link_ls:
+        link_sections.setdefault(listing_group_id(l), []).append(l)
+    canon = {c["id"]: c["label"] for c in stores["canonical"]}
+    blocks = []
+    for cid in sorted(sections, key=lambda c: brand_group_key(c, EVERYDAY_BRAND_ORDER)):
+        sl = sections[cid]
+        name = canon.get(cid, cid or "Listings")
+        meta = f"{E(count_line(sl, g.get('unit', 'listings')).capitalize())} · {checked_line(sl)}"
+        cid_id = E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')
+        blocks.append(f"""<section class="compare group-sec" id="{cid_id}">
+  <header class="compare-head"><h3>{E(name)}</h3><p class="compare-tally">{meta}</p></header>
+  {sold_everywhere_html(sl)}
+  <div class="table-wrap"><table class="stock">
+    <thead><tr><th>Shop</th><th>Status</th></tr></thead>
+    <tbody>{status_rows(sl, compact=True)}{link_status_rows(link_sections.get(cid, []), compact=True)}</tbody>
+  </table></div>
+  {link_note(link_sections.get(cid, []))}
+</section>""")
+    body = f"""
+<div class="product-page">
+{crumbs((EVERYDAY_SLUG + "/", "Everyday notebooks"), (fname, "Leuchtturm1917"))}
+<section class="hero hero-compact">
+  {eyebrow("Everyday notebooks", nshops(len({l['store_id'] for l in ls})), f"checked {CHECK_FREQ}")}
+  <h1>Leuchtturm1917 everyday notebooks</h1>
+  <p class="lede">Ruled, squared and blank Leuchtturm1917 listings from the everyday notebooks tracker, shop by shop. Dot grid editions stay on the <a href="/{DOTGRID_SLUG}/">dot grid journal restock tracker</a>.</p>
+  <p class="small"><a href="/{EVERYDAY_SLUG}/">Back to everyday notebooks</a> · <a href="/#alerts">Restock emails</a></p>
+</section>
+<div class="layout solo"><div class="main-col">
+  <div id="tracker" class="card-filtered">
+  {list_filter(ls + link_ls, "Shop or notebook") or group_toggle_html()}
+  {''.join(blocks)}
+  <p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p>
+  </div>
+</div></div>
+</div>"""
+    items = {"@context": "https://schema.org", "@type": "ItemList", "name": "Leuchtturm1917 everyday notebooks: listings we track",
+             "numberOfItems": len(ls), "itemListElement": [
+                 {"@type": "ListItem", "position": i + 1, "name": f"{l.get('title') or l['label']} at {l['store']}", "url": l["url"]}
+                 for i, l in enumerate(sorted(ls, key=lambda l: (l.get("canonical") or "~", l["store"])))]}
+    return fname, page(fname, "Leuchtturm1917 everyday notebooks restock tracker",
+                       "Are Leuchtturm1917 ruled, squared and blank notebooks in stock? Live status shop by shop.",
+                       body, ld=(tracker_page_ld("Leuchtturm1917 everyday notebooks", fname, group_lastmod(g)),
+                                 crumbs_ld((EVERYDAY_SLUG + "/", "Everyday notebooks"), (fname, "Leuchtturm1917")), items))
 
 # FIX-09: one indexable page per high-demand design, nested under its book-type restock page
 # (e.g. /hobonichi-weeks-2027/midnight-blue/). Same template pieces and SEO pattern as the restock pages.
@@ -4221,7 +4374,7 @@ def design_where_html(ls, lsl):
     for l in ls:
         by.setdefault(l["store_id"], []).append(l)
     rows = []
-    for sid, xs in sorted(by.items(), key=lambda kv: (min(l["first_seen"] for l in kv[1] if l.get("first_seen")) if any(l.get("first_seen") for l in kv[1]) else "~", kv[1][0]["store"])):
+    for sid, xs in sorted(by.items(), key=lambda kv: (shop_priority(kv[0]), min(l["first_seen"] for l in kv[1] if l.get("first_seen")) if any(l.get("first_seen") for l in kv[1]) else "~", kv[1][0]["store"])):
         since = min((l["first_seen"] for l in xs if l.get("first_seen")), default=None)
         if len(xs) == 1:
             l = xs[0]
@@ -4655,6 +4808,8 @@ def build_sitemap():
     home_mod = latest(*[p.get("status_since") for p in stock["products"]], *[c["at"] for c in changes], CONTENT_LASTMOD)
     urls = [(url_for("index.html"), home_mod), (url_for(HOBO_TRACKER), latest(*[p.get("status_since") for p in hobo_products()], *[c["at"] for c in changes], CONTENT_LASTMOD))]
     urls += [(url_for(g["slug"] + "/"), group_lastmod(g)) for g in GROUPS]
+    if "everyday" in LIVE:
+        urls.append((url_for(EVERYDAY_SLUG + "/leuchtturm1917/"), group_lastmod(next(g for g in GROUPS if g["slug"] == EVERYDAY_SLUG))))
     urls += [(url_for(design_fname(d)), design_lastmod(d)) for d in DESIGNS if not design_is_link_only(d)]
     if INK_LIVE:
         urls.append((url_for(INK_SLUG + "/"), ink_lastmod()))
@@ -5889,7 +6044,7 @@ def build_gift_guide():
 <ul class="picks">
   <li><strong>2027 Planners, Blush and for Men:</strong> the A5 editions are under <a href="#journaling">For someone new to journaling</a>. For Men also comes as an {gift_own("B0HP9PXSR1", "8.5 × 11 Sunday-start paperback")}.</li>
   <li><strong>Level Up! My 2027 Planner,</strong> for a child aged 7 to 11: a kids planner that plays like a video game, with a Reading Quest Log, Trophy Room and Coin Bank; 8.5 × 11 in. {gift_own("B0HQW8273V", "Paperback on Amazon")}{lu_etsy}</li>
-  <li><strong>Undated journals:</strong> {gift_own("B0HSTYDQ8K", "Habit & Mood Tracker Journal")} (A5, 168 pages; also available in {gift_own("B0HQ5TLDK3", "6 × 9 in")}, 166 pages) · {gift_own("B0HQ5X3C7D", "Reading Journal")} (7 × 10 in, 152 pages) · {gift_own("B0HV12KYY5", "Dump First, Sort Later")}, a brain dump and task journal (A5, 194 pages) · {gift_own("B0HW2G7T4F", "5-Minute Shutdown")}, an end-of-day unwind journal (A5, 128 pages).</li>
+  <li><strong>Undated journals:</strong> {gift_own("B0HSTYDQ8K", "Habit & Mood Tracker Journal")} (A5, 168 pages; also available in {gift_own("B0HQ5TLDK3", "6 × 9 in")}, 166 pages; <a href="/shop/habit-and-mood-tracker-journal/">journal page</a>) · {gift_own("B0HQ5X3C7D", "Reading Journal")} (7 × 10 in, 152 pages; <a href="/shop/reading-journal/">journal page</a>) · {gift_own("B0HV12KYY5", "Dump First, Sort Later")}, a brain dump and task journal (A5, 194 pages; <a href="/shop/dump-first-sort-later/">journal page</a>) · {gift_own("B0HW2G7T4F", "5-Minute Shutdown")}, an end-of-day unwind journal (A5, 128 pages; <a href="/shop/5-minute-shutdown/">journal page</a>) · <a href="/shop/raised-bed-garden-planner/">The Raised-Bed Garden Planner</a> · <a href="/shop/teachers-pay-teachers/">Teachers Pay Teachers classroom printables</a>.</li>
 </ul>
 
 <section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
@@ -7475,7 +7630,7 @@ PRINT_DROP_SLIM_WEEKLY = (("85 × 175 mm", PRINT_DROP_INSERTS + "slim-weekly-85"
 def print_drop_weekly_line():
     """Weeks tracker only: the free slim weekly insert sizes on The Print Drop. Generic sizes, no fit claim."""
     a, b = (f'<a href="{u}" rel="noopener" target="_blank">{E(size)} slim weekly inserts</a>' for size, u in PRINT_DROP_SLIM_WEEKLY)
-    return f"Want a free weekly insert? Print one at The Print Drop: {a} or {b}. Measure your planner first."
+    return f"Make custom planner pages at The Print Drop: free {a} or {b}. Measure your planner first."
 
 def print_drop_compact(extra=""):
     """One-line 'Made by us' strip for The Print Drop, placed above the listings. Same one link target as the full card.
@@ -7835,7 +7990,9 @@ def build_llms_txt(updated=None):
           f"- [Dot grid journals]({url_for(DOTGRID_SLUG + '/')}): flagship dot grid notebooks, size by size and color by color.",
           *([f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE notebooks with ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners."] if "everyday" in LIVE else []),
           *([f"- [Field Notes]({url_for(FIELDNOTES_SLUG + '/')}): Field Notes Quarterly and limited editions, special series and core memo books, pack by pack."] if "fieldnotes" in LIVE else []),
-          *([f"- [Limited-edition inks]({url_for(INK_SLUG + '/')}): limited, seasonal and shop-exclusive fountain pen inks, at each brand's own dealers."] if INK_LIVE else [])
+          *([f"- [Limited-edition inks]({url_for(INK_SLUG + '/')}): limited, seasonal and shop-exclusive fountain pen inks from {ink_brand_names()}, at each brand's own dealers"
+             + (f", including {next(s['name'] for s in stores['stores'] if s['id']=='hunterpaper')}" if any(s['id']=='hunterpaper' for s in stores['stores']) else "")
+             + "."] if INK_LIVE else [])
          ]
     L += ["", "## Guides", ""]
     for h, t in GUIDES:
@@ -8227,6 +8384,11 @@ INK_DEALER_LABEL = {"diamine": "Diamine's retailer list", "sailor": "Sailor's de
 INK_INTRO = ("Limited, seasonal and shop-exclusive fountain pen inks, checked at shops that each brand lists as its own dealer. "
              "We show what each shop's product data says, including inks that aren't on sale yet.")
 
+def ink_brand_names():
+    """Brand names from inks.json, so llms.txt cannot drift from the live ink tracker."""
+    names = [info.get("name") or bid for bid, info in INK_CFG.get("brands", {}).items()]
+    return names_and(names) if names else "each brand"
+
 def ink_shops():
     ids = {r["store_id"] for r in INK_ROWS}
     return shops_led([s for s in stores["stores"] if s["id"] in ids])
@@ -8283,7 +8445,10 @@ def ink_color_table(ink, rows):
                 continue
             cells.append(f'<td data-label="{E(names[sid])}"><a href="{E(r["url"])}" rel="noopener" target="_blank" aria-label="{E(c)} at {E(r["store"])}">'
                          f'<span class="badge {E(r["status"])}">{E(STATUS[r["status"]])}</span></a></td>')
-        body.append(f'<tr data-status="{E(" ".join(sorted({by[(c, s)]["status"] for s in shop_ids if (c, s) in by})))}"><td>{E(c)}</td>{"".join(cells)}</tr>')
+        row_shops = [s for s in shop_ids if (c, s) in by]
+        row_status = " ".join(sorted({by[(c, s)]["status"] for s in row_shops}))
+        row_countries = " ".join(sorted({REGION.get(s, "") for s in row_shops if REGION.get(s)}))
+        body.append(f'<tr data-status="{E(row_status)}" data-stores="{E(" ".join(row_shops))}" data-country="{E(row_countries)}"><td>{E(c)}</td>{"".join(cells)}</tr>')
     return (f'<div class="table-wrap"><table class="stock ink-colors"><thead><tr><th>Color</th>{head}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table></div>'
             '<p class="muted small">Open a status to go straight to that shop\'s listing.</p>')
@@ -8400,9 +8565,10 @@ def build_inks():
     <section class="card"><h2>Recent restocks</h2>{ink_restock_html()}</section>
     {print_drop_compact()}
     {soon_html}
-    <div id="tracker">
+    <div id="tracker" class="card-filtered">
     <p id="ink-store-note" class="muted small" hidden></p>
-    {group_toggle_html()}{''.join(parts)}
+    {list_filter(ls, "Ink or shop") or group_toggle_html()}{''.join(parts)}
+    <p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p>
     </div>
     {retired_html}
     {how}
@@ -8418,7 +8584,8 @@ def build_inks():
     desc = (f"Is a limited-edition fountain pen ink in stock? Live status for Diamine Inkvent, Sailor limiteds and more "
             f"at {nshops(len(shops))} on each brand's own dealer list.")
     return fname, page(fname, "Limited-edition fountain pen ink tracker", desc, body,
-                       ld=(crumbs_ld((fname, INK_NAV)), items, faq_ld))
+                       ld=(tracker_page_ld("Limited-edition fountain pen ink tracker", fname, ink_lastmod()),
+                           crumbs_ld((fname, INK_NAV)), items, faq_ld))
 
 # --- Lamy special and limited edition release calendar ------------------------------------------------
 def lamy_split(pens, today, latest_max=None, older_max=None):
@@ -8541,6 +8708,7 @@ def build_lamy(today=None):
   {eyebrow("Lamy special and limited editions", "release calendar", f"last reviewed {reviewed_txt}")}
   <h1>Lamy special and limited edition release calendar</h1>
   <p class="lede">{E(LAMY_INTRO)}</p>
+  <p class="muted small">Updated {E(reviewed_txt)}. Last reviewed {E(reviewed_txt)}.</p>
   <div class="lamy-stats">
     <div class="s-up"><b>{len(upcoming)}</b><span>upcoming, confirmed</span></div>
     <div class="s-rel"><b>{n_year}</b><span>released in {year}</span></div>
@@ -8590,7 +8758,8 @@ def build_lamy(today=None):
     desc = ("Lamy special and limited edition pens from safari, AL-star, studio, scala, LAMY 2000, nexx, cp1, noto and logo M+, "
             "with dates and authorized shops.")
     return fname, page(fname, "Lamy special and limited edition release calendar", desc, body,
-                       ld=(crumbs_ld((fname, LAMY_NAV)), items))
+                       ld=(tracker_page_ld("Lamy special and limited edition release calendar", fname, lamy_lastmod()),
+                           crumbs_ld((fname, LAMY_NAV)), items))
 
 # --- Traveler's Company and MIDORI takedown notice ----------------------------------------------------
 # Owner-approved wording (Nov 19, 2026, with two lines added Nov 20, 2026).
@@ -9077,6 +9246,11 @@ def main():
     (SITE / "404.html").write_text(build_404())
     for g in GROUPS:
         fname, doc = build_group(g)
+        check_none_claim(fname, doc)
+        (SITE / fname).mkdir(parents=True, exist_ok=True)
+        (SITE / fname / "index.html").write_text(doc)
+    if "everyday" in LIVE:
+        fname, doc = build_everyday_leuchtturm()
         check_none_claim(fname, doc)
         (SITE / fname).mkdir(parents=True, exist_ok=True)
         (SITE / fname / "index.html").write_text(doc)

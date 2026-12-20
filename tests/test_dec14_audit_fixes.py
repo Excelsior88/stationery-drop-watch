@@ -25,7 +25,8 @@ class TitleSuffixTests(unittest.TestCase):
 
     def test_no_double_suffix(self):
         t = site.seo_title("Guides · Stationery Drop Watch")
-        self.assertEqual(t.count("Stationery Drop Watch"), 1)
+        self.assertEqual(t, "Guides · Drop Watch")
+        self.assertEqual(t.count("Drop Watch"), 1)
 
 
 class LlmsTests(unittest.TestCase):
