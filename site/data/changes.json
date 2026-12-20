@@ -12378,5 +12378,23 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T11:47:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-20T11:59:25+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Keeper of the Bees in Soft Teal · letter dot grid",
+  "url": "https://www.archerandolive.com/products/keeper-of-the-bees-in-soft-teal-notebook?variant=47636131414171",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
