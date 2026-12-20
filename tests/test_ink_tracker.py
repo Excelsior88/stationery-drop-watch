@@ -113,9 +113,13 @@ class ConfigTests(unittest.TestCase):
     def test_config_is_valid_and_only_verified_pairs(self):
         ink.validate(self.cfg, self.shops)
         verified = {"diamine": {"atlas", "dromgooles", "goldspot", "penboutique", "goulet", "cultpens"},
-                    "sailor": {"yoseka", "goulet", "dromgooles", "penboutique", "wonder", "cultpens"},
+                    "sailor": {"yoseka", "goulet", "dromgooles", "penboutique", "wonder", "cultpens", "hunterpaper"},
                     "robert-oster": {"atlas", "goulet", "blesket", "cultpens"},
-                    "herbin": {"goulet", "penboutique", "atlas", "goldspot", "dromgooles"}}  # Dec 7, 2026 (Exaclair list)
+                    "herbin": {"goulet", "penboutique", "atlas", "goldspot", "dromgooles"},  # Dec 7, 2026 (Exaclair list)
+                    "wearingeul": {"atlas", "bobo", "buchan", "colorswatch", "cultpens", "dromgooles", "goldspot",
+                                  "goulet", "jennibick", "mlovewell", "papermouse", "penboutique", "wonder", "zakkajoy"},
+                    "ferris-wheel-press": {"laywines", "atlas", "buchan", "colorswatch", "cultpens", "goulet",
+                                           "jennibick", "papermouse", "penboutique", "wonder", "zakkajoy"}}
         self.assertEqual({b: set(v["shops"]) for b, v in self.cfg["brands"].items()}, verified)
 
     def test_no_banned_brands_or_shops(self):
@@ -215,7 +219,7 @@ class AddedNov27Tests(unittest.TestCase):
 
     def test_voyage_set_covers_every_verified_sailor_shop_that_sells_it(self):
         shops = {l["store_id"] for l in self.inks["sailor-voyage-20th"]["listings"]}
-        self.assertEqual(shops, {"dromgooles", "penboutique", "wonder", "yoseka"})
+        self.assertEqual(shops, {"dromgooles", "penboutique", "wonder", "yoseka", "hunterpaper"})
 
     def test_post_inkvent_limited_inks_nov30(self):
         """Diamine 160th, Manyo 5th Anniversary, Compass Dipton Sheen, Robert Oster Holiday Season."""
