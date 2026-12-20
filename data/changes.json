@@ -12663,5 +12663,15 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T20:43:07+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Forest Green",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-forest-green-hardcover-ruled-pages?variant=44077290553443",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
