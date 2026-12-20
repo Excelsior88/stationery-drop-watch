@@ -50,9 +50,13 @@ class ArcherOlivePagesTypoTests(unittest.TestCase):
         for slug in (site.DOTGRID_SLUG, site.AO_SLUG, site.EVERYDAY_SLUG):
             doc = site.build_group(groups[slug], None)[1]
             self.assertNotIn("192 Pags", doc, slug)
-            self.assertIn("192 Pages", doc, slug)
+        everyday_brand = site.build_everyday_brand("archerandolive")[1]
+        self.assertNotIn("192 Pags", everyday_brand)
+        self.assertIn("192 Pages", site.build_group(groups[site.DOTGRID_SLUG], None)[1])
+        self.assertIn("192 Pages", site.build_group(groups[site.AO_SLUG], None)[1])
+        self.assertIn("192 Pages", everyday_brand)
         self.assertIn(DOT, site.build_group(groups[site.DOTGRID_SLUG], None)[1])
-        self.assertIn(BLANK, site.build_group(groups[site.EVERYDAY_SLUG], None)[1])
+        self.assertIn(BLANK, everyday_brand)
 
 
 if __name__ == "__main__":

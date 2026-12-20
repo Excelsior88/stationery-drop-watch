@@ -568,8 +568,13 @@
       inkBrands.forEach(b => {
         const cards = [...b.querySelectorAll(".ink-card")].filter(c => !c.hidden);
         const badges = cards.flatMap(c => [...c.querySelectorAll("tbody .badge")]);
-        const inn = badges.filter(el => el.classList.contains("in_stock")).length;
-        const text = inn + " in stock \u00b7 " + badges.length + " matching";
+        const inn = badges.length
+          ? badges.filter(el => el.classList.contains("in_stock")).length
+          : cards.reduce((n, c) => n + Number(c.getAttribute("data-in-stock") || 0), 0);
+        const matching = badges.length
+          ? badges.length
+          : cards.reduce((n, c) => n + Number(c.getAttribute("data-listings") || 1), 0);
+        const text = inn + " in stock \u00b7 " + matching + " matching";
         b.querySelectorAll("[data-brand-count]").forEach(el => { el.textContent = text; });
         const pill = document.querySelector('[data-brand-jump="' + b.id + '"]');
         if (pill) {

@@ -3362,6 +3362,27 @@ EVERYDAY_BRAND_NAMES = {
     "iroful": "Sakae Iroful",
     "life": "LIFE",
 }
+# Dedicated everyday brand pages. Tomoe River, Nakabayashi Yu-Sari and Sakae Iroful stay inline on the hub.
+EVERYDAY_BRAND_PAGES = (
+    ("leuchtturm1917", "leuchtturm1917", "Leuchtturm1917"),
+    ("rhodia", "rhodia", "Rhodia"),
+    ("archerandolive", "archer-and-olive", "Archer and Olive"),
+    ("hobonichi", "hobonichi", "Hobonichi"),
+    ("stalogy", "stalogy", "Stalogy"),
+    ("mnemosyne", "maruman-mnemosyne", "Maruman Mnemosyne"),
+    ("life", "life", "LIFE"),
+)
+EVERYDAY_BRAND_PAGE = {bid: slug for bid, slug, _name in EVERYDAY_BRAND_PAGES}
+# Ink brand ids stay as inks.json names them. Jacques Herbin's public slug is jacques-herbin.
+INK_BRAND_PAGES = (
+    ("ferris-wheel-press", "ferris-wheel-press", "Ferris Wheel Press"),
+    ("diamine", "diamine", "Diamine"),
+    ("herbin", "jacques-herbin", "Jacques Herbin"),
+    ("sailor", "sailor", "Sailor"),
+    ("wearingeul", "wearingeul", "Wearingeul"),
+    ("robert-oster", "robert-oster", "Robert Oster"),
+)
+INK_BRAND_PAGE = {bid: slug for bid, slug, _name in INK_BRAND_PAGES}
 BRAND_PAGE_ORDER = {DOTGRID_SLUG: DOTGRID_BRAND_ORDER, EVERYDAY_SLUG: EVERYDAY_BRAND_ORDER}
 
 def brand_group_key(cid, brand_order):
@@ -3748,19 +3769,10 @@ def build_group(g, oe=None):
             bs[0].extend(sl)
             bs[0].extend(link_sections.get(cid, []))
             cid_id = E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')
-            if g["slug"] == EVERYDAY_SLUG and br == "leuchtturm1917":
-                # Heaviest brand: keep the product searchable on the hub, full shop table on its own page.
-                store_ids = " ".join(sorted({l["store_id"] for l in sl}))
-                statuses = " ".join(sorted({l["status"] for l in sl}))
-                countries = " ".join(sorted({REGION.get(l["store_id"], "") for l in sl if REGION.get(l["store_id"])}))
-                sizes = " ".join(sorted({listing_size(l) for l in sl if listing_size(l)}))
-                langs = " ".join(sorted({listing_language(l) for l in sl if listing_language(l)}))
-                instock = sum(1 for l in sl if l["status"] == "in_stock")
-                shop_list = E(names_and(names_by_shop(sl)))
-                bs[1].append(f"""<section class="compare group-sec" id="{cid_id}" data-stores="{E(store_ids)}" data-status="{E(statuses)}" data-country="{E(countries)}" data-size="{E(sizes)}" data-lang="{E(langs)}" data-in-stock="{instock}" data-listings="{len(sl)}">
-  <header class="compare-head"><h3>{E(name)}</h3><p class="compare-tally">{meta}</p></header>
-  <p class="muted small">{E(count_line(sl, g.get('unit', 'listings')).capitalize())} at {shop_list}. <a href="/{EVERYDAY_SLUG}/leuchtturm1917/#{cid_id}">See every shop listing</a>.</p>
-</section>""")
+            page_slug = EVERYDAY_BRAND_PAGE.get(br) if g["slug"] == EVERYDAY_SLUG else None
+            if page_slug:
+                # Keep the product searchable on the hub; the full shop table lives on the brand page.
+                bs[1].append(everyday_hub_brand_card(sl, cid, name, meta, g, page_slug))
             else:
                 bs[1].append(f"""<section class="compare group-sec" id="{cid_id}">
   <header class="compare-head"><h3>{E(name)}</h3><p class="compare-tally">{meta}</p></header>
@@ -3790,6 +3802,8 @@ def build_group(g, oe=None):
     if brand_mode:
         brand_order = BRAND_PAGE_ORDER[g["slug"]]
         buckets = [(br, v[0], v[1]) for br, v in sorted(brand_secs.items(), key=lambda kv: (brand_order.index(kv[0]) if kv[0] in brand_order else len(brand_order), kv[0]))]
+        if g["slug"] == EVERYDAY_SLUG:
+            buckets = everyday_hub_brand_links(buckets)
         parts = [brand_accordions_html(buckets), region_legend(l["store_id"] for l in ls)]
     urls = {l["url"] for l in ls}
     rs = sorted([c for c in changes if c["url"] in urls and is_restock_event(c)],
@@ -3886,12 +3900,83 @@ def group_lastmod(g):
     ls = group_listings(g)
     return latest(*[l.get("status_since") for l in ls], *[l.get("first_seen") for l in ls], CONTENT_LASTMOD)
 
-def build_everyday_leuchtturm():
-    """Full Leuchtturm1917 everyday listings, linked from the hub accordion so the hub HTML stays smaller."""
+def everyday_hub_brand_card(sl, cid, name, meta, g, page_slug):
+    """Hub card for a brand that has its own page: product stays searchable, shop table lives on the brand page."""
+    store_ids = " ".join(sorted({l["store_id"] for l in sl}))
+    statuses = " ".join(sorted({l["status"] for l in sl}))
+    countries = " ".join(sorted({REGION.get(l["store_id"], "") for l in sl if REGION.get(l["store_id"])}))
+    sizes = " ".join(sorted({listing_size(l) for l in sl if listing_size(l)}))
+    langs = " ".join(sorted({listing_language(l) for l in sl if listing_language(l)}))
+    instock = sum(1 for l in sl if l["status"] == "in_stock")
+    shop_list = E(names_and(names_by_shop(sl)))
+    cid_id = E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')
+    return f"""<section class="compare group-sec" id="{cid_id}" data-stores="{E(store_ids)}" data-status="{E(statuses)}" data-country="{E(countries)}" data-size="{E(sizes)}" data-lang="{E(langs)}" data-in-stock="{instock}" data-listings="{len(sl)}">
+  <header class="compare-head"><h3>{E(name)}</h3><p class="compare-tally">{meta}</p></header>
+  <p class="muted small">{E(count_line(sl, g.get('unit', 'listings')).capitalize())} at {shop_list}. <a href="/{EVERYDAY_SLUG}/{page_slug}/#{cid_id}">See every shop listing</a>.</p>
+</section>"""
+
+def everyday_hub_brand_links(buckets):
+    """Put a live brand-page link at the top of each everyday accordion that has a dedicated page."""
+    out = []
+    for br, ls, secs in buckets:
+        slug = EVERYDAY_BRAND_PAGE.get(br)
+        if slug:
+            name = EVERYDAY_BRAND_NAMES.get(br, br)
+            link = (f'<p class="small brand-page-link"><a href="/{EVERYDAY_SLUG}/{slug}/">{E(name)} restock tracker</a>'
+                    f' · {E(brand_tally(ls))}</p>')
+            secs = [link] + list(secs)
+        out.append((br, ls, secs))
+    return out
+
+def brand_listings_lastmod(ls):
+    return latest(*[l.get("status_since") for l in ls], *[l.get("first_seen") for l in ls], CONTENT_LASTMOD)
+
+def brand_sibling_html(pages, current_slug, hub_path, hub_label):
+    links = [f'<a href="/{hub_path}{slug}/">{E(name)}</a>' for _bid, slug, name in pages if slug != current_slug]
+    if not links:
+        return ""
+    return f'<p class="small">Other brands: {" · ".join(links)} · <a href="/{hub_path}">{E(hub_label)}</a></p>'
+
+def everyday_brand_product_names(ls):
+    canon = {c["id"]: c["label"] for c in stores["canonical"]}
+    names, seen = [], set()
+    for l in ls:
+        cid = l.get("canonical") or ""
+        if cid and cid not in seen:
+            seen.add(cid)
+            names.append(canon.get(cid, cid))
+    return names
+
+def everyday_brand_lede(brand, ls):
+    name = EVERYDAY_BRAND_NAMES[brand]
+    shops = nshops(len({l["store_id"] for l in ls}))
+    products = everyday_brand_product_names(ls)
+    shown = names_and(products[:8]) if products else name
+    extra = ""
+    if len(products) > 8:
+        more = len(products) - 8
+        extra = f", plus {more} more tracked product" + ("" if more == 1 else "s")
+    if brand == "leuchtturm1917":
+        return (f"Ruled, squared and blank Leuchtturm1917 listings from the everyday notebooks tracker, shop by shop. "
+                f'Dot grid editions stay on the <a href="/{DOTGRID_SLUG}/">dot grid journal restock tracker</a>.')
+    return (f"{name} listings from the everyday notebooks tracker, shop by shop, at {shops}. "
+            f"Tracked products include {shown}{extra}.")
+
+def everyday_brand_desc(brand, ls):
+    name = EVERYDAY_BRAND_NAMES[brand]
+    shops = nshops(len({l["store_id"] for l in ls}))
+    inn = sum(1 for l in ls if l["status"] == "in_stock")
+    return (f"Are {name} everyday notebooks in stock? Live status for {inn} of {len(ls)} listings "
+            f"at {shops}, checked about every 30 minutes.")
+
+def build_everyday_brand(brand):
+    """Full everyday listings for one brand, linked from the hub accordion so the hub HTML stays smaller."""
     g = next(x for x in GROUPS if x["slug"] == EVERYDAY_SLUG)
-    fname = EVERYDAY_SLUG + "/leuchtturm1917/"
-    ls = [l for l in group_listings(g) if dotgrid_brand_of(l.get("canonical") or "") == "leuchtturm1917"]
-    link_ls = [l for l in link_listings(g["match"]) if dotgrid_brand_of(l.get("canonical") or "") == "leuchtturm1917"]
+    slug = EVERYDAY_BRAND_PAGE[brand]
+    name = EVERYDAY_BRAND_NAMES[brand]
+    fname = EVERYDAY_SLUG + "/" + slug + "/"
+    ls = [l for l in group_listings(g) if dotgrid_brand_of(l.get("canonical") or "") == brand]
+    link_ls = [l for l in link_listings(g["match"]) if dotgrid_brand_of(l.get("canonical") or "") == brand]
     sections = {}
     for l in ls:
         sections.setdefault(listing_group_id(l), []).append(l)
@@ -3902,11 +3987,11 @@ def build_everyday_leuchtturm():
     blocks = []
     for cid in sorted(sections, key=lambda c: brand_group_key(c, EVERYDAY_BRAND_ORDER)):
         sl = sections[cid]
-        name = canon.get(cid, cid or "Listings")
+        label = canon.get(cid, cid or "Listings")
         meta = f"{E(count_line(sl, g.get('unit', 'listings')).capitalize())} · {checked_line(sl)}"
         cid_id = E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')
         blocks.append(f"""<section class="compare group-sec" id="{cid_id}">
-  <header class="compare-head"><h3>{E(name)}</h3><p class="compare-tally">{meta}</p></header>
+  <header class="compare-head"><h3>{E(label)}</h3><p class="compare-tally">{meta}</p></header>
   {sold_everywhere_html(sl)}
   <div class="table-wrap"><table class="stock">
     <thead><tr><th>Shop</th><th>Status</th></tr></thead>
@@ -3914,14 +3999,18 @@ def build_everyday_leuchtturm():
   </table></div>
   {link_note(link_sections.get(cid, []))}
 </section>""")
+    lede = everyday_brand_lede(brand, ls)
+    lede_html = lede if "<a " in lede else E(lede)
     body = f"""
 <div class="product-page">
-{crumbs((EVERYDAY_SLUG + "/", "Everyday notebooks"), (fname, "Leuchtturm1917"))}
+{crumbs((EVERYDAY_SLUG + "/", "Everyday notebooks"), (fname, name))}
 <section class="hero hero-compact">
   {eyebrow("Everyday notebooks", nshops(len({l['store_id'] for l in ls})), f"checked {CHECK_FREQ}")}
-  <h1>Leuchtturm1917 everyday notebooks</h1>
-  <p class="lede">Ruled, squared and blank Leuchtturm1917 listings from the everyday notebooks tracker, shop by shop. Dot grid editions stay on the <a href="/{DOTGRID_SLUG}/">dot grid journal restock tracker</a>.</p>
-  <p class="small"><a href="/{EVERYDAY_SLUG}/">Back to everyday notebooks</a> · <a href="/#alerts">Restock emails</a></p>
+  <h1>{E(name)} everyday notebooks</h1>
+  <p class="lede">{lede_html}</p>
+  {signup_for(section="everyday", compact=True)}
+  <p class="small"><a href="/{EVERYDAY_SLUG}/">Back to everyday notebooks</a></p>
+  {brand_sibling_html(EVERYDAY_BRAND_PAGES, slug, EVERYDAY_SLUG + "/", "Everyday notebooks")}
 </section>
 <div class="layout solo"><div class="main-col">
   <div id="tracker" class="card-filtered">
@@ -3931,14 +4020,23 @@ def build_everyday_leuchtturm():
   </div>
 </div></div>
 </div>"""
-    items = {"@context": "https://schema.org", "@type": "ItemList", "name": "Leuchtturm1917 everyday notebooks: listings we track",
+    items = {"@context": "https://schema.org", "@type": "ItemList", "name": f"{name} everyday notebooks: listings we track",
              "numberOfItems": len(ls), "itemListElement": [
                  {"@type": "ListItem", "position": i + 1, "name": f"{l.get('title') or l['label']} at {l['store']}", "url": l["url"]}
                  for i, l in enumerate(sorted(ls, key=lambda l: (l.get("canonical") or "~", l["store"])))]}
-    return fname, page(fname, "Leuchtturm1917 everyday notebooks restock tracker",
-                       "Are Leuchtturm1917 ruled, squared and blank notebooks in stock? Live status shop by shop.",
-                       body, ld=(tracker_page_ld("Leuchtturm1917 everyday notebooks", fname, group_lastmod(g)),
-                                 crumbs_ld((EVERYDAY_SLUG + "/", "Everyday notebooks"), (fname, "Leuchtturm1917")), items))
+    title = f"{name} everyday notebooks restock tracker"
+    desc = ("Are Leuchtturm1917 ruled, squared and blank notebooks in stock? Live status shop by shop."
+            if brand == "leuchtturm1917" else everyday_brand_desc(brand, ls))
+    return fname, page(fname, title, desc, body,
+                       ld=(tracker_page_ld(f"{name} everyday notebooks", fname, brand_listings_lastmod(ls)),
+                           crumbs_ld((EVERYDAY_SLUG + "/", "Everyday notebooks"), (fname, name)), items))
+
+def build_everyday_leuchtturm():
+    """Full Leuchtturm1917 everyday listings, linked from the hub accordion so the hub HTML stays smaller."""
+    return build_everyday_brand("leuchtturm1917")
+
+def build_everyday_brand_pages():
+    return [build_everyday_brand(bid) for bid, _slug, _name in EVERYDAY_BRAND_PAGES]
 
 # FIX-09: one indexable page per high-demand design, nested under its book-type restock page
 # (e.g. /hobonichi-weeks-2027/midnight-blue/). Same template pieces and SEO pattern as the restock pages.
@@ -4801,10 +4899,19 @@ def build_sitemap():
     urls = [(url_for("index.html"), home_mod), (url_for(HOBO_TRACKER), latest(*[p.get("status_since") for p in hobo_products()], *[c["at"] for c in changes], CONTENT_LASTMOD))]
     urls += [(url_for(g["slug"] + "/"), group_lastmod(g)) for g in GROUPS]
     if "everyday" in LIVE:
-        urls.append((url_for(EVERYDAY_SLUG + "/leuchtturm1917/"), group_lastmod(next(g for g in GROUPS if g["slug"] == EVERYDAY_SLUG))))
+        g_everyday = next(g for g in GROUPS if g["slug"] == EVERYDAY_SLUG)
+        everyday_ls = group_listings(g_everyday)
+        for bid, slug, _name in EVERYDAY_BRAND_PAGES:
+            rows = [l for l in everyday_ls if dotgrid_brand_of(l.get("canonical") or "") == bid]
+            if rows:
+                urls.append((url_for(EVERYDAY_SLUG + "/" + slug + "/"), brand_listings_lastmod(rows)))
     urls += [(url_for(design_fname(d)), design_lastmod(d)) for d in DESIGNS if not design_is_link_only(d)]
     if INK_LIVE:
         urls.append((url_for(INK_SLUG + "/"), ink_lastmod()))
+        for bid, slug, _name in INK_BRAND_PAGES:
+            rows = [r for r in INK_ROWS if r["brand"] == bid]
+            if rows:
+                urls.append((url_for(INK_SLUG + "/" + slug + "/"), brand_listings_lastmod(rows)))
     if LAMY_LIVE:
         urls.append((url_for(LAMY_SLUG + "/"), lamy_lastmod()))
     urls += [(url_for(f), d) for f, d in STATIC_LASTMOD.items()]
@@ -7982,10 +8089,16 @@ def build_llms_txt(updated=None):
           *llms_hobonichi_lines(),
           f"- [Dot grid journals]({url_for(DOTGRID_SLUG + '/')}): flagship dot grid notebooks, size by size and color by color.",
           *([f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE notebooks with ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners."] if "everyday" in LIVE else []),
+          *([f"- [{name} everyday notebooks]({url_for(EVERYDAY_SLUG + '/' + slug + '/')}): live stock for {name} listings on the everyday notebooks tracker."
+             for bid, slug, name in EVERYDAY_BRAND_PAGES
+             if any(dotgrid_brand_of(l.get("canonical") or "") == bid for l in group_listings(next(g for g in GROUPS if g["slug"] == EVERYDAY_SLUG)))]
+            if "everyday" in LIVE else []),
           *([f"- [Field Notes]({url_for(FIELDNOTES_SLUG + '/')}): Field Notes Quarterly and limited editions, special series and core memo books, pack by pack."] if "fieldnotes" in LIVE else []),
           *([f"- [Limited-edition inks]({url_for(INK_SLUG + '/')}): limited, seasonal and shop-exclusive fountain pen inks from {ink_brand_names()}, at each brand's own dealers"
              + (f", including {next(s['name'] for s in stores['stores'] if s['id']=='hunterpaper')}" if any(s['id']=='hunterpaper' for s in stores['stores']) else "")
-             + "."] if INK_LIVE else [])
+             + "."] if INK_LIVE else []),
+          *([f"- [{name} limited-edition inks]({url_for(INK_SLUG + '/' + slug + '/')}): live stock for tracked {name} limited-edition fountain pen inks."
+             for bid, slug, name in INK_BRAND_PAGES if any(r["brand"] == bid for r in INK_ROWS)] if INK_LIVE else [])
          ]
     L += ["", "## Guides", ""]
     for h, t in GUIDES:
@@ -8456,27 +8569,40 @@ def ink_search_words(ink, rows):
     return " ".join(w for w in _search_fold(words).split() if not _SEARCH_BANNED.search(w))
 
 
-def ink_card(ink):
-    """One ink as a compare block inside its brand accordion. id=\"ink-…\" stays the anchor for search and \"not yet on sale\"."""
+def ink_card(ink, hub_brand_slug=None):
+    """One ink as a compare block inside its brand accordion. id=\"ink-…\" stays the anchor for search and \"not yet on sale\".
+    hub_brand_slug keeps the card on the hub and points the shop table at that brand's page."""
     rows = [r for r in INK_ROWS if r["ink_id"] == ink["id"]]
     if not rows:
         return ""
     meta = f"{E(count_line(rows).capitalize())} · {ink_checked_line()}"
     about = " · ".join(E(x) for x in (ink.get("kind"), ink.get("note")) if x)
     kind = f'<p class="muted small">{about}</p>' if about else ""
-    if ink.get("display") == "colors":
+    sids = " ".join(dict.fromkeys(r["store_id"] for r in rows))
+    statuses = " ".join(sorted({r["status"] for r in rows}))
+    countries = " ".join(sorted({REGION.get(r["store_id"], "") for r in rows if REGION.get(r["store_id"])}))
+    instock = sum(1 for r in rows if r["status"] == "in_stock")
+    extra = (f' data-status="{E(statuses)}" data-country="{E(countries)}" data-in-stock="{instock}" data-listings="{len(rows)}"'
+             if hub_brand_slug else "")
+    if hub_brand_slug:
+        shop_list = E(names_and(names_by_shop(rows)))
+        table = (f'<p class="muted small">{E(count_line(rows).capitalize())} at {shop_list}. '
+                 f'<a href="/{INK_SLUG}/{hub_brand_slug}/#ink-{E(ink["id"])}">See every shop listing</a>.</p>')
+        sold = ""
+    elif ink.get("display") == "colors":
         table = ink_color_table(ink, rows)
+        sold = sold_everywhere_html(rows)
     else:
         table = f'''<div class="table-wrap"><table class="stock">
     <thead><tr><th>Shop</th><th>Status</th></tr></thead>
     <tbody>{status_rows(rows)}</tbody>
   </table></div>
   <p class="muted small">Open a shop's name to go straight to its listing.</p>'''
-    sids = " ".join(dict.fromkeys(r["store_id"] for r in rows))
-    return f"""<section class="compare group-sec ink-card" id="ink-{E(ink['id'])}" data-stores="{E(sids)}" data-q="{E(ink_search_words(ink, rows))}">
+        sold = sold_everywhere_html(rows)
+    return f"""<section class="compare group-sec ink-card" id="ink-{E(ink['id'])}" data-stores="{E(sids)}" data-q="{E(ink_search_words(ink, rows))}"{extra}>
   <header class="compare-head"><h3>{E(ink['name'])}</h3><p class="compare-tally">{meta}</p></header>
   {kind}
-  {sold_everywhere_html(rows)}
+  {sold}
   {table}
 </section>"""
 
@@ -8513,7 +8639,13 @@ def build_inks():
         note = (f'<p class="muted small">Checked at {E(bshops)}, from '
                 f'<a href="{E(info["dealer_list"])}" rel="noopener" target="_blank">{E(dealer)}</a></p>')
         rows = [r for r in ls if any(r["ink_id"] == i["id"] for i in inks)]
-        buckets.append((b, rows, [note] + [ink_card(i) for i in inks]))
+        slug = INK_BRAND_PAGE.get(b)
+        cards = [ink_card(i, hub_brand_slug=slug) for i in inks]
+        if slug:
+            link = (f'<p class="small brand-page-link"><a href="/{INK_SLUG}/{slug}/">{E(info["name"])} restock tracker</a>'
+                    f' · {E(brand_tally(rows))}</p>')
+            cards = [link] + cards
+        buckets.append((b, rows, [note] + cards))
     parts = [brand_accordions_html(buckets, name_of=lambda b: names.get(b, b))]
     watching = [b for b, info in INK_CFG["brands"].items() if not any(i["brand"] == b and any(r["ink_id"] == i["id"] for r in ls) for i in INK_CFG["inks"])]
     watch_html = ""
@@ -8578,6 +8710,73 @@ def build_inks():
     return fname, page(fname, "Limited-edition fountain pen ink tracker", desc, body,
                        ld=(tracker_page_ld("Limited-edition fountain pen ink tracker", fname, ink_lastmod()),
                            crumbs_ld((fname, INK_NAV)), items, faq_ld))
+
+def ink_brand_lede(brand, rows, inks):
+    name = INK_CFG["brands"][brand]["name"]
+    shops = nshops(len({r["store_id"] for r in rows}))
+    ink_names = [i["name"] for i in inks]
+    shown = names_and(ink_names[:6]) if ink_names else name
+    extra = ""
+    if len(ink_names) > 6:
+        more = len(ink_names) - 6
+        extra = f", plus {more} more tracked ink" + ("" if more == 1 else "s")
+    dealer = INK_DEALER_LABEL.get(brand, name + "'s dealer list")
+    return (f"Limited-edition {name} fountain pen inks from the limited inks tracker, shop by shop, at {shops} "
+            f"on {dealer}. Tracked inks include {shown}{extra}.")
+
+def ink_brand_desc(brand, rows):
+    name = INK_CFG["brands"][brand]["name"]
+    shops = nshops(len({r["store_id"] for r in rows}))
+    inn = sum(1 for r in rows if r["status"] == "in_stock")
+    return (f"Are {name} limited-edition fountain pen inks in stock? Live status for {inn} of {len(rows)} "
+            f"listings at {shops} on the brand's dealer list.")
+
+def build_ink_brand(brand):
+    """Full limited-ink listings for one brand, linked from the hub accordion so the hub HTML stays smaller."""
+    slug = INK_BRAND_PAGE[brand]
+    name = INK_CFG["brands"][brand]["name"]
+    fname = INK_SLUG + "/" + slug + "/"
+    inks = [i for i in INK_CFG["inks"] if i["brand"] == brand and i["id"] not in INK_RETIRED
+            and any(r["ink_id"] == i["id"] for r in INK_ROWS)]
+    rows = [r for r in INK_ROWS if r["brand"] == brand]
+    info = INK_CFG["brands"][brand]
+    bshops = names_and([s["name"] for s in shops_led([s for s in stores["stores"] if s["id"] in info["shops"]])])
+    dealer = INK_DEALER_LABEL.get(brand, name + "'s dealer list")
+    note = (f'<p class="muted small">Checked at {E(bshops)}, from '
+            f'<a href="{E(info["dealer_list"])}" rel="noopener" target="_blank">{E(dealer)}</a></p>')
+    cards = [ink_card(i) for i in inks]
+    body = f"""
+<div class="product-page">
+{crumbs((INK_SLUG + "/", INK_NAV), (fname, name))}
+<section class="hero hero-compact">
+  {eyebrow("Limited-edition fountain pen ink", nshops(len({r['store_id'] for r in rows})), f"checked {CHECK_FREQ}")}
+  <h1>{E(name)} limited-edition fountain pen inks</h1>
+  <p class="lede">{E(ink_brand_lede(brand, rows, inks))}</p>
+  {signup_for(section="inks", compact=True)}
+  <p class="small"><a href="/{INK_SLUG}/">Back to limited-edition fountain pen inks</a></p>
+  {brand_sibling_html(INK_BRAND_PAGES, slug, INK_SLUG + "/", "Limited inks")}
+</section>
+<div class="layout solo"><div class="main-col">
+  <div id="tracker" class="card-filtered">
+  <p id="ink-store-note" class="muted small" hidden></p>
+  {list_filter(rows, "Ink or shop") or group_toggle_html()}
+  {note}
+  {''.join(cards)}
+  <p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p>
+  </div>
+</div></div>
+</div>"""
+    items = {"@context": "https://schema.org", "@type": "ItemList", "name": f"{name} limited-edition fountain pen inks: listings we track",
+             "numberOfItems": len(rows), "itemListElement": [
+                 {"@type": "ListItem", "position": i + 1, "name": f"{l.get('title') or l['label']} at {l['store']}", "url": l["url"]}
+                 for i, l in enumerate(sorted(rows, key=lambda l: (l["ink_id"], l.get("color") or "", l["store"])))]}
+    return fname, page(fname, f"{name} limited ink restock tracker", ink_brand_desc(brand, rows), body,
+                       ld=(tracker_page_ld(f"{name} limited-edition fountain pen inks", fname, brand_listings_lastmod(rows)),
+                           crumbs_ld((INK_SLUG + "/", INK_NAV), (fname, name)), items))
+
+def build_ink_brand_pages():
+    return [build_ink_brand(bid) for bid, _slug, _name in INK_BRAND_PAGES
+            if any(r["brand"] == bid for r in INK_ROWS)]
 
 # --- Lamy special and limited edition release calendar ------------------------------------------------
 def lamy_split(pens, today, latest_max=None, older_max=None):
@@ -9242,10 +9441,10 @@ def main():
         (SITE / fname).mkdir(parents=True, exist_ok=True)
         (SITE / fname / "index.html").write_text(doc)
     if "everyday" in LIVE:
-        fname, doc = build_everyday_leuchtturm()
-        check_none_claim(fname, doc)
-        (SITE / fname).mkdir(parents=True, exist_ok=True)
-        (SITE / fname / "index.html").write_text(doc)
+        for fname, doc in build_everyday_brand_pages():
+            check_none_claim(fname, doc)
+            (SITE / fname).mkdir(parents=True, exist_ok=True)
+            (SITE / fname / "index.html").write_text(doc)
     for d in DESIGNS:
         fname, doc = build_design(d)
         check_none_claim(fname, doc)
@@ -9256,6 +9455,10 @@ def main():
         check_none_claim(fname, doc)
         (SITE / fname).mkdir(parents=True, exist_ok=True)
         (SITE / fname / "index.html").write_text(doc)
+        for fname, doc in build_ink_brand_pages():
+            check_none_claim(fname, doc)
+            (SITE / fname).mkdir(parents=True, exist_ok=True)
+            (SITE / fname / "index.html").write_text(doc)
     if LAMY_LIVE:
         fname, doc = build_lamy()
         (SITE / fname).mkdir(parents=True, exist_ok=True)
