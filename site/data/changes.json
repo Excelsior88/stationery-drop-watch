@@ -12507,5 +12507,51 @@
   "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-yoshie-watanabe-petit-bloom",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T18:03:24+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Hobonichi · Hiroko Kubota graph notebook A6",
+  "url": "https://www.thepapermouse.com/products/hobonichi-graph-notebook-hiroko-kubota-another-night-of-falling-star-sparklers?variant=47581549789413",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T18:01:21+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Smooth: Lavender Milk",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-smooth-lavender-milk",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T17:58:51+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Hardcover Medium (A5) · dotted · Black",
+  "url": "https://laywines.com/products/leuchtturm1917-medium-hardcover-notebook-1?variant=49696219660587",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T18:01:27+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Smooth: Lavender Milk",
+  "url": "https://www.penboutique.com/products/hobonichi-light-hardcover-english-book-smooth-lavender-milk-tall-slim-weeks-jan-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T18:07:51+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-akiko-miyakoshi-once-in-spring",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
