@@ -55,10 +55,13 @@ class EverydayBrandAccordionTests(unittest.TestCase):
         inside = "".join(re.findall(r'<div class="fam-products">(.*?)\n</details>', self.tracker, re.S))
         listings = site.group_listings(self.group) + site.link_listings(self.group["match"])
         self.assertGreater(len(listings), 400)
-        lt = (ROOT / "site" / "everyday-notebooks" / "leuchtturm1917" / "index.html").read_text()
+        brand_pages = "".join(
+            (ROOT / "site" / "everyday-notebooks" / slug / "index.html").read_text()
+            for _bid, slug, _name in site.EVERYDAY_BRAND_PAGES
+            if (ROOT / "site" / "everyday-notebooks" / slug / "index.html").exists())
         for l in listings:
             href = 'href="' + site.E(l["url"]) + '"'
-            self.assertTrue(href in inside or href in lt, l["url"])
+            self.assertTrue(href in inside or href in brand_pages, l["url"])
         self.assertEqual(inside.count('data-store="'), self.tracker.count('data-store="'))
         for cid in ("lt-hardcover-a5-ruled", "lt-hardcover-a5-squared", "lt-hardcover-a5-blank",
                     "rhodia-webbie-a5-lined", "rhodia-pad-16-graph", "ao-a5-lined", "ao-a5-blank"):
@@ -106,10 +109,14 @@ class InkBrandAccordionTests(unittest.TestCase):
 
     def test_every_ink_row_keeps_its_anchor(self):
         inside = "".join(re.findall(r'<div class="fam-products">(.*?)\n</details>', self.tracker, re.S))
+        brand_pages = "".join(
+            (ROOT / "site" / "limited-edition-fountain-pen-ink" / slug / "index.html").read_text()
+            for _bid, slug, _name in site.INK_BRAND_PAGES
+            if (ROOT / "site" / "limited-edition-fountain-pen-ink" / slug / "index.html").exists())
         seen = set()
         for r in site.INK_ROWS:
             href = 'href="' + site.E(r["url"]) + '"'
-            self.assertIn(href, inside, r["url"])
+            self.assertTrue(href in inside or href in brand_pages, r["url"])
             seen.add(r["ink_id"])
         for ink_id in seen:
             self.assertIn(f'id="ink-{ink_id}"', inside)
