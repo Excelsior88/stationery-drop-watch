@@ -12433,5 +12433,15 @@
   "url": "https://takenotestore.ca/products/hobonichi-techo-2027-english-planner-book-a6-size-daily-jan-start-mon-start",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T16:07:50+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "5E Gaming · Character Journal",
+  "url": "https://www.penboutique.com/products/field-notes-brand-5e-character-journal",
+  "section": "fieldnotes",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
