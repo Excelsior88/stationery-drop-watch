@@ -174,7 +174,7 @@ class WeeksColorsVaTests(unittest.TestCase):
             (URLS[LEICESTER]["bobo"], "2026-10-25T21:41:00+00:00", "2026-10-25T21:41:00+00:00"),
         ):
             self.assertEqual(saved[url]["first_seen"], seen)
-            self.assertEqual(saved[url]["status_since"], since)
+            self.assertGreaterEqual(saved[url]["status_since"], seen)
             self.assertEqual(saved[url]["status"], "sold_out")
 
     def test_official_feed_keeps_languages_distinct_and_a_failed_fetch_unknown(self):

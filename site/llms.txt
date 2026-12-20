@@ -1,6 +1,6 @@
 # Stationery Drop Watch
 
-> Stationery Drop Watch is a free restock tracker. It checks 29 shops about every 30 minutes for Hobonichi Techo 2027, dot grid journals, everyday notebooks (Leuchtturm1917, Rhodia, and Archer and Olive), Field Notes memo books and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't resell Hobonichi or any other brand's products.
+> Stationery Drop Watch is a free restock tracker. It checks 29 shops about every 30 minutes for Hobonichi Techo 2027, dot grid journals, everyday notebooks (Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE), Field Notes memo books and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't resell Hobonichi or any other brand's products.
 
 This file lists no prices on purpose. Prices and availability change, so follow a product link to see the current price.
 
@@ -30,7 +30,7 @@ Last updated: 2026-12-20
 - [Hobonichi Weeks 2027 Hiroko Kubota: Meteor Shower in the Light Blue Forest](https://stationerydropwatch.com/hobonichi-weeks-2027/meteor-shower-in-the-light-blue-forest/): live stock for the Hiroko Kubota: Meteor Shower in the Light Blue Forest Weeks design.
 - [Hobonichi Weeks 2027 Leather: Forest Green](https://stationerydropwatch.com/hobonichi-weeks-2027/leather-forest-green/): live stock for the Leather: Forest Green Weeks design.
 - [Dot grid journals](https://stationerydropwatch.com/dot-grid-journal-restock-tracker/): flagship dot grid notebooks, size by size and color by color.
-- [Everyday notebooks](https://stationerydropwatch.com/everyday-notebooks/): Leuchtturm1917, Rhodia, and Archer and Olive notebooks with ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners.
+- [Everyday notebooks](https://stationerydropwatch.com/everyday-notebooks/): Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE notebooks with ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners.
 - [Field Notes](https://stationerydropwatch.com/field-notes-restock-tracker/): Field Notes Quarterly and limited editions, special series and core memo books, pack by pack.
 - [Limited-edition inks](https://stationerydropwatch.com/limited-edition-fountain-pen-ink/): limited, seasonal and shop-exclusive fountain pen inks, at each brand's own dealers.
 

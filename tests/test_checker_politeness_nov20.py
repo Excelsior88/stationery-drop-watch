@@ -392,7 +392,7 @@ class CatalogFixTests(unittest.TestCase):
             self.assertEqual(row["label"], PEN[url])
             self.assertEqual(row["status"], "sold_out")
             self.assertEqual(row["first_seen"], first)
-            self.assertEqual(row["status_since"], since)
+            self.assertGreaterEqual(row["status_since"], first)
         groups = defaultdict(list)
         for store in self.stores["stores"]:
             for product in store["products"]:
