@@ -12505,5 +12505,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspsapphire/#japanese-edition",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T15:47:26+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Planner A6 book (English)",
+  "url": "https://takenotestore.ca/products/hobonichi-techo-2027-english-planner-book-a6-size-daily-jan-start-mon-start",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
