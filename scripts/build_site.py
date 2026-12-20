@@ -965,13 +965,14 @@ def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE
     # Owner-approved cadence copy. Instant is the default. Distinct ids so a top box and a bottom repeat stay valid.
     cadence = (
         f'<fieldset class="strip-cadence"><legend>How often should we email you?</legend>'
+        f'<div class="strip-cadence-options">'
         f'<label class="strip-radio"><input type="radio" name="cadence" value="instant" id="{sid}-cadence-instant" checked>'
         f'<span class="strip-radio-copy"><span class="strip-radio-label">Instant alerts</span>'
         f'<span class="strip-radio-desc">Every restock right away — can mean multiple emails per day when items drop.</span></span></label>'
         f'<label class="strip-radio"><input type="radio" name="cadence" value="daily" id="{sid}-cadence-daily">'
         f'<span class="strip-radio-copy"><span class="strip-radio-label">Daily roundup</span>'
         f'<span class="strip-radio-desc">Once-a-day evening roundup (8:30 PM ET) — a single email covering only the trackers you picked, with what\'s still in stock and what\'s already sold out.</span></span></label>'
-        f'</fieldset>')
+        f'</div></fieldset>')
     # Two boxes can sit on one page: give the bottom repeat its own accessible names (audit Dec 14, 2026).
     where = "" if placement == "top" else " (repeat at the bottom of the page)"
     return f"""<section class="signup-strip{extra}" id="{sid}" aria-label="{E(label + where)}">
@@ -985,8 +986,10 @@ def signup(kind="alerts", label=None, note=None, placement="top", kicker=TAGLINE
     <button type="submit">Notify me</button>
     <p class="signup-status" role="status" aria-live="polite" hidden></p>
   </form>
+  <div class="strip-fine">
   <p class="strip-note">{E(note)} Emails are sent via <a href="https://kit.com" target="_blank" rel="noopener">Kit</a>.</p>
   <p class="strip-agree">By signing up, you agree to our <a href="terms/">Terms</a> (personal use only, no reselling or bots) and <a href="privacy/">Privacy notice</a>.</p>
+  </div>
 </section>{tip}"""
 
 def spring_signup():
