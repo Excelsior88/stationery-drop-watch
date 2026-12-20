@@ -55,9 +55,10 @@ class EverydayBrandAccordionTests(unittest.TestCase):
         inside = "".join(re.findall(r'<div class="fam-products">(.*?)\n</details>', self.tracker, re.S))
         listings = site.group_listings(self.group) + site.link_listings(self.group["match"])
         self.assertGreater(len(listings), 400)
+        lt = (ROOT / "site" / "everyday-notebooks" / "leuchtturm1917" / "index.html").read_text()
         for l in listings:
             href = 'href="' + site.E(l["url"]) + '"'
-            self.assertIn(href, inside)
+            self.assertTrue(href in inside or href in lt, l["url"])
         self.assertEqual(inside.count('data-store="'), self.tracker.count('data-store="'))
         for cid in ("lt-hardcover-a5-ruled", "lt-hardcover-a5-squared", "lt-hardcover-a5-blank",
                     "rhodia-webbie-a5-lined", "rhodia-pad-16-graph", "ao-a5-lined", "ao-a5-blank"):

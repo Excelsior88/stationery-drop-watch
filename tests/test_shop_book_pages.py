@@ -49,23 +49,23 @@ class BookPageTests(unittest.TestCase):
     def test_titles_descriptions_canonical_and_open_graph(self):
         expected = {
             "B0HWCRKFQS": (
-                "Raised-Bed Garden Planner Journal · Stationery Drop Watch",
+                "Raised-Bed Garden Planner Journal · Drop Watch",
                 "An undated 7 x 10 in garden planner for three seasons of raised beds: bed maps, seed-starting logs, weekly pages and free printable tip-in pages.",
             ),
             "B0HV12KYY5": (
-                "Dump First, Sort Later Journal · Stationery Drop Watch",
+                "Dump First, Sort Later Journal · Drop Watch",
                 "An undated, neurodivergent-friendly A5 brain dump and task journal: 64 dump-and-triage spreads, task slicers and free printable add-on pages.",
             ),
             "B0HW2G7T4F": (
-                "5-Minute Shutdown Evening Journal · Stationery Drop Watch",
+                "5-Minute Shutdown Evening Journal · Drop Watch",
                 "An undated A5 evening journal: 120 one-page nights with three short prompts to close the day in five minutes, plus free printable refill pages.",
             ),
             "B0HQ5X3C7D": (
-                "Undated Reading Journal for 100 Books · Stationery Drop Watch",
+                "Undated Reading Journal for 100 Books · Drop Watch",
                 "An undated 7 x 10 in reading journal: 100 one-page book reviews, a monthly reading log, a genre tracker, TBR lists and a 100-book shelf to color in.",
             ),
             "B0HSTYDQ8K": (
-                "Undated Habit & Mood Tracker Journal · Stationery Drop Watch",
+                "Undated Habit & Mood Tracker Journal · Drop Watch",
                 "An undated 12-month habit and mood tracker journal in A5 or 6 x 9: a 10-habit tracker, 31-day mood log, monthly review and 52 weekly check-ins.",
             ),
         }

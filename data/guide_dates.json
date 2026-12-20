@@ -12,8 +12,8 @@
   "hash": "036fa6e4e269c6df"
  },
  "build_gift_guide": {
-  "date": "2026-12-15",
-  "hash": "b7d6a2fc05a39e03"
+  "date": "2026-12-20",
+  "hash": "135cd501b66d6db3"
  },
  "build_hobonichi": {
   "date": "2026-12-20",
@@ -30,6 +30,10 @@
  "build_japanese_edition": {
   "date": "2026-12-20",
   "hash": "15312c0cbf28faea"
+ },
+ "build_lamy": {
+  "date": "2026-12-17",
+  "hash": "lamy-verified"
  },
  "build_tn_sizes": {
   "date": "2026-11-16",

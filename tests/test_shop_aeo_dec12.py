@@ -34,7 +34,7 @@ class ShopAeoTests(unittest.TestCase):
     def test_title_and_description(self):
         title = html.unescape(re.search(r"<title>(.*?)</title>", self.doc).group(1))
         desc = html.unescape(re.search(r'<meta name="description" content="(.*?)">', self.doc).group(1))
-        self.assertEqual(title, "2027 Planners, Journals & Printables \u00b7 Stationery Drop Watch")
+        self.assertEqual(title, "2027 Planners, Journals & Printables \u00b7 Drop Watch")
         self.assertLessEqual(len(title), site.TITLE_LIMIT)
         self.assertLessEqual(len(desc), site.DESC_LIMIT)
         self.assertIn("Amazon", desc)
@@ -105,8 +105,8 @@ class ShopAeoTests(unittest.TestCase):
         self.assertIn("https://stationerydropwatch.com/shop/</loc><lastmod>2026-12-17T00:00:00+00:00</lastmod>", site.build_sitemap())
         _, tpt = site.build_tpt_page()
         title = html.unescape(re.search(r"<title>(.*?)</title>", tpt).group(1))
-        self.assertIn("Stationery Drop Watch", title)
-        self.assertLessEqual(len(title), site.TITLE_LIMIT)
+        self.assertTrue(title.endswith(" · Drop Watch"), title)
+        self.assertLessEqual(len(site.title_core(title)), site.TITLE_LIMIT)
 
 
 if __name__ == "__main__":

@@ -326,10 +326,23 @@
       let shown = 0;
       for (const c of cards) {
         let any = false;
-        for (const tr of c.querySelectorAll("tbody tr")) {
+        const rows = [...c.querySelectorAll("tbody tr")];
+        if (!rows.length) {
+          const text = (c.textContent || "").toLowerCase();
+          const stores = (c.getAttribute("data-stores") || "").split(/\s+/).filter(Boolean);
+          const statuses = (c.getAttribute("data-status") || "").split(/\s+/).filter(Boolean);
+          const countries = (c.getAttribute("data-country") || "").split(/\s+/).filter(Boolean);
+          const sizes = (c.getAttribute("data-size") || "").split(/\s+/).filter(Boolean);
+          const langs = (c.getAttribute("data-lang") || "").split(/\s+/).filter(Boolean);
+          any = (!q || text.includes(q)) && (!store || stores.includes(store)) && (!status || statuses.includes(status)) && (!size || sizes.includes(size)) && (!lang || langs.includes(lang)) && (!country || countries.includes(country));
+        }
+        for (const tr of rows) {
           const head = c.closest("details.group-fold")?.querySelector("summary")?.textContent || c.querySelector("h2,h3")?.textContent || "";
           const text = (head + " " + tr.textContent).toLowerCase();
-          const hit = (!q || text.includes(q)) && (!store || tr.getAttribute("data-store") === store) && (!status || tr.getAttribute("data-status") === status) && (!size || tr.getAttribute("data-size") === size) && (!lang || tr.getAttribute("data-lang") === lang) && (!country || tr.getAttribute("data-country") === country);
+          const stores = ((tr.getAttribute("data-store") || "") + " " + (tr.getAttribute("data-stores") || "")).trim().split(/\s+/).filter(Boolean);
+          const statuses = (tr.getAttribute("data-status") || "").split(/\s+/).filter(Boolean);
+          const countries = (tr.getAttribute("data-country") || "").split(/\s+/).filter(Boolean);
+          const hit = (!q || text.includes(q)) && (!store || stores.includes(store)) && (!status || statuses.includes(status)) && (!size || tr.getAttribute("data-size") === size) && (!lang || tr.getAttribute("data-lang") === lang) && (!country || countries.includes(country));
           tr.hidden = !hit; any = any || hit;
         }
         const keep = c.contains(form);
@@ -348,8 +361,10 @@
         brands.forEach((b, i) => {
           const rowsIn = [...b.querySelectorAll("tbody tr")];
           const vis = rowsIn.filter(tr => !tr.hidden && tr.getAttribute("data-status") !== "link_only");
-          const matches = rowsIn.filter(tr => !tr.hidden).length;
-          const inn = vis.filter(tr => tr.getAttribute("data-status") === "in_stock").length;
+          const compact = [...b.querySelectorAll(".group-sec")].filter(sec => !sec.querySelector("tbody tr"));
+          const compactVis = compact.filter(sec => !sec.hidden);
+          const matches = rowsIn.filter(tr => !tr.hidden).length + compactVis.reduce((n, sec) => n + Number(sec.getAttribute("data-listings") || 1), 0);
+          const inn = vis.filter(tr => tr.getAttribute("data-status") === "in_stock").length + compactVis.reduce((n, sec) => n + Number(sec.getAttribute("data-in-stock") || 0), 0);
           const total = b.querySelectorAll("tbody tr").length;
           const text = !active ? b.dataset.fullTally : (inn + " in stock \u00b7 " + matches + " matching");
           b.querySelectorAll("[data-brand-count]").forEach(el => { el.textContent = text; });

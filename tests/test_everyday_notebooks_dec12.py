@@ -79,11 +79,12 @@ class EverydayNotebooksTests(unittest.TestCase):
     def test_dotgrid_page_keeps_only_dotgrid(self):
         page = text("dot-grid-journal-restock-tracker/index.html")
         everyday = text("everyday-notebooks/index.html")
+        leuchtturm = text("everyday-notebooks/leuchtturm1917/index.html")
         for s, p in self.rows:
             url = html.escape(p["url"])
             if p.get("canonical") in EVERYDAY:
                 self.assertNotIn(url + '"', page)
-                self.assertIn(url + '"', everyday)
+                self.assertTrue(url + '"' in everyday or url + '"' in leuchtturm, p["url"])
             elif p.get("canonical") == "lt-hardcover-a5" and p["label"].split(" · ")[-1] in NEW_DOTTED:
                 self.assertIn(url + '"', page)
                 self.assertNotIn(url + '"', everyday)

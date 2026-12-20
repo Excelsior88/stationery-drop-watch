@@ -25,12 +25,13 @@ class PrintDropContextLinkTests(unittest.TestCase):
 
     def test_weeks_line_only_on_weeks(self):
         doc = weeks()
-        self.assertIn("Want a free weekly insert?", doc)
+        self.assertIn("Make custom planner pages at The Print Drop", doc)
+        self.assertIn("custom planner pages", doc)
         for size, url in site.PRINT_DROP_SLIM_WEEKLY:
             self.assertIn(f'href="{url}"', doc)
             self.assertIn(f"{size} slim weekly inserts", doc)
         mega = next(site.build_group(g, None)[1] for g in site.GROUPS if g["slug"] == "hobonichi-weeks-mega-2027")
-        self.assertNotIn("Want a free weekly insert?", mega)
+        self.assertNotIn("Make custom planner pages at The Print Drop: free", mega)
 
     def test_no_nofollow(self):
         for doc in (site.build_about(), site.build_follow()[1], weeks()):

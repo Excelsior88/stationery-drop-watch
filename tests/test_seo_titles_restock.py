@@ -36,7 +36,7 @@ class TrackerTitleTests(unittest.TestCase):
         self.assertIn("restock", t)
         self.assertIn("2027", t)
         cal = site.build_hobonichi()
-        self.assertEqual(title(cal), "Hobonichi 2027 release dates & restock calendar · Stationery Drop Watch")
+        self.assertEqual(title(cal), "Hobonichi 2027 release dates & restock calendar · Drop Watch")
 
     def test_every_group_tracker_title_says_restock_and_2027_where_it_is_a_2027_product(self):
         for g in site.GROUPS:
@@ -68,7 +68,7 @@ class TrackerTitleTests(unittest.TestCase):
         star = next(d for d in site.DESIGNS if d["parent"] == "hobonichi-weeks-2027" and d["slug"] == "starlight")
         self.assertTrue(title(site.build_design(star)[1]).startswith("Hobonichi Weeks 2027 Starlight restock tracker"))
         apo = next(d for d in site.DESIGNS if d["slug"] == "archer-and-olive-apothecary-shelf")
-        self.assertEqual(title(site.build_design(apo)[1]), "Archer and Olive Apothecary Shelf dot grid restock tracker · Stationery Drop Watch")
+        self.assertEqual(title(site.build_design(apo)[1]), "Archer and Olive Apothecary Shelf dot grid restock tracker · Drop Watch")
 
     def test_homepage_title_unchanged(self):
         self.assertEqual(title(site.build_index()), "Hobonichi, dot grid and ink restock tracker · Drop Watch")
