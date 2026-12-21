@@ -4947,7 +4947,7 @@ def build_sitemap():
     urls += [(url_for(f), d) for f, d in STATIC_LASTMOD.items()]
     urls += [(url_for(slug + "/"), TAKEDOWN_DATE) for slug in (TN_SLUG,)]  # the indexed takedown notices
     hobo_mod = latest(*[p.get("status_since") for p in hobo_products()], GUIDES_LASTMOD)
-    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(JP_SLUG + "/"), latest(JP_PUBLISHED, guide_modified(build_japanese_edition))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for(FN_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("fieldnotes")], FN_GUIDE_PUBLISHED, guide_modified(build_field_notes_guide))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED, FN_GUIDE_PUBLISHED)), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-12-08"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], CONTENT_LASTMOD))]
+    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(JP_SLUG + "/"), latest(JP_PUBLISHED, guide_modified(build_japanese_edition))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for(FN_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("fieldnotes")], FN_GUIDE_PUBLISHED, guide_modified(build_field_notes_guide))), (url_for(RESTOCK_GUIDE_SLUG + "/"), latest(RESTOCK_GUIDE_PUBLISHED, guide_modified(build_restock_frequency_guide), iso_date_detroit(stock["run_finished"]))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED, FN_GUIDE_PUBLISHED, RESTOCK_GUIDE_PUBLISHED)), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-12-08"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], CONTENT_LASTMOD))]
     urls += [(url_for(b["path"]), BOOK_PAGE_DATE) for b in BOOK_PAGES]
     def w3c(iso):
         """Every sitemap lastmod is a full W3C datetime, including dates that were stored as YYYY-MM-DD."""
@@ -5028,6 +5028,7 @@ def christmas_order_line(today=None):
         return ""
     return f'<p class="small">Christmas delivery: <a href="{XMAS_SLUG}/">last day to order, shop by shop</a>.</p>'
 FN_GUIDE_SLUG = "field-notes-quarterly-editions"
+RESTOCK_GUIDE_SLUG = "how-often-do-stationery-shops-restock"  # draft guide, Dec 21, 2026
 FN_GUIDE_PUBLISHED = "2026-12-13"  # planned live date; move it if the PR merges later
 XMAS_PUBLISHED = "2026-12-01"  # planned live date; move it if the PR merges later
 XMAS_CHECKED = "2026-12-21T07:24:00-05:00"  # Dec 21 7:24 AM ET morning refresh: every shop and carrier page was reopened around this instant; go-live recheck was Dec 1, 8:10 AM ET
@@ -5035,7 +5036,8 @@ GUIDES = HOBO_GUIDES + [(DG_GUIDE_SLUG + "/", "Best dot grid journals compared")
                         ("holiday-stationery-gift-guide-2026/", "Holiday gift guide 2026"),
                         (XMAS_SLUG + "/", "Christmas delivery order dates (2026)"),
                         (INKVENT_SLUG + "/", "Where to buy Diamine Inkvent 2026"),
-                        (FN_GUIDE_SLUG + "/", "Field Notes Quarterly Editions and where to buy")]  # footer, /guides/, 404, related block; Hobonichi pages use HOBO_GUIDES
+                        (FN_GUIDE_SLUG + "/", "Field Notes Quarterly Editions and where to buy"),
+                        (RESTOCK_GUIDE_SLUG + "/", "How often do stationery shops restock?")]  # footer, /guides/, 404, related block; Hobonichi pages use HOBO_GUIDES
 GUIDES_LASTMOD = "2026-10-29"
 GIFT_PUBLISHED = "2026-11-20"  # PR #52 merged Fri Nov 20, 2026, 9:13 AM ET
 DG_GUIDE_LASTMOD = "2026-11-20"  # STM Pro sizes, Leuchtturm formats, and TN wording (America/Detroit)
@@ -6668,6 +6670,8 @@ def build_field_notes_guide():
 # Shops that published a 2026 Christmas last-order date, in the table order on the guide.
 # Quotes and URLs were read from each shop's own page at XMAS_CHECKED. Do not infer a missing date.
 XMAS_POSTED_IDS = ("laywines", "goulet", "yoseka", "mlovewell", "lovenotebooks", "baum", "blesket", "kinousa", "minimaru", "papermouse", "milligram", "penboutique", "jennibick", "greenstar", "atlas", "jetpens")
+GUIDE_BLURBS[RESTOCK_GUIDE_SLUG + "/"] = (
+    "How often restocks happened across the shops we check, counted from our own stock history, how long restocks stayed available, and what JetPens says about its restocks.")
 GUIDE_BLURBS[XMAS_SLUG + "/"] = (
     f"Last day to order for Christmas 2026: {len(XMAS_POSTED_IDS)} shops have posted a cutoff, "
     "the rest are marked not posted yet, plus USPS, UPS and FedEx ship-by dates.")
@@ -7051,6 +7055,268 @@ def lamy_see_also():
     if not LAMY_LIVE:
         return ""
     return f'<p class="small section-switch lamy-see-also">See also: <a href="{LAMY_SLUG}/">Lamy release calendar</a>, {E(LAMY_SEE_ALSO_TAIL)}</p>'
+
+
+# --- How often do stationery shops restock? (guide draft, Dec 21, 2026; owner approved the draft in the weekly ideas) ---
+# Every number on this guide is computed at build time from the same filtered logs the site publishes
+# (data/changes.json -> `changes`, data/inks/changes.json -> INK_CHANGES), so it moves with each stock check.
+# A restock is the site's own definition, is_restock_event(): a listing going from sold out or coming soon to
+# in stock or preorder. JetPens facts are quoted from JetPens' FAQ, read on RESTOCK_GUIDE_JETPENS_READ.
+RESTOCK_GUIDE_PUBLISHED = "2026-12-21"  # draft date; set it to the day the PR merges (planned after the Dec 26 Hobonichi guide)
+RESTOCK_GUIDE_JETPENS_READ = "2026-12-21"
+RESTOCK_GUIDE_JETPENS_FAQ = "https://www.jetpens.com/help/FAQ"
+RESTOCK_GUIDE_WINDOW_DAYS = 7
+
+
+def _rg_when(iso):
+    return dt.datetime.fromisoformat(iso)
+
+
+def _rg_day(iso):
+    d = _rg_when(iso).astimezone(DETROIT)
+    return f"{d.strftime('%b')} {d.day}, {d.year}"
+
+
+def _rg_pairs(log):
+    """(restock, hours until the next logged change took that listing out of stock) for restocks that sold out again."""
+    by_url = {}
+    for e in sorted(log, key=lambda e: e["at"]):
+        by_url.setdefault(e.get("url") or "", []).append(e)
+    out = []
+    for evs in by_url.values():
+        for i, e in enumerate(evs):
+            if not is_restock_event(e) or i + 1 >= len(evs):
+                continue
+            nxt = evs[i + 1]
+            if nxt["from"] in BUYABLE and nxt["to"] in NOT_BUYABLE:
+                out.append((e, (_rg_when(nxt["at"]) - _rg_when(e["at"])).total_seconds() / 3600))
+    return out
+
+
+def _rg_median_hours(hours):
+    hours = sorted(hours)
+    n = len(hours)
+    if not n:
+        return None
+    mid = hours[n // 2] if n % 2 else (hours[n // 2 - 1] + hours[n // 2]) / 2
+    return round(mid, 1)
+
+
+def restock_guide_stats():
+    """Counts behind the restock-frequency guide, from the published change logs and the latest check."""
+    end_iso = stock["run_finished"]
+    end = _rg_when(end_iso)
+    start = end - dt.timedelta(days=RESTOCK_GUIDE_WINDOW_DAYS)
+    in_window = lambda e: start < _rg_when(e["at"]) <= end
+    main_rs = [e for e in changes if is_restock_event(e)]
+    ink_rs = [e for e in INK_CHANGES if is_restock_event(e)]
+    prod = {q["url"]: q for q in stock["products"]}
+    sec_names = {"hobonichi": "Hobonichi Techo 2027", "dotgrid": "Dot grid journals", "everyday": "Everyday notebooks",
+                 "fieldnotes": "Field Notes", "inks": "Limited-edition fountain pen inks"}
+    sec_links = {"hobonichi": HOBO_TRACKER, "dotgrid": DOTGRID_SLUG + "/", "everyday": EVERYDAY_SLUG + "/",
+                 "fieldnotes": FIELDNOTES_SLUG + "/", "inks": INK_SLUG + "/"}
+
+    def sec_of_event(e):
+        q = prod.get(e["url"])
+        return section_of(q) if q else (e.get("section") or "hobonichi")
+
+    sections = []
+    for key in ("hobonichi", "dotgrid", "everyday", "fieldnotes"):
+        rows = [e for e in main_rs if sec_of_event(e) == key]
+        sections.append(dict(key=key, name=sec_names[key], link=sec_links[key], all=len(rows),
+                             week=sum(in_window(e) for e in rows),
+                             listings=sum(1 for q in stock["products"] if section_of(q) == key)))
+    if INK_LIVE:
+        sections.append(dict(key="inks", name=sec_names["inks"], link=sec_links["inks"], all=len(ink_rs),
+                             week=sum(in_window(e) for e in ink_rs), listings=len(INK_ROWS)))
+
+    week = [e for e in main_rs + ink_rs if in_window(e)]
+    every = main_rs + ink_rs
+    names = {}
+    for q in stock["products"] + INK_ROWS:
+        names.setdefault(q["store_id"], q["store"])
+    listings = {}
+    for q in stock["products"] + INK_ROWS:
+        listings[q["store_id"]] = listings.get(q["store_id"], 0) + 1
+    shops = []
+    for sid in listings:
+        shops.append(dict(id=sid, name=names[sid], listings=listings[sid],
+                          week=sum(1 for e in week if e["store_id"] == sid),
+                          all=sum(1 for e in every if e["store_id"] == sid)))
+    shops.sort(key=lambda x: (-x["week"], -x["all"], x["name"].lower()))
+
+    pairs_all = _rg_pairs(changes) + _rg_pairs(INK_CHANGES)
+    pairs_week = [x for x in pairs_all if in_window(x[0])]
+
+    def speed(pairs):
+        hs = [h for _, h in pairs]
+        return dict(n=len(hs), h1=sum(h <= 1 for h in hs), h6=sum(h <= 6 for h in hs), h24=sum(h <= 24 for h in hs),
+                    median=_rg_median_hours(hs))
+
+    per_listing = {}
+    for e in every:
+        per_listing[e["url"]] = per_listing.get(e["url"], 0) + 1
+    top_url, top_n = max(per_listing.items(), key=lambda kv: kv[1]) if per_listing else (None, 0)
+    top = [e for e in every if e["url"] == top_url]
+    first = min((e["at"] for e in changes), default=end_iso)
+    ink_first = min((e["at"] for e in INK_CHANGES), default=None)
+    return dict(
+        end_iso=end_iso, start_iso=start.isoformat(), first_iso=first, ink_first_iso=ink_first,
+        week=len(week), week_main=sum(in_window(e) for e in main_rs), week_ink=sum(in_window(e) for e in ink_rs),
+        week_preorder=sum(1 for e in week if e["to"] == "preorder"),
+        week_listings=len({e["url"] for e in week}), week_shops=len({e["store_id"] for e in week}),
+        all=len(every), all_listings=len(per_listing), all_shops=len({e["store_id"] for e in every}),
+        repeat_listings=sum(1 for n in per_listing.values() if n > 1),
+        top_n=top_n, top_ties=sum(1 for n in per_listing.values() if n == top_n) if top_n else 0,
+        top_shop=top[0]["store"] if top else "", top_label=top[0]["label"] if top else "",
+        shops_checked=len(listings), sections=sections, shops=shops,
+        speed_all=speed(pairs_all), speed_week=speed(pairs_week),
+        sold_out_week=sum(1 for e in changes + INK_CHANGES
+                          if e["from"] in BUYABLE and e["to"] in NOT_BUYABLE and in_window(e)),
+    )
+
+
+def build_restock_frequency_guide():
+    fname = RESTOCK_GUIDE_SLUG + "/"
+    g = restock_guide_stats()
+    headline = "How often do stationery shops restock? What our stock checks show"
+    title = "How often do stationery shops restock?"
+    desc = ("How often stationery shops restock, counted from our own stock checks, how long restocks stayed "
+            "available, and what JetPens says about its restocks.")
+    n = lambda x: f"{x:,}"
+    hrs = lambda x: (f"{x:g} hour" + ("" if x == 1 else "s")) if x is not None else "not enough data"
+    win = f"{time_tag(g['start_iso'])} to {time_tag(g['end_iso'])}"
+    jp = f'<a href="{RESTOCK_GUIDE_JETPENS_FAQ}" rel="noopener" target="_blank">JetPens FAQ</a>'
+    read_on = _rg_day(RESTOCK_GUIDE_JETPENS_READ + "T12:00:00-05:00")
+
+    sec_rows = "".join(
+        f'<tr><td><a href="{x["link"]}">{E(x["name"])}</a></td><td>{n(x["listings"])}</td><td>{n(x["week"])}</td><td>{n(x["all"])}</td></tr>'
+        for x in g["sections"])
+    sec_table = ('<div class="table-wrap"><table class="stock restock-frequency-sections"><thead><tr><th>Tracker</th>'
+                 '<th>Listings we check</th><th>Restocks, last 7 days</th><th>Restocks, full history</th></tr></thead>'
+                 f'<tbody>{sec_rows}</tbody><tbody><tr><td><strong>All trackers</strong></td>'
+                 f'<td>{n(sum(x["listings"] for x in g["sections"]))}</td><td>{n(g["week"])}</td><td>{n(g["all"])}</td></tr></tbody></table></div>')
+
+    shop_rows = "".join(
+        f'<tr><td>{E(x["name"])}{region_tag(x["id"])}</td><td>{n(x["listings"])}</td><td>{n(x["week"])}</td><td>{n(x["all"])}</td></tr>'
+        for x in g["shops"])
+    shop_table = ('<div class="table-wrap"><table class="stock restock-frequency-shops"><thead><tr><th>Shop</th>'
+                  '<th>Listings we check</th><th>Restocks, last 7 days</th><th>Restocks, full history</th></tr></thead>'
+                  f'<tbody>{shop_rows}</tbody></table></div>')
+    quiet = [x["name"] for x in g["shops"] if x["all"] == 0]
+
+    sa, sw = g["speed_all"], g["speed_week"]
+    speed_rows = "".join(
+        f'<tr><td>{E(lbl)}</td><td>{n(d["n"])}</td><td>{n(d["h1"])}</td><td>{n(d["h6"])}</td><td>{n(d["h24"])}</td><td>{hrs(d["median"])}</td></tr>'
+        for lbl, d in (("Restocks in the last 7 days", sw), ("All restocks in our history", sa)))
+    speed_table = ('<div class="table-wrap"><table class="stock restock-frequency-speed"><thead><tr><th>Restocks</th>'
+                   '<th>Sold out again at the next logged change</th><th>Within 1 hour</th><th>Within 6 hours</th>'
+                   f'<th>Within 24 hours</th><th>Median time in stock</th></tr></thead><tbody>{speed_rows}</tbody></table></div>')
+
+    hobo = next(x for x in g["sections"] if x["key"] == "hobonichi")
+    pre = (f" Of the {n(g['week'])}, {n(g['week_preorder'])} came back as a preorder rather than in stock."
+           if g["week_preorder"] else "")
+    ties = (f", and {g['top_ties'] - 1} other listings at the same shop tied that number" if g["top_ties"] > 1 else "")
+
+    faq = [
+        ("How often do stationery shops restock?",
+         f"It varies by shop and by item. In the 7 days up to our check on {fmt_et(g['end_iso'])}, we logged {n(g['week'])} restocks "
+         f"across {n(g['week_listings'])} listings at {n(g['week_shops'])} shops. Some listings came back more than once, and some shops logged none. "
+         "There is no single schedule that fits every shop."),
+        ("How often does JetPens restock?",
+         "JetPens says on its FAQ that it restocks most items about every two to three weeks, but some products can take longer to arrive. "
+         "JetPens is link-only on Stationery Drop Watch: we link to its listings but do not run automated stock checks on JetPens, so our counts do not include it."),
+        ("How long does a restock stay in stock?",
+         f"Often not long. Of the {n(sa['n'])} restocks in our history that sold out again at the next logged change, {n(sa['h6'])} sold out within 6 hours "
+         f"and {n(sa['h24'])} within 24 hours. The median was {hrs(sa['median'])}. We check {CHECK_FREQ}, so these times are measured between checks."),
+        ("How do you count a restock?",
+         "A restock is a listing we check going from sold out, or not yet on sale, to in stock or preorder between two of our checks. "
+         "Each shop listing counts separately, so the same item restocking at two shops counts twice."),
+        ("Do you check JetPens stock?",
+         "No. JetPens blocks automated checks, so we list JetPens as a link only. We link to JetPens listings but do not run automated stock checks on JetPens, and JetPens restocks do not send alerts from our tracker."),
+    ]
+    faq_html = "".join(f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
+
+    body = f"""
+<article class="prose guide">
+{crumbs(("guides/", "Guides"), (fname, "How often do stationery shops restock?"))}
+{eyebrow("Guide", "Restocks", guide_updated(build_restock_frequency_guide))}
+<h1>{E(headline)}</h1>
+<p class="lede">There is no fixed restock day for stationery shops, but our own stock checks show how often restocks actually happened. In the 7 days up to our latest check, we logged <strong>{n(g['week'])} restocks</strong> across {n(g['week_listings'])} listings at {n(g['week_shops'])} of the {n(g['shops_checked'])} shops we check. Many of those restocks did not stay available for long.</p>
+<p class="muted small">How to read this page: every count comes from our own stock history, which starts {E(_rg_day(g['first_iso']))}. The "last 7 days" run from {win}, ending at our latest check. Counts are rebuilt from each check, so they move over time. We check shops {CHECK_FREQ}. We don't list prices.</p>
+{signup()}
+
+<h2>The short answer</h2>
+<ul>
+  <li><strong>Restocks happen often, but not on a schedule we can promise.</strong> We logged {n(g['week'])} restocks in the last 7 days and {n(g['all'])} since {E(_rg_day(g['first_iso']))}.</li>
+  <li><strong>Restocks are spread unevenly.</strong> {n(g['week_shops'])} shops logged a restock in the last 7 days. Hobonichi Techo 2027 listings made up {n(hobo['week'])} of the {n(g['week'])}.</li>
+  <li><strong>A restock can sell out again within hours.</strong> Of {n(sa['n'])} restocks that sold out again at the next logged change, {n(sa['h6'])} were gone within 6 hours.</li>
+  <li><strong>JetPens says it restocks most items about every two to three weeks.</strong> That is JetPens' own statement. We don't check JetPens stock, so we can't confirm it from our data.</li>
+</ul>
+
+<h2>What counts as a restock here?</h2>
+<p>We check the shops on our trackers {CHECK_FREQ} and log every time a listing's status changes. On this page, a restock is a listing going from sold out, or not yet on sale, to in stock or preorder. Each shop listing is counted separately: the same notebook coming back at two shops is two restocks. A listing that flickers out and back between checks can be missed, so these counts are a floor, not a full tally of every delivery a shop received.</p>
+<p>Our history covers Hobonichi Techo 2027, dot grid journals, everyday notebooks and Field Notes from {E(_rg_day(g['first_iso']))}{f", and limited-edition fountain pen inks from {E(_rg_day(g['ink_first_iso']))}" if g['ink_first_iso'] else ""}. Link-only shops are not included, because we don't check their stock.</p>
+
+<h2>How many restocks did we see in the last 7 days?</h2>
+<p>From {win}, we logged <strong>{n(g['week'])} restocks</strong> ({n(g['week_main'])} on the Hobonichi, dot grid, everyday notebooks and Field Notes trackers, and {n(g['week_ink'])} limited-edition inks). They covered {n(g['week_listings'])} listings at {n(g['week_shops'])} shops.{pre} In the same 7 days, we logged {n(g['sold_out_week'])} sell-outs.</p>
+{sec_table}
+<p class="muted small">Trackers differ in size and in how often their items sell out, so compare a tracker's restocks with the listings we check for it, not with other trackers alone.</p>
+
+<h2>Which shops restocked?</h2>
+<p>This table lists every shop we check, with the listings we check there and the restocks we logged. A shop with more listings has more chances to show a restock, and a shop with none logged may simply have kept its items in stock. It is not a ranking of which shop is best.</p>
+{shop_table}
+{f'<p class="muted small">No restock logged since {E(_rg_day(g["first_iso"]))}: {E(names_and(quiet))}.</p>' if quiet else ''}
+<p>Since {E(_rg_day(g['first_iso']))}, {n(g['all_listings'])} listings restocked at least once, and {n(g['repeat_listings'])} of them restocked more than once. The most restocks for one listing was {n(g['top_n'])}, for {E(g['top_label'])} at {E(g['top_shop'])}{ties}.</p>
+
+<h2>How long does a restock stay in stock?</h2>
+<p>For each restock, we looked for the next status change we logged for that same listing. When that next change was a sell-out, we measured the time between the two. Restocks that were still available at our latest check are not in these numbers.</p>
+{speed_table}
+<p>{E(SPEED_LINE)} Because we check {CHECK_FREQ}, a restock that sold out between two checks can look like it lasted longer or shorter than it really did. Treat these times as a guide, not an exact countdown.</p>
+
+<h2 id="jetpens">How often does JetPens restock?</h2>
+<p>JetPens answers this on its own FAQ. Under "Something I want is out of stock! When will it be back?" it says: "We restock most items about every two to three weeks, but some products can take longer to arrive." It suggests clicking "Get Restock Notification" on the product page, which needs a JetPens account, to get an email when more arrives. It adds: "If the button does not appear then unfortunately we won't be able to restock that item." [{jp}, read {E(read_on)}]</p>
+<p>For Hobonichi Techo items, the same FAQ says a green Get Restock Notification button means JetPens expects to restock the item, a gray Last Chance label means it doesn't expect more stock, and a gray Sold Out button means the item will not be restocked. [{jp}]</p>
+<p><strong>JetPens is link-only on Stationery Drop Watch.</strong> JetPens blocks automated checks, so we link to JetPens listings but do not run automated stock checks on JetPens. JetPens restocks are not in the counts on this page, and they don't trigger our restock alerts. To hear about a JetPens restock, use JetPens' own restock notification on the product page.</p>
+
+<h2>How can you catch a restock?</h2>
+<ul>
+  <li><strong>Check more than one shop.</strong> When an item is sold out at one shop, another shop on our trackers may still have it, or get it back first.</li>
+  <li><strong>Use the live trackers.</strong> The <a href="{HOBO_TRACKER}">Hobonichi tracker</a>, <a href="{DOTGRID_SLUG}/">dot grid journals</a>, <a href="{EVERYDAY_SLUG}/">everyday notebooks</a>, <a href="{FIELDNOTES_SLUG}/">Field Notes</a> and <a href="{INK_SLUG}/">limited-edition inks</a> pages show the latest status of every listing we check.</li>
+  <li><strong>Get an email.</strong> <a href="#alerts">Sign up at the top of this page</a> and pick the trackers you care about, either as instant alerts or as one daily roundup.</li>
+  <li><strong>For JetPens, use JetPens' own notification.</strong> See the JetPens section above.</li>
+</ul>
+<p class="muted small">How this page stays current: every count is rebuilt from our stock history and latest check each time the site builds, so the numbers update on their own. The JetPens quotes are from its FAQ as read on {E(read_on)}; our guide freshness check flags them for a re-read after 30 days.</p>
+
+<section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
+
+<h2>Related</h2>
+<ul>
+  <li><a href="hobonichi-2027/">Hobonichi 2027 release dates and restock calendar</a></li>
+  <li><a href="{SOLDOUT_SLUG}/">Sold out everywhere</a></li>
+  <li><a href="{WTB_SLUG}/">Where to buy the Techo 2027</a></li>
+</ul>
+
+<h2>Sources</h2>
+<p class="muted small">Stock history: our own log of status changes between checks, from each shop's public product data (see <a href="about/">how it works</a>). JetPens has not reviewed this page.</p>
+<ol class="sources">
+  <li><a href="{RESTOCK_GUIDE_JETPENS_FAQ}" rel="noopener" target="_blank">JetPens FAQ</a>, "Something I want is out of stock! When will it be back?" and the Hobonichi Techo restock questions. JetPens. Read {E(read_on)}.</li>
+  <li><a href="/about/">How Stationery Drop Watch checks stock</a>.</li>
+</ol>
+{related_block(fname)}
+</article>"""
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": headline,
+           "datePublished": RESTOCK_GUIDE_PUBLISHED,
+           "dateModified": guide_modified(build_restock_frequency_guide),  # same day as the visible "updated" line
+           "url": url_for(fname), "image": OG_IMAGE,
+           "author": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE},
+           "publisher": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "assets/brand/icon-512.png"}}}
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+    doc = page(fname, title, desc, body,
+               ld=(crumbs_ld(("guides/", "Guides"), (fname, "How often do stationery shops restock?")), art, faq_ld), og_type="article")
+    check_none_claim(fname, doc)
+    return fname, doc
 
 
 def build_guides_index():
@@ -9504,7 +9770,7 @@ def main():
         fname, doc = build_lamy()
         (SITE / fname).mkdir(parents=True, exist_ok=True)
         (SITE / fname / "index.html").write_text(doc)
-    for build in (build_where_to_buy, build_vs, build_january_april, build_japanese_edition, build_dotgrid_guide, build_gift_guide, build_inkvent, build_christmas_cutoffs, build_field_notes_guide, build_guides_index, build_shop, build_follow, build_contact, build_sold_out):
+    for build in (build_where_to_buy, build_vs, build_january_april, build_japanese_edition, build_dotgrid_guide, build_gift_guide, build_inkvent, build_christmas_cutoffs, build_field_notes_guide, build_restock_frequency_guide, build_guides_index, build_shop, build_follow, build_contact, build_sold_out):
         fname, doc = build()
         (SITE / fname).mkdir(parents=True, exist_ok=True)
         (SITE / fname / "index.html").write_text(doc)

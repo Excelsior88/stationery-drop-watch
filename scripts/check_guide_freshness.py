@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Flag date-sensitive guides whose cutoff or release copy has gone stale.
 
-Reads data/guide_dates.json, lamy.json and the Christmas 2026 calendar.
+Reads data/guide_dates.json, lamy.json and the Christmas 2026 calendar, and checks the
+restock-frequency guide: its counts are rebuilt from the stock logs on every build, so only its
+quoted JetPens FAQ facts can go stale, and they are flagged for a re-read after 30 days.
 Prints a report. Exit 0 even when something is stale so CI can run this as a
 non-breaking check; pass --strict to fail the process when a guide is stale.
 """
@@ -19,6 +21,8 @@ LAMY = ROOT / "lamy.json"
 CHRISTMAS_END = dt.date(2026, 12, 25)
 LAMY_MAX_AGE_DAYS = 21
 CHRISTMAS_MAX_AGE_DAYS = 3
+RESTOCK_GUIDE_PAGE = ROOT / "site" / "how-often-do-stationery-shops-restock" / "index.html"
+JETPENS_MAX_AGE_DAYS = 30
 
 
 def load_json(path, default):
@@ -31,6 +35,34 @@ def parse_day(value):
     if not value:
         return None
     return dt.date.fromisoformat(str(value)[:10])
+
+
+def restock_guide_jetpens_read_on():
+    """The JetPens FAQ read date written in the guide builder, or None if the guide isn't on this branch."""
+    import re
+    src = ROOT / "scripts" / "build_site.py"
+    if not src.exists():
+        return None
+    m = re.search(r'^RESTOCK_GUIDE_JETPENS_READ = "(\d{4}-\d{2}-\d{2})"', src.read_text(), re.M)
+    return parse_day(m.group(1)) if m else None
+
+
+def check_restock_guide(today):
+    findings = []
+    if not RESTOCK_GUIDE_PAGE.exists():
+        return findings
+    read_on = restock_guide_jetpens_read_on()
+    if not read_on:
+        findings.append("Restock-frequency guide: no JetPens FAQ read date (RESTOCK_GUIDE_JETPENS_READ) is recorded.")
+    elif (today - read_on).days > JETPENS_MAX_AGE_DAYS:
+        findings.append(
+            f"Restock-frequency guide: JetPens FAQ facts were last read {read_on.isoformat()}, "
+            f"more than {JETPENS_MAX_AGE_DAYS} days before {today.isoformat()}; re-read https://www.jetpens.com/help/FAQ."
+        )
+    page = RESTOCK_GUIDE_PAGE.read_text()
+    if "https://www.jetpens.com/help/FAQ" not in page or "link-only on Stationery Drop Watch" not in page:
+        findings.append("Restock-frequency guide: the JetPens FAQ source link or the link-only note is missing from the page.")
+    return findings
 
 
 def check(today=None):
@@ -71,6 +103,7 @@ def check(today=None):
                     f"{official.isoformat()}, after the last review on {lamy_day.isoformat()}."
                 )
                 break
+    findings += check_restock_guide(today)
     return findings
 
 
@@ -82,7 +115,7 @@ def main(argv=None):
     today = parse_day(args.today) if args.today else None
     findings = check(today)
     if not findings:
-        print("Guide freshness: Christmas delivery and Lamy calendar dates look current.")
+        print("Guide freshness: Christmas delivery, Lamy calendar and restock-frequency guide dates look current.")
         return 0
     print("Guide freshness: stale date-sensitive guides")
     for line in findings:
