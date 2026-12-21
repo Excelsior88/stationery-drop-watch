@@ -13160,5 +13160,33 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T18:21:05+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · Paper Series: Black Argyle",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-paper-series-black-argyle-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T18:19:40+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "No. 16 A5 pad · blank · Black",
+  "url": "https://www.gouletpens.com/products/rhodia-no-16-notepad-black-blank",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-21T18:28:31+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "HON A5 · V&A Series: Vine",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-hon-a5-english-v-a-series-vine",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
