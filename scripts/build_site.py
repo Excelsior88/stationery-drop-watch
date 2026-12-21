@@ -5030,7 +5030,7 @@ def christmas_order_line(today=None):
 FN_GUIDE_SLUG = "field-notes-quarterly-editions"
 FN_GUIDE_PUBLISHED = "2026-12-13"  # planned live date; move it if the PR merges later
 XMAS_PUBLISHED = "2026-12-01"  # planned live date; move it if the PR merges later
-XMAS_CHECKED = "2026-12-20T07:17:00-05:00"  # Dec 20 7:17 AM ET morning refresh: every shop and carrier page was reopened around this instant; go-live recheck was Dec 1, 8:10 AM ET
+XMAS_CHECKED = "2026-12-21T07:24:00-05:00"  # Dec 21 7:24 AM ET morning refresh: every shop and carrier page was reopened around this instant; go-live recheck was Dec 1, 8:10 AM ET
 GUIDES = HOBO_GUIDES + [(DG_GUIDE_SLUG + "/", "Best dot grid journals compared"),
                         ("holiday-stationery-gift-guide-2026/", "Holiday gift guide 2026"),
                         (XMAS_SLUG + "/", "Christmas delivery order dates (2026)"),
@@ -6667,7 +6667,7 @@ def build_field_notes_guide():
 
 # Shops that published a 2026 Christmas last-order date, in the table order on the guide.
 # Quotes and URLs were read from each shop's own page at XMAS_CHECKED. Do not infer a missing date.
-XMAS_POSTED_IDS = ("laywines", "goulet", "yoseka", "mlovewell", "lovenotebooks", "baum", "blesket", "kinousa", "minimaru", "papermouse", "milligram", "penboutique", "jennibick", "greenstar", "atlas")
+XMAS_POSTED_IDS = ("laywines", "goulet", "yoseka", "mlovewell", "lovenotebooks", "baum", "blesket", "kinousa", "minimaru", "papermouse", "milligram", "penboutique", "jennibick", "greenstar", "atlas", "jetpens")
 GUIDE_BLURBS[XMAS_SLUG + "/"] = (
     f"Last day to order for Christmas 2026: {len(XMAS_POSTED_IDS)} shops have posted a cutoff, "
     "the rest are marked not posted yet, plus USPS, UPS and FedEx ship-by dates.")
@@ -6713,6 +6713,8 @@ XMAS_AHEAD = (
     (dt.date(2026, 12, 21), "US", "Goulet's FedEx 2Day in the US"),
     (dt.date(2026, 12, 21), "US", "Pen Boutique's Expedited"),
     (dt.date(2026, 12, 21), "US", "Jenni Bick's 2 Day Air"),
+    (dt.date(2026, 12, 21), "US", "Atlas Stationers' Express Shipping"),
+    (dt.date(2026, 12, 21), "US", "JetPens with FedEx Standard Overnight"),
     (dt.date(2026, 12, 22), "CA", "Laywine's Express to Canada excluding territories"),
     (dt.date(2026, 12, 22), "US", "Goulet's FedEx Overnight in the US"),
     (dt.date(2026, 12, 22), "US", "Jenni Bick's Next Day Air"),
@@ -6880,6 +6882,14 @@ def build_christmas_cutoffs():
          '<span class="muted small">The shop\'s shipping page says "Need it by Christmas? Order by 12/21 and choose Express Shipping." '
          "It does not print the year; it first appeared on our Dec 18, 2026 check.</span>",
          src(15, "[15]")),
+        ("jetpens",
+         "Order by Monday, December 21 with FedEx Standard Overnight, for delivery by Christmas. "
+         "The page says to choose FedEx 2Day for orders placed December 5 to 20, and Free Shipping on eligible orders or any available FedEx method through December 4. "
+         "An international cutoff is not posted.<br>"
+         '<span class="muted small">The shop\'s Shipping Information page lists these under "Christmas Shipping Deadlines", '
+         "with the line \"For delivery by Christmas, choose a shipping method based on your order date.\" "
+         "It does not print the year; we first read it on our Dec 21, 2026 check.</span>",
+         src(22, "[22]")),
     ]
     table = (
         '<div class="table-wrap"><table class="stock">'
@@ -6899,7 +6909,7 @@ def build_christmas_cutoffs():
     )
     faq = [
         ("How current are these dates?",
-         "We opened each shop's page and each carrier's page on Sunday, Dec 20, 2026, around 7:17 AM ET. "
+         "We opened each shop's page and each carrier's page on Monday, Dec 21, 2026, around 7:24 AM ET. "
          "A shop can change a cutoff after we read it, so confirm on the shop's page before you order."),
         ("Why do so many shops say not posted yet?",
          "We only list a date when the shop itself published a 2026 Christmas or holiday order cutoff. "
@@ -6931,7 +6941,7 @@ def build_christmas_cutoffs():
 {crumbs(("guides/", "Guides"), (fname, "Christmas delivery order dates (2026)"))}
 <p class="eyebrow">Guide · Christmas delivery 2026 · checked {checked}, {n_posted} shops have posted a cutoff</p>
 <h1>{title}</h1>
-<p class="lede">Some stationery shops have posted a last day to order if you want a Christmas delivery in 2026. This page lists only those dates, taken from each shop's own page, plus recommended ship-by dates from USPS, UPS and FedEx. We last opened every source on Sunday, Dec 20, 2026, around 7:17 AM ET. Dates can change, so confirm on the shop's page before you order.</p>
+<p class="lede">Some stationery shops have posted a last day to order if you want a Christmas delivery in 2026. This page lists only those dates, taken from each shop's own page, plus recommended ship-by dates from USPS, UPS and FedEx. We last opened every source on Monday, Dec 21, 2026, around 7:24 AM ET. Dates can change, so confirm on the shop's page before you order.</p>
 {signup()}
 <section class="card" id="quick">
   <h2>When is the last day to order stationery for Christmas delivery?</h2>
@@ -7016,6 +7026,7 @@ def build_christmas_cutoffs():
   <li id="src-xmas-19"><a href="https://www.fedex.com/content/dam/fedex/us-united-states/services/2026_Peak_Last_Day_to_ship.pdf" rel="noopener" target="_blank">2026 Peak last day to ship</a> (PDF), FedEx. Arrival by December 24, 2026, read {checked}.</li>
   <li id="src-xmas-20"><a href="https://www.fedex.com/en-us/holiday/last-days-to-ship.html" rel="noopener" target="_blank">Last days to ship</a>, FedEx, read {checked}.</li>
   <li id="src-xmas-21"><a href="https://www.1101.com/store/techo/en/information/#Ob5V6v0Hrm" rel="noopener" target="_blank">Notice of shipping and inquiries during the New Year Holidays</a>, Hobonichi (official, December 16, 2026). Year-end and New Year store closure and shipping schedule. This is not a Christmas delivery cutoff.</li>
+  <li id="src-xmas-22"><a href="https://www.jetpens.com/help/Shipping_Information" rel="noopener" target="_blank">Shipping Information</a>, JetPens. "Christmas Shipping Deadlines": FedEx 2Day for December 5 to 20, and FedEx Standard Overnight on December 21, for delivery by Christmas, read {checked}. The list does not print the year.</li>
 </ol>
 {related_block(fname)}
 </article>"""
