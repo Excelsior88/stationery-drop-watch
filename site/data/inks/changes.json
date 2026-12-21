@@ -1076,5 +1076,16 @@
   "from": "sold_out",
   "to": "in_stock",
   "ink_id": "fwp-lotr-ferritales-10ml"
+ },
+ {
+  "at": "2026-12-21T16:06:49+00:00",
+  "store_id": "colorswatch",
+  "store": "ColorSwatch",
+  "label": "Carousel Pen and Ink Set - Gryffindor (Harry Potter)",
+  "url": "https://mycolorswatch.com/products/carousel-pen-and-ink-set-gryffindor-harry-potter",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "fwp-harry-potter-sets"
  }
 ]

@@ -13103,5 +13103,25 @@
   "url": "https://yosekastationery.com/products/hobonichi-techo-weeks-2027-bow-tie-candy-dream",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T15:53:30+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Dusty Rose",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-dusty-rose-hardcover-ruled-pages?variant=44077272399971",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T15:58:36+00:00",
+  "store_id": "leuchtturm-us",
+  "store": "Leuchtturm1917 US (official)",
+  "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Indigo",
+  "url": "https://www.leuchtturm1917.us/products/weekly-planner-notebook-2027-12-months-ruled-english?variant=48586424123637",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
