@@ -4027,6 +4027,48 @@
      "source_title": "Ferris Wheel Press Ink Bottle -  Aurorealis  (2024 Limited Edition) - 38ml"
     }
    ]
+  },
+  {
+   "id": "wearingeul-atlas-atlas-exclusive",
+   "brand": "wearingeul",
+   "name": "Wearingeul Atlas (Atlas Stationers exclusive, 30ml)",
+   "kind": "Bottled ink, 30ml",
+   "added": "2026-12-21",
+   "listings": [
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/wearingeul-atlas-30ml-bottled-ink-atlas-exclusive",
+     "source_title": "Wearingeul Atlas - 30ml Bottled Ink (Atlas Exclusive)"
+    }
+   ]
+  },
+  {
+   "id": "wearingeul-twelfth-night-atlas-exclusive",
+   "brand": "wearingeul",
+   "name": "Wearingeul Twelfth Night (Atlas Stationers exclusive, 30ml)",
+   "kind": "Bottled ink, 30ml",
+   "added": "2026-12-21",
+   "listings": [
+    {
+     "store_id": "atlas",
+     "url": "https://www.atlasstationers.com/products/wearingeul-twelfth-night-30ml-bottled-ink-atlas-exclusive",
+     "source_title": "Wearingeul Twelfth Night - 30ml Bottled Ink (Atlas Exclusive)"
+    }
+   ]
+  },
+  {
+   "id": "wearingeul-call-of-the-cthulhu-goldspot-exclusive",
+   "brand": "wearingeul",
+   "name": "Wearingeul H.P. Lovecraft: Call of the Cthulhu (Goldspot Pens exclusive, 30ml)",
+   "kind": "Bottled ink, 30ml",
+   "added": "2026-12-21",
+   "listings": [
+    {
+     "store_id": "goldspot",
+     "url": "https://goldspot.com/products/wearingeul-h-p-lovecraft-literature-ink-in-call-of-the-cthulhu-30ml",
+     "source_title": "Wearingeul H.P. Lovecraft Literature Ink in Call of the Cthulhu - 30mL"
+    }
+   ]
   }
  ]
 }
