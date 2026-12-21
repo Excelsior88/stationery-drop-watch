@@ -2,10 +2,10 @@
  "run_started": "2026-12-21T18:47:44+00:00",
  "run_finished": "2026-12-21T19:05:26+00:00",
  "summary": {
-  "in_stock": 1652,
-  "preorder": 12,
+  "in_stock": 1663,
+  "preorder": 13,
   "coming_soon": 0,
-  "sold_out": 1784,
+  "sold_out": 1787,
   "unknown": 0
  },
  "not_checked": [
@@ -1042,6 +1042,20 @@
    "official_note": "Official store notes a restock is planned",
    "first_seen": "2026-11-22T06:26:13+00:00",
    "status_since": "2026-12-17T15:47:46+00:00"
+  },
+  {
+   "store_id": "1101",
+   "store": "Hobonichi Online Store (official)",
+   "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+   "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+   "type": "Cover",
+   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cc27_watanabe/",
+   "checked_at": "2026-12-21T19:22:07+00:00",
+   "status": "in_stock",
+   "method": "1101 items.json",
+   "title": "Petit Bloom",
+   "first_seen": "2026-12-21T19:22:07+00:00",
+   "status_since": "2026-12-21T19:22:07+00:00"
   },
   {
    "store_id": "1101",
@@ -3293,6 +3307,22 @@
    "price_cents": 7300,
    "first_seen": "2026-11-22T06:26:20+00:00",
    "status_since": "2026-11-22T06:26:20+00:00"
+  },
+  {
+   "store_id": "papermouse",
+   "store": "The Paper Mouse",
+   "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+   "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+   "type": "Cover",
+   "url": "https://www.thepapermouse.com/products/hobonichi-techo-a5-cousin-cover-yoshie-watanabe-petit-bloom",
+   "checked_at": "2026-12-21T19:22:09+00:00",
+   "status": "in_stock",
+   "method": "shopify .js",
+   "title": "Hobonichi Techo A5 Cousin Cover | Yoshie Watanabe: Petit Bloom",
+   "currency": "USD",
+   "price_cents": 8500,
+   "first_seen": "2026-12-21T19:22:09+00:00",
+   "status_since": "2026-12-21T19:22:09+00:00"
   },
   {
    "store_id": "papermouse",
@@ -5862,6 +5892,22 @@
    "price_cents": 7600,
    "first_seen": "2026-11-22T06:26:20+00:00",
    "status_since": "2026-12-15T22:19:43+00:00"
+  },
+  {
+   "store_id": "atlas",
+   "store": "Atlas Stationers",
+   "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+   "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+   "type": "Cover",
+   "url": "https://www.atlasstationers.com/products/hobonichi-techo-a5-cousin-cover-yoshie-watanabe-petit-bloom",
+   "checked_at": "2026-12-21T19:22:09+00:00",
+   "status": "in_stock",
+   "method": "shopify .js",
+   "title": "Hobonichi Techo A5 Cousin Cover - Yoshie Watanabe: Petit Bloom",
+   "currency": "USD",
+   "price_cents": 9000,
+   "first_seen": "2026-12-21T19:22:09+00:00",
+   "status_since": "2026-12-21T19:22:09+00:00"
   },
   {
    "store_id": "atlas",
@@ -11805,6 +11851,20 @@
   {
    "store_id": "wonder",
    "store": "Wonder Pens",
+   "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+   "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+   "type": "Cover",
+   "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-a5-cover-yoshie-watanabe-petit-bloom",
+   "checked_at": "2026-12-21T19:22:09+00:00",
+   "status": "sold_out",
+   "method": "shopify .js",
+   "title": "PREVIEW - Hobonichi 2027 - A5 Cover - Yoshie Watanabe: Petit Bloom",
+   "first_seen": "2026-12-21T19:22:09+00:00",
+   "status_since": "2026-12-21T19:22:09+00:00"
+  },
+  {
+   "store_id": "wonder",
+   "store": "Wonder Pens",
    "canonical": "cover-a6-colors-bordeaux-terracotta",
    "label": "A6 cover · Colors: Bordeaux Terracotta",
    "type": "Cover",
@@ -13921,6 +13981,20 @@
    "title": "Hobonichi A6 Cover Yoshie Watanabe: Petit Bloom",
    "first_seen": "2026-11-27T00:29:44+00:00",
    "status_since": "2026-12-01T21:17:52+00:00"
+  },
+  {
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+   "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+   "type": "Cover",
+   "url": "https://laywines.com/products/hobonichi-a5-cover-yoshie-watanabe-petit-bloom",
+   "checked_at": "2026-12-21T19:22:09+00:00",
+   "status": "sold_out",
+   "method": "shopify .js",
+   "title": "Hobonichi A5 Cover Yoshie Watanabe: Petit Bloom",
+   "first_seen": "2026-12-21T19:22:09+00:00",
+   "status_since": "2026-12-21T19:22:09+00:00"
   },
   {
    "store_id": "laywines",
@@ -17020,6 +17094,22 @@
   {
    "store_id": "penboutique",
    "store": "Pen Boutique",
+   "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+   "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+   "type": "Cover",
+   "url": "https://www.penboutique.com/products/yoshie-watanabe-hobonichi-petit-bloom-cousin-a5-cover",
+   "checked_at": "2026-12-21T19:22:09+00:00",
+   "status": "in_stock",
+   "method": "shopify .js",
+   "title": "Hobonichi 2027 Cousin Cover - Yoshie Watanabe: Petit Bloom - A5",
+   "currency": "USD",
+   "price_cents": 8500,
+   "first_seen": "2026-12-21T19:22:09+00:00",
+   "status_since": "2026-12-21T19:22:09+00:00"
+  },
+  {
+   "store_id": "penboutique",
+   "store": "Pen Boutique",
    "canonical": "cover-a6-colors-bordeaux-terracotta",
    "label": "A6 cover · Colors: Bordeaux Terracotta",
    "type": "Cover",
@@ -20115,6 +20205,20 @@
   {
    "store_id": "yoseka",
    "store": "Yoseka Stationery",
+   "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+   "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+   "type": "Cover",
+   "url": "https://yosekastationery.com/products/hobonichi-techo-cousin-cover-2027-yoshie-watanabe-petit-bloom-a5",
+   "checked_at": "2026-12-21T19:22:12+00:00",
+   "status": "in_stock",
+   "method": "shopify .js",
+   "title": "Hobonichi Techo Cousin Cover 2027 - Yoshie Watanabe: Petit Bloom - A5",
+   "first_seen": "2026-12-21T19:22:12+00:00",
+   "status_since": "2026-12-21T19:22:12+00:00"
+  },
+  {
+   "store_id": "yoseka",
+   "store": "Yoseka Stationery",
    "canonical": "cover-a6-colors-bordeaux-terracotta",
    "label": "A6 cover · Colors: Bordeaux Terracotta",
    "type": "Cover",
@@ -22503,6 +22607,22 @@
    "price_cents": 7300,
    "first_seen": "2026-11-22T06:26:24+00:00",
    "status_since": "2026-11-22T06:26:24+00:00"
+  },
+  {
+   "store_id": "jennibick",
+   "store": "Jenni Bick",
+   "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+   "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+   "type": "Cover",
+   "url": "https://www.jennibick.com/products/hobonichi-techo-a5-cousin-cover-only-yoshie-watanabe-petit-bloom",
+   "checked_at": "2026-12-21T19:22:10+00:00",
+   "status": "sold_out",
+   "method": "shopify .js",
+   "title": "Hobonichi Techo A5 Cousin Cover - Yoshie Watanabe: Petit Bloom",
+   "currency": "USD",
+   "price_cents": 8500,
+   "first_seen": "2026-12-21T19:22:10+00:00",
+   "status_since": "2026-12-21T19:22:10+00:00"
   },
   {
    "store_id": "jennibick",
@@ -27256,6 +27376,20 @@
   {
    "store_id": "journalshop",
    "store": "The Journal Shop",
+   "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+   "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+   "type": "Cover",
+   "url": "https://www.thejournalshop.com/products/hobonichi-2027-a5-cousin-cover-yoshie-watanabe-petit-bloom",
+   "checked_at": "2026-12-21T19:22:12+00:00",
+   "status": "in_stock",
+   "method": "shopify .js",
+   "title": "Hobonichi 2027 A5 Cousin Cover: Yoshie Watanabe - Petit Bloom",
+   "first_seen": "2026-12-21T19:22:12+00:00",
+   "status_since": "2026-12-21T19:22:12+00:00"
+  },
+  {
+   "store_id": "journalshop",
+   "store": "The Journal Shop",
    "canonical": "cover-a6-colors-bordeaux-terracotta",
    "label": "A6 cover · Colors: Bordeaux Terracotta",
    "type": "Cover",
@@ -29515,6 +29649,20 @@
   {
    "store_id": "buchan",
    "store": "Buchan's Kerrisdale Stationery",
+   "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+   "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+   "type": "Cover",
+   "url": "https://www.buchanst.com/products/hobonichi-techo-2027-a5-cover-only-yoshie-watanabe-petit-bloom",
+   "checked_at": "2026-12-21T19:22:14+00:00",
+   "status": "in_stock",
+   "method": "shopify .js",
+   "title": "Hobonichi Techo 2027 - A5 Cover Only - Yoshie Watanabe: Petit Bloom",
+   "first_seen": "2026-12-21T19:22:14+00:00",
+   "status_since": "2026-12-21T19:22:14+00:00"
+  },
+  {
+   "store_id": "buchan",
+   "store": "Buchan's Kerrisdale Stationery",
    "canonical": "cover-a6-colors-bordeaux-terracotta",
    "label": "A6 cover · Colors: Bordeaux Terracotta",
    "type": "Cover",
@@ -31306,6 +31454,22 @@
    "price_cents": 7300,
    "first_seen": "2026-11-22T06:27:19+00:00",
    "status_since": "2026-11-22T06:27:19+00:00"
+  },
+  {
+   "store_id": "mlovewell",
+   "store": "M.Lovewell",
+   "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+   "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+   "type": "Cover",
+   "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-cousin-a5-planner-cover-yoshie-watanabe-petit-bloom",
+   "checked_at": "2026-12-21T19:22:14+00:00",
+   "status": "in_stock",
+   "method": "shopify .js",
+   "title": "2027 Hobonichi Techo Cousin A5 Planner Cover Only - Yoshie Watanabe: Petit Bloom",
+   "currency": "USD",
+   "price_cents": 8500,
+   "first_seen": "2026-12-21T19:22:14+00:00",
+   "status_since": "2026-12-21T19:22:14+00:00"
   },
   {
    "store_id": "mlovewell",
@@ -34125,6 +34289,22 @@
    "price_cents": 7300,
    "first_seen": "2026-11-22T06:27:22+00:00",
    "status_since": "2026-11-22T06:27:22+00:00"
+  },
+  {
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+   "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+   "type": "Cover",
+   "url": "https://www.dromgooles.com/products/hobonichi-a5-cousin-cover-only-yoshie-watanabe-petit-bloom",
+   "checked_at": "2026-12-21T19:22:15+00:00",
+   "status": "in_stock",
+   "method": "shopify .js",
+   "title": "Hobonichi A5 Cousin Cover Only - Yoshie Watanabe: Petit Bloom",
+   "currency": "USD",
+   "price_cents": 8500,
+   "first_seen": "2026-12-21T19:22:15+00:00",
+   "status_since": "2026-12-21T19:22:15+00:00"
   },
   {
    "store_id": "dromgooles",
@@ -37816,6 +37996,20 @@
    "title": "Hobonichi A6 Cover - Yoshie Watanabe: Petit Bloom",
    "first_seen": "2026-11-23T08:59:09+00:00",
    "status_since": "2026-11-23T08:59:09+00:00"
+  },
+  {
+   "store_id": "hunterpaper",
+   "store": "Hunter Paper Co",
+   "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+   "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+   "type": "Cover",
+   "url": "https://hunterpaperco.com/products/hobonichi-techo-a5-cousin-cover-yoshie-watanabe-petit-bloom",
+   "checked_at": "2026-12-21T19:22:15+00:00",
+   "status": "preorder",
+   "method": "shopify .js",
+   "title": "Hobonichi Techo A5 Cousin Cover - Yoshie Watanabe: Petit Bloom",
+   "first_seen": "2026-12-21T19:22:15+00:00",
+   "status_since": "2026-12-21T19:22:15+00:00"
   },
   {
    "store_id": "hunterpaper",
@@ -42077,6 +42271,20 @@
   {
    "store_id": "minimaru",
    "store": "Minimaru",
+   "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+   "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+   "type": "Cover",
+   "url": "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-yoshie-watanabe-petit-bloom-4580812709088",
+   "checked_at": "2026-12-21T19:22:15+00:00",
+   "status": "in_stock",
+   "method": "shopify .js",
+   "title": "Hobonichi Techo A5 Cousins Planner Cover - Yoshie Watanabe: Petit Bloom",
+   "first_seen": "2026-12-21T19:22:15+00:00",
+   "status_since": "2026-12-21T19:22:15+00:00"
+  },
+  {
+   "store_id": "minimaru",
+   "store": "Minimaru",
    "canonical": "cover-a6-tanakadaisuke-handkerchief",
    "label": "A6 cover · tanakadaisuke: White Handkerchief Diary",
    "type": "Cover",
@@ -43120,6 +43328,20 @@
    "title": "Hobonichi Cover A6 Yoshie Watanabe: Petit Bloom",
    "first_seen": "2026-11-23T09:59:21+00:00",
    "status_since": "2026-11-23T09:59:21+00:00"
+  },
+  {
+   "store_id": "takenote",
+   "store": "Take Note",
+   "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+   "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+   "type": "Cover",
+   "url": "https://takenotestore.ca/products/hobonichi-cover-a5-yoshie-watanabe-petit-bloom",
+   "checked_at": "2026-12-21T19:22:15+00:00",
+   "status": "in_stock",
+   "method": "shopify .js",
+   "title": "Hobonichi Cover A5 Yoshie Watanabe: Petit Bloom",
+   "first_seen": "2026-12-21T19:22:15+00:00",
+   "status_since": "2026-12-21T19:22:15+00:00"
   },
   {
    "store_id": "takenote",

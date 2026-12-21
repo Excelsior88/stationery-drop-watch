@@ -1162,6 +1162,11 @@
    "type": "Cover"
   },
   {
+   "id": "cover-a5-yoshie-watanabe-petit-bloom",
+   "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+   "type": "Cover"
+  },
+  {
    "id": "cover-a6-colors-bordeaux-terracotta",
    "label": "A6 cover · Colors: Bordeaux Terracotta",
    "type": "Cover"
@@ -2280,6 +2285,14 @@
      "type": "Cover",
      "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
      "source_key": "oc27_watanabe",
+     "source_title": "Petit Bloom"
+    },
+    {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cc27_watanabe/",
+     "source_key": "cc27_watanabe",
      "source_title": "Petit Bloom"
     },
     {
@@ -3549,6 +3562,13 @@
      "source_title": "Hobonichi Techo A6 Original Cover | Yoshie Watanabe: Petit Bloom"
     },
     {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://www.thepapermouse.com/products/hobonichi-techo-a5-cousin-cover-yoshie-watanabe-petit-bloom",
+     "source_title": "Hobonichi Techo A5 Cousin Cover | Yoshie Watanabe: Petit Bloom"
+    },
+    {
      "canonical": "cover-a6-colors-bordeaux-terracotta",
      "label": "A6 cover · Colors: Bordeaux Terracotta",
      "type": "Cover",
@@ -4780,6 +4800,13 @@
      "type": "Cover",
      "url": "https://www.atlasstationers.com/products/hobonichi-techo-a6-original-planner-cover-yoshie-watanabe-petit-bloom",
      "source_title": "Hobonichi Techo A6 Original Planner Cover - Yoshie Watanabe: Petit Bloom"
+    },
+    {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://www.atlasstationers.com/products/hobonichi-techo-a5-cousin-cover-yoshie-watanabe-petit-bloom",
+     "source_title": "Hobonichi Techo A5 Cousin Cover - Yoshie Watanabe: Petit Bloom"
     },
     {
      "canonical": "cover-a6-colors-bordeaux-terracotta",
@@ -7738,6 +7765,13 @@
      "source_title": "PREVIEW - Hobonichi 2027 - A6 Cover - Yoshie Watanabe: Petit Bloom"
     },
     {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-a5-cover-yoshie-watanabe-petit-bloom",
+     "source_title": "PREVIEW - Hobonichi 2027 - A5 Cover - Yoshie Watanabe: Petit Bloom"
+    },
+    {
      "canonical": "cover-a6-colors-bordeaux-terracotta",
      "label": "A6 cover · Colors: Bordeaux Terracotta",
      "type": "Cover",
@@ -8862,6 +8896,13 @@
      "type": "Cover",
      "url": "https://laywines.com/products/hobonichi-a6-cover-yoshie-watanabe-petit-bloom",
      "source_title": "Hobonichi A6 Cover Yoshie Watanabe: Petit Bloom"
+    },
+    {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://laywines.com/products/hobonichi-a5-cover-yoshie-watanabe-petit-bloom",
+     "source_title": "Hobonichi A5 Cover Yoshie Watanabe: Petit Bloom"
     },
     {
      "canonical": "cover-a6-colors-blue-parasol",
@@ -10566,6 +10607,13 @@
      "source_title": "Hobonichi Japanese 2027 Cover - Yoshie Watanabe: Petit Bloom - A6"
     },
     {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://www.penboutique.com/products/yoshie-watanabe-hobonichi-petit-bloom-cousin-a5-cover",
+     "source_title": "Hobonichi 2027 Cousin Cover - Yoshie Watanabe: Petit Bloom - A5"
+    },
+    {
      "canonical": "cover-a6-colors-bordeaux-terracotta",
      "label": "A6 cover · Colors: Bordeaux Terracotta",
      "type": "Cover",
@@ -12033,6 +12081,13 @@
      "source_title": "Hobonichi Original Cover 2027 - Yoshie Watanabe: Petit Bloom - A6"
     },
     {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://yosekastationery.com/products/hobonichi-techo-cousin-cover-2027-yoshie-watanabe-petit-bloom-a5",
+     "source_title": "Hobonichi Techo Cousin Cover 2027 - Yoshie Watanabe: Petit Bloom - A5"
+    },
+    {
      "canonical": "cover-a6-colors-bordeaux-terracotta",
      "label": "A6 cover · Colors: Bordeaux Terracotta",
      "type": "Cover",
@@ -13156,6 +13211,13 @@
      "type": "Cover",
      "url": "https://www.jennibick.com/products/hobonichi-techo-a6-original-cover-only-yoshie-watanabe-petit-bloom",
      "source_title": "Hobonichi Techo A6 Original Cover - Yoshie Watanabe: Petit Bloom"
+    },
+    {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://www.jennibick.com/products/hobonichi-techo-a5-cousin-cover-only-yoshie-watanabe-petit-bloom",
+     "source_title": "Hobonichi Techo A5 Cousin Cover - Yoshie Watanabe: Petit Bloom"
     },
     {
      "canonical": "cover-a6-colors-bordeaux-terracotta",
@@ -14930,6 +14992,13 @@
      "source_title": "Yoshie Watanabe: Petit Bloom Cover - A6 Size (Original) - Hobonichi 2027"
     },
     {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://usa.kinokuniya.com/products/4580812709088",
+     "source_title": "Yoshie Watanabe: Petit Bloom Cover - A5 Size (Cousin) - Hobonichi 2027"
+    },
+    {
      "canonical": "cover-a6-colors-bordeaux-terracotta",
      "label": "A6 cover · Colors: Bordeaux Terracotta",
      "type": "Cover",
@@ -15748,6 +15817,13 @@
      "source_title": "Hobonichi Techo 2027 Yoshie Watanabe: Petit Bloom A6 Cover"
     },
     {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://blesket.com/products/hobonichi-techo-2027-yoshie-watanabe-petit-bloom-a5-cover",
+     "source_title": "Hobonichi Techo 2027 Yoshie Watanabe: Petit Bloom A5 Cover"
+    },
+    {
      "canonical": "cover-a6-colors-bordeaux-terracotta",
      "label": "A6 cover · Colors: Bordeaux Terracotta",
      "type": "Cover",
@@ -16277,6 +16353,13 @@
      "type": "Cover",
      "url": "https://www.thejournalshop.com/products/hobonichi-2027-a6-planner-cover-yoshie-watanabe-petit-bloom",
      "source_title": "Hobonichi 2027 A6 Planner Cover: Yoshie Watanabe - Petit Bloom"
+    },
+    {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://www.thejournalshop.com/products/hobonichi-2027-a5-cousin-cover-yoshie-watanabe-petit-bloom",
+     "source_title": "Hobonichi 2027 A5 Cousin Cover: Yoshie Watanabe - Petit Bloom"
     },
     {
      "canonical": "cover-a6-colors-bordeaux-terracotta",
@@ -17502,6 +17585,13 @@
      "source_title": "Hobonichi Techo 2027 - A6 Cover Only - Yoshie Watanabe: Petit Bloom"
     },
     {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://www.buchanst.com/products/hobonichi-techo-2027-a5-cover-only-yoshie-watanabe-petit-bloom",
+     "source_title": "Hobonichi Techo 2027 - A5 Cover Only - Yoshie Watanabe: Petit Bloom"
+    },
+    {
      "canonical": "cover-a6-colors-bordeaux-terracotta",
      "label": "A6 cover · Colors: Bordeaux Terracotta",
      "type": "Cover",
@@ -18491,6 +18581,13 @@
      "type": "Cover",
      "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-planner-cover-only-yoshie-watanabe-petit-bloom",
      "source_title": "2027 Hobonichi Techo A6 Planner Cover Only - Yoshie Watanabe: Petit Bloom"
+    },
+    {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-cousin-a5-planner-cover-yoshie-watanabe-petit-bloom",
+     "source_title": "2027 Hobonichi Techo Cousin A5 Planner Cover Only - Yoshie Watanabe: Petit Bloom"
     },
     {
      "canonical": "cover-a6-colors-bordeaux-terracotta",
@@ -19772,6 +19869,13 @@
      "type": "Cover",
      "url": "https://www.dromgooles.com/products/hobonichi-a6-techo-cover-only-yoshie-watanabe-petit-bloom",
      "source_title": "Hobonichi A6 Techo Cover Only - Yoshie Watanabe: Petit Bloom"
+    },
+    {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://www.dromgooles.com/products/hobonichi-a5-cousin-cover-only-yoshie-watanabe-petit-bloom",
+     "source_title": "Hobonichi A5 Cousin Cover Only - Yoshie Watanabe: Petit Bloom"
     },
     {
      "canonical": "cover-a6-colors-bordeaux-terracotta",
@@ -21594,6 +21698,13 @@
      "type": "Cover",
      "url": "https://hunterpaperco.com/products/hobonichi-a6-cover-yoshie-watanabe-petit-bloom",
      "source_title": "Hobonichi A6 Cover - Yoshie Watanabe: Petit Bloom"
+    },
+    {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://hunterpaperco.com/products/hobonichi-techo-a5-cousin-cover-yoshie-watanabe-petit-bloom",
+     "source_title": "Hobonichi Techo A5 Cousin Cover - Yoshie Watanabe: Petit Bloom"
     },
     {
      "canonical": "cover-a6-colors-bordeaux-terracotta",
@@ -23855,6 +23966,13 @@
      "source_title": "Hobonichi Techo A6 Original Planner Cover - Yoshie Watanabe: Petit Bloom"
     },
     {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-yoshie-watanabe-petit-bloom-4580812709088",
+     "source_title": "Hobonichi Techo A5 Cousins Planner Cover - Yoshie Watanabe: Petit Bloom"
+    },
+    {
      "canonical": "cover-a6-tanakadaisuke-handkerchief",
      "label": "A6 cover · tanakadaisuke: White Handkerchief Diary",
      "type": "Cover",
@@ -24398,6 +24516,13 @@
      "source_title": "Hobonichi Cover A6 Yoshie Watanabe: Petit Bloom"
     },
     {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://takenotestore.ca/products/hobonichi-cover-a5-yoshie-watanabe-petit-bloom",
+     "source_title": "Hobonichi Cover A5 Yoshie Watanabe: Petit Bloom"
+    },
+    {
      "canonical": "cover-a6-colors-bordeaux-terracotta",
      "label": "A6 cover · Colors: Bordeaux Terracotta",
      "type": "Cover",
@@ -24909,6 +25034,13 @@
      "type": "Cover",
      "url": "https://milligram.com/products/hobonichi-techo-original-a6-cover-petit-bloom",
      "source_title": "Techo Original A6 Cover Petit Bloom"
+    },
+    {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://milligram.com/products/hobonichi-techo-original-a5-cover-petit-bloom",
+     "source_title": "Techo Original A5 Cover Petit Bloom"
     },
     {
      "canonical": "cover-a5-colors-misty-cedar",
