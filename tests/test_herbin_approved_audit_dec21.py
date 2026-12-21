@@ -31,8 +31,12 @@ class HerbinApprovedAuditDec21Tests(unittest.TestCase):
             self.assertIn("permanent", f["rejected_reason"])
         self.assertFalse(any(f["status"] == "approved" and f.get("brand") == "herbin" for f in self.pending))
 
-    def test_pending_queue_still_has_the_60_herbin_rows_untouched(self):
-        self.assertEqual(sum(1 for f in self.pending if f["status"] == "pending" and f.get("brand") == "herbin"), 60)
+    def test_the_60_herbin_rows_rejected_by_the_pending_audit_stay_rejected(self):
+        # Dec 21, 2026: PR #290 (pending-ink audit) rejected these 60 Herbin rows, so none is "pending" any more.
+        herbin = [f for f in self.pending if f.get("brand") == "herbin" and "approved_into" not in f and not f.get("ledger_only")]
+        self.assertEqual(len(herbin), 60)
+        self.assertTrue(all(f["status"] == "rejected" for f in herbin))
+        self.assertFalse(any(f["status"] == "pending" for f in self.pending))
 
     def test_every_removed_listing_is_remembered_so_discovery_cannot_requeue_it(self):
         seen = load("data/inks/discovery.json")["seen"]

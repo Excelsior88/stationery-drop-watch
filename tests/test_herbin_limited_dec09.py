@@ -31,12 +31,14 @@ class HerbinDec09Tests(unittest.TestCase):
                 self.assertRegex(l["source_title"], r"1670|1798|350")
 
     def test_left_pending(self):
+        # Dec 21, 2026 pending-ink audit (owner-approved): these four Herbin finds were rejected as
+        # regular/ongoing Herbin lines, so they are "rejected" instead of "pending".
         pend = {f["id"]: f["status"] for f in json.loads((ROOT / "data/inks/pending.json").read_text())}
         for fid in ("find-penboutique-j-herbin-1670-340th-anniversary-ink-bottle-ocean-blue",
                     "find-penboutique-j-herbin-1670-340th-anniversary-ink-bottle-rouge-hematite",
                     "find-penboutique-j-herbin-1670-anniversary-ink-shogun",
                     "find-goulet-jacques-herbin-1670-anniversary-ink-gift-set"):
-            self.assertEqual(pend[fid], "pending")
+            self.assertEqual(pend[fid], "rejected")
 
 
 if __name__ == "__main__":
