@@ -12964,5 +12964,108 @@
   "url": "https://minimaru.com/products/hobonichi-techo-2027-japanese-day-free-book-a6-size-monthly-jan-start-mon-start-4580812710435",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T13:50:39+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871984685217",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-21T13:50:39+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871984717985",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-21T13:50:39+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871984816289",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-21T13:50:39+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871984881825",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-21T13:50:39+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Rhodia · Goalbook softcover dot grid notebook",
+  "url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=42871985012897",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-21T13:53:04+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Classic Webnotebook A5 · lined · Silver",
+  "url": "https://www.atlasstationers.com/products/rhodia-webnotebook-webbies-lined-96-sheets-5-1-2-x-8-1-4?variant=42874749583521",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-21T13:53:07+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Rhodiarama hardcover A5 · lined · Anise",
+  "url": "https://www.atlasstationers.com/products/rhodia-rhodiarama-a5-hard-cover-notebook-ruled?variant=42872021647521",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-21T13:53:07+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Rhodiarama hardcover A5 · lined · Purple",
+  "url": "https://www.atlasstationers.com/products/rhodia-rhodiarama-a5-hard-cover-notebook-ruled?variant=42872021844129",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-21T13:53:23+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "No. 16 A5 pad · blank · Black",
+  "url": "https://www.atlasstationers.com/products/rhodia-staplebound-notepad-blank-80-sheets-6-x-8-1-4-black-cover",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-21T13:55:08+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks Mega · Colors: Midnight Blue",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-colours-midnight-blue-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T13:58:12+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "A6 cover · Natal Design: Hello New Day! (Camo)",
+  "url": "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-hello-new-day-camo-4580812708906",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
