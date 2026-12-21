@@ -13198,5 +13198,43 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T20:39:36+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Explore America · Series B · Triple Crown of Hiking",
+  "url": "https://www.jennibick.com/products/field-notes-explore-america-series-b-memo-book-set-of-3",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T20:39:52+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "National Parks · Series D",
+  "url": "https://www.jennibick.com/products/field-notes-national-parks-series-d-memo-book-set-of-3",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T20:41:26+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-yumi-kitagishi-white-cat-wallpaper",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T20:44:43+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · Smooth: Lavender Milk",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-smooth-lavender-milk-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
