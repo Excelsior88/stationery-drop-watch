@@ -23,7 +23,8 @@
   --st-unknown:#475569; --st-unknown-bg:#f8fafc; --st-unknown-line:#cbd5e1;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-bottom:5.5rem}
+main.wrap{padding-bottom:4.75rem}
 body{margin:0;color:var(--ink);font:16px/1.6 var(--sans);
   background-color:var(--paper);
   background-image:radial-gradient(circle at 1px 1px,rgba(120,100,70,.18) 1px,transparent 1.2px);
@@ -955,4 +956,68 @@ nav a{white-space:nowrap}
   .fn-shops td,.fn-editions td{font-size:.9rem}
   /* fallback on very narrow phones: scroll the table inside its box instead of clipping it */
   .table-wrap:has(> table.fn-shops),.table-wrap:has(> table.fn-editions){overflow-x:auto}
+}
+
+/* Ask Clip: static floating pill, local Clip art, no scripts or cookies. Hidden when printing. */
+.ask-clip{
+  position:fixed;
+  right:max(16px,env(safe-area-inset-right,0px));
+  bottom:max(16px,env(safe-area-inset-bottom,0px));
+  z-index:5;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  max-width:calc(100vw - 32px);
+  min-height:44px;
+  padding:6px 14px 6px 8px;
+  background:var(--card);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:999px;
+  box-shadow:0 2px 0 var(--line),0 12px 28px -16px rgba(45,42,50,.38);
+  font:600 .92rem/1.2 var(--sans);
+  text-decoration:none;
+  transition:box-shadow .18s ease,transform .18s ease,border-color .18s ease,background-color .18s ease
+}
+.ask-clip img{display:block;width:22px;height:33px;object-fit:contain;flex:none}
+.ask-clip span{white-space:nowrap}
+.ask-clip:hover{
+  color:var(--ink);
+  background:#fffdf8;
+  border-color:#c1553b;
+  box-shadow:0 2px 0 #c1553b,0 16px 32px -14px rgba(193,85,59,.42);
+  transform:translateY(-1px)
+}
+.ask-clip:focus-visible{outline:2px solid #2d2a32;outline-offset:3px}
+/* Extra footer room so the pill never sits on the badges or the last footer links. */
+.foot{padding-bottom:calc(28px + 5.5rem + env(safe-area-inset-bottom,0px))}
+@media (max-width:700px){
+  .ask-clip{
+    right:max(10px,env(safe-area-inset-right,0px));
+    bottom:max(10px,env(safe-area-inset-bottom,0px));
+    gap:6px;
+    max-width:calc(100vw - 20px);
+    padding:5px 12px 5px 6px;
+    font-size:.84rem
+  }
+  .ask-clip img{width:18px;height:27px}
+  /* Keep the full-width Notify me button clear of the pill on phones. */
+  .signup-strip{padding-bottom:3.4rem}
+  .signup-strip button[type=submit]{
+    flex:1 1 auto;
+    width:auto;
+    max-width:calc(100% - 7.4rem);
+    margin-right:7.4rem
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .ask-clip{transition:none}
+  .ask-clip:hover{transform:none}
+}
+@media print{
+  .ask-clip{display:none}
+  .foot{padding-bottom:28px}
+  main.wrap{padding-bottom:0}
+  .signup-strip{padding-bottom:10px}
+  .signup-strip button[type=submit]{max-width:none;margin-right:0}
 }

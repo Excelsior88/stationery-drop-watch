@@ -671,6 +671,19 @@ CONTENT_LASTMOD = "2026-11-12"  # floor for pages whose HTML changed in the Nov 
 X_HANDLE = "@stationerydrop"
 LOCAL_LINK = re.compile(r'\b(href|src|srcset)="(?!https?:|mailto:|#|/|\.\./|data:)([^"]*)"')
 
+# Static floating helper: local Clip art, no scripts and no cookies. Opens the ChatGPT Business Hub agent.
+ASK_CLIP_HREF = "https://chatgpt.com/b/stationery-drop-watch"
+ASK_CLIP_LABEL = "Ask Clip: open our AI helper in ChatGPT (opens in a new tab)"
+
+def ask_clip():
+    """Bottom-right pill on every shared-layout page. Redirect stubs skip _page, so they stay bare."""
+    return (
+        f'<a class="ask-clip" href="{ASK_CLIP_HREF}" target="_blank" rel="noopener noreferrer" '
+        f'title="{E(ASK_CLIP_LABEL)}" aria-label="{E(ASK_CLIP_LABEL)}">'
+        f'<img src="assets/brand/clip.webp" width="360" height="539" sizes="32px" alt="" decoding="async">'
+        f'<span>Ask Clip</span></a>'
+    )
+
 def page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE, og_alt=OG_ALT, noindex=False):
     return _page(fname, title, desc, body, ld, og_type, og_image, og_alt, noindex)
 
@@ -890,6 +903,7 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
   <p class="muted">{independent_note()}</p>
   <p class="foot-badge"><a href="https://www.saashub.com/stationery-drop-watch?utm_source=badge&utm_campaign=badge&utm_content=stationery-drop-watch&badge_variant=color&badge_kind=approved" target="_blank" rel="noopener"><img class="badge-saashub" src="/assets/badges/saashub_v2_150x50.png" srcset="/assets/badges/saashub_v2_150x50.png 1x, /assets/badges/saashub_v2_300x100.png 2x" alt="Stationery Drop Watch on SaaSHub" width="150" height="63" loading="lazy"></a> <a href="/privacy/"><img class="badge-zero-cookies" src="/assets/badges/zero-cookies-badge_v2_150x50@1x.png" srcset="/assets/badges/zero-cookies-badge_v2_150x50@1x.png 1x, /assets/badges/zero-cookies-badge_v2_300x100@2x.png 2x" alt="Zero cookies: this site sets no cookies" width="150" height="63" loading="lazy"></a> <img class="badge-hamtramck" src="/assets/badges/sdw-hamtramck_FT-D_compact-pill_150x50@1x_bold.png" srcset="/assets/badges/sdw-hamtramck_FT-D_compact-pill_150x50@1x_bold.png 1x, /assets/badges/sdw-hamtramck_FT-D_compact-pill_300x100@2x_bold.png 2x" alt="Designed in Hamtramck, Michigan" width="150" height="63" loading="lazy" decoding="async"></p>
 </div></footer>
+{ask_clip()}
 <script src="assets/local-time.js?v={ASSET_V['local-time.js']}" defer></script>
 <script src="assets/app.js?v={ASSET_V['app.js']}" defer></script>
 </body></html>"""
