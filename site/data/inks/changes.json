@@ -1065,5 +1065,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "fwp-eightfold-fortune-20ml"
+ },
+ {
+  "at": "2026-12-21T15:09:54+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Shadows of Mordor",
+  "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-shadow-of-mordor-10ml-bottled-ink",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "fwp-lotr-ferritales-10ml"
  }
 ]

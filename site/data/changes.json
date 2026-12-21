@@ -12986,5 +12986,23 @@
   "url": "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-hello-new-day-camo-4580812708906",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T14:51:12+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · Leo Lionni: Frederick (Poet)",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-leo-lionni-frederick-poet-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T14:48:25+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks Mega · Colors: Midnight Blue",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-mega-midnight-blue",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
