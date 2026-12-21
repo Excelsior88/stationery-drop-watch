@@ -1,5 +1,6 @@
 """Post-Christmas switch for the Christmas cutoff guide (owner approved Dec 21, 2026; merge Dec 26)."""
 import datetime as dt
+import html as htmllib
 import importlib.util
 import re
 import sys
@@ -53,6 +54,29 @@ class PostChristmasSwitchTests(unittest.TestCase):
         # Still at most one signup form.
         self.assertLessEqual(len(re.findall(r"<form[^>]*kit-signup-form", html)), 1)
         self.assertNotIn("\u2014", re.search(r'<aside class="gift-note xmas-archive-notice".*?</aside>', html, re.S).group(0))
+
+    def _meta_description(self, html):
+        return htmllib.unescape(re.search(r'<meta name="description" content="([^"]*)"', html).group(1))
+
+    def test_meta_description_unchanged_before_switch(self):
+        if site.christmas_archived():
+            self.skipTest("running on or after Dec 26, 2026")
+        _, html = site.build_christmas_cutoffs()
+        desc = self._meta_description(html)
+        self.assertTrue(desc.startswith("Which stationery shops have posted a last day to order for Christmas 2026?"), desc)
+        self.assertNotIn("Archived", desc)
+
+    def test_meta_description_switches_to_archived_on_dec_26(self):
+        self.assertFalse(site.christmas_archived(dt.date(2026, 12, 25)))
+        self.assertTrue(site.christmas_archived(dt.date(2026, 12, 26)))
+        with archived():
+            _, html = site.build_christmas_cutoffs()
+        desc = self._meta_description(html)
+        self.assertEqual(desc, "Archived 2026 reference: the shop and carrier last-order dates we recorded "
+                               "for Christmas delivery 2026. The 2026 cutoffs have passed.")
+        self.assertLessEqual(len(desc), 155)
+        # Social preview descriptions use the same text.
+        self.assertIn(f'<meta property="og:description" content="{desc}">', html)
 
     def test_after_switch_blurbs_say_archived(self):
         with archived():

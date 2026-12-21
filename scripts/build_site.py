@@ -6964,6 +6964,8 @@ def build_christmas_cutoffs():
         f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
     desc = (f"Which stationery shops have posted a last day to order for Christmas 2026? "
             f"{n_posted} have, with each cutoff, plus USPS, UPS and FedEx ship-by dates.")
+    if christmas_archived():  # from Dec 26, 2026: archived phrasing, same as the archived guide blurb
+        desc = XMAS_ARCHIVE_BLURB
     guide_updated(build_christmas_cutoffs)  # records the template date that guide_modified() and the sitemap read
     published = XMAS_PUBLISHED
     modified = max(published, guide_modified(build_christmas_cutoffs))
