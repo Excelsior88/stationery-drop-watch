@@ -12889,5 +12889,15 @@
   "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-mega-midnight-blue",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T03:53:03+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Paletas · Pack B",
+  "url": "https://www.atlasstationers.com/products/field-notes-quarterly-edition-paletas-pack-b-special-edition",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
