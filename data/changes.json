@@ -13273,5 +13273,89 @@
   "url": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-colours-sea-glass-january-start",
   "from": "preorder",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T22:18:21+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Hardcover Medium (A5) · dotted · Black",
+  "url": "https://laywines.com/products/leuchtturm1917-medium-hardcover-notebook-1?variant=49696219660587",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-21T22:18:21+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Hardcover Medium (A5) · dotted · Pumpkin",
+  "url": "https://laywines.com/products/leuchtturm1917-medium-hardcover-notebook-1?variant=51393331822891",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-21T22:18:21+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Hardcover Medium (A5) · dotted · Navy",
+  "url": "https://laywines.com/products/leuchtturm1917-medium-hardcover-notebook-1?variant=49696219758891",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-21T22:18:23+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Hardcover Medium (A5) · ruled · Black",
+  "url": "https://laywines.com/products/leuchtturm1917-medium-hardcover-notebook-1?variant=49696206618923",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-21T22:18:23+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Hardcover Medium (A5) · ruled · Indigo",
+  "url": "https://laywines.com/products/leuchtturm1917-medium-hardcover-notebook-1?variant=51393331659051",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-21T22:18:24+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Hardcover Medium (A5) · ruled · Navy",
+  "url": "https://laywines.com/products/leuchtturm1917-medium-hardcover-notebook-1?variant=49696206651691",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-21T22:25:10+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "Weeks · Smooth: Café au Lait",
+  "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-english-weeks-smooth-cafe-au-lait",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T22:27:50+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Paper Series: Black Argyle",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-paper-series-black-argyle",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T22:27:53+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Smooth: Café au Lait",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-smooth-cafe-au-lait",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
