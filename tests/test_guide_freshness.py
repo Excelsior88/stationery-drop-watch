@@ -15,13 +15,22 @@ class GuideFreshnessTests(unittest.TestCase):
         findings = fresh.check(dt.date(2026, 12, 20))
         self.assertEqual(findings, [])
 
-    def test_christmas_guide_is_flagged_after_christmas(self):
+    def test_archived_christmas_guide_is_not_flagged_after_christmas(self):
+        # From Dec 26, 2026 the guide carries the post-Christmas archive notice, so it is not stale.
+        self.assertTrue(fresh.christmas_guide_archived())
         findings = fresh.check(dt.date(2026, 12, 26))
-        self.assertTrue(any("Christmas" in line for line in findings), findings)
+        self.assertFalse(any("Christmas" in line for line in findings), findings)
+
+    def test_unarchived_christmas_guide_is_still_flagged_after_christmas(self):
+        from unittest import mock
+        with mock.patch.object(fresh, "christmas_guide_archived", lambda: False):
+            findings = fresh.check(dt.date(2026, 12, 26))
+            self.assertTrue(any("Christmas" in line for line in findings), findings)
+            self.assertEqual(fresh.main(["--today", "2026-12-26", "--strict"]), 1)
 
     def test_script_stays_non_breaking_without_strict(self):
         self.assertEqual(fresh.main(["--today", "2026-12-26"]), 0)
-        self.assertEqual(fresh.main(["--today", "2026-12-26", "--strict"]), 1)
+        self.assertEqual(fresh.main(["--today", "2026-12-26", "--strict"]), 0)
 
 
 if __name__ == "__main__":

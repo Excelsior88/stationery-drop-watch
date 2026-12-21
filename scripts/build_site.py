@@ -1881,7 +1881,7 @@ def build_index():
         feed_html = f"""<div class="empty"><p><strong>{lead}</strong> Tracking started {time_tag(start)}.
   A restock shows up here the moment a sold-out item flips back to in stock or preorder between two checks.</p>
   <p class="muted">Right now: {s['sold_out']} tracked listings are sold out and {s['coming_soon']} aren't on sale yet.</p></div>"""
-    guides = "".join(f'<li><a href="{h}">{E(t)}</a>{f"<p class=\"muted small\">{E(GUIDE_BLURBS[h])}</p>" if h in GUIDE_BLURBS else ""}</li>' for h, t in GUIDES)
+    guides = "".join(f'<li><a href="{h}">{E(t)}</a>{f"<p class=\"muted small\">{E(guide_blurb(h))}</p>" if h in GUIDE_BLURBS else ""}</li>' for h, t in GUIDES)
     faq_html, faq_ld = faq_block(only=HUB_FAQ, sid="good-to-know")
     body = f"""
 <section class="hero">
@@ -5027,6 +5027,38 @@ def christmas_order_line(today=None):
     if today > XMAS_LINK_THROUGH:
         return ""
     return f'<p class="small">Christmas delivery: <a href="{XMAS_SLUG}/">last day to order, shop by shop</a>.</p>'
+
+
+# Post-Christmas switch (owner approved Dec 21, 2026; merge on Dec 26 after owner review).
+# From Dec 26, 2026 (America/Detroit) the Christmas cutoff guide stays up as an archived 2026
+# reference: a notice at the top links to the Hobonichi tracker and the January vs April guide,
+# and the home, /guides/, llms.txt and search blurbs stop describing current cutoffs.
+XMAS_ARCHIVE_FROM = dt.date(2026, 12, 26)
+XMAS_ARCHIVE_BLURB = ("Archived 2026 reference: the shop and carrier last-order dates we recorded "
+                     "for Christmas delivery 2026. The 2026 cutoffs have passed.")
+
+
+def christmas_archived(today=None):
+    """True from Dec 26, 2026 (America/Detroit), when the Christmas cutoff guide becomes an archive."""
+    today = today or dt.datetime.now(DETROIT).date()
+    return today >= XMAS_ARCHIVE_FROM
+
+
+def christmas_archive_notice(today=None):
+    """Notice at the top of the Christmas cutoff guide from Dec 26, 2026; empty before then."""
+    if not christmas_archived(today):
+        return ""
+    return """<aside class="gift-note xmas-archive-notice" id="after-christmas" aria-label="After Christmas 2026">
+  <p><strong>The 2026 Christmas shipping cutoffs have passed.</strong> We're keeping this page as an archived reference to the 2026 shop and carrier dates, so the dates below are no longer current. Shopping with a gift card? See the <a href="/hobonichi-restock-tracker/">Hobonichi restock tracker</a> for live restocks. Planning for a Spring or April start? See <a href="/hobonichi-january-start-vs-april-start/">Hobonichi January-start vs April-start</a>.</p>
+</aside>
+"""
+
+
+def guide_blurb(h, today=None):
+    """A guide's blurb on the home Guides card, /guides/, llms.txt and search."""
+    if h == XMAS_SLUG + "/" and christmas_archived(today):
+        return XMAS_ARCHIVE_BLURB
+    return GUIDE_BLURBS[h]
 FN_GUIDE_SLUG = "field-notes-quarterly-editions"
 FN_GUIDE_PUBLISHED = "2026-12-13"  # planned live date; move it if the PR merges later
 XMAS_PUBLISHED = "2026-12-01"  # planned live date; move it if the PR merges later
@@ -6939,7 +6971,7 @@ def build_christmas_cutoffs():
     body = f"""
 <article class="prose guide xmas-cutoffs">
 {crumbs(("guides/", "Guides"), (fname, "Christmas delivery order dates (2026)"))}
-<p class="eyebrow">Guide · Christmas delivery 2026 · checked {checked}, {n_posted} shops have posted a cutoff</p>
+{christmas_archive_notice()}<p class="eyebrow">Guide · Christmas delivery 2026 · checked {checked}, {n_posted} shops have posted a cutoff</p>
 <h1>{title}</h1>
 <p class="lede">Some stationery shops have posted a last day to order if you want a Christmas delivery in 2026. This page lists only those dates, taken from each shop's own page, plus recommended ship-by dates from USPS, UPS and FedEx. We last opened every source on Monday, Dec 21, 2026, around 7:24 AM ET. Dates can change, so confirm on the shop's page before you order.</p>
 {signup()}
@@ -7055,7 +7087,7 @@ def lamy_see_also():
 
 def build_guides_index():
     fname = "guides/"
-    items = "".join(f'<li><a href="{h}"><strong>{E(t)}</strong></a><br><span class="muted">{E(GUIDE_BLURBS[h])}</span></li>' for h, t in GUIDES)
+    items = "".join(f'<li><a href="{h}"><strong>{E(t)}</strong></a><br><span class="muted">{E(guide_blurb(h))}</span></li>' for h, t in GUIDES)
     body = f"""
 <article class="prose">
 {crumbs((fname, "Guides"))}
@@ -8143,7 +8175,7 @@ def build_llms_txt(updated=None):
          ]
     L += ["", "## Guides", ""]
     for h, t in GUIDES:
-        L.append(f"- [{t}]({url_for(h)}): {GUIDE_BLURBS[h]}")
+        L.append(f"- [{t}]({url_for(h)}): {guide_blurb(h)}")
     L += ["", "## Our planners, journals and printables", "",
          f"- [Shop]({url_for('shop/')}): every planner, journal and printable we make, with sizes and formats, and a short FAQ.",
          f"- [Teachers Pay Teachers resources]({url_for(TPT_PAGE_PATH)}): all {len(TPT_PRODUCTS)} classroom printables in our Teachers Pay Teachers store.",
@@ -9201,7 +9233,7 @@ def guide_search_items():
     items = []
     for h, t in GUIDES:
         name = _search_public(t)
-        blurb = _search_public(GUIDE_BLURBS.get(h, ""))
+        blurb = _search_public(guide_blurb(h) if h in GUIDE_BLURBS else "")
         if _SEARCH_BANNED.search(name) or _SEARCH_BANNED.search(blurb):
             continue
         item = {"id": "guide-" + h.strip("/"), "n": name, "t": "g", "s": blurb, "u": "/" + h, "sh": []}
