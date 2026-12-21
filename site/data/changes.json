@@ -12762,5 +12762,14 @@
   "section": "fieldnotes",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T00:22:00+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "HON A6 · Hiroko Kubota: String Telephone Until the Moon is Full",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-a6-hon-eng-hiroko-kubota-string-telephone-until-the-moon-is-full-4580812710275",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
