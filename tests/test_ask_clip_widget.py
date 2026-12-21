@@ -8,7 +8,7 @@ SITE = ROOT / "site"
 APP = (SITE / "assets" / "app.js").read_text(encoding="utf-8")
 CSS = (SITE / "assets" / "style.css").read_text(encoding="utf-8")
 DISCLAIMER = (
-    "This is an experimental feature hosted and maintained by ChatGPT. "
+    "This is an experimental feature hosted and maintained by ChatGPT, and requires a ChatGPT login. "
     "It is an AI and may make mistakes. Please contact "
 )
 MAILTO = '<a href="mailto:admin@stationerydropwatch.com">admin@stationerydropwatch.com</a>'

@@ -803,7 +803,7 @@ def tracker_page_ld(name, fname, modified):
 
 ASK_CLIP_HREF = "https://chatgpt.com/b/stationery-drop-watch"
 ASK_CLIP_DISCLAIMER = (
-    "This is an experimental feature hosted and maintained by ChatGPT. "
+    "This is an experimental feature hosted and maintained by ChatGPT, and requires a ChatGPT login. "
     "It is an AI and may make mistakes. Please contact "
     f'<a href="mailto:{PUBLIC_EMAIL}">{PUBLIC_EMAIL}</a> for any additional questions.'
 )
