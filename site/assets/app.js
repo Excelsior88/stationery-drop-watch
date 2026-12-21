@@ -879,3 +879,29 @@
     });
   });
 })();
+
+// Ask Clip: floating pill opens a disclaimer popover. No cookies, storage, or third-party requests.
+(function () {
+  const root = document.getElementById("ask-clip");
+  if (!root) return;
+  const trigger = root.querySelector(".ask-clip-trigger");
+  const panel = document.getElementById("ask-clip-panel");
+  const closeBtn = root.querySelector(".ask-clip-close");
+  if (!trigger || !panel || !closeBtn) return;
+  const setOpen = (open, restoreFocus) => {
+    panel.hidden = !open;
+    trigger.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) closeBtn.focus();
+    else if (restoreFocus) trigger.focus();
+  };
+  trigger.addEventListener("click", () => setOpen(panel.hidden, true));
+  closeBtn.addEventListener("click", () => setOpen(false, true));
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape" || panel.hidden) return;
+    e.preventDefault();
+    setOpen(false, true);
+  });
+  document.addEventListener("pointerdown", e => {
+    if (!panel.hidden && !root.contains(e.target)) setOpen(false, false);
+  });
+})();
