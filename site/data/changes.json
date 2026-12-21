@@ -13155,5 +13155,23 @@
   "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-smooth-lavender-milk-january-start",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T20:57:52+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · V&A: Leicester",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-va-leicester",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T21:07:50+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Songbird in Beige · B6 dot grid",
+  "url": "https://www.archerandolive.com/products/songbird-in-beige-notebook?variant=47683030286491",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
