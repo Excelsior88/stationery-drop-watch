@@ -1102,5 +1102,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-inkvent-2026"
+ },
+ {
+  "at": "2026-12-21T13:37:22+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Ferris Wheel Press Eightfold Fortune (2026 Lunar New Year, 20ml)",
+  "url": "https://www.gouletpens.com/products/ferris-wheel-press-eightfold-fortune-20ml-bottled-ink-lunar-new-year-edition",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "fwp-eightfold-fortune-20ml"
  }
 ]
