@@ -12824,5 +12824,24 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-20T23:43:53+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry!",
+  "url": "https://laywines.com/products/hobonichi-weeks-one-piece-magazine-very-very-merry-2027",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-20T23:51:35+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "Paletas · Pack C",
+  "url": "https://www.mlovewell.com/products/field-notes-dot-grid-memo-book-paletas-c-green",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
