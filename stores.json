@@ -30561,6 +30561,621 @@
      "source_title": "Tsuki ‘Raven’s Secret’ Limited Edition Bullet Journal ☾ · A5 (176 pages)"
     }
    ]
+  },
+  {
+   "id": "arch",
+   "name": "ARCH Art Supplies",
+   "url": "https://shop.archsupplies.com/",
+   "country": "US",
+   "platform": "shopify",
+   "indie": true,
+   "note": "Independent shop in San Francisco, California. Listed on Hobonichi's official 2027 Where to Buy list. Added Dec 21, 2026 (owner approval) under the standard Shopify-terms rule.",
+   "products": [
+    {
+     "canonical": "original-a6-en",
+     "label": "Original A6 book (English)",
+     "type": "Book",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027-english-original-book-a6-size-daily-jan-start-mon-start",
+     "source_title": "Hobonichi Techo 2027 English Original Book [A6 size/Daily/Jan start/Mon start]"
+    },
+    {
+     "canonical": "original-a6-jp",
+     "label": "Original A6 book (Japanese)",
+     "type": "Book",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techno-2027-original-book-january-start-a6-japanese-version",
+     "source_title": "Hobonichi Techno 2027 Original Book, January Start, A6, (JAPANESE)"
+    },
+    {
+     "canonical": "original-a6-jp-one-piece",
+     "label": "Original A6 book (Japanese) · One Piece Edition",
+     "type": "Book",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027-japanese-original-book-a6-size-daily-one-piece-edition",
+     "source_title": "Hobonichi Techo 2027 Japanese Original Book A6 size / Daily: ONE PIECE Edition"
+    },
+    {
+     "canonical": "original-a6-avec-jp",
+     "label": "Original Avec A6 books, 2-book set (Japanese)",
+     "type": "Book",
+     "url": "https://shop.archsupplies.com/products/hobonichi-original-book-2027-daily-6-month-x2-a6-japanese-version",
+     "source_title": "Hobonichi Techo 2027 Japanese Original Avec Books A6 size / Daily 6-month x 2 book set / Jan start / Mon start"
+    },
+    {
+     "canonical": "cousin-a5-en",
+     "label": "Cousin A5 book (English)",
+     "type": "Book",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027-english-cousin-book-a5-size-daily-jan-start-mon-start",
+     "source_title": "Hobonichi Techo 2027 English Cousin Book A5 size / Daily / Jan start / Mon start"
+    },
+    {
+     "canonical": "cousin-avec-a5-jp",
+     "label": "Cousin Avec A5 books, 2-book set (Japanese)",
+     "type": "Book",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027-japanese-cousin-avec-books-a5-size-daily-6-month-x-2-book-set-jan-start-mon-start",
+     "source_title": "Hobonichi Techo 2027 Japanese Cousin Avec Books [A5 size/Daily 6-month x 2 book set/Jan start/Mon start]"
+    },
+    {
+     "canonical": "dayfree-a6-jp",
+     "label": "Day-Free A6 book (Japanese)",
+     "type": "Book",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027-japanese-day-free-book-a5-size-monthly-jan-start-mon-start",
+     "source_title": "Hobonichi Techo 2027 Japanese Day-Free Book A6 size / Monthly / Jan start / Mon start"
+    },
+    {
+     "canonical": "cover-a6-5y-kubota",
+     "label": "A6 5-year cover · Hiroko Kubota: The Sea's Dream at Dawn",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027-hiroko-kubota-the-sea-s-dream-at-dawn-5-year-techo-cover-a6",
+     "source_title": "Hobonichi Techo 2027 Hiroko Kubota: The Sea’s Dream at Dawn [5-Year Techo Cover/A6)"
+    },
+    {
+     "canonical": "cover-a5-5y-kubota",
+     "label": "A5 5-year cover · Hiroko Kubota: The Sea's Dream at Dawn",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027-hiroko-kubota-the-sea-s-dream-at-dawn-5-year-techo-large-cover-a5",
+     "source_title": "Hobonichi Techo 2027 Hiroko Kubota: The Sea’s Dream at Dawn [5-Year Techo Large Cover/A5)"
+    },
+    {
+     "canonical": "cover-a6-clear-blue",
+     "label": "A6 cover · Colors: Black x Clear Blue",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-hon-2027-a6-colors-black-x-clear-blue-cover",
+     "source_title": "Hobonichi Techo Cover 2027, A6, Colors: Black x Clear Blue"
+    },
+    {
+     "canonical": "cover-a6-colors-blue-parasol",
+     "label": "A6 cover · Colors: Blue Parasol",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-cover-2027-a6-colors-colors-colors-blue-parasol",
+     "source_title": "Hobonichi Techo Cover 2027, A6, Colors: Blue Parasol"
+    },
+    {
+     "canonical": "cover-a6-moomin",
+     "label": "A6 cover · Moomin: My Yard (Pale Mint)",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-cover-2027-a6-moomin-my-yard-pale-mint",
+     "source_title": "Hobonichi Techo Cover 2027, A6, Moomin: My Yard (Pale Mint)"
+    },
+    {
+     "canonical": "cover-a6-akiko-miyakoshi-airport",
+     "label": "A6 cover · Akiko Miyakoshi: An Airport at Night",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-cover-2027-a6-akiko-miyakoshi-an-airport-at-night",
+     "source_title": "Hobonichi Techo Cover 2027, A6,Akiko Miyakoshi: An Airport at Night"
+    },
+    {
+     "canonical": "cover-a6-white-cat-house",
+     "label": "A6 cover · Yumi Kitagishi: White Cat House",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-cover-2027-a6-yumi-kitagishi-white-cat-house",
+     "source_title": "Hobonichi Techo Cover 2027, A6, Yumi Kitagishi: White Cat House"
+    },
+    {
+     "canonical": "cover-a6-yoshie-watanabe-petit-bloom",
+     "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-cover-2027-a6-yoshie-watanabe-petit-bloom",
+     "source_title": "Hobonichi Techo Cover 2027, A6, Yoshie Watanabe: Petit Bloom"
+    },
+    {
+     "canonical": "cover-a6-op-going-merry",
+     "label": "A6 cover · ONE PIECE magazine: Going Merry Go!",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027-a6-one-piece-magazine-going-merry-go-cover",
+     "source_title": "Hobonichi Techo 2027, A6, One Piece Magazine: Going Merry Go! Cover"
+    },
+    {
+     "canonical": "cover-a5-clear-blue",
+     "label": "A5 cover · Colors: Black x Clear Blue",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-cover-2027-a5-colors-black-x-clear-blue",
+     "source_title": "Hobonichi Cousin Techo Cover 2027, A5, Colors: Black x Clear Blue"
+    },
+    {
+     "canonical": "cover-a5-colors-chiffon-greige",
+     "label": "A5 cover · Colors: Chiffon Greige",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-cover-2027-a5-colors-chiffon-greige",
+     "source_title": "Hobonichi Cousin Techo Cover 2027, A5, Colors: Chiffon Greige"
+    },
+    {
+     "canonical": "cover-a5-colors-misty-cedar",
+     "label": "A5 cover · Colors: Misty Cedar",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-cover-2027-a5-colors-misty-cedar",
+     "source_title": "Hobonichi Cousin Techo Cover 2027, A5, Colors: Misty Cedar"
+    },
+    {
+     "canonical": "cover-a5-colors-mango-latte",
+     "label": "A5 cover · Colors: Mango Latte",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-cover-2027-a5-colors-mango-latte",
+     "source_title": "Hobonichi Cousin Techo Cover 2027, A5, Colors: Mango Latte"
+    },
+    {
+     "canonical": "cover-a5-moomin-my-yard-pink-gray",
+     "label": "A5 cover · Moomin: My Yard (Pink Gray)",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-cover-2027-a5-moomin-my-yard-pink-gray",
+     "source_title": "Hobonichi Cousin Techo Cover 2027, A5, Moomin: My Yard (Pink Gray)"
+    },
+    {
+     "canonical": "cover-a5-akiko-miyakoshi-airport",
+     "label": "A5 cover · Akiko Miyakoshi: An Airport at Night",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-cover-2027-a5-akiko-miyakoshi-an-airport-at-night",
+     "source_title": "Hobonichi Cousin Techo Cover 2027, A5, Akiko Miyakoshi: An Airport at Night"
+    },
+    {
+     "canonical": "cover-a5-yoshie-watanabe-petit-bloom",
+     "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-cover-2027-a5-yoshie-watanabe-petit-bloom",
+     "source_title": "Hobonichi Cousin Techo Cover 2027, A5, Yoshie Watanabe: Petit Bloom"
+    },
+    {
+     "canonical": "cover-a5-chamomile",
+     "label": "A5 cover · Colors: Chamomile Mint",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-cover-2027-a5-colors-chamomile-mint",
+     "source_title": "Hobonichi Cousin Techo Cover 2027, A5, Colors: Chamomile Mint"
+    },
+    {
+     "canonical": "cover-a5-op-going-merry",
+     "label": "A5 cover · ONE PIECE magazine: Going Merry Go!",
+     "type": "Cover",
+     "url": "https://shop.archsupplies.com/products/hobonichi-cousin-techo-cover-2027-a5-one-piece-magazine-going-merry-go",
+     "source_title": "Hobonichi Cousin Techo Cover 2027, A5, ONE PIECE magazine: Going Merry Go!"
+    },
+    {
+     "canonical": "hon-a6-kitagishi-tea-room",
+     "label": "HON A6 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room",
+     "type": "HON",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-hon-2027-a6-yumi-kitagishi-white-cat-and-rabbit-s-tea-room",
+     "source_title": "Hobonichi Techo HON 2027, A6, Yumi Kitagishi: White Cat and Rabbit’s Tea Room"
+    },
+    {
+     "canonical": "hon-a6-kubota-string-telephone",
+     "label": "HON A6 · Hiroko Kubota: String Telephone Until the Moon is Full",
+     "type": "HON",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-hon-2027-a6-hiroko-kubota-string-telephone-until-the-moon-is-full",
+     "source_title": "Hobonichi Techo HON 2027, A6, Hiroko Kubota: String Telephone Until the Moon is Full"
+    },
+    {
+     "canonical": "hon-a6-va-vine",
+     "label": "HON A6 · V&A Series: Vine",
+     "type": "HON",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-hon-2027-a6-v-a-series-vine",
+     "source_title": "Hobonichi Techo HON 2027, A6, V&A Series: Vine"
+    },
+    {
+     "canonical": "hon-a5-kitagishi-tea-room",
+     "label": "HON A5 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room",
+     "type": "HON",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-hon-2027-a6-yumi-kitagishi-white-cat-and-rabbit-s-tea-room-1",
+     "source_title": "Hobonichi Techo HON 2027, A5, Yumi Kitagishi: White Cat and Rabbit’s Tea Room"
+    },
+    {
+     "canonical": "hon-a5-kubota-string-telephone",
+     "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full",
+     "type": "HON",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-hon-2027-a5-hiroko-kubota-string-telephone-until-the-moon-is-full",
+     "source_title": "Hobonichi Techo HON 2027, A5, Hiroko Kubota: String Telephone Until the Moon is Full"
+    },
+    {
+     "canonical": "weeks-sea-glass",
+     "label": "Weeks · Colors: Sea Glass",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-colors-sea-glass",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Colors: Sea Glass"
+    },
+    {
+     "canonical": "weeks-natal-lucky-swallow",
+     "label": "Weeks · Natal Design: Lucky Swallow",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-natal-design-lucky-swallow-hardcover-book-weekly-horizontal-eng",
+     "source_title": "Hobonichi Techo Weeks 2027 Natal Design: Lucky Swallow Hardcover Book / Weekly Horizontal / ENG"
+    },
+    {
+     "canonical": "weeks-canaria-yellow",
+     "label": "Weeks · Colors: Canaria Yellow",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-canaria-yellow",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Colors: Canaria Yellow"
+    },
+    {
+     "canonical": "weeks-poppy-red",
+     "label": "Weeks · Colors: Poppy Red",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-poppy-red",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Colors: Poppy Red"
+    },
+    {
+     "canonical": "weeks-midnight-blue",
+     "label": "Weeks · Colors: Midnight Blue",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-midnight-blue",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Colors: Midnight Blue"
+    },
+    {
+     "canonical": "weeks-pink-sapphire",
+     "label": "Weeks · Colors: Pink Sapphire",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-pink-sapphire",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Colors: Pink Sapphire"
+    },
+    {
+     "canonical": "weeks-moomin-table",
+     "label": "Weeks · Moomin: At the Table",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-moomin-at-the-table",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Moomin: At the Table"
+    },
+    {
+     "canonical": "weeks-moomin-snufkin",
+     "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-moomin-a-day-in-the-life-of-snufkin",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Moomin: A Day in the Life of Snufkin"
+    },
+    {
+     "canonical": "weeks-white-cat",
+     "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-yumi-kitagishi-white-cat-wallpaper",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Yumi Kitagishi: White Cat Wallpaper"
+    },
+    {
+     "canonical": "weeks-meteor-shower",
+     "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-hiroko-kubota-meteor-shower-in-the-light-blue-forest",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Hiroko Kubota: Meteor Shower in the Light Blue Forest"
+    },
+    {
+     "canonical": "weeks-once-in-spring",
+     "label": "Weeks · Akiko Miyakoshi: Once, in Spring",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-akiko-miyakoshi-once-in-spring",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Akiko Miyakoshi: Once, in Spring"
+    },
+    {
+     "canonical": "weeks-lionni-frederick",
+     "label": "Weeks · Leo Lionni: Frederick (Poet)",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-leo-lionni-frederick-poet",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Leo Lionni: Frederick (Poet)"
+    },
+    {
+     "canonical": "weeks-va-leicester",
+     "label": "Weeks · V&A: Leicester",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-v-a-series-leicester",
+     "source_title": "Hobonichi Techo Weeks 2027 English - V&A Series: Leicester"
+    },
+    {
+     "canonical": "weeks-va-welcome",
+     "label": "Weeks · V&A: Welcome to the V&A",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-v-a-series-welcome",
+     "source_title": "Hobonichi Techo Weeks 2027 English - V&A Series:Welcome"
+    },
+    {
+     "canonical": "weeks-watanabe-petit-bloom",
+     "label": "Weeks · Yoshie Watanabe: Petit Bloom",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-yoshie-watanabe-petit-bloom",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Yoshie Watanabe: Petit Bloom"
+    },
+    {
+     "canonical": "weeks-mother-mr-saturn",
+     "label": "Weeks · MOTHER: Mr. Saturn Pattern",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-mother-mr-saturn-pattern",
+     "source_title": "Hobonichi Techo Weeks 2027 English - MOTHER: Mr. Saturn Pattern"
+    },
+    {
+     "canonical": "weeks-sheep",
+     "label": "Weeks · Bow & Tie: Sheep Sheep Sheep",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-bow-tie-sheep-sheep-sheep",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Bow & Tie: Sheep Sheep Sheep"
+    },
+    {
+     "canonical": "weeks-starlight",
+     "label": "Weeks · tanakadaisuke: Starlight",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-tanakadaisuke-starlight",
+     "source_title": "Hobonichi Techo Weeks 2027 English - tanakadaisuke: Starlight"
+    },
+    {
+     "canonical": "weeks-candy-dream",
+     "label": "Weeks · Bow & Tie: Candy Dream",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-bow-tie-candy-dream",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Bow & Tie: Candy Dream"
+    },
+    {
+     "canonical": "weeks-floral-remedy",
+     "label": "Weeks · Liberty Fabrics: Floral Remedy",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-liberty-fabrics-floral-remedy",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Liberty Fabrics: Floral Remedy"
+    },
+    {
+     "canonical": "weeks-paper-frosty-jade",
+     "label": "Weeks · Paper Series: Frosty Jade",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-hobonichi-techo-weeks-2027-english-hobonichi-techo-weeks-2027-english-paper-series-frosty-jade",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Paper Series: Frosty Jade"
+    },
+    {
+     "canonical": "weeks-paper-black-argyle",
+     "label": "Weeks · Paper Series: Black Argyle",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-paper-series-black-argyle",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Paper Series: Black Argyle"
+    },
+    {
+     "canonical": "weeks-smooth-lavender-milk",
+     "label": "Weeks · Smooth: Lavender Milk",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-paper-series-smooth-lavender-milk",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Smooth: Lavender Milk"
+    },
+    {
+     "canonical": "weeks-smooth-cafe-au-lait",
+     "label": "Weeks · Smooth: Café au Lait",
+     "type": "Weeks",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-smooth-cafe-au-lait",
+     "source_title": "Hobonichi Techo Weeks 2027 English - Smooth: Café au Lait"
+    },
+    {
+     "canonical": "weeks-mega-sneaker-lime-green",
+     "label": "Weeks Mega · Sneaker: Lime Green",
+     "type": "Weeks Mega",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-mega-english-sneaker-lime-green",
+     "source_title": "Hobonichi Techo Weeks Mega 2027 English - Sneaker: Lime Green"
+    },
+    {
+     "canonical": "weeks-mega-sneaker-mandarin-orange",
+     "label": "Weeks Mega · Sneaker: Mandarin Orange",
+     "type": "Weeks Mega",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-sneaker-mandarin-orange",
+     "source_title": "Hobonichi Techo Weeks Mega 2027 English - Sneaker: Mandarin Orange"
+    },
+    {
+     "canonical": "weeks-mega-sea-glass",
+     "label": "Weeks Mega · Colors: Sea Glass",
+     "type": "Weeks Mega",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-colors-sea-glass",
+     "source_title": "Hobonichi Techo Weeks Mega 2027 English - Colors: Sea Glass"
+    },
+    {
+     "canonical": "weeks-mega-canaria-yellow",
+     "label": "Weeks Mega · Colors: Canaria Yellow",
+     "type": "Weeks Mega",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-colors-canaria-yellow",
+     "source_title": "Hobonichi Techo Weeks Mega 2027 English - Colors: Canaria Yellow"
+    },
+    {
+     "canonical": "weeks-mega-poppy-red",
+     "label": "Weeks Mega · Colors: Poppy Red",
+     "type": "Weeks Mega",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-colors-poppy-red",
+     "source_title": "Hobonichi Techo Weeks Mega 2027 English - Colors: Poppy Red"
+    },
+    {
+     "canonical": "weeks-mega-midnight-blue",
+     "label": "Weeks Mega · Colors: Midnight Blue",
+     "type": "Weeks Mega",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-colors-midnight-blue",
+     "source_title": "Hobonichi Techo Weeks Mega 2027 English - Colors: Midnight Blue"
+    },
+    {
+     "canonical": "weeks-mega-pink-sapphire",
+     "label": "Weeks Mega · Colors: Pink Sapphire",
+     "type": "Weeks Mega",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-colors-pink-sapphire",
+     "source_title": "Hobonichi Techo Weeks Mega 2027 English - Colors: Pink Sapphire"
+    },
+    {
+     "canonical": "weeks-mega-sheep",
+     "label": "Weeks Mega · Bow & Tie: Sheep Sheep Sheep",
+     "type": "Weeks Mega",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-bow-tie-sheep-sheep-sheep",
+     "source_title": "Hobonichi Techo Weeks Mega 2027 English - Bow & Tie: Sheep Sheep Sheep"
+    },
+    {
+     "canonical": "weeks-mega-candy-dream",
+     "label": "Weeks Mega · Bow & Tie: Candy Dream",
+     "type": "Weeks Mega",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-bow-tie-candy-dream",
+     "source_title": "Hobonichi Techo Weeks Mega 2027 English - Bow & Tie: Candy Dream"
+    },
+    {
+     "canonical": "hobo-graph-a5",
+     "label": "Hobonichi · Graph notebook A5",
+     "type": "Graph notebook",
+     "url": "https://shop.archsupplies.com/products/hobonichi-graph-notebook-size-a6-or-a5",
+     "source_title": "Hobonichi Graph Notebook, A5",
+     "section": "everyday"
+    },
+    {
+     "canonical": "hobo-blank-a5",
+     "label": "Hobonichi · Blank notebook A5",
+     "type": "Blank notebook",
+     "url": "https://shop.archsupplies.com/products/hobonichi-blank-notebook-size-a6-or-a5",
+     "source_title": "Hobonichi Blank Notebook, A5",
+     "section": "everyday"
+    },
+    {
+     "canonical": "hobo-lined-a5",
+     "label": "Hobonichi · Lined notebook A5",
+     "type": "Ruled notebook",
+     "url": "https://shop.archsupplies.com/products/hobonichi-lined-notebook-size-a6-or-a5",
+     "source_title": "Hobonichi Lined Notebook, A5",
+     "section": "everyday"
+    },
+    {
+     "canonical": "hobo-lined-a6",
+     "label": "Hobonichi · Lined notebook A6",
+     "type": "Ruled notebook",
+     "url": "https://shop.archsupplies.com/products/hobonichi-lined-notebook-a6",
+     "source_title": "Hobonichi Lined Notebook, A6",
+     "section": "everyday"
+    },
+    {
+     "canonical": "hobo-blank-a6",
+     "label": "Hobonichi · Blank notebook A6",
+     "type": "Blank notebook",
+     "url": "https://shop.archsupplies.com/products/hobonichi-blank-notebook-a6",
+     "source_title": "Hobonichi Blank Notebook, A6",
+     "section": "everyday"
+    },
+    {
+     "canonical": "hobo-graph-a6",
+     "label": "Hobonichi · Graph notebook A6",
+     "type": "Graph notebook",
+     "url": "https://shop.archsupplies.com/products/hobonichi-graph-notebook-a6",
+     "source_title": "Hobonichi Graph Notebook, A6",
+     "section": "everyday"
+    },
+    {
+     "canonical": "hobo-makino-a5",
+     "label": "Hobonichi · Tomitaro Makino graph notebook A5",
+     "type": "Graph notebook",
+     "url": "https://shop.archsupplies.com/products/hobonichi-a5-graph-notebook-tomitaro-makino-yamazakura",
+     "source_title": "Hobonichi A5 Graph Notebook, Tomitaro Makino: Yamazakura",
+     "section": "everyday"
+    },
+    {
+     "canonical": "hobo-makino-a6",
+     "label": "Hobonichi · Tomitaro Makino graph notebook A6",
+     "type": "Graph notebook",
+     "url": "https://shop.archsupplies.com/products/hobonichi-a6-graph-notebook-tomitaro-makino-yamazakura",
+     "source_title": "Hobonichi A6 Graph Notebook, Tomitaro Makino: Yamazakura",
+     "section": "everyday"
+    },
+    {
+     "canonical": "hobo-moomin-a6",
+     "label": "Hobonichi · Moomin graph notebook A6",
+     "type": "Graph notebook",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027moomin-hobonichi-graph-notebook-a6-moomin?variant=51808843268374",
+     "variant_id": 51808843268374,
+     "source_title": "Hobonichi Techo 2027 Moomin: Hobonichi Graph Notebook A6 or A5 Size - Moomin · A6",
+     "section": "everyday"
+    },
+    {
+     "canonical": "hobo-moomin-a5",
+     "label": "Hobonichi · Moomin graph notebook A5",
+     "type": "Graph notebook",
+     "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027moomin-hobonichi-graph-notebook-a6-moomin?variant=51808843301142",
+     "variant_id": 51808843301142,
+     "source_title": "Hobonichi Techo 2027 Moomin: Hobonichi Graph Notebook A6 or A5 Size - Moomin · A5",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://shop.archsupplies.com/products/rhodia-no-13?variant=40949675720751",
+     "variant_id": 40949675720751,
+     "source_title": "Rhodia Graph Pads, Various Sizes · 6 x 8 ¼ \" (No. 16) / Orange",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-16-graph",
+     "label": "No. 16 A5 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://shop.archsupplies.com/products/rhodia-no-13?variant=40949675753519",
+     "variant_id": 40949675753519,
+     "source_title": "Rhodia Graph Pads, Various Sizes · 6 x 8 ¼ \" (No. 16) / Black",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Orange",
+     "type": "Graph pad",
+     "url": "https://shop.archsupplies.com/products/rhodia-no-13?variant=40949675786287",
+     "variant_id": 40949675786287,
+     "source_title": "Rhodia Graph Pads, Various Sizes · 8 ¼ x 11 ¾ \" (No. 18) / Orange",
+     "section": "everyday"
+    },
+    {
+     "canonical": "rhodia-pad-18-graph",
+     "label": "No. 18 A4 pad · graph · Black",
+     "type": "Graph pad",
+     "url": "https://shop.archsupplies.com/products/rhodia-no-13?variant=40949675819055",
+     "variant_id": 40949675819055,
+     "source_title": "Rhodia Graph Pads, Various Sizes · 8 ¼ x 11 ¾ \" (No. 18) / Black",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-weekly-nb-dotted-a5-2027",
+     "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Black",
+     "type": "Planner",
+     "url": "https://shop.archsupplies.com/products/leuchtturm1917-2027-weekly-planner-notebook-a5-in-various-colors-english?variant=51701027504406",
+     "variant_id": 51701027504406,
+     "source_title": "LEUCHTTURM1917 2027 Weekly Planner & Notebook A5 in Various Colors (English) · Black",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-weekly-nb-dotted-a5-2027",
+     "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Cherry",
+     "type": "Planner",
+     "url": "https://shop.archsupplies.com/products/leuchtturm1917-2027-weekly-planner-notebook-a5-in-various-colors-english?variant=51701052539158",
+     "variant_id": 51701052539158,
+     "source_title": "LEUCHTTURM1917 2027 Weekly Planner & Notebook A5 in Various Colors (English) · Cherry",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-weekly-nb-dotted-a5-2027",
+     "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Forest Green",
+     "type": "Planner",
+     "url": "https://shop.archsupplies.com/products/leuchtturm1917-2027-weekly-planner-notebook-a5-in-various-colors-english?variant=51701027537174",
+     "variant_id": 51701027537174,
+     "source_title": "LEUCHTTURM1917 2027 Weekly Planner & Notebook A5 in Various Colors (English) · Forest",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-weekly-nb-dotted-a5-2027",
+     "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Indigo",
+     "type": "Planner",
+     "url": "https://shop.archsupplies.com/products/leuchtturm1917-2027-weekly-planner-notebook-a5-in-various-colors-english?variant=51701052571926",
+     "variant_id": 51701052571926,
+     "source_title": "LEUCHTTURM1917 2027 Weekly Planner & Notebook A5 in Various Colors (English) · Indigo",
+     "section": "everyday"
+    },
+    {
+     "canonical": "lt-weekly-nb-dotted-a5-2027",
+     "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Sunflower",
+     "type": "Planner",
+     "url": "https://shop.archsupplies.com/products/leuchtturm1917-2027-weekly-planner-notebook-a5-in-various-colors-english?variant=51701027602710",
+     "variant_id": 51701027602710,
+     "source_title": "LEUCHTTURM1917 2027 Weekly Planner & Notebook A5 in Various Colors (English) · Sunflower",
+     "section": "everyday"
+    }
+   ]
   }
  ]
 }

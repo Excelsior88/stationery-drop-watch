@@ -33,6 +33,7 @@ SNUFKIN = {
     "zakkajoy": "https://zakkajoy.com/products/hobonichi-techo-weeks-2027-planner-moomin-a-day-in-the-life-of-snufkin",
     "minimaru": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-moomin-a-day-in-the-life-of-snufkin-4580812709859",
     "takenote": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-moomin-a-day-in-the-life-of-snufkin",
+    "arch": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-moomin-a-day-in-the-life-of-snufkin",  # added Dec 21, 2026: ARCH Art Supplies
 }
 POPPY = {
     "1101": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
@@ -51,6 +52,7 @@ POPPY = {
     "hunterpaper": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-colours-poppy-red-january-start",
     "minimaru": "https://minimaru.com/products/hobonichi-techo-2027-weeks-mega-eng-colours-poppy-red-4580812710077",
     # takenote: Weeks Mega Poppy Red listing removed Dec 14, 2026 (404, no longer in Take Note products.json)
+    "arch": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-colors-poppy-red",  # added Dec 21, 2026: ARCH Art Supplies
 }
 # Shops that list the standard-size Weeks Poppy Red (JAN 4580812709736), a different book. Never on the Mega page.
 STANDARD_POPPY = ("https://zakkajoy.com/products/hobonichi-techo-weeks-2027-planner-poppy-red",

@@ -46,12 +46,12 @@ class CatalogTests(unittest.TestCase):
 
     def test_checked_shop_count_is_29_with_the_replacements(self):
         checked = {s["id"] for s in self.cfg["stores"] if s["products"] and s["platform"] in ("shopify", "hobonichi") and not s.get("link_only")}  # Nov 23: link-only shops are not checked
-        self.assertEqual(len(checked), 29)  # +Bosc Dec 12, 2026; Laywine's checked again from Nov 26, 2026 (written permission)
+        self.assertEqual(len(checked), 30)  # +ARCH Art Supplies Dec 21, 2026; +Bosc Dec 12, 2026; Laywine's checked again from Nov 26, 2026 (written permission)
         link_only = {s["id"] for s in self.cfg["stores"] if s.get("link_only")}
         self.assertTrue(NEW_STORES - link_only <= checked)  # Milligram is link-only since Nov 23
         self.assertTrue({"hunterpaper", "zakkajoy", "colorswatch", "greenstar"} <= checked)  # Nov 23 Hobonichi shops
         self.assertFalse(link_only & checked)
-        self.assertEqual(site.N_STORES, 29)  # +Bosc Dec 12, 2026
+        self.assertEqual(site.N_STORES, 30)  # +ARCH Art Supplies Dec 21, 2026; +Bosc Dec 12, 2026
 
     def test_new_shops_track_only_products_we_already_track(self):
         canon = {c["id"] for c in self.cfg["canonical"]}

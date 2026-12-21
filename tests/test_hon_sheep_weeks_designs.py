@@ -68,6 +68,7 @@ ONCE_SHOPS = {
     "colorswatch": "https://mycolorswatch.com/products/hobonichi-techo-2027-weeks-akiko-miyakoshi-once-in-spring",  # added Nov 23, 2026 (new Hobonichi shops)
     "minimaru": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-akiko-miyakoshi-once-in-spring-4580812709774",  # added Nov 23, 2026 (Minimaru / Take Note)
     "takenote": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-akiko-miyakoshi-once-in-spring",  # added Nov 23, 2026 (Minimaru / Take Note)
+    "arch": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-akiko-miyakoshi-once-in-spring",  # added Dec 21, 2026: ARCH Art Supplies
 }
 
 METEOR_SHOPS = {
@@ -87,6 +88,7 @@ METEOR_SHOPS = {
     "hunterpaper": "https://hunterpaperco.com/products/hobonichi-weeks-2027-hiroko-kubota-meteor-shower-in-the-light-blue-forest-january-start",  # added Nov 23, 2026 (new Hobonichi shops)
     "zakkajoy": "https://zakkajoy.com/products/hobonichi-techo-weeks-2027-planner-meteor-shower-in-the-light-blue-forest",  # added Nov 23, 2026 (new Hobonichi shops)
     "minimaru": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-hiroko-kubota-meteor-shower-in-the-light-blue-forest-4580812709767",  # added Nov 23, 2026 (Minimaru / Take Note)
+    "arch": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-hiroko-kubota-meteor-shower-in-the-light-blue-forest",  # added Dec 21, 2026: ARCH Art Supplies
 }
 
 SKIPPED_NO_LISTING = {
