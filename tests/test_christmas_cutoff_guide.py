@@ -174,8 +174,8 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         text = visible(html)
         posted_ids = set(site.XMAS_POSTED_IDS)
         names = site.tracked_shop_names()
-        self.assertEqual(len(posted_ids), 15)  # Atlas Stationers added Dec 18, 2026 (Greenstar Paperie Dec 17)
-        self.assertEqual(len(names) - 15, 20)  # Bosc Paper Supply Co. added Dec 12, 2026
+        self.assertEqual(len(posted_ids), 16)  # JetPens added Dec 21, 2026 (Atlas Stationers Dec 18)
+        self.assertEqual(len(names) - 16, 19)  # Bosc Paper Supply Co. added Dec 12, 2026
         for sid, name in names.items():
             if sid in posted_ids:
                 continue
@@ -187,9 +187,12 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
     def test_does_not_invent_cutoffs(self):
         html = doc()
         text = visible(html)
-        # JetPens must appear only as not posted, never with a made-up date
+        # JetPens moved to the posted table on Dec 21, 2026, with the dated cutoff on its Shipping Information page
         not_posted = text[text.index("shops that haven't posted yet"):]
-        self.assertIn("JetPens", not_posted)
+        not_posted_table = not_posted[:not_posted.index("When do USPS")]
+        self.assertNotIn("JetPens", not_posted_table)
+        self.assertIn("Order by Monday, December 21 with FedEx Standard Overnight, for delivery by Christmas.", text)
+        self.assertIn("https://www.jetpens.com/help/Shipping_Information", html)
         self.assertNotIn("order by about Dec", text.lower())
         self.assertNotIn("Designphil", text)
         self.assertNotIn("MIDORI", text)
@@ -262,14 +265,14 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         html = doc()
         self.assertIn(
             '<p class="eyebrow">Guide · Christmas delivery 2026 · checked '
-            '<time class="time-instant" datetime="2026-12-20T07:17:00-05:00">Dec 20, 7:17 AM ET</time>'
-            ', 15 shops have posted a cutoff</p>',
+            '<time class="time-instant" datetime="2026-12-21T07:24:00-05:00">Dec 21, 7:24 AM ET</time>'
+            ', 16 shops have posted a cutoff</p>',
             html,
         )
         self.assertNotIn("&lt;time", html)
         lede = re.search(r'<p class="lede">(.*?)</p>', html, re.S).group(1)
         # Plain text (no time tag): local-time.js would otherwise rewrite a time tag and repeat the date.
-        self.assertIn("around 7:17 AM ET", lede)
+        self.assertIn("around 7:24 AM ET", lede)
         self.assertNotIn("<time", lede)
         self.assertNotIn("at Dec 1", lede)
 

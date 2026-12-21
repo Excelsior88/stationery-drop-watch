@@ -75,8 +75,9 @@ def normalize_stock_file(path):
             s[k] = FIXED_TIME
     if isinstance(s.get("summary"), dict):
         s["summary"] = {k: 0 for k in s["summary"]}
-    if "not_checked" in s:
-        s["not_checked"] = []
+    # not_checked lists shops that are listed but never stock-checked (JetPens). It holds no
+    # checker status, and the Christmas guide requires every posted shop id to be a listed shop,
+    # so it is kept: clearing it made the normalized build fail once JetPens posted a cutoff (Dec 21, 2026).
     _normalize_rows(s.get("products", []))
     path.write_text(json.dumps(s, indent=1, ensure_ascii=False) + "\n")
 
