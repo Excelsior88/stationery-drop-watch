@@ -1622,11 +1622,74 @@ def restock_groups(events):
         groups[key].append(c)
     return [groups[k] for k in order]
 
+_FEED_COLOR_TAIL = re.compile(
+    r"(?: · | \| | - )("
+    r"Navy Blue|Sapphire Blue|Purple 26|Purple26|Midnight Blue|"
+    r"Iris|Anise|Black|Midnight|Orange|Peacock|Poppy|Purple|Rosewood|Sage|Sapphire|Silver|Turquoise|"
+    r"Raspberry|Beige|Tangerine|Yellow|Lilac|Taupe|White|Navy"
+    r")\s*$",
+    re.I,
+)
+_FEED_COLOR_IN = re.compile(r"\bin ([A-Za-z][A-Za-z0-9 ]+?)(?:\s+-\s+|$)", re.I)
+_FEED_COLOR_DOTTED = re.compile(
+    r"\b(Navy Blue|Sapphire Blue|Black|Navy|Sage)\b(?:\s*[·|-]\s*(?:Dotted|Dotgrid|Dot Grid))?\s*$",
+    re.I,
+)
+_FEED_COLOR_MID = re.compile(
+    r"Hardcover\s*-\s*(Navy Blue|Sapphire Blue|Black|Navy|Sage)\s*-",
+    re.I,
+)
+
+
+def restock_variant_bits(product, label):
+    """Color and size named by this listing, for feed rows that share a base product title."""
+    title = product.get("title") or ""
+    bits = []
+    size = listing_size(product)
+    if size and size.lower() not in (label or "").lower():
+        bits.append(size)
+    color = ""
+    m = _FEED_COLOR_TAIL.search(title)
+    if m:
+        color = m.group(1)
+    if not color:
+        m = _FEED_COLOR_IN.search(title)
+        if m:
+            color = m.group(1).strip()
+    if not color:
+        m = _FEED_COLOR_MID.search(title)
+        if m:
+            color = m.group(1)
+    if not color:
+        m = _FEED_COLOR_DOTTED.search(title)
+        if m:
+            color = m.group(1)
+    if color and color.lower() not in (label or "").lower() and color not in bits:
+        bits.append(color)
+    return bits
+
+
+def restock_feed_label(event):
+    """Feed link text. Shared base titles (Goalbook colors, Leuchtturm colors) get the variant color/size."""
+    label = event.get("label") or ""
+    hits = [p for p in stock["products"] if p.get("url") == event.get("url")]
+    if len(hits) != 1:
+        return label
+    product = hits[0]
+    siblings = [p for p in stock["products"]
+                if p.get("store_id") == product.get("store_id") and p.get("label") == product.get("label")]
+    if len(siblings) < 2:
+        return label
+    extra = [bit for bit in restock_variant_bits(product, label) if bit]
+    return label + "".join(f" · {bit}" for bit in extra) if extra else label
+
+
 def restock_feed_item(c, extra=""):
     """One listing: current availability, the newest restock, and any earlier ones in this list collapsed."""
     events = c if isinstance(c, list) else [c]
     newest = events[0]
-    st, label = availability_now(newest["url"])
+    st, status_label = availability_now(newest["url"])
+    feed_label = restock_feed_label(newest)
     ex = extra(newest) if callable(extra) else extra
     earlier = events[1:]
     history = ""
@@ -1637,8 +1700,8 @@ def restock_feed_item(c, extra=""):
         history = f'<details class="feed-history"><summary>Earlier {word} ({n})</summary>{rows}</details>'
     # Current status leads. A restock that has since sold out is not styled as still available.
     tone = {"in_stock": "live", "preorder": "hold", "sold_out": "sold"}.get(st, "past")
-    return f"""<li class="feed-item" data-tone="{tone}" data-now="{E(st)}"><span class="feed-now">now <span class="badge {E(st)}">{E(label)}</span></span>
-  <span class="feed-body"><a href="{E(newest['url'])}" rel="noopener" target="_blank">{E(newest['label'])}</a> <span class="muted">at {E(newest['store'])}</span>
+    return f"""<li class="feed-item" data-tone="{tone}" data-now="{E(st)}"><span class="feed-now">now <span class="badge {E(st)}">{E(status_label)}</span></span>
+  <span class="feed-body"><a href="{E(newest['url'])}" rel="noopener" target="_blank">{E(feed_label)}</a> <span class="muted">at {E(newest['store'])}</span>
   {ex}<span class="feed-when">restocked {time_tag(newest['at'])}</span></span>{history}</li>"""
 
 def restock_feed(events, extra="", feed_id="restocks", limit=None):
@@ -2029,15 +2092,18 @@ def build_privacy():
     body = f"""
 <article class="prose">
 {crumbs((fname, "Privacy"))}
-{eyebrow("Privacy", "updated Dec 8, 2026")}
+{eyebrow("Privacy", "updated Dec 21, 2026")}
 <h1>Privacy</h1>
 <p class="lede">What this site collects, who handles it, and how to reach us. In short: your email address if you sign up for alerts, plus page-view and performance statistics from Cloudflare Web Analytics. The site sets no cookies and runs no ad trackers.</p>
 <h2>Email alerts (Kit)</h2>
 <p>If you sign up for restock alerts, your email address and the trackers you pick (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes) go to <a href="https://kit.com" target="_blank" rel="noopener">Kit</a>, the service that stores the list and sends the emails. Kit sends a confirmation email first; we only add the address to the list after you click the link. We use it only to send restock alerts for the trackers you chose and occasional site updates. Every email has an unsubscribe link, and you can also email us to be removed. Kit's own privacy policy is at <a href="https://kit.com/privacy" target="_blank" rel="noopener">kit.com/privacy</a>.</p>
+<p>When you sign up you choose how often we email you. Instant alerts send every restock right away, which can mean multiple emails per day when items drop. Daily roundup is one evening email at 8:30 PM ET covering only the trackers you picked, with what's still in stock and what's already sold out. You can switch later from a link in a restock email. That link opens stationerydropwatch.com/api/email-prefs with your address filled in. Opening the link does not change anything: the page asks you to confirm the switch and complete a Cloudflare Turnstile check, and we update Kit only after that. The preference page does not store your email address.</p>
 <p>Kit tracks basic email opens and link clicks, for example through Kit tracking links such as click.kit-mail3.com and a standard open pixel, so we can see whether restock alerts are read and clean out inactive addresses. Those are email delivery stats, separate from this website, which sets no cookies and runs no ad trackers.</p>
 <p>Clicking unsubscribe stops future alerts by placing your address on a suppression list so we don't re-email you, whereas emailing {mailto_email()} permanently deletes your record.</p>
 <p>We never sell, rent, or share subscriber emails. Alerts run on your consent, and you can email {mailto_email()} anytime to request access, export, or permanent deletion. Data is processed in the United States. The site and alerts are for people 13 and older. If a child under 13 signed up, email {mailto_email()} and we will delete it.</p>
-<p>The signup form is protected from bots by <a href="https://www.cloudflare.com/application-services/products/turnstile/" target="_blank" rel="noopener">Cloudflare Turnstile</a>, an anti-spam check. On pages with the form, your browser loads a script from Cloudflare (challenges.cloudflare.com) and, when you submit, sends Cloudflare a token that we verify on our server. Cloudflare may look at things like your IP address and browser details to tell people from bots, and may use browser storage for that, under <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">its privacy policy</a>. The form goes through our own server at stationerydropwatch.com/api/subscribe, which passes your email address and chosen trackers to Kit and doesn't store them itself.</p>
+<p>The signup form and the email-preference confirmation page are protected from bots by <a href="https://www.cloudflare.com/application-services/products/turnstile/" target="_blank" rel="noopener">Cloudflare Turnstile</a>, an anti-spam check. On pages with the form or the preference confirmation, your browser loads a script from Cloudflare (challenges.cloudflare.com) and, when you submit, sends Cloudflare a token that we verify on our server. Cloudflare may look at things like your IP address and browser details to tell people from bots, and may use browser storage for that, under <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">its privacy policy</a>. The signup form goes through our own server at stationerydropwatch.com/api/subscribe, which passes your email address, chosen trackers, and Instant or Daily choice to Kit and doesn't store them itself. Confirming a cadence switch goes through stationerydropwatch.com/api/email-prefs, which passes the address and the chosen cadence to Kit and doesn't store them itself.</p>
+<h2 id="ask-clip">Ask Clip</h2>
+<p>Ask Clip is a floating button on the site. Opening it shows a short note, then a link that opens ChatGPT, a third-party service with its own login and its own privacy policy. We do not send ChatGPT your email address or alert preferences. ChatGPT may ask you to sign in before you can use it. Ask Clip is experimental.</p>
 <h2 id="email-you-send-us">Email you send us</h2>
 <p>Email sent to {mailto_email()} is received in a <a href="https://proton.me" target="_blank" rel="noopener">Proton Mail</a> inbox run by Proton AG, our email provider for that address. Your message, your email address and the name your email account shows are stored there under <a href="https://proton.me/legal/privacy" target="_blank" rel="noopener">Proton's privacy policy</a>. We use them to answer you, to carry out a removal or deletion request, and to keep a record of what we said. Writing to us does not add you to the alert list.</p>
 <h2>Hosting</h2>
@@ -2049,7 +2115,7 @@ def build_privacy():
 <li><strong>Alert signups (Kit):</strong> until you unsubscribe. After you unsubscribe, Kit keeps your address marked as unsubscribed so we don't re-email you. If you email {mailto_email()}, we delete your record completely.</li>
 <li><strong>Email you send us:</strong> for as long as it helps us answer you and keep a record of our reply. We delete it sooner if you ask.</li>
 <li><strong>Page-view statistics:</strong> Cloudflare Web Analytics keeps the full beacon data for 7 days, then rolls it into combined figures (about a tenth of the original volume). Its dashboard shows the previous six months, per <a href="https://developers.cloudflare.com/web-analytics/faq/" target="_blank" rel="noopener">Cloudflare's Web Analytics FAQ</a>. We see totals such as pages visited, not individual people.</li>
-<li><strong>Hosting and anti-spam check:</strong> Cloudflare keeps standard request data and Turnstile check data under its own policies. The code behind our signup form doesn't save your email address or IP address; it passes the email address and chosen trackers to Kit.</li>
+<li><strong>Hosting and anti-spam check:</strong> Cloudflare keeps standard request data and Turnstile check data under its own policies. The code behind our signup form and the email-preference page doesn't save your email address or IP address; it passes the email address, chosen trackers, and Instant or Daily cadence to Kit.</li>
 </ul>
 <h2 id="eu-uk">If you are in the EU, UK or similar places</h2>
 <p>Stationery Drop Watch LLC, a Michigan limited liability company, decides how the information in this notice is used. We rely on:</p>
@@ -2060,13 +2126,14 @@ def build_privacy():
 <p>You have the right to access your personal data, correct it, have it deleted, restrict or object to how we use it, receive a copy of it, and withdraw your consent. You can also complain to your local data protection authority, such as the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">UK Information Commissioner's Office</a> or one on the <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en" target="_blank" rel="noopener">EU list</a>. To use these rights, email {mailto_email()}. We may need to confirm the request comes from you, and we'll reply within 30 days. We don't make decisions about you by automated means or build profiles of you.</p>
 <p>We are based in the United States. Our providers (Kit, Cloudflare and Proton) may process information in the United States and other countries where they operate, under their own privacy policies and agreements with us.</p>
 <h2 id="california">California residents</h2>
-<p>If you live in California, you have the right to know what personal information we collect and how we use it, to ask us to delete or correct it, and to opt out of its sale or sharing. We collect your email address and the trackers you pick (from you, when you sign up), email open and click counts (from Kit), and what you write to us if you email us. We use it for the purposes described above. We do not sell personal information, we do not share it for cross-context behavioral advertising, and we do not use or disclose sensitive personal information. We only share it with the service providers named in this notice, so they can run the site, send alerts and handle email for us. To make a request, email {mailto_email()}. We may need to confirm the request comes from you, and we won't treat you differently for using your rights.</p>
+<p>If you live in California, you have the right to know what personal information we collect and how we use it, to ask us to delete or correct it, and to opt out of its sale or sharing. We collect your email address, the trackers you pick, and whether you want Instant alerts or the Daily roundup (from you, when you sign up or change that preference), email open and click counts (from Kit), and what you write to us if you email us. We use it for the purposes described above. We do not sell personal information, we do not share it for cross-context behavioral advertising, and we do not use or disclose sensitive personal information. We only share it with the service providers named in this notice, so they can run the site, send alerts and handle email for us. To make a request, email {mailto_email()}. We may need to confirm the request comes from you, and we won't treat you differently for using your rights.</p>
 <h2 id="children">Children</h2>
 <p>The site and alerts are for people 13 and older. We don't knowingly collect personal information from children under 13, in line with the U.S. Children's Online Privacy Protection Act (COPPA). If you believe a child under 13 has signed up for alerts or emailed us, email {mailto_email()} and we will delete it.</p>
 <h2 id="changes">Changes to this notice</h2>
 <p>If we start collecting something new or change who handles your information, we'll update this page and the date at the top.</p>
 <h2>Links to other sites</h2>
 <p>When you follow a link to a shop we track, or to Amazon, Etsy, or Teachers Pay Teachers for our own planners, journals, and printables, that site has its own privacy policy. This site doesn't set cookies to credit those visits.</p>
+<p>Ask Clip opens ChatGPT, which is a third-party service with its own login and privacy policy. Using Ask Clip is optional.</p>
 <p>We don't use affiliate links on Stationery Drop Watch.</p>
 <h2>Contact</h2>
 <p>This site is operated by Stationery Drop Watch LLC. Our mailing address is {mailing_address_inline()}.</p>
@@ -4800,7 +4867,10 @@ FAQ = [
      "Yes, our own: we make planners and journals and sell them on our shop page ({shop}), printed on Amazon, as printable PDFs on Etsy, and as classroom printables on Teachers Pay Teachers. "
      "The stationery we track is sold by the shops themselves; we just link you to them. "),
     ("How do restock alerts work?",
-     "Sign up with your email and we'll send a confirmation link. Once you confirm, you'll get free restock emails for the trackers you pick: Hobonichi, dot grid journals, limited-edition inks, everyday notebooks and Field Notes, plus an occasional update when we add a tracker or release something new. "
+     "Sign up with your email and we'll send a confirmation link. Once you confirm, you'll get free restock emails for the trackers you pick: Hobonichi, dot grid journals, limited-edition inks, everyday notebooks and Field Notes. "
+     "You choose Instant alerts (every restock right away, which can mean multiple emails per day when items drop) or Daily roundup (once-a-day evening roundup at 8:30 PM ET: a single email covering only the trackers you picked, with what's still in stock and what's already sold out). "
+     "You can switch later from a link in a restock email. "
+     "We also send an occasional update when we add a tracker or release something new. "
      "Ink restocks also show on the inks page. "
      "You can unsubscribe anytime."),
     ("Can I use alerts for reselling?",
@@ -4929,7 +4999,7 @@ def hobo_design_nav():
     return (f'<details class="design-fold" id="by-product"><summary>Design pages ({len(links)})</summary>'
             f'<ul class="link-list">{"".join(links)}</ul></details>')
 
-STATIC_LASTMOD = {"hobonichi-2027/": "2026-11-27", "about/": "2026-12-13", "privacy/": "2026-12-08", "terms/": "2026-12-01", "transparency/": "2026-11-25", TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
+STATIC_LASTMOD = {"hobonichi-2027/": "2026-11-27", "about/": "2026-12-13", "privacy/": "2026-12-21", "terms/": "2026-12-01", "transparency/": "2026-11-25", TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
 
 def build_sitemap():
     home_mod = latest(*[p.get("status_since") for p in stock["products"]], *[c["at"] for c in changes], CONTENT_LASTMOD)

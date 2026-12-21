@@ -1,11 +1,15 @@
 // GET/POST /api/email-prefs: switch restock-email cadence for a confirmed Kit subscriber.
 // GET never mutates Kit tags (email security scanners pre-fetch links). It only renders a confirmation form.
-// POST checks same-origin, looks the address up in Kit v4, and swaps cadence tags only when the subscriber is active.
-// Unknown, unconfirmed and unsubscribed addresses get the same confirmation page, so the reply never says who is on the list.
-// Secret: KIT_API_KEY (same Pages env var as subscribe.js). Never log or return the key.
+// Kit instant-alert emails link here with Liquid (?email=...&mode=daily); those GET links stay unsigned.
+// POST checks same-origin, verifies Cloudflare Turnstile, looks the address up in Kit v4, and swaps cadence tags
+// only when the subscriber is active. Unknown, unconfirmed and unsubscribed addresses get the same confirmation
+// page, so the reply never says who is on the list.
+// Secrets: KIT_API_KEY (same Pages env var as subscribe.js), TURNSTILE_SECRET. Never log or return either key.
 const KIT_API = "https://api.kit.com/v4";
 const INSTANT_TAG = "27596425";
 const DAILY_TAG = "27596334";
+const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+const TURNSTILE_SITEKEY = "0x4AAAAAAGM1G3F90gZdAcnK";
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 const HOME = "https://stationerydropwatch.com/";
 
@@ -13,6 +17,7 @@ const MSG = {
   missing: "This preference link is incomplete or invalid. Open the switch link from a Stationery Drop Watch email, or go back to the site.",
   origin: "That request didn't come from our site.",
   method: "Open the preference link from a Stationery Drop Watch email.",
+  check: "The anti-spam check didn't pass. Please reload the page and try again. It needs JavaScript and a browser that can run Cloudflare Turnstile.",
   upstream: "We couldn't update that preference just now. Please try again in a few minutes.",
   saved: "Thanks. If this address is on our restock list, the email preference is updated.",
 };
@@ -25,15 +30,16 @@ const ACTION = {
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // Pages does not copy cloudflare/_headers onto Functions. Inline CSS is allowed here; the confirm form posts back to this path.
+// Turnstile needs its script, challenge frame, and siteverify connection.
 const SECURITY = {
-  "Content-Security-Policy": "default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  "Content-Security-Policy": "default-src 'none'; script-src https://challenges.cloudflare.com; style-src 'unsafe-inline' https://challenges.cloudflare.com; img-src https://challenges.cloudflare.com data:; font-src 'self'; connect-src https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
   "Referrer-Policy": "no-referrer",
 };
 
 function page(status, title, body) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} | Stationery Drop Watch</title>
-<style>@font-face{font-family:"Newsreader";src:url(/assets/fonts/newsreader-var.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-bold.woff2) format("woff2");font-weight:600 700;font-style:normal;font-display:swap}body{margin:0;background:#fbf6ec;color:#2a2420;font:17px/1.55 "Liberation Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}main{max-width:560px;margin:12vh auto;padding:0 20px}h1{font-family:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:600;font-size:1.7rem;margin:0 0 .4em}a{color:#a8452e}.brand{font-size:1rem;margin-bottom:1.5rem}.btn{display:inline-block;margin-top:.8rem;padding:.55em 1.1em;background:#a8452e;color:#fff;border:0;border-radius:8px;text-decoration:none;font:600 1rem "Liberation Sans",system-ui,sans-serif;cursor:pointer}form{margin:1rem 0 0}</style></head>
+<style>@font-face{font-family:"Newsreader";src:url(/assets/fonts/newsreader-var.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-bold.woff2) format("woff2");font-weight:600 700;font-style:normal;font-display:swap}body{margin:0;background:#fbf6ec;color:#2d2a32;font:17px/1.55 "Liberation Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}main{max-width:560px;margin:12vh auto;padding:0 20px}h1{font-family:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:600;font-size:1.7rem;margin:0 0 .4em}a{color:#a8452e}.brand{font-size:1rem;margin-bottom:1.5rem}.btn{display:inline-block;margin-top:.8rem;padding:.55em 1.1em;background:#a8452e;color:#fff;border:0;border-radius:8px;text-decoration:none;font:600 1rem "Liberation Sans",system-ui,sans-serif;cursor:pointer}form{margin:1rem 0 0}.cf-turnstile{margin:.8rem 0 0}</style></head>
 <body><main><p class="brand"><a href="/">Stationery Drop Watch</a></p>${body}<p><a class="btn" href="${HOME}">Back to the site</a></p></main></body></html>`;
   return new Response(html, {
     status,
@@ -73,10 +79,10 @@ async function readPost(request) {
   const ct = request.headers.get("content-type") || "";
   if (ct.includes("application/json")) {
     const j = await request.json();
-    return { email: j.email || j.email_address, mode: j.mode };
+    return { email: j.email || j.email_address, mode: j.mode, token: j["cf-turnstile-response"] || j.token };
   }
   const f = await request.formData();
-  return { email: f.get("email"), mode: f.get("mode") };
+  return { email: f.get("email"), mode: f.get("mode"), token: f.get("cf-turnstile-response") };
 }
 
 async function kit(env, method, path, body) {
@@ -92,14 +98,28 @@ async function kit(env, method, path, body) {
   return { status: r.status, data };
 }
 
+async function verifyTurnstile(request, env, token) {
+  if (!token) return { ok: false, status: 400 };
+  const vf = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(token) });
+  const ip = request.headers.get("cf-connecting-ip");
+  if (ip) vf.set("remoteip", ip);
+  let verdict;
+  try { verdict = await (await fetch(SITEVERIFY, { method: "POST", body: vf })).json(); } catch (_) { return { ok: false, status: 502 }; }
+  // siteverify success is not enough: the token must have been issued for this host.
+  if (!verdict || verdict.success !== true || verdict.hostname !== "stationerydropwatch.com") return { ok: false, status: 400 };
+  return { ok: true };
+}
+
 function confirmForm(email, mode) {
   return `<h1>${esc(ACTION[mode])}</h1>
 <p>Confirm this change for <strong>${esc(email)}</strong>. Nothing changes until you press the button.</p>
 <form method="POST" action="/api/email-prefs">
   <input type="hidden" name="email" value="${esc(email)}">
   <input type="hidden" name="mode" value="${esc(mode)}">
+  <div class="cf-turnstile" data-sitekey="${TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="compact"></div>
   <button class="btn" type="submit">Confirm</button>
-</form>`;
+</form>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>`;
 }
 
 export async function onRequest(context) {
@@ -123,7 +143,13 @@ export async function onRequest(context) {
   const mode = parseMode(body.mode);
   if (!email || !mode) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
 
-  if (!env.KIT_API_KEY) return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
+  if (!env.KIT_API_KEY || !env.TURNSTILE_SECRET) return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
+
+  const checked = await verifyTurnstile(request, env, body.token);
+  if (!checked.ok) {
+    const msg = checked.status === 502 ? MSG.upstream : MSG.check;
+    return page(checked.status, "Email preference", `<h1>Email preference</h1><p>${esc(msg)}</p>`);
+  }
 
   try {
     const listed = await kit(env, "GET", `/subscribers?email_address=${encodeURIComponent(email)}&status=all`);

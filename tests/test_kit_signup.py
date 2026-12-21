@@ -134,6 +134,7 @@ class TurnstileSignupTests(unittest.TestCase):
         doc = (ROOT / "site/privacy/index.html").read_text()
         self.assertIn("Cloudflare Turnstile", doc)
         self.assertIn("/api/subscribe", doc)
+        self.assertIn("/api/email-prefs", doc)
 
     def test_function_behaviour_with_mocked_fetch(self):
         import shutil, subprocess
