@@ -12880,5 +12880,14 @@
   "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-mega-poppy-red",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T03:18:24+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks Mega · Colors: Midnight Blue",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-mega-midnight-blue",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
