@@ -12908,5 +12908,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_tiecandy/#japanese-edition",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T05:57:44+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Smooth: Lavender Milk",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-smooth-lavender-milk",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T05:56:02+00:00",
+  "store_id": "colorswatch",
+  "store": "ColorSwatch",
+  "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper",
+  "url": "https://mycolorswatch.com/products/hobonichi-techo-weeks-2027-yumu-katagishi-white-cat-wallpaper",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
