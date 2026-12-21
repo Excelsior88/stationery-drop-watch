@@ -2,7 +2,7 @@
 """Build the static site in site/ from stores.json, data/*.json and content/*.json.
 Never invents data: every status shown comes from data/stock.json written by checker.py.
 A recent-restock row keeps the historical event time, and its status is the latest check."""
-import json, html, os, re, datetime as dt, shutil, hashlib
+import json, html, os, re, datetime as dt, shutil, hashlib, collections
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -4947,7 +4947,7 @@ def build_sitemap():
     urls += [(url_for(f), d) for f, d in STATIC_LASTMOD.items()]
     urls += [(url_for(slug + "/"), TAKEDOWN_DATE) for slug in (TN_SLUG,)]  # the indexed takedown notices
     hobo_mod = latest(*[p.get("status_since") for p in hobo_products()], GUIDES_LASTMOD)
-    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(JP_SLUG + "/"), latest(JP_PUBLISHED, guide_modified(build_japanese_edition))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for(FN_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("fieldnotes")], FN_GUIDE_PUBLISHED, guide_modified(build_field_notes_guide))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED, FN_GUIDE_PUBLISHED)), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-12-08"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], CONTENT_LASTMOD))]
+    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(JP_SLUG + "/"), latest(JP_PUBLISHED, guide_modified(build_japanese_edition))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for(FN_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("fieldnotes")], FN_GUIDE_PUBLISHED, guide_modified(build_field_notes_guide))), (url_for(ACW_SLUG + "/"), latest(ACW_PUBLISHED, guide_modified(build_after_christmas_watch))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED, FN_GUIDE_PUBLISHED)), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-12-08"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], CONTENT_LASTMOD))]
     urls += [(url_for(b["path"]), BOOK_PAGE_DATE) for b in BOOK_PAGES]
     def w3c(iso):
         """Every sitemap lastmod is a full W3C datetime, including dates that were stored as YYYY-MM-DD."""
@@ -5028,6 +5028,7 @@ def christmas_order_line(today=None):
         return ""
     return f'<p class="small">Christmas delivery: <a href="{XMAS_SLUG}/">last day to order, shop by shop</a>.</p>'
 FN_GUIDE_SLUG = "field-notes-quarterly-editions"
+ACW_SLUG = "after-christmas-stationery-restock-watch"  # draft guide, Dec 2026
 FN_GUIDE_PUBLISHED = "2026-12-13"  # planned live date; move it if the PR merges later
 XMAS_PUBLISHED = "2026-12-01"  # planned live date; move it if the PR merges later
 XMAS_CHECKED = "2026-12-21T07:24:00-05:00"  # Dec 21 7:24 AM ET morning refresh: every shop and carrier page was reopened around this instant; go-live recheck was Dec 1, 8:10 AM ET
@@ -5035,7 +5036,8 @@ GUIDES = HOBO_GUIDES + [(DG_GUIDE_SLUG + "/", "Best dot grid journals compared")
                         ("holiday-stationery-gift-guide-2026/", "Holiday gift guide 2026"),
                         (XMAS_SLUG + "/", "Christmas delivery order dates (2026)"),
                         (INKVENT_SLUG + "/", "Where to buy Diamine Inkvent 2026"),
-                        (FN_GUIDE_SLUG + "/", "Field Notes Quarterly Editions and where to buy")]  # footer, /guides/, 404, related block; Hobonichi pages use HOBO_GUIDES
+                        (FN_GUIDE_SLUG + "/", "Field Notes Quarterly Editions and where to buy"),
+                        (ACW_SLUG + "/", "After-Christmas restock watch")]  # footer, /guides/, 404, related block; Hobonichi pages use HOBO_GUIDES
 GUIDES_LASTMOD = "2026-10-29"
 GIFT_PUBLISHED = "2026-11-20"  # PR #52 merged Fri Nov 20, 2026, 9:13 AM ET
 DG_GUIDE_LASTMOD = "2026-11-20"  # STM Pro sizes, Leuchtturm formats, and TN wording (America/Detroit)
@@ -6668,6 +6670,8 @@ def build_field_notes_guide():
 # Shops that published a 2026 Christmas last-order date, in the table order on the guide.
 # Quotes and URLs were read from each shop's own page at XMAS_CHECKED. Do not infer a missing date.
 XMAS_POSTED_IDS = ("laywines", "goulet", "yoseka", "mlovewell", "lovenotebooks", "baum", "blesket", "kinousa", "minimaru", "papermouse", "milligram", "penboutique", "jennibick", "greenstar", "atlas", "jetpens")
+GUIDE_BLURBS[ACW_SLUG + "/"] = "Got a gift card or Christmas money? Hobonichi restocks first, then live stock and New Year shipping notes for every shop we track."
+
 GUIDE_BLURBS[XMAS_SLUG + "/"] = (
     f"Last day to order for Christmas 2026: {len(XMAS_POSTED_IDS)} shops have posted a cutoff, "
     "the rest are marked not posted yet, plus USPS, UPS and FedEx ship-by dates.")
@@ -7041,6 +7045,404 @@ def build_christmas_cutoffs():
                og_type="article")
     check_none_claim(fname, doc)
     return fname, doc
+
+
+# --- After-Christmas restock watch (draft, Dec 21, 2026) ------------------------------------------------
+# Owner, Dec 21, 2026 (11:06-11:07 AM ET): a post-Christmas guide for people spending a gift card or Christmas
+# money at any shop we track. Hobonichi comes first, then every other tracked shop and category.
+# Live stock and restock tables are computed from stock.json, changes.json and the ink data at each build.
+# Shop holiday notes are only what each shop posted on its own pages, read ACW_CHECKED. Link-only shops'
+# pages are not requested; their notes come from our Christmas cutoff guide's Dec 21 reading.
+ACW_PUBLISHED = "2026-12-21"  # drafted Dec 21; planned to go live Dec 26 (owner approves first)
+ACW_CHECKED = "Dec 21, 2026, around 11:10 AM ET"  # shop homepages, shipping and holiday pages reopened
+ACW_NOTES_READ = "Dec 21, 2026"  # official Hobonichi Store restock notes, from its public items.json feed
+
+# Official Hobonichi Store restock notes read Dec 21, 2026. Keyed by canonical id; "note" is the store's own wording.
+ACW_1101_WAVES = {
+    "dec22": [
+        ("HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full", "English edition will restock December 22 (Japanese edition restock undecided)"),
+        ("HON A6 · Hiroko Kubota: String Telephone Until the Moon is Full", "English edition will restock December 22"),
+        ("HON A5 · V&A Series: Vine", "English edition will restock December 22"),
+        ("HON A6 · V&A Series: Vine", "English edition will restock December 22"),
+        ("HON A6 · Yumi Kitagishi: White Cat and Rabbit's Tea Room", "English edition will restock December 22"),
+        ("Weeks · Bow & Tie: Sheep Sheep Sheep", "Japanese edition will restock December 22"),
+        ("Weeks · Moomin: A Day in the Life of Snufkin (Special Edition, Japanese)", "Will restock December 22"),
+        ("Hobonichi Techo 2027 Japanese Day-Free Book (A5)", "Will restock December 22"),
+        ("Hobonichi 5-Year Techo Leather Cover (Natural, A6)", "Will restock December 22"),
+    ],
+    "feb1": [
+        ("cover-a5-tanakadaisuke-handkerchief", "A5 cover · tanakadaisuke: White Handkerchief Diary"),
+        ("cover-a6-tanakadaisuke-handkerchief", "A6 cover · tanakadaisuke: White Handkerchief Diary"),
+        ("cover-a5-beautiful-people-pink", "A5 cover · beautiful people: Nothing to Hide (Pink)"),
+        ("cover-a6-beautiful-people-green", "A6 cover · beautiful people: Nothing to Hide (Green)"),
+        ("weeks-beautiful-people-yellow", "Weeks cover · beautiful people: Nothing to Hide (Yellow)"),
+    ],
+}
+ACW_1101_DATED = {  # canonical id -> dated note, for the sold-out-everywhere table
+    "weeks-beautiful-people-yellow": "Will restock February 1",
+    "cover-a6-beautiful-people-green": "Will restock February 1",
+    "cover-a5-beautiful-people-pink": "Will restock February 1",
+}
+
+# Per shop: (note, source url or None, source label). Only notes the shop posted itself.
+ACW_SHOP_NOTES = {
+    "1101": ("New Year shipping schedule: orders placed by Dec 27, 9:59 AM ET go in the last 2026 shipment (Dec 29, Japan time). Shipping pauses Dec 30 to Jan 3 and resumes Jan 4, Japan time. Customer service is closed Dec 26 to Jan 5, Japan time.",
+             "https://www.1101.com/store/techo/en/information/#Ob5V6v0Hrm", "New Year notice"),
+    "yoseka": ("Online shipping pauses Dec 25 to Jan 1 and resumes Jan 2. The store is closed Dec 25 to Jan 1 and reopens Jan 2.",
+               "https://yosekastationery.com/blogs/news/2026-yoseka-holiday-schedule", "2026 holiday schedule"),
+    "blesket": ("The store is closed from Dec 24, 2026 to Jan 4, 2027.", "christmas-guide", "as read for our Christmas guide"),
+    "papermouse": ("Store closed Dec 25, and closed for winter break Jan 1 to Jan 7, 2027. No online shipping pause posted.",
+                   "https://www.thepapermouse.com/", "homepage"),
+    "penboutique": ("Store closed Dec 25 to Dec 30, open Dec 31, 10 AM to 5 PM. No online shipping pause posted.",
+                    "https://www.penboutique.com/", "homepage"),
+    "laywines": ("Store closed Dec 25 to 27, and closed Jan 1. No online shipping pause posted.",
+                 "https://laywines.com/pages/holiday-2026-hours-and-shipping-deadlines", "Holiday 2026 Hours & Shipping"),
+    "atlas": ("Store closed Christmas Day and New Year's Day. No online shipping pause posted.",
+              "https://www.atlasstationers.com/", "homepage"),
+    "zakkajoy": ("Store closed on Christmas and New Year's Day. No online shipping pause posted.",
+                 "https://zakkajoy.com/pages/hours-location", "Hours + Location"),
+    "mlovewell": ("Shipping policy: there may be shipping delays through January 2027. Homepage banner: \"OUR FINAL HOBONICHI RESTOCK IS HERE!\"",
+                  "https://www.mlovewell.com/policies/shipping-policy", "shipping policy"),
+    "minimaru": ("Homepage: \"Hobonichi Techo 2027 Restocked for the last time. Our final delivery of Hobonichi Techo 2027 has arrived. Once an edition sells out, it will not be restocked.\"",
+                 "https://minimaru.com/", "homepage"),
+    "baum": ("Holiday popup: \"BK team is taking time to connect with their family during the holiday season.\" No dates given.",
+             "https://www.baum-kuchen.net/", "homepage"),
+}
+ACW_NO_NOTE = ("bosc", "wonder", "bobo", "goulet", "lovenotebooks", "journalshop", "buchan", "dromgooles", "hunterpaper",
+               "colorswatch", "greenstar", "takenote", "presentandcorrect", "cultpens", "goldspot", "archerolive",
+               "leuchtturm-us", "scribbles")
+ACW_NOT_RECHECKED = {  # link-only shops whose pages we don't request, with nothing about New Year in our Christmas guide
+    "kinousa": "Link-only shop; not rechecked",
+    "kinosg": "Link-only shop; not rechecked",
+    "milligram": "Link-only shop; not rechecked",
+    "notebooktherapy": "Link-only shop; not rechecked",
+    "jetpens": "Shop blocks automated checks; not rechecked",
+}
+
+
+def build_after_christmas_watch():
+    """Got a gift card or Christmas money? After-Christmas restock watch across every shop we track, Hobonichi first."""
+    fname = ACW_SLUG + "/"
+    headline = "Got a gift card or Christmas money? Where stationery is restocking after Christmas"
+    title = "Gift Card or Christmas Money? Restock Watch"
+    desc = ("Got a gift card or Christmas money? See what's restocking after Christmas at Hobonichi and every shop we track, plus New Year shipping notes.")
+    last = time_tag(stock["run_finished"])
+    now = dt.datetime.fromisoformat(stock["run_finished"])
+
+    def a(u, t):
+        return f'<a href="{E(u)}" rel="noopener" target="_blank">{E(t)}</a>'
+
+    canon = {c["id"]: c for c in stores["canonical"]}
+    names = tracked_shop_names()
+    shop_url = {s["id"]: s.get("url") for s in stores["stores"]}
+
+    def dname(ls):
+        return canon.get(ls[0].get("canonical") or "", {}).get("label") or ls[0]["label"]
+
+    def dlink(ls):
+        page_ = design_page_for(ls)
+        nm = E(dname(ls))
+        return f'<a href="{page_}">{nm}</a>' if page_ else f'<strong>{nm}</strong>'
+
+    # ---- Hobonichi live numbers
+    H = hobo_products()
+    h_shops = {p["store_id"] for p in H}
+    h_status = collections.Counter(p["status"] for p in H)
+    by_design = {}
+    for p in H:
+        by_design.setdefault(product_key(p), []).append(p)
+    in_stock_designs = [k for k, ls in by_design.items() if any(l["status"] == "in_stock" for l in ls)]
+    so_items, _ = sold_out_everywhere()
+    h_so = [x for x in so_items if x["sec"] == "hobonichi"]
+    few = []
+    for k, ls in by_design.items():
+        shops = {l["store_id"] for l in ls if l["status"] == "in_stock"}
+        if 1 <= len(shops) <= 2:
+            few.append((k, ls, shops))
+    few.sort(key=lambda x: (len(x[2]), dname(x[1]).lower()))
+
+    off = [p for p in H if p["store_id"] == "1101"]
+    eds = {}
+    for p in off:
+        if "(English edition)" in p["label"]:
+            eds.setdefault(p["canonical"], {})["EN"] = p
+        elif "(Japanese edition)" in p["label"]:
+            eds.setdefault(p["canonical"], {})["JP"] = p
+    both = {k: v for k, v in eds.items() if len(v) == 2}
+    en_sold = sum(v["EN"]["status"] == "sold_out" for v in both.values())
+    jp_sold = sum(v["JP"]["status"] == "sold_out" for v in both.values())
+    split = [v for v in both.values() if v["EN"]["status"] == "sold_out" and v["JP"]["status"] == "in_stock"]
+
+    def note_for(ls):
+        cid = ls[0].get("canonical")
+        if cid in ACW_1101_DATED:
+            return ACW_1101_DATED[cid]
+        notes = {l.get("official_note") for l in ls if l["store_id"] == "1101" and l.get("official_note")}
+        if "Official store notes a restock is planned" in notes:
+            return "Restock planned (no date posted)"
+        if "Restock undecided at official store" in notes:
+            return "Restock undecided"
+        return "No note saved"
+
+    so_rows = "".join(
+        f'<tr><td>{("<a href=" + chr(34) + x["page"] + chr(34) + ">" + E(x["name"]) + "</a>") if x["page"] else E(x["name"])}</td>'
+        f'<td>{E(note_for(x["ls"]))}</td></tr>'
+        for x in sorted(h_so, key=lambda x: x["name"].lower()))
+    so_table = ('<div class="table-wrap"><table class="stock"><thead><tr><th>Hobonichi design</th><th>Official store note</th></tr></thead>'
+                f'<tbody>{so_rows}</tbody></table></div>') if so_rows else "<p>No Hobonichi design is sold out at every shop we track right now.</p>"
+
+    def edition_cell(ls):
+        o = {("EN" if "(English edition)" in l["label"] else "JP"): l["status"] for l in ls
+             if l["store_id"] == "1101" and ("(English edition)" in l["label"] or "(Japanese edition)" in l["label"])}
+        if not o:
+            return '<span class="muted">Not sold in two editions</span>' if not any(l["store_id"] == "1101" for l in ls) else "One edition"
+        word = {"in_stock": "in stock", "sold_out": "sold out", "preorder": "preorder"}
+        return " · ".join(f'{"English" if k == "EN" else "Japanese"}: {word.get(o[k], o[k])}' for k in ("EN", "JP") if k in o)
+
+    few_rows = "".join(
+        f'<tr><td>{dlink(ls)}</td><td>{E(", ".join(sorted(names.get(s, s) for s in shops)))}</td><td>{edition_cell(ls)}</td></tr>'
+        for k, ls, shops in few)
+    few_table = ('<div class="table-wrap"><table class="stock"><thead><tr><th>Hobonichi design</th><th>In stock at</th>'
+                 f'<th>Official store, by edition</th></tr></thead><tbody>{few_rows}</tbody></table></div>')
+
+    split_items = "".join(f'<li>{dlink([v["EN"], v["JP"]])}</li>' for v in sorted(split, key=lambda v: v["EN"]["label"].lower()))
+
+    wave1 = "".join(f'<tr><td>{E(n)}</td><td>{E(note)}</td></tr>' for n, note in ACW_1101_WAVES["dec22"])
+    feb_rows = []
+    for cid, label in ACW_1101_WAVES["feb1"]:
+        ls = by_design.get(cid, [])
+        shops = sorted({names.get(l["store_id"], l["store_id"]) for l in ls if l["status"] == "in_stock"})
+        where = E(", ".join(shops)) if shops else "Sold out at every shop we track"
+        nm = dlink(ls) if ls else E(label)
+        feb_rows.append(f'<tr><td>{nm}</td><td>{where}</td></tr>')
+
+    # ---- Recent restocks, live from changes
+    def recent(rows, days=7):
+        since = now - dt.timedelta(days=days)
+        return [c for c in rows if is_restock_event(c) and dt.datetime.fromisoformat(c["at"]) >= since]
+
+    h_urls = {p["url"] for p in H}
+    h_recent = recent([c for c in changes if c["url"] in h_urls])
+    cur = {(p["store_id"], p["url"]): p for p in stock["products"]}
+    still = {}
+    for c in sorted(h_recent, key=lambda c: c["at"], reverse=True):
+        p = cur.get((c["store_id"], c["url"]))
+        if p and p["status"] == "in_stock" and (c["store_id"], c["url"]) not in still:
+            still[(c["store_id"], c["url"])] = (c, p)
+    still_rows = list(still.values())[:15]
+    recent_table = ('<div class="table-wrap"><table class="stock"><thead><tr><th>Hobonichi item</th><th>Shop</th><th>Back in stock</th></tr></thead><tbody>'
+                    + "".join(f'<tr><td>{E(p["label"])}</td><td>{E(names.get(c["store_id"], c["store"]))}</td><td>{time_tag(c["at"])}</td></tr>'
+                              for c, p in still_rows)
+                    + "</tbody></table></div>") if still_rows else "<p>No Hobonichi restock from the last 7 days is still in stock right now.</p>"
+
+    flips = collections.Counter()
+    since14 = now - dt.timedelta(days=14)
+    for c in changes:
+        if c["url"] in h_urls and c.get("from") == "sold_out" and c.get("to") == "in_stock" and dt.datetime.fromisoformat(c["at"]) >= since14 and c["store_id"] == "1101":
+            flips[(c["store_id"], c["url"], c["label"])] += 1
+    top_flip = flips.most_common(5)
+
+    # ---- All shops
+    ink_by_shop = collections.defaultdict(list)
+    for r in INK_ROWS:
+        ink_by_shop[r["store_id"]].append(r)
+    rows_by_shop = collections.defaultdict(list)
+    for p in stock["products"]:
+        rows_by_shop[p["store_id"]].append(p)
+    lamy_shops = set((json.loads((ROOT / "lamy.json").read_text()).get("shops") or {}).keys()) if (ROOT / "lamy.json").exists() else set()
+    link_only_ids = {r["store_id"] for r in LINK_ROWS}
+    not_checked_ids = {r["id"] for r in stock.get("not_checked") or []}
+    cat_label = {"hobonichi": "Hobonichi", "dotgrid": "Dot grid journals", "everyday": "Everyday notebooks",
+                 "fieldnotes": "Field Notes", "inks": "Limited-edition inks"}
+
+    def cats_for(sid):
+        out = []
+        for sec in ("hobonichi", "dotgrid", "everyday", "fieldnotes"):
+            if any(section_of(p) == sec for p in rows_by_shop[sid]):
+                out.append(cat_label[sec])
+        if ink_by_shop[sid]:
+            out.append(cat_label["inks"])
+        if sid in lamy_shops:
+            out.append("Lamy (release calendar links)")
+        if sid in link_only_ids and not out:
+            secs = {section_of(r) for r in LINK_ROWS if r["store_id"] == sid}
+            out = [cat_label[s] for s in ("hobonichi", "dotgrid", "everyday", "fieldnotes") if s in secs] or ["Hobonichi"]
+        return ", ".join(out) if out else "Not stock-checked"
+
+    def stock_cell(sid):
+        if sid in link_only_ids:
+            return "Link only, stock not checked"
+        if sid in not_checked_ids:
+            return "Not checked (shop blocks automated checks)"
+        ls = rows_by_shop[sid] + ink_by_shop[sid]
+        n = len(ls)
+        ins = sum(1 for p in ls if p["status"] == "in_stock")
+        pre = sum(1 for p in ls if p["status"] == "preorder")
+        return f"{ins} of {n} listings in stock" + (f", {pre} on preorder" if pre else "")
+
+    def note_cell(sid):
+        if sid in ACW_SHOP_NOTES:
+            note, url, label = ACW_SHOP_NOTES[sid]
+            link = a("/" + XMAS_SLUG + "/", label) if url == "christmas-guide" else a(url, label)
+            return f'{E(note)} <span class="small">({link})</span>'
+        if sid in ACW_NOT_RECHECKED:
+            return E(ACW_NOT_RECHECKED[sid])
+        return "No New Year closure posted"
+
+    all_ids = [s["id"] for s in stores["stores"]]
+    ordered = sorted(all_ids, key=lambda sid: (shop_priority(sid), names.get(sid, sid).casefold()))
+    shop_rows = "".join(
+        f'<tr data-store="{E(sid)}"><td>{("<a href=" + chr(34) + E(shop_url[sid]) + chr(34) + " rel=\"noopener\" target=\"_blank\">" + E(names.get(sid, sid)) + "</a>") if shop_url.get(sid) else E(names.get(sid, sid))}{region_tag(sid)}</td>'
+        f'<td>{E(cats_for(sid))}</td><td>{E(stock_cell(sid))}</td><td>{note_cell(sid)}</td></tr>'
+        for sid in ordered)
+    shops_table = ('<div class="table-wrap"><table class="stock"><thead><tr><th>Shop</th><th>What we track there</th>'
+                   f'<th>In stock now</th><th>New Year shipping, closure or restock note</th></tr></thead><tbody>{shop_rows}</tbody></table></div>')
+
+    # ---- Other categories, live
+    cat_rows = []
+    sec_pages = {"hobonichi": (HOBO_TRACKER, "Hobonichi"), "dotgrid": (DOTGRID_SLUG + "/", "Dot grid journals"),
+                 "everyday": (EVERYDAY_SLUG + "/", "Everyday notebooks"), "fieldnotes": (FIELDNOTES_SLUG + "/", "Field Notes")}
+    for sec in ("hobonichi", "dotgrid", "everyday", "fieldnotes"):
+        ls = section_products(sec)
+        if not ls:
+            continue
+        rec = recent([c for c in changes if section_of(c) == sec])
+        sold = sum(1 for x in so_items if x["sec"] == sec)
+        href, label = sec_pages[sec]
+        cat_rows.append(f'<tr><td><a href="{href}">{label}</a></td><td>{len({p["store_id"] for p in ls})}</td>'
+                        f'<td>{sum(p["status"] == "in_stock" for p in ls)} of {len(ls)}</td><td>{sold}</td><td>{len(rec)}</td></tr>')
+    if INK_ROWS:
+        rec = recent(INK_CHANGES)
+        cat_rows.append(f'<tr><td><a href="{INK_SLUG}/">Limited-edition inks</a></td><td>{len({r["store_id"] for r in INK_ROWS})}</td>'
+                        f'<td>{sum(r["status"] == "in_stock" for r in INK_ROWS)} of {len(INK_ROWS)}</td><td>—</td><td>{len(rec)}</td></tr>')
+    cat_table = ('<div class="table-wrap"><table class="stock"><thead><tr><th>Category</th><th>Shops</th><th>Listings in stock</th>'
+                 f'<th>Sold out everywhere</th><th>Restocks, last 7 days</th></tr></thead><tbody>{"".join(cat_rows)}</tbody></table></div>')
+
+    other_so = [x for x in so_items if x["sec"] != "hobonichi"]
+    other_so_list = "".join(
+        f'<li>{("<a href=" + chr(34) + x["page"] + chr(34) + ">" + E(x["name"]) + "</a>") if x["page"] else E(x["name"])}'
+        f' <span class="muted small">({E(SEC_LABEL.get(x["sec"], x["sec"]))})</span></li>' for x in other_so)
+
+    faq = [
+        ("Which shops does this page cover?",
+         f"Every shop on Stationery Drop Watch: {len(all_ids)} shops, including the official Hobonichi Store, independent stationery shops, and brand stores. "
+         "Some shops are link-only, so we link to them but don't check their stock."),
+        ("Why can a Hobonichi design show as in stock when the English edition is sold out?",
+         "Many Hobonichi designs come in an English edition and a Japanese edition, and they sell out separately. "
+         "Our tracker counts a design as in stock at the official store if either edition can be bought, so check the edition before you order."),
+        ("Is there an English April-start Hobonichi?",
+         "No. April-start (Spring) editions are Japanese only. Last year's Spring lineup had no English Weeks, Weeks Mega, English Original or Cousin, or HON."),
+    ]
+    faq_html = "".join(f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(ans)}</p></details>' for q, ans in faq)
+
+    body = f"""
+<article class="prose guide">
+{crumbs(("guides/", "Guides"), (fname, "After-Christmas restock watch"))}
+{eyebrow("Guide", "All shops", guide_updated(build_after_christmas_watch))}
+<h1>{E(headline)}</h1>
+<p class="lede">Got a gift card or Christmas money? This page helps you spend it after Christmas. It starts with Hobonichi, where many 2027 designs sell out and come back, then covers every other shop and category we track: dot grid journals, everyday notebooks, Field Notes and limited-edition inks. Stock counts come from our latest check and update about every 30 minutes.</p>
+<p class="muted small">Stock last checked {last}. Official Hobonichi Store restock notes read {ACW_NOTES_READ}. Shop holiday pages read {ACW_CHECKED}.</p>
+{signup()}
+
+<h2 id="quick-answer">Quick answer</h2>
+<ul>
+  <li><strong>Hobonichi:</strong> {len(in_stock_designs)} of the {len(by_design)} Hobonichi 2027 designs we track are in stock at least one of {len(h_shops)} shops. {len(h_so)} are sold out at every shop we track, and {len(few)} are in stock at only one or two shops.</li>
+  <li><strong>English vs. Japanese:</strong> at the official store, {en_sold} of {len(both)} English-edition listings are sold out, compared with {jp_sold} of {len(both)} Japanese-edition listings. For {len(split)} designs, the English edition is sold out while the Japanese edition is in stock.</li>
+  <li><strong>Other categories:</strong> the table under <a href="#all-shops">Every shop we track</a> shows live stock for dot grid journals, everyday notebooks, Field Notes and limited-edition inks.</li>
+  <li><strong>New Year:</strong> the official Hobonichi Store and Yoseka have posted shipping pauses over New Year. Several shops posted store closures. Details are in the shop table.</li>
+</ul>
+
+<h2 id="hobonichi">Hobonichi first</h2>
+<p>We track {len(H)} Hobonichi 2027 listings across {len(h_shops)} shops: {h_status.get("in_stock", 0)} are in stock, {h_status.get("preorder", 0)} on preorder and {h_status.get("sold_out", 0)} sold out. For shop-by-shop tables, see <a href="{WTB_SLUG}/">where to buy Hobonichi 2027</a> or the <a href="{HOBO_TRACKER}">Hobonichi restock tracker</a>.</p>
+
+<h3>English vs. Japanese edition at the official store</h3>
+<p>Many designs come in an English edition and a Japanese edition, and they sell out separately. Our tracker counts a design as in stock at the official store if either edition can be bought, so check the edition before you order. These designs have the English edition sold out and the Japanese edition in stock at the official store right now:</p>
+<ul>{split_items}</ul>
+<p>If you're open to the Japanese edition, see <a href="{JP_SLUG}/">our guide to the Japanese edition for English speakers</a>.</p>
+
+<h3>Sold out at every shop we track</h3>
+{so_table}
+<p class="small">See the full live list, all categories, on <a href="{SOLDOUT_SLUG}/">Sold out everywhere</a>.</p>
+
+<h3>Hard to find: in stock at only one or two shops</h3>
+{few_table}
+
+<h3>Scheduled restocks at the official Hobonichi Store</h3>
+<p>The official store posts a date on the product page when a restock is scheduled.</p>
+<h4>Dec 22 wave (Dec 21, 9:00 PM ET)</h4>
+<p>The official store scheduled 9 items to restock on Dec 22, 2026 at 11:00 AM Japan time (Dec 21, 9:00 PM ET). Check each one on the official store before you order, because popular items can sell out again quickly.</p>
+<div class="table-wrap"><table class="stock"><thead><tr><th>Item</th><th>Official note ({ACW_NOTES_READ})</th></tr></thead><tbody>{wave1}</tbody></table></div>
+<h4>Feb 1 wave: 5 covers</h4>
+<p>These five covers are scheduled to restock on Feb 1, 2027 at 11:00 AM Japan time (Jan 31, 9:00 PM ET).</p>
+<div class="table-wrap"><table class="stock"><thead><tr><th>Cover</th><th>In stock now</th></tr></thead><tbody>{"".join(feb_rows)}</tbody></table></div>
+
+<h3>"Restock Coming" vs. "Restock Undecided"</h3>
+<ul>
+  <li><strong>Restock Coming:</strong> the store expects a restock but hasn't posted a date. Many of these notes apply only to the English edition. On {ACW_NOTES_READ}, 31 items had this note, including the English editions of Weeks V&amp;A: Leicester, Weeks Akiko Miyakoshi: Once, in Spring, and Weeks and Weeks Mega Colors: Midnight Blue.</li>
+  <li><strong>Restock Undecided:</strong> the store hasn't decided on a restock. It says it will post details on the product page if that changes. On {ACW_NOTES_READ}, 32 items had this note, including HON Slash (Navy), HON Bow &amp; Tie: Sheep Sheep Sheep, and the A6 Colors: Bordeaux Terracotta cover.</li>
+  <li><strong>No notice at all:</strong> Hobonichi's {a("https://www.1101.com/store/techo/en/faq/articles/4889935437854.html", "FAQ")} says that if there's no notice, a restock "has not been decided or is under consideration." Weeks Hiroko Kubota: Meteor Shower had no restock notice on {ACW_NOTES_READ}, and its Japanese edition was in stock at the official store.</li>
+  <li><strong>No Restock Planned:</strong> the store says the item won't be restocked. Most of the 22 items with this note on {ACW_NOTES_READ} are older covers from 2024 to 2026.</li>
+</ul>
+<p>Weeks V&amp;A: Leicester and Midnight Blue are not "restock undecided": the official store says "Restock coming for the English edition" for both.</p>
+
+<h3>Recently restocked Hobonichi</h3>
+<p>We recorded {len(h_recent)} Hobonichi restocks across our tracked shops in the last 7 days. Restocks can sell out again quickly.{(" At the official store, " + E(top_flip[0][0][2]) + " went from sold out to in stock " + str(top_flip[0][1]) + " times in the last 14 days.") if top_flip else ""} These restocks from the last 7 days are still in stock:</p>
+{recent_table}
+
+<h3>Ordering from the official store over New Year</h3>
+<p>The official store keeps taking orders during the holidays, but shipping and customer service pause.</p>
+<div class="table-wrap"><table class="stock"><thead><tr><th>What</th><th>When</th></tr></thead><tbody>
+<tr><td>Order by this time for the last 2026 shipment</td><td>Dec 27, 9:59 AM ET (orders placed by Dec 27, Japan time)</td></tr>
+<tr><td>Last shipment of 2026</td><td>Dec 29, Japan time</td></tr>
+<tr><td>Shipping paused</td><td>Dec 30 – Jan 3, Japan time</td></tr>
+<tr><td>Shipping resumes</td><td>Jan 4, Japan time</td></tr>
+<tr><td>Customer service closed</td><td>Dec 26 – Jan 5, Japan time</td></tr>
+<tr><td>Emails sent after Dec 25, 3:00 AM ET</td><td>Answered starting Jan 6, Japan time</td></tr>
+</tbody></table></div>
+<p>The store says orders for in-stock items are still accepted while it's closed, and orders received during the closure ship in the order they were received. If you order items with different shipping dates together, nothing ships until every item is available. Sources: {a("https://www.1101.com/store/techo/en/information/#Ob5V6v0Hrm", "Hobonichi New Year shipping and inquiries notice")} and {a("https://help.1101.com/hc/en-us/articles/5084952646558", "Hobonichi Help Center closure notice")}.</p>
+
+<h3>Waiting for Spring 2027 (April-start)?</h3>
+<p>Hobonichi has confirmed that the April-start Spring 2027 edition goes on sale on Feb 1, 2027, at 11:00 AM Japan time (Jan 31, 9:00 PM ET). The Spring 2027 lineup page isn't up yet.</p>
+<p><strong>If you want an English edition, Spring probably won't help.</strong> Last year's Spring lineup had no April-start English Weeks, Weeks Mega, English Original or Cousin, or HON. Only the Japanese Original, Japanese Cousin and Japanese Weeks came in April-start. The Spring 2027 lineup hasn't been published, so this is based on last year. For English-edition shoppers, Feb 1 is mainly about the five cover restocks above and any new Spring covers Hobonichi announces. More detail: <a href="{JAN_APR_SLUG}/">January-start vs. April-start</a>.</p>
+
+<h2 id="all-shops">Every shop we track</h2>
+<p>Here's every shop on Stationery Drop Watch, with what we track there, how much is in stock right now, and any New Year shipping pause, closure or restock note the shop posted. "No New Year closure posted" means we read the shop's homepage and its shipping or holiday pages on {ACW_CHECKED} and found none. Link-only shops are ones whose pages we don't request, so we didn't recheck them.</p>
+{shops_table}
+
+<h3>Stock by category</h3>
+{cat_table}
+<p>Lamy special and limited editions are listed on our <a href="{LAMY_SLUG}/">Lamy release calendar</a>, which links to authorized shops but doesn't check stock. Traveler's Company and MIDORI products are no longer on Stationery Drop Watch; see <a href="travelers-company-limited-edition/">why Traveler's Company and MIDORI are gone</a>.</p>
+{("<h3>Sold out everywhere outside Hobonichi</h3><ul>" + other_so_list + "</ul>") if other_so_list else ""}
+
+<h2 id="alerts">How to catch quick restocks</h2>
+<p>Restocks often sell out again fast, in every category. Use the email signup above to get <strong>Instant alerts</strong> as soon as something restocks, or a <strong>daily roundup</strong> at 8:30 PM ET with what's still in stock. Pick the trackers you care about in the form.</p>
+<p>While you wait for a restock, you can make your own pages with The Print Drop, our free beta tool for making custom planner pages you print at home.</p>
+
+<section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
+
+<h2>Sources</h2>
+<ul class="sources">
+  <li>Stock and restocks: our own checks of each shop's public product data, updated about every 30 minutes.</li>
+  <li>{a("https://www.1101.com/store/techo/2027/items.json", "Hobonichi Store product feed")} and {a("https://www.1101.com/store/techo/en/2027/pc/category/restock/", "Recently Restocked")}, official store restock notes, read {ACW_NOTES_READ}.</li>
+  <li>{a("https://www.1101.com/store/techo/en/information/#JUw3PAxKW2", "Hobonichi notice on the 2028 release date")}, which says the April-start Spring 2027 edition stays on February 1.</li>
+  <li>Each shop's homepage and shipping or holiday pages, linked in the shop table, read {ACW_CHECKED}.</li>
+</ul>
+{related_block(fname)}
+</article>"""
+    guide_updated(build_after_christmas_watch)
+    published = ACW_PUBLISHED
+    modified = max(published, guide_modified(build_after_christmas_watch))
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": headline,
+           "datePublished": published, "dateModified": modified, "url": url_for(fname), "image": OG_IMAGE,
+           "author": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE},
+           "publisher": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "assets/brand/icon-512.png"}}}
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]}
+    doc = page(fname, title, desc, body,
+               ld=(crumbs_ld(("guides/", "Guides"), (fname, "After-Christmas restock watch")), art, faq_ld), og_type="article")
+    check_none_claim(fname, doc)
+    return fname, doc
+
 
 
 LAMY_SEE_ALSO_TAIL = "Lamy's special and limited edition pens, when each was first listed, and the authorized shops that sell them."
@@ -9504,7 +9906,7 @@ def main():
         fname, doc = build_lamy()
         (SITE / fname).mkdir(parents=True, exist_ok=True)
         (SITE / fname / "index.html").write_text(doc)
-    for build in (build_where_to_buy, build_vs, build_january_april, build_japanese_edition, build_dotgrid_guide, build_gift_guide, build_inkvent, build_christmas_cutoffs, build_field_notes_guide, build_guides_index, build_shop, build_follow, build_contact, build_sold_out):
+    for build in (build_where_to_buy, build_vs, build_january_april, build_japanese_edition, build_dotgrid_guide, build_gift_guide, build_inkvent, build_christmas_cutoffs, build_field_notes_guide, build_after_christmas_watch, build_guides_index, build_shop, build_follow, build_contact, build_sold_out):
         fname, doc = build()
         (SITE / fname).mkdir(parents=True, exist_ok=True)
         (SITE / fname / "index.html").write_text(doc)

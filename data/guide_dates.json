@@ -1,4 +1,8 @@
 {
+ "build_after_christmas_watch": {
+  "date": "2026-12-21",
+  "hash": "c2b8a095139e8c01"
+ },
  "build_christmas_cutoffs": {
   "date": "2026-12-21",
   "hash": "ac2f0b104bb0e2e6"
