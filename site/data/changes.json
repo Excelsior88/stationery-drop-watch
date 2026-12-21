@@ -12845,5 +12845,15 @@
   "url": "https://mycolorswatch.com/products/hobonichi-techo-weeks-2027-yumu-katagishi-white-cat-wallpaper",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-21T06:21:37+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "5E Gaming · Character Journal",
+  "url": "https://www.penboutique.com/products/field-notes-brand-5e-character-journal",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
