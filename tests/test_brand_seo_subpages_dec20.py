@@ -28,7 +28,7 @@ EVERYDAY_NEW = (
 INK_NEW = (
     ("ferris-wheel-press", "ferris-wheel-press", "Ferris Wheel Press"),
     ("diamine", "diamine", "Diamine"),
-    ("herbin", "jacques-herbin", "Jacques Herbin"),
+    # Dec 21, 2026: the Jacques Herbin brand page was removed with its permanent 1670/1798/350th lines; it now redirects to the ink hub.
     ("sailor", "sailor", "Sailor"),
     ("wearingeul", "wearingeul", "Wearingeul"),
     ("robert-oster", "robert-oster", "Robert Oster"),
@@ -141,7 +141,9 @@ class BrandSeoSubpageTests(unittest.TestCase):
         self.assertNotIn('href="/everyday-notebooks/rhodia/"', rhodia.split("Other brands:", 1)[1].split("</p>", 1)[0])
         diamine = page("limited-edition-fountain-pen-ink/diamine")
         self.assertIn('href="/limited-edition-fountain-pen-ink/sailor/"', diamine)
-        self.assertIn('href="/limited-edition-fountain-pen-ink/jacques-herbin/"', diamine)
+        # Dec 21, 2026: no Jacques Herbin brand page any more, so no sibling link may point at it.
+        self.assertNotIn('href="/limited-edition-fountain-pen-ink/jacques-herbin/"', diamine)
+        self.assertIn('href="/limited-edition-fountain-pen-ink/wearingeul/"', diamine)
         home = (SITE / "index.html").read_text()
         self.assertIn("<title>Hobonichi, dot grid and ink restock tracker · Drop Watch</title>", home)
 

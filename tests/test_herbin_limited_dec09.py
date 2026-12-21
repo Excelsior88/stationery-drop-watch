@@ -6,6 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+@unittest.skip("Dec 21, 2026: the Dec 9 Herbin 1670/1798/350th approvals were reversed by the approved-Herbin audit "
+               "(permanent Prestige Collection lines). See tests/test_herbin_approved_audit_dec21.py.")
 class HerbinDec09Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
