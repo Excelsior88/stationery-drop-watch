@@ -124,9 +124,10 @@ class ArchArtSuppliesTests(unittest.TestCase):
         # "29 shops" may still appear as the Everyday notebooks section count; the site-wide total must be 30.
         self.assertNotRegex(home, r"(Live stock at|We check|shops across all trackers[^0-9]{0,20})29")
         self.assertNotIn("at 29 shops", home)
-        for rel in ("about/index.html", "llms.txt", "everyday-notebooks/index.html"):
+        for rel in ("about/index.html", "everyday-notebooks/index.html"):
             text = (ROOT / "site" / rel).read_text()
             self.assertIn("ARCH Art Supplies", text, rel)
+        self.assertIn("It checks 30 shops", (ROOT / "site" / "llms.txt").read_text())
         readme = (ROOT / "README.md").read_text()
         self.assertIn("The site checks 30 shops", readme)
         self.assertEqual(json.loads((ROOT / "site" / "assets" / "brand" / "og-image.json").read_text())["shops"], 30)
