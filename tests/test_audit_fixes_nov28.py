@@ -129,8 +129,8 @@ class PrivacyPageTests(unittest.TestCase):
         cls.text = text_of(cls.doc)
 
     def test_dated_and_in_the_sitemap(self):
-        self.assertIn("updated Dec 8, 2026", self.text)  # Dec 8: Buttondown move finished, old list deleted
-        self.assertEqual(site.STATIC_LASTMOD["privacy/"], "2026-12-08")
+        self.assertIn("updated Dec 21, 2026", self.text)  # Dec 21: Instant/Daily cadence, email-prefs, Ask Clip
+        self.assertEqual(site.STATIC_LASTMOD["privacy/"], "2026-12-21")
 
     def test_new_sections_exist(self):
         for heading in ("Email you send us", "How long we keep it", "If you are in the EU, UK or similar places",

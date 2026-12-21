@@ -14,7 +14,10 @@ NOTE = (
     "Unsubscribe anytime. We'll email you a confirmation link. You aren't on the list until you click it."
 )
 ALERTS_FAQ = (
-    "Sign up with your email and we'll send a confirmation link. Once you confirm, you'll get free restock emails for the trackers you pick: Hobonichi, dot grid journals, limited-edition inks, everyday notebooks and Field Notes, plus an occasional update when we add a tracker or release something new. "
+    "Sign up with your email and we'll send a confirmation link. Once you confirm, you'll get free restock emails for the trackers you pick: Hobonichi, dot grid journals, limited-edition inks, everyday notebooks and Field Notes. "
+    "You choose Instant alerts (every restock right away, which can mean multiple emails per day when items drop) or Daily roundup (once-a-day evening roundup at 8:30 PM ET: a single email covering only the trackers you picked, with what's still in stock and what's already sold out). "
+    "You can switch later from a link in a restock email. "
+    "We also send an occasional update when we add a tracker or release something new. "
     "Ink restocks also show on the inks page. "
     "You can unsubscribe anytime."
 )
@@ -111,8 +114,12 @@ class PolicyWordingTests(unittest.TestCase):
     def test_privacy_discloses_confirmation_tpt_and_github(self):
         doc = html_of(site.build_privacy())
         text = html.unescape(re.sub(r"<[^>]+>", " ", doc))
-        self.assertIn("updated Dec 8, 2026", text)
-        self.assertEqual(site.STATIC_LASTMOD["privacy/"], "2026-12-08")
+        self.assertIn("updated Dec 21, 2026", text)
+        self.assertEqual(site.STATIC_LASTMOD["privacy/"], "2026-12-21")
+        self.assertIn("Instant alerts", text)
+        self.assertIn("Daily roundup", text)
+        self.assertIn("/api/email-prefs", text)
+        self.assertIn("Ask Clip", text)
         self.assertIn("Cloudflare Web Analytics", text)
         self.assertIn("does not track individual end users across its customers", text)
         self.assertNotIn("does not currently run analytics beacons", text)

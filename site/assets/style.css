@@ -863,17 +863,20 @@ a.brand-pill.is-empty{opacity:.45;pointer-events:none}
 .ask-clip-close:hover{background:var(--ink);color:var(--paper)}
 .ask-clip-copy{margin:0 0 12px;font:400 .9rem/1.45 var(--sans);color:var(--ink)}
 .ask-clip-copy a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
-.ask-clip-cta{display:inline-block;background:#c1553b}
-.ask-clip-cta:hover{background:#a8452e;color:#fff}
+.ask-clip-cta{display:inline-block;background:#a8452e}
+.ask-clip-cta:hover{background:#9e3f29;color:#fff}
 @media (max-width:420px){
   .ask-clip-trigger{padding:4px 12px 4px 6px;font-size:.88rem}
   .ask-clip-panel{padding:12px 12px 14px}
   .ask-clip-cta{display:block;text-align:center}
 }
-/* Keep the floating pill off the signup submit control on small screens. */
+/* Keep the floating Ask Clip pill off signup checkboxes, cadence choices, and Notify me on small screens.
+   Hero and tracker bars set their own padding shorthand, so those selectors are listed too. */
 @media (max-width:700px){
-  .signup-strip button[type=submit]{flex:1 1 auto;width:calc(100% - 7.6rem);max-width:calc(100% - 7.6rem);margin-right:7.6rem}
-  .signup-strip{margin-bottom:3.6rem}
+  .signup-strip,
+  .signup-strip.signup-bar,
+  .hero .signup-strip{padding-right:calc(14px + 7.6rem);margin-bottom:3.6rem}
+  .signup-strip button[type=submit]{flex:1 1 auto;width:100%;max-width:100%}
 }
 @media print{.ask-clip{display:none!important}}
 

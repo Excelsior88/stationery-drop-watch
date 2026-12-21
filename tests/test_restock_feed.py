@@ -174,6 +174,32 @@ class RestockFeedTests(unittest.TestCase):
         self.assertNotIn("https://example.test/limit-12", "".join(items))
         self.assertEqual(badge(items[0]), [("sold_out", "Sold out")])
 
+    def test_shared_base_titles_include_variant_color(self):
+        now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+        events = [
+            {"url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=1",
+             "to": "in_stock", "from": "sold_out", "at": now,
+             "label": "Rhodia · Goalbook softcover dot grid notebook", "store": "Atlas Stationers"},
+            {"url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=2",
+             "to": "in_stock", "from": "sold_out", "at": now,
+             "label": "Rhodia · Goalbook softcover dot grid notebook", "store": "Atlas Stationers"},
+        ]
+        products = [
+            {"url": events[0]["url"], "status": "in_stock", "store_id": "atlas",
+             "label": events[0]["label"], "title": "Rhodia Softcover Goalbook · Anise"},
+            {"url": events[1]["url"], "status": "in_stock", "store_id": "atlas",
+             "label": events[1]["label"], "title": "Rhodia Softcover Goalbook · Iris"},
+        ]
+        orig = site.stock["products"]
+        try:
+            site.stock["products"] = products
+            doc = site.restock_feed(events, feed_id="goalbook")
+        finally:
+            site.stock["products"] = orig
+        self.assertIn("Rhodia · Goalbook softcover dot grid notebook · Anise", doc)
+        self.assertIn("Rhodia · Goalbook softcover dot grid notebook · Iris", doc)
+        self.assertEqual(doc.count(">Rhodia · Goalbook softcover dot grid notebook</a>"), 0)
+
     def test_same_listing_groups_and_different_listings_stay_apart(self):
         now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
         def at(hours):
