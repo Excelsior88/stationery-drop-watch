@@ -558,7 +558,9 @@ TAKEDOWN_ITEMS = {TN_SLUG: ("regular-black", "regular-blue", "regular-brown", "r
 # Old slugs that now redirect (meta refresh + canonical) to their new page. Never listed in the sitemap.
 REDIRECTS = {"archer-and-olive-bullet-journal": AO_SLUG + "/",
              MIDORI_SLUG: TN_SLUG + "/",  # duplicate of the Traveler's notice: one canonical page, the other 301s
-             "faq": "#good-to-know"}  # /faq -> the homepage FAQ ("Good to know")
+             "faq": "#good-to-know",
+             # Dec 21, 2026: the Jacques Herbin brand page went away when its permanent 1670/1798/350th lines were removed.
+             "limited-edition-fountain-pen-ink/jacques-herbin": INK_SLUG + "/"}
 # Old Traveler's Company and MIDORI pages are gone for good (owner t2081u, Nov 27, 2026): the item pages, the old
 # Regular-size page and the old size guide return HTTP 410 from site/functions/_middleware.js (Pages _redirects can't
 # send 410). The takedown notice (TN_SLUG) and the MIDORI_SLUG 301 to it stay. Never in the sitemap or linked.
@@ -3196,7 +3198,7 @@ def build_about():
 <p>Stationery Drop Watch is operated by Stationery Drop Watch LLC, a Michigan limited liability company.</p>
 </section>
 <h2>How it works</h2>
-<p>A small script visits the public product pages of {n_checked} stores {CHECK_FREQ}, at a polite pace and following each store's robots.txt. It reads whether each listing can be bought right now. On a sold-out Hobonichi Store row, a short note passes on what Hobonichi's own store data says: a restock is planned, a restock is undecided, or sales have ended. Each brand family has its own section, never mixed: the <a href="{HOBO_TRACKER}">Hobonichi tracker</a> (the official store and independent shops){"".join(f', <a href="{SECTIONS[k]["slug"]}/">{E(SECTIONS[k]["name"])}</a> ({E(shop_names(k))})' for k in LIVE)}{f', and <a href="{INK_SLUG}/">limited-edition and anniversary fountain pen inks</a> (Diamine, Sailor, Robert Oster, Jacques Herbin, Wearingeul and Ferris Wheel Press, only at shops on each brand\'s own dealer list)' if INK_LIVE else ''}.{f' Separately, our <a href="{LAMY_SLUG}/">Lamy release calendar</a> lists Lamy&#x27;s special and limited edition pens, when each was first listed, and the authorized shops that sell them. It is not a tracker, and we don&#x27;t check stock on those links.' if LAMY_LIVE else ''} When a sold-out Hobonichi, dot grid journal, everyday notebook, Field Notes or limited-edition ink listing becomes available again, it shows up in <a href="index.html#restocked">Recent restocks</a>. Restocks from the Hobonichi, dot grid journal, limited-edition ink, everyday notebook and Field Notes trackers also go out by email to the people who picked that tracker. Ink restocks show on the inks page.</p>
+<p>A small script visits the public product pages of {n_checked} stores {CHECK_FREQ}, at a polite pace and following each store's robots.txt. It reads whether each listing can be bought right now. On a sold-out Hobonichi Store row, a short note passes on what Hobonichi's own store data says: a restock is planned, a restock is undecided, or sales have ended. Each brand family has its own section, never mixed: the <a href="{HOBO_TRACKER}">Hobonichi tracker</a> (the official store and independent shops){"".join(f', <a href="{SECTIONS[k]["slug"]}/">{E(SECTIONS[k]["name"])}</a> ({E(shop_names(k))})' for k in LIVE)}{f', and <a href="{INK_SLUG}/">limited-edition and anniversary fountain pen inks</a> (Diamine, Sailor, Robert Oster, Wearingeul and Ferris Wheel Press, only at shops on each brand\'s own dealer list)' if INK_LIVE else ''}.{f' Separately, our <a href="{LAMY_SLUG}/">Lamy release calendar</a> lists Lamy&#x27;s special and limited edition pens, when each was first listed, and the authorized shops that sell them. It is not a tracker, and we don&#x27;t check stock on those links.' if LAMY_LIVE else ''} When a sold-out Hobonichi, dot grid journal, everyday notebook, Field Notes or limited-edition ink listing becomes available again, it shows up in <a href="index.html#restocked">Recent restocks</a>. Restocks from the Hobonichi, dot grid journal, limited-edition ink, everyday notebook and Field Notes trackers also go out by email to the people who picked that tracker. Ink restocks show on the inks page.</p>
 <p>We only show what the stores report. If a check fails, we say so instead of guessing.</p>
 <p>Clip, the paper clip with the magnifying glass on our <a href="index.html">home page</a>, is the site's mascot.</p>
 {TIP_ABOUT}
@@ -3961,8 +3963,10 @@ def everyday_hub_brand_links(buckets):
 def brand_listings_lastmod(ls):
     return latest(*[l.get("status_since") for l in ls], *[l.get("first_seen") for l in ls], CONTENT_LASTMOD)
 
-def brand_sibling_html(pages, current_slug, hub_path, hub_label):
-    links = [f'<a href="/{hub_path}{slug}/">{E(name)}</a>' for _bid, slug, name in pages if slug != current_slug]
+def brand_sibling_html(pages, current_slug, hub_path, hub_label, live_slugs=None):
+    # live_slugs (Dec 21, 2026): only link brand pages that were built, so a brand with no tracked inks is never linked.
+    links = [f'<a href="/{hub_path}{slug}/">{E(name)}</a>' for _bid, slug, name in pages
+             if slug != current_slug and (live_slugs is None or slug in live_slugs)]
     if not links:
         return ""
     return f'<p class="small">Other brands: {" · ".join(links)} · <a href="/{hub_path}">{E(hub_label)}</a></p>'
@@ -8526,7 +8530,7 @@ def check_none_claim(fname, doc):
 # Rows come from data/inks/stock.json (scripts/ink_tracker.py), filtered to owner-approved inks in inks.json.
 # Only shop + brand pairs on each brand's own dealer list are tracked. Ink restock emails go to the Kit 'inks' tag.
 INK_HUB_LINE = "Diamine Inkvent, Sailor Manyo, Wearingeul Christmas editions, Ferris Wheel Press collaborations and more, at shops on each brand's own dealer list."  # owner t2232s9959: don't imply Diamine 160th is limited
-INK_FAQ_TRACK = ("On a separate limited inks page, we track limited-edition and anniversary fountain pen inks from Diamine, Sailor, Robert Oster, Jacques Herbin, Wearingeul and Ferris Wheel Press, "
+INK_FAQ_TRACK = ("On a separate limited inks page, we track limited-edition and anniversary fountain pen inks from Diamine, Sailor, Robert Oster, Wearingeul and Ferris Wheel Press, "
                  "only at shops on each brand's own dealer list. Ink restocks show on that page, and you can get them by email.")
 INK_DEALER_LABEL = {"diamine": "Diamine's retailer list", "sailor": "Sailor's dealer list", "robert-oster": "Robert Oster's where-to-buy page",
                     "herbin": "Exaclair's Jacques Herbin retailer list", "wearingeul": "Wearingeul's locations page",
@@ -8535,8 +8539,10 @@ INK_INTRO = ("Limited, seasonal and shop-exclusive fountain pen inks, checked at
              "We show what each shop's product data says, including inks that aren't on sale yet.")
 
 def ink_brand_names():
-    """Brand names from inks.json, so llms.txt cannot drift from the live ink tracker."""
-    names = [info.get("name") or bid for bid, info in INK_CFG.get("brands", {}).items()]
+    """Brand names from inks.json, so llms.txt cannot drift from the live ink tracker.
+    Only brands with at least one tracked ink (Dec 21, 2026: Jacques Herbin's permanent lines were removed)."""
+    tracked = {i["brand"] for i in INK_CFG.get("inks", [])}
+    names = [info.get("name") or bid for bid, info in INK_CFG.get("brands", {}).items() if bid in tracked]
     return names_and(names) if names else "each brand"
 
 def ink_shops():
@@ -8798,7 +8804,7 @@ def build_ink_brand(brand):
   <p class="lede">{E(ink_brand_lede(brand, rows, inks))}</p>
   {signup_for(section="inks", compact=True)}
   <p class="small"><a href="/{INK_SLUG}/">Back to limited-edition fountain pen inks</a></p>
-  {brand_sibling_html(INK_BRAND_PAGES, slug, INK_SLUG + "/", "Limited inks")}
+  {brand_sibling_html(INK_BRAND_PAGES, slug, INK_SLUG + "/", "Limited inks", live_slugs={INK_BRAND_PAGE[b] for b, _, _ in INK_BRAND_PAGES if any(r["brand"] == b for r in INK_ROWS)})}
 </section>
 <div class="layout solo"><div class="main-col">
   <div id="tracker" class="card-filtered">

@@ -27,7 +27,7 @@
  },
  {
   "id": "find-dromgooles-jacques-herbin-350th-anniversary-vert-atlantide-deep-green-15ml-bottled-ink",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "dromgooles",
   "brand": "herbin",
   "url": "https://www.dromgooles.com/products/jacques-herbin-350th-anniversary-vert-atlantide-deep-green-15ml-bottled-ink",
@@ -36,11 +36,13 @@
   "upcoming": null,
   "published_at": "2026-02-10T16:27:50-06:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-dromgooles-j-herbin-terre-de-feu-30ml-bottled-ink-10",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "dromgooles",
   "brand": "herbin",
   "url": "https://www.dromgooles.com/products/j-herbin-terre-de-feu-30ml-bottled-ink-10",
@@ -49,7 +51,9 @@
   "upcoming": null,
   "published_at": "2023-10-05T16:19:32-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary"
+  "approved_into": "herbin-1670-anniversary",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-dromgooles-j-herbin-1670-anniversary-gift-set-rouge-hematite-stormy-grey-emerald-of-chivor-bleu-ocean-caroube-de-ch",
@@ -67,7 +71,7 @@
  },
  {
   "id": "find-goldspot-jacques-herbin-1798-bottled-fountain-pen-ink-in-cornaline-degypte",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/jacques-herbin-1798-bottled-fountain-pen-ink-in-cornaline-degypte",
@@ -76,11 +80,13 @@
   "upcoming": null,
   "published_at": "2026-12-07T16:45:23-05:00",
   "baseline": false,
-  "approved_into": "herbin-1798-15ml"
+  "approved_into": "herbin-1798-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-jacques-herbin-1798-bottled-fountain-pen-ink-in-kyanite-du-nepal",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/jacques-herbin-1798-bottled-fountain-pen-ink-in-kyanite-du-nepal",
@@ -89,11 +95,13 @@
   "upcoming": null,
   "published_at": "2026-12-07T16:36:20-05:00",
   "baseline": false,
-  "approved_into": "herbin-1798-15ml"
+  "approved_into": "herbin-1798-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-jacques-herbin-1670-anniversary-bottled-ink-in-rouge-hematite",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-rouge-hematite",
@@ -102,11 +110,13 @@
   "upcoming": null,
   "published_at": "2026-11-25T14:07:43-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-jacques-herbin-1670-anniversary-bottled-ink-in-bleu-ocean",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-bleu-ocean",
@@ -115,11 +125,13 @@
   "upcoming": null,
   "published_at": "2026-11-25T14:03:13-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-jacques-herbin-1670-anniversary-bottled-ink-in-opale-nocturne",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-opale-nocturne",
@@ -128,11 +140,13 @@
   "upcoming": null,
   "published_at": "2026-11-23T14:26:23-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-j-herbin-1798-bottled-fountain-pen-ink-in-aurore-de-laponie-50-ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/j-herbin-1798-bottled-fountain-pen-ink-in-aurore-de-laponie-50-ml",
@@ -141,11 +155,13 @@
   "upcoming": null,
   "published_at": "2026-08-10T16:13:01-04:00",
   "baseline": false,
-  "approved_into": "herbin-1798"
+  "approved_into": "herbin-1798",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-j-herbin-1670-anniversary-bottled-ink-in-gris-orage-15-ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-gris-orage-15-ml",
@@ -154,11 +170,13 @@
   "upcoming": null,
   "published_at": "2026-02-03T16:23:04-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-j-herbin-350th-anniversary-bottled-fountain-pen-ink-in-vert-atlantide-15-ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/j-herbin-350th-anniversary-bottled-fountain-pen-ink-in-vert-atlantide-15-ml",
@@ -167,11 +185,13 @@
   "upcoming": null,
   "published_at": "2026-02-03T12:42:37-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-j-herbin-1798-bottled-fountain-pen-ink-in-amethyste-de-loural-15-ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/j-herbin-1798-bottled-fountain-pen-ink-in-amethyste-de-loural-15-ml",
@@ -180,11 +200,13 @@
   "upcoming": null,
   "published_at": "2026-02-03T12:31:25-05:00",
   "baseline": false,
-  "approved_into": "herbin-1798-15ml"
+  "approved_into": "herbin-1798-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-j-herbin-1670-anniversary-bottled-ink-in-violet-imperial-15-ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-violet-imperial-15-ml",
@@ -193,11 +215,13 @@
   "upcoming": null,
   "published_at": "2026-02-03T11:57:04-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-j-herbin-1670-anniversary-bottled-ink-in-fuchsia-de-magellan-15-ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-fuchsia-de-magellan-15-ml",
@@ -206,11 +230,13 @@
   "upcoming": null,
   "published_at": "2026-02-03T11:51:59-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-j-herbin-1670-anniversary-bottled-ink-in-caroube-de-chypre-15-ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-caroube-de-chypre-15-ml",
@@ -219,11 +245,13 @@
   "upcoming": null,
   "published_at": "2026-02-03T11:49:43-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-j-herbin-1670-anniversary-bottled-ink-in-emerald-of-chivor-15-ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-emerald-of-chivor-15-ml",
@@ -232,11 +260,13 @@
   "upcoming": null,
   "published_at": "2026-02-03T11:47:42-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-j-herbin-1670-anniversary-bottled-ink-in-turquoise-de-perse-15-ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-turquoise-de-perse-15-ml",
@@ -245,7 +275,9 @@
   "upcoming": null,
   "published_at": "2026-02-03T11:27:55-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-j-herbin-1670-anniversary-ink-gift-set",
@@ -277,7 +309,7 @@
  },
  {
   "id": "find-goldspot-j-herbin-1798-amethyste-de-loural-bottled-fountain-pen-ink",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/j-herbin-1798-amethyste-de-loural-bottled-fountain-pen-ink",
@@ -286,7 +318,9 @@
   "upcoming": null,
   "published_at": "2017-08-01T00:00:06-04:00",
   "baseline": false,
-  "approved_into": "herbin-1798"
+  "approved_into": "herbin-1798",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-j-herbin-1670-anniversary-bottle-ink-set",
@@ -304,7 +338,7 @@
  },
  {
   "id": "find-penboutique-j-herbin-1798-anniversary-bottled-ink-amethyste-de-loural-15ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-1798-anniversary-bottled-ink-amethyste-de-loural-15ml",
@@ -313,11 +347,13 @@
   "upcoming": null,
   "published_at": "2026-10-23T17:15:21-04:00",
   "baseline": false,
-  "approved_into": "herbin-1798-15ml"
+  "approved_into": "herbin-1798-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-jacques-herbin-1798-aurore-de-laponie-ink",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/jacques-herbin-1798-aurore-de-laponie-ink",
@@ -326,11 +362,13 @@
   "upcoming": null,
   "published_at": "2026-09-23T13:39:43-04:00",
   "baseline": false,
-  "approved_into": "herbin-1798"
+  "approved_into": "herbin-1798",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-1798-anniversary-bottled-ink-amethyste-de-loural-50ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-1798-anniversary-bottled-ink-amethyste-de-loural-50ml",
@@ -339,7 +377,9 @@
   "upcoming": null,
   "published_at": "2026-09-11T14:23:44-04:00",
   "baseline": false,
-  "approved_into": "herbin-1798"
+  "approved_into": "herbin-1798",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-paris-ink-bottle-passage-des-panoramas-30ml",
@@ -385,7 +425,7 @@
  },
  {
   "id": "find-penboutique-j-herbin-350-anniversary-ink-vert-atlantide-15ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-350-anniversary-ink-vert-atlantide-15ml",
@@ -394,11 +434,13 @@
   "upcoming": null,
   "published_at": "2026-03-03T12:16:14-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-1670-anniversary-ink-opale-nocturne-15ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-opale-nocturne-15ml",
@@ -407,11 +449,13 @@
   "upcoming": null,
   "published_at": "2026-03-03T12:16:14-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-1670-anniversary-ink-turquoise-de-perse-15ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-turquoise-de-perse-15ml",
@@ -420,11 +464,13 @@
   "upcoming": null,
   "published_at": "2026-03-03T12:16:13-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-1670-anniversary-ink-violet-imperial-15ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-violet-imperial-15ml",
@@ -433,11 +479,13 @@
   "upcoming": null,
   "published_at": "2026-03-03T12:16:12-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-1670-anniversary-ink-fuchsia-de-magellan-15ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-fuchsia-de-magellan-15ml",
@@ -446,11 +494,13 @@
   "upcoming": null,
   "published_at": "2026-03-03T12:16:12-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-1670-anniversary-ink-rouge-hematite-15ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-rouge-hematite-15ml",
@@ -459,11 +509,13 @@
   "upcoming": null,
   "published_at": "2026-03-03T12:16:11-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-1670-anniversary-ink-blue-ocean-15ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-blue-ocean-15ml",
@@ -472,11 +524,13 @@
   "upcoming": null,
   "published_at": "2026-03-03T12:16:11-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-1670-anniversary-ink-gris-orage-15ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-gris-orage-15ml",
@@ -485,11 +539,13 @@
   "upcoming": null,
   "published_at": "2026-03-03T12:16:10-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-1670-anniversary-ink-emerald-of-chivor-15ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-emerald-of-chivor-15ml",
@@ -498,11 +554,13 @@
   "upcoming": null,
   "published_at": "2026-03-03T12:16:09-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-1670-anniversary-ink-caroube-de-chypre-15ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-caroube-de-chypre-15ml",
@@ -511,11 +569,13 @@
   "upcoming": null,
   "published_at": "2026-03-03T12:16:09-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-1798-anniversary-bottled-ink-cornaline-degypte-15ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-1798-anniversary-bottled-ink-cornaline-degypte-15ml",
@@ -524,11 +584,13 @@
   "upcoming": null,
   "published_at": "2026-03-03T12:15:54-05:00",
   "baseline": false,
-  "approved_into": "herbin-1798-15ml"
+  "approved_into": "herbin-1798-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-1798-anniversary-bottled-ink-kyanite-du-nepal-15ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-1798-anniversary-bottled-ink-kyanite-du-nepal-15ml",
@@ -537,11 +599,13 @@
   "upcoming": null,
   "published_at": "2026-03-03T12:15:53-05:00",
   "baseline": false,
-  "approved_into": "herbin-1798-15ml"
+  "approved_into": "herbin-1798-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-1798-anniversary-bottled-ink-diamant-bleu-15ml",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-1798-anniversary-bottled-ink-diamant-bleu-15ml",
@@ -550,11 +614,13 @@
   "upcoming": null,
   "published_at": "2026-03-03T12:15:51-05:00",
   "baseline": false,
-  "approved_into": "herbin-1798-15ml"
+  "approved_into": "herbin-1798-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-1798-anniversary-bottled-ink-diamant-bleu",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-1798-anniversary-bottled-ink-diamant-bleu",
@@ -563,7 +629,9 @@
   "upcoming": null,
   "published_at": "2025-06-26T15:42:14-04:00",
   "baseline": false,
-  "approved_into": "herbin-1798"
+  "approved_into": "herbin-1798",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-ink-bottle-gris-galet-30ml",
@@ -679,7 +747,7 @@
  },
  {
   "id": "find-penboutique-j-herbin-ink-bottle-350-vert-atlantide",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-ink-bottle-350-vert-atlantide",
@@ -688,7 +756,9 @@
   "upcoming": null,
   "published_at": "2020-10-09T01:54:22-04:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary"
+  "approved_into": "herbin-1670-anniversary",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-ink-sets-15ml",
@@ -734,7 +804,7 @@
  },
  {
   "id": "find-penboutique-j-herbin-1798-anniversary-bottled-ink-kyanite-du-nepal",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-1798-anniversary-bottled-ink-kyanite-du-nepal",
@@ -743,7 +813,9 @@
   "upcoming": null,
   "published_at": "2019-06-04T13:03:57-04:00",
   "baseline": false,
-  "approved_into": "herbin-1798"
+  "approved_into": "herbin-1798",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-ink-bottle-rouge-grenat-30ml",
@@ -831,7 +903,7 @@
  },
  {
   "id": "find-penboutique-j-herbin-1798-cornaline-d-egypte-orange-red-egypt-ink-bottle",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "penboutique",
   "brand": "herbin",
   "url": "https://www.penboutique.com/products/j-herbin-1798-cornaline-d-egypte-orange-red-egypt-ink-bottle",
@@ -840,7 +912,9 @@
   "upcoming": null,
   "published_at": "2018-10-24T16:32:33-04:00",
   "baseline": false,
-  "approved_into": "herbin-1798"
+  "approved_into": "herbin-1798",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-penboutique-j-herbin-1798-amethyste-de-l-oural-ural-mountain-amethyst-ink-bottle",
@@ -1278,7 +1352,7 @@
  },
  {
   "id": "find-goulet-jacques-herbin-350-vert-atlantide-15ml-bottled-ink",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goulet",
   "brand": "herbin",
   "url": "https://www.gouletpens.com/products/jacques-herbin-350-vert-atlantide-15ml-bottled-ink",
@@ -1287,11 +1361,13 @@
   "upcoming": null,
   "published_at": "2026-03-12T09:36:42-04:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goulet-jacques-herbin-1670-turquoise-de-perse-15ml-bottled-ink",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goulet",
   "brand": "herbin",
   "url": "https://www.gouletpens.com/products/jacques-herbin-1670-turquoise-de-perse-15ml-bottled-ink",
@@ -1300,11 +1376,13 @@
   "upcoming": null,
   "published_at": "2026-03-12T09:36:37-04:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goulet-jacques-herbin-1670-rouge-hematite-15ml-bottled-ink",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goulet",
   "brand": "herbin",
   "url": "https://www.gouletpens.com/products/jacques-herbin-1670-rouge-hematite-15ml-bottled-ink",
@@ -1313,11 +1391,13 @@
   "upcoming": null,
   "published_at": "2026-03-12T09:36:36-04:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goulet-jacques-herbin-1670-emerald-of-chivor-15ml-bottled-ink",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goulet",
   "brand": "herbin",
   "url": "https://www.gouletpens.com/products/jacques-herbin-1670-emerald-of-chivor-15ml-bottled-ink",
@@ -1326,7 +1406,9 @@
   "upcoming": null,
   "published_at": "2026-03-12T09:36:34-04:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary-15ml"
+  "approved_into": "herbin-1670-anniversary-15ml",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goulet-jacques-herbin-1670-anniversary-ink-gift-set",
@@ -1358,7 +1440,7 @@
  },
  {
   "id": "find-goulet-jacques-herbin-350-vert-atlantide-50ml-bottled-ink",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goulet",
   "brand": "herbin",
   "url": "https://www.gouletpens.com/products/jacques-herbin-350-vert-atlantide-50ml-bottled-ink",
@@ -1367,7 +1449,9 @@
   "upcoming": null,
   "published_at": "2020-10-06T09:28:48-04:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary"
+  "approved_into": "herbin-1670-anniversary",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goulet-jacques-herbin-vert-amazone-50ml-bottled-ink",
@@ -1385,7 +1469,7 @@
  },
  {
   "id": "find-goldspot-jacques-herbin-1670-anniversary-bottled-ink-in-emerald-of-chivor",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-emerald-of-chivor",
@@ -1394,7 +1478,9 @@
   "upcoming": null,
   "published_at": "2026-12-10T17:29:43-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary"
+  "approved_into": "herbin-1670-anniversary",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-dromgooles-sailor-x-plus-pro-gear-casual-l-fountain-pen-and-ink-set-mizutama-20th-anniversary-limited-edition",
@@ -1411,7 +1497,7 @@
  },
  {
   "id": "find-goldspot-jacques-herbin-1798-bottled-fountain-pen-ink-in-amethyste-de-loural",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/jacques-herbin-1798-bottled-fountain-pen-ink-in-amethyste-de-loural",
@@ -1420,11 +1506,13 @@
   "upcoming": null,
   "published_at": "2026-12-11T16:45:10-05:00",
   "baseline": false,
-  "approved_into": "herbin-1798"
+  "approved_into": "herbin-1798",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-jacques-herbin-1670-anniversary-bottled-ink-in-turquoise-de-perse",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-turquoise-de-perse",
@@ -1433,11 +1521,13 @@
   "upcoming": null,
   "published_at": "2026-12-11T16:42:44-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary"
+  "approved_into": "herbin-1670-anniversary",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-jacques-herbin-350th-anniversary-bottled-fountain-pen-ink-in-vert-atlantide",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/jacques-herbin-350th-anniversary-bottled-fountain-pen-ink-in-vert-atlantide",
@@ -1446,11 +1536,13 @@
   "upcoming": null,
   "published_at": "2026-12-11T16:36:24-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary"
+  "approved_into": "herbin-1670-anniversary",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-jacques-herbin-1670-anniversary-bottled-ink-in-violet-imperial",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-violet-imperial",
@@ -1459,11 +1551,13 @@
   "upcoming": null,
   "published_at": "2026-12-11T16:21:03-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary"
+  "approved_into": "herbin-1670-anniversary",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-jacques-herbin-1670-anniversary-bottled-ink-in-caroube-de-chypre",
-  "status": "approved",
+  "status": "rejected",
   "store_id": "goldspot",
   "brand": "herbin",
   "url": "https://goldspot.com/products/jacques-herbin-1670-anniversary-bottled-ink-in-caroube-de-chypre",
@@ -1472,7 +1566,9 @@
   "upcoming": null,
   "published_at": "2026-12-11T16:14:28-05:00",
   "baseline": false,
-  "approved_into": "herbin-1670-anniversary"
+  "approved_into": "herbin-1670-anniversary",
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker."
  },
  {
   "id": "find-goldspot-jacques-herbin-1670-anniversary-bottled-ink-in-fuchsia-de-magellan",
@@ -2808,5 +2904,590 @@
   "baseline": false,
   "rejected_at": "2026-12-21",
   "rejected_reason": "Standard FerriTales chapter (Down the Rabbit Hole 2022; 'Collection_FerriTales', NOT Limited Edition per FWP's Oct 2026 taxonomy; retired/in Farewell Collection)."
+ },
+ {
+  "id": "find-atlas-jacques-herbin-1670-terre-du-maroc-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "atlas",
+  "brand": "herbin",
+  "url": "https://www.atlasstationers.com/products/jacques-herbin-1670-terre-du-maroc-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Terre du Maroc - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-dromgooles-j-herbin-1670-terre-du-maroc-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "dromgooles",
+  "brand": "herbin",
+  "url": "https://www.dromgooles.com/products/j-herbin-1670-terre-du-maroc-50ml-bottled-ink",
+  "title": "J. Herbin 1670 Terre Du Maroc 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-goldspot-j-herbin-1670-anniversary-bottled-ink-in-terre-du-maroc-50-ml",
+  "status": "rejected",
+  "store_id": "goldspot",
+  "brand": "herbin",
+  "url": "https://goldspot.com/products/j-herbin-1670-anniversary-bottled-ink-in-terre-du-maroc-50-ml",
+  "title": "Jacques Herbin 1670 Anniversary Bottled Ink in Terre du Maroc - 50 mL",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-goulet-jacques-herbin-1670-terre-du-maroc-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "goulet",
+  "brand": "herbin",
+  "url": "https://www.gouletpens.com/products/jacques-herbin-1670-terre-du-maroc-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Terre du Maroc - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-penboutique-jacques-herbin-1670-terre-du-maroc-ink",
+  "status": "rejected",
+  "store_id": "penboutique",
+  "brand": "herbin",
+  "url": "https://www.penboutique.com/products/jacques-herbin-1670-terre-du-maroc-ink",
+  "title": "J. Herbin 1670 Anniversary Ink - Terre du Maroc - 50ml",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-atlas-herbin-1670-ink-violet-imperial-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "atlas",
+  "brand": "herbin",
+  "url": "https://www.atlasstationers.com/products/herbin-1670-ink-violet-imperial-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Violet Imperial - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-dromgooles-j-herbin-1670-violet-imperial-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "dromgooles",
+  "brand": "herbin",
+  "url": "https://www.dromgooles.com/products/j-herbin-1670-violet-imperial-50ml-bottled-ink",
+  "title": "J. Herbin 1670 Violet Imperial 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-goulet-jacques-herbin-1670-violet-imperial-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "goulet",
+  "brand": "herbin",
+  "url": "https://www.gouletpens.com/products/jacques-herbin-1670-violet-imperial-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Violet Imperial - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-penboutique-j-herbin-1670-anniversary-ink-violet-imperial-50ml",
+  "status": "rejected",
+  "store_id": "penboutique",
+  "brand": "herbin",
+  "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-violet-imperial-50ml",
+  "title": "J. Herbin 1670 Anniversary Ink - Violet Impérial - 50ml",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-atlas-jacques-herbin-1670-turquoise-de-perse-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "atlas",
+  "brand": "herbin",
+  "url": "https://www.atlasstationers.com/products/jacques-herbin-1670-turquoise-de-perse-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Turquoise de Perse - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-dromgooles-j-herbin-1670-turquoise-de-perse-turquoise-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "dromgooles",
+  "brand": "herbin",
+  "url": "https://www.dromgooles.com/products/j-herbin-1670-turquoise-de-perse-turquoise-50ml-bottled-ink",
+  "title": "J. Herbin 1670 Turquoise de Perse (Turquoise) 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-goulet-jacques-herbin-1670-turquoise-de-perse-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "goulet",
+  "brand": "herbin",
+  "url": "https://www.gouletpens.com/products/jacques-herbin-1670-turquoise-de-perse-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Turquoise de Perse - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-penboutique-j-herbin-1670-anniversary-ink-turquoise-de-perse",
+  "status": "rejected",
+  "store_id": "penboutique",
+  "brand": "herbin",
+  "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-turquoise-de-perse",
+  "title": "J. Herbin 1670 Anniversary Ink - Turquoise de Perse",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-atlas-jacques-herbin-1670-opale-nocturne-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "atlas",
+  "brand": "herbin",
+  "url": "https://www.atlasstationers.com/products/jacques-herbin-1670-opale-nocturne-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Opale Nocturne - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-dromgooles-j-herbin-1670-opale-nocturne-night-opal-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "dromgooles",
+  "brand": "herbin",
+  "url": "https://www.dromgooles.com/products/j-herbin-1670-opale-nocturne-night-opal-50ml-bottled-ink",
+  "title": "J. Herbin 1670 Opale Nocturne (Night Opal) 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-goulet-jacques-herbin-1670-opale-nocturne-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "goulet",
+  "brand": "herbin",
+  "url": "https://www.gouletpens.com/products/jacques-herbin-1670-opale-nocturne-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Opale Nocturne - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-penboutique-j-herbin-1670-anniversary-ink-opale-nocturne",
+  "status": "rejected",
+  "store_id": "penboutique",
+  "brand": "herbin",
+  "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-opale-nocturne",
+  "title": "J. Herbin 1670 Anniversary Ink - Opale Nocturne",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-atlas-jacques-herbin-1670-ink-fuchsia-de-magellan-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "atlas",
+  "brand": "herbin",
+  "url": "https://www.atlasstationers.com/products/jacques-herbin-1670-ink-fuchsia-de-magellan-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Fuchsia de Magellan - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-dromgooles-j-herbin-1670-fuchsia-de-magellan-pink-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "dromgooles",
+  "brand": "herbin",
+  "url": "https://www.dromgooles.com/products/j-herbin-1670-fuchsia-de-magellan-pink-50ml-bottled-ink",
+  "title": "J. Herbin 1670 Fuchsia de Magellan (Pink) 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-goulet-jacques-herbin-1670-fuchsia-de-magellan-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "goulet",
+  "brand": "herbin",
+  "url": "https://www.gouletpens.com/products/jacques-herbin-1670-fuchsia-de-magellan-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Fuchsia de Magellan - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-penboutique-j-herbin-1670-anniversary-ink-fuchsia-de-magellan",
+  "status": "rejected",
+  "store_id": "penboutique",
+  "brand": "herbin",
+  "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-fuchsia-de-magellan",
+  "title": "J. Herbin 1670 Anniversary Ink - Fuchsia de Magellan",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-atlas-herbin-1670-ink-rouge-hematite-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "atlas",
+  "brand": "herbin",
+  "url": "https://www.atlasstationers.com/products/herbin-1670-ink-rouge-hematite-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Rouge Hematite - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-dromgooles-j-herbin-1670-rouge-hematite-red-hematite-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "dromgooles",
+  "brand": "herbin",
+  "url": "https://www.dromgooles.com/products/j-herbin-1670-rouge-hematite-red-hematite-50ml-bottled-ink",
+  "title": "J. Herbin 1670 Rouge Hematite (Red Hematite) 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-goulet-jacques-herbin-1670-rouge-hematite-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "goulet",
+  "brand": "herbin",
+  "url": "https://www.gouletpens.com/products/jacques-herbin-1670-rouge-hematite-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Rouge Hematite - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-penboutique-j-herbin-1670-anniversary-ink-fuchsia-de-magellan-50ml",
+  "status": "rejected",
+  "store_id": "penboutique",
+  "brand": "herbin",
+  "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-ink-fuchsia-de-magellan-50ml",
+  "title": "J. Herbin 1670 Anniversary Ink - Rouge Hematite - 50ml",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-atlas-herbin-1670-ink-emerald-of-chivor-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "atlas",
+  "brand": "herbin",
+  "url": "https://www.atlasstationers.com/products/herbin-1670-ink-emerald-of-chivor-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Emerald of Chivor - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-dromgooles-j-herbin-1670-emeraude-de-chivor-emerald-of-chivor-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "dromgooles",
+  "brand": "herbin",
+  "url": "https://www.dromgooles.com/products/j-herbin-1670-emeraude-de-chivor-emerald-of-chivor-50ml-bottled-ink",
+  "title": "J. Herbin 1670 Emeraude de Chivor (Emerald of Chivor) 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-goulet-jacques-herbin-1670-emerald-chivor-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "goulet",
+  "brand": "herbin",
+  "url": "https://www.gouletpens.com/products/jacques-herbin-1670-emerald-chivor-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Emerald of Chivor - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-penboutique-j-herbin-1670-anniversary-emerald-ink-bottle",
+  "status": "rejected",
+  "store_id": "penboutique",
+  "brand": "herbin",
+  "url": "https://www.penboutique.com/products/j-herbin-1670-anniversary-emerald-ink-bottle",
+  "title": "J. Herbin 1670  Anniversary Ink -  Emeraude de Chivor",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-atlas-herbin-1670-ink-caroube-de-chypre-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "atlas",
+  "brand": "herbin",
+  "url": "https://www.atlasstationers.com/products/herbin-1670-ink-caroube-de-chypre-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Caroube de Chypre - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-dromgooles-j-herbin-1670-caroube-de-chypre-carob-from-cyprus-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "dromgooles",
+  "brand": "herbin",
+  "url": "https://www.dromgooles.com/products/j-herbin-1670-caroube-de-chypre-carob-from-cyprus-50ml-bottled-ink",
+  "title": "J. Herbin 1670 Caroube De Chypre (Carob from Cyprus) 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-goulet-jacques-herbin-1670-caroube-de-chypre-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "goulet",
+  "brand": "herbin",
+  "url": "https://www.gouletpens.com/products/jacques-herbin-1670-caroube-de-chypre-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Caroube de Chypre - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-dromgooles-j-herbin-1670-gris-orage-stormy-grey-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "dromgooles",
+  "brand": "herbin",
+  "url": "https://www.dromgooles.com/products/j-herbin-1670-gris-orage-stormy-grey-50ml-bottled-ink",
+  "title": "J. Herbin 1670 Gris Orage (Stormy Grey) 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-goldspot-j-herbin-stormy-grey-fountain-pen-ink-bottle",
+  "status": "rejected",
+  "store_id": "goldspot",
+  "brand": "herbin",
+  "url": "https://goldspot.com/products/j-herbin-stormy-grey-fountain-pen-ink-bottle",
+  "title": "Jacques Herbin 1670 Anniversary Bottled Ink in Stormy Grey - 50 mL",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-goulet-jacques-herbin-1670-stormy-grey-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "goulet",
+  "brand": "herbin",
+  "url": "https://www.gouletpens.com/products/jacques-herbin-1670-stormy-grey-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Stormy Grey - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-penboutique-j-herbin-1670-340th-anniversary-stormy-grey-ink-bottle",
+  "status": "rejected",
+  "store_id": "penboutique",
+  "brand": "herbin",
+  "url": "https://www.penboutique.com/products/j-herbin-1670-340th-anniversary-stormy-grey-ink-bottle",
+  "title": "J. Herbin 1670\" 340th Anniversary Stormy Grey Ink Bottle\"",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-dromgooles-j-herbin-1670-bleu-ocean-blue-ocean-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "dromgooles",
+  "brand": "herbin",
+  "url": "https://www.dromgooles.com/products/j-herbin-1670-bleu-ocean-blue-ocean-50ml-bottled-ink",
+  "title": "J. Herbin 1670 Bleu Ocean (Blue Ocean) 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-goulet-jacques-herbin-1670-bleu-ocean-50ml-bottled-ink",
+  "status": "rejected",
+  "store_id": "goulet",
+  "brand": "herbin",
+  "url": "https://www.gouletpens.com/products/jacques-herbin-1670-bleu-ocean-50ml-bottled-ink",
+  "title": "Jacques Herbin 1670 Bleu Ocean - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
+ },
+ {
+  "id": "find-atlas-herbin-1670-ink-vert-atlantide-50ml-bottled-ink-1",
+  "status": "rejected",
+  "store_id": "atlas",
+  "brand": "herbin",
+  "url": "https://www.atlasstationers.com/products/herbin-1670-ink-vert-atlantide-50ml-bottled-ink-1",
+  "title": "Jacques Herbin 1670 Vert Atlantide - 50ml Bottled Ink",
+  "found_at": null,
+  "upcoming": null,
+  "published_at": null,
+  "baseline": false,
+  "rejected_at": "2026-12-21",
+  "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
+  "ledger_only": true
  }
 ]
