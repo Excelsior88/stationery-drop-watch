@@ -13466,5 +13466,41 @@
   "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-shirt-fabric-graph-plaid",
   "from": "in_stock",
   "to": "coming_soon"
+ },
+ {
+  "at": "2026-12-22T02:48:10+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Hiroko Kubota: String Telephone Until the Moon is Full (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_kubota/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T02:48:45+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Shirt Fabric: Graph Plaid",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-shirt-fabric-graph-plaid",
+  "from": "coming_soon",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T03:02:01+00:00",
+  "store_id": "arch",
+  "store": "ARCH Art Supplies",
+  "label": "Weeks · V&A: Welcome to the V&A",
+  "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-v-a-series-welcome",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T03:02:43+00:00",
+  "store_id": "arch",
+  "store": "ARCH Art Supplies",
+  "label": "Weeks Mega · Colors: Poppy Red",
+  "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-colors-poppy-red",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
