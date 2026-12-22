@@ -5,6 +5,8 @@
 // only when the subscriber is active. Unknown, unconfirmed and unsubscribed addresses get the same confirmation
 // page, so the reply never says who is on the list.
 // Secrets: KIT_API_KEY (same Pages env var as subscribe.js), TURNSTILE_SECRET. Never log or return either key.
+import { tooManyRequests, RATE_LIMIT } from "../_rate-limit.js";
+
 const KIT_API = "https://api.kit.com/v4";
 const INSTANT_TAG = "27596425";
 const DAILY_TAG = "27596334";
@@ -20,6 +22,7 @@ const MSG = {
   check: "The anti-spam check didn't pass. Please reload the page and try again. It needs JavaScript and a browser that can run Cloudflare Turnstile.",
   upstream: "We couldn't update that preference just now. Please try again in a few minutes.",
   saved: "Thanks. If this address is on our restock list, the email preference is updated.",
+  rate: "Too many preference changes from this network. Please wait a few minutes and try again.",
 };
 
 const ACTION = {
@@ -33,7 +36,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 // Turnstile needs its script, challenge frame, and siteverify connection.
 const SECURITY = {
   "Content-Security-Policy": "default-src 'none'; script-src https://challenges.cloudflare.com; style-src 'unsafe-inline' https://challenges.cloudflare.com; img-src https://challenges.cloudflare.com data:; font-src 'self'; connect-src https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
-  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
   "Referrer-Policy": "no-referrer",
 };
 
@@ -136,6 +139,13 @@ export async function onRequest(context) {
   if (request.method !== "POST") return page(405, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.method)}</p>`);
 
   if (!sameOrigin(request)) return page(403, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.origin)}</p>`);
+
+  if (await tooManyRequests(request, "email-prefs")) {
+    const limited = page(429, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.rate)}</p>`);
+    const headers = new Headers(limited.headers);
+    headers.set("retry-after", String(RATE_LIMIT.WINDOW_SEC));
+    return new Response(limited.body, { status: 429, headers });
+  }
 
   let body;
   try { body = await readPost(request); } catch (_) { return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`); }

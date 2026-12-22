@@ -591,6 +591,7 @@ N_HOBO = N_SEC["hobonichi"]   # Hobonichi shops we check
 N_DG = N_SEC["dotgrid"]        # dot grid shops we check
 TITLE_SUFFIX = " · Drop Watch"  # Dec 20, 2026 audit: shorter suffix so SERP titles stay under ~65 chars
 TITLE_LIMIT = 60  # search-result titles past this are cut off
+TITLE_FULL_LIMIT = 70  # Dec 21, 2026 audit: document <title> including the suffix, homepage excluded
 DESC_LIMIT = 155  # meta descriptions past this can be cut off in search results
 BRAND_SHORT = " · Drop Watch"
 
@@ -622,7 +623,13 @@ def seo_title(base, home=False):
     if "Stationery Drop Watch" in text or text.endswith("Drop Watch"):
         return text
     if not home:
-        return text + TITLE_SUFFIX
+        finished = text + TITLE_SUFFIX
+        # Dec 21, 2026 audit: drop " tracker" when the full title is over 60 and "restock" still names the page.
+        if len(finished) > 60 and text.endswith(" restock tracker"):
+            shorter = text[: -len(" tracker")] + TITLE_SUFFIX
+            if len(shorter) <= TITLE_FULL_LIMIT:
+                return shorter
+        return finished
     if len(text) + len(TITLE_SUFFIX) <= TITLE_LIMIT:
         return text + TITLE_SUFFIX
     if len(text) + len(BRAND_SHORT) <= TITLE_LIMIT:
@@ -635,6 +642,13 @@ def title_core(title):
         if title.endswith(suffix):
             return title[: -len(suffix)]
     return title
+
+def title_fits(core, home=False):
+    """True when the finished document title stays within the audit limits."""
+    finished = seo_title(core, home=home)
+    if home:
+        return True
+    return len(title_core(finished)) <= TITLE_LIMIT and len(finished) <= TITLE_FULL_LIMIT
 
 SEO_WARNINGS = []
 
@@ -836,7 +850,9 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
     url = url_for(fname)
     raw_desc = DESC_OVERRIDES.get(" ".join(str(desc).split()), " ".join(str(desc).split()))
     title = seo_title(title, home=(fname == "index.html"))  # one brand suffix on every page except the home title
-    if len(title_core(title)) > TITLE_LIMIT:
+    if fname != "index.html" and (len(title_core(title)) > TITLE_LIMIT or len(title) > TITLE_FULL_LIMIT):
+        seo_warn("title", fname, title, TITLE_FULL_LIMIT)
+    elif len(title_core(title)) > TITLE_LIMIT:
         seo_warn("title", fname, title, TITLE_LIMIT)
     if len(raw_desc) > DESC_LIMIT:  # the template ran long, so seo_desc() will cut it on a word
         seo_warn("description", fname, raw_desc, DESC_LIMIT)
@@ -2102,7 +2118,7 @@ def build_privacy():
 <p>Clicking unsubscribe stops future alerts by placing your address on a suppression list so we don't re-email you, whereas emailing {mailto_email()} permanently deletes your record.</p>
 <p>We never sell, rent, or share subscriber emails. Alerts run on your consent, and you can email {mailto_email()} anytime to request access, export, or permanent deletion. Data is processed in the United States. The site and alerts are for people 13 and older. If a child under 13 signed up, email {mailto_email()} and we will delete it.</p>
 <p>The signup form and the email-preference confirmation page are protected from bots by <a href="https://www.cloudflare.com/application-services/products/turnstile/" target="_blank" rel="noopener">Cloudflare Turnstile</a>, an anti-spam check. On pages with the form or the preference confirmation, your browser loads a script from Cloudflare (challenges.cloudflare.com) and, when you submit, sends Cloudflare a token that we verify on our server. Cloudflare may look at things like your IP address and browser details to tell people from bots, and may use browser storage for that, under <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">its privacy policy</a>. The signup form goes through our own server at stationerydropwatch.com/api/subscribe, which passes your email address, chosen trackers, and Instant or Daily choice to Kit and doesn't store them itself. Confirming a cadence switch goes through stationerydropwatch.com/api/email-prefs, which passes the address and the chosen cadence to Kit and doesn't store them itself.</p>
-<h2 id="ask-clip">Ask Clip</h2>
+<h2 id="ask-clip-privacy">Ask Clip</h2>
 <p>Ask Clip is a floating button on the site. Opening it shows a short note, then a link that opens ChatGPT, a third-party service with its own login and its own privacy policy. We do not send ChatGPT your email address or alert preferences. ChatGPT may ask you to sign in before you can use it. Ask Clip is experimental.</p>
 <h2 id="email-you-send-us">Email you send us</h2>
 <p>Email sent to {mailto_email()} is received in a <a href="https://proton.me" target="_blank" rel="noopener">Proton Mail</a> inbox run by Proton AG, our email provider for that address. Your message, your email address and the name your email account shows are stored there under <a href="https://proton.me/legal/privacy" target="_blank" rel="noopener">Proton's privacy policy</a>. We use them to answer you, to carry out a removal or deletion request, and to keep a record of what we said. Writing to us does not add you to the alert list.</p>
@@ -3384,7 +3400,7 @@ GROUPS = [
     # Everyday notebooks: one collapsible brand block (Leuchtturm1917, Rhodia, Archer and Olive),
     # each ruling a compare table inside it. A brand with no listings is left out.
     dict(slug=EVERYDAY_SLUG, short="Everyday notebooks", product="Everyday notebook", section="everyday",
-         h1="Everyday notebooks restock tracker", seo_title="Everyday notebooks restock tracker: ruled, squared, blank",
+         h1="Everyday notebooks restock tracker", seo_title="Everyday notebooks restock tracker",
          search_hint="Webbie, lined, Ice Castle…",
          match=lambda p: section_of(p) == "everyday",
          eyebrow="Everyday notebooks", unit="listings",
@@ -3393,7 +3409,7 @@ GROUPS = [
          guide="Yes. Each ruling and cover color is its own listing or variant at the shop, and it sells out on its own. "
                "We check the exact variant named in each row, so \"In stock\" means that ruling and color. "
                f'Dot grid pages are on the <a href="{DOTGRID_SLUG}/">dot grid journal restock tracker</a>.',
-         title="Everyday notebooks restock tracker: ruled, squared, blank",
+         title="Everyday notebooks restock tracker",
          desc="Are everyday notebooks in stock? Ruled, squared, lined, graph and blank pages at {nshops}, checked about every 30 minutes.",
          intro="Everyday notebooks are the ones you keep reaching for: ruled, squared, lined, graph and blank pages for notes, lists and sketches. "
                "Popular colors and designs still sell out, one ruling at a time. "
@@ -3408,7 +3424,7 @@ GROUPS = [
                             f'including the <a href="{DOTGRID_SLUG}/leuchtturm1917-hardcover-a5-dotted/">Leuchtturm1917 Hardcover Medium (A5) dotted</a>.</p>'),
     # Field Notes (owner t3038u, t3041s13725): one card per edition or product, grouped in category accordions.
     dict(slug=FIELDNOTES_SLUG, short="Field Notes", product="Field Notes", section="fieldnotes",
-         h1="Field Notes restock tracker", seo_title="Field Notes restock tracker: Quarterly and limited editions",
+         h1="Field Notes restock tracker", seo_title="Field Notes Quarterly restock tracker",
          search_hint="Paletas, Lucky, Pitch Black…",
          match=lambda p: section_of(p) == "fieldnotes",
          eyebrow="Field Notes", unit="listings", folds=FIELDNOTES_FOLDS,
@@ -3417,7 +3433,7 @@ GROUPS = [
          guide="Yes. Each Quarterly Edition, pack and paper style is its own listing or variant at the shop, and it sells out on its own. "
                "A shop can get more of an edition later, so one shop can restock while the others stay sold out. "
                "We check the exact listing or variant named in each row, so \"In stock\" means that pack.",
-         title="Field Notes restock tracker: Quarterly and limited editions",
+         title="Field Notes Quarterly restock tracker",
          desc="Are Field Notes Quarterly Editions and memo books in stock? Live status pack by pack at {nshops}, checked about every 30 minutes.",
          intro="Field Notes Quarterly Editions are limited runs, and the newest packs sell out one shop at a time. "
                "We track Field Notes memo books, notebooks and planners, edition by edition and pack by pack: Quarterly and limited editions, "
@@ -3547,15 +3563,16 @@ def fold_blocks_html(g, order, sections, link_sections, ls):
         if not cids:
             continue
         name = names.get(k, "More")
-        fls = [l for cid in cids for l in sections[cid] + link_sections.get(cid, [])]
+        fls = [l for cid in cids for l in sections.get(cid, []) + link_sections.get(cid, [])]
         tally = brand_tally(fls)
         fid = "fold-" + k
         secs = []
         for cid in cids:
-            sl, lk = sections[cid], link_sections.get(cid, [])
+            sl, lk = sections.get(cid, []), link_sections.get(cid, [])
             label = canon[cid]["label"] if cid in canon else (cid or "Other listings")
             head = label.split(" · ", 1)[1] if " · " in label else label
-            meta = f"{E(count_line(sl, g.get('unit', 'listings')).capitalize())} · {checked_line(sl)}"
+            meta = (f"{E(count_line(sl, g.get('unit', 'listings')).capitalize())} · {checked_line(sl)}"
+                    if sl else "Link only, we don't check stock")
             secs.append(f"""<section class="compare group-sec" id="{E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')}">
   <header class="compare-head"><h3>{E(head)}</h3><p class="compare-tally">{meta}</p></header>
   {sold_everywhere_html(sl)}
@@ -3622,9 +3639,9 @@ def group_seo_title(g):
     """Document title: the H1 ("<product> restock tracker") when it fits, so the title keeps the words
     people search for ("restock", and "2027" on the Hobonichi pages). A shorter fallback keeps both."""
     sec = g_sec(g)
-    if g.get("seo_title"):
+    if g.get("seo_title") and title_fits(g["seo_title"]):
         return g["seo_title"]
-    if len(g["h1"]) <= TITLE_LIMIT:
+    if title_fits(g["h1"]):
         return g["h1"]
     if sec == "dotgrid":
         return "Dot grid journal restock tracker"
@@ -3675,6 +3692,9 @@ def design_title_candidates(d):
     if d["parent"] != DOTGRID_SLUG:  # drop the leading "Hobonichi " before giving up the family name
         pairs += [(t.replace("Hobonichi ", "", 1), n) for t, n in pairs[:4]]
         pairs.append((f'{short} 2027 restock', short))
+    else:  # drop "dot grid" when the maker and product name already identify the page
+        pairs += [(f"{name} restock tracker", name), (f"{name} restock", name),
+                  (f"{short} restock tracker", short), (f"{short} restock", short)]
     return pairs
 
 def design_seo_title(d):
@@ -3683,19 +3703,19 @@ def design_seo_title(d):
     then without the word "tracker", then the short family wording.
     seo_title is an owner-picked wording that already fits, used when the automatic candidates drop Hobonichi."""
     custom = d.get("seo_title")
-    if custom and len(custom) <= TITLE_LIMIT:
+    if custom and title_fits(custom):
         return custom
     pairs = design_title_candidates(d)
     for title, _name in pairs:
-        if len(title) <= TITLE_LIMIT:
+        if title_fits(title):
             return title
-    return pairs[-1][0]
+    return min((title for title, _name in pairs), key=len)
 
 def design_search_name(d):
     """The design name inside the search title, so a meta description names the same design."""
     pairs = design_title_candidates(d)
     for title, name in pairs:
-        if len(title) <= TITLE_LIMIT:
+        if title_fits(title):
             return name
     return pairs[-1][1]
 
@@ -3810,9 +3830,10 @@ def build_group(g, oe=None):
     sections = {}
     for l in ls:
         sections.setdefault(listing_group_id(l), []).append(l)
-    known = [c["id"] for c in stores["canonical"] if c["id"] in sections]
-    extra = [k for k in sections if k not in known and k != ""]
-    order = known + extra + ([""] if "" in sections else [])
+    present = set(sections) | set(link_sections)  # link-only-only products (Notebook Therapy) still get a tracker section
+    known = [c["id"] for c in stores["canonical"] if c["id"] in present]
+    extra = [k for k in present if k not in known and k != ""]
+    order = known + extra + ([""] if "" in present else [])
     ext = g_sec(g) != "hobonichi"  # non-Hobonichi sections carry their own tracker table on the page
     per_shop = g.get("per_shop")  # dot grid: every product sits in one maker's store, so the page goes shop by shop
     if g["slug"] == EVERYDAY_SLUG:
@@ -3821,7 +3842,7 @@ def build_group(g, oe=None):
         order.sort(key=dotgrid_group_key)
     elif per_shop:  # shops in stores.json order (Archer and Olive first)
         rank = {s["id"]: i for i, s in enumerate(stores["stores"])}
-        order.sort(key=lambda cid: min(rank[l["store_id"]] for l in sections[cid]))
+        order.sort(key=lambda cid: min(rank[l["store_id"]] for l in (sections.get(cid) or link_sections.get(cid) or [{"store_id": next(iter(rank))}])))
     folds_html = fold_blocks_html(g, order, sections, link_sections, ls) if g.get("folds") else ""
     if folds_html:
         order = []  # the category blocks hold every product, so the per-product loop below adds nothing
@@ -3830,7 +3851,9 @@ def build_group(g, oe=None):
     brand_mode = g["slug"] in BRAND_PAGE_ORDER  # one collapsible block per brand (dot grid, everyday notebooks)
     brand_secs = {}
     for cid in order:
-        sl = sections[cid]
+        sl = sections.get(cid, [])
+        lk = link_sections.get(cid, [])
+        listed = sl + lk
         if cid in canon:
             name = canon[cid]
         elif "|" in cid:
@@ -3840,26 +3863,27 @@ def build_group(g, oe=None):
         sold_html = sold_everywhere_html(sl)
         tracker = ("" if ext else
                    f' · <a href="{HOBO_TRACKER}?product={E(cid)}#tracker">Filter in the tracker</a>') if cid else ""
-        dp = design_page_for(sl)
-        dp_link = f' · <a href="{dp}">{"Design page" if cid else "Design pages"}: {E(", ".join(d["name"] for d in DESIGNS if any(d["match"](l) for l in sl)))}</a>' if dp else ""
+        dp = design_page_for(listed)
+        dp_link = f' · <a href="{dp}">{"Design page" if cid else "Design pages"}: {E(", ".join(d["name"] for d in DESIGNS if any(d["match"](l) for l in listed)))}</a>' if dp else ""
         if dp and not cid:  # "Other designs" card can hold several designed pages: link each
-            dp_link = " · Design pages: " + ", ".join(f'<a href="{design_fname(d)}">{E(d["name"])}</a>' for d in DESIGNS if any(d["match"](l) for l in sl))
-        mpl = None if dp else merged_parent_link(sl, here=g["slug"])
+            dp_link = " · Design pages: " + ", ".join(f'<a href="{design_fname(d)}">{E(d["name"])}</a>' for d in DESIGNS if any(d["match"](l) for l in listed))
+        mpl = None if dp else merged_parent_link(listed, here=g["slug"])
         if mpl:  # merged design (Nov 27, 2026): point at the page it folded into
             dp_link = f' · <a href="{mpl[0]}">{E(mpl[1])}</a>'
-        md, md_to = merged_design_for(sl) if cid else (None, None)
+        md, md_to = merged_design_for(listed) if cid else (None, None)
         merged_note = (f'<p class="muted small">{E(design_about(md))}</p>'
                        if md and md_to == g["slug"] and not dp else "")
-        sid = sl[0]["store_id"]
+        sid = (listed[0]["store_id"] if listed else "")
         hx = "h3" if per_shop else "h2"  # shop-by-shop pages: shop is the h2, its products are h3
-        if per_shop and sid not in seen_shop:
+        if per_shop and sid and sid not in seen_shop:
             seen_shop.add(sid)
             st = next(x for x in stores["stores"] if x["id"] == sid)
             sls = [l for l in ls if l["store_id"] == sid]
             feat = ' <span class="badge featured">Featured</span>' if not parts and g.get("featured") else ""
             parts.append(f"""<h2 class="shop-head" id="shop-{E(sid)}"><span><a href="{E(st['url'])}" rel="noopener" target="_blank">{E(st['name'])}</a>{region_tag(sid)}</span>{feat}
   <span class="muted small">{E(count_line(sls).capitalize())}</span></h2>""")
-        meta = f"{E(count_line(sl, g.get('unit', 'listings')).capitalize())} · {checked_line(sl)}"
+        meta = (f"{E(count_line(sl, g.get('unit', 'listings')).capitalize())} · {checked_line(sl)}"
+                if sl else "Link only, we don't check stock")
         compact_rows = g["slug"] == EVERYDAY_SLUG
         if brand_mode:
             # Brand accordions (owner t3040u/t3041u): each product is a Hobonichi-style compare block inside its brand's family block.
@@ -4092,7 +4116,7 @@ def build_everyday_brand(brand):
         meta = f"{E(count_line(sl, g.get('unit', 'listings')).capitalize())} · {checked_line(sl)}"
         cid_id = E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')
         blocks.append(f"""<section class="compare group-sec" id="{cid_id}">
-  <header class="compare-head"><h3>{E(label)}</h3><p class="compare-tally">{meta}</p></header>
+  <header class="compare-head"><h2>{E(label)}</h2><p class="compare-tally">{meta}</p></header>
   {sold_everywhere_html(sl)}
   <div class="table-wrap"><table class="stock">
     <thead><tr><th>Shop</th><th>Status</th></tr></thead>
@@ -4199,8 +4223,8 @@ DESIGNS = [
          why="Regular 2027 Weeks hardcover book, January start, Monday start. The official listing includes English and Japanese. The other matched shops sell the English book."),
     dict(parent="hobonichi-weeks-2027", slug="meteor-shower-in-the-light-blue-forest", name="Meteor Shower in the Light Blue Forest", full="Hobonichi Weeks 2027 Hiroko Kubota Meteor Shower in the Light Blue Forest",
          match=lambda p: p.get("canonical") == "weeks-meteor-shower", designer="Hiroko Kubota",
-         # The official name is 59 characters with Hobonichi, Weeks and 2027. " restock" does not fit.
-         seo_title="Hobonichi Weeks 2027 Meteor Shower in the Light Blue Forest",
+         # The official name plus the brand suffix runs past 70 characters. Keep Hobonichi, Weeks, 2027 and restock.
+         seo_title="Hobonichi Weeks 2027 Meteor Shower restock",
          why="Regular 2027 Weeks hardcover book, January start, Monday start. The official listing includes English and Japanese. The other matched shops sell the English book."),
     dict(parent="hobonichi-weeks-2027", slug="nothing-to-hide-yellow", name="beautiful people: Nothing to Hide (Yellow)", full="Hobonichi Weeks 2027 cover beautiful people Nothing to Hide (Yellow)",
          match=lambda p: p.get("canonical") == "weeks-beautiful-people-yellow",
@@ -8689,9 +8713,10 @@ def ink_search_words(ink, rows):
     return " ".join(w for w in _search_fold(words).split() if not _SEARCH_BANNED.search(w))
 
 
-def ink_card(ink, hub_brand_slug=None):
+def ink_card(ink, hub_brand_slug=None, heading="h3"):
     """One ink as a compare block inside its brand accordion. id=\"ink-…\" stays the anchor for search and \"not yet on sale\".
-    hub_brand_slug keeps the card on the hub and points the shop table at that brand's page."""
+    hub_brand_slug keeps the card on the hub and points the shop table at that brand's page.
+    Brand pages pass heading=\"h2\" so the page does not skip from h1 to h3."""
     rows = [r for r in INK_ROWS if r["ink_id"] == ink["id"]]
     if not rows:
         return ""
@@ -8720,7 +8745,7 @@ def ink_card(ink, hub_brand_slug=None):
   <p class="muted small">Open a shop's name to go straight to its listing.</p>'''
         sold = sold_everywhere_html(rows)
     return f"""<section class="compare group-sec ink-card" id="ink-{E(ink['id'])}" data-stores="{E(sids)}" data-q="{E(ink_search_words(ink, rows))}"{extra}>
-  <header class="compare-head"><h3>{E(ink['name'])}</h3><p class="compare-tally">{meta}</p></header>
+  <header class="compare-head"><{heading}>{E(ink['name'])}</{heading}><p class="compare-tally">{meta}</p></header>
   {kind}
   {sold}
   {table}
@@ -8864,7 +8889,7 @@ def build_ink_brand(brand):
     dealer = INK_DEALER_LABEL.get(brand, name + "'s dealer list")
     note = (f'<p class="muted small">Checked at {E(bshops)}, from '
             f'<a href="{E(info["dealer_list"])}" rel="noopener" target="_blank">{E(dealer)}</a></p>')
-    cards = [ink_card(i) for i in inks]
+    cards = [ink_card(i, heading="h2") for i in inks]
     body = f"""
 <div class="product-page">
 {crumbs((INK_SLUG + "/", INK_NAV), (fname, name))}

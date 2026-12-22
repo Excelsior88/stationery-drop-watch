@@ -51,6 +51,8 @@ class SeoHeadTests(unittest.TestCase):
         for path, doc in self.docs:
             title = html.unescape(TITLE_RE.search(doc).group(1))
             self.assertLessEqual(len(site.title_core(title)), 60, path)  # key phrase; every page but the home also carries the long brand suffix
+            if path != "index.html":
+                self.assertLessEqual(len(title), site.TITLE_FULL_LIMIT, path)
             self.assertGreaterEqual(len(title), 15, path)
             self.assertNotIn("hourly", title.lower(), path)
             titles.append(title)
