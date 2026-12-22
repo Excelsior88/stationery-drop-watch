@@ -13673,5 +13673,42 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_kubota/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T07:48:03+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_kitagishi/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T07:48:03+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Hiroko Kubota: String Telephone Until the Moon is Full (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_kubota/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T07:52:41+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Original Kraft · Graph",
+  "url": "https://www.atlasstationers.com/products/field-notes-original-graph-3-pack",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T07:54:32+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Cousin A5 book (English)",
+  "url": "https://hunterpaperco.com/products/hobonichi-techo-2027-english-cousin-book-january-start-a5",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
