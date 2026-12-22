@@ -88,7 +88,7 @@ class InkventGuideTests(unittest.TestCase):
         self.assertEqual(len(d["teal_inks"]), 25)
         html = doc()
         not_listed = len(re.findall(r'<td data-label="[^"]+"><span class="muted small">Not listed</span></td>', html))
-        links = len(re.findall(r'aria-label="[^"]+ at [^"]+"', html))
+        links = len(re.findall(r'aria-label="[^"]+ · [^"]+ at [^"]+"', html))
         self.assertEqual(not_listed + links,
                          25 * len({r["store_id"] for r in site.INK_ROWS if r["ink_id"] == site.INKVENT_TEAL}))
 
