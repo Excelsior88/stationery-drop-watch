@@ -13820,5 +13820,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_moominsnufkin/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T13:59:20+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Moonlit Garden · 8x8 ivory dot grid",
+  "url": "https://www.archerandolive.com/products/moonlit-garden-books?variant=48399323201691",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
