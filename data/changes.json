@@ -14043,5 +14043,74 @@
   "section": "fieldnotes",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T17:18:28+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Navy",
+  "url": "https://laywines.com/products/leuchtturm1917-weekly-planner-notebook-medium-a5-2027?variant=55508165755179",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T17:18:33+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Cherry",
+  "url": "https://laywines.com/products/leuchtturm1917-weekly-planner-notebook-medium-a5-softcover-2027?variant=55508166050091",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T17:23:24+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "Tomoe River · A5 dot grid notebook",
+  "url": "https://yosekastationery.com/products/tomoe-river-stitched-notebook-white-a5-dot-grid",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T17:18:55+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-yumi-kitagishi-white-cat-wallpaper",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T17:23:42+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Navy",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-navy-hardcover-ruled-pages?variant=44077347143779",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T17:24:26+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Sage",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-sage-hardcover-dotted?variant=44083486163043",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T17:27:30+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Hardcover Medium (A5) · blank · Black",
+  "url": "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-medium-black?variant=43643116421363",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
