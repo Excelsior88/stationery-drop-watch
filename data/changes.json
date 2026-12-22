@@ -13556,5 +13556,41 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_vavine/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T04:17:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_kitagishi/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T04:17:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · V&A Series: Vine (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_vavine/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T04:20:38+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks cover · minä perhonen: felice (Blue)",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-weeks-cover-mina-perhonen-felice-blue",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T04:18:31+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-akiko-miyakoshi-once-in-spring",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
