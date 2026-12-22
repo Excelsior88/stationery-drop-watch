@@ -21,6 +21,12 @@ DEAD_DEC19 = {
     "hobonichi-techo-cover-2027-a5-v-a-series-blackthorn",
     "hobonichi-techo-weeks-2027-english-shirt-fabric-graph-plaid",
 }
+# Two Dec 22, 2026 ARCH URLs that returned 404. Owner-approved removal. Live lookalikes stay:
+# hobonichi-techo-weeks-2027-colors-sea-glass and hobonichi-techo-weeks-mega-2027-english-colors-canaria-yellow.
+DEAD_DEC22 = {
+    "hobonichi-techo-weeks-2027-english-colors-canaria-yellow",
+    "hobonichi-techo-weeks-mega-2027-english-colors-sea-glass",
+}
 
 
 def git_show(ref_path):
@@ -53,10 +59,10 @@ class ArchArtSuppliesTests(unittest.TestCase):
 
     def test_rows_are_well_formed_and_live_checked(self):
         rows = self.shop["products"]
-        self.assertEqual(len(rows), 82)
+        self.assertEqual(len(rows), 80)  # Dec 22, 2026: two dead ARCH 404 listings removed, owner-approved
         hobo = [p for p in rows if not p.get("section")]
         everyday = [p for p in rows if p.get("section") == "everyday"]
-        self.assertEqual(len(hobo), 63)
+        self.assertEqual(len(hobo), 61)  # Dec 22, 2026: Weeks Canaria Yellow and Weeks Mega Sea Glass 404s removed
         self.assertEqual(len(everyday), 19)
         urls = [p["url"] for p in rows]
         self.assertEqual(len(urls), len(set(urls)))
@@ -72,7 +78,7 @@ class ArchArtSuppliesTests(unittest.TestCase):
             self.assertIn(row["status"], {"in_stock", "sold_out", "preorder", "coming_soon"}, p["url"])
             self.assertNotEqual(row["status"], "unknown", p["url"])
         arch_rows = [r for r in self.stock_doc["products"] if r["store_id"] == "arch"]
-        self.assertEqual(len(arch_rows), 82)
+        self.assertEqual(len(arch_rows), 80)  # Dec 22, 2026: two dead ARCH 404 listings removed, owner-approved
         self.assertEqual(sum(r["status"] == "unknown" for r in arch_rows), 0)
 
     def test_everyday_rows(self):
@@ -89,9 +95,13 @@ class ArchArtSuppliesTests(unittest.TestCase):
         self.assertNotIn("lt-weekly-nb-medium-2027", ids)
 
     def test_english_weeks_only_and_dead_urls_left_out(self):
+        handles = {p["url"][len(BASE):].split("?")[0] for p in self.shop["products"]}
+        self.assertIn("hobonichi-techo-weeks-2027-colors-sea-glass", handles)
+        self.assertIn("hobonichi-techo-weeks-mega-2027-english-colors-canaria-yellow", handles)
         for p in self.shop["products"]:
             handle = p["url"][len(BASE):].split("?")[0]
             self.assertNotIn(handle, DEAD_DEC19)
+            self.assertNotIn(handle, DEAD_DEC22)
             if p["canonical"].startswith("weeks"):
                 self.assertNotIn("japanese", handle, p["url"])
                 self.assertNotIn("JAPANESE", p["source_title"], p["url"])
@@ -101,10 +111,10 @@ class ArchArtSuppliesTests(unittest.TestCase):
         for word in ("MIDORI", "Midori", "Traveler", "Designphil"):
             self.assertNotIn(word, blob)
 
-    def test_change_logs_have_no_arch_events(self):
-        for rel in ("data/changes.json", "data/inks/changes.json"):
-            changes = json.loads((ROOT / rel).read_text())
-            self.assertFalse([c for c in changes if c.get("store_id") == "arch"], rel)
+    def test_ink_change_log_has_no_arch_events(self):
+        # ARCH is a Hobonichi/everyday shop. Stock changes after the Dec 21 first check stay in data/changes.json.
+        changes = json.loads((ROOT / "data" / "inks" / "changes.json").read_text())
+        self.assertFalse([c for c in changes if c.get("store_id") == "arch"])
 
     def test_change_logs_untouched_by_this_branch(self):
         # The scheduled checker keeps appending to main's change logs, so compare with this branch's merge base.
