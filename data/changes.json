@@ -13773,5 +13773,23 @@
   "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-moomin-a-day-in-the-life-of-snufkin-january-start",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T12:17:49+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_moominsnufkin/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T12:17:49+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Hiroko Kubota: String Telephone Until the Moon is Full (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_kubota/",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
