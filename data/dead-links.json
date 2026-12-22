@@ -324,14 +324,15 @@
    "canonical": "weeks-mega-sea-glass",
    "label": "Weeks Mega · Colors: Sea Glass",
    "source_title": "Hobonichi Techo Weeks Mega 2027 English - Colors: Sea Glass",
-   "status": "gone",
+   "status": "cleared",
    "first_seen_gone": "2026-12-22T00:32:25+00:00",
    "confirmed_at": "2026-12-22T01:05:06+00:00",
    "last_seen_gone": "2026-12-22T14:05:16+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
-   "cleared_at": null,
+   "cleared_at": "2026-12-22T14:01:48+00:00",
    "candidates": [],
-   "candidates_checked_at": "2026-12-22T01:05:06+00:00"
+   "candidates_checked_at": "2026-12-22T01:05:06+00:00",
+   "cleared_because": "listing removed from stores.json"
   },
   "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-canaria-yellow": {
    "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-canaria-yellow",
@@ -340,14 +341,15 @@
    "canonical": "weeks-canaria-yellow",
    "label": "Weeks · Colors: Canaria Yellow",
    "source_title": "Hobonichi Techo Weeks 2027 English - Colors: Canaria Yellow",
-   "status": "gone",
+   "status": "cleared",
    "first_seen_gone": "2026-12-22T01:01:14+00:00",
    "confirmed_at": "2026-12-22T01:35:02+00:00",
    "last_seen_gone": "2026-12-22T14:05:16+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
-   "cleared_at": null,
+   "cleared_at": "2026-12-22T14:01:48+00:00",
    "candidates": [],
-   "candidates_checked_at": "2026-12-22T01:35:02+00:00"
+   "candidates_checked_at": "2026-12-22T01:35:02+00:00",
+   "cleared_because": "listing removed from stores.json"
   }
  },
  "events": [
@@ -751,6 +753,26 @@
    "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-canaria-yellow",
    "first_seen_gone": "2026-12-22T01:01:14+00:00",
    "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-22T14:01:48+00:00",
+   "kind": "cleared",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks Mega · Colors: Sea Glass",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-colors-sea-glass",
+   "because": "listing removed from stores.json",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-22T14:01:48+00:00",
+   "kind": "cleared",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks · Colors: Canaria Yellow",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-canaria-yellow",
+   "because": "listing removed from stores.json",
    "review": "pending"
   }
  ]
