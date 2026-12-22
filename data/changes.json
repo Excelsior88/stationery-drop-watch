@@ -14112,5 +14112,32 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T17:47:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T17:51:19+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · Bow & Tie: Candy Dream",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-bow-tie-candy-dream-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T17:56:59+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "HON A6 · Hiroko Kubota: String Telephone Until the Moon is Full",
+  "url": "https://hunterpaperco.com/products/hobonichi-techo-a6-hon-2027-hiroko-kubota-string-telephone-until-the-moon-is-full-january-start",
+  "from": "preorder",
+  "to": "sold_out"
  }
 ]
