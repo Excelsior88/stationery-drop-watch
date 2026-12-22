@@ -13815,5 +13815,143 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/#japanese-edition",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T16:55:26+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T16:55:26+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_moominsnufkin/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T16:58:59+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "National Parks · Series A",
+  "url": "https://www.penboutique.com/products/field-notes-summer-national-parks-edition-3-pack-3-5-x-5-5?variant=29224860647542",
+  "section": "fieldnotes",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T16:58:59+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "National Parks · Series B",
+  "url": "https://www.penboutique.com/products/field-notes-summer-national-parks-edition-3-pack-3-5-x-5-5?variant=29224862744694",
+  "section": "fieldnotes",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T16:58:59+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "National Parks · Series C",
+  "url": "https://www.penboutique.com/products/field-notes-summer-national-parks-edition-3-pack-3-5-x-5-5?variant=29224862777462",
+  "section": "fieldnotes",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T16:58:59+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "National Parks · Series D",
+  "url": "https://www.penboutique.com/products/field-notes-summer-national-parks-edition-3-pack-3-5-x-5-5?variant=30768089825398",
+  "section": "fieldnotes",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T16:58:59+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "National Parks · Series E",
+  "url": "https://www.penboutique.com/products/field-notes-summer-national-parks-edition-3-pack-3-5-x-5-5?variant=32020376027254",
+  "section": "fieldnotes",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T16:58:59+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "National Parks · Series F",
+  "url": "https://www.penboutique.com/products/field-notes-summer-national-parks-edition-3-pack-3-5-x-5-5?variant=32102747177078",
+  "section": "fieldnotes",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T16:59:04+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Original Kraft · Ruled",
+  "url": "https://www.penboutique.com/products/field-notes-brand-original-ruled-3-pack-3-5",
+  "section": "fieldnotes",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T16:59:14+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Original Kraft · Plain",
+  "url": "https://www.penboutique.com/products/field-notes-brand-original-plain-3-pack-3-5",
+  "section": "fieldnotes",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T16:59:17+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "5E Gaming · Character Journal",
+  "url": "https://www.penboutique.com/products/field-notes-brand-5e-character-journal",
+  "section": "fieldnotes",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T16:59:25+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Original Kraft · Mixed",
+  "url": "https://www.penboutique.com/products/field-notes-brand-original-mixed-3-pack-3-5",
+  "section": "fieldnotes",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T16:59:40+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Explore America · Series B · Triple Crown of Hiking",
+  "url": "https://www.penboutique.com/products/field-notes-explore-america-series-b-triple-crown-of-hiking-3-pack-memo-books",
+  "section": "fieldnotes",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T16:59:43+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Hunter's Moon",
+  "url": "https://www.penboutique.com/products/field-notes-gift-set-hunter-s-moon-2-pack-72nd-quarterly-limited-edition",
+  "section": "fieldnotes",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
