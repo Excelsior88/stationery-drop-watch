@@ -316,6 +316,22 @@
    "candidates": [],
    "candidates_checked_at": "2026-12-19T03:02:44+00:00",
    "cleared_because": "listing removed from stores.json"
+  },
+  "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-colors-sea-glass": {
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-colors-sea-glass",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "canonical": "weeks-mega-sea-glass",
+   "label": "Weeks Mega · Colors: Sea Glass",
+   "source_title": "Hobonichi Techo Weeks Mega 2027 English - Colors: Sea Glass",
+   "status": "gone",
+   "first_seen_gone": "2026-12-22T00:32:25+00:00",
+   "confirmed_at": "2026-12-22T01:05:06+00:00",
+   "last_seen_gone": "2026-12-22T01:05:06+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-22T01:05:06+00:00"
   }
  },
  "events": [
@@ -697,6 +713,17 @@
    "label": "A5 5-year cover · Moomin: Written Memories",
    "url": "https://minimaru.com/products/hobonichi-techo-a5-5-year-cover-moomin-written-memories-large-5-year-techo-4573630240413",
    "because": "listing removed from stores.json",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-22T01:05:06+00:00",
+   "kind": "gone",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks Mega · Colors: Sea Glass",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-colors-sea-glass",
+   "first_seen_gone": "2026-12-22T00:32:25+00:00",
+   "candidates": [],
    "review": "pending"
   }
  ]
