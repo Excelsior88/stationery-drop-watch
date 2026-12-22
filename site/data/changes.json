@@ -14104,5 +14104,43 @@
   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-akiko-miyakoshi-once-in-spring",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T19:19:16+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks Mega · Colors: Poppy Red",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-mega-weeks-colors-poppy-red",
+  "from": "coming_soon",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T19:18:24+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Hardcover Medium (A5) · ruled · Forest Green",
+  "url": "https://laywines.com/products/leuchtturm1917-medium-hardcover-notebook-1?variant=49696229458219",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T19:26:00+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Maruman Mnemosyne · A5 lined notebook",
+  "url": "https://www.jennibick.com/products/maruman-mnemosyne-softcover-notebook-a5-lined?variant=43218657935459",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T19:28:36+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Coffee and Books · A5 dot grid",
+  "url": "https://www.archerandolive.com/products/presale-a5-coffee-and-books?variant=43545412239515",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
