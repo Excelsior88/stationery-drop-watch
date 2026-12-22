@@ -3,6 +3,8 @@
 // Kit: create the subscriber as "inactive", add it to the double opt-in form (this is the call that makes Kit send its
 // confirmation email), then apply the chosen tracker tag ids and the matching cadence tag. Tags can be applied before confirmation (checked Nov 22, 2026).
 // Secrets (Pages environment secrets, never committed): KIT_API_KEY, TURNSTILE_SECRET.
+import { tooManyRequests, RATE_LIMIT } from "../_rate-limit.js";
+
 const KIT_API = "https://api.kit.com/v4";
 const KIT_FORM_ID = "10225471";
 const TAGS = { "26280763": "Hobonichi", "26280764": "Dot grid journals", "26280765": "Limited-edition inks", "27283429": "Everyday notebooks", "27299974": "Field Notes" };
@@ -24,6 +26,7 @@ const MSG = {
   origin: "That request didn't come from our site.",
   upstream: "We couldn't add you just now. Please try again in a few minutes.",
   method: "Use the signup form on the site.",
+  rate: "Too many signup attempts from this network. Please wait a few minutes and try again.",
 };
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -32,7 +35,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 // These headers are only for this response: no scripts, inline CSS allowed, HSTS at the site max-age.
 const SECURITY = {
   "Content-Security-Policy": "default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
-  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
 };
 
 function wantsJson(request) {
@@ -94,6 +97,13 @@ export async function onRequest(context) {
     let host = "";
     try { host = new URL(origin).host; } catch (_) { host = ""; }
     if (!host || host !== new URL(request.url).host) return reply(request, 403, false, MSG.origin);
+  }
+
+  if (await tooManyRequests(request, "subscribe")) {
+    const limited = reply(request, 429, false, MSG.rate);
+    const headers = new Headers(limited.headers);
+    headers.set("retry-after", String(RATE_LIMIT.WINDOW_SEC));
+    return new Response(limited.body, { status: 429, headers });
   }
 
   let body;

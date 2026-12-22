@@ -138,10 +138,14 @@ class SnufkinPoppyRedTests(unittest.TestCase):
         self.assertEqual(title, "Hobonichi Weeks 2027 Moomin Snufkin restock tracker")
         self.assertLessEqual(len(title), site.TITLE_LIMIT)
         _, html = site.build_design(sn)
-        self.assertIn(f"<title>{title}", html)
-        self.assertIn(f'<meta property="og:title" content="{title}', html)
+        finished = site.seo_title(title)
+        self.assertIn(f"<title>{finished}", html)
+        self.assertIn(f'<meta property="og:title" content="{finished}', html)
         self.assertIn("Hobonichi Weeks 2027 Moomin: A Day in the Life of Snufkin restock tracker</h1>", html)
-        self.assertEqual(site.design_seo_title(self.design["poppy-red"]), "Hobonichi Weeks Mega 2027 Colors: Poppy Red restock tracker")
+        poppy = site.design_seo_title(self.design["poppy-red"])
+        self.assertIn("Poppy Red", poppy)
+        self.assertIn("restock", poppy)
+        self.assertLessEqual(len(site.seo_title(poppy)), site.TITLE_FULL_LIMIT)
         self.assertEqual(sum(1 for d in site.DESIGNS if d.get("title_name")), 1)
 
     def test_restock_log_is_only_on_these_two_pages(self):

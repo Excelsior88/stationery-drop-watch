@@ -67,10 +67,9 @@ class HubCardsAndHeaders(unittest.TestCase):
         patterns = re.findall(r"(?m)^(\S+)$", HEADERS)
         self.assertEqual(len(patterns), len(set(patterns)), "each URL pattern may appear only once")
 
-    def test_hsts_covers_subdomains_without_preload(self):
+    def test_hsts_covers_subdomains_with_preload(self):
         line = next(l for l in HEADERS.splitlines() if l.strip().startswith("Strict-Transport-Security:"))
-        self.assertIn("max-age=31536000; includeSubDomains", line)
-        self.assertNotIn("preload", line)
+        self.assertIn("max-age=31536000; includeSubDomains; preload", line)
 
     def test_js_charset(self):
         for path in ("/assets/app.js", "/assets/local-time.js"):

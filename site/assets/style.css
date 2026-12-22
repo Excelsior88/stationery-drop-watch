@@ -528,9 +528,9 @@ table.stock.compare thead th{vertical-align:top}
 .fam-name{font-family:var(--serif);font-weight:600;font-size:1.28rem}
 .fam-meta{font-weight:500;font-size:.82rem;color:var(--ink-2);text-align:right}
 .compare{padding:12px 0 14px;border-top:1px solid var(--line)}
-.compare-head h3{margin:0 0 2px;font-size:1.12rem}
-.compare-head h3 a{color:var(--ink);text-decoration:none}
-.compare-head h3 a:hover{color:var(--accent)}
+.compare-head h2,.compare-head h3{margin:0 0 2px;font-size:1.12rem}
+.compare-head h2 a,.compare-head h3 a{color:var(--ink);text-decoration:none}
+.compare-head h2 a:hover,.compare-head h3 a:hover{color:var(--accent)}
 .compare-tally{margin:0 0 4px}
 .compare-shops{list-style:none;margin:8px 0 0;padding:0}
 .compare-shops li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;padding:6px 0;border-top:1px dashed var(--line)}
