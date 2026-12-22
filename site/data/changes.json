@@ -13757,5 +13757,54 @@
   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-bow-tie-sheep-sheep-sheep",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T15:48:12+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_moominsnufkin/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T15:56:13+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Stalogy · 365 Days A5 grid notebook",
+  "url": "https://www.jennibick.com/products/stalogy-editors-series-365-days-notebook-red?variant=44118345318499",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T15:56:39+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Stalogy · 365 Days B6 grid notebook",
+  "url": "https://www.jennibick.com/products/stalogy-editors-series-365-days-notebook?variant=12121616384116",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T15:56:42+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Stalogy · 1/2 Year A6 grid notebook",
+  "url": "https://www.jennibick.com/products/stalogy-1-2-year-notebook-size-a5?variant=12831464063075",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T15:56:47+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Stalogy · 1/2 Year B6 grid notebook",
+  "url": "https://www.jennibick.com/products/stalogy-1-2-year-notebook-size-a5?variant=44118338306147",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
