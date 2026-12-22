@@ -14251,5 +14251,23 @@
   "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-mega-sneaker-lime-green",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T20:19:11+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "HON A6 · Slash (Navy)",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-hon-2027-a6-slash-navy-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T20:25:25+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Liberty Fabrics: Floral Remedy",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-liberty-fabrics-floral-remedy",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
