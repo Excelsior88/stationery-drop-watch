@@ -14263,5 +14263,25 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T22:36:07+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Maruman Mnemosyne · A5 lined notepad",
+  "url": "https://goldspot.com/products/maruman-mnemosyne-ruled-notepad-a5-pack-of-3",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T22:36:15+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Maruman Mnemosyne · A5 dot grid notebook",
+  "url": "https://goldspot.com/products/maruman-mnemosyne-dot-grid-notebook-a5",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
