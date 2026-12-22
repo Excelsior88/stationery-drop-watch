@@ -14306,5 +14306,23 @@
   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-paper-series-smooth-lavender-milk",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T21:17:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T21:19:15+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks Mega · Colors: Poppy Red",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-mega-weeks-colors-poppy-red",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
