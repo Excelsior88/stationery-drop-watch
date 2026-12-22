@@ -350,6 +350,38 @@
    "candidates": [],
    "candidates_checked_at": "2026-12-22T01:35:02+00:00",
    "cleared_because": "listing removed from stores.json"
+  },
+  "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-v-a-series-welcome": {
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-v-a-series-welcome",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "canonical": "weeks-va-welcome",
+   "label": "Weeks · V&A: Welcome to the V&A",
+   "source_title": "Hobonichi Techo Weeks 2027 English - V&A Series:Welcome",
+   "status": "gone",
+   "first_seen_gone": "2026-12-22T23:01:39+00:00",
+   "confirmed_at": "2026-12-22T23:35:34+00:00",
+   "last_seen_gone": "2026-12-22T23:35:34+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-22T23:35:34+00:00"
+  },
+  "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-paper-series-smooth-lavender-milk": {
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-paper-series-smooth-lavender-milk",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "canonical": "weeks-smooth-lavender-milk",
+   "label": "Weeks · Smooth: Lavender Milk",
+   "source_title": "Hobonichi Techo Weeks 2027 English - Smooth: Lavender Milk",
+   "status": "gone",
+   "first_seen_gone": "2026-12-22T23:02:05+00:00",
+   "confirmed_at": "2026-12-22T23:35:34+00:00",
+   "last_seen_gone": "2026-12-22T23:35:34+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-22T23:35:34+00:00"
   }
  },
  "events": [
@@ -773,6 +805,28 @@
    "label": "Weeks · Colors: Canaria Yellow",
    "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-canaria-yellow",
    "because": "listing removed from stores.json",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-22T23:35:34+00:00",
+   "kind": "gone",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks · V&A: Welcome to the V&A",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-v-a-series-welcome",
+   "first_seen_gone": "2026-12-22T23:01:39+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-22T23:35:34+00:00",
+   "kind": "gone",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks · Smooth: Lavender Milk",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-paper-series-smooth-lavender-milk",
+   "first_seen_gone": "2026-12-22T23:02:05+00:00",
+   "candidates": [],
    "review": "pending"
   }
  ]
