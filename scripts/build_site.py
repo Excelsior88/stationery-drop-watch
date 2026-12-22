@@ -1924,7 +1924,7 @@ def build_index():
         if st["unknown"]:
             bits.append(f'{st["unknown"]} couldn\'t be checked')
         # in_stock is status == "in_stock" only. unknown is not counted as in stock.
-        cards.append(f"""<li class="hub-card"><a href="{href[k]}" aria-labelledby="hub-h-{k}" aria-describedby="hub-c-{k}">
+        cards.append(f"""<li class="hub-card"><a href="{href[k]}">
   <span class="hub-art">{hub_art(k)}</span>
   <h3 id="hub-h-{k}">{E(name)}</h3><p>{E(line)}</p>
   <p class="hub-count" id="hub-c-{k}"><b>{st["in_stock"]}</b> of {len(ps)} listings in stock <span class="muted small">{E(" · ".join(bits))}</span></p>
@@ -1938,7 +1938,7 @@ def build_index():
             ibits.append(f'{ist["coming_soon"]} not yet on sale')
         if ist["unknown"]:
             ibits.append(f'{ist["unknown"]} couldn\'t be checked')
-        cards.append(f"""<li class="hub-card"><a href="{INK_SLUG}/" aria-labelledby="hub-h-inks" aria-describedby="hub-c-inks">
+        cards.append(f"""<li class="hub-card"><a href="{INK_SLUG}/">
   <span class="hub-art">{hub_art("inks")}</span>
   <h3 id="hub-h-inks">Limited-edition inks</h3><p>{E(INK_HUB_LINE)}</p>
   <p class="hub-count" id="hub-c-inks"><b>{ist["in_stock"]}</b> of {len(INK_ROWS)} listings in stock <span class="muted small">{E(" · ".join(ibits))}</span></p>
@@ -6356,7 +6356,7 @@ def build_inkvent():
             r = by_cell.get((_inkvent_norm(ink["name"]), sid))
             shop = names[sid]
             cells.append(f'<td data-label="{E(shop)}"><span class="muted small">Not listed</span></td>' if not r else
-                         f'<td data-label="{E(shop)}"><a href="{E(r["url"])}" rel="noopener" target="_blank" aria-label="{E(ink["name"])} at {E(r["store"])}">'
+                         f'<td data-label="{E(shop)}"><a href="{E(r["url"])}" rel="noopener" target="_blank" aria-label="{E(ink_color_link_name(r["status"], ink["name"], r["store"]))}">'
                          f'<span class="badge {E(r["status"])}">{E(STATUS[r["status"]])}</span></a></td>')
         body.append(f'<tr><td>{E(ink["name"])}</td><td data-label="Type">{E(ink["type"])}</td>{"".join(cells)}</tr>')
     teal_table = (f'<div class="table-wrap"><table class="stock ink-colors"><thead><tr><th>Ink</th><th>Type</th>{head}</tr></thead>'
@@ -8670,6 +8670,10 @@ def ink_hero_facts(ls):
 def ink_checked_line():
     return f'checked {time_tag(INK_STOCK["run_finished"])}' if INK_STOCK.get("run_finished") else ""
 
+def ink_color_link_name(status, item, store):
+    """Accessible name for a color-table status link. Starts with the visible badge text (WCAG 2.5.3)."""
+    return f"{STATUS.get(status, status)} · {item} at {store}"
+
 def ink_color_table(ink, rows):
     """One row per color, one column per shop: for single bottles sold color by color."""
     # A shop gets a column once it has a checked row, so a listing added since the last check
@@ -8693,7 +8697,7 @@ def ink_color_table(ink, rows):
             if not r:
                 cells.append(f'<td data-label="{E(names[sid])}"><span class="muted small">Not listed</span></td>')
                 continue
-            cells.append(f'<td data-label="{E(names[sid])}"><a href="{E(r["url"])}" rel="noopener" target="_blank" aria-label="{E(c)} at {E(r["store"])}">'
+            cells.append(f'<td data-label="{E(names[sid])}"><a href="{E(r["url"])}" rel="noopener" target="_blank" aria-label="{E(ink_color_link_name(r["status"], c, r["store"]))}">'
                          f'<span class="badge {E(r["status"])}">{E(STATUS[r["status"]])}</span></a></td>')
         row_shops = [s for s in shop_ids if (c, s) in by]
         row_status = " ".join(sorted({by[(c, s)]["status"] for s in row_shops}))
