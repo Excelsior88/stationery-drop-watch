@@ -13628,5 +13628,32 @@
   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-colors-sea-glass",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T05:47:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_kitagishi/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T05:54:26+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks Mega · Colors: Midnight Blue",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-mega-colors-midnight-blue",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T05:58:21+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Stag · pocket dot grid · ships now",
+  "url": "https://www.archerandolive.com/products/stag-notebook?variant=49699328295067",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
