@@ -13592,5 +13592,32 @@
   "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-akiko-miyakoshi-once-in-spring",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T04:47:52+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_kitagishi/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T04:48:28+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · Shirt Fabric: Graph Plaid",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-shirt-fabric-graph-plaid-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T05:01:43+00:00",
+  "store_id": "arch",
+  "store": "ARCH Art Supplies",
+  "label": "Weeks · V&A: Welcome to the V&A",
+  "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-v-a-series-welcome",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
