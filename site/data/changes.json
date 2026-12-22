@@ -14283,5 +14283,41 @@
   "section": "everyday",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T22:47:50+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-22T22:51:26+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "HON A5 · V&A Series: Vine",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-a5-hon-planner-v-a-series-vine-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T22:48:37+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Hiroko Kubota: Meteor Shower in the Light Blue Forest",
+  "url": "https://www.penboutique.com/products/hobonichi-2027-weeks-hiroko-kubota-meteor-shower-light-blue-forest",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-22T22:56:58+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Planner A6 book (English)",
+  "url": "https://takenotestore.ca/products/hobonichi-techo-2027-english-planner-book-a6-size-daily-jan-start-mon-start",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
