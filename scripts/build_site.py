@@ -859,7 +859,7 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
     if len(raw_desc) > DESC_LIMIT:  # the template ran long, so seo_desc() will cut it on a word
         seo_warn("description", fname, raw_desc, DESC_LIMIT)
     desc = seo_desc(desc)
-    guide_page = fname in ("where-to-buy-hobonichi-2027/", "hobonichi-techo-vs-cousin-vs-weeks/", "hobonichi-january-start-vs-april-start/", JP_SLUG + "/", "best-dot-grid-journals/", GIFT_SLUG + "/", INKVENT_SLUG + "/", XMAS_SLUG + "/", FN_GUIDE_SLUG + "/")  # guides sit under Guides (the calendar keeps its own nav item)
+    guide_page = fname in ("where-to-buy-hobonichi-2027/", "hobonichi-techo-vs-cousin-vs-weeks/", "hobonichi-january-start-vs-april-start/", JP_SLUG + "/", "best-dot-grid-journals/", GIFT_SLUG + "/", INKVENT_SLUG + "/", XMAS_SLUG + "/", FN_GUIDE_SLUG + "/", ADHD_GUIDE_SLUG + "/")  # guides sit under Guides (the calendar keeps its own nav item)
     if guide_page and og_type == "website":  # every guide is an article for link previews (SEO sweep Dec 10, 2026)
         og_type = "article"
     # Hobonichi product pages sit under the tracker. The Techo vs Cousin vs Weeks guide
@@ -2743,7 +2743,7 @@ BOOK_PAGES = [
         "asin": "B0HV12KYY5",
         "crumb": "Dump First, Sort Later",
         "h1": "Dump First, Sort Later",
-        "title": "Dump First, Sort Later Journal",
+        "title": "Dump First, Sort Later: ADHD Brain Dump Journal",
         "desc": "An undated, neurodivergent-friendly A5 brain dump and task journal: 64 dump-and-triage spreads, task slicers and free printable add-on pages.",
         "lede": "A low-friction place to set down what your brain is carrying. Most planners ask you to capture and organize at the same time. This one splits the jobs: get it all out of your head now, and sort it later, or not at all.",
         "amazon_end": "View Dump First, Sort Later on Amazon",
@@ -5050,7 +5050,7 @@ def build_sitemap():
     urls += [(url_for(f), d) for f, d in STATIC_LASTMOD.items()]
     urls += [(url_for(slug + "/"), TAKEDOWN_DATE) for slug in (TN_SLUG,)]  # the indexed takedown notices
     hobo_mod = latest(*[p.get("status_since") for p in hobo_products()], GUIDES_LASTMOD)
-    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(JP_SLUG + "/"), latest(JP_PUBLISHED, guide_modified(build_japanese_edition))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for(FN_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("fieldnotes")], FN_GUIDE_PUBLISHED, guide_modified(build_field_notes_guide))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED, FN_GUIDE_PUBLISHED)), (url_for(REPORTS_SLUG + "/"), REPORT_NOV_PUBLISHED), (url_for(REPORT_NOV_SLUG + "/"), REPORT_NOV_PUBLISHED), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-12-08"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], CONTENT_LASTMOD))]
+    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(JP_SLUG + "/"), latest(JP_PUBLISHED, guide_modified(build_japanese_edition))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for(FN_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("fieldnotes")], FN_GUIDE_PUBLISHED, guide_modified(build_field_notes_guide))), (url_for(ADHD_GUIDE_SLUG + "/"), latest(ADHD_GUIDE_PUBLISHED, guide_modified(build_adhd_guide))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED, FN_GUIDE_PUBLISHED, ADHD_GUIDE_PUBLISHED)), (url_for(REPORTS_SLUG + "/"), REPORT_NOV_PUBLISHED), (url_for(REPORT_NOV_SLUG + "/"), REPORT_NOV_PUBLISHED), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-12-08"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], CONTENT_LASTMOD))]
     urls += [(url_for(b["path"]), BOOK_PAGE_DATE) for b in BOOK_PAGES]
     def w3c(iso):
         """Every sitemap lastmod is a full W3C datetime, including dates that were stored as YYYY-MM-DD."""
@@ -5132,13 +5132,16 @@ def christmas_order_line(today=None):
     return f'<p class="small">Christmas delivery: <a href="{XMAS_SLUG}/">last day to order, shop by shop</a>.</p>'
 FN_GUIDE_SLUG = "field-notes-quarterly-editions"
 FN_GUIDE_PUBLISHED = "2026-12-13"  # planned live date; move it if the PR merges later
+ADHD_GUIDE_SLUG = "adhd-neurodivergent-journals"
+ADHD_GUIDE_PUBLISHED = "2026-12-23"  # planned live date; move it if the PR merges later
 XMAS_PUBLISHED = "2026-12-01"  # planned live date; move it if the PR merges later
 XMAS_CHECKED = "2026-12-23T07:22:00-05:00"  # Dec 23 7:22 AM ET morning refresh: shop and carrier pages reopened around this instant; go-live recheck was Dec 1, 8:10 AM ET
 GUIDES = HOBO_GUIDES + [(DG_GUIDE_SLUG + "/", "Best dot grid journals compared"),
                         ("holiday-stationery-gift-guide-2026/", "Holiday gift guide 2026"),
                         (XMAS_SLUG + "/", "Christmas delivery order dates (2026)"),
                         (INKVENT_SLUG + "/", "Where to buy Diamine Inkvent 2026"),
-                        (FN_GUIDE_SLUG + "/", "Field Notes Quarterly Editions and where to buy")]  # footer, /guides/, 404, related block; Hobonichi pages use HOBO_GUIDES
+                        (FN_GUIDE_SLUG + "/", "Field Notes Quarterly Editions and where to buy"),
+                        (ADHD_GUIDE_SLUG + "/", "ADHD and neurodivergent journals")]  # footer, /guides/, 404, related block; Hobonichi pages use HOBO_GUIDES
 GUIDES_LASTMOD = "2026-10-29"
 GIFT_PUBLISHED = "2026-11-20"  # PR #52 merged Fri Nov 20, 2026, 9:13 AM ET
 DG_GUIDE_LASTMOD = "2026-11-20"  # STM Pro sizes, Leuchtturm formats, and TN wording (America/Detroit)
@@ -5151,7 +5154,8 @@ GUIDE_BLURBS = {WTB_SLUG + "/": "Which shops have each 2027 Original A6, Planner
                 "holiday-stationery-gift-guide-2026/": "Hobonichi, Leuchtturm1917, Archer and Olive and other dot grid gifts, each with live stock from our last check, plus planners and printables we make.",
                 XMAS_SLUG + "/": "Last day to order for Christmas 2026: which tracked shops have posted a cutoff, and USPS, UPS and FedEx ship-by dates.",
                 INKVENT_SLUG + "/": "Which shops have Diamine's 2026 Inkvent calendar and last year's Teal Edition 50 ml bottles right now, with what's inside and pen-care notes.",
-                FN_GUIDE_SLUG + "/": "What a Field Notes Quarterly Edition is, the current Daybook, recent editions and which are still in shops, how the subscription works, and where to buy, with live stock."}  # last copy change on the guide pages (sitemap lastmod floor)
+                FN_GUIDE_SLUG + "/": "What a Field Notes Quarterly Edition is, the current Daybook, recent editions and which are still in shops, how the subscription works, and where to buy, with live stock.",
+                ADHD_GUIDE_SLUG + "/": "Short, no-pressure guide to ADHD and neurodivergent journals: brain dumps, evening wind-downs, trackers and dot grid, plus why skipped days don't count."}  # last copy change on the guide pages (sitemap lastmod floor)
 H_SRC = {  # official Hobonichi pages used for product facts
     "orig": ("https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_jan_en/", "English Original Book A6 (2027), specifications"),
     "cousin": ("https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_jan_en/", "English Cousin Book A5 (2027), specifications"),
@@ -6764,6 +6768,87 @@ def build_field_notes_guide():
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]}
     doc = page(fname, title, desc, body,
                ld=(crumbs_ld(("guides/", "Guides"), (fname, "Field Notes Quarterly Editions")), art, faq_ld), og_type="article")
+    check_none_claim(fname, doc)
+    return fname, doc
+
+
+def build_adhd_guide():
+    """Owner-approved ADHD and neurodivergent journals guide (Dec 23, 2026)."""
+    fname = ADHD_GUIDE_SLUG + "/"
+    headline = "ADHD and neurodivergent journals: pick what fits, and skip days without guilt"
+    title = "ADHD & Neurodivergent Journals: Pick What Fits"
+    desc = ("Short, no-pressure guide to ADHD and neurodivergent journals: brain dumps, evening wind-downs, "
+            "trackers and dot grid, plus why skipped days don't count.")
+    guide_updated(build_adhd_guide)  # keep guide_dates.json current; the visible kicker is the approved "updated Dec 2026"
+    faq = [
+        ("What's a good journal for ADHD or neurodivergent adults?",
+         "Look for undated pages, simple layouts and low-pressure prompts, so skipping days doesn't leave a trail of blank dates. Brain dump journals like our own Dump First, Sort Later are built around that idea."),
+        ("Do I have to journal every day?",
+         "No. Missing a day, a week or a month isn't failure. Flip to the next blank page and keep going."),
+        ("What's a brain dump journal?",
+         "A place to get everything out of your head onto paper first, without organizing it as you go. You can sort it later, or not at all."),
+        ("Should I buy a new journal after a long break?",
+         "You don't need to. An undated journal lets you pick up on the next blank page, whenever you come back."),
+    ]
+    faq_html = "".join(f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(ans)}</p></details>' for q, ans in faq)
+    body = f"""
+<article class="prose guide">
+{crumbs(("guides/", "Guides"), (fname, "ADHD and neurodivergent journals"))}
+{eyebrow("Guide", "Journals", "updated Dec 2026")}
+<h1>{E(headline)}</h1>
+<p class="lede">A journal doesn't have to be daily to count. If you haven't opened yours in a day, a week, or a month, you haven't failed. You don't need a fresh notebook or a clean start on Monday. Flip to the next blank page and keep going.</p>
+{signup()}
+
+<h2>The short version</h2>
+<ul>
+  <li><strong>Pick undated.</strong> Blank dates can feel like a record of missed days. Undated pages just wait for you.</li>
+  <li><strong>Make the bar low.</strong> One word, one line or one messy list is an entry.</li>
+  <li><strong>Match the journal to the problem.</strong> A brain dump, a quick evening wind-down, a tracker or a blank dot grid each suit a different kind of stuck.</li>
+</ul>
+
+<h2>Pick by what trips you up</h2>
+<p><strong>Your head feels like 47 open tabs?</strong> Try a brain dump journal.</p>
+<p><a href="shop/dump-first-sort-later/">Dump First, Sort Later</a> is our own undated A5 journal, sold on Amazon. Every core spread has an open 5 mm dot grid page for a fast, messy brain dump, facing an optional triage page sorted by energy: up to 3 focus moves, 4 low-battery wins and a compost bin for things you're letting go.</p>
+<p>It also has 64 task slicers that break a big task into a 2-minute first step and 3 tiny next slices, plus clean-slate reset pages for a no-guilt fresh start. Every prompt is optional, and one word counts as an entry.</p>
+<p><strong>Bedtime thoughts won't switch off?</strong> Try a short evening journal.</p>
+<p><a href="shop/5-minute-shutdown/">5-Minute Shutdown</a> is our own undated A5 evening journal, sold on Amazon. Each night is one page with three short prompts: On my mind, Tomorrow's one thing and One small win. It has 120 undated nights, so you can start any day and skip nights without guilt. There are no streaks to keep.</p>
+<p><strong>You like seeing patterns?</strong> Try a habit and mood tracker.</p>
+<p>Our <a href="shop/habit-and-mood-tracker-journal/">Habit &amp; Mood Tracker Journal</a> is our own undated 12-month journal, sold on Amazon, with a habit tracker, a 31-day mood log and a month review for each month, plus a two-page weekly check-in for all 52 weeks. Because it's undated, you can pick it back up after a break without wasted pages.</p>
+<p><strong>You'd rather have a blank page?</strong> Try a dot grid journal.</p>
+<p>A dot grid journal gives you open pages for lists, notes, sketches and trackers, set up however you like. For setups that are ready out of the box, see our <a href="{DG_GUIDE_SLUG}/">dot grid journal comparison</a>. The Scribbles That Matter Dotted Journal Pro comes with numbered pages, an index and a key, and the Leuchtturm1917 Hardcover Medium (A5) has numbered pages and a blank table of contents. Live stock is on the <a href="{DOTGRID_SLUG}/">dot grid journal tracker</a>.</p>
+<p><strong>You want pages built your way?</strong> <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">The Print Drop</a> is our free tool for making custom planner pages. You can start from templates like the Done List or the Full-Energy / Low-Energy Day page, then print them at home.</p>
+
+<h2>Skipped some days? Here's what to do</h2>
+<ol>
+  <li><strong>Don't catch up.</strong> You don't owe the blank pages anything.</li>
+  <li><strong>Don't start over.</strong> The pages you already filled still count.</li>
+  <li><strong>Write today's date on the next blank page</strong> and start from there.</li>
+  <li><strong>Keep it tiny.</strong> One line is plenty for a comeback.</li>
+</ol>
+<p>Coming back is the habit that matters, not doing it every day.</p>
+
+<h2>A few things that make journaling easier</h2>
+<ul>
+  <li><strong>Keep it where you'll see it.</strong> A journal in a drawer is easy to forget.</li>
+  <li><strong>Use a pen you like.</strong> If writing feels good, you're more likely to come back.</li>
+  <li><strong>Pair it with something you already do,</strong> like your morning coffee or getting into bed.</li>
+  <li><strong>Let it be messy.</strong> Spelling, neatness and straight lines don't matter here.</li>
+</ul>
+<p>These journals are organizing and reflection tools, not medical or mental health advice.</p>
+
+<section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
+
+<p><strong>Related:</strong> <a href="shop/dump-first-sort-later/">Dump First, Sort Later</a> · <a href="shop/5-minute-shutdown/">5-Minute Shutdown</a> · <a href="shop/habit-and-mood-tracker-journal/">Habit &amp; Mood Tracker Journal</a> · <a href="{DG_GUIDE_SLUG}/">Best dot grid journals compared</a> · <a href="{DOTGRID_SLUG}/">Dot grid journal restock tracker</a> · <a href="shop/">Our shop</a></p>
+{related_block(fname)}
+</article>"""
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": headline,
+           "datePublished": ADHD_GUIDE_PUBLISHED, "dateModified": ADHD_GUIDE_PUBLISHED, "url": url_for(fname), "image": OG_IMAGE,
+           "author": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE},
+           "publisher": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "assets/brand/icon-512.png"}}}
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]}
+    doc = page(fname, title, desc, body,
+               ld=(crumbs_ld(("guides/", "Guides"), (fname, "ADHD and neurodivergent journals")), art, faq_ld), og_type="article")
     check_none_claim(fname, doc)
     return fname, doc
 
@@ -9781,7 +9866,7 @@ def main():
         fname, doc = build_lamy()
         (SITE / fname).mkdir(parents=True, exist_ok=True)
         (SITE / fname / "index.html").write_text(doc)
-    for build in (build_where_to_buy, build_vs, build_january_april, build_japanese_edition, build_dotgrid_guide, build_gift_guide, build_inkvent, build_christmas_cutoffs, build_field_notes_guide, build_guides_index, build_reports_index, build_report_november, build_shop, build_follow, build_contact, build_sold_out):
+    for build in (build_where_to_buy, build_vs, build_january_april, build_japanese_edition, build_dotgrid_guide, build_gift_guide, build_inkvent, build_christmas_cutoffs, build_field_notes_guide, build_adhd_guide, build_guides_index, build_reports_index, build_report_november, build_shop, build_follow, build_contact, build_sold_out):
         fname, doc = build()
         (SITE / fname).mkdir(parents=True, exist_ok=True)
         (SITE / fname / "index.html").write_text(doc)

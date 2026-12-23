@@ -53,7 +53,7 @@ class BookPageTests(unittest.TestCase):
                 "An undated 7 x 10 in garden planner for three seasons of raised beds: bed maps, seed-starting logs, weekly pages and free printable tip-in pages.",
             ),
             "B0HV12KYY5": (
-                "Dump First, Sort Later Journal · Drop Watch",
+                "Dump First, Sort Later: ADHD Brain Dump Journal · Drop Watch",
                 "An undated, neurodivergent-friendly A5 brain dump and task journal: 64 dump-and-triage spreads, task slicers and free printable add-on pages.",
             ),
             "B0HW2G7T4F": (
