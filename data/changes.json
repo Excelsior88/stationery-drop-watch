@@ -15074,5 +15074,71 @@
   "url": "https://mycolorswatch.com/products/hobonichi-notebook-a5-hiroko-kubota-string-telephone-until-the-moon-is-full",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T18:47:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Sneaker: Lime Green (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakerlgreen/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T18:52:49+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Hobonichi · Hiroko Kubota graph notebook A5",
+  "url": "https://www.thepapermouse.com/products/hobonichi-graph-notebook-hiroko-kubota-another-night-of-falling-star-sparklers?variant=47581549822181",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T18:50:27+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Colors: Poppy Red",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-colors-poppy-red",
+  "from": "in_stock",
+  "to": "coming_soon"
+ },
+ {
+  "at": "2026-12-23T18:54:57+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Week Planner Medium (A5) 2027 · Forest Green",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-week-planner-forest-green?variant=44085221949539",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T19:01:13+00:00",
+  "store_id": "arch",
+  "store": "ARCH Art Supplies",
+  "label": "Weeks · Colors: Sea Glass",
+  "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-colors-sea-glass",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-23T19:02:02+00:00",
+  "store_id": "arch",
+  "store": "ARCH Art Supplies",
+  "label": "Weeks · Bow & Tie: Candy Dream",
+  "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-bow-tie-candy-dream",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T19:03:08+00:00",
+  "store_id": "arch",
+  "store": "ARCH Art Supplies",
+  "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Cherry",
+  "url": "https://shop.archsupplies.com/products/leuchtturm1917-2027-weekly-planner-notebook-a5-in-various-colors-english?variant=51701052539158",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
