@@ -162,7 +162,11 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         self.assertIn("and so has the 4-day date, Friday, Dec. 18.", text)  # FedEx Ground, passed Dec 19
         self.assertIn("and the Standard Shipping cutoff, 4pm ET on Wednesday, December 16.", text)  # The Paper Mouse, passed Dec 17
         self.assertIn("Order by 2 pm on Thursday, December 24", text)
-        self.assertIn("Order by Tuesday, December 22 with Next Day Air, to get it by Christmas. The 2 Day Air cutoff, Monday, December 21, has passed. The Standard Shipping cutoff, Thursday, December 17, has passed.", text)  # Jenni Bick, added Dec 15; Standard passed Dec 18; 2 Day Air passed Dec 22
+        self.assertIn("The Next Day Air cutoff, Tuesday, December 22, has passed. The 2 Day Air cutoff, Monday, December 21, has passed. The Standard Shipping cutoff, Thursday, December 17, has passed.", text)  # Jenni Bick, added Dec 15; Next Day Air passed Dec 23
+        self.assertIn("Choose in-store pickup until Thursday, December 24 at noon.", text)
+        self.assertIn("https://cultpens.com/pages/delivery", html)
+        self.assertIn("The Royal Mail Special Delivery cutoff, Sunday, December 20, has passed.", text)
+        self.assertIn("The Tuesday, Dec 22 cutoffs have passed too", text)
         self.assertIn("The Standard cutoff to Toronto, the GTA, Montreal, Calgary and Vancouver, Thursday, December 17, 2026, has passed too.", text)  # Laywine's, passed Dec 18
         self.assertIn("The Thursday, Dec 17 cutoffs have passed too", text)  # passed Dec 18
         self.assertIn("The USPS Ground Advantage and First-Class Mail date, Thursday, Dec. 17, has passed", text)  # USPS, passed Dec 18
@@ -174,8 +178,8 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         text = visible(html)
         posted_ids = set(site.XMAS_POSTED_IDS)
         names = site.tracked_shop_names()
-        self.assertEqual(len(posted_ids), 16)  # JetPens added Dec 21, 2026 (Atlas Stationers Dec 18)
-        self.assertEqual(len(names) - 16, 20)  # Bosc Paper Supply Co. added Dec 12, 2026; ARCH Art Supplies Dec 21, 2026
+        self.assertEqual(len(posted_ids), 17)  # Cult Pens added Dec 23, 2026 (JetPens Dec 21, Atlas Stationers Dec 18)
+        self.assertEqual(len(names) - 17, 19)  # Bosc Paper Supply Co. added Dec 12, 2026; ARCH Art Supplies Dec 21, 2026
         for sid, name in names.items():
             if sid in posted_ids:
                 continue
@@ -265,14 +269,14 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         html = doc()
         self.assertIn(
             '<p class="eyebrow">Guide · Christmas delivery 2026 · checked '
-            '<time class="time-instant" datetime="2026-12-22T07:19:00-05:00">Dec 22, 7:19 AM ET</time>'
-            ', 16 shops have posted a cutoff</p>',
+            '<time class="time-instant" datetime="2026-12-23T07:22:00-05:00">Dec 23, 7:22 AM ET</time>'
+            ', 17 shops have posted a cutoff</p>',
             html,
         )
         self.assertNotIn("&lt;time", html)
         lede = re.search(r'<p class="lede">(.*?)</p>', html, re.S).group(1)
         # Plain text (no time tag): local-time.js would otherwise rewrite a time tag and repeat the date.
-        self.assertIn("around 7:19 AM ET", lede)
+        self.assertIn("around 7:22 AM ET", lede)
         self.assertNotIn("<time", lede)
         self.assertNotIn("at Dec 1", lede)
 
