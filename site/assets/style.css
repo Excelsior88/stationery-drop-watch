@@ -989,3 +989,32 @@ nav a{white-space:nowrap}
   /* fallback on very narrow phones: scroll the table inside its box instead of clipping it */
   .table-wrap:has(> table.fn-shops),.table-wrap:has(> table.fn-editions){overflow-x:auto}
 }
+/* Monthly Restock Report: KPI strip and inline charts */
+.kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 22px}
+.kpi-strip div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:0 1px 0 var(--line)}
+.kpi-strip strong{display:block;font:600 1.8rem/1 var(--serif);color:var(--ink)}
+.kpi-strip span{display:block;margin-top:6px;font:400 .82rem/1.3 var(--sans);color:var(--ink-2)}
+.report-chart{margin:18px 0}
+.report-chart figcaption{margin:.55em 0 0;font-size:.88rem;color:var(--ink-2)}
+.hbar{display:grid;grid-template-columns:minmax(9.5rem,13.5rem) minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin:0 0 12px}
+.hbar:last-of-type{margin-bottom:0}
+.hbar-label{font:600 .92rem/1.3 var(--sans);color:var(--ink)}
+.hbar-note{display:block;font-weight:400;font-size:.8rem;color:var(--ink-2)}
+.hbar-track{background:#e6dccb;border-radius:999px;height:18px;overflow:hidden}
+.hbar-fill{display:block;height:100%;border-radius:999px}
+.hbar-value{font:700 .92rem/1 var(--sans);color:var(--ink);min-width:3.6rem}
+.report-method p{margin:.65em 0}
+.report-method p:first-child{margin-top:0}
+.report-method p:last-child{margin-bottom:0}
+.guide-list a .muted{display:inline-block;margin-top:4px}
+@media (max-width:700px){
+  .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hbar{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+  .hbar-label{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .report .table-wrap{overflow-x:auto}
+  .report table.stock{table-layout:auto}
+  .report .stock td,.report .stock th{overflow-wrap:break-word;word-break:normal;hyphens:none}
+  .report .stock td:not(:first-child),.report .stock th:not(:first-child){white-space:nowrap}
+}

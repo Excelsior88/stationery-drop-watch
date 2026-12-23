@@ -622,6 +622,8 @@ def seo_title(base, home=False):
     text = TITLE_OVERRIDES.get(text, text)
     if "Stationery Drop Watch" in text or text.endswith("Drop Watch"):
         return text
+    if text.endswith(" | SDW"):  # owner-approved Monthly Restock Report titles
+        return text
     if not home:
         finished = text + TITLE_SUFFIX
         # Dec 21, 2026 audit: drop " tracker" when the full title is over 60 and "restock" still names the page.
@@ -890,7 +892,7 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
            f'<details class="nav-menu"><summary>Menu</summary>'
            f'<nav class="site-nav site-nav-panel" aria-label="Menu">{menu_inner}</nav></details>')
     foot_items = list(NAV_TRACKERS) + ([(LAMY_SLUG + "/", LAMY_NAV)] if LAMY_LIVE else []) + [
-        ("guides/", "Guides"), ("hobonichi-2027/", "2027 calendar"), ("sold-out-everywhere/", "Sold out everywhere"), ("shop/", "Shop"),
+        ("guides/", "Guides"), ("reports/", "Reports"), ("hobonichi-2027/", "2027 calendar"), ("sold-out-everywhere/", "Sold out everywhere"), ("shop/", "Shop"),
         ("follow/", "Follow us"),
         ("about/", "About"), ("/#good-to-know", "FAQ"), ("contact/", "Contact"), ("privacy/", "Privacy"), ("terms/", "Terms"), ("transparency/", "Transparency"), ("for-shops/", "For shops and brands"),
         (TIP_URL, "Tip Drop Watch")]  # owner approved, card t2550s11366, 2026-12-05
@@ -5048,7 +5050,7 @@ def build_sitemap():
     urls += [(url_for(f), d) for f, d in STATIC_LASTMOD.items()]
     urls += [(url_for(slug + "/"), TAKEDOWN_DATE) for slug in (TN_SLUG,)]  # the indexed takedown notices
     hobo_mod = latest(*[p.get("status_since") for p in hobo_products()], GUIDES_LASTMOD)
-    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(JP_SLUG + "/"), latest(JP_PUBLISHED, guide_modified(build_japanese_edition))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for(FN_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("fieldnotes")], FN_GUIDE_PUBLISHED, guide_modified(build_field_notes_guide))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED, FN_GUIDE_PUBLISHED)), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-12-08"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], CONTENT_LASTMOD))]
+    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(JP_SLUG + "/"), latest(JP_PUBLISHED, guide_modified(build_japanese_edition))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for(FN_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("fieldnotes")], FN_GUIDE_PUBLISHED, guide_modified(build_field_notes_guide))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED, FN_GUIDE_PUBLISHED)), (url_for(REPORTS_SLUG + "/"), REPORT_NOV_PUBLISHED), (url_for(REPORT_NOV_SLUG + "/"), REPORT_NOV_PUBLISHED), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-12-08"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], CONTENT_LASTMOD))]
     urls += [(url_for(b["path"]), BOOK_PAGE_DATE) for b in BOOK_PAGES]
     def w3c(iso):
         """Every sitemap lastmod is a full W3C datetime, including dates that were stored as YYYY-MM-DD."""
@@ -7164,6 +7166,161 @@ def lamy_see_also():
     return f'<p class="small section-switch lamy-see-also">See also: <a href="{LAMY_SLUG}/">Lamy release calendar</a>, {E(LAMY_SEE_ALSO_TAIL)}</p>'
 
 
+REPORTS_SLUG = "reports"
+REPORT_NOV_SLUG = "reports/2026-11"
+REPORT_NOV_PUBLISHED = "2026-12-23"
+REPORT_NOV_TITLE = "November 2026 Restock Report: Sellout Speed | SDW"
+REPORT_NOV_DESC = "November 2026: 110 restocks across tracked stationery shops. The median restock sold out in 2.75 hours, and 35% were gone within an hour."
+REPORT_HUB_TITLE = "Monthly Restock Report"
+REPORT_HUB_DESC = "Monthly restock speed and availability reports from our public tracker log. Official brand stores and independent shops as a group."
+
+
+def report_table(headers, rows):
+    """A stock-styled table for a monthly report. rows are lists of already-safe HTML cells."""
+    head = "".join(f"<th>{h}</th>" for h in headers)
+    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows)
+    return f'<div class="table-wrap"><table class="stock report-table"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def report_hbar(label, value, width, fill, note=""):
+    extra = f'<span class="hbar-note">{E(note)}</span>' if note else ""
+    return (f'<div class="hbar"><div class="hbar-label">{E(label)}{extra}</div>'
+            f'<div class="hbar-track"><span class="hbar-fill" style="width:{width};background:{fill}"></span></div>'
+            f'<div class="hbar-value">{E(value)}</div></div>')
+
+
+def report_chart_official_vs_indie():
+    """Chart 1: median time in stock, official brand stores vs independent shops combined. 24-hour axis."""
+    official_w = f"{1.95 / 24 * 100:.1f}%"
+    indie_w = f"{20.11 / 24 * 100:.1f}%"
+    title = ("Median time in stock in November 2026: official brand stores 1.95 hours (64 cycles), "
+             "independent shops combined 20.11 hours (30 cycles)")
+    return f'''<figure class="card report-chart" role="img" aria-labelledby="c1t">
+  <p class="sr" id="c1t">{E(title)}</p>
+  {report_hbar("Official brand stores", "1.95 h", official_w, "#a8452e", "n = 64")}
+  {report_hbar("Independent shops (combined)", "20.11 h", indie_w, "#5f8a6b", "n = 30")}
+</figure>'''
+
+
+def report_chart_sellout_share():
+    """Chart 2: cumulative sellout share within 1 h, 4 h and 24 h."""
+    title = "Share of 94 November 2026 restock cycles sold out within 1 hour (35.1%), 4 hours (60.6%) and 24 hours (80.9%)"
+    return f'''<figure class="card report-chart" role="img" aria-labelledby="c2t">
+  <p class="sr" id="c2t">{E(title)}</p>
+  {report_hbar("Gone within 1 hour", "35.1%", "35.1%", "#a8452e")}
+  {report_hbar("Gone within 4 hours", "60.6%", "60.6%", "#7a5c8a")}
+  {report_hbar("Gone within 24 hours", "80.9%", "80.9%", "#5f8a6b")}
+  <figcaption>Cumulative shares.</figcaption>
+</figure>'''
+
+
+def build_report_november():
+    fname = REPORT_NOV_SLUG + "/"
+    speed = report_table(
+        ("Time in stock", "Cycles", "Share of 94"),
+        (("1 hour or less", "33", "35.1%"),
+         ("4 hours or less", "57", "60.6%"),
+         ("24 hours or less", "76", "80.9%")))
+    groups = report_table(
+        ("Group", "Cycles", "Median time in stock", "Gone within 1 hour", "Gone within 24 hours"),
+        (("Official brand stores", "64", "1.95 h", "40.6%", "92.2%"),
+         ("Independent shops (combined)", "30", "20.11 h", "23.3%", "56.7%")))
+    products = report_table(
+        ("Product", "Cycles", "Median time in stock", "Fastest sellout"),
+        (('<a href="/hobonichi-weeks-2027/starlight/">Weeks · tanakadaisuke: Starlight</a>', "7", "30 min", "under 30 min"),
+         ('<a href="/hobonichi-techo-2027-covers/glow-chianti-a5/">A5 cover · Glow: Chianti</a>', "4", "50 min", "30 min"),
+         ('<a href="/hobonichi-weeks-2027/moomin-a-day-in-the-life-of-snufkin/">Weeks · Moomin: A Day in the Life of Snufkin</a>', "13", "1 h", "under 30 min"),
+         ('<a href="/hobonichi-weeks-2027/moomin-at-the-table/">Weeks · Moomin: At the Table</a>', "11", "1.9 h", "under 30 min"),
+         ('<a href="/hobonichi-weeks-2027/shirt-fabric-graph-plaid/">Weeks · Shirt Fabric: Graph Plaid</a>', "9", "2.5 h", "under 30 min"),
+         ('<a href="/hobonichi-weeks-2027/leather-forest-green/">Weeks · Leather: Forest Green</a>', "4", "2.75 h", "under 30 min"),
+         ('<a href="/dot-grid-journal-restock-tracker/archer-and-olive-storybook-plum/">Storybook in Plum · dot grid</a>', "4", "3 h", "1.9 h"),
+         ('<a href="/hobonichi-techo-2027-covers/yoshie-watanabe-petit-bloom-a6/">A6 cover · Yoshie Watanabe: Petit Bloom</a>', "5", "3.5 h", "1.5 h"),
+         ('<a href="/dot-grid-journal-restock-tracker/archer-and-olive-songbird-blue/">Songbird in Blue · dot grid</a>', "3", "18 h", "15.5 h")))
+    categories = report_table(
+        ("Category", "Restocks", "Cycles", "Median time in stock", "Gone within 1 hour"),
+        (("Hobonichi Weeks &amp; Weeks Mega", "71", "62", "1.5 h", "43.5%"),
+         ("Hobonichi covers", "17", "15", "3.5 h", "33.3%"),
+         ("Dot grid journals", "17", "11", "15.5 h", "0%"),
+         ("Hobonichi HON", "5", "5", "too few cycles to report", ""),
+         ("Hobonichi books &amp; calendars", "0", "1", "too few cycles to report", "")))
+    body = f"""
+<article class="prose report">
+{crumbs((REPORTS_SLUG + "/", "Reports"), (fname, "November 2026"))}
+{eyebrow("Monthly Restock Report", "Issue #1", "November 2026")}
+<h1>November 2026 Restock Report</h1>
+<p class="lede"><strong>Across the shops we track, the typical November restock was gone in 2.75 hours, and 35% sold out within an hour.</strong> Issue #1 of the Stationery Drop Watch Monthly Restock Report. Most of November's data comes from Nov 10–30, because early-November checks were less frequent.</p>
+<div class="kpi-strip">
+  <div><strong>110</strong><span>restocks detected</span></div>
+  <div><strong>94</strong><span>restock-to-sellout cycles</span></div>
+  <div><strong>2.75 h</strong><span>median time in stock</span></div>
+  <div><strong>35.1%</strong><span>gone within 1 hour</span></div>
+</div>
+<p>Our checker logged 350 status changes in November, 110 of them restocks. We could follow 94 of those restocks until they sold out again; each is a restock-to-sellout cycle, and the speed numbers below use them.</p>
+<p>61% of cycles were gone within 4 hours and 81% within a day. A few long cycles pull the average up to 27.6 hours, so we use the median.</p>
+<h2>How quickly restocks sold out</h2>
+{speed}
+<p class="muted small"><em>Shares are cumulative.</em></p>
+{report_chart_sellout_share()}
+<h2>Official brand stores vs. independent shops</h2>
+<p>At official brand stores, meaning stores run by the brand itself, the median restock lasted 1.95 hours. At independent shops, counted together as one group, the median restock lasted 20.11 hours.</p>
+{groups}
+{report_chart_official_vs_indie()}
+<p>The groups carry different product mixes, so this compares groups, not identical items. Independent shops are shown only as a group, never ranked against each other.</p>
+<h2>Products that moved fastest</h2>
+<p>Nine products had at least three completed cycles in November, sorted here by median time in stock. A higher cycle count means more restocks, not more shops.</p>
+{products}
+<p>The Starlight Weeks had the shortest typical window, about 30 minutes across 7 cycles, while the Songbird in Blue dot grid lasted longest, about 18 hours. By restock count, the Snufkin Weeks led with 14, followed by the At the Table and Graph Plaid Weeks with 11 each.</p>
+<h2>Category pulse</h2>
+<p>Every November change in this log was a Hobonichi Techo 2027 item or a dot grid journal.</p>
+{categories}
+<p>Weeks made up most of the activity and moved fastest. Dot grid journals lasted much longer, and none of their 11 cycles sold out within an hour. HON and books had too few cycles for a reliable speed figure.</p>
+<p>Our limited-edition ink log started Nov 22 and has too few November changes to report. Everyday notebooks and Field Notes tracking began in December.</p>
+<h2>What this means for shoppers next month</h2>
+<p>If you are waiting on a popular Weeks, plan for a short window. In November the median Weeks restock lasted about an hour and a half, and several were gone in under 30 minutes. A restock alert is the more reliable way to hear about those while they are still available.</p>
+<p>Independent shops, as a group, and dot grid journals tended to stay in stock longer. None of this predicts what any shop will restock next, or when.</p>
+<p>See what is in stock now on our <a href="/hobonichi-restock-tracker/">Hobonichi</a>, <a href="/hobonichi-weeks-2027/">Weeks</a>, <a href="/hobonichi-techo-2027-covers/">covers</a> and <a href="/dot-grid-journal-restock-tracker/">dot grid journal</a> trackers.</p>
+<p>To hear when something comes back, <a href="/follow/">sign up for free restock emails</a>. You can choose instant alerts or one daily roundup at 8:30 PM ET.</p>
+<h2>How we measured</h2>
+<section class="card report-method">
+  <p><strong>How we measured:</strong> Stationery Drop Watch checks public product pages at authorized stationery shops about every 30 minutes. A "restock" is a change to in stock, and a cycle ends at the next change away from in stock on the same listing, timed at the check that detected it. Times are accurate to within about ±30 minutes, and brief in-stock periods between checks can be missed. Cycles detected less than 30 minutes apart are reported as "under 30 minutes". We record whether a listing could be bought, not how many units were available or sold. Period: November 1–30, 2026 (UTC calendar month). Sample: 94 completed restock-to-sellout cycles across 43 listings. This report covers our Hobonichi and dot grid journal log; limited-edition inks are logged separately.</p>
+  <p><strong>Coverage note:</strong> Early November checks were less frequent, and most November events were recorded from Nov 10–30 (338 of 350). Until Nov 3 our checker ran hourly, and many of those runs were missed. Also, 72 historical November events were later removed from the public log when certain product lines were taken down, delisted items were retired, or shops became link-only. Figures come from the live public log as fetched on Dec 23, 2026; older copies may show different counts.</p>
+  <p>Official brand stores and independent shops are reported separately or as groups; individual independent shops are not ranked. Stationery Drop Watch is independent and not affiliated with any brand or shop mentioned.</p>
+</section>
+<p class="muted"><em>Data as of Dec 23, 2026. Next issue: December 2026.</em></p>
+</article>"""
+    article = {"@context": "https://schema.org", "@type": "Article",
+               "headline": "November 2026 Restock Report",
+               "datePublished": REPORT_NOV_PUBLISHED, "dateModified": REPORT_NOV_PUBLISHED,
+               "url": url_for(fname), "image": OG_IMAGE,
+               "author": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE},
+               "publisher": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE,
+                             "logo": {"@type": "ImageObject", "url": BASE + "assets/brand/icon-512.png"}}}
+    return fname, page(fname, REPORT_NOV_TITLE, REPORT_NOV_DESC, body,
+                       ld=(crumbs_ld((REPORTS_SLUG + "/", "Reports"), (fname, "November 2026")), article),
+                       og_type="article")
+
+
+def build_reports_index():
+    fname = REPORTS_SLUG + "/"
+    body = f"""
+<article class="prose">
+{crumbs((fname, "Reports"))}
+{eyebrow("Reports", "Monthly Restock Report")}
+<h1>Monthly Restock Report</h1>
+<p class="lede">Stationery Drop Watch publishes monthly restock speed and availability reports from its public tracker log. Official brand stores and independent shops are shown as groups. Independent shops are never ranked against each other.</p>
+<ul class="guide-list">
+  <li><a href="/{REPORT_NOV_SLUG}/"><strong>Issue #1 · November 2026 Restock Report</strong><br>
+  <span class="muted">110 restocks, 2.75 h median time in stock, 35% gone within 1 hour.</span></a></li>
+</ul>
+<p class="muted">Issue #2 (December 2026) will follow in early January.</p>
+</article>"""
+    collection = tracker_page_ld("Monthly Restock Report", fname, REPORT_NOV_PUBLISHED)
+    collection["description"] = ("Monthly restock speed and availability reports from the Stationery Drop Watch public tracker log, "
+                                 "with official brand stores and independent shops combined.")
+    return fname, page(fname, REPORT_HUB_TITLE, REPORT_HUB_DESC, body,
+                       ld=(crumbs_ld((fname, "Reports")), collection))
+
+
 def build_guides_index():
     fname = "guides/"
     items = "".join(f'<li><a href="{h}"><strong>{E(t)}</strong></a><br><span class="muted">{E(GUIDE_BLURBS[h])}</span></li>' for h, t in GUIDES)
@@ -8275,6 +8432,8 @@ def build_llms_txt(updated=None):
     L.append(f"- [All {len(TPT_PRODUCTS)} Teachers Pay Teachers resources, listed on our site]({url_for(TPT_PAGE_PATH)})")
     L += ["", "## About the site", "",
           f"- [Guides index]({url_for('guides/')}): short guides for choosing and finding stationery that sells out.",
+          f"- [Monthly Restock Report]({url_for(REPORTS_SLUG + '/')}): monthly restock speed and availability from the public tracker log.",
+          f"- [November 2026 Restock Report]({url_for(REPORT_NOV_SLUG + '/')}): Issue #1. 110 restocks, 2.75 h median time in stock, 35% gone within 1 hour.",
           f"- [Follow us]({url_for('follow/')}): restock alerts and planner news.",
           f"- [Sold out everywhere]({url_for(SOLDOUT_SLUG + '/')}): items no shop we track has in stock or on preorder, each linked to its restock page.",
           f"- [About]({url_for('about/')})",
@@ -9622,7 +9781,7 @@ def main():
         fname, doc = build_lamy()
         (SITE / fname).mkdir(parents=True, exist_ok=True)
         (SITE / fname / "index.html").write_text(doc)
-    for build in (build_where_to_buy, build_vs, build_january_april, build_japanese_edition, build_dotgrid_guide, build_gift_guide, build_inkvent, build_christmas_cutoffs, build_field_notes_guide, build_guides_index, build_shop, build_follow, build_contact, build_sold_out):
+    for build in (build_where_to_buy, build_vs, build_january_april, build_japanese_edition, build_dotgrid_guide, build_gift_guide, build_inkvent, build_christmas_cutoffs, build_field_notes_guide, build_guides_index, build_reports_index, build_report_november, build_shop, build_follow, build_contact, build_sold_out):
         fname, doc = build()
         (SITE / fname).mkdir(parents=True, exist_ok=True)
         (SITE / fname / "index.html").write_text(doc)
