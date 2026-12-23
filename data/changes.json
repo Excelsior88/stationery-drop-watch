@@ -15270,5 +15270,34 @@
   "url": "https://takenotestore.ca/products/hobonichi-weeksdays-weeksdays-daily-desktop-calendar-2027",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T21:19:16+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "A6 cover · Colors: Black x Clear Blue",
+  "url": "https://laywines.com/products/hobonichi-a6-cover-colors-black-x-clear-blue",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T21:25:33+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "Birds and Trees of North America · Pack A",
+  "url": "https://www.mlovewell.com/products/field-notes-line-ruled-memo-book-birds-and-trees-of-north-america-pack-a",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T21:26:04+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "Lucky",
+  "url": "https://www.mlovewell.com/products/field-notes-lined-memo-books-lucky",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
