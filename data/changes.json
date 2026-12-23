@@ -14981,5 +14981,25 @@
   "url": "https://hunterpaperco.com/products/hobonichi-techo-2027-original-book-january-start-a6",
   "from": "preorder",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T16:33:25+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Pumpkin",
+  "url": "https://laywines.com/products/leuchtturm1917-weekly-planner-notebook-medium-a5-softcover-2027?variant=55508166082859",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T16:38:12+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Composition (B5) 2027 · Sunflower",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-sunflower-hardcover-ruled-pages?variant=44077285507171",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
