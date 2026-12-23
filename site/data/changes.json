@@ -15209,5 +15209,33 @@
   "section": "fieldnotes",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T21:43:55+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "National Parks · Series A",
+  "url": "https://www.atlasstationers.com/products/field-notes-national-parks-series-a",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T21:44:32+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "Leuchtturm1917 · Hardcover Medium (A5) dotted notebook",
+  "url": "https://www.buchanst.com/products/leuchttrum-1917-a5-hardcover-notebook-251-numbered-pages-black?variant=47174065357079",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T21:46:47+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "Weeks · Moomin: A Day in the Life of Snufkin",
+  "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-english-weeks-moomin-a-day-in-the-life-of-snufkin",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
