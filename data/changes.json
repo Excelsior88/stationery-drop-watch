@@ -15196,5 +15196,52 @@
   "url": "https://mycolorswatch.com/products/hobonichi-notebook-a5-hiroko-kubota-string-telephone-until-the-moon-is-full",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-23T19:47:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Sneaker: Lime Green (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakerlgreen/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-23T19:53:16+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Cherry",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-cherry-hardcover-ruled-pages?variant=44075552374883",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T19:55:20+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Dusty Rose",
+  "url": "https://www.buchanst.com/products/leuchtturm1917-2027-weekly-planner-notebook-a5-dotted-dusty-rose?variant=53548565037335",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T19:54:35+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Leuchtturm1917 · Medium (A5) 120G dotted notebook",
+  "url": "https://www.dromgooles.com/products/leuchtturm1917-edition-120g-a5-dotted-notebook-black",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T19:55:45+00:00",
+  "store_id": "zakkajoy",
+  "store": "Zakka Joy",
+  "label": "Weeks · Colors: Canaria Yellow",
+  "url": "https://zakkajoy.com/products/hobonichi-techo-weeks-2027-planner-canaria-yellow",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
