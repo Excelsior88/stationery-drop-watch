@@ -14436,5 +14436,41 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T04:48:10+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-23T04:48:10+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Sneaker: Lime Green (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakerlgreen/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T04:50:21+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "A6 cover · Glow: Chianti",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-a6-original-planner-cover-glow-chianti",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T04:59:43+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · White Line: Black",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-white-line-black-4580812709699",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
