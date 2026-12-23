@@ -15140,5 +15140,61 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T19:20:30+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Colors: Poppy Red",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-colors-poppy-red",
+  "from": "coming_soon",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T19:21:56+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-yoshie-watanabe-petit-bloom",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-23T19:22:16+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "Leuchtturm1917 · Bullet Journal Edition 2",
+  "url": "https://www.thejournalshop.com/products/leuchtturm1917-bullet-journal-edition-2-limited-colour-purple26",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-23T19:22:19+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "Hardcover Medium (A5) · blank · Rising Sun",
+  "url": "https://www.thejournalshop.com/products/leuchtturm1917-classic-hardcover-notebook-a5?variant=42957120340202",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-23T19:29:03+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "No. 16 A5 pad · lined · Ice White",
+  "url": "https://www.dromgooles.com/products/rhodia-16-top-staplebound-lined-with-margin-a5-notepad-ice-white",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T19:26:43+00:00",
+  "store_id": "colorswatch",
+  "store": "ColorSwatch",
+  "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full",
+  "url": "https://mycolorswatch.com/products/hobonichi-notebook-a5-hiroko-kubota-string-telephone-until-the-moon-is-full",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
