@@ -1087,5 +1087,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "fwp-harry-potter-sets"
+ },
+ {
+  "at": "2026-12-23T17:37:08+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Dawning Silver",
+  "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-dawning-silver-28ml-bottled-ink",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "fwp-lotr-ferritales-28ml"
  }
 ]
