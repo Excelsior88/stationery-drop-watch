@@ -14770,5 +14770,24 @@
   "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-smooth-cafe-au-lait-january-start",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T12:17:49+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Sneaker: Lime Green (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakerlgreen/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-23T12:28:36+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weekly Planner & Notebook Composition (B5) 2027 · Cherry",
+  "url": "https://hunterpaperco.com/products/leuchtturm-2027-b5-hardcover-diary-weekly-planner-notebook?variant=56915145556354",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
