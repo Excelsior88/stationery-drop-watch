@@ -14789,5 +14789,14 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T12:48:04+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks cover · Tragen: Bitter Plaid",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wc27_tragenbplaid/",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
