@@ -100,7 +100,8 @@ class InkPageSignupTests(unittest.TestCase):
                 "shop/reading-journal/", "shop/habit-and-mood-tracker-journal/",
                 "travelers-company-limited-edition/", "travelers-notebook-regular-vs-passport-vs-card-size/",
                 "midori-md-limited-edition/",
-                "lamy-special-edition-release-calendar/")  # no signup on the Lamy calendar until the owner picks one (no Lamy Kit tag)
+                "lamy-special-edition-release-calendar/",
+                "reports/")  # hub has no signup; Issue #1 links once to /follow/
         for f in glob.glob(str(ROOT / "site/**/index.html"), recursive=True):
             rel = f.split("/site/", 1)[1]
             if rel.startswith(skip):
