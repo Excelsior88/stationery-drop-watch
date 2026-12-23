@@ -14845,5 +14845,23 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T15:17:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A5 · Slash (Navy) (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_slashnv/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T15:27:45+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Natal Design: Lucky Swallow",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-natal-design-lucky-swallow",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
