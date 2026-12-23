@@ -1146,5 +1146,16 @@
   "from": "sold_out",
   "to": "in_stock",
   "ink_id": "fwp-lotr-ferritales-28ml"
+ },
+ {
+  "at": "2026-12-23T23:06:50+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Wearingeul The Night Before Christmas (Winter limited edition, 30ml)",
+  "url": "https://goldspot.com/products/wearingeul-christmas-edition-ink-in-the-night-before-christmas-30-ml",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "wearingeul-night-before-christmas"
  }
 ]
