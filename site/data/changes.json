@@ -15275,5 +15275,32 @@
   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-colors-pink-sapphire",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T23:18:31+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Liberty Fabrics: Floral Remedy",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-liberty-fabrics-floral-remedy",
+  "from": "in_stock",
+  "to": "coming_soon"
+ },
+ {
+  "at": "2026-12-23T23:20:44+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Weeks · Leo Lionni: Frederick (Poet)",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-leo-lionni-frederick-poet",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T23:23:38+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "A6 cover · Akiko Miyakoshi: An Airport at Night",
+  "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-planner-cover-only-akiko-miyakoshi-an-airport-at-night",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
