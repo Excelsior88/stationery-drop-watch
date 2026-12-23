@@ -14418,5 +14418,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T00:01:24+00:00",
+  "store_id": "arch",
+  "store": "ARCH Art Supplies",
+  "label": "Weeks · Colors: Midnight Blue",
+  "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-midnight-blue",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
