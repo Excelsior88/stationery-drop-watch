@@ -361,7 +361,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-22T23:01:39+00:00",
    "confirmed_at": "2026-12-22T23:35:34+00:00",
-   "last_seen_gone": "2026-12-23T00:35:14+00:00",
+   "last_seen_gone": "2026-12-23T01:05:18+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -377,11 +377,27 @@
    "status": "gone",
    "first_seen_gone": "2026-12-22T23:02:05+00:00",
    "confirmed_at": "2026-12-22T23:35:34+00:00",
-   "last_seen_gone": "2026-12-23T00:35:14+00:00",
+   "last_seen_gone": "2026-12-23T01:05:18+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
    "candidates_checked_at": "2026-12-22T23:35:34+00:00"
+  },
+  "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-midnight-blue": {
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-midnight-blue",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "canonical": "weeks-midnight-blue",
+   "label": "Weeks · Colors: Midnight Blue",
+   "source_title": "Hobonichi Techo Weeks 2027 English - Colors: Midnight Blue",
+   "status": "gone",
+   "first_seen_gone": "2026-12-23T00:31:26+00:00",
+   "confirmed_at": "2026-12-23T01:05:18+00:00",
+   "last_seen_gone": "2026-12-23T01:05:18+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-23T01:05:18+00:00"
   }
  },
  "events": [
@@ -826,6 +842,17 @@
    "label": "Weeks · Smooth: Lavender Milk",
    "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-paper-series-smooth-lavender-milk",
    "first_seen_gone": "2026-12-22T23:02:05+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-23T01:05:18+00:00",
+   "kind": "gone",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks · Colors: Midnight Blue",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-midnight-blue",
+   "first_seen_gone": "2026-12-23T00:31:26+00:00",
    "candidates": [],
    "review": "pending"
   }
