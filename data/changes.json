@@ -14427,5 +14427,41 @@
   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-midnight-blue",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T00:17:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-23T00:25:10+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "Weeks · Paper Series: Black Argyle",
+  "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-english-weeks-paper-series-black-argyle",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T00:25:13+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "Weeks · Smooth: Café au Lait",
+  "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-english-weeks-smooth-cafe-au-lait",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-23T00:31:13+00:00",
+  "store_id": "arch",
+  "store": "ARCH Art Supplies",
+  "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full",
+  "url": "https://shop.archsupplies.com/products/hobonichi-techo-hon-2027-a5-hiroko-kubota-string-telephone-until-the-moon-is-full",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
