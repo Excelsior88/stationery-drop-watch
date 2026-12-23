@@ -15337,5 +15337,15 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T22:30:14+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Cherry",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-cherry-softcover?variant=44083430752355",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
