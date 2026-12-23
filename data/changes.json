@@ -15055,5 +15055,24 @@
   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-moomin-at-the-table",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T17:53:33+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "Tomoe River · A5 blank notebook",
+  "url": "https://yosekastationery.com/products/tomoe-river-stitched-notebook-white-a5-plain",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T17:56:53+00:00",
+  "store_id": "colorswatch",
+  "store": "ColorSwatch",
+  "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full",
+  "url": "https://mycolorswatch.com/products/hobonichi-notebook-a5-hiroko-kubota-string-telephone-until-the-moon-is-full",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
