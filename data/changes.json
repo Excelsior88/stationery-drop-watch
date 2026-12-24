@@ -15392,5 +15392,33 @@
   "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-planner-cover-only-akiko-miyakoshi-an-airport-at-night",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-23T23:48:31+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Weeks · Liberty Fabrics: Floral Remedy",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-english-weeks-liberty-fabrics-floral-remedy",
+  "from": "coming_soon",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T23:48:36+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Week Planner Medium (A5) 2027 · Forest Green",
+  "url": "https://laywines.com/products/leuchtturm1917-week-planner-medium-a5-2027?variant=55508168638763",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-23T23:55:01+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "Weeks · Natal Design: Lucky Swallow",
+  "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-english-weeks-natal-design-lucky-swallow",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
