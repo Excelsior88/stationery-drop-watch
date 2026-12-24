@@ -16225,5 +16225,32 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T17:32:19+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · V&A: Leicester",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-v-a-series-leicester",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T17:33:54+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Hardcover Medium (A5) · dotted · Rising Sun",
+  "url": "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-dotted-notebook-rising-sun",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T17:35:02+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Leo Lionni: Frederick (Poet)",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-leo-lionni-frederick-poet",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
