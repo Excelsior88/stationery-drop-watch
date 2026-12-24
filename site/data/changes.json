@@ -16327,5 +16327,42 @@
   "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-paper-series-black-argyle",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-24T20:17:53+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T20:18:47+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Weekly Planner Medium (A5) 2027 · Forest Green",
+  "url": "https://laywines.com/products/leuchtturm1917-weekly-planner-medium-a5-2027?variant=55508168278315",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-24T20:24:04+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Cousin A5 book (English)",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-a5-techo-cousin-book-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T20:28:08+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks Mega · Sneaker: Mandarin Orange",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-mega-sneaker-mandarin-orange",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
