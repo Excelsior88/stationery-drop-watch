@@ -58,7 +58,7 @@ URLS = {
         "zakkajoy": "https://zakkajoy.com/products/hobonichi-techo-weeks-2027-planner-sea-glass",  # added Nov 23, 2026 (new Hobonichi shops)
         "minimaru": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-colours-sea-glass-4580812709743",  # added Nov 23, 2026 (Minimaru / Take Note)
         "takenote": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-colors-sea-glass",  # added Nov 23, 2026 (Minimaru / Take Note)
-        "arch": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-colors-sea-glass",  # added Dec 21, 2026: ARCH Art Supplies
+        # arch Sea Glass listing removed Dec 24, 2026: HTTP 404, owner-approved
     },
     WELCOME: {
         "1101": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_vawelcome/",
@@ -79,7 +79,7 @@ URLS = {
         "zakkajoy": "https://zakkajoy.com/products/hobonichi-techo-weeks-2027-planner-welcome-to-the-v-a",  # added Nov 23, 2026 (new Hobonichi shops)
         "colorswatch": "https://mycolorswatch.com/products/hobonichi-techo-2027-weeks-v-a-series-welcome-to-the-v-and-a",  # added Nov 23, 2026 (new Hobonichi shops)
         "takenote": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-v-a-series-welcome-to-the-v-a",  # added Nov 23, 2026 (Minimaru / Take Note)
-        "arch": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-v-a-series-welcome",  # added Dec 21, 2026: ARCH Art Supplies
+        # arch Welcome listing removed Dec 24, 2026: HTTP 404, owner-approved
     },
     LEICESTER: {
         "1101": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_valeicester/",
