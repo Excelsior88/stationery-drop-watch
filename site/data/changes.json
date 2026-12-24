@@ -16227,5 +16227,41 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorscyellow/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-24T18:48:03+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Pink Sapphire (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspsapphire/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T18:48:03+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry! (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_opmmerry/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T18:53:48+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "A6 cover · Akiko Miyakoshi: An Airport at Night",
+  "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-planner-cover-only-akiko-miyakoshi-an-airport-at-night",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T18:57:58+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry!",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-one-piece-very-very-merry",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
