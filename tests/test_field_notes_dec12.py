@@ -95,6 +95,25 @@ class FieldNotesPageTests(unittest.TestCase):
         text = re.sub(r"<script.*?<\/script>", "", self.doc, flags=re.S)
         self.assertNotRegex(text, r"[$£€]\s?\d")
 
+    def test_collector_resources_card_links_the_fan_archive(self):
+        self.assertIn('<section class="card" id="collector-resources">', self.doc)
+        self.assertIn("<h2>Collector Resources</h2>", self.doc)
+        self.assertIn(
+            '<a href="https://fncarchive.com/" target="_blank" rel="noopener noreferrer">FN Collectors Archive</a>',
+            self.doc,
+        )
+        self.assertIn(
+            "A free, fan-run Field Notes catalogue where collectors can log editions they own, "
+            "keep a wishlist, and match trades for older or sold-out releases.",
+            self.doc,
+        )
+        faq_at = self.doc.find('id="faq"')
+        card_at = self.doc.find('id="collector-resources"')
+        more_at = self.doc.find("More restock pages")
+        self.assertTrue(0 <= faq_at < card_at < more_at)
+        self.assertEqual(self.doc.count("kit-signup-form"), 1)
+        self.assertEqual(self.doc.count("https://fncarchive.com/"), 1)
+
 
 class FieldNotesAlertHoldTests(unittest.TestCase):
     EVENTS = [{"at": "2026-12-13T00:00:00+00:00", "store_id": "atlas", "label": "x", "to": "in_stock", "url": "u1", "section": "fieldnotes"},

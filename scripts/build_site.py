@@ -3444,6 +3444,22 @@ GROUPS = [
          after_lede=lambda: f'<p class="small">Looking for other everyday notebooks? See <a href="{EVERYDAY_SLUG}/">Everyday notebooks</a>.</p>'
                             f'<p class="small">Guide: <a href="{FN_GUIDE_SLUG}/">Field Notes Quarterly Editions and where to buy</a>.</p>'),
 ]
+
+# Fan-run Field Notes catalogue. Shown only on the Field Notes tracker, near the bottom.
+FN_COLLECTORS_ARCHIVE_URL = "https://fncarchive.com/"
+
+
+def field_notes_collector_resources():
+    """Understated collector note for the Field Notes restock tracker. No signup form."""
+    return (
+        '<section class="card" id="collector-resources">'
+        "<h2>Collector Resources</h2>"
+        f'<p><a href="{E(FN_COLLECTORS_ARCHIVE_URL)}" target="_blank" rel="noopener noreferrer">FN Collectors Archive</a></p>'
+        '<p class="muted">A free, fan-run Field Notes catalogue where collectors can log editions they own, '
+        "keep a wishlist, and match trades for older or sold-out releases.</p>"
+        "</section>"
+    )
+
 for _g in GROUPS:  # one name per page: H1 is "<product> restock tracker" unless the group sets a wider h1
     _g.setdefault("h1", _g["product"] + " restock tracker")
 for _g in GROUPS:  # Hobonichi pages never pick up listings from another section
@@ -3982,7 +3998,7 @@ def build_group(g, oe=None):
     <p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p>
     </div>
     {dg_tracker}{lines_grid_card() if g.get("slug") == "hobonichi-weeks-2027" else ""}
-    {faq_html}
+    {faq_html}{("\n    " + field_notes_collector_resources()) if g["slug"] == FIELDNOTES_SLUG else ""}
     <section class="card"><p class="eyebrow">More restock pages</p><ul class="link-list">{others}</ul></section>
     {"" if ext else guides_block()}
   </div>
