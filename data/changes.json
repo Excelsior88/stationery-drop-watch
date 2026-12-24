@@ -16152,5 +16152,32 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_opmmerry/#japanese-edition",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-24T15:47:49+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Canaria Yellow (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorscyellow/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T15:47:49+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Pink Sapphire (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspsapphire/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-24T15:47:49+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A5 · V&A Series: Vine (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_vavine/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
