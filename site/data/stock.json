@@ -6,7 +6,7 @@
   "preorder": 8,
   "coming_soon": 0,
   "sold_out": 1882,
-  "unknown": 9
+  "unknown": 4
  },
  "not_checked": [
   {
@@ -42381,23 +42381,6 @@
   {
    "store_id": "minimaru",
    "store": "Minimaru",
-   "canonical": "cover-a5-mina-perhonen-felice-blue",
-   "label": "A5 cover · minä perhonen: felice (Blue)",
-   "type": "Cover",
-   "url": "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-min-perhonen-felice-blue-4580812701914",
-   "checked_at": "2026-12-24T06:28:43+00:00",
-   "status": "unknown",
-   "method": null,
-   "title": "Hobonichi Techo A5 Cousins Planner Cover - minä perhonen: felice (Blue)",
-   "gone": true,
-   "first_seen_gone": "2026-12-23T02:20:08+00:00",
-   "gone_confirmed": true,
-   "first_seen": "2026-11-23T10:00:14+00:00",
-   "status_since": "2026-11-23T10:00:14+00:00"
-  },
-  {
-   "store_id": "minimaru",
-   "store": "Minimaru",
    "canonical": "cover-a5-tanakadaisuke-handkerchief",
    "label": "A5 cover · tanakadaisuke: White Handkerchief Diary",
    "type": "Cover",
@@ -55020,23 +55003,6 @@
   {
    "store_id": "arch",
    "store": "ARCH Art Supplies",
-   "canonical": "weeks-sea-glass",
-   "label": "Weeks · Colors: Sea Glass",
-   "type": "Weeks",
-   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-colors-sea-glass",
-   "checked_at": "2026-12-24T06:31:20+00:00",
-   "status": "unknown",
-   "method": null,
-   "title": "Hobonichi Techo Weeks 2027 English - Colors: Sea Glass",
-   "gone": true,
-   "first_seen_gone": "2026-12-24T02:01:15+00:00",
-   "gone_confirmed": true,
-   "first_seen": "2026-12-21T22:11:49+00:00",
-   "status_since": "2026-12-24T01:01:01+00:00"
-  },
-  {
-   "store_id": "arch",
-   "store": "ARCH Art Supplies",
    "canonical": "weeks-natal-lucky-swallow",
    "label": "Weeks · Natal Design: Lucky Swallow",
    "type": "Weeks",
@@ -55065,23 +55031,6 @@
    "price_cents": 3400,
    "first_seen": "2026-12-21T22:11:56+00:00",
    "status_since": "2026-12-21T22:11:56+00:00"
-  },
-  {
-   "store_id": "arch",
-   "store": "ARCH Art Supplies",
-   "canonical": "weeks-midnight-blue",
-   "label": "Weeks · Colors: Midnight Blue",
-   "type": "Weeks",
-   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-midnight-blue",
-   "checked_at": "2026-12-24T06:31:31+00:00",
-   "status": "unknown",
-   "method": null,
-   "title": "Hobonichi Techo Weeks 2027 English - Colors: Midnight Blue",
-   "gone": true,
-   "first_seen_gone": "2026-12-23T00:31:26+00:00",
-   "gone_confirmed": true,
-   "first_seen": "2026-12-21T22:11:59+00:00",
-   "status_since": "2026-12-23T00:01:24+00:00"
   },
   {
    "store_id": "arch",
@@ -55214,23 +55163,6 @@
   {
    "store_id": "arch",
    "store": "ARCH Art Supplies",
-   "canonical": "weeks-va-welcome",
-   "label": "Weeks · V&A: Welcome to the V&A",
-   "type": "Weeks",
-   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-v-a-series-welcome",
-   "checked_at": "2026-12-24T06:31:57+00:00",
-   "status": "unknown",
-   "method": null,
-   "title": "Hobonichi Techo Weeks 2027 English - V&A Series:Welcome",
-   "gone": true,
-   "first_seen_gone": "2026-12-22T23:01:39+00:00",
-   "gone_confirmed": true,
-   "first_seen": "2026-12-21T22:12:22+00:00",
-   "status_since": "2026-12-22T05:01:43+00:00"
-  },
-  {
-   "store_id": "arch",
-   "store": "ARCH Art Supplies",
    "canonical": "weeks-watanabe-petit-bloom",
    "label": "Weeks · Yoshie Watanabe: Petit Bloom",
    "type": "Weeks",
@@ -55355,23 +55287,6 @@
    "price_cents": 3400,
    "first_seen": "2026-12-21T22:12:43+00:00",
    "status_since": "2026-12-21T22:12:43+00:00"
-  },
-  {
-   "store_id": "arch",
-   "store": "ARCH Art Supplies",
-   "canonical": "weeks-smooth-lavender-milk",
-   "label": "Weeks · Smooth: Lavender Milk",
-   "type": "Weeks",
-   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-paper-series-smooth-lavender-milk",
-   "checked_at": "2026-12-24T06:32:23+00:00",
-   "status": "unknown",
-   "method": null,
-   "title": "Hobonichi Techo Weeks 2027 English - Smooth: Lavender Milk",
-   "gone": true,
-   "first_seen_gone": "2026-12-22T23:02:05+00:00",
-   "gone_confirmed": true,
-   "first_seen": "2026-12-21T22:12:46+00:00",
-   "status_since": "2026-12-22T21:02:02+00:00"
   },
   {
    "store_id": "arch",

@@ -21,11 +21,18 @@ DEAD_DEC19 = {
     "hobonichi-techo-cover-2027-a5-v-a-series-blackthorn",
     "hobonichi-techo-weeks-2027-english-shirt-fabric-graph-plaid",
 }
-# Two Dec 22, 2026 ARCH URLs that returned 404. Owner-approved removal. Live lookalikes stay:
-# hobonichi-techo-weeks-2027-colors-sea-glass and hobonichi-techo-weeks-mega-2027-english-colors-canaria-yellow.
+# Two Dec 22, 2026 ARCH URLs that returned 404. Owner-approved removal.
+# The live lookalike hobonichi-techo-weeks-mega-2027-english-colors-canaria-yellow stays.
 DEAD_DEC22 = {
     "hobonichi-techo-weeks-2027-english-colors-canaria-yellow",
     "hobonichi-techo-weeks-mega-2027-english-colors-sea-glass",
+}
+# Four Dec 24, 2026 ARCH URLs that returned 404. Owner-approved removal.
+DEAD_DEC24 = {
+    "hobonichi-techo-weeks-2027-english-v-a-series-welcome",
+    "hobonichi-techo-weeks-2027-english-paper-series-smooth-lavender-milk",
+    "hobonichi-techo-weeks-2027-english-colors-midnight-blue",
+    "hobonichi-techo-weeks-2027-colors-sea-glass",
 }
 
 
@@ -59,10 +66,10 @@ class ArchArtSuppliesTests(unittest.TestCase):
 
     def test_rows_are_well_formed_and_live_checked(self):
         rows = self.shop["products"]
-        self.assertEqual(len(rows), 80)  # Dec 22, 2026: two dead ARCH 404 listings removed, owner-approved
+        self.assertEqual(len(rows), 76)  # Dec 24, 2026: four more dead ARCH 404 listings removed, owner-approved
         hobo = [p for p in rows if not p.get("section")]
         everyday = [p for p in rows if p.get("section") == "everyday"]
-        self.assertEqual(len(hobo), 61)  # Dec 22, 2026: Weeks Canaria Yellow and Weeks Mega Sea Glass 404s removed
+        self.assertEqual(len(hobo), 57)  # Dec 24, 2026: Welcome, Lavender Milk, Midnight Blue, and Sea Glass 404s removed
         self.assertEqual(len(everyday), 19)
         urls = [p["url"] for p in rows]
         self.assertEqual(len(urls), len(set(urls)))
@@ -78,7 +85,7 @@ class ArchArtSuppliesTests(unittest.TestCase):
             self.assertIn(row["status"], {"in_stock", "sold_out", "preorder", "coming_soon"}, p["url"])
             self.assertNotEqual(row["status"], "unknown", p["url"])
         arch_rows = [r for r in self.stock_doc["products"] if r["store_id"] == "arch"]
-        self.assertEqual(len(arch_rows), 80)  # Dec 22, 2026: two dead ARCH 404 listings removed, owner-approved
+        self.assertEqual(len(arch_rows), 76)  # Dec 24, 2026: four more dead ARCH 404 listings removed, owner-approved
         self.assertEqual(sum(r["status"] == "unknown" for r in arch_rows), 0)
 
     def test_everyday_rows(self):
@@ -96,12 +103,12 @@ class ArchArtSuppliesTests(unittest.TestCase):
 
     def test_english_weeks_only_and_dead_urls_left_out(self):
         handles = {p["url"][len(BASE):].split("?")[0] for p in self.shop["products"]}
-        self.assertIn("hobonichi-techo-weeks-2027-colors-sea-glass", handles)
         self.assertIn("hobonichi-techo-weeks-mega-2027-english-colors-canaria-yellow", handles)
         for p in self.shop["products"]:
             handle = p["url"][len(BASE):].split("?")[0]
             self.assertNotIn(handle, DEAD_DEC19)
             self.assertNotIn(handle, DEAD_DEC22)
+            self.assertNotIn(handle, DEAD_DEC24)
             if p["canonical"].startswith("weeks"):
                 self.assertNotIn("japanese", handle, p["url"])
                 self.assertNotIn("JAPANESE", p["source_title"], p["url"])

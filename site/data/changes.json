@@ -13396,15 +13396,6 @@
   "to": "sold_out"
  },
  {
-  "at": "2026-12-22T03:02:01+00:00",
-  "store_id": "arch",
-  "store": "ARCH Art Supplies",
-  "label": "Weeks · V&A: Welcome to the V&A",
-  "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-v-a-series-welcome",
-  "from": "sold_out",
-  "to": "in_stock"
- },
- {
   "at": "2026-12-22T03:02:43+00:00",
   "store_id": "arch",
   "store": "ARCH Art Supplies",
@@ -13518,24 +13509,6 @@
   "store": "The Paper Mouse",
   "label": "Weeks · Shirt Fabric: Graph Plaid",
   "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-shirt-fabric-graph-plaid-english",
-  "from": "in_stock",
-  "to": "sold_out"
- },
- {
-  "at": "2026-12-22T05:01:43+00:00",
-  "store_id": "arch",
-  "store": "ARCH Art Supplies",
-  "label": "Weeks · V&A: Welcome to the V&A",
-  "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-v-a-series-welcome",
-  "from": "in_stock",
-  "to": "sold_out"
- },
- {
-  "at": "2026-12-22T05:31:15+00:00",
-  "store_id": "arch",
-  "store": "ARCH Art Supplies",
-  "label": "Weeks · Colors: Sea Glass",
-  "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-colors-sea-glass",
   "from": "in_stock",
   "to": "sold_out"
  },
@@ -14209,15 +14182,6 @@
   "to": "sold_out"
  },
  {
-  "at": "2026-12-22T21:02:02+00:00",
-  "store_id": "arch",
-  "store": "ARCH Art Supplies",
-  "label": "Weeks · Smooth: Lavender Milk",
-  "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-paper-series-smooth-lavender-milk",
-  "from": "in_stock",
-  "to": "sold_out"
- },
- {
   "at": "2026-12-22T21:17:48+00:00",
   "store_id": "1101",
   "store": "Hobonichi Online Store (official)",
@@ -14326,15 +14290,6 @@
   "store": "Hobonichi Online Store (official)",
   "label": "HON A5 · Hiroko Kubota: String Telephone Until the Moon is Full (English edition)",
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_kubota/",
-  "from": "in_stock",
-  "to": "sold_out"
- },
- {
-  "at": "2026-12-23T00:01:24+00:00",
-  "store_id": "arch",
-  "store": "ARCH Art Supplies",
-  "label": "Weeks · Colors: Midnight Blue",
-  "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-midnight-blue",
   "from": "in_stock",
   "to": "sold_out"
  },
@@ -15024,15 +14979,6 @@
   "to": "sold_out"
  },
  {
-  "at": "2026-12-23T19:01:13+00:00",
-  "store_id": "arch",
-  "store": "ARCH Art Supplies",
-  "label": "Weeks · Colors: Sea Glass",
-  "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-colors-sea-glass",
-  "from": "sold_out",
-  "to": "in_stock"
- },
- {
   "at": "2026-12-23T19:02:02+00:00",
   "store_id": "arch",
   "store": "ARCH Art Supplies",
@@ -15337,15 +15283,6 @@
   "store": "Hobonichi Online Store (official)",
   "label": "HON A5 · V&A Series: Vine (Japanese edition)",
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_vavine/#japanese-edition",
-  "from": "in_stock",
-  "to": "sold_out"
- },
- {
-  "at": "2026-12-24T01:01:01+00:00",
-  "store_id": "arch",
-  "store": "ARCH Art Supplies",
-  "label": "Weeks · Colors: Sea Glass",
-  "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-colors-sea-glass",
   "from": "in_stock",
   "to": "sold_out"
  },
