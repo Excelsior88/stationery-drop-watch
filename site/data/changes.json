@@ -15673,5 +15673,23 @@
   "url": "https://www.penboutique.com/products/hobonichi-techo-2027-weeks-mega-sneaker-mandarin-orange",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T06:47:49+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry! (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_opmmerry/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-24T06:47:59+00:00",
+  "store_id": "baum",
+  "store": "Baum-kuchen",
+  "label": "Weeks · Colors: Midnight Blue",
+  "url": "https://www.baum-kuchen.net/products/hobonichi-2027-weeks-colors-english?variant=43546058817603",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
