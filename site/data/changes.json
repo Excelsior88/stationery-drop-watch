@@ -15953,5 +15953,24 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_vavine/#japanese-edition",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-24T14:17:53+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry! (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_opmmerry/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T14:28:38+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Forest Green",
+  "url": "https://hunterpaperco.com/products/leuchtturm-2027-a5-hardcover-diary-weekly-planner-notebook-dotted?variant=56914978374018",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
