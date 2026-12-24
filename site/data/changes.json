@@ -16099,5 +16099,106 @@
   "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-leo-lionni-frederick-poet",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T17:47:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T17:47:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Canaria Yellow (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorscyellow/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-24T17:47:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Canaria Yellow (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorscyellow/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T17:47:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Pink Sapphire (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspsapphire/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-24T17:47:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry! (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_opmmerry/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-24T17:47:45+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "HON A6 · V&A Series: Vine (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/ob27_hon_vavine/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T17:51:52+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-yoshie-watanabe-petit-bloom",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T18:00:24+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Black",
+  "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-black?variant=49716050297072",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T17:57:03+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Planner A6 book (English)",
+  "url": "https://takenotestore.ca/products/hobonichi-techo-2027-english-planner-book-a6-size-daily-jan-start-mon-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T17:58:00+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://takenotestore.ca/products/hobonichi-cover-a5-yoshie-watanabe-petit-bloom",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T17:58:30+00:00",
+  "store_id": "leuchtturm-us",
+  "store": "Leuchtturm1917 (official)",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Sunflower",
+  "url": "https://www.leuchtturm1917.us/products/weekly-planner-notebook-2027-12-months-ruled-english?variant=48586423107829",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
