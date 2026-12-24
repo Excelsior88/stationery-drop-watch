@@ -15917,5 +15917,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_hon_vavine/#japanese-edition",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-24T11:25:17+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-bow-tie-sheep-sheep-sheep-january-start",
+  "from": "preorder",
+  "to": "sold_out"
  }
 ]
