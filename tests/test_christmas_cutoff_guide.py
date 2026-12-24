@@ -167,6 +167,23 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         self.assertIn("https://cultpens.com/pages/delivery", html)
         self.assertIn("The Royal Mail Special Delivery cutoff, Sunday, December 20, has passed.", text)
         self.assertIn("The Tuesday, Dec 22 cutoffs have passed too", text)
+        self.assertIn("The Wednesday, Dec 23 cutoff has passed too: Blesket's store pickup.", text)
+        self.assertIn("The store pickup cutoff, Wednesday, December 23, has passed.", text)
+        self.assertNotIn("Store pickup is available until Wednesday, December 23.", text)
+        self.assertIn("The Next Day Air date, Wednesday, Dec. 23, has passed.", text)
+        self.assertIn("The Express date, Wednesday, Dec. 23, has passed.", text)
+        self.assertIn("The First Overnight, Priority Overnight and Standard Overnight Extra Hours date, Wednesday, Dec. 23, has passed.", text)
+        self.assertIn("SameDay: Dec. 24.", text)
+        self.assertIn("The 1-day date, Wednesday, Dec. 23, has passed.", text)
+        self.assertIn("The 1Day Freight date, Wednesday, Dec. 23, has passed.", text)
+        self.assertIn("The International Next Flight, First and Priority date, Wednesday, Dec. 23, has passed.", text)
+        self.assertIn("Jenni Bick's in-store pickup", text)
+        self.assertIn("Goldspot Pens showed a holiday office-closure banner on December 24", text)
+        self.assertIn("Zakka Joy's Holiday Shipping Guidelines page lists USPS carrier deadlines", text)
+        self.assertIn("Our office/warehouse will be closed on December 24 &amp; 25.", html)
+        self.assertIn("That's a wrap. Merry Christmas!", text)
+        self.assertIn("30-byte application/blank on curl", html)
+        self.assertIn("Automated fetches on Dec 24, 2026 returned a temporary error page", html)
         self.assertIn("The Standard cutoff to Toronto, the GTA, Montreal, Calgary and Vancouver, Thursday, December 17, 2026, has passed too.", text)  # Laywine's, passed Dec 18
         self.assertIn("The Thursday, Dec 17 cutoffs have passed too", text)  # passed Dec 18
         self.assertIn("The USPS Ground Advantage and First-Class Mail date, Thursday, Dec. 17, has passed", text)  # USPS, passed Dec 18
@@ -269,14 +286,14 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         html = doc()
         self.assertIn(
             '<p class="eyebrow">Guide · Christmas delivery 2026 · checked '
-            '<time class="time-instant" datetime="2026-12-23T07:22:00-05:00">Dec 23, 7:22 AM ET</time>'
+            '<time class="time-instant" datetime="2026-12-24T07:19:00-05:00">Dec 24, 7:19 AM ET</time>'
             ', 17 shops have posted a cutoff</p>',
             html,
         )
         self.assertNotIn("&lt;time", html)
         lede = re.search(r'<p class="lede">(.*?)</p>', html, re.S).group(1)
         # Plain text (no time tag): local-time.js would otherwise rewrite a time tag and repeat the date.
-        self.assertIn("around 7:22 AM ET", lede)
+        self.assertIn("around 7:19 AM ET", lede)
         self.assertNotIn("<time", lede)
         self.assertNotIn("at Dec 1", lede)
 
