@@ -16006,5 +16006,41 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorscyellow/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T09:54:38+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Canaria Yellow (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorscyellow/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-24T09:54:38+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry! (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_opmmerry/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-24T09:57:17+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "A5 cover · Colors: Mango Latte",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-a5-cousin-cover-colors-mango-latte",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-24T10:04:15+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Cousin Avec A5 books, 2-book set (Japanese)",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-a5-techo-cousin-avec-book-set-of-2-mon-jan-start-6-month-japanese",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
