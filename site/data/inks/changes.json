@@ -1120,5 +1120,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "wearingeul-night-before-christmas"
+ },
+ {
+  "at": "2026-12-24T21:37:23+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Wearingeul A Kidnapped Santa Claus (Christmas edition, 30ml)",
+  "url": "https://www.dromgooles.com/products/wearingeul-a-kidnapped-santa-claus-30ml-bottled-ink-christmas-edition",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "wearingeul-kidnapped-santa-claus"
  }
 ]
