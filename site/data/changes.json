@@ -16745,5 +16745,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-25T03:47:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-25T04:00:08+00:00",
+  "store_id": "arch",
+  "store": "ARCH Art Supplies",
+  "label": "Cousin A5 book (English)",
+  "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027-english-cousin-book-a5-size-daily-jan-start-mon-start",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
