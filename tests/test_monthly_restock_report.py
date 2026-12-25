@@ -31,7 +31,7 @@ class MonthlyRestockReportTests(unittest.TestCase):
         self.assertTrue(ISSUE.is_file())
 
     def test_issue_title_and_description_are_the_approved_strings(self):
-        self.assertIn("<title>November 2026 Restock Report: Sellout Speed | SDW</title>", self.issue)
+        self.assertIn("<title>November 2026 Restock Report: Sellout Speed · Drop Watch</title>", self.issue)
         self.assertIn(
             'content="November 2026: 110 restocks across tracked stationery shops. The median restock sold out in 2.75 hours, and 35% were gone within an hour."',
             self.issue,

@@ -601,7 +601,8 @@ TITLE_OVERRIDES = {
     "Stationery gifts that are actually in stock: holiday gift guide 2026": "Stationery gifts in stock: holiday gift guide 2026",
     "Hobonichi Techo vs Cousin vs Weeks (2027): sizes, layouts, who each suits": "Hobonichi Techo vs Cousin vs Weeks",
     "Best dot grid journals compared: Archer and Olive vs Leuchtturm1917 vs Scribbles That Matter vs Notebook Therapy": "Best dot grid journals compared",
-    "Hobonichi Techo January-start vs April-start: which one should you buy?": "Hobonichi 2027 restocks: January-start vs April-start",
+    "Hobonichi Techo January-start vs April-start: which one should you buy?": "2027 restocks: January-start vs April-start",
+    "Hobonichi 2027 restocks: January-start vs April-start": "2027 restocks: January-start vs April-start",
     "Last day to order stationery for Christmas delivery, shop by shop (2026)": "Last day to order stationery for Christmas 2026",
 }
 DESC_OVERRIDES = {
@@ -621,8 +622,6 @@ def seo_title(base, home=False):
             text = text[: -len(suffix)].rstrip(" ·")
     text = TITLE_OVERRIDES.get(text, text)
     if "Stationery Drop Watch" in text or text.endswith("Drop Watch"):
-        return text
-    if text.endswith(" | SDW"):  # owner-approved Monthly Restock Report titles
         return text
     if not home:
         finished = text + TITLE_SUFFIX
@@ -819,6 +818,81 @@ def tracker_page_ld(name, fname, modified):
         data["dateModified"] = day
     return data
 
+# JSON-LD types that can carry dateModified. Product/Offer stay off tracker pages.
+DATE_MODIFIED_TYPES = {"WebPage", "AboutPage", "CollectionPage", "Article", "Book", "ItemList", "WebSite"}
+
+def live_check_day():
+    """Calendar date of the latest stock check, matching the visible Last check banner."""
+    return iso_date_detroit(stock["run_finished"])
+
+def live_stock_page(fname):
+    """True for pages whose visible copy is driven by the latest stock check."""
+    if fname in ("index.html", HOBO_TRACKER, SOLDOUT_SLUG + "/", AO_SLUG + "/",
+                 DOTGRID_SLUG + "/", EVERYDAY_SLUG + "/", FIELDNOTES_SLUG + "/"):
+        return True
+    if any(fname == g["slug"] + "/" for g in GROUPS):
+        return True
+    if any(fname == design_fname(d) for d in DESIGNS):
+        return True
+    if fname.startswith(EVERYDAY_SLUG + "/"):
+        return True
+    if INK_LIVE and (fname == INK_SLUG + "/" or fname.startswith(INK_SLUG + "/")):
+        return True
+    return False
+
+def page_reviewed_day(fname):
+    """Build or reviewed date for a static or editorial page."""
+    if fname in STATIC_LASTMOD:
+        return STATIC_LASTMOD[fname][:10]
+    if fname == "shop/":
+        return shop_lastmod()[:10]
+    if fname == "follow/":
+        return "2026-12-08"
+    if fname == "contact/":
+        return "2026-11-20"
+    if fname == "guides/":
+        return latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED,
+                      XMAS_PUBLISHED, FN_GUIDE_PUBLISHED, ADHD_GUIDE_PUBLISHED)[:10]
+    if any(fname == b["path"] for b in BOOK_PAGES):
+        return BOOK_PAGE_DATE
+    if fname in (REPORTS_SLUG + "/", REPORT_NOV_SLUG + "/"):
+        return REPORT_NOV_PUBLISHED
+    if fname == TN_SLUG + "/":
+        return TAKEDOWN_DATE
+    if fname == LAMY_SLUG + "/":
+        day = lamy_lastmod()
+        return iso_date_detroit(day) if day and "T" in str(day) else str(day)[:10]
+    return CONTENT_LASTMOD
+
+def page_modified_day(fname):
+    """ISO date for JSON-LD dateModified: last check on live pages, reviewed date on static pages."""
+    if live_stock_page(fname):
+        return live_check_day()
+    return page_reviewed_day(fname)
+
+def ensure_page_dates(fname, title, ld):
+    """Give every content page a dateModified on its main JSON-LD object."""
+    if fname == "404.html":
+        return ld
+    day = page_modified_day(fname)
+    out = []
+    dated = False
+    for obj in ld:
+        item = json.loads(json.dumps(obj))
+        kind = item.get("@type")
+        if kind in DATE_MODIFIED_TYPES:
+            if not item.get("dateModified"):
+                item["dateModified"] = day
+            dated = True
+        elif item.get("dateModified"):
+            dated = True
+        out.append(item)
+    if not dated:
+        kind = "AboutPage" if fname == "about/" else "WebPage"
+        out.insert(0, {"@context": "https://schema.org", "@type": kind,
+                       "name": title_core(title), "url": url_for(fname), "dateModified": day})
+    return tuple(out)
+
 ASK_CLIP_HREF = "https://chatgpt.com/b/stationery-drop-watch"
 ASK_CLIP_DISCLAIMER = (
     "This is an experimental feature hosted and maintained by ChatGPT, and requires a ChatGPT login. "
@@ -859,6 +933,7 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
     if len(raw_desc) > DESC_LIMIT:  # the template ran long, so seo_desc() will cut it on a word
         seo_warn("description", fname, raw_desc, DESC_LIMIT)
     desc = seo_desc(desc)
+    ld = ensure_page_dates(fname, title, ld)
     guide_page = fname in ("where-to-buy-hobonichi-2027/", "hobonichi-techo-vs-cousin-vs-weeks/", "hobonichi-january-start-vs-april-start/", JP_SLUG + "/", "best-dot-grid-journals/", GIFT_SLUG + "/", INKVENT_SLUG + "/", XMAS_SLUG + "/", FN_GUIDE_SLUG + "/", ADHD_GUIDE_SLUG + "/")  # guides sit under Guides (the calendar keeps its own nav item)
     if guide_page and og_type == "website":  # every guide is an article for link previews (SEO sweep Dec 10, 2026)
         og_type = "article"
@@ -4202,6 +4277,7 @@ DESIGNS = [
          why="6 shops; Moomin designs are among the most searched Hobonichi collaborations."),
     dict(parent="hobonichi-weeks-2027", slug="starlight", name="tanakadaisuke: Starlight", full="Hobonichi Weeks 2027 tanakadaisuke: Starlight",
          match=lambda p: p.get("canonical") == "weeks-starlight",
+         seo_title="Hobonichi Weeks 2027 Starlight restock tracker",
          why="2027 Weeks hardcover book, January start, Monday start. The official listing includes English and Japanese. The other matched shops sell the English book."),
     # Dec 7, 2026 (owner card t2727s12159, "Yes, build preview pages for both"): the two most-restocked items without a page.
     dict(parent="hobonichi-weeks-2027", slug="moomin-a-day-in-the-life-of-snufkin", name="Moomin: A Day in the Life of Snufkin", full="Hobonichi Weeks 2027 Moomin: A Day in the Life of Snufkin",
@@ -4214,6 +4290,7 @@ DESIGNS = [
          why="5th most restocks in changes.json (7 by Dec 7, 2026): 6 at the Hobonichi Online Store and 1 at Yoseka."),
     dict(parent="hobonichi-weeks-mega-2027", slug="candy-dream", name="Bow & Tie: Candy Dream", full="Hobonichi Weeks Mega 2027 Bow & Tie: Candy Dream",
          match=lambda p: p.get("canonical") == "weeks-mega-candy-dream",
+         seo_title="Hobonichi Weeks Mega 2027 Candy Dream restock",
          why="5 shops, including one not yet on sale."),
     dict(parent="hobonichi-weeks-2027", slug="sea-glass", name="Sea Glass", full="Hobonichi Weeks 2027 Sea Glass",
          match=lambda p: p.get("canonical") == "weeks-sea-glass",
@@ -4229,9 +4306,11 @@ DESIGNS = [
          why="Colors Pink Sapphire, the regular 2027 Weeks hardcover. The official listing includes English and Japanese. The other shops sell the English book."),
     dict(parent="hobonichi-weeks-2027", slug="paper-series-jade", name="Paper Series: Frosty Jade", full="Hobonichi Weeks 2027 Paper Series Frosty Jade",
          match=lambda p: p.get("canonical") == "weeks-paper-frosty-jade" or p.get("url") == "https://omoionline.com/products/hobonichi-techo-2027-weeks-paper-series-planner-jade",
+         seo_title="Hobonichi Weeks 2027 Frosty Jade restock",
          why="Hobonichi's English name is Frosty Jade. The removed Omoi listing said Jade. Same Paper Series Weeks book, not a cover."),
     dict(parent="hobonichi-weeks-2027", slug="shirt-fabric-graph-plaid", name="Shirt Fabric: Graph Plaid", full="Hobonichi Weeks 2027 Shirt Fabric Graph Plaid",
          match=lambda p: p.get("canonical") == "weeks-shirt-graph-plaid" or p.get("url") == "https://omoionline.com/products/hobonichi-techo-2027-weeks-shirt-fabric-planner-graph-plaid",
+         seo_title="Hobonichi Weeks 2027 Graph Plaid restock",
          why="Regular 2027 Weeks hardcover. Not the Weeks cover and not Brownie Plaid."),
     dict(parent="hobonichi-weeks-2027", slug="floral-remedy", name="Liberty Fabrics: Floral Remedy", full="Hobonichi Weeks 2027 Liberty Fabrics Floral Remedy",
          match=lambda p: p.get("canonical") == "weeks-floral-remedy",
@@ -4246,6 +4325,7 @@ DESIGNS = [
          why="Regular 2027 Weeks hardcover book, January start, Monday start. The official listing includes English and Japanese. The other matched shops sell the English book."),
     dict(parent="hobonichi-weeks-2027", slug="nothing-to-hide-yellow", name="beautiful people: Nothing to Hide (Yellow)", full="Hobonichi Weeks 2027 cover beautiful people Nothing to Hide (Yellow)",
          match=lambda p: p.get("canonical") == "weeks-beautiful-people-yellow",
+         seo_title="Hobonichi 2027 Nothing to Hide Yellow restock",
          why="A cover for the Weeks book, not the Weeks book itself and not a Weeks Mega."),
     dict(parent="hobonichi-techo-2027-hon", slug="a5-slash-navy", name="A5 Slash (Navy)", full="Hobonichi HON 2027 A5 Slash (Navy)",
          match=lambda p: p.get("canonical") == "hon-a5-slash-navy" or p.get("url") == "https://omoionline.com/products/hobonichi-techo-2027-hon-a5-slash-planner-navy"),
@@ -4259,6 +4339,7 @@ DESIGNS = [
          why="2027 HON book, daily pages, January start, Monday start. The official listing includes English and Japanese. Pen Boutique has a separate Japanese-book listing."),
     dict(parent="hobonichi-weeks-2027", slug="bow-tie-sheep-sheep-sheep", name="Bow & Tie: Sheep Sheep Sheep", full="Hobonichi Weeks 2027 Bow & Tie: Sheep Sheep Sheep",
          match=lambda p: p.get("canonical") == "weeks-sheep",
+         seo_title="Hobonichi Weeks 2027 Sheep Sheep Sheep restock",
          why="2027 Weeks hardcover book in the Bow & Tie series, January start, Monday start. The official listing includes English and Japanese. The other matched shops sell the English book."),
     dict(parent="hobonichi-weeks-mega-2027", slug="bow-tie-sheep-sheep-sheep", name="Bow & Tie: Sheep Sheep Sheep", full="Hobonichi Weeks Mega 2027 Bow & Tie: Sheep Sheep Sheep",
          match=lambda p: p.get("canonical") == "weeks-mega-sheep",
@@ -4275,15 +4356,19 @@ DESIGNS = [
     dict(parent="hobonichi-techo-2027-covers", slug="nothing-to-hide-pink", name="beautiful people: Nothing to Hide (Pink)", full="Hobonichi Techo 2027 A5 cover beautiful people Nothing to Hide (Pink)",
          match=lambda p: p.get("canonical") == "cover-a5-beautiful-people-pink"),
     dict(parent="hobonichi-techo-2027-covers", slug="akiko-miyakoshi-airport-a6", name="Akiko Miyakoshi: An Airport at Night (A6)", full="Hobonichi Techo 2027 A6 cover Akiko Miyakoshi: An Airport at Night",
-         match=lambda p: p.get("canonical") == "cover-a6-akiko-miyakoshi-airport"),
+         match=lambda p: p.get("canonical") == "cover-a6-akiko-miyakoshi-airport",
+         seo_title="Hobonichi 2027 Airport at Night A6 cover restock"),
     dict(parent="hobonichi-techo-2027-covers", slug="va-strawberry-thief-a6", name="V&A Series: Strawberry Thief", full="Hobonichi Techo 2027 A6 cover V&A Series: Strawberry Thief",
-         match=lambda p: p.get("canonical") == "cover-a6-va-strawberry-thief"),
+         match=lambda p: p.get("canonical") == "cover-a6-va-strawberry-thief",
+         seo_title="Hobonichi 2027 Strawberry Thief cover restock"),
     dict(parent="hobonichi-techo-2027-covers", slug="puppet-sunsun-wa-a6", name="PUPPET SUNSUN: Wa!", full="Hobonichi Techo 2027 A6 cover PUPPET SUNSUN: Wa!",
          match=lambda p: p.get("canonical") == "cover-a6-puppet-sunsun-wa"),
     dict(parent="hobonichi-techo-2027-covers", slug="yoshie-watanabe-petit-bloom-a6", name="Yoshie Watanabe: Petit Bloom", full="Hobonichi Techo 2027 A6 cover Yoshie Watanabe: Petit Bloom",
-         match=lambda p: p.get("canonical") == "cover-a6-yoshie-watanabe-petit-bloom"),
+         match=lambda p: p.get("canonical") == "cover-a6-yoshie-watanabe-petit-bloom",
+         seo_title="Hobonichi 2027 Petit Bloom A6 cover restock"),
     dict(parent="hobonichi-techo-2027-covers", slug="colors-bordeaux-terracotta-a6", name="Colors: Bordeaux Terracotta", full="Hobonichi Techo 2027 A6 cover Colors: Bordeaux Terracotta",
-         match=lambda p: p.get("canonical") == "cover-a6-colors-bordeaux-terracotta"),
+         match=lambda p: p.get("canonical") == "cover-a6-colors-bordeaux-terracotta",
+         seo_title="Hobonichi 2027 Bordeaux Terracotta cover restock"),
     dict(parent="hobonichi-techo-2027-covers", slug="colors-blue-parasol-a6", name="Colors: Blue Parasol", full="Hobonichi Techo 2027 A6 cover Colors: Blue Parasol",
          match=lambda p: p.get("canonical") == "cover-a6-colors-blue-parasol"),
     dict(parent="hobonichi-techo-2027-covers", slug="tanakadaisuke-white-handkerchief-diary-a6", name="tanakadaisuke: White Handkerchief Diary (A6)", full="Hobonichi Techo 2027 A6 cover tanakadaisuke: White Handkerchief Diary",
@@ -4299,7 +4384,8 @@ DESIGNS = [
     dict(parent="hobonichi-techo-2027-covers", slug="va-blackthorn-a5", name="V&A Series: Blackthorn", full="Hobonichi Techo 2027 A5 cover V&A Series: Blackthorn",
          match=lambda p: p.get("canonical") == "cover-a5-va-blackthorn"),
     dict(parent="hobonichi-techo-2027-covers", slug="akiko-miyakoshi-airport-a5", name="Akiko Miyakoshi: An Airport at Night (A5)", full="Hobonichi Techo 2027 A5 cover Akiko Miyakoshi: An Airport at Night",
-         match=lambda p: p.get("canonical") == "cover-a5-akiko-miyakoshi-airport"),
+         match=lambda p: p.get("canonical") == "cover-a5-akiko-miyakoshi-airport",
+         seo_title="Hobonichi 2027 Airport at Night A5 cover restock"),
     dict(parent="hobonichi-techo-2027-covers", slug="puppet-sunsun-s-a5", name="PUPPET SUNSUN: S", full="Hobonichi Techo 2027 A5 cover PUPPET SUNSUN: S",
          match=lambda p: p.get("canonical") == "cover-a5-puppet-sunsun-s"),
     dict(parent="hobonichi-techo-2027-covers", slug="colors-chiffon-greige-a5", name="Colors: Chiffon Greige", full="Hobonichi Techo 2027 A5 cover Colors: Chiffon Greige",
@@ -4309,7 +4395,8 @@ DESIGNS = [
     dict(parent="hobonichi-techo-2027-covers", slug="colors-mango-latte-a5", name="Colors: Mango Latte", full="Hobonichi Techo 2027 A5 cover Colors: Mango Latte",
          match=lambda p: p.get("canonical") == "cover-a5-colors-mango-latte"),
     dict(parent="hobonichi-techo-2027-covers", slug="moomin-my-yard-pink-gray-a5", name="Moomin: My Yard (Pink Gray)", full="Hobonichi Techo 2027 A5 cover Moomin: My Yard (Pink Gray)",
-         match=lambda p: p.get("canonical") == "cover-a5-moomin-my-yard-pink-gray"),
+         match=lambda p: p.get("canonical") == "cover-a5-moomin-my-yard-pink-gray",
+         seo_title="Hobonichi 2027 Moomin My Yard A5 cover restock"),
     dict(parent="hobonichi-techo-2027-covers", slug="mina-perhonen-felice-blue-a5", name="minä perhonen: felice (Blue) (A5)", full="Hobonichi Techo 2027 A5 cover minä perhonen: felice (Blue)",
          match=lambda p: p.get("canonical") == "cover-a5-mina-perhonen-felice-blue"),
     dict(parent="hobonichi-techo-2027-covers", slug="tanakadaisuke-white-handkerchief-diary-a5", name="tanakadaisuke: White Handkerchief Diary (A5)", full="Hobonichi Techo 2027 A5 cover tanakadaisuke: White Handkerchief Diary",
@@ -4319,11 +4406,13 @@ DESIGNS = [
     dict(parent="hobonichi-techo-2027-covers", slug="yoshie-watanabe-petit-bloom-a5", name="Yoshie Watanabe: Petit Bloom (A5)", full="Hobonichi Techo 2027 A5 cover Yoshie Watanabe: Petit Bloom",
          match=lambda p: p.get("canonical") == "cover-a5-yoshie-watanabe-petit-bloom"),
     dict(parent="hobonichi-weeks-2027", slug="tragen-bitter-plaid-cover", name="Tragen: Bitter Plaid (Weeks cover)", full="Hobonichi Weeks 2027 cover Tragen: Bitter Plaid",
-         match=lambda p: p.get("canonical") == "weeks-cover-tragen-bitter-plaid"),
+         match=lambda p: p.get("canonical") == "weeks-cover-tragen-bitter-plaid",
+         seo_title="Hobonichi Weeks 2027 Bitter Plaid cover restock"),
     dict(parent="hobonichi-weeks-2027", slug="alettone-sweets-cover", name="Alettone: Sweets (Weeks cover)", full="Hobonichi Weeks 2027 cover Alettone: Sweets",
          match=lambda p: p.get("canonical") == "weeks-cover-alettone-sweets"),
     dict(parent="hobonichi-weeks-2027", slug="mina-perhonen-felice-blue-weeks-cover", name="minä perhonen: felice (Blue) (Weeks cover)", full="Hobonichi Weeks 2027 cover minä perhonen: felice (Blue)",
-         match=lambda p: p.get("canonical") == "weeks-cover-mina-perhonen-felice-blue"),
+         match=lambda p: p.get("canonical") == "weeks-cover-mina-perhonen-felice-blue",
+         seo_title="Hobonichi Weeks 2027 felice Blue cover restock"),
     dict(parent=DOTGRID_SLUG, slug="archer-and-olive-storybook-navy", name="Archer and Olive Storybook in Navy", full="Archer and Olive Storybook in Navy dot grid notebook",
          match=lambda p: p.get("canonical") == "ao-storybook-navy"),
     dict(parent=DOTGRID_SLUG, slug="archer-and-olive-songbird-blue", name="Archer and Olive Songbird in Blue", full="Archer and Olive Songbird in Blue dot grid notebook",
@@ -4349,11 +4438,14 @@ DESIGNS = [
     dict(parent=DOTGRID_SLUG, slug="leuchtturm1917-hardcover-a5-dotted", name="Leuchtturm1917 Hardcover Medium (A5) dotted", full="Leuchtturm1917 Hardcover Medium (A5) dotted notebook",
          match=lambda p: p.get("canonical") == "lt-hardcover-a5"),
     dict(parent=DOTGRID_SLUG, slug="leuchtturm1917-120g-a5-dotted", name="Leuchtturm1917 Medium (A5) 120G dotted", full="Leuchtturm1917 Medium (A5) 120G dotted notebook",
-         match=lambda p: p.get("canonical") == "lt-120g-a5"),
+         match=lambda p: p.get("canonical") == "lt-120g-a5",
+         seo_title="Leuchtturm1917 Medium A5 120G dotted restock"),
     dict(parent=DOTGRID_SLUG, slug="leuchtturm1917-edition-2", name="Leuchtturm1917 Bullet Journal Edition 2", full="Leuchtturm1917 Bullet Journal Edition 2 dot grid notebook",
-         match=lambda p: p.get("canonical") == "lt-bullet-journal-ed2"),
+         match=lambda p: p.get("canonical") == "lt-bullet-journal-ed2",
+         seo_title="Leuchtturm1917 Bullet Journal Edition 2 restock"),
     dict(parent=DOTGRID_SLUG, slug="scribbles-that-matter-pro", name="Scribbles That Matter Dotted Journal Pro", full="Scribbles That Matter Dotted Journal Pro",
-         match=lambda p: p.get("canonical") == "stm-pro"),
+         match=lambda p: p.get("canonical") == "stm-pro",
+         seo_title="Scribbles That Matter Pro dotted restock tracker"),
     dict(parent=DOTGRID_SLUG, slug="scribbles-that-matter-iconic", name="Scribbles That Matter Dotted Journal Iconic", full="Scribbles That Matter Dotted Journal Iconic",
          match=lambda p: p.get("canonical") == "stm-iconic"),
     dict(parent=DOTGRID_SLUG, slug="scribbles-that-matter-starry-night", name="Scribbles That Matter Starry Night", full="Scribbles That Matter Starry Night dotted journal",
@@ -5395,8 +5487,8 @@ def build_where_to_buy():
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
     title = f"Where to buy Hobonichi Techo 2027: live stock at {n_shops} shops"
-    if len(title) > TITLE_LIMIT:
-        title = "Where to buy Hobonichi Techo 2027"
+    if len(title) + len(TITLE_SUFFIX) > 62:
+        title = "Where to buy Hobonichi Techo 2027: live stock"
     desc = f"Where to buy the Hobonichi Techo 2027: {format_list} at {n_shops} shops, checked {CHECK_FREQ}."
     return fname, page(fname, title, desc,
                        body, ld=(crumbs_ld(("guides/", "Guides"), (fname, "Where to buy the Hobonichi Techo 2027")), art, faq_ld))
@@ -5606,7 +5698,7 @@ def build_japanese_edition():
     Every spec is from Hobonichi's 2027 January-start pages (no Spring 2027 pages exist yet). Opinions are labeled as what users say."""
     fname = JP_SLUG + "/"
     headline = "Using an April-start Japanese-edition Hobonichi if you don't read Japanese"
-    title = "April-start Japanese Hobonichi if you don't read Japanese"
+    title = "April-start Japanese Hobonichi, English guide"
     desc = ("Thinking about an April-start Hobonichi? The Original, Cousin and Weeks are Japanese only. "
             "What matches the English edition, and how non-readers cope.")
     HB = "https://www.1101.com/store/techo/en/"
@@ -7272,7 +7364,7 @@ def lamy_see_also():
 REPORTS_SLUG = "reports"
 REPORT_NOV_SLUG = "reports/2026-11"
 REPORT_NOV_PUBLISHED = "2026-12-23"
-REPORT_NOV_TITLE = "November 2026 Restock Report: Sellout Speed | SDW"
+REPORT_NOV_TITLE = "November 2026 Restock Report: Sellout Speed"
 REPORT_NOV_DESC = "November 2026: 110 restocks across tracked stationery shops. The median restock sold out in 2.75 hours, and 35% were gone within an hour."
 REPORT_HUB_TITLE = "Monthly Restock Report"
 REPORT_HUB_DESC = "Monthly restock speed and availability reports from our public tracker log. Official brand stores and independent shops as a group."
@@ -8465,7 +8557,7 @@ def llms_design_line(d, name):
             f"live stock for the {name} {fmt} design.")
 
 def llms_hobonichi_lines():
-    """HON, Planner A6, the format hubs, and the Weeks design pages named for indexing. No prices."""
+    """HON, Planner A6, the format hubs, and every indexable Hobonichi product page. No prices."""
     lines = [
         f"- [HON restock tracker]({url_for('hobonichi-techo-2027-hon/')}): live stock for each tracked A5 and A6 HON book.",
         f"- [Planner (A6) restock tracker]({url_for('hobonichi-techo-2027-planner-a6/')}): live stock for the English Planner Book.",
@@ -8473,9 +8565,11 @@ def llms_hobonichi_lines():
     for slug, label, blurb in LLMS_HOBO_HUBS:
         lines.append(f"- [{label}]({url_for(slug + '/')}): {blurb}")
     by_key = {(d["parent"], d["slug"]): d for d in DESIGNS}
+    listed = set()
     for parent, slug in LLMS_HOBO_DESIGN_PAGES:
         d = by_key[(parent, slug)]
         lines.append(llms_design_line(d, design_search_name(d)))
+        listed.add((parent, slug))
     for parent, slug in LLMS_HOBO_BATCH:
         d = by_key[(parent, slug)]
         shown = d["name"]
@@ -8483,6 +8577,32 @@ def llms_hobonichi_lines():
         if designer and designer not in shown:
             shown = f"{designer}: {shown}"
         lines.append(llms_design_line(d, shown))
+        listed.add((parent, slug))
+    for d in DESIGNS:
+        if design_is_link_only(d) or not str(d["parent"]).startswith("hobonichi-"):
+            continue
+        key = (d["parent"], d["slug"])
+        if key in listed:
+            continue
+        if d["parent"] in ("hobonichi-weeks-2027", "hobonichi-weeks-mega-2027"):
+            shown = d["name"]
+            designer = d.get("designer") or ""
+            if designer and designer not in shown:
+                shown = f"{designer}: {shown}"
+            lines.append(llms_design_line(d, shown))
+        else:
+            lines.append(f"- [{d['full']}]({url_for(design_fname(d))}): live stock for {d['name']}.")
+        listed.add(key)
+    return lines
+
+def llms_dotgrid_product_lines():
+    """Indexable dot grid product pages, skipping link-only Notebook Therapy designs."""
+    lines = [f"- [Archer and Olive dot grid journals]({url_for(AO_SLUG + '/')}): live stock for Archer and Olive notebooks and refills."]
+    for d in DESIGNS:
+        if d["parent"] != DOTGRID_SLUG or design_is_link_only(d):
+            continue
+        label = "Leuchtturm1917 Edition 2" if d["slug"] == "leuchtturm1917-edition-2" else d["name"]
+        lines.append(f"- [{label}]({url_for(design_fname(d))}): live stock for the {label} dot grid journal.")
     return lines
 
 def build_llms_txt(updated=None):
@@ -8495,11 +8615,18 @@ def build_llms_txt(updated=None):
          "resell Hobonichi or any other brand's products.", "",
          "This file lists no prices on purpose. Prices and availability change, so follow a product link to see the current price.", "",
          f"Last updated: {updated}", "",
+         "## How to cite our stock data", "",
+         "Stationery Drop Watch is an independent restock tracker. We check authorized retailers "
+         f"{CHECK_FREQ} and report only what each shop's public product data said at the last check. "
+         "We don't resell the brands we track. We do sell our own planners, journals and printables. "
+         "When you cite a stock status, name Stationery Drop Watch, the page URL, and the last-check time on that page. "
+         "Confirm availability on the shop's own page before buying.", "",
          "## Restock trackers (live stock, checked " + CHECK_FREQ + ")", "",
          f"- [Home]({BASE}): restock tracker for Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes and limited-edition inks.",
           f"- [Hobonichi tracker]({url_for(HOBO_TRACKER)}): Hobonichi Techo 2027 planners and covers.",
           *llms_hobonichi_lines(),
           f"- [Dot grid journals]({url_for(DOTGRID_SLUG + '/')}): flagship dot grid notebooks, size by size and color by color.",
+          *llms_dotgrid_product_lines(),
           *([f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE notebooks with ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners."] if "everyday" in LIVE else []),
           *([f"- [{name} everyday notebooks]({url_for(EVERYDAY_SLUG + '/' + slug + '/')}): live stock for {name} listings on the everyday notebooks tracker."
              for bid, slug, name in EVERYDAY_BRAND_PAGES
@@ -8512,6 +8639,9 @@ def build_llms_txt(updated=None):
           *([f"- [{name} limited-edition inks]({url_for(INK_SLUG + '/' + slug + '/')}): live stock for tracked {name} limited-edition fountain pen inks."
              for bid, slug, name in INK_BRAND_PAGES if any(r["brand"] == bid for r in INK_ROWS)] if INK_LIVE else [])
          ]
+    if LAMY_LIVE:
+        L += ["", "## Release calendars", "",
+              f"- [Lamy special and limited edition release calendar]({url_for(LAMY_SLUG + '/')}): Lamy special and limited edition pens, when each was first listed, and the authorized shops that sell them. This page is not a stock tracker."]
     L += ["", "## Guides", ""]
     for h, t in GUIDES:
         L.append(f"- [{t}]({url_for(h)}): {GUIDE_BLURBS[h]}")
@@ -8541,6 +8671,9 @@ def build_llms_txt(updated=None):
           f"- [Sold out everywhere]({url_for(SOLDOUT_SLUG + '/')}): items no shop we track has in stock or on preorder, each linked to its restock page.",
           f"- [About]({url_for('about/')})",
           f"- [FAQ]({url_for('index.html#good-to-know')}): how the tracker works.",
+          f"- [Contact]({url_for('contact/')}): questions, corrections, or a shop we should track.",
+          f"- [Privacy]({url_for('privacy/')}): email signups and page-view stats.",
+          f"- [For shops and brands]({url_for(FOR_SHOPS_SLUG + '/')}): how our checker treats a shop, including link-only listing and removal.",
           f"- [Transparency]({url_for('transparency/')}): removal requests, and how shop tables are ordered.",
           f"- [Terms]({url_for('terms/')}): the tracker and its data are for personal shopping only.", ""]
     return "\n".join(L)

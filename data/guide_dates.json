@@ -32,8 +32,8 @@
   "hash": "e335e88700dc3d00"
  },
  "build_japanese_edition": {
-  "date": "2026-12-20",
-  "hash": "15312c0cbf28faea"
+  "date": "2026-12-24",
+  "hash": "e47210c8b9715b74"
  },
  "build_lamy": {
   "date": "2026-12-17",
@@ -48,7 +48,7 @@
   "hash": "1e64e3e75b39c2e6"
  },
  "build_where_to_buy": {
-  "date": "2026-12-15",
-  "hash": "756ea42872f93557"
+  "date": "2026-12-24",
+  "hash": "fd1fff6a34bfa52e"
  }
 }
