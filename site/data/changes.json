@@ -16763,5 +16763,32 @@
   "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027-english-cousin-book-a5-size-daily-jan-start-mon-start",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-25T04:18:01+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-25T04:18:01+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-25T04:18:01+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Café au Lait (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothcafe/",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
