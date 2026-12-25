@@ -17449,5 +17449,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorscyellow/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-25T23:18:53+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Weeks · Moomin: At the Table",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-weeks-moomin-at-the-table",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-25T23:27:00+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Planner A6 book (English)",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-english-planner-book-a6-size-daily-jan-start-mon-start-4580812710398",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
