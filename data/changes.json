@@ -17294,5 +17294,32 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothlavender/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-25T16:40:12+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Lavender Milk (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothlavender/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-25T16:49:24+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Planner A6 book (English)",
+  "url": "https://takenotestore.ca/products/hobonichi-techo-2027-english-planner-book-a6-size-daily-jan-start-mon-start",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-25T16:50:21+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://takenotestore.ca/products/hobonichi-cover-a5-yoshie-watanabe-petit-bloom",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
