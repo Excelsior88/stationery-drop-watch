@@ -2043,7 +2043,7 @@ def build_hobonichi():
 
 <h2>When will Hobonichi 2027 restock?</h2>
 <p>Usually, but not always. While some standard planners and accessories may be replenished, special or limited collaborations may only be available during the initial launch <a href="#s-atlas">[Atlas]</a>. Paper Mouse says almost every item has been restocked at least once after launch in past years <a href="#s-papermouse">[Paper Mouse]</a>.</p>
-<p>Hobonichi posts restock decisions on each product page. "If there is no notice, a restock has not been decided or is under consideration" <a href="#s-faq-restock">[Hobonichi]</a>. Restock notification emails apply only to Techo books and Drawer Pouches, not accessories or stationery, and they do not guarantee a purchase <a href="#s-faq-restock">[Hobonichi]</a>.</p>
+<p>There's no single date for the next Hobonichi restock. Hobonichi posts restock decisions on each product page. "If there is no notice, a restock has not been decided or is under consideration" <a href="#s-faq-restock">[Hobonichi]</a>. Restock notification emails apply only to Techo books and Drawer Pouches, not accessories or stationery, and they do not guarantee a purchase <a href="#s-faq-restock">[Hobonichi]</a>.</p>
 <p>Sold-out official Hobonichi Store rows on our <a href=\"""" + HOBO_TRACKER + """#tracker">tracker</a> show that product-page note directly: "Official store notes a restock is planned," "Restock undecided at official store," or "Sales ended at official store."</p>
 
 <section class="card" id="ordering-direct">
@@ -3389,7 +3389,7 @@ GROUPS = [
          eyebrow="Archer and Olive", unit="listings",
          open_hint="Open a row to go straight to that exact size and color on the Archer and Olive store",
          guide_q="Do Archer and Olive sizes and colors sell out on their own?",
-         guide="Archer and Olive dot grid notebooks come in several sizes and colors, and each one sells out on its own. "
+         guide="Archer and Olive notebooks, including the A5 dot grid, come in several sizes and colors, and each one sells out on its own. "
                "We check the exact variant named in each row, so \"In stock\" means that size and color, not just some version of the design. "
                "To compare paper weight, pages and size across the four brands, see <a href=\"best-dot-grid-journals/\">best dot grid journals compared</a>.",
          title="Archer and Olive dot grid journal restock tracker",
@@ -5444,7 +5444,7 @@ def build_vs():
 {crumbs(("guides/", "Guides"), (fname, "Techo vs Cousin vs Weeks"))}
 {eyebrow("Guide", "Hobonichi Techo 2027", guide_updated(build_vs))}
 <h1>Hobonichi Techo vs Cousin vs Weeks: which 2027 planner fits you?</h1>
-<p class="lede">The three most popular Hobonichi books differ in size, layout and how much you carry. Here's an honest side-by-side from Hobonichi's own 2027 specifications, with live stock for each.</p>
+<p class="lede">The three most popular Hobonichi books, the Techo Original A6, the Hobonichi Cousin planner (A5) and Weeks, differ in size, layout and how much you carry. Here's an honest side-by-side from Hobonichi's own 2027 specifications, with live stock for each.</p>
 {signup()}
 
 <h2>Which Hobonichi should you get: Original, Cousin or Weeks?</h2>
@@ -5465,7 +5465,7 @@ def build_vs():
 <h3>Original (A6): a page a day you can carry</h3>
 <p>Pick the Original if you want daily room to write, plan, sketch or paste in tickets, but still want something you can carry every day. Each day gets a full page with a to-do list and a 24-hour timetable {s("g_orig")}. The trade-off: there are no weekly pages, so week-at-a-glance planning happens on the monthly calendars. You'll also want a cover, since the book is designed to go in one.</p>
 <p><a href="hobonichi-techo-2027-original-a6/">Live Original A6 stock</a> · <a href="hobonichi-techo-2027-covers/">A6 covers</a></p>
-<h3>Cousin (A5): the most room</h3>
+<h3>Hobonichi Cousin (A5): the most room</h3>
 <p>Pick the Cousin if a daily page in A6 feels cramped. Hobonichi made it for people who wanted more space to write and paste, or who write in larger letters, and suggests it for work notes, a parenting diary, a shared journal, or a desk planner {s("g_cousin")} {s("cousin", "Cousin")}. It's the only one of the three with both daily pages and vertical weekly pages. The trade-off is weight: at about 445 g it's more than twice the Original, so it's less of an everyday carry.</p>
 <p><a href="hobonichi-techo-2027-cousin-a5/">Live Cousin A5 stock</a> · <a href="hobonichi-techo-2027-covers/nothing-to-hide-pink/">A5 cover</a></p>
 <h3>Weeks: light and weekly</h3>
