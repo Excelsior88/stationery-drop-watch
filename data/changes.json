@@ -17420,5 +17420,60 @@
   "url": "https://www.buchanst.com/products/hobonichi-techo-2027-a6-cover-only-one-piece-going-merry-go",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-25T19:47:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Midnight Blue (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorsmblue/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-25T19:47:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Paper Series: Frosty Jade (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_paperfjade/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-25T19:47:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A5 cover · Glow: Chianti",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cc27_chianti/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-25T19:47:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Lavender Milk (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothlavender/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-25T20:00:21+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Navy",
+  "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-softcover-medium-a5-navy?variant=49927080214771",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-25T19:58:56+00:00",
+  "store_id": "bosc",
+  "store": "Bosc Paper Supply Co.",
+  "label": "Apothecary Shelf · A5 white dot grid",
+  "url": "https://boscpapersupplyco.com/products/apothecary-shelf-dot-grid-notebook?variant=52980854522167",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
