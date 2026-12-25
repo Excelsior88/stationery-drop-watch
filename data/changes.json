@@ -16689,5 +16689,24 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-25T00:47:49+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Canaria Yellow (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorscyellow/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-25T00:58:35+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Daily Planner Medium (A5) 2027 · Forest Green",
+  "url": "https://hunterpaperco.com/products/leuchtturm-2027-hardcover-diary-daily-planner-a5-lined?variant=56914935742850",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
