@@ -17402,5 +17402,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothlavender/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-25T19:17:49+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Paper Series: Frosty Jade (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_paperfjade/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-25T19:25:48+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "A6 cover · ONE PIECE magazine: Going Merry Go!",
+  "url": "https://www.buchanst.com/products/hobonichi-techo-2027-a6-cover-only-one-piece-going-merry-go",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
