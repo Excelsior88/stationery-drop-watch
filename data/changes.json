@@ -16708,5 +16708,24 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-25T01:17:44+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Canaria Yellow (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorscyellow/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-25T01:25:58+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "Weekly Planner & Notebook Composition (B5) 2027 · Forest Green",
+  "url": "https://www.buchanst.com/products/leuchtturm1917-weekly-planner-notebook-composition-b5-2027-forest-green-engl?variant=53665168949527",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
