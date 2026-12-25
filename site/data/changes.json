@@ -17204,5 +17204,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_paperfjade/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-25T18:17:47+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Smooth: Lavender Milk (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_smoothlavender/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-25T18:31:27+00:00",
+  "store_id": "arch",
+  "store": "ARCH Art Supplies",
+  "label": "Weeks · V&A: Leicester",
+  "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-v-a-series-leicester",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
