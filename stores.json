@@ -10051,13 +10051,6 @@
      "source_title": "Hobonichi Weeks MOTHER: Mr. Saturn Pattern 2027"
     },
     {
-     "canonical": "weeks-one-piece-merry",
-     "label": "Weeks · ONE PIECE magazine: Very Very Merry!",
-     "type": "Weeks",
-     "url": "https://laywines.com/products/hobonichi-weeks-one-piece-magazine-very-very-merry-2027",
-     "source_title": "Hobonichi Weeks ONE PIECE magazine: Very Very Merry! 2027"
-    },
-    {
      "canonical": "rhodia-pad-16-lined",
      "label": "No. 16 A5 pad · lined · Black",
      "type": "Ruled pad",
@@ -10894,31 +10887,6 @@
      "variant_id": 55508168147243
     },
     {
-     "canonical": "weeksdays-calendar-2027",
-     "label": "Weeksdays Daily Desktop Calendar 2027",
-     "type": "Calendar",
-     "url": "https://laywines.com/products/hobonichi-weeksdays-weeksdays-daily-desktop-calendar-2027",
-     "source_title": "Hobonichi Weeksdays: Weeksdays Daily Desktop Calendar 2027"
-    },
-    {
-     "canonical": "lt-daily-pocket-a6-2027",
-     "label": "Daily Planner Pocket (A6) 2027 · Black",
-     "type": "Planner",
-     "url": "https://laywines.com/products/leuchtturm1917-daily-planner-pocket-a6-2027?variant=55508170375467",
-     "source_title": "Leuchtturm1917 Daily Planner Pocket (A6) 2027 · Black",
-     "section": "everyday",
-     "variant_id": 55508170375467
-    },
-    {
-     "canonical": "lt-daily-pocket-a6-2027",
-     "label": "Daily Planner Pocket (A6) 2027 · Cherry",
-     "type": "Planner",
-     "url": "https://laywines.com/products/leuchtturm1917-daily-planner-pocket-a6-2027?variant=55508170408235",
-     "source_title": "Leuchtturm1917 Daily Planner Pocket (A6) 2027 · Cherry",
-     "section": "everyday",
-     "variant_id": 55508170408235
-    },
-    {
      "canonical": "lt-weekly-nb-master-2027",
      "label": "Weekly Planner & Notebook Master (A4+) 2027 · Black",
      "type": "Planner",
@@ -10935,60 +10903,6 @@
      "source_title": "Leuchtturm1917 Weekly Planner & Notebook Master (A4+) 2027 · Cherry",
      "section": "everyday",
      "variant_id": 55508165230891
-    },
-    {
-     "canonical": "lt-daily-medium-a5-2027",
-     "label": "Daily Planner Medium (A5) 2027 · Black",
-     "type": "Planner",
-     "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170211627",
-     "source_title": "Leuchtturm1917 Daily Planner Medium (A5) 2027 · Black",
-     "section": "everyday",
-     "variant_id": 55508170211627
-    },
-    {
-     "canonical": "lt-daily-medium-a5-2027",
-     "label": "Daily Planner Medium (A5) 2027 · Cherry",
-     "type": "Planner",
-     "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170244395",
-     "source_title": "Leuchtturm1917 Daily Planner Medium (A5) 2027 · Cherry",
-     "section": "everyday",
-     "variant_id": 55508170244395
-    },
-    {
-     "canonical": "lt-daily-medium-a5-2027",
-     "label": "Daily Planner Medium (A5) 2027 · Sage",
-     "type": "Planner",
-     "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170277163",
-     "source_title": "Leuchtturm1917 Daily Planner Medium (A5) 2027 · Sage",
-     "section": "everyday",
-     "variant_id": 55508170277163
-    },
-    {
-     "canonical": "lt-daily-medium-a5-2027",
-     "label": "Daily Planner Medium (A5) 2027 · Forest Green",
-     "type": "Planner",
-     "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170309931",
-     "source_title": "Leuchtturm1917 Daily Planner Medium (A5) 2027 · Forest Green",
-     "section": "everyday",
-     "variant_id": 55508170309931
-    },
-    {
-     "canonical": "lt-daily-medium-a5-2027",
-     "label": "Daily Planner Medium (A5) 2027 · Indigo",
-     "type": "Planner",
-     "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170342699",
-     "source_title": "Leuchtturm1917 Daily Planner Medium (A5) 2027 · Indigo",
-     "section": "everyday",
-     "variant_id": 55508170342699
-    },
-    {
-     "canonical": "lt-daily-master-a4-2027",
-     "label": "Daily Planner Master (A4+) 2027 · Black",
-     "type": "Planner",
-     "url": "https://laywines.com/products/leuchtturm1917-daily-planner-master-a4-2027?variant=55508170178859",
-     "source_title": "Leuchtturm1917 Daily Planner Master (A4+) 2027 · Black",
-     "section": "everyday",
-     "variant_id": 55508170178859
     },
     {
      "canonical": "lt-week-master-a4-2027",
@@ -11176,14 +11090,6 @@
      "type": "Graph notebook",
      "url": "https://laywines.com/products/hobonichi-moomin-hobonichi-graph-notebook-a5-moomin",
      "source_title": "Hobonichi Moomin: Hobonichi Graph Notebook (A5) - Moomin",
-     "section": "everyday"
-    },
-    {
-     "canonical": "hobo-moomin-a6",
-     "label": "Hobonichi · Moomin graph notebook A6",
-     "type": "Graph notebook",
-     "url": "https://laywines.com/products/hobonichi-moomin-hobonichi-graph-notebook-a6-moomin",
-     "source_title": "Hobonichi Moomin: Hobonichi Graph Notebook (A6) - Moomin",
      "section": "everyday"
     },
     {
