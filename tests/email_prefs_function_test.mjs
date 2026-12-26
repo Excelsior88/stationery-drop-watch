@@ -180,6 +180,36 @@ assert.equal(r.status, 200);
 assert.ok(postedTagIds().includes("27596425"));
 assert.ok(deletedTagIds().includes("27596334"));
 
+// A cadence token signed for daily cannot switch to instant or invoke manage.
+reset();
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 27596425, name: "instant-alerts" },
+];
+const dailyOnly = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
+r = await post([["token", dailyOnly], ["mode", "instant"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+t = await r.text();
+assert.equal(r.status, 400);
+assert.match(t, /incomplete or invalid/);
+assert.equal(kitCalls().length, 0);
+assert.deepEqual(postedTagIds(), []);
+assert.deepEqual(deletedTagIds(), []);
+r = await post([["token", dailyOnly], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+assert.equal(r.status, 200);
+assert.ok(postedTagIds().includes("27596334"));
+
+reset();
+const dailyManage = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
+r = await post([
+  ["token", dailyManage],
+  ["action", "manage"],
+  ["tags[]", "26280765"],
+  ["mode", "daily"],
+  ["cf-turnstile-response", "tok"],
+]);
+assert.equal(r.status, 400);
+assert.equal(kitCalls().length, 0);
+
 reset();
 subscriberTags = [
   { id: 26280763, name: "hobonichi" },
@@ -340,6 +370,20 @@ assert.ok(kitCalls().every((c) => c.init.method === "GET"));
 assert.match(t, /Manage existing alerts/);
 assert.match(t, /name="tags\[\]" value="26280763" checked/);
 assert.doesNotMatch(t, /a@b.co/);
+
+reset();
+subscriberTags = [
+  { id: 92001, name: "item:weeks-midnight-blue" },
+  { id: 27596425, name: "instant-alerts" },
+];
+const manageItems = await mint({ email: "a@b.co", purpose: "manage" });
+r = await get("?token=" + encodeURIComponent(manageItems));
+t = await r.text();
+assert.equal(r.status, 200);
+assert.match(t, /Watched items/);
+assert.match(t, /While any watched item is checked, alerts stay Instant for those items only/);
+assert.match(t, /Uncheck all watched items to switch to whole-tracker or Daily alerts/);
+assert.ok(kitCalls().every((c) => c.init.method === "GET"));
 
 reset();
 subscriberTags = [

@@ -189,7 +189,7 @@ function manageForm(token, selection) {
   <input type="hidden" name="token" value="${esc(token)}">
   <input type="hidden" name="action" value="manage">
   <fieldset><legend>Trackers</legend>${boxes}</fieldset>
-  ${itemBoxes ? `<fieldset><legend>Watched items</legend>${itemBoxes}</fieldset>` : ""}
+  ${itemBoxes ? `<fieldset><legend>Watched items</legend>${itemBoxes}<p>While any watched item is checked, alerts stay Instant for those items only. Uncheck all watched items to switch to whole-tracker or Daily alerts.</p></fieldset>` : ""}
   <fieldset><legend>How often</legend>
     <label><input type="radio" name="mode" value="instant"${instantChecked}> Instant alerts</label>
     <label><input type="radio" name="mode" value="daily"${dailyChecked}> Daily roundup</label>
@@ -347,14 +347,25 @@ export async function onRequest(context) {
     return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(msg)}</p>`);
   }
 
-  const cadenceChange = verified.purpose === "cadence" || action === "cadence";
+  // A cadence token is bound to the mode it was signed for. It cannot switch to the
+  // opposite cadence, and it cannot invoke the manage flow.
+  if (verified.purpose === "cadence" && action === "manage") {
+    return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
+  }
+  const cadenceChange = verified.purpose === "cadence";
   let mode = "";
   let tags = [];
   let items = [];
   let cadence = "instant";
   if (cadenceChange) {
-    mode = parseMode(body.mode) || verified.mode;
+    const posted = parseMode(body.mode);
+    if (body.mode && posted !== verified.mode) {
+      return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
+    }
+    mode = verified.mode;
     if (!mode) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
+  } else if (verified.purpose !== "manage") {
+    return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
   } else {
     const parsedItems = parseItems(body.items || []);
     if (parsedItems.error) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
