@@ -17909,5 +17909,23 @@
   "section": "tomoe",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-26T21:26:30+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "HON A5 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room",
+  "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-hon-a5-english-hardcover-planner-book-yumi-kitagishi-white-cat-and-rabbit-s-tea-room",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-26T21:26:43+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "Weeks · MOTHER: Mr. Saturn Pattern",
+  "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-english-weeks-mother-mr-saturn-pattern",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
