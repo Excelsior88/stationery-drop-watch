@@ -237,9 +237,10 @@ class GiftGuideTests(unittest.TestCase):
         self.assertIn("Cousin Avec (A5)", items[0])
         self.assertIn('href="https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_avec/"', items[0])
         self.assertIn("my partner and I both use", items[0])
-        self.assertIn('href="https://www.amazon.com/dp/B0HRTLMZ1M" data-own-product', items[1])
-        self.assertIn('href="https://www.amazon.com/dp/B0HRTTCH4D" data-own-product', items[2])
-        self.assertNotRegex(sec, r"tag=|arden|b0nem0ther|\bfan\b")
+        self.assertIn('href="https://www.amazon.com/dp/B0HRTLMZ1M?tag=sdwbooks-20" data-own-product', items[1])
+        self.assertIn('href="https://www.amazon.com/dp/B0HRTTCH4D?tag=sdwbooks-20" data-own-product', items[2])
+        self.assertNotRegex(sec, r"arden|b0nem0ther|\bfan\b")
+        self.assertIn("tag=sdwbooks-20", sec)
         self.assertNotRegex(sec.lower(), r"arden|b0nem0ther|\bfan\b")
         we_make = self.doc[self.doc.index('<h2 id="we-make">'):]
         self.assertNotIn("amazon.com/dp/B0HRTLMZ1M", we_make)  # listed once, under new to journaling
