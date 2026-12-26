@@ -38,7 +38,11 @@ globalThis.fetch = async (url, init) => {
   if (url.endsWith("/v4/tags") && init && init.method === "POST") {
     if (!tagCreateOk) return json({ errors: ["nope"] }, 500);
     const name = JSON.parse(init.body).name;
-    const id = MIRROR_IDS[name] || ITEM_IDS[name];
+    let id = MIRROR_IDS[name] || ITEM_IDS[name];
+    if (!id && name.startsWith("item:")) {
+      id = 92000 + Object.keys(ITEM_IDS).length + 1;
+      ITEM_IDS[name] = id;
+    }
     if (!id) return json({ errors: ["unknown tag"] }, 422);
     return json({ tag: { id, name } }, tagCreateStatus);
   }
@@ -222,6 +226,84 @@ r = await post([...base, ["item", ""]]);
 assert.equal(r.status, 200);
 assert.deepEqual(appliedTagIds(), ["26280763", "26280765", "27596425", "91001", "91003"]);
 assert.deepEqual(createdMirrorNames(), ["instant:hobonichi", "instant:inks"]);
+
+const WATCH_ITEMS = [
+  "weeks-midnight-blue", "original-a6-en", "cousin-a5-en", "ao-a5-blank", "ao-a5-lined",
+  "ao-antique-floral", "ao-apothecary-shelf", "ao-berries-vines", "ao-bewitched", "ao-coffee-and-books",
+  "ao-cozy-critters",
+];
+
+// items[] is deduped and applies item:<canonical> for each unique id plus instant-alerts
+reset();
+r = await post([
+  ["email_address", "a@b.co"],
+  ["items[]", "weeks-midnight-blue"],
+  ["items[]", "original-a6-en"],
+  ["items[]", "weeks-midnight-blue"],
+  ["cf-turnstile-response", "t"],
+]);
+assert.equal(r.status, 200);
+assert.deepEqual(createdMirrorNames(), ["item:weeks-midnight-blue", "item:original-a6-en"]);
+assert.deepEqual(appliedTagIds(), [String(ITEM_IDS["item:weeks-midnight-blue"]), String(ITEM_IDS["item:original-a6-en"]), "27596425"]);
+assert.ok(!appliedTagIds().includes("26280763"));
+assert.ok(!createdMirrorNames().some(n => n.startsWith("instant:")));
+
+// items[] + cadence=daily still applies instant-alerts, never daily-roundup, still no tracker or mirror tags
+reset();
+r = await post([
+  ["email_address", "a@b.co"],
+  ["items[]", "weeks-midnight-blue"],
+  ["items[]", "original-a6-en"],
+  ["cadence", "daily"],
+  ["tags[]", "26280763"],
+  ["cf-turnstile-response", "t"],
+]);
+assert.equal(r.status, 200);
+assert.deepEqual(createdMirrorNames(), ["item:weeks-midnight-blue", "item:original-a6-en"]);
+assert.deepEqual(appliedTagIds(), [String(ITEM_IDS["item:weeks-midnight-blue"]), String(ITEM_IDS["item:original-a6-en"]), "27596425"]);
+assert.ok(!appliedTagIds().includes("26280763"));
+assert.ok(!appliedTagIds().includes("27596334"));
+assert.ok(!createdMirrorNames().some(n => n.startsWith("instant:")));
+
+// 10 unique items are accepted
+reset();
+r = await post([["email_address", "a@b.co"], ...WATCH_ITEMS.slice(0, 10).map(id => ["items[]", id]), ["cf-turnstile-response", "t"]]);
+assert.equal(r.status, 200);
+assert.deepEqual(createdMirrorNames(), WATCH_ITEMS.slice(0, 10).map(id => `item:${id}`));
+assert.equal(appliedTagIds().at(-1), "27596425");
+assert.equal(appliedTagIds().length, 11);
+
+// more than 10 unique items is rejected with 400 before Kit and Turnstile
+reset();
+r = await post([["email_address", "a@b.co"], ...WATCH_ITEMS.map(id => ["items[]", id]), ["tags[]", "26280763"], ["cf-turnstile-response", "t"]]);
+j = await r.json();
+assert.equal(r.status, 400);
+assert.equal(j.ok, false);
+assert.match(j.message, /up to 10 items/);
+assert.equal(calls.length, 0);
+
+// 11 copies of the same valid id dedupe to one item and succeed
+reset();
+r = await post([["email_address", "a@b.co"], ...Array.from({ length: 11 }, () => ["items[]", "weeks-midnight-blue"]), ["cf-turnstile-response", "t"]]);
+assert.equal(r.status, 200);
+assert.deepEqual(createdMirrorNames(), ["item:weeks-midnight-blue"]);
+assert.deepEqual(appliedTagIds(), [String(ITEM_IDS["item:weeks-midnight-blue"]), "27596425"]);
+
+// an invalid item mixed with valid items is rejected with 400 before Kit and Turnstile
+reset();
+r = await post([
+  ["email_address", "a@b.co"],
+  ["items[]", "weeks-midnight-blue"],
+  ["items[]", "not-a-real-item"],
+  ["items[]", "original-a6-en"],
+  ["tags[]", "26280763"],
+  ["cf-turnstile-response", "t"],
+]);
+j = await r.json();
+assert.equal(r.status, 400);
+assert.equal(j.ok, false);
+assert.match(j.message, /isn't one we track/);
+assert.equal(calls.length, 0);
 
 // GET redirects to the box
 r = await fn.onRequest({ env, request: new Request("https://stationerydropwatch.com/api/subscribe") });

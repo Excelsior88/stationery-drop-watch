@@ -166,9 +166,16 @@ button:hover,.btn:hover{background:var(--accent-2);color:#fff}
 .signup-strip .strip-label{flex:1 1 100%;font:600 1rem var(--serif);color:var(--ink)}
 .signup-strip input[type=email]{flex:1 1 200px}
 .signup-strip button{flex:0 0 auto}
-.signup-strip .item-watch{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 2px}
+.signup-strip .item-watch{flex:1 1 100%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 2px}
 .signup-strip .item-watch[hidden]{display:none}
-.signup-strip .item-watch-pill{margin:0;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font:500 .86rem/1.35 var(--sans);color:var(--ink)}
+.signup-strip .item-watch-count{margin:0;font:600 .86rem/1.35 var(--sans);color:var(--ink)}
+.signup-strip .item-watch-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.signup-strip .item-watch-chip{display:inline-flex;align-items:center;gap:4px;margin:0;padding:3px 4px 3px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font:500 .86rem/1.35 var(--sans);color:var(--ink);max-width:100%}
+.signup-strip .item-watch-chip-label{overflow-wrap:anywhere}
+.signup-strip .item-watch-remove{min-height:0;width:22px;height:22px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--accent);font:700 .95rem/1 var(--sans)}
+.signup-strip .item-watch-remove:hover{background:var(--accent);color:#fff}
+.signup-strip .item-watch-limit{margin:0;font:600 .8rem/1.38 var(--sans);color:var(--accent)}
+.signup-strip .item-watch-limit[hidden]{display:none}
 .signup-strip .item-watch-clear{min-height:0;padding:4px 10px;font:600 .8rem var(--sans);background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px}
 .signup-strip .item-watch-clear:hover{background:var(--accent);color:#fff}
 .signup-form.item-mode .strip-trackers{display:none}
@@ -177,7 +184,7 @@ button:hover,.btn:hover{background:var(--accent-2);color:#fff}
 .signup-strip .item-cadence-note{margin:6px 0 0;font:400 .8rem/1.38 var(--sans);color:var(--ink-2)}
 .signup-strip .item-cadence-note[hidden]{display:none}
 .alert-item-btn{display:inline-block;margin:2px 0 4px;padding:3px 10px;min-height:0;font:600 .78rem var(--sans);background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px}
-.alert-item-btn:hover{background:var(--accent);color:#fff}
+.alert-item-btn:hover,.alert-item-btn[aria-pressed="true"],.alert-item-btn.is-added{background:var(--accent);color:#fff}
 .item-alert-cta{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
 .compare-head .alert-item-btn{margin-left:6px}
 .signup-strip .strip-fine{margin:6px 0 0}
