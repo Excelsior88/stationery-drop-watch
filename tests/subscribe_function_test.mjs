@@ -9,6 +9,16 @@ let state = "inactive";
 let turnstileOk = true;
 // null omits hostname (a siteverify body with no hostname field). Any other string is sent as verdict.hostname.
 let turnstileHostname = "stationerydropwatch.com";
+// Kit POST /v4/tags is idempotent on name: 201 when created, 200 when the tag already exists.
+let tagCreateStatus = 201;
+let tagCreateOk = true;
+const MIRROR_IDS = {
+  "instant:hobonichi": 91001,
+  "instant:dot-grid": 91002,
+  "instant:inks": 91003,
+  "instant:everyday-notebooks": 91004,
+  "instant:field-notes": 91005,
+};
 globalThis.fetch = async (url, init) => {
   url = String(url);
   calls.push({ url, init });
@@ -20,6 +30,13 @@ globalThis.fetch = async (url, init) => {
   }
   if (url.endsWith("/v4/subscribers")) return json({ subscriber: { id: 7, state, email_address: "a@b.co" } }, 201);
   if (url.includes("/v4/forms/10225471/subscribers/7")) return json({ subscriber: { id: 7 } }, 201);
+  if (url.endsWith("/v4/tags") && init && init.method === "POST") {
+    if (!tagCreateOk) return json({ errors: ["nope"] }, 500);
+    const name = JSON.parse(init.body).name;
+    const id = MIRROR_IDS[name];
+    if (!id) return json({ errors: ["unknown tag"] }, 422);
+    return json({ tag: { id, name } }, tagCreateStatus);
+  }
   if (/\/v4\/tags\/\d+\/subscribers\/7/.test(url)) return json({ subscriber: { id: 7 } }, 201);
   return json({}, 404);
 };
@@ -30,33 +47,67 @@ const post = (fields, headers = {}) => {
   return fn.onRequest({ env, request: new Request("https://stationerydropwatch.com/api/subscribe", { method: "POST", body: f, headers: { accept: "application/json", ...headers } }) });
 };
 const base = [["email_address", "A@B.co"], ["tags[]", "26280763"], ["tags[]", "26280765"], ["cf-turnstile-response", "tok"]];
-const reset = () => { calls = []; state = "inactive"; turnstileOk = true; turnstileHostname = "stationerydropwatch.com"; };
+const reset = () => { calls = []; state = "inactive"; turnstileOk = true; turnstileHostname = "stationerydropwatch.com"; tagCreateStatus = 201; tagCreateOk = true; };
+const appliedTagIds = () => calls.filter(c => /\/v4\/tags\/\d+\/subscribers\/7/.test(c.url)).map(c => c.url.match(/tags\/(\d+)/)[1]);
+const createdMirrorNames = () => calls.filter(c => c.url.endsWith("/v4/tags")).map(c => JSON.parse(c.init.body).name);
 
-// happy path: siteverify, create inactive, add to form, tracker tags, default instant cadence tag
+// happy path: siteverify, create inactive, add to form, tracker tags, default instant cadence tag, hidden mirrors
 reset();
 let r = await post(base); let j = await r.json();
 assert.equal(r.status, 200); assert.equal(j.ok, true);
-assert.equal(calls.length, 6);
+assert.equal(calls.length, 10);
 assert.ok(calls[0].url.includes("siteverify"));
 assert.equal(JSON.parse(calls[1].init.body).state, "inactive");
 assert.equal(JSON.parse(calls[1].init.body).email_address, "a@b.co");
 assert.ok(calls[2].url.endsWith("/forms/10225471/subscribers/7"));
-assert.deepEqual(calls.slice(3).map(c => c.url.match(/tags\/(\d+)/)[1]), ["26280763", "26280765", "27596425"]);
+assert.deepEqual(appliedTagIds(), ["26280763", "26280765", "27596425", "91001", "91003"]);
+assert.deepEqual(createdMirrorNames(), ["instant:hobonichi", "instant:inks"]);
 assert.equal(calls[1].init.headers["X-Kit-Api-Key"], "k");
 
-// cadence=daily applies daily-roundup; invalid or missing cadence defaults to instant-alerts
+// cadence=daily applies daily-roundup and does not apply instant:<tracker> mirrors
 reset(); r = await post([...base, ["cadence", "daily"]]); assert.equal(r.status, 200);
-assert.deepEqual(calls.slice(3).map(c => c.url.match(/tags\/(\d+)/)[1]), ["26280763", "26280765", "27596334"]);
+assert.deepEqual(appliedTagIds(), ["26280763", "26280765", "27596334"]);
+assert.deepEqual(createdMirrorNames(), []);
+assert.equal(calls.length, 6);
+// invalid or missing cadence defaults to instant-alerts, so mirrors are applied
 reset(); r = await post([...base, ["cadence", "weekly"]]); assert.equal(r.status, 200);
-assert.deepEqual(calls.slice(3).map(c => c.url.match(/tags\/(\d+)/)[1]), ["26280763", "26280765", "27596425"]);
+assert.deepEqual(appliedTagIds(), ["26280763", "26280765", "27596425", "91001", "91003"]);
 reset(); r = await post([...base, ["cadence", "INSTANT"]]); assert.equal(r.status, 200);
-assert.equal(calls.slice(3).map(c => c.url.match(/tags\/(\d+)/)[1]).at(-1), "27596425");
+assert.deepEqual(appliedTagIds(), ["26280763", "26280765", "27596425", "91001", "91003"]);
+
+// instant-alerts + a single tracker applies that tracker, instant-alerts, and the matching mirror
+reset(); r = await post([["email_address", "a@b.co"], ["tags[]", "26280763"], ["cf-turnstile-response", "t"]]);
+assert.equal(r.status, 200);
+assert.deepEqual(appliedTagIds(), ["26280763", "27596425", "91001"]);
+assert.deepEqual(createdMirrorNames(), ["instant:hobonichi"]);
+
+// instant-alerts + every tracker applies all five mirrors
+reset(); r = await post([
+  ["email_address", "a@b.co"],
+  ["tags[]", "26280763"], ["tags[]", "26280764"], ["tags[]", "26280765"], ["tags[]", "27283429"], ["tags[]", "27299974"],
+  ["cf-turnstile-response", "t"],
+]);
+assert.equal(r.status, 200);
+assert.deepEqual(appliedTagIds(), ["26280763", "26280764", "26280765", "27283429", "27299974", "27596425", "91001", "91002", "91003", "91004", "91005"]);
+assert.deepEqual(createdMirrorNames(), ["instant:hobonichi", "instant:dot-grid", "instant:inks", "instant:everyday-notebooks", "instant:field-notes"]);
+
+// Kit returning 200 for an existing mirror tag is treated as success (idempotent create)
+reset(); tagCreateStatus = 200; r = await post(base); assert.equal(r.status, 200);
+assert.deepEqual(appliedTagIds(), ["26280763", "26280765", "27596425", "91001", "91003"]);
 
 // unknown tag ids are dropped; only unknown -> 400 and no Kit call
 reset(); r = await post([["email_address", "a@b.co"], ["tags[]", "999"], ["cf-turnstile-response", "t"]]);
 assert.equal(r.status, 400); assert.equal(calls.length, 0);
 reset(); await post([["email_address", "a@b.co"], ["tags[]", "999"], ["tags[]", "26280764"], ["cf-turnstile-response", "t"]]);
-assert.deepEqual(calls.slice(3).map(c => c.url.match(/tags\/(\d+)/)[1]), ["26280764", "27596425"]);
+assert.deepEqual(appliedTagIds(), ["26280764", "27596425", "91002"]);
+assert.deepEqual(createdMirrorNames(), ["instant:dot-grid"]);
+// injected hidden mirror names are not public tags: alone they 400; mixed with a real tracker they are dropped
+reset(); r = await post([["email_address", "a@b.co"], ["tags[]", "instant:hobonichi"], ["cf-turnstile-response", "t"]]);
+assert.equal(r.status, 400); assert.equal(calls.length, 0);
+reset(); r = await post([["email_address", "a@b.co"], ["tags[]", "instant:hobonichi"], ["tags[]", "26280765"], ["cadence", "daily"], ["cf-turnstile-response", "t"]]);
+assert.equal(r.status, 200);
+assert.deepEqual(appliedTagIds(), ["26280765", "27596334"]);
+assert.deepEqual(createdMirrorNames(), []);
 
 // bad email, no token, failed turnstile, honeypot
 reset(); r = await post([["email_address", "nope"], ["tags[]", "26280763"], ["cf-turnstile-response", "t"]]); assert.equal(r.status, 400); assert.equal(calls.length, 0);
@@ -74,8 +125,10 @@ assert.equal(r.status, 400); assert.equal(j.ok, false); assert.match(j.message, 
 reset(); turnstileHostname = "www.stationerydropwatch.com"; r = await post(base); assert.equal(r.status, 400); assert.equal(calls.length, 1);
 reset(); turnstileHostname = "stationery-drop-watch.pages.dev"; r = await post(base); assert.equal(r.status, 400); assert.equal(calls.length, 1);
 
-// already active: no form add, no tag changes (including cadence)
+// already active: no form add, no tag changes (including cadence and hidden mirrors)
 reset(); state = "active"; r = await post([...base, ["cadence", "daily"]]); assert.equal(r.status, 200); assert.equal(calls.length, 2);
+reset(); state = "active"; r = await post(base); assert.equal(r.status, 200); assert.equal(calls.length, 2);
+assert.deepEqual(createdMirrorNames(), []);
 
 // unsubscribed before: change nothing, and give the same reply as a new or active address (no "you unsubscribed" leak).
 // The shared reply sets rejoin: true; the page script turns that into a link to the Kit signup page.
@@ -116,6 +169,10 @@ reset(); const real = globalThis.fetch;
 globalThis.fetch = async (u) => String(u).includes("siteverify") ? new Response(JSON.stringify({ success: true, hostname: "stationerydropwatch.com" })) : new Response("{}", { status: 500 });
 r = await post(base); j = await r.json(); assert.equal(r.status, 502); assert.equal(j.ok, false); assert.ok(!JSON.stringify(j).includes("X-Kit"));
 globalThis.fetch = real;
+
+// mirror tag create failure -> friendly 502, signup does not succeed
+reset(); tagCreateOk = false; r = await post(base); j = await r.json();
+assert.equal(r.status, 502); assert.equal(j.ok, false);
 
 // GET redirects to the box
 r = await fn.onRequest({ env, request: new Request("https://stationerydropwatch.com/api/subscribe") });
