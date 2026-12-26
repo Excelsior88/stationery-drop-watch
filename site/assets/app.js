@@ -105,18 +105,73 @@
   const safeHref = u => { const s = String(u ?? "").trim(); return /^(?:https:\/\/|\/(?![\/\\]))/i.test(s) ? s : "#"; };
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const ITEM_WATCH_LIMIT = 10;
+  const WATCH_KEY = "sdw-draft-watchlist";
+  const CADENCE_KEY = "sdw-draft-cadence";
   const watchedItems = [];
+  const parseFacets = raw => {
+    if (!raw) return [];
+    if (raw.charAt(0) === "[") {
+      try { const data = JSON.parse(raw); return Array.isArray(data) ? data : []; }
+      catch (e) { return []; }
+    }
+    return raw.split(";;").filter(Boolean).map(row => {
+      const p = row.split("|");
+      return { s: p[0] || "", st: p[1] || "", c: p[2] || "", z: p[3] || "", l: p[4] || "", n: p[5] || "", q: p[6] || "" };
+    });
+  };
+  const listingMatches = (listing, filters) => {
+    if (!listing) return false;
+    if (filters.store && listing.s !== filters.store) return false;
+    if (filters.status && listing.st !== filters.status) return false;
+    if (filters.size && (listing.z || "") !== filters.size) return false;
+    if (filters.lang && (listing.l || "") !== filters.lang) return false;
+    if (filters.country && (listing.c || "") !== filters.country) return false;
+    if (filters.qTokens && filters.qTokens.length && !searchMatch((listing.q || "") + " " + (listing.n || ""), filters.qTokens)) return false;
+    return true;
+  };
+  const matchingListings = (listings, filters) => (listings || []).filter(l => listingMatches(l, filters));
+  const cardMatches = (listings, filters) => matchingListings(listings, filters).length > 0;
+  window.DropWatchFilters = { parseFacets, listingMatches, matchingListings, cardMatches };
+  function loadDraftWatch() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(WATCH_KEY) || "[]");
+      if (!Array.isArray(raw)) return;
+      raw.slice(0, ITEM_WATCH_LIMIT).forEach(it => {
+        if (it && it.id && !watchedItems.some(x => x.id === it.id)) watchedItems.push({ id: String(it.id), label: String(it.label || it.id) });
+      });
+    } catch (e) {}
+  }
+  function saveDraftWatch() {
+    try { localStorage.setItem(WATCH_KEY, JSON.stringify(watchedItems.map(it => ({ id: it.id, label: it.label })))); }
+    catch (e) {}
+  }
+  loadDraftWatch();
   function syncAlertButtons() {
     const selected = new Set(watchedItems.map(it => it.id));
     document.querySelectorAll("[data-alert-item]").forEach(btn => {
       const id = btn.getAttribute("data-alert-item") || "";
       const on = selected.has(id);
-      if (!btn.getAttribute("data-alert-text")) btn.setAttribute("data-alert-text", (btn.textContent || "").trim());
-      const idle = btn.getAttribute("data-alert-text") || "Alert me";
+      if (!btn.getAttribute("data-alert-text")) btn.setAttribute("data-alert-text", (btn.textContent || "").trim() || "Add to watchlist");
+      const idle = btn.getAttribute("data-alert-text") || "Add to watchlist";
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       btn.classList.toggle("is-added", on);
-      btn.textContent = on ? "Added ✓" : idle;
+      btn.textContent = on ? "Added" : idle;
+      if (on && !btn.parentElement.querySelector(".watch-remove-inline")) {
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "watch-remove-inline";
+        remove.setAttribute("data-remove-item", id);
+        remove.textContent = "Remove";
+        btn.after(remove);
+      } else if (!on) {
+        const extra = btn.parentElement && btn.parentElement.querySelector('.watch-remove-inline[data-remove-item="' + id + '"]');
+        if (extra) extra.remove();
+      }
     });
+  }
+  function syncDraftBar() {
+    const bar = document.getElementById("draft-watch-bar");
+    if (bar) bar.hidden = true;
   }
   const dataEl = document.getElementById("stock-data");
   // The tracker's rows are a separate, content-hashed file (data-src); older pages carry them inline.
@@ -201,23 +256,44 @@
       return tally(ls) + " \u00b7 " + inShops + " of " + shops + " " + (shops === 1 ? "shop" : "shops") + " in stock" + (links ? " \u00b7 " + links + " " + (links === 1 ? "shop" : "shops") + " link only" : "");
     }
     function soldEverywhereNote(ls) {
-      if (!ls.length || ls.some(r => r.st !== "sold_out")) return "";
-      const n = new Set(ls.map(r => r.sid)).size;
+      const monitored = ls.filter(r => r.st !== "link_only");
+      if (!monitored.length || monitored.some(r => r.st !== "sold_out")) return "";
+      const n = new Set(monitored.map(r => r.sid)).size;
       const text = n > 1 ? `Sold out at every shop we track (${n} shops).` : "Sold out at the only shop we track.";
       return `<p class="muted small">${text}</p>`;
     }
-    function productCard(ls) {
-      const h = ls[0];
+    function observationBits(r) {
+      const when = r.ck ? `<span class="sub obs-when">Observed <time class="time-instant" datetime="${esc(r.ck)}" title="${esc(r.ck)}">${esc(r.ck)}</time></span>` : "";
+      const flag = r.st === "unknown" ? `<span class="obs-flag obs-failed">Check failed</span>` : "";
+      const action = `<a class="shop-action" href="${esc(safeHref(r.u))}" target="_blank" rel="noopener">${r.st === "in_stock" || r.st === "preorder" ? "Shop" : "Check shop"}</a>`;
+      return when + flag + action;
+    }
+    function filteredTally(shown, full) {
+      const overall = shopTally(full);
+      if (!filtersActive() || shown.length === full.length) return overall;
+      const matchShops = new Set(shown.map(r => r.sid)).size;
+      const inShops = new Set(full.filter(r => r.st === "in_stock").map(r => r.sid)).size;
+      if (f.status && f.status.value === "sold_out") {
+        const soldShown = shown.filter(r => r.st === "sold_out").length;
+        const other = new Set(full.filter(r => r.st === "in_stock").map(r => r.sid)).size;
+        return soldShown + " sold-out listings shown \u00b7 " + other + " other shops have stock \u00b7 " + overall;
+      }
+      return matchShops + " matching shops \u00b7 " + inShops + " shops in stock overall \u00b7 " + overall;
+    }
+    function productCard(ls, full) {
+      full = full || ls;
+      const h = ls[0] || full[0];
       const anchor = h.c && /^[A-Za-z][\w-]*$/.test(h.c) ? ` id="${esc(h.c)}"` : "";
-      const shops = new Set(ls.map(r => r.sid)).size;
+      const shops = new Set(full.map(r => r.sid)).size;
       const bits = [esc(h.t), shops + " " + (shops === 1 ? "shop" : "shops")];
       if (h.dp) bits.push(`<a href="${esc(safeHref(h.dp))}">${esc(h.dpl || "Design page")}</a>`);
-      const shopsHtml = ls.map(r => `<li><span class="compare-shop"><a href="${esc(safeHref(r.u))}" target="_blank" rel="noopener">${esc(r.s)}</a>${r.rg ? ` <span class="region" title="Shop's home country">${esc(r.rg)}</span> ` : ""}${r.p && r.p !== r.gn ? `<span class="sub variant">${esc(r.p)}</span>` : ""}${r.title && r.title !== r.gn && r.title !== r.p ? `<span class="sub">${esc(r.title)}</span>` : ""}</span>${statusBadge(r.st)}${r.on && r.st === "sold_out" ? `<span class="official-note">${esc(r.on)}</span>` : ""}</li>`).join("");
+      const shopsHtml = ls.map(r => `<li><span class="compare-shop"><a href="${esc(safeHref(r.u))}" target="_blank" rel="noopener">${esc(r.s)}</a>${r.rg ? ` <span class="region" title="Shop's home country">${esc(r.rg)}</span> ` : ""}${r.p && r.p !== r.gn ? `<span class="sub variant">${esc(r.p)}</span>` : ""}${r.title && r.title !== r.gn && r.title !== r.p ? `<span class="sub">${esc(r.title)}</span>` : ""}</span>${statusBadge(r.st)}${observationBits(r)}${r.on && r.st === "sold_out" ? `<span class="official-note">${esc(r.on)}</span>` : ""}</li>`).join("");
       const restockBadge = h.rl ? `<span class="badge restock-count">${esc(h.rl)}</span>` : "";
-      const alertBtn = h.c && /^[A-Za-z][\w-]*$/.test(h.c)
-        ? `<button type="button" class="alert-item-btn" data-alert-item="${esc(h.c)}" data-alert-label="${esc(h.gn)}" data-alert-text="Alert me" aria-pressed="false" aria-label="${esc("Alert me about " + h.gn)}">Alert me</button>`
+      const watchable = full.some(r => r.st !== "link_only");
+      const alertBtn = watchable && h.c && /^[A-Za-z][\w-]*$/.test(h.c)
+        ? `<button type="button" class="alert-item-btn" data-alert-item="${esc(h.c)}" data-alert-label="${esc(h.gn)}" data-alert-text="Add to watchlist" aria-pressed="false" aria-label="${esc("Add " + h.gn + " to watchlist")}">Add to watchlist</button>`
         : "";
-      return `<article class="compare"${anchor}><header class="compare-head"><h3>${h.dp && !h.dpl ? `<a href="${esc(safeHref(h.dp))}">${esc(h.gn)}</a>` : esc(h.gn)}</h3>${restockBadge}${alertBtn}<p class="compare-tally">${esc(shopTally(ls))}</p><p class="sub">${bits.join(" \u00b7 ")}</p>${soldEverywhereNote(ls)}</header><ul class="compare-shops">${shopsHtml}</ul></article>`;
+      return `<article class="compare"${anchor}><header class="compare-head"><h3>${h.dp && !h.dpl ? `<a href="${esc(safeHref(h.dp))}">${esc(h.gn)}</a>` : esc(h.gn)}</h3>${restockBadge}${alertBtn}<p class="compare-tally">${esc(filteredTally(ls, full))}</p><p class="sub">${bits.join(" \u00b7 ")}</p>${soldEverywhereNote(full)}</header><ul class="compare-shops">${shopsHtml}</ul></article>`;
     }
     let honorHash = true;
     const filtersActive = () => Object.values(f).some(el => (el.value || "").trim() !== "");
@@ -251,6 +327,11 @@
         (!f.country || !f.country.value || (r.rg || "") === f.country.value) &&
         searchMatch((r.p || "") + " " + (r.gn || "") + " " + (r.title || "") + " " + (r.s || ""), qTokens));
       const groups = groupRows(out);
+      const fullByGroup = new Map();
+      for (const r of rows) {
+        if (!fullByGroup.has(r.g)) fullByGroup.set(r.g, []);
+        fullByGroup.get(r.g).push(r);
+      }
       const hasFam = groups.some(ls => ls[0].fam);
       if (hasFam && limit === PAGE) limit = 1e9;
       const shownGroups = []; let n = 0;
@@ -261,11 +342,17 @@
       }
       let html;
       if (!shownGroups.length) {
+        const bits = [];
+        if (f.q && f.q.value.trim()) bits.push('search "' + f.q.value.trim() + '"');
+        ["product", "type", "store", "status", "size", "lang", "country"].forEach(k => { if (f[k] && f[k].value) bits.push(k + " " + f[k].value); });
+        const msg = bits.length
+          ? `Nothing matches ${bits.join(", ")}. Edit the search or clear the filters.`
+          : "Nothing matches those filters.";
         html = box.tagName === "TBODY"
-          ? `<tr class="empty-row"><td colspan="2">Nothing matches those filters.</td></tr>`
-          : `<p class="empty-row">Nothing matches those filters.</p>`;
+          ? `<tr class="empty-row"><td colspan="2">${esc(msg)} <button type="button" class="filter-reset" id="f-reset-empty">Clear all filters</button></td></tr>`
+          : `<p class="empty-row">${esc(msg)} <button type="button" class="filter-reset" id="f-reset-empty">Clear all filters</button></p>`;
       } else if (!hasFam) {
-        html = shownGroups.map(productCard).join("");
+        html = shownGroups.map(g => productCard(g, fullByGroup.get(g[0].g) || g)).join("");
       } else {
         const fams = [];
         for (const g of shownGroups) {
@@ -282,13 +369,17 @@
         const linked = hashId();
         html = fams.map(fam => {
           const flat = fam.items.flat();
+          const fullFlat = fam.items.flatMap(ls => fullByGroup.get(ls[0].g) || ls);
           const linkedHere = honorHash && linked && (linked === fam.key || fam.items.some(ls => ls.some(r => r.g === linked || r.c === linked)));
           const open = active || linkedHere ? " open" : "";
           const fid = /^[A-Za-z][\w-]*$/.test(fam.key) ? ` id="${esc(fam.key)}"` : "";
-          return `<details class="fam-block"${fid}${open}><summary><span class="fam-name">${esc(fam.name)}</span><span class="fam-meta">${esc(tally(flat))}</span></summary><div class="fam-products">${fam.items.map(productCard).join("")}</div></details>`;
+          return `<details class="fam-block"${fid}${open}><summary><span class="fam-name">${esc(fam.name)}</span><span class="fam-meta">${esc(active ? filteredTally(flat, fullFlat) : tally(fullFlat))}</span></summary><div class="fam-products">${fam.items.map(ls => productCard(ls, fullByGroup.get(ls[0].g) || ls)).join("")}</div></details>`;
         }).join("");
       }
       box.innerHTML = html;
+      if (window.DropWatchTime) window.DropWatchTime.showLocalTimes(box);
+      const emptyReset = document.getElementById("f-reset-empty");
+      if (emptyReset && reset) emptyReset.addEventListener("click", () => reset.click());
       syncAlertButtons();
       if (honorHash) openHashTarget(false);
       const countEl = $("count");
@@ -376,6 +467,21 @@
       }
       if (scroll) revealHash(el);
     };
+    const rowListing = (tr, head) => ({
+      s: tr.getAttribute("data-store") || "",
+      st: (tr.getAttribute("data-status") || "").split(/\s+/).filter(Boolean)[0] || "",
+      c: (tr.getAttribute("data-country") || "").split(/\s+/).filter(Boolean)[0] || "",
+      z: tr.getAttribute("data-size") || "",
+      l: tr.getAttribute("data-lang") || "",
+      q: (head || "") + " " + (tr.textContent || ""),
+      n: tr.querySelector("a") ? tr.querySelector("a").textContent : "",
+    });
+    const cardListings = (c) => {
+      const facets = parseFacets(c.getAttribute("data-listing-facets"));
+      if (facets.length) return facets;
+      const head = c.closest("details.group-fold")?.querySelector("summary")?.textContent || c.querySelector("h2,h3")?.textContent || "";
+      return [...c.querySelectorAll("tbody tr")].map(tr => rowListing(tr, head));
+    };
     const filter = () => {
       const qTokens = searchTokens(qEl.value || "");
       const store = storeEl ? storeEl.value : "";
@@ -383,28 +489,35 @@
       const size = sizeEl ? sizeEl.value : "";
       const lang = langEl ? langEl.value : "";
       const country = countryEl ? countryEl.value : "";
+      const filters = { qTokens, store, status, size, lang, country };
       const active = !!(qTokens.length || store || status || size || lang || country);
       let shown = 0;
       for (const c of cards) {
-        let any = false;
+        const listings = cardListings(c);
+        const matched = matchingListings(listings, filters);
         const rows = [...c.querySelectorAll("tbody tr")];
-        if (!rows.length) {
-          const text = c.textContent || "";
-          const stores = (c.getAttribute("data-stores") || "").split(/\s+/).filter(Boolean);
-          const statuses = (c.getAttribute("data-status") || "").split(/\s+/).filter(Boolean);
-          const countries = (c.getAttribute("data-country") || "").split(/\s+/).filter(Boolean);
-          const sizes = (c.getAttribute("data-size") || "").split(/\s+/).filter(Boolean);
-          const langs = (c.getAttribute("data-lang") || "").split(/\s+/).filter(Boolean);
-          any = searchMatch(text, qTokens) && (!store || stores.includes(store)) && (!status || statuses.includes(status)) && (!size || sizes.includes(size)) && (!lang || langs.includes(lang)) && (!country || countries.includes(country));
-        }
+        const head = c.closest("details.group-fold")?.querySelector("summary")?.textContent || c.querySelector("h2,h3")?.textContent || "";
         for (const tr of rows) {
-          const head = c.closest("details.group-fold")?.querySelector("summary")?.textContent || c.querySelector("h2,h3")?.textContent || "";
-          const text = head + " " + tr.textContent;
-          const stores = ((tr.getAttribute("data-store") || "") + " " + (tr.getAttribute("data-stores") || "")).trim().split(/\s+/).filter(Boolean);
-          const statuses = (tr.getAttribute("data-status") || "").split(/\s+/).filter(Boolean);
-          const countries = (tr.getAttribute("data-country") || "").split(/\s+/).filter(Boolean);
-          const hit = searchMatch(text, qTokens) && (!store || stores.includes(store)) && (!status || statuses.includes(status)) && (!size || tr.getAttribute("data-size") === size) && (!lang || tr.getAttribute("data-lang") === lang) && (!country || countries.includes(country));
-          tr.hidden = !hit; any = any || hit;
+          const facets = parseFacets(tr.getAttribute("data-listing-facets"));
+          const hit = facets.length ? cardMatches(facets, filters) : listingMatches(rowListing(tr, head), filters);
+          tr.hidden = active && !hit;
+        }
+        const any = !active || (rows.length ? rows.some(tr => !tr.hidden) : matched.length > 0);
+        const names = c.querySelector("[data-shop-names]");
+        if (names) {
+          const shops = [...new Set((active ? matched : listings).map(l => l.n).filter(Boolean))];
+          if (shops.length) names.textContent = shops.join(", ");
+        }
+        const tally = c.querySelector(".compare-tally");
+        if (tally && active) {
+          const full = listings.filter(l => l.st !== "link_only");
+          const inn = new Set(full.filter(l => l.st === "in_stock").map(l => l.s)).size;
+          if (status === "sold_out") tally.textContent = matched.length + " sold-out listings shown \u00b7 " + inn + " other shops have stock";
+          else tally.textContent = matched.length + " matching shops \u00b7 " + inn + " shops in stock overall";
+        } else if (tally && tally.dataset.fullTally) {
+          tally.textContent = tally.dataset.fullTally;
+        } else if (tally && !tally.dataset.fullTally) {
+          tally.dataset.fullTally = tally.textContent;
         }
         const keep = c.contains(form);
         c.hidden = !keep && active && !any;
@@ -420,13 +533,15 @@
       if (brands.length) {
         if (active && !preFilter) preFilter = brands.map(b => b.open);
         brands.forEach((b, i) => {
-          const rowsIn = [...b.querySelectorAll("tbody tr")];
-          const vis = rowsIn.filter(tr => !tr.hidden && tr.getAttribute("data-status") !== "link_only");
-          const compact = [...b.querySelectorAll(".group-sec")].filter(sec => !sec.querySelector("tbody tr"));
-          const compactVis = compact.filter(sec => !sec.hidden);
-          const matches = rowsIn.filter(tr => !tr.hidden).length + compactVis.reduce((n, sec) => n + Number(sec.getAttribute("data-listings") || 1), 0);
-          const inn = vis.filter(tr => tr.getAttribute("data-status") === "in_stock").length + compactVis.reduce((n, sec) => n + Number(sec.getAttribute("data-in-stock") || 0), 0);
-          const total = b.querySelectorAll("tbody tr").length;
+          const filtersNow = { qTokens, store, status, size, lang, country };
+          const secs = [...b.querySelectorAll(".group-sec")].filter(sec => !sec.hidden);
+          let matches = 0, inn = 0;
+          secs.forEach(sec => {
+            const listings = cardListings(sec);
+            const hit = active ? matchingListings(listings, filtersNow) : listings;
+            matches += hit.length;
+            inn += hit.filter(l => l.st === "in_stock").length;
+          });
           const text = !active ? b.dataset.fullTally : (inn + " in stock \u00b7 " + matches + " matching");
           b.querySelectorAll("[data-brand-count]").forEach(el => { el.textContent = text; });
           const pill = document.querySelector('[data-brand-jump="' + b.id + '"]');
@@ -450,7 +565,30 @@
         }
         h.hidden = !vis;
       }
-      if (empty) empty.hidden = shown > 0;
+      if (empty) {
+        empty.hidden = shown > 0;
+        if (shown === 0) {
+          const bits = [];
+          if (qEl && qEl.value.trim()) bits.push('search "' + qEl.value.trim() + '"');
+          if (store) bits.push("store");
+          if (status) bits.push("status " + status);
+          if (size) bits.push("size " + size);
+          if (lang) bits.push("language " + lang);
+          if (country) bits.push("country " + country);
+          empty.replaceChildren();
+          empty.append(document.createTextNode(bits.length
+            ? "Nothing matches " + bits.join(", ") + ". "
+            : "Nothing on this page matches those filters. "));
+          const clearBtn = document.createElement("button");
+          clearBtn.type = "button";
+          clearBtn.className = "filter-reset";
+          clearBtn.setAttribute("data-filter", "reset");
+          clearBtn.textContent = "Clear all filters";
+          if (reset) clearBtn.addEventListener("click", () => reset.click());
+          empty.append(clearBtn);
+          if (qEl && qEl.value.trim()) empty.append(document.createTextNode(" Edit the search or try a product name."));
+        }
+      }
       if (skipHash) skipHash = false;
       else { openGroupHash(!hashScrolled); hashScrolled = true; }
       const toggleBtn = form.parentElement && form.parentElement.querySelector("[data-group-toggle]");
@@ -527,27 +665,42 @@
   }
   window.addEventListener("hashchange", () => openLinkedDetails(true));
   openLinkedDetails(true);
-  // Stock tables sit in a horizontal scroller, so a CSS sticky header sticks to that
-  // box and slides under the site header. Keep the header row just below the site header.
+  // Horizontal scrollers cannot use viewport sticky, so pin only tables near the viewport.
+  // All layout reads happen first; writes follow in the same animation frame.
+  let pinQueued = 0;
   const pinTableHeads = () => {
+    pinQueued = 0;
     const mastEl = document.querySelector(".masthead");
     if (!mastEl) return;
     const mast = mastEl.getBoundingClientRect().bottom;
-    document.querySelectorAll("table.stock thead").forEach(thead => {
-      const cells = [...thead.querySelectorAll("th")];
-      cells.forEach(th => { th.style.transform = ""; });
+    const viewH = window.innerHeight || 0;
+    const heads = [...document.querySelectorAll("table.stock thead")];
+    const reads = [];
+    for (const thead of heads) {
       const wrap = thead.closest(".table-wrap") || thead.parentElement;
       const wr = wrap.getBoundingClientRect();
+      if (wr.bottom < -80 || wr.top > viewH + 80) {
+        reads.push({ thead, shift: 0, skip: thead.dataset.pinSkip === "1" });
+        continue;
+      }
       const hr = thead.getBoundingClientRect();
       const room = wr.bottom - hr.height;
       let shift = 0;
       if (hr.top < mast && room > mast) shift = Math.min(mast - hr.top, Math.max(0, room - hr.top));
-      if (shift) cells.forEach(th => { th.style.transform = "translateY(" + shift + "px)"; });
-    });
+      reads.push({ thead, shift, skip: false });
+    }
+    for (const item of reads) {
+      const cells = item.thead.querySelectorAll("th");
+      const next = item.shift ? "translateY(" + item.shift + "px)" : "";
+      cells.forEach(th => { if (th.style.transform !== next) th.style.transform = next; });
+      item.thead.dataset.pinSkip = item.shift ? "0" : "1";
+    }
   };
-  window.addEventListener("scroll", pinTableHeads, { passive: true });
-  window.addEventListener("resize", pinTableHeads);
-  pinTableHeads();
+  const raf = window.requestAnimationFrame ? window.requestAnimationFrame.bind(window) : (fn => setTimeout(fn, 16));
+  const queuePin = () => { if (!pinQueued) pinQueued = raf(pinTableHeads); };
+  window.addEventListener("scroll", queuePin, { passive: true });
+  window.addEventListener("resize", queuePin);
+  queuePin();
   // Restock-alert signup: Cloudflare Turnstile (anti-spam) + our own /api/subscribe. Without JavaScript the form still
   // posts to /api/subscribe and gets a plain result page (which says the anti-spam check needs JavaScript).
   const signupForms = document.querySelectorAll("form[data-turnstile]");
@@ -617,7 +770,8 @@
       const watching = n > 0;
       watch.hidden = !watching;
       signupForm.classList.toggle("item-mode", watching);
-      count.textContent = `Watching ${n} of ${ITEM_WATCH_LIMIT} items`;
+      count.textContent = `${n} of ${ITEM_WATCH_LIMIT} selected \u00b7 Alerts still need setup`;
+      count.setAttribute("aria-live", "polite");
       chips.replaceChildren();
       watchedItems.forEach(it => {
         const li = document.createElement("li");
@@ -639,69 +793,125 @@
       const daily = signupForm.querySelector('input[name=cadence][value=daily]');
       const cadenceNote = signupForm.querySelector(".item-cadence-note");
       if (watching) {
+        try {
+          if (!localStorage.getItem(CADENCE_KEY)) {
+            localStorage.setItem(CADENCE_KEY, daily && daily.checked ? "daily" : "instant");
+          }
+        } catch (e) {}
         if (instant) instant.checked = true;
         if (daily) { daily.checked = false; daily.disabled = true; }
         if (cadenceNote) cadenceNote.hidden = false;
       } else {
         if (daily) daily.disabled = false;
         if (cadenceNote) cadenceNote.hidden = true;
+        try {
+          const prev = localStorage.getItem(CADENCE_KEY);
+          if (prev === "daily" && daily) { daily.checked = true; if (instant) instant.checked = false; }
+          if (prev === "instant" && instant) { instant.checked = true; if (daily) daily.checked = false; }
+          localStorage.removeItem(CADENCE_KEY);
+        } catch (e) {}
       }
       writeItemFields();
+      saveDraftWatch();
       syncAlertButtons();
-      if (opts && opts.scroll) {
-        const box = document.getElementById("alerts") || signupForm;
-        const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        box.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
-        const email = signupForm.querySelector("input[type=email]");
-        if (email) email.focus({ preventScroll: true });
-      }
+      syncDraftBar();
     };
-    const addWatchedItem = (item, label) => {
+    const confirmNear = (btn, msg) => {
+      if (!btn) return;
+      let note = btn.parentElement && btn.parentElement.querySelector(".watch-confirm");
+      if (!note) {
+        note = document.createElement("span");
+        note.className = "watch-confirm";
+        note.setAttribute("role", "status");
+        btn.after(note);
+      }
+      note.textContent = msg;
+    };
+    const addWatchedItem = (item, label, btn) => {
       if (!signupForm || !item) return;
       const limitNote = signupForm.querySelector(".item-watch-limit");
       if (watchedItems.some(it => it.id === item)) {
-        renderWatch({ scroll: true });
+        renderWatch();
+        confirmNear(btn, "Already on your draft watchlist.");
         return;
       }
       if (watchedItems.length >= ITEM_WATCH_LIMIT) {
         if (limitNote) limitNote.hidden = false;
-        renderWatch({ scroll: true, keepLimit: true });
+        renderWatch({ keepLimit: true });
         if (limitNote) limitNote.hidden = false;
+        confirmNear(btn, "Draft list is full (10).");
         return;
       }
       watchedItems.push({ id: item, label: label || item });
-      renderWatch({ scroll: true });
+      renderWatch();
+      confirmNear(btn, "Added to draft watchlist.");
     };
-    const removeWatchedItem = (item) => {
+    const removeWatchedItem = (item, fromEl) => {
       const idx = watchedItems.findIndex(it => it.id === item);
       if (idx < 0) return;
       watchedItems.splice(idx, 1);
-      renderWatch({ scroll: false });
+      renderWatch();
+      const next = document.querySelector("[data-alert-item='" + item + "']")
+        || (fromEl && fromEl.parentElement && fromEl.parentElement.querySelector("button"))
+        || document.querySelector(".item-watch-chip button, [data-alert-item]");
+      if (next) next.focus({ preventScroll: true });
     };
     const clearWatchedItems = () => {
       watchedItems.splice(0, watchedItems.length);
-      renderWatch({ scroll: false });
+      renderWatch();
     };
     document.addEventListener("click", ev => {
       const trigger = ev.target.closest && ev.target.closest("[data-alert-item]");
       if (trigger) {
         ev.preventDefault();
-        addWatchedItem(trigger.getAttribute("data-alert-item") || "", trigger.getAttribute("data-alert-label") || "");
+        addWatchedItem(trigger.getAttribute("data-alert-item") || "", trigger.getAttribute("data-alert-label") || "", trigger);
         return;
       }
       const remove = ev.target.closest && ev.target.closest("[data-remove-item]");
-      if (remove && signupForm && signupForm.contains(remove)) {
+      if (remove) {
         ev.preventDefault();
-        removeWatchedItem(remove.getAttribute("data-remove-item") || "");
+        removeWatchedItem(remove.getAttribute("data-remove-item") || "", remove);
+        return;
+      }
+      const review = ev.target.closest && ev.target.closest(".item-watch-review");
+      if (review) {
+        ev.preventDefault();
+        const box = document.getElementById("alerts") || signupForm;
+        if (box) box.scrollIntoView({ block: "start" });
         return;
       }
       const clear = ev.target.closest && ev.target.closest(".item-watch-clear");
-      if (clear && signupForm && signupForm.contains(clear)) {
+      if (clear) {
         ev.preventDefault();
         clearWatchedItems();
       }
     });
-    syncAlertButtons();
+    renderWatch();
+  }
+  // Homepage Just restocked: All shows the first 3 rows; In stock now shows up to 3 matching
+  // in-stock rows even when they sit below sold-out rows; See all reveals every matching row.
+  const justFeed = document.querySelector(".just-restocks");
+  if (justFeed) {
+    const applyJustPreview = () => {
+      const inOnly = !!(justFeed.querySelector(".restock-in") && justFeed.querySelector(".restock-in").checked);
+      const expanded = justFeed.classList.contains("just-expanded") || location.hash === "#restocked-all" || location.hash === "#restocked";
+      justFeed.classList.add("just-ready");
+      justFeed.classList.toggle("just-expanded", expanded);
+      let shown = 0;
+      [...justFeed.querySelectorAll(".feed-item")].forEach(item => {
+        const match = !inOnly || item.getAttribute("data-now") === "in_stock";
+        const preview = match && (expanded || shown < 3);
+        item.classList.toggle("just-over", !preview);
+        if (match && preview) shown += 1;
+      });
+    };
+    justFeed.querySelectorAll("input[name='hub-restocks-view']").forEach(el => el.addEventListener("change", () => {
+      justFeed.classList.remove("just-expanded");
+      if (location.hash === "#restocked-all" || location.hash === "#restocked") history.replaceState(null, "", location.pathname + location.search);
+      applyJustPreview();
+    }));
+    window.addEventListener("hashchange", applyJustPreview);
+    applyJustPreview();
   }
   // Brand jump links (dot grid, everyday notebooks, Field Notes, limited inks): open that block and scroll to it.
   // Instantly when the reader prefers reduced motion. A block hidden by a filter does not move.
@@ -733,7 +943,8 @@
       let shown = 0;
       tracker.querySelectorAll(".ink-card").forEach(card => {
         const hay = searchHay(card.getAttribute("data-q") || card.textContent);
-        const hit = (!sid || (card.getAttribute("data-stores") || "").split(/\s+/).includes(sid))
+        const facets = parseFacets(card.getAttribute("data-listing-facets"));
+        const hit = (!sid || (facets.length ? facets.some(l => l.s === sid) : (card.getAttribute("data-stores") || "").split(/\s+/).includes(sid)))
           && inkWords.every(w => hay.includes(w));
         card.hidden = !hit;
         if (hit) shown += 1;

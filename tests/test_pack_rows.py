@@ -43,7 +43,7 @@ class PackRowsTests(unittest.TestCase):
         data = json.loads((ROOT / "site" / src).read_text())
         self.assertIsInstance(data, dict)
         self.assertGreater(len(unpack(data)), 400)
-        self.assertLess(len(html), 780_000)  # Dec 26, 2026: 780_000 after single-item Alert me buttons on tracker cards; Nov 23, 2026: 750_000 after Minimaru and Take Note (98 rows); 700_000 after 95 rows from four new Hobonichi shops; raised from 420_000 when Avec and 20+ popular covers were added (gzip ~47 KB)
+        self.assertLess(len(html), 1_400_000)  # Dec 26, 2026 PR 3: observation times on noscript rows; 780_000 after single-item Alert me buttons
 
     def test_app_js_decodes_both_formats(self):
         js = (ROOT / "site/assets/app.js").read_text()

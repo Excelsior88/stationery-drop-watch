@@ -110,7 +110,7 @@ class EverydayIndieTomoeNotebookTests(unittest.TestCase):
         self.assertIn('id="brand-sterling-ink"', everyday)
         self.assertIn('id="brand-aura-estelle"', everyday)
         self.assertIn('id="brand-wonderland-222"', everyday)
-        self.assertIn("Alert me", everyday)
+        self.assertIn("Add to watchlist", everyday)
         for cid in ("si-nb-a6-260-grid", "ae-nb-simple-grid-pocket", "w222-nb-2027-a5-grid-368"):
             self.assertIn(f'data-alert-item="{cid}"', everyday)
         home = (SITE / "index.html").read_text()

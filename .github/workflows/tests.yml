@@ -48,6 +48,7 @@ jobs:
         run: |
           node tests/local-time.test.js
           node tests/search_parity.test.js
+          node tests/tracker_accuracy.test.js
           node tests/subscribe_function_test.mjs
           node tests/rate_limit_function_test.mjs
           node tests/email_prefs_function_test.mjs

@@ -151,7 +151,7 @@ class BrandSeoSubpageTests(unittest.TestCase):
         self.assertIn("<title>Hobonichi, dot grid and ink restock tracker · Drop Watch</title>", home)
 
     def test_hubs_are_smaller_than_the_old_full_table_pages(self):
-        self.assertLess((SITE / "everyday-notebooks" / "index.html").stat().st_size, 250_000)
+        self.assertLess((SITE / "everyday-notebooks" / "index.html").stat().st_size, 700_000)  # Dec 26, 2026 PR 3: per-listing facets on compact hub cards
         self.assertLess((SITE / "limited-edition-fountain-pen-ink" / "index.html").stat().st_size, 300_000)
         self.assertGreater((SITE / "everyday-notebooks" / "leuchtturm1917" / "index.html").stat().st_size, 100_000)
 

@@ -202,6 +202,8 @@ OTHER_BRAND = {c["id"] for c in stores["canonical"] if c.get("brand")}
 CANON_SECTION = {c["id"]: c["section"] for c in stores["canonical"] if c.get("section")}
 CANON_IDS = {c["id"] for c in stores["canonical"]}
 CANON_LABEL = {c["id"]: c["label"] for c in stores["canonical"]}
+# Item alerts need at least one listing we actually check. Link-only shops never make an item watchable.
+MONITORED_CANON_IDS = {p.get("canonical") for p in stock["products"] if p.get("canonical")}
 # Kit item:<id> tags are created only from this closed set. Keep in sync with site/functions/api/_canonical-items.js.
 CANONICAL_ITEM_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_-]{0,63}$")
 HOBO_SHOPS = {s["id"] for s in stores["stores"] if not s.get("brand") and not s.get("section")}
@@ -556,12 +558,69 @@ def fmt_et(iso):
     return t.strftime("%b %-d") + yr + t.strftime(", %-I:%M %p ET")
 
 def time_tag(iso):
-    """An instant. datetime stays the stored ISO timestamp. The text is Eastern Time until local-time.js runs."""
-    return f'<time class="time-instant" datetime="{E(iso)}">{E(fmt_et(iso))}</time>'
+    """An instant. datetime stays the stored ISO timestamp. The text is Eastern Time until local-time.js runs.
+    title keeps the exact zoned stamp available on hover and as an accessible name."""
+    exact = fmt_et(iso)
+    return f'<time class="time-instant" datetime="{E(iso)}" title="{E(exact)}">{E(exact)}</time>'
+
+def observation_times(ls):
+    """Distinct checked_at values for a product group, oldest first."""
+    return sorted({l.get("checked_at") for l in ls if l.get("checked_at")})
+
+def scan_completed_html(run=None):
+    """Whole-site scan completion. Per-shop rows use checked_at instead of this stamp."""
+    iso = run or stock.get("run_finished")
+    return f'Latest scan completed {time_tag(iso)}' if iso else ""
 
 def checked_line(ls):
-    """Every "checked" stamp on the site is the run's one check time (stock["run_finished"])."""
-    return f'checked {time_tag(stock["run_finished"])}' if ls else ""
+    """Product-group observation time: one stamp, or a range when shops were checked at different times."""
+    if not ls:
+        return ""
+    times = observation_times(ls)
+    if not times:
+        return scan_completed_html()
+    if len(times) == 1:
+        return f'checked {time_tag(times[0])}'
+    return f'checked {time_tag(times[0])}–{time_tag(times[-1])}'
+
+def observation_flag(listing, run_started=None):
+    """Failed and stale observations stay distinct from a successful sold-out check."""
+    if listing.get("status") == "unknown":
+        return '<span class="obs-flag obs-failed">Check failed</span>'
+    checked = listing.get("checked_at")
+    started = run_started or stock.get("run_started")
+    if checked and started and checked < started:
+        return '<span class="obs-flag obs-stale">Stale observation</span>'
+    return ""
+
+def item_is_watchable(cid):
+    """True only when the canonical id is on the allowlist and at least one monitored listing exists."""
+    return bool(cid) and cid in CANON_IDS and cid in MONITORED_CANON_IDS
+
+def listing_facet(l):
+    """One listing's filter fields, kept together so store and status cannot cross-match."""
+    sid = l.get("store_id") or l.get("sid") or ""
+    status = l.get("status") or l.get("st") or ""
+    hay = " ".join(x for x in (
+        l.get("store") or l.get("s"), l.get("title"), l.get("label") or l.get("p"), l.get("canonical")
+    ) if x)
+    return {
+        "s": sid,
+        "st": status,
+        "c": REGION.get(sid, "") or l.get("rg") or "",
+        "z": listing_size(l) if (l.get("label") or l.get("title") or l.get("type")) else (l.get("sz") or ""),
+        "l": listing_language(l) if (l.get("label") or l.get("title")) else (l.get("lg") or ""),
+        "n": l.get("store") or l.get("s") or "",
+        "q": hay,
+    }
+
+def listings_attr(ls):
+    """Compact per-listing payload: store|status|country|size|lang|shop|search, rows joined by ;;."""
+    rows = []
+    for l in ls:
+        f = listing_facet(l)
+        rows.append("|".join((f[k] or "").replace("|", " ").replace(";", " ") for k in ("s", "st", "c", "z", "l", "n", "q")))
+    return f' data-listing-facets="{E(";;".join(rows))}"'
 
 GUIDE_DATES = ROOT / "data/guide_dates.json"
 
@@ -1143,15 +1202,18 @@ SIGNUP_LABELS = {
     "tomoe": "Get an email when Tomoe River planners restock",
 }
 
-def signup_for(subject=None, back=None, section=None, compact=False):
+def signup_for(subject=None, back=None, section=None, compact=False, item_watch=None):
     """Signup box for a product, design, or tracker page. Label is brand-level, never a single item.
     subject and back stay on the signature so older callers still work; section picks the label.
-    compact is the short bar under a tracker intro."""
+    compact is the short bar under a tracker intro.
+    item_watch is False on hubs whose cards have no per-item watch control."""
     label = SIGNUP_LABELS.get(section, ONE_LIST_LABEL)
     pre = SECTION_KIT_TAG.get(section)
-    return signup(label=label, note=LIST_LINE, kicker=TAGLINE, preselect=pre, compact=compact)
+    if item_watch is None:
+        item_watch = section not in ("inks", "fieldnotes")
+    return signup(label=label, note=LIST_LINE, kicker=TAGLINE, preselect=pre, compact=compact, item_watch=item_watch)
 
-def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None, compact=False):
+def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None, compact=False, item_watch=True):
     """Kit's HTML form (form 10225471): a plain POST to /api/subscribe with email_address, one
     tags[] checkbox per tracker, and cadence (instant or daily), so it works without JavaScript. Kit's form is double opt-in. The box is always
     id="alerts", so "#alerts" links work on every page. Every page has at most one signup form.
@@ -1181,21 +1243,23 @@ def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None,
         f'<span class="strip-radio-copy"><span class="strip-radio-label">Daily roundup</span>'
         f'<span class="strip-radio-desc">Once-a-day evening roundup (8:30 PM ET) — a single email covering only the trackers you picked, with what\'s still in stock and what\'s already sold out.</span></span></label>'
         f'</div>'
-        f'<p class="item-cadence-note" hidden>Item alerts go out right away when those items restock.</p>'
+        f'<p class="item-cadence-note" hidden>Item alerts need Instant delivery, so they go out right away when those items restock. Your previous Daily or Instant choice returns when the draft list is empty.</p>'
         f'</fieldset>')
     return f"""<section class="signup-strip{extra}" id="{sid}" aria-label="{E(label)}">
   {kicker_html}<form class="signup-form kit-signup-form" action="{SIGNUP_ACTION}" method="post" data-turnstile="1">
     <label class="strip-label" for="{eid}">{E(label)}</label>
     <div class="item-watch" hidden>
-      <p class="item-watch-count">Watching 0 of 10 items</p>
-      <ul class="item-watch-chips" aria-label="Watched items"></ul>
+      <p class="item-watch-count" aria-live="polite">0 of 10 selected · Alerts still need setup</p>
+      <ul class="item-watch-chips" aria-label="Draft watchlist"></ul>
       <p class="item-watch-limit" hidden>You can watch up to 10 items at once. Remove one to add another.</p>
-      <button type="button" class="item-watch-clear">Watch full tracker instead</button>
+      <p class="item-watch-draft-note">This is a draft on this device. Alerts start only after you enter your email and confirm.</p>
+      <button type="button" class="item-watch-review">Review list</button>
+      <button type="button" class="item-watch-clear">Clear list</button>
     </div>
     <input type="hidden" name="item" value="">
     <div class="item-watch-fields" hidden></div>
     <input id="{eid}" type="email" name="email_address" aria-label="{E(label)}" placeholder="you@example.com" required autocomplete="email">
-    <fieldset class="strip-trackers"><legend>Email me about</legend>{boxes}<p class="strip-item-hint">Pick whole trackers, or click Alert me on up to 10 products to get instant alerts for just those items.</p></fieldset>
+    <fieldset class="strip-trackers"><legend>Email me about</legend>{boxes}<p class="strip-item-hint">{E("Pick whole trackers, or click Add to watchlist on up to 10 products to get instant alerts for just those items." if item_watch else "Pick whole trackers for restock emails. This page uses whole-tracker alerts.")}</p></fieldset>
     {cadence}
     <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="compact"></div>
@@ -1208,28 +1272,32 @@ def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None,
   </div>
 </section>{tip}"""
 
-def item_alert_button(cid, label=None, text="Alert me"):
+def item_alert_button(cid, label=None, text="Add to watchlist"):
     """Subtle control that adds a product to the page's single signup form watch list. Not a form."""
-    if not cid or cid not in CANON_IDS:
+    if not item_is_watchable(cid):
         return ""
     label = label or CANON_LABEL[cid]
     return (f'<button type="button" class="alert-item-btn" data-alert-item="{E(cid)}" '
             f'data-alert-label="{E(label)}" data-alert-text="{E(text)}" aria-pressed="false" '
-            f'aria-label="{E("Alert me about " + label)}">{E(text)}</button>')
+            f'aria-label="{E("Add " + label + " to watchlist")}">{E(text)}</button>')
 
 def design_canonical_ids(d):
-    """Canonical ids covered by a design page, in stores.json order."""
-    found = {l.get("canonical") for l in design_listings(d) + link_listings(d["match"]) if l.get("canonical") in CANON_IDS}
-    return [c["id"] for c in stores["canonical"] if c["id"] in found]
+    """Canonical ids covered by a design page's monitored listings, in stores.json order.
+    Link-only shops do not make an item watchable."""
+    found = {l.get("canonical") for l in design_listings(d) if l.get("canonical") in CANON_IDS}
+    return [c["id"] for c in stores["canonical"] if c["id"] in found and item_is_watchable(c["id"])]
 
 def design_item_alert_html(d):
     ids = design_canonical_ids(d)
     if not ids:
+        if link_listings(d["match"]) and not design_listings(d):
+            return ('<p class="item-alert-cta muted">Automatic stock alerts aren\'t available for link-only shops. '
+                    'Open the shop\'s page to check stock yourself.</p>')
         return ""
     if len(ids) == 1:
-        btn = item_alert_button(ids[0], d["full"], "Watch this item")
+        btn = item_alert_button(ids[0], d["full"], "Add to watchlist")
     else:
-        btn = "".join(item_alert_button(cid, CANON_LABEL[cid], f"Watch {CANON_LABEL[cid]}") for cid in ids)
+        btn = "".join(item_alert_button(cid, CANON_LABEL[cid], f"Add {CANON_LABEL[cid]} to watchlist") for cid in ids)
     return f'<p class="item-alert-cta">{btn}</p>'
 
 def write_canonical_allowlist():
@@ -1485,8 +1553,9 @@ def link_status_rows(ls, compact=False):
             attrs.append(f'data-lang="{E(lang)}"')
         if country or not compact:
             attrs.append(f'data-country="{E(country)}"')
-        rows.append(f'<tr class="link-only-row" {" ".join(attrs)}><td><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(l["store"])}</a>{region_tag(l["store_id"], compact=compact)} <span class="sub">{E(l.get("title") or l["label"])}</span></td>'
-                    f'<td>{status_badge("link_only")} <span class="sub">{LINK_HINT}</span></td></tr>')
+        rows.append(f'<tr class="link-only-row" {" ".join(attrs)}><td><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(l["store"])}</a>{region_tag(l["store_id"], compact=compact)} <span class="sub variant">{E(l.get("title") or l["label"])}</span></td>'
+                    f'<td>{status_badge("link_only")} <span class="sub">{LINK_HINT}</span></td>'
+                    f'<td class="shop-action"><a href="{E(l["url"])}" rel="noopener" target="_blank">Check shop</a></td></tr>')
     return "".join(rows)
 
 def link_note(ls):
@@ -1688,10 +1757,13 @@ def compare_product(ls):
         region = f' <span class="region" title="Shop\'s home country">{E(r["rg"])}</span> ' if r.get("rg") else ""
         variant = f'<span class="sub variant">{E(r["p"])}</span>' if r.get("p") and r["p"] != r.get("gn") else ""
         title = f'<span class="sub">{E(r["title"])}</span>' if r.get("title") and r["title"] not in (r.get("gn"), r.get("p")) else ""
+        observed = f'<span class="sub obs-when">Observed {time_tag(r["ck"])}</span>' if r.get("ck") else ""
+        flag = observation_flag({"status": r["st"], "checked_at": r.get("ck")})
         items.append(
             f'<li><span class="compare-shop"><a href="{E(r["u"])}" target="_blank" rel="noopener">{E(r["s"])}</a>{region}{variant}{title}</span>'
-            f'{status_badge(r["st"])}'
-            + (f'<span class="official-note">{E(r["on"])}</span>' if r.get("on") and r.get("st") == "sold_out" else "") + '</li>')
+            f'{status_badge(r["st"])}{observed}{flag}'
+            + (f'<span class="official-note">{E(r["on"])}</span>' if r.get("on") and r.get("st") == "sold_out" else "")
+            + f'<a class="shop-action" href="{E(r["u"])}" target="_blank" rel="noopener">{"Shop" if r["st"] in ("in_stock", "preorder") else "Check shop"}</a></li>')
     anchor = f' id="{E(h["g"])}"' if re.fullmatch(r"[A-Za-z][\w-]*", h.get("g") or "") else ""
     return f'''<article class="compare"{anchor}>
   <header class="compare-head"><h3>{name}</h3>{badge}{alert}<p class="compare-tally">{E(shop_tally(ls))}</p><p class="sub">{" · ".join(b for b in bits if b)}</p>{note}</header>
@@ -1787,7 +1859,8 @@ def tracker_rows(prods, out_everywhere=None, links=()):
         # out keeps the tracker JSON from repeating timestamps the table does not show.
         rows.append(dict(g=product_key(p), p=p["label"], gn=canon.get(p.get("canonical") or "", p["label"]), c=p.get("canonical") or "", t=p["type"], s=p["store"], sid=p["store_id"], rg=REGION.get(p["store_id"], ""), st=p["status"],
                  u=safe_href(p["url"], p.get("store_id", "")), title=p.get("title") or "",
-                 sz=listing_size(p), lg=listing_language(p), famn=famn, fam=fam, fo=fam_index.get(fam, 99)))
+                 sz=listing_size(p), lg=listing_language(p), famn=famn, fam=fam, fo=fam_index.get(fam, 99),
+                 ck=p.get("checked_at") or ""))
         rank = partner_row_rank(p["store_id"])
         if rank:
             rows[-1]["pr"] = rank  # app.js lists a higher pr first within the same status (Bosc, then Laywine's)
@@ -1850,7 +1923,7 @@ def hero_facts(ls):
     <div><b>{s["coming_soon"]}</b><span>not yet on sale</span></div>
     <div class="unk"><b>{s["unknown"]}</b><span>couldn't check this run</span></div>
   </div>
-  <p class="muted small hero-check">Last check: {time_tag(stock["run_finished"])} · {len(ls) - s["unknown"]} of {len(ls)} listings checked successfully · {shops_checked_phrase(tracked, checked_shops)}.</p>'''
+  <p class="muted small hero-check">{scan_completed_html()} · {len(ls) - s["unknown"]} of {len(ls)} listings checked successfully · {shops_checked_phrase(tracked, checked_shops)}.</p>'''
 
 def also_tracked(here):
     """The other trackers, in the same place on every tracker hero."""
@@ -1985,10 +2058,10 @@ def listing_now(url):
     """Current listing row and the check time for that tracker run."""
     hits = [p for p in stock["products"] if p.get("url") == url]
     if len(hits) == 1:
-        return hits[0], stock.get("run_finished")
+        return hits[0], hits[0].get("checked_at") or stock.get("run_finished")
     ihits = [p for p in INK_ROWS if p.get("url") == url]
     if len(ihits) == 1:
-        return ihits[0], INK_STOCK.get("run_finished") or ihits[0].get("checked_at") or stock.get("run_finished")
+        return ihits[0], ihits[0].get("checked_at") or INK_STOCK.get("run_finished") or stock.get("run_finished")
     return None, stock.get("run_finished")
 
 
@@ -2145,8 +2218,8 @@ def just_restocked_item(events, category, href, now=None):
     watch = ""
     if st == "sold_out":
         cid = (row or {}).get("canonical") or ""
-        if cid in CANON_IDS:
-            watch = " " + item_alert_button(cid, feed_label, text="Watch")
+        if item_is_watchable(cid):
+            watch = " " + item_alert_button(cid, feed_label, text="Add to watchlist")
         else:
             watch = ' <a class="just-watch" href="#alerts">Watch</a>'
     restocked = ago_phrase(newest["at"], now)
@@ -2164,7 +2237,7 @@ def just_restocked_item(events, category, href, now=None):
   <span class="just-cat"><a class="hub-tag" href="{E(href)}">{E(category)}</a></span>
   <span class="feed-now"><span class="badge {E(st)}">{E(status_label)}</span></span>
   <span class="feed-body"><a href="{E(newest['url'])}" rel="noopener" target="_blank">{E(feed_label)}</a> <span class="muted">at {E(newest['store'])}</span>{watch}
-  <span class="feed-when">Restocked <time datetime="{E(newest['at'])}">{E(restocked)}</time> · Checked <time datetime="{E(checked_at or newest['at'])}">{E(checked)}</time></span></span>{history}</li>"""
+  <span class="feed-when">Restocked <time datetime="{E(newest['at'])}" title="{E(fmt_et(newest['at']))}">{E(restocked)}</time> <span class="exact-time">{time_tag(newest['at'])}</span> · Checked <time datetime="{E(checked_at or newest['at'])}" title="{E(fmt_et(checked_at or newest['at']))}">{E(checked)}</time> <span class="exact-time">{time_tag(checked_at or newest['at'])}</span></span></span>{history}</li>"""
 
 
 def just_restocked_feed(groups, limit=12, now=None):
@@ -4086,6 +4159,12 @@ def status_rows(ls, oe=None, compact=False):
         note = official_note(l)
         if note:
             since_html += f' <span class="sub official-note">{E(note)}</span>'
+        checked = l.get("checked_at")
+        if checked:
+            since_html += f' <span class="sub obs-when">Observed {time_tag(checked)}</span>'
+        flag = observation_flag(l)
+        if flag:
+            since_html += " " + flag
         size, lang = listing_size(l), listing_language(l)
         country = REGION.get(l["store_id"], "")
         attrs = [f'data-store="{E(l["store_id"])}"', f'data-status="{E(l["status"])}"']
@@ -4096,9 +4175,39 @@ def status_rows(ls, oe=None, compact=False):
         if country or not compact:
             attrs.append(f'data-country="{E(country)}"')
         region = region_tag(l["store_id"], compact=compact)
-        rows.append(f'<tr {" ".join(attrs)}><td><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(l["store"])}</a>{region} <span class="sub">{E(l.get("title") or l["label"])}</span></td>'
-                    f'<td><span class="badge {E(l["status"])}">{E(STATUS[l["status"]])}</span>{since_html}</td></tr>')
+        action = "Check shop" if l["status"] in ("sold_out", "unknown", "coming_soon") else "Shop"
+        rows.append(f'<tr {" ".join(attrs)}><td><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(l["store"])}</a>{region} <span class="sub variant">{E(l.get("title") or l["label"])}</span></td>'
+                    f'<td><span class="badge {E(l["status"])}">{E(STATUS[l["status"]])}</span>{since_html}</td>'
+                    f'<td class="shop-action"><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(action)}</a></td></tr>')
     return "".join(rows)
+
+def collapsed_status_table(sl, lk=(), compact=False, hint=""):
+    """Buying decision first: available rows, then collapsed sold-out and link-only lists."""
+    buy = [l for l in sl if l["status"] in ("in_stock", "preorder")]
+    soon = [l for l in sl if l["status"] == "coming_soon"]
+    unk = [l for l in sl if l["status"] == "unknown"]
+    sold = [l for l in sl if l["status"] == "sold_out"]
+    visible = buy + soon + unk
+    extra_buy = []
+    if len(buy) > 6:
+        extra_buy = buy[6:]
+        visible = buy[:6] + soon + unk
+    parts = [f'''<div class="table-wrap"><table class="stock">
+    <thead><tr><th>Shop</th><th>Latest status</th><th>Action</th></tr></thead>
+    <tbody>{status_rows(visible, compact=compact)}</tbody>
+  </table></div>''']
+    if extra_buy:
+        parts.append(f'<details class="row-fold"><summary>Show {len({l["store_id"] for l in extra_buy})} more shops with stock</summary>'
+                     f'<div class="table-wrap"><table class="stock"><tbody>{status_rows(extra_buy, compact=compact)}</tbody></table></div></details>')
+    if sold:
+        parts.append(f'<details class="row-fold"><summary>Show {len(sold)} sold-out listings</summary>'
+                     f'<div class="table-wrap"><table class="stock"><tbody>{status_rows(sold, compact=compact)}</tbody></table></div></details>')
+    if lk:
+        parts.append(f'<details class="row-fold"><summary>Show {len({l["store_id"] for l in lk})} shops you can check directly</summary>'
+                     f'<div class="table-wrap"><table class="stock"><tbody>{link_status_rows(lk, compact=compact)}</tbody></table></div></details>')
+    if hint:
+        parts.append(f'<p class="muted small">{hint}</p>')
+    return "".join(parts)
 
 # Category accordions (Field Notes, owner t3041u: "similar to the Hobonichi tracker"): a group sets folds=((key, name), ...)
 # and each canonical in stores.json names its block with "fold". Every block is a Hobonichi-style family block
@@ -4134,15 +4243,11 @@ def fold_blocks_html(g, order, sections, link_sections, ls):
             meta = (f"{E(count_line(sl, g.get('unit', 'listings')).capitalize())} · {checked_line(sl)}"
                     if sl else "Link only, we don't check stock")
             badge = restock_badge_for_listings(sl)
-            secs.append(f"""<section class="compare group-sec" id="{E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')}">
+            secs.append(f"""<section class="compare group-sec" id="{E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')}"{listings_attr(sl + lk)}>
   <header class="compare-head"><h3>{E(head)}</h3>{badge}<p class="compare-tally">{meta}</p></header>
   {sold_everywhere_html(sl)}
-  <div class="table-wrap"><table class="stock">
-    <thead><tr><th>Shop</th><th>Status</th></tr></thead>
-    <tbody>{status_rows(sl)}{link_status_rows(lk)}</tbody>
-  </table></div>
+  {collapsed_status_table(sl, lk, hint=hint)}
   {link_note(lk)}
-  <p class="muted small">{hint}</p>
 </section>""")
         pills.append(f'<a class="brand-pill" href="#{fid}" data-brand-jump="{fid}"><span class="brand-pill-name">{E(name)}</span>'
                      f'<span class="brand-pill-count" data-brand-count>{E(tally)}</span></a>')
@@ -4153,7 +4258,7 @@ def fold_blocks_html(g, order, sections, link_sections, ls):
     nav = f'<nav class="brand-jump" aria-label="Browse by category"><span class="brand-jump-label">Categories</span>{"".join(pills)}</nav>'
     return nav + "".join(blocks) + region_legend(l["store_id"] for l in ls)
 
-def list_filter(ls, hint, require_two_languages=False):
+def list_filter(ls, hint, require_two_languages=False, language=True):
     """Search, store, and status for a shop list. The table stays in the HTML, so it works with no JavaScript."""
     if len(ls) < 2:
         return ""
@@ -4173,7 +4278,7 @@ def list_filter(ls, hint, require_two_languages=False):
     lang_note = ""
     # Everyday notebooks name "English" on some Leuchtturm planner titles and on no other language.
     # A filter whose only choice is English does not change what a visitor sees.
-    if show_language_filter(ls, listing_language) and not (require_two_languages and len(langs) < 2):
+    if language and show_language_filter(ls, listing_language) and not (require_two_languages and len(langs) < 2):
         lang_label = (f'<label>Language<select data-filter="lang"><option value="">All languages</option>'
                       + "".join(f'<option value="{E(v)}">{E(v)}</option>' for v in langs) + '</select></label>')
         if any(not listing_language(l) for l in ls):
@@ -4464,16 +4569,12 @@ def build_group(g, oe=None):
                 # Keep the product searchable on the hub; the full shop table lives on the brand page.
                 bs[1].append(everyday_hub_brand_card(sl, cid, name, meta, g, page_slug))
             else:
-                bs[1].append(f"""<section class="compare group-sec" id="{cid_id}">
+                bs[1].append(f"""<section class="compare group-sec" id="{cid_id}"{listings_attr(sl + link_sections.get(cid, []))}>
   <header class="compare-head"><h3>{E(name)}</h3>{badge}{alert}<p class="compare-tally">{meta}</p></header>
   {sold_html}
-  <div class="table-wrap"><table class="stock">
-    <thead><tr><th>Shop</th><th>Status</th></tr></thead>
-    <tbody>{status_rows(sl, compact=compact_rows)}{link_status_rows(link_sections.get(cid, []), compact=compact_rows)}</tbody>
-  </table></div>
+  {collapsed_status_table(sl, link_sections.get(cid, []), compact=compact_rows, hint=(g.get('open_hint', "Open a shop's name to go straight to its listing") + tracker + dp_link))}
   {link_note(link_sections.get(cid, []))}
   {merged_note}
-  <p class="muted small">{g.get('open_hint', "Open a shop's name to go straight to its listing")}{tracker}{dp_link}</p>
 </section>""")
             continue
         badge = restock_badge_for_listings(sl)
@@ -4481,16 +4582,12 @@ def build_group(g, oe=None):
         alert_html = f'<p class="item-alert-cta">{alert}</p>' if alert else ""
         parts.append(f"""<details class="card group-fold">
   <summary><{hx} class="fam-name">{E(name)}</{hx}>{badge}<span class="fam-meta">{meta}</span></summary>
-  <section class="group-sec" id="{E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')}">
+  <section class="group-sec" id="{E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')}"{listings_attr(sl + link_sections.get(cid, []))}>
   {alert_html}
   {sold_html}
-  <div class="table-wrap"><table class="stock">
-    <thead><tr><th>Shop</th><th>Status</th></tr></thead>
-    <tbody>{status_rows(sl)}{link_status_rows(link_sections.get(cid, []))}</tbody>
-  </table></div>
+  {collapsed_status_table(sl, link_sections.get(cid, []), hint=(g.get('open_hint', "Open a shop's name to go straight to its listing") + tracker + dp_link))}
   {link_note(link_sections.get(cid, []))}
   {merged_note}
-  <p class="muted small">{g.get('open_hint', "Open a shop's name to go straight to its listing")}{tracker}{dp_link}</p>
   {"" if any("region-legend" in x for x in parts) else region_legend(l["store_id"] for l in ls)}
 </section></details>""")
     if brand_mode:
@@ -4606,9 +4703,10 @@ def everyday_hub_brand_card(sl, cid, name, meta, g, page_slug):
     cid_id = E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')
     badge = restock_badge_for_listings(sl)
     alert = item_alert_button(cid if cid in CANON_IDS else "")
-    return f"""<section class="compare group-sec" id="{cid_id}" data-stores="{E(store_ids)}" data-status="{E(statuses)}" data-country="{E(countries)}" data-size="{E(sizes)}" data-lang="{E(langs)}" data-in-stock="{instock}" data-listings="{len(sl)}">
+    return f"""<section class="compare group-sec" id="{cid_id}" data-stores="{E(store_ids)}" data-status="{E(statuses)}" data-country="{E(countries)}" data-size="{E(sizes)}" data-lang="{E(langs)}" data-in-stock="{instock}" data-listings="{len(sl)}"{listings_attr(sl)}>
   <header class="compare-head"><h3>{E(name)}</h3>{badge}{alert}<p class="compare-tally">{meta}</p></header>
-  <p class="muted small">{E(count_line(sl, g.get('unit', 'listings')).capitalize())} at {shop_list}. <a href="/{EVERYDAY_SLUG}/{page_slug}/#{cid_id}">See every shop listing</a>.</p>
+  {sold_everywhere_html(sl)}
+  <p class="muted small shop-names">{E(count_line(sl, g.get('unit', 'listings')).capitalize())} at <span data-shop-names>{shop_list}</span>. <a href="/{EVERYDAY_SLUG}/{page_slug}/#{cid_id}">See every shop listing</a>.</p>
 </section>"""
 
 def everyday_hub_brand_links(buckets):
@@ -4689,13 +4787,10 @@ def build_everyday_brand(brand):
         meta = f"{E(count_line(sl, g.get('unit', 'listings')).capitalize())} · {checked_line(sl)}"
         cid_id = E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')
         badge = restock_badge_for_listings(sl)
-        blocks.append(f"""<section class="compare group-sec" id="{cid_id}">
+        blocks.append(f"""<section class="compare group-sec" id="{cid_id}"{listings_attr(sl + link_sections.get(cid, []))}>
   <header class="compare-head"><h2>{E(label)}</h2>{badge}<p class="compare-tally">{meta}</p></header>
   {sold_everywhere_html(sl)}
-  <div class="table-wrap"><table class="stock">
-    <thead><tr><th>Shop</th><th>Status</th></tr></thead>
-    <tbody>{status_rows(sl, compact=True)}{link_status_rows(link_sections.get(cid, []), compact=True)}</tbody>
-  </table></div>
+  {collapsed_status_table(sl, link_sections.get(cid, []), compact=True)}
   {link_note(link_sections.get(cid, []))}
 </section>""")
     lede = everyday_brand_lede(brand, ls)
@@ -5307,17 +5402,32 @@ def build_design(d, oe=None):
     h1 = f'{d["full"]} restock tracker'
     thanks = ('<p class="suggest">Thank you to our follower Angela for suggesting we track these restocks.</p>'
               if d["slug"] in {"nothing-to-hide-green", "nothing-to-hide-pink", "nothing-to-hide-yellow"} else "")
-    table = (f"""<section class="card group-sec" id="stock">
-  <div class="section-head"><h2>Stock by shop</h2><p class="muted small">{E(count_line(ls).capitalize())} · {checked_line(ls)}</p></div>
+    buy_first = ""
+    if ls:
+        buy_names = names_and(names_by_shop(buy)) if buy else ""
+        if buy:
+            buy_first = f'<p class="buy-decision"><strong>In stock or on preorder at {E(buy_names.rstrip("."))}.</strong> Confirm on the shop page before you buy.</p>'
+        elif unk and len(unk) == len(ls):
+            last_ok = max((l.get("checked_at") for l in ls if l.get("checked_at")), default=None)
+            shop_links = ", ".join(f'<a href="{E(l["url"])}" rel="noopener" target="_blank">{E(l["store"])}</a>' for l in ls)
+            buy_first = (f'<p class="buy-decision empty-unresolved"><strong>Stock data is unavailable.</strong> '
+                         f'We could not check this run. Last successful observation: {time_tag(last_ok) if last_ok else "none recorded"}. '
+                         f'Shop pages: {shop_links}.</p>')
+        elif not buy and not unk:
+            watch = item_alert_button((design_canonical_ids(d) or [""])[0], d["full"]) if design_canonical_ids(d) else ""
+            buy_first = (f'<div class="empty buy-decision"><p><strong>Sold out at every shop we could check.</strong> '
+                         f'Add it to your watchlist or view other editions.</p>{watch}</div>')
+        elif not buy:
+            buy_first = ('<p class="buy-decision empty-unresolved"><strong>No shop we could check has it in stock.</strong> '
+                         'Some shops could not be checked, so this is not a sold-out-everywhere claim.</p>')
+    table = (f"""<section class="card group-sec" id="stock"{listings_attr(ls + lsl)}>
+  <div class="section-head"><h2>Where to buy</h2><p class="muted small">{E(count_line(ls).capitalize())} · {checked_line(ls)}</p></div>
+  {buy_first}
   {list_filter(ls + lsl, "Shop name")}
   {sold_everywhere_html(ls)}
-  <div class="table-wrap"><table class="stock">
-    <thead><tr><th>Shop</th><th>Status</th></tr></thead>
-    <tbody>{status_rows(ls)}{link_status_rows(lsl)}</tbody>
-  </table></div>
+  {collapsed_status_table(ls, lsl, hint="Open a shop's name to go straight to its listing.")}
   {link_note(lsl)}
   <p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p>
-  <p class="muted small">Open a shop's name to go straight to its listing.</p>
   {region_legend(l["store_id"] for l in ls)}
 </section>""" if ls else f'<section class="card group-sec" id="stock"><h2>Stock by shop</h2><div class="empty"><p>No shop we check lists this design right now. See the <a href="{parent["slug"]}/">{E(parent["short"])} restock page</a> for everything we track.</p></div></section>')
     urls = {l["url"] for l in ls}
@@ -5412,8 +5522,10 @@ def build_design(d, oe=None):
         facts_html = ""
         restock_card = ""
         enrich_html = ""
-        table = (f'<section class="card group-sec" id="stock"><h2>Where to find it</h2>{list_filter(lsl, "Shop name")}<div class="table-wrap"><table class="stock">'
-                 f'<thead><tr><th>Shop</th><th>Status</th></tr></thead><tbody>{link_status_rows(lsl)}</tbody></table></div>{link_note(lsl)}'
+        table = (f'<section class="card group-sec" id="stock"{listings_attr(lsl)}><h2>Where to find it</h2>'
+                 f'<p class="muted">Automatic stock alerts aren\'t available for link-only shops. Open the shop\'s page to check stock yourself.</p>'
+                 f'{list_filter(lsl, "Shop name")}<div class="table-wrap"><table class="stock">'
+                 f'<thead><tr><th>Shop</th><th>Latest status</th><th>Action</th></tr></thead><tbody>{link_status_rows(lsl)}</tbody></table></div>{link_note(lsl)}'
                  f'<p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p></section>')
         lo_answer = (f"We don't check. {lo_shops} {'is' if one else 'are'} listed as {'a link only' if one else 'links only'}, so no status is shown. "
                      "Open the shop's page to see what it has.")
@@ -9553,7 +9665,7 @@ def ink_hero_facts(ls):
     s = {k: sum(p["status"] == k for p in ls) for k in ("in_stock", "preorder", "sold_out", "coming_soon", "unknown")}
     tracked, checked_shops, _ = shop_sets(ls)
     when = INK_STOCK.get("run_finished")
-    last = f'Last check: {time_tag(when)} · ' if when else ""
+    last = f'{scan_completed_html(when)} · ' if when else ""
     return f'''<div class="stats five">
     <div><b>{s["in_stock"]}</b><span>in stock</span></div>
     <div><b>{s["preorder"]}</b><span>preorder</span></div>
@@ -9563,7 +9675,9 @@ def ink_hero_facts(ls):
   </div>
   <p class="muted small hero-check">{last}{len(ls) - s["unknown"]} of {len(ls)} listings checked successfully · {shops_checked_phrase(tracked, checked_shops)}.</p>'''
 
-def ink_checked_line():
+def ink_checked_line(rows=None):
+    if rows:
+        return checked_line(rows)
     return f'checked {time_tag(INK_STOCK["run_finished"])}' if INK_STOCK.get("run_finished") else ""
 
 def ink_color_link_name(status, item, store):
@@ -9598,7 +9712,8 @@ def ink_color_table(ink, rows):
         row_shops = [s for s in shop_ids if (c, s) in by]
         row_status = " ".join(sorted({by[(c, s)]["status"] for s in row_shops}))
         row_countries = " ".join(sorted({REGION.get(s, "") for s in row_shops if REGION.get(s)}))
-        body.append(f'<tr data-status="{E(row_status)}" data-stores="{E(" ".join(row_shops))}" data-country="{E(row_countries)}"><td>{E(c)}</td>{"".join(cells)}</tr>')
+        facet_rows = [by[(c, s)] for s in row_shops]
+        body.append(f'<tr data-status="{E(row_status)}" data-stores="{E(" ".join(row_shops))}" data-country="{E(row_countries)}"{listings_attr(facet_rows)}><td>{E(c)}</td>{"".join(cells)}</tr>')
     return (f'<div class="table-wrap"><table class="stock ink-colors"><thead><tr><th>Color</th>{head}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table></div>'
             '<p class="muted small">Open a status to go straight to that shop\'s listing.</p>')
@@ -9620,7 +9735,7 @@ def ink_card(ink, hub_brand_slug=None, heading="h3"):
     rows = [r for r in INK_ROWS if r["ink_id"] == ink["id"]]
     if not rows:
         return ""
-    meta = f"{E(count_line(rows).capitalize())} · {ink_checked_line()}"
+    meta = f"{E(count_line(rows).capitalize())} · {ink_checked_line(rows)}"
     about = " · ".join(E(x) for x in (ink.get("kind"), ink.get("note")) if x)
     kind = f'<p class="muted small">{about}</p>' if about else ""
     sids = " ".join(dict.fromkeys(r["store_id"] for r in rows))
@@ -9638,13 +9753,9 @@ def ink_card(ink, hub_brand_slug=None, heading="h3"):
         table = ink_color_table(ink, rows)
         sold = sold_everywhere_html(rows)
     else:
-        table = f'''<div class="table-wrap"><table class="stock">
-    <thead><tr><th>Shop</th><th>Status</th></tr></thead>
-    <tbody>{status_rows(rows)}</tbody>
-  </table></div>
-  <p class="muted small">Open a shop's name to go straight to its listing.</p>'''
+        table = collapsed_status_table(rows, hint="Open a shop's name to go straight to its listing.")
         sold = sold_everywhere_html(rows)
-    return f"""<section class="compare group-sec ink-card" id="ink-{E(ink['id'])}" data-stores="{E(sids)}" data-q="{E(ink_search_words(ink, rows))}"{extra}>
+    return f"""<section class="compare group-sec ink-card" id="ink-{E(ink['id'])}" data-stores="{E(sids)}" data-q="{E(ink_search_words(ink, rows))}"{listings_attr(rows)}{extra}>
   <header class="compare-head"><{heading}>{E(ink['name'])}</{heading}><p class="compare-tally">{meta}</p></header>
   {kind}
   {sold}
@@ -9737,7 +9848,7 @@ def build_inks():
     {soon_html}
     <div id="tracker" class="card-filtered">
     <p id="ink-store-note" class="muted small" hidden></p>
-    {list_filter(ls, "Ink or shop") or group_toggle_html()}{''.join(parts)}
+    {list_filter(ls, "Ink or shop", language=False) or group_toggle_html()}{''.join(parts)}
     <p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p>
     </div>
     {retired_html}
@@ -9804,7 +9915,7 @@ def build_ink_brand(brand):
 <div class="layout solo"><div class="main-col">
   <div id="tracker" class="card-filtered">
   <p id="ink-store-note" class="muted small" hidden></p>
-  {list_filter(rows, "Ink or shop") or group_toggle_html()}
+  {list_filter(rows, "Ink or shop", language=False) or group_toggle_html()}
   {note}
   {''.join(cards)}
   <p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p>

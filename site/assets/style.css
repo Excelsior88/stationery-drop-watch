@@ -506,8 +506,25 @@ nav a:focus-visible,button:focus-visible,.btn:focus-visible,.btn-ghost:focus-vis
 }
 .alerts-cta{margin:8px 0 14px;font:650 1.05rem/1.35 var(--serif)}
 .hero h1{overflow-wrap:anywhere}
-.just-restocks .feed-item:nth-child(n+4){display:none}
-.just-restocks:target .feed-item:nth-child(n+4),.just-restocked:target .feed-item:nth-child(n+4),#restocked-all:target .feed-item{display:grid}
+.just-restocks:not(.just-ready) .feed-item:nth-child(n+4){display:none}
+.just-restocks.just-ready .feed-item.just-over{display:none}
+.just-restocks.just-expanded .feed-item:not(.just-over){display:grid}
+.exact-time{font-size:.78rem;color:var(--ink-2)}
+.obs-flag{display:inline-block;margin-left:6px;font-size:.75rem;font-weight:650}
+.obs-failed{color:var(--st-unknown)}
+.obs-stale{color:var(--mustard)}
+.shop-action{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+.row-fold{margin:8px 0}
+.row-fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.buy-decision{margin:0 0 12px}
+.draft-watch-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 16px;background:var(--paper-2);border-bottom:1px solid var(--line)}
+.draft-watch-bar[hidden]{display:none}
+.watch-confirm{margin-left:8px;font-size:.85rem;color:var(--ink-2)}
+.watch-remove-inline{margin-left:6px}
+@media (max-width:700px){
+  table.stock td .sub.variant{display:block}
+  table.stock td,table.stock .shop-action a{min-height:44px}
+}
 @media (max-width:760px){
   .just-item .feed-body{font-size:.95rem}
   .find-row{flex-wrap:nowrap}

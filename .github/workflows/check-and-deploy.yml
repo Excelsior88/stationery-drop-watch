@@ -71,6 +71,7 @@ jobs:
             --deselect tests/test_site_hardening_nov25.py::AppGuardsAndEncoding::test_app_js_is_ascii
           node tests/local-time.test.js
           node tests/search_parity.test.js
+          node tests/tracker_accuracy.test.js
           node tests/subscribe_function_test.mjs
           node tests/rate_limit_function_test.mjs
           node tests/email_prefs_function_test.mjs
