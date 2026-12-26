@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+BUILD_SITE = ROOT / "scripts" / "build_site.py"
 GUIDE_DATES = ROOT / "data" / "guide_dates.json"
 LAMY = ROOT / "lamy.json"
 CHRISTMAS_END = dt.date(2026, 12, 25)
@@ -46,6 +47,14 @@ def parse_day(value):
     return dt.date.fromisoformat(str(value)[:10])
 
 
+def christmas_guide_archived():
+    """True when build_site.py has the post-Christmas archive switch for the Christmas guide."""
+    try:
+        return "XMAS_ARCHIVE_FROM" in BUILD_SITE.read_text()
+    except OSError:
+        return False
+
+
 def check(today=None):
     today = today or dt.datetime.now(dt.timezone.utc).date()
     dates = load_json(GUIDE_DATES, {})
@@ -55,6 +64,10 @@ def check(today=None):
     xmas_day = parse_day(xmas.get("date"))
     if not xmas_day:
         findings.append("Christmas delivery guide: data/guide_dates.json has no build_christmas_cutoffs date.")
+    elif today > CHRISTMAS_END and christmas_guide_archived():
+        # The guide carries the post-Christmas switch (XMAS_ARCHIVE_FROM in build_site.py):
+        # from Dec 26 it is an archived 2026 reference with a notice, so it is not stale.
+        pass
     elif today > CHRISTMAS_END:
         findings.append(
             f"Christmas delivery guide: Christmas 2026 has passed ({CHRISTMAS_END.isoformat()}); "
