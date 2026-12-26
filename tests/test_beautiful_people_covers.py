@@ -169,7 +169,8 @@ class BeautifulPeopleCoverTests(unittest.TestCase):
         preorder = dict(green, status="preorder")
         event = checker.note_transition(preorder, dict(green, status="in_stock", checked_at=when), [])[0]
         self.assertEqual(event["from"], "preorder")
-        self.assertEqual(new_in_stock.fresh_in_stock([], [event])[0]["url"], green["url"])
+        # SDW-11 (Dec 26, 2026): preorder -> in_stock is not a restock (already buyable).
+        self.assertEqual(new_in_stock.fresh_in_stock([], [event]), [])
 
     def test_angela_thanks_is_only_on_the_three_design_pages(self):
         line = "Thank you to our follower Angela for suggesting we track these restocks."

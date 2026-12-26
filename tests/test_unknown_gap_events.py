@@ -95,10 +95,12 @@ class UnknownGapEventTests(unittest.TestCase):
         _, changes = run(["in_stock", "sold_out", "unknown", "unknown", "in_stock", "unknown", "in_stock"])
         self.assertEqual(pairs(changes), [("in_stock", "sold_out"), ("sold_out", "in_stock")])
 
-    def test_preorder_after_a_gap_is_logged_but_never_a_webhook_alert(self):
+    def test_preorder_after_a_gap_is_a_restock_alert(self):
+        # SDW-11 (Dec 26, 2026): sold_out -> preorder is a restock for alerts and the site counter.
         _, changes = run(["sold_out", "unknown", "preorder"])
         self.assertEqual(pairs(changes), [("sold_out", "preorder")])
-        self.assertEqual(nis.fresh_in_stock([], changes), [])
+        self.assertTrue(site.is_restock_event(changes[0]))
+        self.assertEqual(nis.fresh_in_stock([], changes), changes)
 
     def test_the_gap_restock_reaches_the_webhook_once(self):
         _, changes = run(["sold_out", "unknown", "in_stock"])
