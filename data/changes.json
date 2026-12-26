@@ -17829,11 +17829,20 @@
   "to": "sold_out"
  },
  {
-  "at": "2026-12-26T08:41:15+00:00",
+  "at": "2026-12-26T08:52:01+00:00",
   "store_id": "1101",
   "store": "Hobonichi Online Store (official)",
   "label": "A6 cover · Colors: Blue Parasol",
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_colorsbparasol/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-26T08:58:22+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "Weeks · Bow & Tie: Candy Dream",
+  "url": "https://www.thejournalshop.com/products/hobonichi-2027-weeks-bow-tie-candy-dream",
   "from": "in_stock",
   "to": "sold_out"
  }
