@@ -624,7 +624,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-25T22:49:10+00:00",
    "confirmed_at": "2026-12-25T23:35:01+00:00",
-   "last_seen_gone": "2026-12-25T23:35:01+00:00",
+   "last_seen_gone": "2026-12-26T00:05:07+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -640,11 +640,183 @@
    "status": "gone",
    "first_seen_gone": "2026-12-25T22:50:27+00:00",
    "confirmed_at": "2026-12-25T23:35:01+00:00",
-   "last_seen_gone": "2026-12-25T23:35:01+00:00",
+   "last_seen_gone": "2026-12-26T00:05:07+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
    "candidates_checked_at": "2026-12-25T23:35:01+00:00"
+  },
+  "https://laywines.com/products/hobonichi-weeks-one-piece-magazine-very-very-merry-2027": {
+   "url": "https://laywines.com/products/hobonichi-weeks-one-piece-magazine-very-very-merry-2027",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "weeks-one-piece-merry",
+   "label": "Weeks · ONE PIECE magazine: Very Very Merry!",
+   "source_title": "Hobonichi Weeks ONE PIECE magazine: Very Very Merry! 2027",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:18:17+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T00:05:07+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
+  },
+  "https://laywines.com/products/leuchtturm1917-daily-planner-pocket-a6-2027?variant=55508170375467": {
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-pocket-a6-2027?variant=55508170375467",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "lt-daily-pocket-a6-2027",
+   "label": "Daily Planner Pocket (A6) 2027 · Black",
+   "source_title": "Leuchtturm1917 Daily Planner Pocket (A6) 2027 · Black",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:19:09+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T00:05:07+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://laywines.com/products/hobonichi-tragen-flat-pouch-for-a5-size-black",
+     "title": "Hobonichi Tragen Flat Pouch for A5 Size (Black)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
+  },
+  "https://laywines.com/products/leuchtturm1917-daily-planner-pocket-a6-2027?variant=55508170408235": {
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-pocket-a6-2027?variant=55508170408235",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "lt-daily-pocket-a6-2027",
+   "label": "Daily Planner Pocket (A6) 2027 · Cherry",
+   "source_title": "Leuchtturm1917 Daily Planner Pocket (A6) 2027 · Cherry",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:19:09+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T00:05:07+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
+  },
+  "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170211627": {
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170211627",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "lt-daily-medium-a5-2027",
+   "label": "Daily Planner Medium (A5) 2027 · Black",
+   "source_title": "Leuchtturm1917 Daily Planner Medium (A5) 2027 · Black",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T00:05:07+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://laywines.com/products/hobonichi-tragen-flat-pouch-for-a5-size-black",
+     "title": "Hobonichi Tragen Flat Pouch for A5 Size (Black)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    }
+   ],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
+  },
+  "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170244395": {
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170244395",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "lt-daily-medium-a5-2027",
+   "label": "Daily Planner Medium (A5) 2027 · Cherry",
+   "source_title": "Leuchtturm1917 Daily Planner Medium (A5) 2027 · Cherry",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T00:05:07+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
+  },
+  "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170277163": {
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170277163",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "lt-daily-medium-a5-2027",
+   "label": "Daily Planner Medium (A5) 2027 · Sage",
+   "source_title": "Leuchtturm1917 Daily Planner Medium (A5) 2027 · Sage",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T00:05:07+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
+  },
+  "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170309931": {
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170309931",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "lt-daily-medium-a5-2027",
+   "label": "Daily Planner Medium (A5) 2027 · Forest Green",
+   "source_title": "Leuchtturm1917 Daily Planner Medium (A5) 2027 · Forest Green",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T00:05:07+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
+  },
+  "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170342699": {
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170342699",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "lt-daily-medium-a5-2027",
+   "label": "Daily Planner Medium (A5) 2027 · Indigo",
+   "source_title": "Leuchtturm1917 Daily Planner Medium (A5) 2027 · Indigo",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T00:05:07+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
+  },
+  "https://laywines.com/products/leuchtturm1917-daily-planner-master-a4-2027?variant=55508170178859": {
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-master-a4-2027?variant=55508170178859",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "lt-daily-master-a4-2027",
+   "label": "Daily Planner Master (A4+) 2027 · Black",
+   "source_title": "Leuchtturm1917 Daily Planner Master (A4+) 2027 · Black",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:19:22+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T00:05:07+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://laywines.com/products/hobonichi-tragen-flat-pouch-for-a5-size-black",
+     "title": "Hobonichi Tragen Flat Pouch for A5 Size (Black)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
   }
  },
  "events": [
@@ -1297,6 +1469,111 @@
    "url": "https://laywines.com/products/hobonichi-moomin-hobonichi-graph-notebook-a6-moomin",
    "first_seen_gone": "2026-12-25T22:50:27+00:00",
    "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Weeks · ONE PIECE magazine: Very Very Merry!",
+   "url": "https://laywines.com/products/hobonichi-weeks-one-piece-magazine-very-very-merry-2027",
+   "first_seen_gone": "2026-12-25T23:18:17+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Daily Planner Pocket (A6) 2027 · Black",
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-pocket-a6-2027?variant=55508170375467",
+   "first_seen_gone": "2026-12-25T23:19:09+00:00",
+   "candidates": [
+    "https://laywines.com/products/hobonichi-tragen-flat-pouch-for-a5-size-black"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Daily Planner Pocket (A6) 2027 · Cherry",
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-pocket-a6-2027?variant=55508170408235",
+   "first_seen_gone": "2026-12-25T23:19:09+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Daily Planner Medium (A5) 2027 · Black",
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170211627",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "candidates": [
+    "https://laywines.com/products/hobonichi-tragen-flat-pouch-for-a5-size-black"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Daily Planner Medium (A5) 2027 · Cherry",
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170244395",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Daily Planner Medium (A5) 2027 · Sage",
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170277163",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Daily Planner Medium (A5) 2027 · Forest Green",
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170309931",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Daily Planner Medium (A5) 2027 · Indigo",
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170342699",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Daily Planner Master (A4+) 2027 · Black",
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-master-a4-2027?variant=55508170178859",
+   "first_seen_gone": "2026-12-25T23:19:22+00:00",
+   "candidates": [
+    "https://laywines.com/products/hobonichi-tragen-flat-pouch-for-a5-size-black"
+   ],
    "review": "pending"
   }
  ]
