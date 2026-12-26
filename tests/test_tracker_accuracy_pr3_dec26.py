@@ -206,6 +206,9 @@ class EmptyAndFilterControlTests(unittest.TestCase):
     def test_empty_states_offer_a_next_action(self):
         self.assertIn("Clear all filters", APP)
         self.assertIn("Edit the search or try a product name", APP)
+        self.assertNotIn("empty.innerHTML", APP)
+        self.assertIn("empty.replaceChildren()", APP)
+        self.assertIn("document.createTextNode", APP)
         sold = (SITE / "hobonichi-weeks-2027/midnight-blue/index.html").read_text(encoding="utf-8")
         self.assertTrue("Add to watchlist" in sold or "Sold out" in sold)
 

@@ -575,11 +575,18 @@
           if (size) bits.push("size " + size);
           if (lang) bits.push("language " + lang);
           if (country) bits.push("country " + country);
-          empty.innerHTML = (bits.length
+          empty.replaceChildren();
+          empty.append(document.createTextNode(bits.length
             ? "Nothing matches " + bits.join(", ") + ". "
-            : "Nothing on this page matches those filters. ")
-            + '<button type="button" class="filter-reset" data-filter="reset">Clear all filters</button>'
-            + (qEl && qEl.value.trim() ? " Edit the search or try a product name." : "");
+            : "Nothing on this page matches those filters. "));
+          const clearBtn = document.createElement("button");
+          clearBtn.type = "button";
+          clearBtn.className = "filter-reset";
+          clearBtn.setAttribute("data-filter", "reset");
+          clearBtn.textContent = "Clear all filters";
+          if (reset) clearBtn.addEventListener("click", () => reset.click());
+          empty.append(clearBtn);
+          if (qEl && qEl.value.trim()) empty.append(document.createTextNode(" Edit the search or try a product name."));
         }
       }
       if (skipHash) skipHash = false;

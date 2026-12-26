@@ -118,3 +118,9 @@ if (!APP.includes("Alerts still need setup") || !APP.includes("Add to watchlist"
 } else {
   ok("watchlist copy");
 }
+
+if (APP.includes("empty.innerHTML") || !APP.includes("empty.replaceChildren()")) {
+  fail("empty filter state writes search text as text, not HTML");
+} else {
+  ok("empty filter state writes search text as text, not HTML");
+}
