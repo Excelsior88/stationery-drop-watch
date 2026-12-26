@@ -582,6 +582,12 @@ def time_tag(iso):
     exact = fmt_et(iso)
     return f'<time class="time-instant" datetime="{E(iso)}" title="{E(exact)}">{E(exact)}</time>'
 
+def elapsed_tag(iso):
+    """Exact zoned timestamp by default. local-time.js rewrites time.time-elapsed into a live relative age.
+    datetime stays the stored ISO timestamp so a stale build-time phrase cannot linger."""
+    exact = fmt_et(iso)
+    return f'<time class="time-elapsed" datetime="{E(iso)}" title="{E(exact)}">{E(exact)}</time>'
+
 def observation_times(ls):
     """Distinct checked_at values for a product group, oldest first."""
     return sorted({l.get("checked_at") for l in ls if l.get("checked_at")})
@@ -589,7 +595,7 @@ def observation_times(ls):
 def scan_completed_html(run=None):
     """Whole-site scan completion. Per-shop rows use checked_at instead of this stamp."""
     iso = run or stock.get("run_finished")
-    return f'Latest scan completed {time_tag(iso)}' if iso else ""
+    return f'Latest scan completed {elapsed_tag(iso)}' if iso else ""
 
 def checked_line(ls):
     """Product-group observation time: one stamp, or a range when shops were checked at different times."""
@@ -643,6 +649,31 @@ def listings_attr(ls):
         f = listing_facet(l)
         rows.append("|".join((f[k] or "").replace("|", " ").replace(";", " ") for k in ("s", "st", "c", "z", "l", "n", "q")))
     return f' data-listing-facets="{E(";;".join(rows))}"'
+
+def sort_attrs(ls, name=""):
+    """Sort keys for shared card reordering: name, latest restock, shops in stock, first seen."""
+    restocked = ""
+    added = ""
+    shops, in_shops = set(), set()
+    in_stock = 0
+    for l in ls or []:
+        url = l.get("url") or ""
+        ra = _LATEST_RESTOCK.get(url) or ""
+        if ra and ra > restocked:
+            restocked = ra
+        seen = l.get("first_seen") or ""
+        if seen and (not added or seen < added):
+            added = seen
+        sid = l.get("store_id") or l.get("s") or ""
+        st = l.get("status") or l.get("st") or ""
+        if sid and st != "link_only":
+            shops.add(sid)
+            if st == "in_stock":
+                in_shops.add(sid)
+                in_stock += 1
+    return (f' data-sort-name="{E(name or "")}" data-restocked="{E(restocked)}"'
+            f' data-added="{E(added)}" data-in-shops="{len(in_shops)}"'
+            f' data-shops="{len(shops)}" data-in-stock="{in_stock}"')
 
 GUIDE_DATES = ROOT / "data/guide_dates.json"
 
@@ -1299,6 +1330,13 @@ def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None,
     <div class="signup-step" data-step="1">
       <p class="signup-step-kicker">Step 1</p>
       <fieldset class="strip-trackers"><legend>What would you like to watch?</legend>{boxes}<p class="strip-item-hint">{E(watch_hint)}</p></fieldset>
+      <div class="draft-scope" hidden>
+        <p class="draft-scope-copy">A saved watchlist draft is on this device. Choose whether this form submits that draft or this page's tracker alerts.</p>
+        <p class="draft-scope-detail"></p>
+        <button type="button" class="draft-scope-use">Subscribe to saved watchlist draft</button>
+        <button type="button" class="draft-scope-tracker">Subscribe to this tracker</button>
+        <button type="button" class="draft-scope-discard">Discard saved draft</button>
+      </div>
       <div class="item-watch" hidden>
         <p class="item-watch-count" aria-live="polite">0 of 10 selected · Alerts still need setup</p>
         <ul class="item-watch-chips" aria-label="Draft watchlist"></ul>
@@ -2333,27 +2371,27 @@ def just_restocked_item(events, category, href, now=None):
             watch = " " + item_alert_button(cid, feed_label, text="Add to watchlist")
         else:
             watch = ' <a class="just-watch" href="#alerts">Watch</a>'
-    restocked = ago_phrase(newest["at"], now)
-    checked = ago_phrase(checked_at, now) if checked_at else "just now"
     earlier = group[1:]
     history = ""
     if earlier:
         n = len(earlier)
         word = "restock" if n == 1 else "restocks"
         rows = "".join(
-            f'<div class="feed-earlier">Restocked <time datetime="{E(old["at"])}">{E(ago_phrase(old["at"], now))}</time></div>'
+            f'<div class="feed-earlier">Restocked {elapsed_tag(old["at"])}</div>'
             for old in earlier)
         history = f'<details class="feed-history"><summary>Earlier {word} ({n})</summary>{rows}</details>'
     visit = f'<a class="just-visit" href="{E(newest["url"])}" rel="noopener" target="_blank">Visit shop</a>'
     badge = (f'<span class="badge gone_confirmed">{GONE_LABEL}</span>' if st == "gone_confirmed"
              else f'<span class="badge {E(st)}">{E(status_label)}</span>')
+    restock_iso = newest["at"]
+    check_iso = checked_at or newest["at"]
     return f"""<li class="feed-item just-item" data-tone="{tone}" data-now="{E(st)}">
   <span class="just-cat"><a class="hub-tag" href="{E(href)}">{E(category)}</a></span>
   <span class="feed-now">{badge}</span>
   <span class="feed-body"><a class="just-title" href="{E(newest['url'])}" rel="noopener" target="_blank">{E(feed_label)}</a>
   <span class="muted just-store">at {E(newest['store'])}</span>
-  <span class="feed-when"><span class="just-restock-label">Restocked</span> <time datetime="{E(newest['at'])}" title="{E(fmt_et(newest['at']))}">{E(restocked)}</time> <span class="exact-time">{time_tag(newest['at'])}</span></span>
-  <span class="feed-checked"><span class="just-check-label">Checked</span> <time datetime="{E(checked_at or newest['at'])}" title="{E(fmt_et(checked_at or newest['at']))}">{E(checked)}</time> <span class="exact-time">{time_tag(checked_at or newest['at'])}</span></span>
+  <span class="feed-when"><span class="just-restock-label">Restocked</span> {elapsed_tag(restock_iso)}</span>
+  <span class="feed-checked"><span class="just-check-label">Checked</span> {elapsed_tag(check_iso)}</span>
   <span class="just-actions">{visit}{watch}</span></span>{history}</li>"""
 
 
@@ -2525,7 +2563,7 @@ def trust_strip(prods):
     facts = f'''<ul class="trust" aria-label="Inventory monitoring">
   <li><b>{N_STORES}</b> <span>shops checked</span></li>
   <li><b>Every 30 min</b> <span>check interval</span></li>
-  <li><b class="trust-when">{time_tag(stock["run_finished"])}</b> <span>last check</span></li>
+  <li><b class="trust-when">{elapsed_tag(stock["run_finished"])}</b> <span>last check</span></li>
   <li><b>{checked} of {len(prods)}</b> <span>listings checked successfully</span>{missed}</li>
 </ul>'''
     # Clip sits beside the cards, about their height on a wide screen. Decorative only (UI #13): hide from screen readers.
@@ -2653,12 +2691,19 @@ def build_index():
   <p class="muted">Right now: {s['sold_out']} tracked listings are sold out and {s['coming_soon']} aren't on sale yet.</p></div>"""
     guides = "".join(f'<li><a href="{h}">{E(t)}</a>{f"<p class=\"muted small\">{E(guide_blurb(h))}</p>" if h in GUIDE_BLURBS else ""}</li>' for h, t in GUIDES)
     faq_html, faq_ld = faq_block(only=HUB_FAQ, sid="good-to-know")
-    last_scan = ago_phrase(stock["run_finished"])
+    stock_run = stock.get("run_finished")
+    ink_run = INK_STOCK.get("run_finished") if INK_LIVE else None
+    if stock_run and ink_run and ink_run != stock_run:
+        scan_html = f'Last scan · stock {elapsed_tag(stock_run)} · ink {elapsed_tag(ink_run)}'
+    elif stock_run:
+        scan_html = f'Last scan {elapsed_tag(stock_run)}'
+    else:
+        scan_html = "Last scan"
     body = f"""
 <section class="hero">
   <h1>Never miss a stationery restock.</h1>
   <p class="lede">Search live stock for Hobonichi, dot grid journals, notebooks, Field Notes, planners and inks.</p>
-  <p class="stat-strip">{tracker_count_label()} · {N_STORES} shops · Checked {CHECK_FREQ} · Last scan <time datetime="{E(stock["run_finished"])}">{E(last_scan)}</time></p>
+  <p class="stat-strip">{tracker_count_label()} · {N_STORES} shops · Checked {CHECK_FREQ} · {scan_html}</p>
   {find_bar()}
   {category_quick_links()}
   {how_we_check(scan_rows)}
@@ -2819,6 +2864,8 @@ def build_privacy():
 <p>The site is hosted on Cloudflare Pages. Cloudflare handles standard request data, such as your IP address, to deliver and protect the site. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's privacy policy</a>.</p>
 <p>The site uses <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a>, a cookie-free analytics service from our host, Cloudflare. It loads a small script (beacon.min.js from static.cloudflareinsights.com) that counts page views and measures how pages perform, and sends those counts to this site at /cdn-cgi/rum. The statistics we can see include pages visited, referrer, browser and device type, country, and load times. Cloudflare says Web Analytics collects the minimum information needed to show how a site performs and does not track individual end users across its customers' Internet properties.</p>
 <p>This site doesn't set its own cookies and doesn't run ad trackers.</p>
+<h2 id="browser-storage">Browser storage on this device</h2>
+<p>If you click Add to watchlist, this site keeps a draft list in your browser's local storage under the name <code>sdw-draft-watchlist</code>. The draft holds the product ids and labels you picked, not your email address. A second local-storage name, <code>sdw-draft-cadence</code>, remembers whether you had Instant or Daily selected before the draft switched the form to Instant. That draft stays on this device until you discard it, clear the list, finish a successful signup, or clear this site's stored data in your browser. It is not sent to us until you submit the signup form. Closing the tab does not erase it. We do not use session storage for the draft.</p>
 <h2 id="how-long-we-keep-it">How long we keep it</h2>
 <ul>
 <li><strong>Alert signups (Kit):</strong> until you unsubscribe. After you unsubscribe, Kit keeps your address marked as unsubscribed so we don't re-email you. If you email {mailto_email()}, we delete your record completely.</li>
@@ -2826,6 +2873,7 @@ def build_privacy():
 <li><strong>Page-view statistics:</strong> Cloudflare Web Analytics keeps the full beacon data for 7 days, then rolls it into combined figures (about a tenth of the original volume). Its dashboard shows the previous six months, per <a href="https://developers.cloudflare.com/web-analytics/faq/" target="_blank" rel="noopener">Cloudflare's Web Analytics FAQ</a>. We see totals such as pages visited, not individual people.</li>
 <li><strong>Hosting and anti-spam check:</strong> Cloudflare keeps standard request data and Turnstile check data under its own policies. The code behind our signup form and the email-preference page doesn't save your email address. It does keep a salted hash of the visitor's IP address for up to ten minutes, only to count signup and preference posts from the same network. The raw IP address is not stored in that abuse-protection cache. After the window ends, the hash expires. The form still passes the email address, chosen trackers, watched items, and Instant or Daily cadence to Kit.</li>
 <li><strong>Alert management links:</strong> a signed token in the link identifies the request. Tokens expire after one day for a requested management link, or after 7 days for a cadence link in a restock email, and stop working after a confirmed change. We do not put your email address in those URLs.</li>
+<li><strong>Draft watchlist on this device:</strong> kept in local storage until you discard it, clear the list, complete a successful signup, or clear this site's data in your browser. It is not stored on our servers.</li>
 </ul>
 <h2 id="eu-uk">If you are in the EU, UK or similar places</h2>
 <p>Stationery Drop Watch LLC, a Michigan limited liability company, decides how the information in this notice is used. We rely on:</p>
@@ -4359,7 +4407,7 @@ def fold_blocks_html(g, order, sections, link_sections, ls):
             meta = (f"{E(count_line(sl, g.get('unit', 'listings')).capitalize())} · {checked_line(sl)}"
                     if sl else "Link only, we don't check stock")
             badge = restock_badge_for_listings(sl)
-            secs.append(f"""<section class="compare group-sec" id="{E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')}"{listings_attr(sl + lk)}>
+            secs.append(f"""<section class="compare group-sec" id="{E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')}"{listings_attr(sl + lk)}{sort_attrs(sl + lk, head)}>
   <header class="compare-head"><h3>{E(head)}</h3>{badge}<p class="compare-tally">{meta}</p></header>
   {sold_everywhere_html(sl)}
   {collapsed_status_table(sl, lk, hint=hint)}
@@ -4704,7 +4752,7 @@ def build_group(g, oe=None):
                 # Keep the product searchable on the hub; the full shop table lives on the brand page.
                 bs[1].append(everyday_hub_brand_card(sl, cid, name, meta, g, page_slug))
             else:
-                bs[1].append(f"""<section class="compare group-sec" id="{cid_id}"{listings_attr(sl + link_sections.get(cid, []))}>
+                bs[1].append(f"""<section class="compare group-sec" id="{cid_id}"{listings_attr(sl + link_sections.get(cid, []))}{sort_attrs(sl + link_sections.get(cid, []), name)}>
   <header class="compare-head"><h3>{E(name)}</h3>{badge}{alert}<p class="compare-tally">{meta}</p></header>
   {sold_html}
   {collapsed_status_table(sl, link_sections.get(cid, []), compact=compact_rows, hint=(g.get('open_hint', "Open a shop's name to go straight to its listing") + tracker + dp_link))}
@@ -4717,7 +4765,7 @@ def build_group(g, oe=None):
         alert_html = f'<p class="item-alert-cta">{alert}</p>' if alert else ""
         parts.append(f"""<details class="card group-fold">
   <summary><{hx} class="fam-name">{E(name)}</{hx}>{badge}<span class="fam-meta">{meta}</span></summary>
-  <section class="group-sec" id="{E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')}"{listings_attr(sl + link_sections.get(cid, []))}>
+  <section class="group-sec" id="{E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')}"{listings_attr(sl + link_sections.get(cid, []))}{sort_attrs(sl + link_sections.get(cid, []), name)}>
   {alert_html}
   {sold_html}
   {collapsed_status_table(sl, link_sections.get(cid, []), hint=(g.get('open_hint', "Open a shop's name to go straight to its listing") + tracker + dp_link))}
@@ -4838,7 +4886,7 @@ def everyday_hub_brand_card(sl, cid, name, meta, g, page_slug):
     cid_id = E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')
     badge = restock_badge_for_listings(sl)
     alert = item_alert_button(cid if cid in CANON_IDS else "")
-    return f"""<section class="compare group-sec" id="{cid_id}" data-stores="{E(store_ids)}" data-status="{E(statuses)}" data-country="{E(countries)}" data-size="{E(sizes)}" data-lang="{E(langs)}" data-in-stock="{instock}" data-listings="{len(sl)}"{listings_attr(sl)}>
+    return f"""<section class="compare group-sec" id="{cid_id}" data-stores="{E(store_ids)}" data-status="{E(statuses)}" data-country="{E(countries)}" data-size="{E(sizes)}" data-lang="{E(langs)}" data-listings="{len(sl)}"{listings_attr(sl)}{sort_attrs(sl, name)}>
   <header class="compare-head"><h3>{E(name)}</h3>{badge}{alert}<p class="compare-tally">{meta}</p></header>
   {sold_everywhere_html(sl)}
   <p class="muted small shop-names">{E(count_line(sl, g.get('unit', 'listings')).capitalize())} at <span data-shop-names>{shop_list}</span>. <a href="/{EVERYDAY_SLUG}/{page_slug}/#{cid_id}">See every shop listing</a>.</p>
@@ -4922,7 +4970,7 @@ def build_everyday_brand(brand):
         meta = f"{E(count_line(sl, g.get('unit', 'listings')).capitalize())} · {checked_line(sl)}"
         cid_id = E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')
         badge = restock_badge_for_listings(sl)
-        blocks.append(f"""<section class="compare group-sec" id="{cid_id}"{listings_attr(sl + link_sections.get(cid, []))}>
+        blocks.append(f"""<section class="compare group-sec" id="{cid_id}"{listings_attr(sl + link_sections.get(cid, []))}{sort_attrs(sl + link_sections.get(cid, []), label)}>
   <header class="compare-head"><h2>{E(label)}</h2>{badge}<p class="compare-tally">{meta}</p></header>
   {sold_everywhere_html(sl)}
   {collapsed_status_table(sl, link_sections.get(cid, []), compact=True)}
@@ -10415,7 +10463,7 @@ def ink_card(ink, hub_brand_slug=None, heading="h3"):
     statuses = " ".join(sorted({r["status"] for r in rows}))
     countries = " ".join(sorted({REGION.get(r["store_id"], "") for r in rows if REGION.get(r["store_id"])}))
     instock = sum(1 for r in rows if r["status"] == "in_stock")
-    extra = (f' data-status="{E(statuses)}" data-country="{E(countries)}" data-in-stock="{instock}" data-listings="{len(rows)}"'
+    extra = (f' data-status="{E(statuses)}" data-country="{E(countries)}" data-listings="{len(rows)}"'
              if hub_brand_slug else "")
     if hub_brand_slug:
         shop_list = E(names_and(names_by_shop(rows)))
@@ -10428,7 +10476,7 @@ def ink_card(ink, hub_brand_slug=None, heading="h3"):
     else:
         table = collapsed_status_table(rows, hint="Open a shop's name to go straight to its listing.")
         sold = sold_everywhere_html(rows)
-    return f"""<section class="compare group-sec ink-card" id="ink-{E(ink['id'])}" data-stores="{E(sids)}" data-q="{E(ink_search_words(ink, rows))}"{listings_attr(rows)}{extra}>
+    return f"""<section class="compare group-sec ink-card" id="ink-{E(ink['id'])}" data-stores="{E(sids)}" data-q="{E(ink_search_words(ink, rows))}"{listings_attr(rows)}{sort_attrs(rows, ink.get("name") or "")}{extra}>
   <header class="compare-head"><{heading}>{E(ink['name'])}</{heading}><p class="compare-tally">{meta}</p></header>
   {kind}
   {sold}

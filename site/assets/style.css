@@ -261,6 +261,11 @@ button:hover,.btn:hover{background:var(--accent-2);color:#fff}
 .signup-strip .strip-label{flex:1 1 100%;font:600 1rem var(--serif);color:var(--ink)}
 .signup-strip input[type=email]{flex:0 0 auto;width:100%;max-width:100%;height:auto;min-height:40px;box-sizing:border-box}
 .signup-strip button{flex:0 0 auto}
+.signup-strip .draft-scope{flex:1 1 100%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.signup-strip .draft-scope[hidden]{display:none}
+.signup-strip .draft-scope-copy,.signup-strip .draft-scope-detail{margin:0;font:500 .86rem/1.4 var(--sans);color:var(--ink)}
+.signup-strip .draft-scope button{min-height:0;padding:4px 10px;font:600 .8rem var(--sans);background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px}
+.signup-strip .draft-scope button:hover{background:var(--accent);color:#fff}
 .signup-strip .item-watch{flex:1 1 100%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 2px}
 .signup-strip .item-watch[hidden]{display:none}
 .signup-strip .item-watch-count{margin:0;font:600 .86rem/1.35 var(--sans);color:var(--ink)}

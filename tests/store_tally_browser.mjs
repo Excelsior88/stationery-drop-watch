@@ -35,7 +35,7 @@ async function run() {
 
     await page.select("[data-filter=store]", "atlas");
     await page.select("[data-filter=status]", "in_stock");
-    await page.waitForFunction(() => location.search.includes("store=atlas") && location.search.includes("status=in_stock"));
+    await page.waitForFunction(() => location.search.includes("store=atlas") && (location.search.includes("status=in_stock") || location.search.includes("instock=1")));
     let state = await cardState(page);
     check("interactive Atlas filter keeps the card", !state.hidden, JSON.stringify(state));
     check("interactive Atlas tally uses that shop's listings", /Atlas Stationers/.test(state.tally) && /2 of 3 listings in stock/.test(state.tally), state.tally);

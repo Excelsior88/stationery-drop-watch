@@ -47,13 +47,20 @@
     return `<span class="badge ${esc(key)}">${LABEL[key] || esc(key)}</span>`;
   };
   // Shared homepage and tracker search: fold accents, collapse space, match every token.
-  const foldSearch = s => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  const searchTokens = q => foldSearch(q).replace(/\s+/g, " ").trim().split(/[^a-z0-9]+/).filter(Boolean);
+  const foldSearch = s => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC");
+  const searchTokens = q => foldSearch(q).replace(/\s+/g, " ").trim().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   const searchHay = text => foldSearch(text);
   const searchMatch = (hay, tokens) => {
     if (!tokens || !tokens.length) return true;
     const folded = searchHay(hay);
     return tokens.every(t => folded.includes(t));
+  };
+  const queryHits = (hay, raw) => {
+    const q = (raw || "").trim();
+    if (!q) return true;
+    const tokens = searchTokens(q);
+    if (!tokens.length) return false;
+    return searchMatch(hay, tokens);
   };
   const SEARCH_RANK = { h: 0, d: 1, i: 2, p: 3, g: 4 };
   const itemHay = (idx, item) => foldSearch([item.n, item.q || "", (item.sh || []).map(i => idx.shops[i].n).join(" "), idx.trackers[item.t].l].join(" "));
@@ -87,7 +94,7 @@
     if (store) url += "&store=" + encodeURIComponent(store.i);
     return url;
   };
-  window.DropWatchSearch = { fold: foldSearch, tokens: searchTokens, hay: searchHay, match: searchMatch, destination: destinationFromIndex };
+  window.DropWatchSearch = { fold: foldSearch, tokens: searchTokens, hay: searchHay, match: searchMatch, queryHits: queryHits, destination: destinationFromIndex };
 
   const groupSel = "details.fam-block, details.group-fold";
   function bindGroupToggle(btn, root) {
@@ -124,6 +131,7 @@
   const WATCH_KEY = "sdw-draft-watchlist";
   const CADENCE_KEY = "sdw-draft-cadence";
   const watchedItems = [];
+  let draftScope = "";
   const parseFacets = raw => {
     if (!raw) return [];
     if (raw.charAt(0) === "[") {
@@ -142,7 +150,9 @@
     if (filters.size && (listing.z || "") !== filters.size) return false;
     if (filters.lang && (listing.l || "") !== filters.lang) return false;
     if (filters.country && (listing.c || "") !== filters.country) return false;
-    if (filters.qTokens && filters.qTokens.length && !searchMatch((listing.q || "") + " " + (listing.n || ""), filters.qTokens)) return false;
+    if (filters.qRaw != null) {
+      if (!queryHits((listing.q || "") + " " + (listing.n || ""), filters.qRaw)) return false;
+    } else if (filters.qTokens && filters.qTokens.length && !searchMatch((listing.q || "") + " " + (listing.n || ""), filters.qTokens)) return false;
     return true;
   };
   const matchingListings = (listings, filters) => (listings || []).filter(l => listingMatches(l, filters));
@@ -262,7 +272,9 @@
     const readParams = () => {
       const params = new URLSearchParams(location.search);
       for (const k in f) f[k].value = params.get(k) || (k === "sort" ? "status" : "");
-      if (instockEl) instockEl.checked = params.get("instock") === "1" || params.get("status") === "in_stock";
+      const stockOn = params.get("instock") === "1" || params.get("status") === "in_stock";
+      if (instockEl) instockEl.checked = stockOn;
+      if (stockOn && instockEl && f.status && f.status.value === "in_stock") f.status.value = "";
     };
     readParams();
     const PAGE = 15; let limit = PAGE;
@@ -273,9 +285,10 @@
       const p = new URLSearchParams();
       for (const k in f) {
         if (k === "sort") { if (f[k].value && f[k].value !== "status") p.set(k, f[k].value); continue; }
+        if (k === "status" && instockEl && (instockEl.checked || f[k].value === "in_stock")) continue;
         if (f[k].value) p.set(k, f[k].value);
       }
-      if (instockEl && instockEl.checked) p.set("instock", "1");
+      if (instockEl && (instockEl.checked || (f.status && f.status.value === "in_stock"))) p.set("instock", "1");
       const next = location.pathname + (p.toString() ? "?" + p : "") + location.hash;
       if (next === location.pathname + location.search + location.hash) return;
       history[push ? "pushState" : "replaceState"](null, "", next);
@@ -285,9 +298,11 @@
     function renderChips() {
       if (!chipsEl) return;
       const chips = [];
-      if (instockEl && instockEl.checked) chips.push(["instock", "In stock only"]);
+      const stockOn = !!((instockEl && instockEl.checked) || (f.status && f.status.value === "in_stock"));
+      if (stockOn) chips.push(["instock", "In stock only"]);
       ["q", "product", "type", "store", "status", "size", "lang", "country"].forEach(k => {
         if (!f[k] || !f[k].value) return;
+        if (k === "status" && f[k].value === "in_stock" && instockEl) return;
         const opt = f[k].tagName === "SELECT" ? f[k].selectedOptions[0] : null;
         const label = (opt && opt.textContent) || f[k].value;
         chips.push([k, (chipLabels[k] || k) + ": " + label]);
@@ -304,10 +319,15 @@
         btn.setAttribute("aria-label", "Remove " + text);
         btn.textContent = "×";
         btn.addEventListener("click", () => {
-          if (key === "instock" && instockEl) { instockEl.checked = false; if (f.status && f.status.value === "in_stock") f.status.value = ""; }
-          else if (key === "sort" && f.sort) f.sort.value = "status";
+          if (key === "instock") {
+            if (instockEl) instockEl.checked = false;
+            if (f.status && f.status.value === "in_stock") f.status.value = "";
+          } else if (key === "sort" && f.sort) f.sort.value = "status";
           else if (f[key]) f[key].value = "";
           render(); syncUrl(true);
+          const nextChip = chipsEl.querySelector("button");
+          const next = nextChip || f.q || instockEl || reset;
+          if (next && next.focus) next.focus();
         });
         span.appendChild(btn);
         chipsEl.appendChild(span);
@@ -395,10 +415,12 @@
       return `<article class="compare"${anchor}><header class="compare-head"><h3>${h.dp && !h.dpl ? `<a href="${esc(safeHref(h.dp))}">${esc(h.gn)}</a>` : esc(h.gn)}</h3>${restockBadge}${alertBtn}<p class="compare-tally">${esc(filteredTally(ls, full))}</p><p class="sub">${bits.join(" \u00b7 ")}</p>${soldEverywhereNote(full)}</header><ul class="compare-shops">${shopsHtml}</ul></article>`;
     }
     let honorHash = true;
+    const stockFilterOn = () => !!((instockEl && instockEl.checked) || (f.status && f.status.value === "in_stock"));
     const filtersActive = () => Object.values(f).some(el => {
       if (el === f.sort) return el.value && el.value !== "status";
+      if (el === f.status) return !!(el.value && el.value !== "in_stock");
       return (el.value || "").trim() !== "";
-    }) || !!(instockEl && instockEl.checked);
+    }) || stockFilterOn();
     const hashId = () => {
       try { return decodeURIComponent((location.hash || "").slice(1)); }
       catch (e) { return ""; }
@@ -424,18 +446,22 @@
     function render() {
       const box = $("rows");
       if (!box) return;
-      if (instockEl && instockEl.checked && f.status) f.status.value = "in_stock";
-      const qTokens = f.q ? searchTokens(f.q.value) : [];
+      if (stockFilterOn() && instockEl) {
+        instockEl.checked = true;
+        if (f.status && f.status.value === "in_stock") f.status.value = "";
+      }
+      const qRaw = f.q ? f.q.value : "";
+      const qTokens = searchTokens(qRaw);
+      const statusWant = stockFilterOn() ? "in_stock" : (f.status && f.status.value);
       const out = rows.filter(r =>
         (!f.product || !f.product.value || (f.product.value === "__other" ? !r.c : r.c === f.product.value)) &&
         (!f.type || !f.type.value || r.t === f.type.value) &&
         (!f.store || !f.store.value || r.sid === f.store.value) &&
-        rowMatchesStatus(r, f.status && f.status.value) &&
-        (!(instockEl && instockEl.checked) || r.st === "in_stock") &&
+        rowMatchesStatus(r, statusWant) &&
         (!f.size || !f.size.value || (r.sz || "") === f.size.value) &&
         (!f.lang || !f.lang.value || (r.lg || "") === f.lang.value) &&
         (!f.country || !f.country.value || (r.rg || "") === f.country.value) &&
-        searchMatch((r.p || "") + " " + (r.gn || "") + " " + (r.title || "") + " " + (r.s || ""), qTokens));
+        queryHits((r.p || "") + " " + (r.gn || "") + " " + (r.title || "") + " " + (r.s || ""), qRaw));
       const groups = groupRows(out);
       const fullByGroup = new Map();
       for (const r of rows) {
@@ -455,8 +481,12 @@
         const bits = [];
         if (f.q && f.q.value.trim()) bits.push('search "' + f.q.value.trim() + '"');
         ["product", "type", "store", "status", "size", "lang", "country"].forEach(k => { if (f[k] && f[k].value) bits.push(k + " " + f[k].value); });
+        if (stockFilterOn()) bits.push("in stock only");
+        const qMiss = !!(f.q && f.q.value.trim() && !qTokens.length);
         const msg = bits.length
-          ? `Nothing matches ${bits.join(", ")}. Edit the search or clear the filters.`
+          ? (qMiss
+            ? `Nothing matches ${bits.join(", ")}. Try searching in English, or clear the search.`
+            : `Nothing matches ${bits.join(", ")}. Edit the search or clear the filters.`)
           : "Nothing matches those filters.";
         html = box.tagName === "TBODY"
           ? `<tr class="empty-row"><td colspan="2">${esc(msg)} <button type="button" class="filter-reset" id="f-reset-empty">Clear all filters</button></td></tr>`
@@ -501,13 +531,15 @@
     const reset = document.getElementById("f-reset");
     const onFilter = (push) => { limit = PAGE; render(); syncUrl(push); };
     Object.values(f).forEach(el => el.addEventListener("input", () => {
-      if (el === f.status && instockEl && el.value !== "in_stock") instockEl.checked = false;
+      if (el === f.status && instockEl) {
+        if (el.value === "in_stock") { instockEl.checked = true; el.value = ""; }
+        else if (el.value) instockEl.checked = false;
+      }
       clearTimeout(filterTimer);
       filterTimer = setTimeout(() => onFilter(el === f.q), el === f.q ? 250 : 0);
     }));
     if (instockEl) instockEl.addEventListener("change", () => {
-      if (instockEl.checked && f.status) f.status.value = "in_stock";
-      else if (!instockEl.checked && f.status && f.status.value === "in_stock") f.status.value = "";
+      if (f.status && f.status.value === "in_stock") f.status.value = "";
       onFilter(true);
     });
     if (reset) reset.addEventListener("click", () => {
@@ -567,19 +599,22 @@
       if (langEl) langEl.value = params.get("lang") || "";
       if (countryEl) countryEl.value = params.get("country") || "";
       if (sortEl) sortEl.value = params.get("sort") || "status";
-      if (instockEl) instockEl.checked = params.get("instock") === "1" || params.get("status") === "in_stock";
+      const stockOn = params.get("instock") === "1" || params.get("status") === "in_stock";
+      if (instockEl) instockEl.checked = stockOn;
+      if (stockOn && instockEl && statusEl && statusEl.value === "in_stock") statusEl.value = "";
     };
     const write = (push) => {
       const p = new URLSearchParams(location.search);
       const set = (k, v) => { if (v) p.set(k, v); else p.delete(k); };
       set("q", qEl && qEl.value.trim());
       set("store", storeEl && storeEl.value);
-      set("status", statusEl && statusEl.value);
+      const stockOn = !!((instockEl && instockEl.checked) || (statusEl && statusEl.value === "in_stock"));
+      set("status", (stockOn && instockEl) ? "" : (statusEl && statusEl.value));
       set("size", sizeEl && sizeEl.value);
       set("lang", langEl && langEl.value);
       set("country", countryEl && countryEl.value);
       set("sort", sortEl && sortEl.value && sortEl.value !== "status" ? sortEl.value : "");
-      set("instock", instockEl && instockEl.checked ? "1" : "");
+      set("instock", (stockOn && instockEl) ? "1" : "");
       p.delete("product");
       const next = location.pathname + (p.toString() ? "?" + p : "") + location.hash;
       if (next !== location.pathname + location.search + location.hash)
@@ -588,10 +623,12 @@
     const renderPageChips = () => {
       if (!chipsEl) return;
       const chips = [];
-      if (instockEl && instockEl.checked) chips.push(["instock", "In stock only"]);
+      const stockOn = !!((instockEl && instockEl.checked) || (statusEl && statusEl.value === "in_stock"));
+      if (stockOn) chips.push(["instock", "In stock only"]);
       [[qEl, "q", "Search"], [storeEl, "store", "Store"], [statusEl, "status", "Status"],
        [sizeEl, "size", "Size"], [langEl, "lang", "Language"], [countryEl, "country", "Based in"]].forEach(([el, key, label]) => {
         if (!el || !(el.value || "").trim()) return;
+        if (key === "status" && el.value === "in_stock" && instockEl) return;
         const opt = el.tagName === "SELECT" ? el.selectedOptions[0] : null;
         chips.push([key, label + ": " + ((opt && opt.textContent) || el.value)]);
       });
@@ -610,8 +647,10 @@
         btn.setAttribute("aria-label", "Remove " + text);
         btn.textContent = "×";
         btn.addEventListener("click", () => {
-          if (key === "instock" && instockEl) { instockEl.checked = false; if (statusEl && statusEl.value === "in_stock") statusEl.value = ""; }
-          else if (key === "sort" && sortEl) sortEl.value = "status";
+          if (key === "instock") {
+            if (instockEl) instockEl.checked = false;
+            if (statusEl && statusEl.value === "in_stock") statusEl.value = "";
+          } else if (key === "sort" && sortEl) sortEl.value = "status";
           else if (key === "q" && qEl) qEl.value = "";
           else if (key === "store" && storeEl) storeEl.value = "";
           else if (key === "status" && statusEl) statusEl.value = "";
@@ -619,6 +658,9 @@
           else if (key === "lang" && langEl) langEl.value = "";
           else if (key === "country" && countryEl) countryEl.value = "";
           filter(); write(true);
+          const nextChip = chipsEl.querySelector("button");
+          const next = nextChip || qEl || instockEl || reset;
+          if (next && next.focus) next.focus();
         });
         span.appendChild(btn);
         chipsEl.appendChild(span);
@@ -655,16 +697,59 @@
       const head = c.closest("details.group-fold")?.querySelector("summary")?.textContent || c.querySelector("h2,h3")?.textContent || "";
       return [...c.querySelectorAll("tbody tr")].map(tr => rowListing(tr, head));
     };
+    const cardName = (c) => c.getAttribute("data-sort-name") || ((c.querySelector("h2,h3") || {}).textContent || "").trim();
+    const cardNum = (c, key) => Number(c.getAttribute(key) || 0) || 0;
+    const cardStamp = (c, key) => c.getAttribute(key) || "";
+    const sortHost = (card) => card.closest("details.group-fold") || card;
+    const sortParents = () => {
+      const parents = [...wrap.querySelectorAll(".fam-products")];
+      if (!parents.length) parents.push(wrap);
+      return parents;
+    };
+    const stampOriginalOrder = () => {
+      sortParents().forEach(parent => {
+        [...parent.children].forEach((child, i) => {
+          const host = child.matches && (child.matches(".group-sec") || child.matches("details.group-fold")) ? child : null;
+          if (host && host.dataset.origIndex == null) host.dataset.origIndex = String(i);
+        });
+      });
+    };
+    const applyCardSort = () => {
+      stampOriginalOrder();
+      const mode = (sortEl && sortEl.value) || "status";
+      sortParents().forEach(parent => {
+        const hosts = [...parent.children].filter(el => el.matches && (el.matches(".group-sec") || el.matches("details.group-fold")));
+        if (hosts.length < 2) return;
+        const keyed = hosts.map(host => {
+          const card = host.matches(".group-sec") ? host : (host.querySelector(".group-sec") || host);
+          return { host, card, name: cardName(card), id: card.id || host.id || "" };
+        });
+        keyed.sort((a, b) => {
+          if (mode === "alpha") return a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
+          if (mode === "restocked") return cardStamp(b.card, "data-restocked").localeCompare(cardStamp(a.card, "data-restocked")) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
+          if (mode === "shops") return (cardNum(b.card, "data-in-shops") - cardNum(a.card, "data-in-shops")) || (cardNum(b.card, "data-shops") - cardNum(a.card, "data-shops")) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
+          if (mode === "added") return cardStamp(b.card, "data-added").localeCompare(cardStamp(a.card, "data-added")) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
+          return (Number(a.host.dataset.origIndex) - Number(b.host.dataset.origIndex));
+        });
+        keyed.forEach(item => parent.appendChild(item.host));
+      });
+    };
     const filter = () => {
-      if (instockEl && instockEl.checked && statusEl) statusEl.value = "in_stock";
-      const qTokens = searchTokens((qEl && qEl.value) || "");
+      const stockOn = !!((instockEl && instockEl.checked) || (statusEl && statusEl.value === "in_stock"));
+      if (stockOn && instockEl) {
+        instockEl.checked = true;
+        if (statusEl && statusEl.value === "in_stock") statusEl.value = "";
+      }
+      const qRaw = (qEl && qEl.value) || "";
+      const qTokens = searchTokens(qRaw);
       const store = storeEl ? storeEl.value : "";
-      const status = statusEl ? statusEl.value : "";
+      const status = stockOn ? "in_stock" : (statusEl ? statusEl.value : "");
       const size = sizeEl ? sizeEl.value : "";
       const lang = langEl ? langEl.value : "";
       const country = countryEl ? countryEl.value : "";
-      const filters = { qTokens, store, status, size, lang, country };
-      const active = !!(qTokens.length || store || status || size || lang || country || (instockEl && instockEl.checked) || (sortEl && sortEl.value && sortEl.value !== "status"));
+      const filters = { qTokens, store, status, size, lang, country, qRaw };
+      const active = !!(qRaw.trim() || store || status || size || lang || country || (sortEl && sortEl.value && sortEl.value !== "status"));
+      applyCardSort();
       let shown = 0;
       for (const c of cards) {
         const listings = cardListings(c);
@@ -789,6 +874,7 @@
           if (lang) bits.push("language " + lang);
           if (country) bits.push("country " + country);
           empty.replaceChildren();
+          const qMiss = !!(qEl && qEl.value.trim() && !qTokens.length);
           empty.append(document.createTextNode(bits.length
             ? "Nothing matches " + bits.join(", ") + ". "
             : "Nothing on this page matches those filters. "));
@@ -799,7 +885,9 @@
           clearBtn.textContent = "Clear all filters";
           if (reset) clearBtn.addEventListener("click", () => reset.click());
           empty.append(clearBtn);
-          if (qEl && qEl.value.trim()) empty.append(document.createTextNode(" Edit the search or try a product name."));
+          if (qEl && qEl.value.trim()) empty.append(document.createTextNode(qMiss
+            ? " Try searching in English, or clear the search."
+            : " Edit the search or try a product name."));
         }
       }
       if (skipHash) skipHash = false;
@@ -826,7 +914,10 @@
     if (qEl) qEl.addEventListener("input", () => schedule(true, 250));
     if (storeEl) storeEl.addEventListener("input", () => schedule(true, 0));
     if (statusEl) statusEl.addEventListener("input", () => {
-      if (instockEl && statusEl.value !== "in_stock") instockEl.checked = false;
+      if (instockEl) {
+        if (statusEl.value === "in_stock") { instockEl.checked = true; statusEl.value = ""; }
+        else if (statusEl.value) instockEl.checked = false;
+      }
       schedule(true, 0);
     });
     if (sizeEl) sizeEl.addEventListener("input", () => schedule(true, 0));
@@ -834,8 +925,7 @@
     if (countryEl) countryEl.addEventListener("input", () => schedule(true, 0));
     if (sortEl) sortEl.addEventListener("input", () => schedule(true, 0));
     if (instockEl) instockEl.addEventListener("change", () => {
-      if (instockEl.checked && statusEl) statusEl.value = "in_stock";
-      else if (!instockEl.checked && statusEl && statusEl.value === "in_stock") statusEl.value = "";
+      if (statusEl && statusEl.value === "in_stock") statusEl.value = "";
       schedule(true, 0);
     });
     if (reset) reset.addEventListener("click", () => {
@@ -891,21 +981,53 @@
   window.addEventListener("hashchange", () => openLinkedDetails(true));
   openLinkedDetails(true);
   // Horizontal scrollers cannot use viewport sticky, so pin only tables near the viewport.
-  // All layout reads happen first; writes follow in the same animation frame.
+  // IntersectionObserver keeps the nearby set; scroll only measures those tables.
   let pinQueued = 0;
+  const nearbyWraps = new Set();
+  const wrapHidden = (wrap) => {
+    if (!wrap) return true;
+    if (wrap.hidden) return true;
+    const closed = wrap.closest("details:not([open])");
+    if (closed) return true;
+    const hiddenHost = wrap.closest("[hidden]");
+    return !!hiddenHost;
+  };
+  const observeTableWraps = () => {
+    const wraps = [...document.querySelectorAll(".table-wrap")];
+    if (typeof IntersectionObserver === "undefined") {
+      wraps.forEach(w => nearbyWraps.add(w));
+      return;
+    }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) nearbyWraps.add(entry.target);
+        else nearbyWraps.delete(entry.target);
+      });
+      queuePin();
+    }, { root: null, rootMargin: "80px 0px", threshold: 0 });
+    wraps.forEach(w => { nearbyWraps.add(w); io.observe(w); });
+    document.addEventListener("toggle", ev => {
+      if (ev.target && ev.target.matches && ev.target.matches("details")) queuePin();
+    }, true);
+  };
   const pinTableHeads = () => {
     pinQueued = 0;
     const mastEl = document.querySelector(".masthead");
     if (!mastEl) return;
     const mast = mastEl.getBoundingClientRect().bottom;
     const viewH = window.innerHeight || 0;
-    const heads = [...document.querySelectorAll("table.stock thead")];
+    const wraps = typeof IntersectionObserver === "undefined" ? [...document.querySelectorAll(".table-wrap")] : [...nearbyWraps];
     const reads = [];
-    for (const thead of heads) {
-      const wrap = thead.closest(".table-wrap") || thead.parentElement;
+    for (const wrap of wraps) {
+      const thead = wrap.querySelector("table.stock thead");
+      if (!thead) continue;
+      if (wrapHidden(wrap)) {
+        reads.push({ thead, shift: 0, skip: true });
+        continue;
+      }
       const wr = wrap.getBoundingClientRect();
       if (wr.bottom < -80 || wr.top > viewH + 80) {
-        reads.push({ thead, shift: 0, skip: thead.dataset.pinSkip === "1" });
+        reads.push({ thead, shift: 0, skip: true });
         continue;
       }
       const hr = thead.getBoundingClientRect();
@@ -915,6 +1037,7 @@
       reads.push({ thead, shift, skip: false });
     }
     for (const item of reads) {
+      if (item.skip && item.thead.dataset.pinSkip === "1" && !item.shift) continue;
       const cells = item.thead.querySelectorAll("th");
       const next = item.shift ? "translateY(" + item.shift + "px)" : "";
       cells.forEach(th => { if (th.style.transform !== next) th.style.transform = next; });
@@ -923,9 +1046,11 @@
   };
   const raf = window.requestAnimationFrame ? window.requestAnimationFrame.bind(window) : (fn => setTimeout(fn, 16));
   const queuePin = () => { if (!pinQueued) pinQueued = raf(pinTableHeads); };
+  observeTableWraps();
   window.addEventListener("scroll", queuePin, { passive: true });
   window.addEventListener("resize", queuePin);
   queuePin();
+  window.DropWatchPin = { nearbyCount: () => nearbyWraps.size, pinTableHeads };
   // Restock-alert signup: Cloudflare Turnstile (anti-spam) + our own /api/subscribe. Without JavaScript the form still
   // posts to /api/subscribe and gets a plain result page (which says the anti-spam check needs JavaScript).
   const signupForms = document.querySelectorAll("form[data-turnstile]");
@@ -950,7 +1075,8 @@
       form.addEventListener("submit", async e => {
         e.preventDefault();
         if (btn.disabled) return;
-        const watchingItem = watchedItems.length > 0;
+        const watchingItem = draftScope === "draft" && watchedItems.length > 0;
+        if (draftScope === "ask" && watchedItems.length) { say("Choose the saved watchlist draft or this tracker before you subscribe.", false); return; }
         if (!watchingItem && ![...form.querySelectorAll("input[name='tags[]']")].some(c => c.checked)) { say("Pick at least one tracker so we know what to email you about.", false); return; }
         btn.disabled = true; status.hidden = true;
         for (let i = 0; i < 40 && !tokenOf(); i++) await new Promise(r => setTimeout(r, 250));
@@ -962,7 +1088,13 @@
           const data = await res.json().catch(() => ({}));
           say(data.message || "Something went wrong. Please try again.", !!data.ok);
           if (data.ok && data.rejoin === true) addRejoin();
-          if (data.ok) form.querySelector("input[type=email]").value = "";
+          if (data.ok) {
+            form.querySelector("input[type=email]").value = "";
+            watchedItems.splice(0, watchedItems.length);
+            draftScope = "";
+            try { localStorage.removeItem(WATCH_KEY); localStorage.removeItem(CADENCE_KEY); } catch (e) {}
+            if (typeof renderWatch === "function") renderWatch();
+          }
         } catch (_) { say("We couldn't reach the server. Please try again.", false); }
         if (window.turnstile) { try { window.turnstile.reset(); } catch (_) {} }
         btn.disabled = false;
@@ -973,9 +1105,11 @@
       if (!signupForm) return;
       const itemInput = signupForm.querySelector("input[name=item]");
       const fields = signupForm.querySelector(".item-watch-fields");
-      if (itemInput) itemInput.value = watchedItems[0] ? watchedItems[0].id : "";
+      const submitDraft = draftScope === "draft" && watchedItems.length;
+      if (itemInput) itemInput.value = submitDraft && watchedItems[0] ? watchedItems[0].id : "";
       if (!fields) return;
       fields.replaceChildren();
+      if (!submitDraft) return;
       watchedItems.forEach(it => {
         const input = document.createElement("input");
         input.type = "hidden";
@@ -992,7 +1126,21 @@
       const limitNote = signupForm.querySelector(".item-watch-limit");
       if (!watch || !count || !chips) return;
       const n = watchedItems.length;
-      const watching = n > 0;
+      if (n && !draftScope) draftScope = "ask";
+      if (!n) draftScope = "";
+      const asking = n > 0 && draftScope === "ask";
+      const watching = n > 0 && draftScope === "draft";
+      const scopeBox = signupForm.querySelector(".draft-scope");
+      if (scopeBox) {
+        scopeBox.hidden = !asking;
+        const detail = scopeBox.querySelector(".draft-scope-detail");
+        if (detail) {
+          const names = watchedItems.map(it => it.label).join(", ");
+          detail.textContent = asking
+            ? ("Saved draft: " + n + " item" + (n === 1 ? "" : "s") + (names ? " (" + names + ")" : "") + ". Using the draft submits instant alerts for those items only. Using this tracker submits the tracker boxes below.")
+            : "";
+        }
+      }
       watch.hidden = !watching;
       signupForm.classList.toggle("item-mode", watching);
       count.textContent = `${n} of ${ITEM_WATCH_LIMIT} selected \u00b7 Alerts still need setup`;
@@ -1046,8 +1194,12 @@
       if (!signupForm) return;
       const summary = signupForm.querySelector(".signup-summary");
       if (!summary) return;
-      if (watchedItems.length) {
+      if (draftScope === "draft" && watchedItems.length) {
         summary.textContent = watchedItems.length + " item" + (watchedItems.length === 1 ? "" : "s") + " \u00b7 Instant alerts";
+        return;
+      }
+      if (draftScope === "ask" && watchedItems.length) {
+        summary.textContent = "Choose the saved watchlist draft or this tracker before you subscribe.";
         return;
       }
       const names = [...signupForm.querySelectorAll("input[name='tags[]']:checked")].map(box => (box.parentElement && box.parentElement.textContent || "").trim()).filter(Boolean);
@@ -1082,6 +1234,7 @@
         return;
       }
       watchedItems.push({ id: item, label: label || item });
+      draftScope = "draft";
       renderWatch();
       confirmNear(btn, "Added to draft watchlist.");
     };
@@ -1089,6 +1242,11 @@
       const idx = watchedItems.findIndex(it => it.id === item);
       if (idx < 0) return;
       watchedItems.splice(idx, 1);
+      document.querySelectorAll("[data-alert-item]").forEach(btn => {
+        if ((btn.getAttribute("data-alert-item") || "") !== item) return;
+        const note = btn.parentElement && btn.parentElement.querySelector(".watch-confirm");
+        if (note) note.remove();
+      });
       renderWatch();
       const next = document.querySelector("[data-alert-item='" + item + "']")
         || (fromEl && fromEl.parentElement && fromEl.parentElement.querySelector("button"))
@@ -1097,6 +1255,8 @@
     };
     const clearWatchedItems = () => {
       watchedItems.splice(0, watchedItems.length);
+      draftScope = "";
+      document.querySelectorAll(".watch-confirm").forEach(note => note.remove());
       renderWatch();
     };
     document.addEventListener("click", ev => {
@@ -1121,6 +1281,26 @@
       }
       const clear = ev.target.closest && ev.target.closest(".item-watch-clear");
       if (clear) {
+        ev.preventDefault();
+        clearWatchedItems();
+        return;
+      }
+      const useDraft = ev.target.closest && ev.target.closest(".draft-scope-use");
+      if (useDraft) {
+        ev.preventDefault();
+        draftScope = "draft";
+        renderWatch();
+        return;
+      }
+      const useTracker = ev.target.closest && ev.target.closest(".draft-scope-tracker");
+      if (useTracker) {
+        ev.preventDefault();
+        draftScope = "tracker";
+        renderWatch();
+        return;
+      }
+      const discardDraft = ev.target.closest && ev.target.closest(".draft-scope-discard");
+      if (discardDraft) {
         ev.preventDefault();
         clearWatchedItems();
       }
@@ -1232,7 +1412,9 @@
       findList.replaceChildren();
       active = -1;
       findInput.removeAttribute("aria-activedescendant");
-      if (query.length < 2 || !tokens.length) { closeList(); say(""); return; }
+      if (!raw) { closeList(); say(""); return; }
+      if (!tokens.length) { closeList(); say("No matches. Try searching in English, or clear the search."); return; }
+      if (query.length < 2) { closeList(); say(""); return; }
       const shopRows = [];
       findData.shops.forEach(shop => {
         const name = fold(shop.n);
@@ -1252,7 +1434,7 @@
         return { n: item.n, t: item.t, s: item.s, u: item.u, score };
       }).filter(Boolean).sort((a, b) => b.score - a.score || ((TYPE_RANK[a.t] ?? 9) - (TYPE_RANK[b.t] ?? 9)) || a.n.localeCompare(b.n));
       const rows = shopRows.slice(0, 3).concat(itemRows.slice(0, Math.max(0, 8 - Math.min(shopRows.length, 3))));
-      if (!rows.length) { closeList(); say("No matches"); return; }
+      if (!rows.length) { closeList(); say("No matches. Try searching in English, or clear the search."); return; }
       rows.forEach((row, i) => {
         const link = document.createElement("a");
         link.href = safeHref(row.u);

@@ -1,6 +1,6 @@
 "use strict";
 const assert = require("assert");
-const { formatInstant, applyLocalTimes } = require("../site/assets/local-time.js");
+const { formatInstant, applyLocalTimes, formatElapsed, applyElapsedTimes } = require("../site/assets/local-time.js");
 
 const NOW = "2026-06-15T15:00:00Z";
 
@@ -64,5 +64,26 @@ assert.equal(broken.textContent, "Nov 8, 3:14 AM ET");
 assert.equal(unzoned.textContent, "Nov 8, 3:14 AM ET");
 assert.equal(editorial.textContent, "Aug 25, 2026");
 assert.equal(applyLocalTimes(root, "", "en-US", NOW), 0);
+
+assert.equal(formatElapsed("2026-06-15T14:56:00Z", NOW), "4 min ago");
+assert.equal(formatElapsed("2026-06-15T14:20:00Z", NOW), "40 min ago");
+assert.equal(formatElapsed("2026-06-15T13:50:00Z", NOW), "1 hr ago");
+assert.equal(formatElapsed("2026-06-15T14:59:30Z", NOW), "just now");
+assert.equal(formatElapsed("2026-06-14T15:00:00Z", NOW), "1 day ago");
+assert.equal(formatElapsed("2026-11-08T08:14:52", NOW), null);
+
+const elapsed = el({ class: "time-elapsed", datetime: "2026-06-15T14:56:00Z" }, "Jun 15, 10:56 AM ET");
+const elapsedRoot = {
+  querySelectorAll(sel) {
+    assert.equal(sel, "time.time-elapsed[datetime]");
+    return [elapsed];
+  }
+};
+assert.equal(applyElapsedTimes(elapsedRoot, NOW), 1);
+assert.equal(elapsed.textContent, "4 min ago");
+assert.equal(applyElapsedTimes(elapsedRoot, "2026-06-15T15:40:00Z"), 1);
+assert.equal(elapsed.textContent, "44 min ago");
+assert.equal(applyElapsedTimes(elapsedRoot, "2026-06-15T16:00:00Z"), 1);
+assert.equal(elapsed.textContent, "1 hr ago");
 
 console.log("local-time tests ok");
