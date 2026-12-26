@@ -529,6 +529,11 @@ def guide_modified(fn):
     import json as _j
     return _j.loads(GUIDE_DATES.read_text())[fn.__name__]["date"]
 
+def updated_on(iso):
+    """Visible "updated Mon D, YYYY" label for a YYYY-MM-DD content date."""
+    d = dt.date.fromisoformat(str(iso)[:10])
+    return f"updated {d.strftime('%b')} {d.day}, {d.year}"
+
 def iso_date_detroit(iso):
     """Calendar date of a check timestamp in America/Detroit, the zone the guide dates use."""
     when = dt.datetime.fromisoformat(iso)
@@ -842,6 +847,8 @@ def live_stock_page(fname):
 
 def page_reviewed_day(fname):
     """Build or reviewed date for a static or editorial page."""
+    if fname == "hobonichi-2027/":
+        return guide_modified(build_hobonichi)
     if fname in STATIC_LASTMOD:
         return STATIC_LASTMOD[fname][:10]
     if fname == "shop/":
@@ -2185,7 +2192,7 @@ def build_privacy():
     body = f"""
 <article class="prose">
 {crumbs((fname, "Privacy"))}
-{eyebrow("Privacy", "updated Dec 21, 2026")}
+{eyebrow("Privacy", updated_on(STATIC_LASTMOD["privacy/"]))}
 <h1>Privacy</h1>
 <p class="lede">What this site collects, who handles it, and how to reach us. In short: your email address if you sign up for alerts, plus page-view and performance statistics from Cloudflare Web Analytics. The site sets no cookies and runs no ad trackers.</p>
 <h2>Email alerts (Kit)</h2>
@@ -2272,7 +2279,8 @@ def terms_jump_menu():
     return ('<details class="terms-jump"><summary>Jump to a section</summary>'
             f'<ol>{items}</ol></details>')
 
-TERMS_UPDATED = "Dec 1, 2026"
+TERMS_UPDATED_ISO = "2026-12-01"
+TERMS_UPDATED = updated_on(TERMS_UPDATED_ISO).removeprefix("updated ")
 
 def build_terms():
     """Terms of Use: same template as Privacy. Owner-approved text (Nov 23, 2026), plus DMCA agent block (Dec 1, 2026). Not legal advice."""
@@ -2381,6 +2389,8 @@ def shop_order_note():
             f'directly are listed first: {E(names)}. We don&rsquo;t charge for this, and in-stock shops always '
             f'appear ahead of sold-out ones.</p>')
 
+TRANSPARENCY_LASTMOD = "2026-12-25"  # Dec 25: MIDORI and Traveler's Company rows link the removal notice
+
 def build_transparency():
     """Transparency page: businesses that asked us to remove or change information, and what we did.
     Owner-approved mockup (Nov 23, 2026). Dates are US Eastern Time."""
@@ -2392,13 +2402,14 @@ def build_transparency():
                 f'<td class="date" data-label="Date requested">{requested}</td>\n'
                 f'<td data-label="What we removed (and what stayed)">{done}<span class="stays"><b>Stayed:</b> {stays}</span></td>\n'
                 f'<td class="date" data-label="Date we complied">{complied}</td></tr>')
+    notice = (f'<a href="/{TN_SLUG}/">a notice page</a> explaining why these brands are no longer tracked.')
     rows = "\n".join([
         row("MIDORI*", "(a division of Designphil)", "Removal of all MIDORI products from the site.", "Nov 19, 2026",
             "Every MIDORI listing, stock tracker row, restock alert and restock email.",
-            "a notice page explaining why these brands are no longer tracked.", "Nov 19, 2026"),
+            notice, "Nov 19, 2026"),
         row("Traveler&rsquo;s Company*", "(a division of Designphil)", "Removal of all Traveler&rsquo;s Company products from the site.", "Nov 19, 2026",
             "Every Traveler&rsquo;s Company listing, stock tracker row, restock alert and restock email.",
-            "a notice page explaining why these brands are no longer tracked.", "Nov 19, 2026"),
+            notice, "Nov 19, 2026"),
         row("Kinokuniya Singapore", "", "Declined our request to check their stock.", "Nov 23, 2026",
             "All stock checking and stock status for this shop.",
             "a link to the shop, marked &ldquo;link only&rdquo;.", "Nov 23, 2026"),
@@ -2420,7 +2431,7 @@ def build_transparency():
     body = f"""
 <article class="prose">
 {crumbs((fname, "Transparency"))}
-{eyebrow("Transparency", "updated Dec 12, 2026")}
+{eyebrow("Transparency", updated_on(TRANSPARENCY_LASTMOD))}
 <h1>Transparency</h1>
 <p class="lede">We value transparency, and we believe you have a right to know what is and is not on this site so you can make your own decisions. The businesses below have asked us to remove or change information on Stationery Drop Watch. We have listed each one here, with what they asked for, what we removed or changed, what remains, and when.</p>
 <div class="table-wrap"><table class="tp-table">
@@ -2461,7 +2472,7 @@ def build_for_shops():
     body = f"""
 <article class="prose">
 {crumbs((fname, title))}
-{eyebrow("For shops and brands", "updated Nov 24, 2026")}
+{eyebrow("For shops and brands", updated_on(FOR_SHOPS_DATE))}
 <h1>For shops and brands</h1>
 <p class="lede">Stationery Drop Watch is a free restock tracker for people who buy planners, journals and inks for themselves. If you run a shop, this page explains exactly what our checker does on your site, what it doesn't do, and how you stay in control.</p>
 
@@ -5133,7 +5144,7 @@ def hobo_design_nav():
     return (f'<details class="design-fold" id="by-product"><summary>Design pages ({len(links)})</summary>'
             f'<ul class="link-list">{"".join(links)}</ul></details>')
 
-STATIC_LASTMOD = {"hobonichi-2027/": "2026-11-27", "about/": "2026-12-13", "privacy/": "2026-12-21", "terms/": "2026-12-01", "transparency/": "2026-11-25", TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
+STATIC_LASTMOD = {"about/": "2026-12-13", "privacy/": "2026-12-21", "terms/": TERMS_UPDATED_ISO, "transparency/": TRANSPARENCY_LASTMOD, TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
 
 def build_sitemap():
     home_mod = latest(*[p.get("status_since") for p in stock["products"]], *[c["at"] for c in changes], CONTENT_LASTMOD)
@@ -5155,6 +5166,7 @@ def build_sitemap():
                 urls.append((url_for(INK_SLUG + "/" + slug + "/"), brand_listings_lastmod(rows)))
     if LAMY_LIVE:
         urls.append((url_for(LAMY_SLUG + "/"), lamy_lastmod()))
+    urls.append((url_for("hobonichi-2027/"), guide_modified(build_hobonichi)))  # same day as the visible "updated" line
     urls += [(url_for(f), d) for f, d in STATIC_LASTMOD.items()]
     urls += [(url_for(slug + "/"), TAKEDOWN_DATE) for slug in (TN_SLUG,)]  # the indexed takedown notices
     hobo_mod = latest(*[p.get("status_since") for p in hobo_products()], GUIDES_LASTMOD)
