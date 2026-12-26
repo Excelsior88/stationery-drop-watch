@@ -665,6 +665,11 @@ def classify_html(html):
 # the same shop's own product feed. Candidates are suggestions for the owner to approve; nothing is ever swapped.
 GONE_CODES = (404, 410)
 DEAD_LINKS_FILE = ROOT / "data" / "dead-links.json"
+
+
+def dead_links_path():
+    """Resolve at call time so tests that patch ROOT never write the repo's real data/dead-links.json."""
+    return ROOT / "data" / "dead-links.json"
 CANDIDATE_MAX = 5
 CANDIDATE_PAGES = 10          # product-feed pages (250 products each) read per shop when looking for candidates
 CANDIDATE_RECHECK_HOURS = 24  # a standing alert re-searches the shop's feed at most once a day
@@ -804,7 +809,7 @@ def update_dead_links(doc, results, stores, at, catalog_for=None, recheck_hours=
     return doc
 
 def write_dead_links(stores, results, at, path=None, catalog_for=shopify_catalog):
-    path = path or DEAD_LINKS_FILE
+    path = path or dead_links_path()
     try:
         old = json.loads(path.read_text()) if path.exists() else {}
         new = update_dead_links(old, results, stores, at, catalog_for=catalog_for)
@@ -1000,9 +1005,9 @@ def note_transition(old, rec, changes, link_only=None):
                 rec["status_held"] = prior
     elif prior and prior != rec["status"]:
         # Every real status change is logged. coming_soon -> sold_out is one of
-        # those changes. It is not a restock: alerts and the restock feed only
-        # take a flip to in_stock or preorder (see new_in_stock.fresh_in_stock
-        # and build_site.is_restock_event). "from" is always a real status, never unknown.
+        # those changes. It is not a restock: alerts and the restock feed share
+        # restock_rule.is_restock_event (sold_out/coming_soon -> in_stock/preorder).
+        # "from" is always a real status, never unknown.
         # status_since is this check's time (set above), which the drop-alert gate matches against "at".
         changes.append(dict(at=rec["checked_at"], store_id=rec["store_id"], store=rec["store"], label=rec["label"],
                             url=rec["url"], **({"section": rec["section"]} if rec.get("section") else {}),

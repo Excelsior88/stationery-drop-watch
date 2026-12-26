@@ -240,6 +240,19 @@ class DeadLinksRecordTests(unittest.TestCase):
         self.assertTrue(any(o.startswith("::warning::dead link:") and DEAD in o for o in out), out)
         self.assertEqual(json.loads(tmp.read_text())["events"][0]["kind"], "gone")
 
+    def test_default_dead_links_path_follows_patched_root(self):
+        """checker.main() must not write the repo's real data/dead-links.json when tests patch ROOT."""
+        repo_file = ROOT / "data" / "dead-links.json"
+        before = repo_file.read_bytes() if repo_file.exists() else None
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / "data").mkdir()
+        with mock.patch.object(checker, "ROOT", tmp):
+            self.assertEqual(checker.dead_links_path(), tmp / "data" / "dead-links.json")
+            checker.write_dead_links([STORE], [self.row()], T2, catalog_for=lambda s: CATALOG)
+        self.assertTrue((tmp / "data" / "dead-links.json").exists())
+        after = repo_file.read_bytes() if repo_file.exists() else None
+        self.assertEqual(before, after)
+
     def test_dead_links_file_is_not_published(self):
         src = (ROOT / "scripts/build_site.py").read_text()
         self.assertNotIn("dead-links", src)

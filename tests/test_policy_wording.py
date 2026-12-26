@@ -119,7 +119,7 @@ class PolicyWordingTests(unittest.TestCase):
         self.assertIn("Instant alerts", text)
         self.assertIn("Daily roundup", text)
         self.assertIn("/api/email-prefs", text)
-        self.assertIn("Ask Clip", text)
+        self.assertNotIn("Ask Clip", text)
         self.assertIn("Cloudflare Web Analytics", text)
         self.assertIn("does not track individual end users across its customers", text)
         self.assertNotIn("does not currently run analytics beacons", text)

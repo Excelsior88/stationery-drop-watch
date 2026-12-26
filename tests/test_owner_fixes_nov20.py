@@ -113,7 +113,8 @@ class GuideAndShopListTests(unittest.TestCase):
         doc = html.unescape(raw)
         self.assertIn("updated Dec 26, 2026", doc)  # Dec 26: Tomoe River planners added to the alert list. Dec 15: Archer and Olive in-stock versions fold into a disclosure. Dec 12: everyday notebooks added to the alert list. Dec 10: question headings (SEO sweep). Nov 28: Print Drop strip added to the guide template
         self.assertIn("as of Nov 20, 2026", doc)
-        self.assertNotIn("Nov 4, 2026", doc)
+        # Specs "as of" must stay Nov 20; the guide-meta Published line may still show the Article datePublished (Nov 4).
+        self.assertNotIn("as of Nov 4, 2026", doc)
         self.assertNotIn("dimensions not listed", doc)
         self.assertNotIn("traveler's notebook", doc.lower())
         self.assertIn("a TN size", doc)
