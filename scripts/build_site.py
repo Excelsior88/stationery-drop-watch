@@ -1075,7 +1075,7 @@ TRACKER_ACCENT = {
 
 
 def tracker_accent_class(fname):
-    """Body class for subtle per-tracker accents on headings, dividers, cards, and nav."""
+    """Body class for per-tracker accents on the hero, headings, buttons, dividers, cards, and nav."""
     key = fname.rstrip("/")
     if key in TRACKER_ACCENT:
         return f"trk-{TRACKER_ACCENT[key]}"
