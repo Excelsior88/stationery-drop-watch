@@ -294,6 +294,25 @@ N_INK = len({r["store_id"] for r in INK_ROWS})  # shops on the ink tracker
 N_SEC = {k: len({p["store_id"] for p in section_products(k)} | ({r["store_id"] for r in LINK_ROWS if section_of(r) == k} if COUNT_LINK_ONLY_IN_SHOP_TOTALS else set())) for k in ("hobonichi", *SECTIONS)}  # shops per section, from data
 LIVE = [k for k in SECTIONS if section_products(k)]  # sections that have tracked listings (and so a page)
 
+def catalog_has_section(sec):
+    """True when stores.json still lists checked products for this section."""
+    for s in stores["stores"]:
+        if s.get("link_only"):
+            continue
+        for p in s.get("products") or []:
+            if section_of(dict(p, store_id=s["id"])) == sec:
+                return True
+    return False
+
+# A checker run that started before a new tracker landed can rewrite stock.json without
+# those listings. LIVE would then drop the section, and the Trackers menu, footer and
+# sitemap would lose it. Refuse that rebuild: the catalog is still published.
+_missing_live = [k for k in SECTIONS if catalog_has_section(k) and k not in LIVE]
+if _missing_live:
+    raise SystemExit("stock.json is missing listings for catalogued trackers: "
+                     + ", ".join(_missing_live)
+                     + ". Refusing to rebuild the Trackers menu without them.")
+
 def section_shops(sec):
     """Store entries with listings in a section. Bosc, then Laywine's, then the rest in stores.json order."""
     ids = {p["store_id"] for p in section_products(sec)}
@@ -606,6 +625,9 @@ GONE_PATHS = tuple([f"{parent}/{slug}" for parent, slugs in TAKEDOWN_ITEMS.items
 HOBO_TRACKER = "hobonichi-restock-tracker/"
 # Header: one link per restock tracker, then the rest of the site. Wraps on narrow screens; nothing is hidden.
 # NAV is not part of the tracker count. The calendar, guides, and shop are resources, not extra trackers.
+# LIVE follows SECTIONS order, so Tomoe River planners sits with the other restock trackers
+# (after Field Notes, before Limited inks). The same list feeds the desktop Trackers dropdown,
+# the mobile Menu panel, and the footer. Lamy releases is added beside them and is not a tracker.
 NAV_TRACKERS = ([(HOBO_TRACKER, "Hobonichi tracker")] + [(SECTIONS[k]["slug"] + "/", SECTIONS[k]["nav"]) for k in LIVE]
                 + ([(INK_SLUG + "/", INK_NAV)] if INK_LIVE else []))
 # Desktop header (owner t3027u, Dec 12, 2026): a Trackers dropdown, then these four links on one row.
