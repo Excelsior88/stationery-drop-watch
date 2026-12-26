@@ -2,9 +2,12 @@
 """Build the static site in site/ from stores.json, data/*.json and content/*.json.
 Never invents data: every status shown comes from data/stock.json written by checker.py.
 A recent-restock row keeps the historical event time, and its status is the latest check."""
-import json, html, os, re, datetime as dt, shutil, hashlib
+import json, html, os, re, datetime as dt, shutil, hashlib, sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalog  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = Path(os.environ["DROPWATCH_SITE_OUT"]) if os.environ.get("DROPWATCH_SITE_OUT") else ROOT / "site"  # draft builds write elsewhere
@@ -90,15 +93,16 @@ for _p in stock["products"]:
 # Traveler's Company and MIDORI were removed on Nov 19, 2026, at TRAVELER'S COMPANY USA's request (owner
 # approved). Their old URLs show TAKEDOWN_NOTICE instead. Rows left in data/ from before the removal, and any row
 # whose URL is no longer in stores.json, never reach a page, a restock feed or the site/data copies.
-TAKEDOWN_SECTIONS = ("travelers", "midori")
-TAKEDOWN_STORES = {"travelerscompanyusa", "mdproductusa"}  # the two brands' own stores
-_TRACKED_URLS = {p["url"] for s in stores["stores"] for p in s["products"]}
+TAKEDOWN_SECTIONS = catalog.TAKEDOWN_SECTIONS
+TAKEDOWN_STORES = catalog.TAKEDOWN_STORES  # the two brands' own stores
+_TRACKED_URLS = catalog.tracked_urls(stores)
 
 def taken_down(r):
     return r.get("section") in TAKEDOWN_SECTIONS or r.get("store_id") in TAKEDOWN_STORES or r.get("url") not in _TRACKED_URLS
 
-stock["products"] = [p for p in stock["products"] if not taken_down(p)]
-changes = [c for c in changes if not taken_down(c)]
+stock["products"] = catalog.filter_stock_rows(stock["products"], stores)
+changes = catalog.filter_stock_rows(changes, stores)
+stock["summary"] = catalog.recount(stock["products"])
 
 # Link-only shops ("link_only": true in stores.json; permission to check stock is pending). The checker never requests
 # them. Their listings stay on the site as plain links to the shop's own product page: no status, no "last checked", no
@@ -141,8 +145,7 @@ INKS = {i["id"]: i for i in INK_CFG["inks"]}
 _INK_URLS = {l["url"] for i in INK_CFG["inks"] for l in i["listings"]}
 _STORE_IDS = {x["id"] for x in stores["stores"]}
 def _ink_public(r):
-    return (not r.get("hidden") and r.get("ink_id") in INKS and r.get("url") in _INK_URLS
-            and r.get("store_id") in _STORE_IDS and r.get("store_id") not in TAKEDOWN_STORES)
+    return catalog.ink_row_eligible(r, stores, INK_CFG)
 for _r in INK_STOCK["products"]:
     if _r.get("title"):
         _r["title"] = display_title(_r["title"])
@@ -9906,9 +9909,12 @@ def build_takedown_notice(slug, noindex=False):
 # The full file stays in data/ for the build, tests and checker.
 PUBLIC_STOCK_DROP = ("error", "available_variants", "total_variants", "status_held")
 
-def public_stock(raw):
+def public_stock(raw, stores_cfg=None):
+    stores_cfg = stores_cfg or stores
+    products = catalog.filter_stock_rows(raw.get("products") or [], stores_cfg)
     out = {k: v for k, v in raw.items() if k != "products"}
-    out["products"] = [{k: v for k, v in row.items() if k not in PUBLIC_STOCK_DROP} for row in raw.get("products") or []]
+    out["products"] = [{k: v for k, v in row.items() if k not in PUBLIC_STOCK_DROP} for row in products]
+    out["summary"] = catalog.recount(out["products"])
     return out
 
 def publish_stock_data():
@@ -9918,21 +9924,25 @@ def publish_stock_data():
 
 def publish_ink_data():
     """Ink status and changes for the drop-alert routine (it reads the LIVE site data): site/data/inks/{stock,changes}.json.
-    Pending finds ("hidden": true) are never published."""
+
+    Active ink stock uses the same eligibility filter as the HTML pages. Pending finds ("hidden": true)
+    are never published. Public ink changes keep historical events that are not hidden, including
+    listings that later left the catalog; that history is intentional and is not an active listing.
+    """
     out = SITE / "data" / "inks"
     out.mkdir(parents=True, exist_ok=True)
     stock_p, changes_p = ROOT / "data/inks/stock.json", ROOT / "data/inks/changes.json"
     if stock_p.exists():
         stock = json.loads(stock_p.read_text())
-        products = [r for r in stock.get("products") or [] if not r.get("hidden")]
+        products = catalog.filter_ink_rows(stock.get("products") or [], stores, INK_CFG)
         stock["products"] = products
         # Summary in data/inks/stock.json counts every checked row, including hidden pending finds.
         # Recount from the rows this file actually writes, so the public totals match the array.
-        stock["summary"] = {k: sum(1 for r in products if r.get("status") == k)
-                            for k in ("in_stock", "preorder", "coming_soon", "sold_out", "unknown")}
+        stock["summary"] = catalog.recount(products)
         (out / "stock.json").write_text(json.dumps(stock, indent=1, ensure_ascii=False) + "\n")
     if changes_p.exists():
-        changes = [c for c in json.loads(changes_p.read_text()) if not c.get("hidden")]
+        # Historical retention: keep non-hidden ink events even if the listing later left the catalog.
+        changes = [c for c in json.loads(changes_p.read_text()) if catalog.ink_history_eligible(c)]
         (out / "changes.json").write_text(json.dumps(changes, indent=1, ensure_ascii=False) + "\n")
 
 
@@ -10302,7 +10312,8 @@ def main():
     publish_stock_data()
     (SITE / "data" / "search-index.json").write_text(
         json.dumps(search_index(), ensure_ascii=False, separators=(",", ":")) + "\n")
-    # Published feed: same filtering as the pages (takedowns, link-only shops), never the raw file.
+    # Published feed: same active filtering as the pages (takedowns, untracked URLs, link-only shops).
+    # data/changes.json keeps the checker's full history; this public copy is the active feed.
     (SITE / "data/changes.json").write_text(json.dumps(changes, indent=1, ensure_ascii=False))
     publish_ink_data()
     (SITE / "index.html").write_text(build_index())

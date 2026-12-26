@@ -6,12 +6,13 @@ There is no product, cover, or Weeks filter, and no cooldown: two restocks are t
 The webhook body is that list plus the run clock.
 
 --only stock|ink limits the list to that checker. --exclude FILE drops changes already pinged
-this run (same at/store/label/to key). --mark-pinged FRESH PINGED records them after a ping
-succeeds. --live-ready stock|ink FRESH exits 0 only when the live site already shows each
-change: the change is in the live changes file, and the stock row is in_stock with
-status_since equal to the change time. The checker workflow deploys that section, waits
-for this check, and only then pings. The end-of-run ping passes --exclude so it does not
-send a change that this check already released.
+this run (same at/store/label/to key). --pending FILE adds unresolved webhook events from a
+previous run. --mark-pinged FRESH PINGED records them after a ping succeeds. --live-ready
+stock|ink FRESH exits 0 only when the live site already shows each change: the change is in
+the live changes file, and the stock row is in_stock with status_since equal to the change
+time. The checker workflow deploys that section, waits for this check, and only then pings.
+The end-of-run ping passes --exclude so it does not send a change that this check already
+released.
 """
 import datetime
 import json
@@ -20,10 +21,19 @@ import subprocess
 import sys
 import time
 import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalog  # noqa: E402
 
 
 def key(change):
     return "|".join(str(change.get(k, "")) for k in ("at", "store_id", "label", "to"))
+
+
+def event_id(change):
+    """Stable identifier for webhook dedupe. Includes the listing URL."""
+    return "|".join(str(change.get(k, "")) for k in ("at", "store_id", "url", "label", "to"))
 
 
 # Removed at TRAVELER'S COMPANY USA's request on Nov 19, 2026: never alert or email for these, even if a row comes back.
@@ -59,6 +69,38 @@ def taken_down(change):
             or change.get("store_id") in LINK_ONLY_STORES)
 
 
+def _cwd_catalog():
+    """Catalog files in the working tree. Fixture repos without stores.json skip the URL filter."""
+    stores_path = Path("stores.json") if os.path.exists("stores.json") else None
+    inks_path = Path("inks.json") if os.path.exists("inks.json") else None
+    return stores_path, inks_path
+
+
+def catalog_allows_stock(change):
+    """Active notification rows must still be in the current catalog when stores.json is present."""
+    stores_path, _ = _cwd_catalog()
+    if stores_path is None:
+        return True
+    try:
+        return catalog.notification_stock_change(change, catalog.load_stores(stores_path))
+    except (OSError, ValueError, KeyError, TypeError):
+        return True
+
+
+def catalog_allows_ink(change):
+    stores_path, inks_path = _cwd_catalog()
+    if stores_path is None or inks_path is None:
+        return not change.get("hidden")
+    try:
+        stores = catalog.load_stores(stores_path)
+        inks = catalog.load_inks(inks_path)
+        if not inks.get("inks"):
+            return not change.get("hidden")
+        return catalog.notification_ink_change(change, stores, inks)
+    except (OSError, ValueError, KeyError, TypeError):
+        return not change.get("hidden")
+
+
 def fresh_in_stock(old, new):
     seen = {key(change) for change in old}
     return [change for change in new
@@ -81,7 +123,12 @@ def fresh_ink_in_stock(old, new):
 
 
 def webhook_body(changes, run_at, test=False):
-    body = {"source": "stationery-drop-watch", "run_at": run_at, "changes": changes}
+    tagged = []
+    for change in changes:
+        row = dict(change)
+        row["id"] = event_id(row)
+        tagged.append(row)
+    body = {"source": "stationery-drop-watch", "run_at": run_at, "changes": tagged}
     if test:
         body["test"] = True
     return body
@@ -213,19 +260,41 @@ def load_changes(path, history_if_uncommitted):
     return old, new
 
 
-def fresh_changes(only=None):
+def merge_pending(fresh, pending, only=None):
+    """Add unresolved pending events that are not already in this run's fresh list."""
+    seen = {event_id(change) for change in fresh}
+    out = list(fresh)
+    for change in pending:
+        if only == "stock" and (change.get("tracker") == "inks" or change.get("section") == "inks"):
+            continue
+        if only == "ink" and not (change.get("tracker") == "inks" or change.get("section") == "inks"):
+            continue
+        if event_id(change) in seen:
+            continue
+        if change.get("to") != "in_stock":
+            continue
+        out.append(change)
+        seen.add(event_id(change))
+    return out
+
+
+def fresh_changes(only=None, pending_path=None):
     """New in_stock changes versus HEAD. only='stock' or only='ink' reads just that checker."""
     if only not in (None, "stock", "ink"):
         raise SystemExit("--only must be stock or ink")
     fresh = []
     if only != "ink":
         old, new = load_changes("data/changes.json", False)
-        fresh += fresh_in_stock(old, new)
+        fresh += [change for change in fresh_in_stock(old, new) if catalog_allows_stock(change)]
     if only != "stock":
         ink_path = "data/inks/changes.json"
         if os.path.exists(ink_path):
             ink_old, ink_new = load_changes(ink_path, True)
-            fresh += fresh_ink_in_stock(ink_old, ink_new)
+            fresh += [change for change in fresh_ink_in_stock(ink_old, ink_new) if catalog_allows_ink(change)]
+    if pending_path and os.path.exists(pending_path):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import deliver_webhook
+        fresh = merge_pending(fresh, deliver_webhook.pending_changes(pending_path, only=only), only=only)
     return fresh
 
 
@@ -233,6 +302,7 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     only = None
     exclude = None
+    pending = "data/pending-webhooks.json"
     args = []
     i = 0
     while i < len(argv):
@@ -246,6 +316,14 @@ def main(argv=None):
                 raise SystemExit("--exclude needs a file")
             exclude = argv[i + 1]
             i += 2
+        elif argv[i] == "--pending":
+            if i + 1 >= len(argv):
+                raise SystemExit("--pending needs a file")
+            pending = argv[i + 1]
+            i += 2
+        elif argv[i] == "--no-pending":
+            pending = None
+            i += 1
         elif argv[i] == "--mark-pinged":
             if i + 2 >= len(argv):
                 raise SystemExit("--mark-pinged needs the fresh file and the sent file")
@@ -263,7 +341,7 @@ def main(argv=None):
         body = webhook_body(changes, run_at, test=os.environ.get("TEST_PING") == "true")
         json.dump(body, open(args[2], "w"))
         return 0
-    fresh = fresh_changes(only)
+    fresh = fresh_changes(only, pending_path=pending)
     if exclude and os.path.exists(exclude):
         fresh = without_pinged(fresh, json.load(open(exclude)))
     json.dump(fresh, open(args[0], "w"), indent=1)

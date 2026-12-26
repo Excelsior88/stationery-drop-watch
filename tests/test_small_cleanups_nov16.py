@@ -45,6 +45,9 @@ class WorkflowNode24Tests(unittest.TestCase):
         self.assertEqual(self._uses(self.check), [
             "actions/checkout@v7",
             "actions/setup-python@v7",
+            "actions/setup-node@v7",
+            "actions/checkout@v7",
+            "actions/setup-python@v7",
             "actions/configure-pages@v6",
             "actions/upload-pages-artifact@v5",
         ])
@@ -57,13 +60,10 @@ class WorkflowNode24Tests(unittest.TestCase):
         ])
 
     def test_checker_push_retry_and_split_concurrency(self):
-        # Scheduled checks keep one lock. A push rebuild uses the other group
-        # so it does not wait on a live scrape. Neither group cancels a run.
+        # Production publication is serialized across scrape, push rebuild, and Pages deploy.
         concurrency = self.check["concurrency"]
         self.assertFalse(concurrency["cancel-in-progress"])
-        self.assertIn("github.event_name == 'push'", concurrency["group"])
-        self.assertIn("drop-watch-site", concurrency["group"])
-        self.assertIn("|| 'drop-watch'", concurrency["group"])
+        self.assertEqual(concurrency["group"], "sdw-production-publish")
         steps = self.check["jobs"]["check"]["steps"]
         names = [s.get("name") or s.get("uses") for s in steps]
         self.assertLess(names.index("Start from the latest main"), names.index("Run stock checker"))
