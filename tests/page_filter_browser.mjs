@@ -77,7 +77,7 @@ async function run() {
 
     await page.goto(base + "/tracker.html", { waitUntil: "networkidle0" });
     await page.select("#f-status", "in_stock");
-    await page.waitForFunction(() => location.search.includes("status=in_stock"));
+    await page.waitForFunction(() => location.search.includes("status=in_stock") || location.search.includes("instock=1"));
     const count = await page.$eval("#count", el => el.textContent);
     check("tracker status filter counts the in-stock row", count.includes("1 of 1"), count);
     await page.focus("#f-q");

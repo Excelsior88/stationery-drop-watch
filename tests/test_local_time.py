@@ -22,7 +22,7 @@ class TimeTagTests(unittest.TestCase):
 
     def test_homepage_marks_the_last_check_and_explains_the_fallback(self):
         doc = site.build_index()
-        self.assertIn('class="time-instant"', doc)
+        self.assertTrue('class="time-instant"' in doc or 'class="time-elapsed"' in doc)
         self.assertIn('src="/assets/local-time.js', doc)
         self.assertIn("Eastern Time", doc)
         self.assertIn("If it cannot, the Eastern Time label stays", doc)

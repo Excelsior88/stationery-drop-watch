@@ -1,5 +1,6 @@
-/* Restock and last-check instants. The HTML text is Eastern Time. This rewrites only
-   time.time-instant elements into the visitor's zone. Editorial dates are not marked and stay put.
+/* Restock and last-check instants. The HTML text is Eastern Time. This rewrites
+   time.time-instant elements into the visitor's zone, and time.time-elapsed
+   elements into a live relative age. Editorial dates are not marked and stay put.
    A missing zone, a bad timestamp, or any thrown error leaves the Eastern Time text. */
 (function (root) {
   // A timestamp with no Z or numeric offset is not a known instant. Date() would
@@ -41,6 +42,22 @@
     return datePart + ", " + clock + " " + zone;
   }
 
+  function formatElapsed(iso, now) {
+    if (typeof iso !== "string" || iso.indexOf("T") < 0 || !hasExplicitZone(iso)) return null;
+    var date = new Date(iso);
+    if (isNaN(date.getTime())) return null;
+    var nowDate = now ? new Date(now) : new Date();
+    if (isNaN(nowDate.getTime())) nowDate = new Date();
+    var secs = Math.max(0, Math.floor((nowDate.getTime() - date.getTime()) / 1000));
+    var mins = Math.floor(secs / 60);
+    if (mins < 1) return "just now";
+    if (mins < 60) return mins + " min ago";
+    var hours = Math.floor(mins / 60);
+    if (hours < 24) return hours === 1 ? "1 hr ago" : hours + " hr ago";
+    var days = Math.floor(hours / 24);
+    return days === 1 ? "1 day ago" : days + " days ago";
+  }
+
   function applyLocalTimes(doc, timeZone, locale, now) {
     if (!doc || !doc.querySelectorAll || !timeZone) return 0;
     var nodes = doc.querySelectorAll("time.time-instant[datetime]");
@@ -55,27 +72,80 @@
     return n;
   }
 
+  function applyElapsedTimes(doc, now) {
+    if (!doc || !doc.querySelectorAll) return 0;
+    var nodes = doc.querySelectorAll("time.time-elapsed[datetime]");
+    var n = 0;
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var text = formatElapsed(el.getAttribute("datetime"), now);
+      if (!text) continue;
+      el.textContent = text;
+      n++;
+    }
+    return n;
+  }
+
   function zoneNote(converted, total) {
     if (!total || !converted) return null;
     if (converted === total) return "Times are labeled in your time zone.";
     return "Each time names its zone. Eastern Time was not switched.";
   }
 
+  var elapsedTimer = 0;
+  function stopElapsedClock() {
+    if (elapsedTimer) {
+      clearInterval(elapsedTimer);
+      elapsedTimer = 0;
+    }
+  }
+  function tickElapsed(doc) {
+    try { applyElapsedTimes(doc || root.document); } catch (e) {}
+  }
+  function startElapsedClock(doc) {
+    var page = doc || root.document;
+    if (!page) return;
+    tickElapsed(page);
+    stopElapsedClock();
+    if (page.hidden) return;
+    elapsedTimer = setInterval(function () {
+      if (page.hidden) return;
+      tickElapsed(page);
+    }, 45000);
+  }
+
   function showLocalTimes(doc) {
     try {
       var page = doc || root.document;
       var zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (!zone || !page || !page.querySelectorAll) return;
-      var nodes = page.querySelectorAll("time.time-instant[datetime]");
-      var converted = applyLocalTimes(page, zone, (root.navigator && root.navigator.language) || "en-US");
-      var note = zoneNote(converted, nodes.length);
-      if (!note) return;
-      var labels = page.querySelectorAll(".time-zone-note");
-      for (var i = 0; i < labels.length; i++) labels[i].textContent = note;
+      if (!page || !page.querySelectorAll) return;
+      if (zone) {
+        var nodes = page.querySelectorAll("time.time-instant[datetime]");
+        var converted = applyLocalTimes(page, zone, (root.navigator && root.navigator.language) || "en-US");
+        var note = zoneNote(converted, nodes.length);
+        if (note) {
+          var labels = page.querySelectorAll(".time-zone-note");
+          for (var i = 0; i < labels.length; i++) labels[i].textContent = note;
+        }
+      }
+      if (page === root.document || !doc) startElapsedClock(page);
+      else applyElapsedTimes(page);
     } catch (e) {}
   }
 
-  var api = { formatInstant: formatInstant, applyLocalTimes: applyLocalTimes, showLocalTimes: showLocalTimes, zoneNote: zoneNote, hasExplicitZone: hasExplicitZone };
+  if (root.document && root.document.addEventListener) {
+    root.document.addEventListener("visibilitychange", function () {
+      if (root.document.hidden) stopElapsedClock();
+      else startElapsedClock(root.document);
+    });
+  }
+
+  var api = {
+    formatInstant: formatInstant, formatElapsed: formatElapsed,
+    applyLocalTimes: applyLocalTimes, applyElapsedTimes: applyElapsedTimes,
+    showLocalTimes: showLocalTimes, zoneNote: zoneNote, hasExplicitZone: hasExplicitZone,
+    startElapsedClock: startElapsedClock, stopElapsedClock: stopElapsedClock
+  };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.DropWatchTime = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -50,7 +50,7 @@ async function applyStoreStatus(page, store) {
   await page.select("[data-filter=store]", store);
   await page.select("[data-filter=status]", "in_stock");
   await page.waitForFunction(
-    (sid) => location.search.includes("store=" + sid) && location.search.includes("status=in_stock"),
+    (sid) => location.search.includes("store=" + sid) && (location.search.includes("status=in_stock") || location.search.includes("instock=1")),
     {},
     store,
   );

@@ -93,6 +93,18 @@ if (S.tokens("minä perhonen").join(" ") === "mina perhonen" && S.match(accentHa
   ok("accented names fold");
 } else fail("accented names fold", S.tokens("minä perhonen").join(" "));
 
+if (S.tokens("café").join(" ") === "cafe" && S.match("Cafe notes", S.tokens("café"))) ok("cafe accent query folds");
+else fail("cafe accent query folds", S.tokens("café").join(" "));
+
+if (S.tokens("ほぼ日").join(" ") === "ほぼ日") ok("unicode letters stay in tokens");
+else fail("unicode letters stay in tokens", JSON.stringify(S.tokens("ほぼ日")));
+
+if (S.tokens("!!!").length === 0) ok("punctuation-only query has no tokens");
+else fail("punctuation-only query has no tokens", JSON.stringify(S.tokens("!!!")));
+
+if (S.queryHits && !S.queryHits("Cousin A5", "ほぼ日") && !S.queryHits("Cousin A5", "!!!")) ok("unmatched unicode or punctuation does not match the catalog");
+else fail("unmatched unicode or punctuation does not match the catalog");
+
 const cousinDest = S.destination(INDEX, "cousin yoseka");
 if (cousinDest && (cousinDest.includes("store=yoseka") || /cousin/i.test(cousinDest)) && !cousinDest.includes("q=cousin%20yoseka") && !cousinDest.includes("q=cousin+yoseka")) {
   ok("cousin yoseka destination keeps structured filters");
