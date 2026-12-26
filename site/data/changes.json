@@ -17747,5 +17747,23 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-26T11:20:09+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Midnight Blue (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-26T11:31:14+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "A6 cover · Colors: Black x Clear Blue",
+  "url": "https://hunterpaperco.com/products/hobonichi-a6-cover-colors-black-x-clear-blue",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
