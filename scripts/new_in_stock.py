@@ -9,12 +9,16 @@ The webhook body is that list plus the run clock.
 
 --only stock|ink limits the list to that checker. --exclude FILE drops changes already pinged
 this run (same at/store/label/to key). --pending FILE adds unresolved webhook events from a
-previous run. --mark-pinged FRESH PINGED records them after a ping succeeds. --live-ready
+previous run after rechecking current catalog membership, exclusions, and stock/ink
+observation. Obsolete pending events are retired with a log line and are not re-alerted.
+--mark-pinged FRESH PINGED records them after a ping succeeds. --live-ready
 stock|ink FRESH exits 0 only when the live site already shows each change: the change is in
 the live changes file, and the stock row matches the change's `to` status with status_since
-equal to the change time. The checker workflow deploys that section, waits for this check,
-and only then pings. The end-of-run ping passes --exclude so it does not send a change that
-this check already released.
+equal to the change time. --live-split FRESH --pending FILE keeps only events whose
+observation is already on the live Pages files; unready events stay pending. The checker
+workflow deploys that section, waits for this check, and only then pings. The end-of-run
+catch-up ping uses --live-split so it never accepts or clears an event before the live
+files agree.
 """
 import datetime
 import json
@@ -236,6 +240,55 @@ def wait_until_live(kind, changes, timeout_s=90, interval_s=10, fetch=None, slee
         sleep(interval_s)
 
 
+def split_live_ready(changes, fetch=None, origin=LIVE_ORIGIN):
+    """(ready, unready) using the live Pages stock/ink files for each event."""
+    groups = {"stock": [], "ink": []}
+    for change in changes:
+        groups["ink" if is_ink_change(change) else "stock"].append(change)
+    live = {}
+    for kind, group in groups.items():
+        if not group:
+            continue
+        try:
+            live[kind] = live_documents(kind, fetch=fetch, origin=origin)
+        except Exception as exc:
+            print(f"live check: {type(exc).__name__}: {exc}", file=sys.stderr)
+            live[kind] = None
+    ready, unready = [], []
+    for change in changes:
+        kind = "ink" if is_ink_change(change) else "stock"
+        docs = live.get(kind)
+        if not docs or missing_on_live([change], *docs):
+            unready.append(change)
+        else:
+            ready.append(change)
+    return ready, unready
+
+
+def live_split_file(fresh_path, pending_path, fetch=None, origin=LIVE_ORIGIN):
+    """Keep live-ready events in fresh_path; hold the rest pending. Prints the ready count."""
+    with open(fresh_path) as fh:
+        changes = json.load(fh)
+    if not isinstance(changes, list):
+        raise SystemExit(f"{fresh_path} is not a list of changes")
+    ready, unready = split_live_ready(changes, fetch=fetch, origin=origin)
+    if unready:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import deliver_webhook
+        doc = deliver_webhook.load_pending(pending_path)
+        deliver_webhook.hold_unready(doc, unready)
+        deliver_webhook.save_pending(doc, pending_path)
+        labels = [change.get("url") or change.get("label") or "?" for change in unready]
+        print(
+            "held " + str(len(unready)) + " catch-up event(s) until live Pages files match: " + ", ".join(labels),
+            file=sys.stderr,
+        )
+    with open(fresh_path, "w") as fh:
+        json.dump(ready, fh, indent=1)
+    print(len(ready))
+    return 0
+
+
 def live_ready_file(kind, path, timeout_s=90, interval_s=10):
     with open(path) as fh:
         changes = json.load(fh)
@@ -280,14 +333,132 @@ def load_changes(path, history_if_uncommitted):
     return old, new
 
 
+def is_ink_change(change):
+    return change.get("tracker") == "inks" or change.get("section") == "inks"
+
+
+def load_local_stock_rows(kind):
+    """Current checker observation rows, or None when the file cannot be read."""
+    path = Path("data/inks/stock.json" if kind == "ink" else "data/stock.json")
+    if not path.exists():
+        return None
+    try:
+        doc = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return None
+    rows = doc.get("products") if isinstance(doc, dict) else None
+    return rows if isinstance(rows, list) else None
+
+
+def observation_row(change, rows):
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        if row.get("store_id") == change.get("store_id") and row.get("url") == change.get("url"):
+            return row
+    return None
+
+
+def pending_recheck(change):
+    """Classify a pending event against the current catalog and stock observation.
+
+    Returns (state, reason) where state is ready, obsolete, or unverified.
+    Obsolete events must not be re-alerted. Unverified events stay pending.
+    """
+    if not isinstance(change, dict) or not is_restock_event(change):
+        return "obsolete", "not_restock"
+    if taken_down(change) or held(change):
+        return "obsolete", "excluded"
+    ink = is_ink_change(change)
+    if ink:
+        if not catalog_allows_ink(change):
+            return "obsolete", "removed"
+        rows = load_local_stock_rows("ink")
+    else:
+        if not catalog_allows_stock(change):
+            return "obsolete", "removed"
+        rows = load_local_stock_rows("stock")
+    if rows is None:
+        return "unverified", "missing_observation"
+    row = observation_row(change, rows)
+    if not row:
+        return "obsolete", "removed"
+    if row.get("status") not in ("in_stock", "preorder"):
+        return "obsolete", "sold_out"
+    return "ready", "ready"
+
+
+def retire_pending_events(pending_path, changes, reason):
+    """Drop obsolete pending events and log each retirement. Exhausted rows stay."""
+    if not pending_path or not changes:
+        return 0
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import deliver_webhook
+    doc = deliver_webhook.load_pending(pending_path)
+    gone = {event_id(change) for change in changes}
+    kept = []
+    retired = 0
+    for row in doc.get("events", []):
+        if row.get("id") in gone and not deliver_webhook.event_exhausted(row):
+            change = row.get("change") if isinstance(row.get("change"), dict) else row
+            print(
+                "retired obsolete pending event "
+                f"{row.get('id') or event_id(change)} ({reason}): "
+                f"{change.get('url') or change.get('label') or '?'}",
+                file=sys.stderr,
+            )
+            retired += 1
+            continue
+        kept.append(row)
+    if retired:
+        doc["events"] = kept
+        deliver_webhook.save_pending(doc, pending_path)
+    return retired
+
+
+def recheck_pending(pending, pending_path=None):
+    """Split pending events into ready retries and retire obsolete ones."""
+    ready = []
+    obsolete = []
+    reasons = {}
+    for change in pending:
+        state, reason = pending_recheck(change)
+        if state == "ready":
+            ready.append(change)
+        elif state == "obsolete":
+            obsolete.append(change)
+            reasons[event_id(change)] = reason
+        else:
+            print(
+                "pending event kept unverified "
+                f"{event_id(change)} ({reason}): {change.get('url') or change.get('label') or '?'}",
+                file=sys.stderr,
+            )
+    if obsolete and pending_path:
+        by_reason = {}
+        for change in obsolete:
+            by_reason.setdefault(reasons.get(event_id(change), "obsolete"), []).append(change)
+        for reason, group in by_reason.items():
+            retire_pending_events(pending_path, group, reason)
+    elif obsolete:
+        for change in obsolete:
+            print(
+                "obsolete pending event "
+                f"{event_id(change)} ({reasons.get(event_id(change), 'obsolete')}): "
+                f"{change.get('url') or change.get('label') or '?'}",
+                file=sys.stderr,
+            )
+    return ready
+
+
 def merge_pending(fresh, pending, only=None):
     """Add unresolved pending events that are not already in this run's fresh list."""
     seen = {event_id(change) for change in fresh}
     out = list(fresh)
     for change in pending:
-        if only == "stock" and (change.get("tracker") == "inks" or change.get("section") == "inks"):
+        if only == "stock" and is_ink_change(change):
             continue
-        if only == "ink" and not (change.get("tracker") == "inks" or change.get("section") == "inks"):
+        if only == "ink" and not is_ink_change(change):
             continue
         if event_id(change) in seen:
             continue
@@ -314,7 +485,8 @@ def fresh_changes(only=None, pending_path=None):
     if pending_path and os.path.exists(pending_path):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import deliver_webhook
-        fresh = merge_pending(fresh, deliver_webhook.pending_changes(pending_path, only=only), only=only)
+        pending = recheck_pending(deliver_webhook.pending_changes(pending_path, only=only), pending_path)
+        fresh = merge_pending(fresh, pending, only=only)
     return fresh
 
 
@@ -323,6 +495,7 @@ def main(argv=None):
     only = None
     exclude = None
     pending = "data/pending-webhooks.json"
+    live_split = None
     args = []
     i = 0
     while i < len(argv):
@@ -352,6 +525,11 @@ def main(argv=None):
             if i + 2 >= len(argv):
                 raise SystemExit("--live-ready needs stock or ink, and the fresh file")
             return live_ready_file(argv[i + 1], argv[i + 2])
+        elif argv[i] == "--live-split":
+            if i + 1 >= len(argv):
+                raise SystemExit("--live-split needs the fresh file")
+            live_split = argv[i + 1]
+            i += 2
         elif argv[i] == "--test-ping":
             if i + 1 >= len(argv):
                 raise SystemExit("--test-ping needs an output file")
@@ -363,6 +541,8 @@ def main(argv=None):
         else:
             args.append(argv[i])
             i += 1
+    if live_split:
+        return live_split_file(live_split, pending or "data/pending-webhooks.json")
     if args and args[0] == "--webhook":
         changes = json.load(open(args[1]))
         run_at = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")

@@ -269,6 +269,17 @@ def fetch_live_json(path, opener=None):
         raise DeployRefused(f"refusing deploy: could not read live {path} ({exc})") from None
 
 
+def catchup_live_split(changes, fetch=None):
+    """Split catch-up events into live-ready and not-yet-published observations.
+
+    Catch-up delivery must not accept or clear an event until the live Pages
+    files contain that event's change row and matching stock/ink observation.
+    """
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import new_in_stock
+    return new_in_stock.split_live_ready(changes, fetch=fetch)
+
+
 def older_than_live(out_dir, live_stock=None, live_ink=None, fetch=None):
     """Refuse an artifact whose stock or ink observation is older than the live release."""
     out_dir = Path(out_dir)
@@ -354,6 +365,19 @@ def main(argv):
                 raise DeployRefused("refusing deploy: live-guard needs the site directory")
             older_than_live(argv[2])
             print("Site stock and ink observations are not older than the live release.")
+        elif command == "live-events":
+            if len(argv) != 3:
+                raise DeployRefused("refusing deploy: live-events needs a changes file")
+            changes = json.loads(Path(argv[2]).read_text())
+            if not isinstance(changes, list):
+                raise DeployRefused("refusing deploy: live-events file is not a list of changes")
+            ready, unready = catchup_live_split(changes)
+            print(json.dumps({"ready": len(ready), "unready": len(unready)}))
+            if unready:
+                print("live Pages files do not yet show: " + ", ".join(
+                    change.get("url") or change.get("label") or "?" for change in unready
+                ), file=sys.stderr)
+                return 1
         else:
             raise DeployRefused("refusing deploy: unknown command")
     except DeployRefused as exc:

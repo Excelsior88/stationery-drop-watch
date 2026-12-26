@@ -78,12 +78,28 @@ async function removeTag(env, tagId, subId) {
   return removed.status === 204 || removed.status === 200 || removed.status === 404;
 }
 
-// Apply the latest intended tracker / item / cadence selection. Adds missing managed tags and
-// removes stale managed tags. Tags outside the SDW set stay untouched. Item watches force instant.
+function failResult({ reason, added = [], removed = [], failed = null, partial = false } = {}) {
+  return { ok: false, reason: reason || "kit", added, removed, failed, partial: !!partial };
+}
+
+// Apply the latest intended tracker / item / cadence selection. Adds missing managed tags
+// before removing stale ones, so a mid-save Kit failure never leaves a subscriber with
+// zero alerts when they still had active alerts. Tags outside the SDW set stay untouched.
+// Item watches force instant. More than MAX_WATCH_ITEMS is refused instead of truncated.
 export async function reconcileManagedTags(env, subId, { tags = [], items = [], cadence = "instant" } = {}) {
   const current = await listSubscriberTags(env, subId);
-  if (!current) return false;
-  const wantedItems = items.slice(0, MAX_WATCH_ITEMS);
+  if (!current) return failResult({ reason: "load" });
+  const wantedItems = [];
+  const seenItems = new Set();
+  for (const item of items) {
+    const id = String(item || "").trim();
+    if (!id || seenItems.has(id)) continue;
+    seenItems.add(id);
+    wantedItems.push(id);
+  }
+  if (wantedItems.length > MAX_WATCH_ITEMS) {
+    return failResult({ reason: "limit" });
+  }
   const itemMode = wantedItems.length > 0;
   const wantedCadence = itemMode ? "instant" : (cadence === "daily" ? "daily" : "instant");
   const wantedIds = new Set();
@@ -93,7 +109,7 @@ export async function reconcileManagedTags(env, subId, { tags = [], items = [], 
     for (const item of wantedItems) {
       const name = `item:${item}`;
       const id = await ensureNamedTag(env, name);
-      if (!id) return false;
+      if (!id) return failResult({ reason: "ensure", failed: { op: "ensure", name } });
       wantedIds.add(id);
       wantedNames.set(id, name);
     }
@@ -108,7 +124,7 @@ export async function reconcileManagedTags(env, subId, { tags = [], items = [], 
         if (!slug) continue;
         const name = `instant:${slug}`;
         const id = await ensureNamedTag(env, name);
-        if (!id) return false;
+        if (!id) return failResult({ reason: "ensure", failed: { op: "ensure", name } });
         wantedIds.add(id);
         wantedNames.set(id, name);
       }
@@ -116,18 +132,42 @@ export async function reconcileManagedTags(env, subId, { tags = [], items = [], 
   }
   wantedIds.add(CADENCE_TAGS[wantedCadence]);
 
+  const added = [];
+  const removed = [];
   const held = new Map(current.map((tag) => [String(tag.id), tag]));
   for (const id of wantedIds) {
     if (held.has(id)) continue;
-    if (!(await addTag(env, id, subId))) return false;
+    if (!(await addTag(env, id, subId))) {
+      return failResult({
+        reason: "add",
+        added,
+        removed,
+        failed: { op: "add", id },
+        partial: added.length > 0,
+      });
+    }
+    added.push(id);
   }
   for (const tag of current) {
     if (!isManagedTag(tag)) continue;
     const id = String(tag.id);
     if (wantedIds.has(id)) continue;
-    if (!(await removeTag(env, id, subId))) return false;
+    if (!(await removeTag(env, id, subId))) {
+      return failResult({
+        reason: "remove",
+        added,
+        removed,
+        failed: { op: "remove", id },
+        partial: true,
+      });
+    }
+    removed.push(id);
   }
-  return true;
+  return { ok: true, added, removed, failed: null, partial: false };
+}
+
+export function reconcileSucceeded(result) {
+  return result === true || !!(result && result.ok);
 }
 
 export async function findSubscriberByEmail(env, email) {
@@ -142,14 +182,21 @@ export function selectionFromTags(tags) {
   const held = Array.isArray(tags) ? tags : [];
   const trackers = [];
   const items = [];
+  const seen = new Set();
   let cadence = "instant";
   for (const tag of held) {
     const id = String(tag.id || "");
     const name = String(tag.name || "");
     if (TRACKER_IDS.has(id)) trackers.push(id);
-    if (name.startsWith("item:")) items.push(name.slice(5));
+    if (name.startsWith("item:")) {
+      const item = name.slice(5);
+      if (item && !seen.has(item)) {
+        seen.add(item);
+        items.push(item);
+      }
+    }
     if (id === DAILY_TAG) cadence = "daily";
   }
   if (held.some((tag) => String(tag.id) === INSTANT_TAG)) cadence = "instant";
-  return { trackers, items: items.slice(0, MAX_WATCH_ITEMS), cadence };
+  return { trackers, items, cadence, overLimit: items.length > MAX_WATCH_ITEMS };
 }
