@@ -1164,5 +1164,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "fwp-batman-sets"
+ },
+ {
+  "at": "2026-12-26T19:10:07+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Frodo Baggins",
+  "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-the-lord-of-the-rings-frodo-baggins-signature-ink-38ml-bottled-ink",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "fwp-lotr-signature-38ml"
  }
 ]
