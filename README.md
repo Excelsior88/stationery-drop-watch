@@ -4,7 +4,7 @@ Live at https://stationerydropwatch.com/. The home page is a hub for six restock
 
 - **Hobonichi Techo 2027** (`/hobonichi-restock-tracker/`, plus per-product pages): Original A6, Cousin A5, the English Planner A6, HON, Weeks, Weeks Mega and covers at the Hobonichi shops in `stores.json`.
 - **Dot grid journals** (`/dot-grid-journal-restock-tracker/`): Archer and Olive, Leuchtturm1917, Scribbles That Matter and Rhodia, size by size and color by color, plus Archer and Olive's dot grid refills. Notebook Therapy is listed as a link only. The tracker moved here on Nov 21, 2026. The old URL, `/archer-and-olive-dot-grid-journal/`, is now an Archer and Olive page that links to the tracker, and the old design pages under it 301 to the new ones. `/archer-and-olive-bullet-journal/` 301s to the Archer and Olive page.
-- **Everyday notebooks** (`/everyday-notebooks/`): Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Maruman Mnemosyne, Tomoe River, Nakabayashi Yu-Sari, Sakae Iroful and LIFE notebooks, plus Leuchtturm1917 2027 daily and weekly planners.
+- **Everyday notebooks** (`/everyday-notebooks/`): Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Maruman Mnemosyne, Tomoe River, Sterling Ink, Aura Estelle, Wonderland 222, Nakabayashi Yu-Sari, Sakae Iroful and LIFE notebooks, plus Leuchtturm1917 2027 daily and weekly planners.
 - **Field Notes** (`/field-notes-restock-tracker/`): Field Notes memo books, notebooks and planners pack by pack: Quarterly and limited editions, special series and the core line.
 - **Indie Tomoe River planners** (`/tomoe-river-planners/`): 2027 planners on Tomoe River paper from Sterling Ink, TAKE A NOTE, Aura Estelle and Wonderland 222, plus authorized stockists.
 

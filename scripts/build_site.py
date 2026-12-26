@@ -76,6 +76,8 @@ _TITLE_STATUS = (
     # it here. data/stock.json and stores.json keep the shop's wording except the two source_title typos
     # fixed to "192 Pages", which the checker does not match on.
     (re.compile(r"\b192 Pags\b"), "192 Pages"),
+    # Sterling Ink's shop title uses "Weeks Size"; the public site bans that phrase as a Hobonichi fit claim.
+    (re.compile(r"\bWeeks Size\b"), "Weeks-size"),
 )
 def display_title(t):
     for rx, rep in _TITLE_STATUS:
@@ -2159,7 +2161,7 @@ def build_hobo_tracker():
 HUB_TRACKERS = {  # one line per tracker card on the hub homepage
     "hobonichi": ("Hobonichi Techo 2027", "Original A6, Cousin A5, the English Planner A6, HON, Weeks, Weeks Mega and covers, at the official store and independent shops."),
     "dotgrid": ("Dot grid journals", ""),  # short homepage blurb is filled in below; official-store detail stays on the hub
-    "everyday": ("Everyday notebooks", "Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE notebooks, plus Leuchtturm1917 2027 planners."),
+    "everyday": ("Everyday notebooks", "Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Sterling Ink, Aura Estelle, Wonderland 222, Yu-Sari, Iroful and LIFE notebooks, plus Leuchtturm1917 2027 planners."),
     "fieldnotes": ("Field Notes", "Quarterly and limited editions, special series and core memo books, pack by pack, at independent shops."),
     "tomoe": ("Indie Tomoe River planners", "2027 planners on Tomoe River paper from Sterling Ink, TAKE A NOTE, Aura Estelle and Wonderland 222."),
 }
@@ -3776,6 +3778,7 @@ GROUPS = [
                "That includes Leuchtturm1917 Medium (A5) hardcovers, Rhodia Webnotebooks, Rhodiarama hardcovers and top-staplebound pads, "
                "Archer and Olive A5 lined and blank notebooks, Hobonichi graph, lined and blank notebooks, "
                "Stalogy 365 Days and 1/2 Year notebooks, Maruman Mnemosyne, Tomoe River notebooks from Sanzen and Sakae TP, "
+               "Sterling Ink, Aura Estelle and Wonderland 222 Tomoe River notebooks, "
                "Nakabayashi Yu-Sari, Sakae Iroful and LIFE Noble notebooks. "
                "The same page tracks Leuchtturm1917 2027 daily and weekly planners, color by color. "
                "Flagship dot grid journals have their own page.",
@@ -3815,7 +3818,7 @@ GROUPS = [
          desc="Are indie Tomoe River planners in stock? Sterling Ink, TAKE A NOTE, Aura Estelle and Wonderland 222 at {nshops}, checked about every 30 minutes.",
          intro="These indie makers print 2027 planners on Tomoe River paper, and popular sizes and colors sell out one listing at a time. "
                "We track Sterling Ink, TAKE A NOTE, Aura Estelle and Wonderland 222, including authorized stockists Yoseka Stationery, M.Lovewell and Atlas Stationers. "
-               "Tomoe River notebooks from Sanzen and Sakae TP stay on the Everyday notebooks page.",
+               "Tomoe River notebooks, including Sterling Ink, Aura Estelle and Wonderland 222, stay on the Everyday notebooks page.",
          after_lede=lambda: f'<p class="small">Looking for Tomoe River notebooks? See <a href="{EVERYDAY_SLUG}/">Everyday notebooks</a>.</p>'),
 ]
 
@@ -3856,7 +3859,7 @@ def listing_group_id(l):
 # Archer and Olive stays together at the top, including the refill notebooks.
 DOTGRID_BRAND_ORDER = ("archerandolive", "leuchtturm1917", "scribblesthatmatter", "rhodia", "notebooktherapy")
 # Everyday notebooks use the same accordion, in the owner's brand order. Empty brands are omitted.
-EVERYDAY_BRAND_ORDER = ("leuchtturm1917", "rhodia", "archerandolive", "hobonichi", "stalogy", "mnemosyne", "tomoe-river", "yusari", "iroful", "life")
+EVERYDAY_BRAND_ORDER = ("leuchtturm1917", "rhodia", "archerandolive", "hobonichi", "stalogy", "mnemosyne", "tomoe-river", "sterling-ink", "aura-estelle", "wonderland-222", "yusari", "iroful", "life")
 EVERYDAY_BRAND_NAMES = {
     "leuchtturm1917": "Leuchtturm1917",
     "rhodia": "Rhodia",
@@ -3865,6 +3868,9 @@ EVERYDAY_BRAND_NAMES = {
     "stalogy": "Stalogy",
     "mnemosyne": "Maruman Mnemosyne",
     "tomoe-river": "Tomoe River",
+    "sterling-ink": "Sterling Ink",
+    "aura-estelle": "Aura Estelle",
+    "wonderland-222": "Wonderland 222",
     "yusari": "Nakabayashi Yu-Sari",
     "iroful": "Sakae Iroful",
     "life": "LIFE",
@@ -3877,6 +3883,7 @@ TOMOE_BRAND_NAMES = {
     "wonderland-222": "Wonderland 222",
 }
 # Dedicated everyday brand pages. Tomoe River, Nakabayashi Yu-Sari and Sakae Iroful stay inline on the hub.
+# Sterling Ink, Aura Estelle and Wonderland 222 notebooks (Dec 26, 2026) get their own pages so the hub stays smaller.
 EVERYDAY_BRAND_PAGES = (
     ("leuchtturm1917", "leuchtturm1917", "Leuchtturm1917"),
     ("rhodia", "rhodia", "Rhodia"),
@@ -3884,6 +3891,9 @@ EVERYDAY_BRAND_PAGES = (
     ("hobonichi", "hobonichi", "Hobonichi"),
     ("stalogy", "stalogy", "Stalogy"),
     ("mnemosyne", "maruman-mnemosyne", "Maruman Mnemosyne"),
+    ("sterling-ink", "sterling-ink", "Sterling Ink"),
+    ("aura-estelle", "aura-estelle", "Aura Estelle"),
+    ("wonderland-222", "wonderland-222", "Wonderland 222"),
     ("life", "life", "LIFE"),
 )
 EVERYDAY_BRAND_PAGE = {bid: slug for bid, slug, _name in EVERYDAY_BRAND_PAGES}
@@ -5335,7 +5345,7 @@ FAQ = [
 
 FAQ_TRACKS = {  # one sentence per live section for "What do you track?"
     "dotgrid": "On a separate dot grid journals page, we track a focused set of flagship dot grid notebooks from {dg}, size by size and color by color, plus Archer and Olive's dot grid refills.{dg_lo}",
-    "everyday": "On a separate everyday notebooks page, we track Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Maruman Mnemosyne, Tomoe River, Nakabayashi Yu-Sari, Sakae Iroful and LIFE everyday notebooks: ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners.",
+    "everyday": "On a separate everyday notebooks page, we track Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Maruman Mnemosyne, Tomoe River, Sterling Ink, Aura Estelle, Wonderland 222, Nakabayashi Yu-Sari, Sakae Iroful and LIFE everyday notebooks: ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners.",
     "fieldnotes": "On a separate Field Notes page, we track Field Notes memo books, notebooks and planners pack by pack: Quarterly and limited editions, special series and the core line.",
     "tomoe": "On a separate indie Tomoe River planners page, we track 2027 planners from Sterling Ink, TAKE A NOTE, Aura Estelle and Wonderland 222, plus authorized stockists.",
 }
@@ -8936,7 +8946,7 @@ def build_llms_txt(updated=None):
     books = {b["id"]: b for b in json.loads((ROOT / "content/editor_picks.json").read_text())["books"]}
     L = ["# Stationery Drop Watch", "",
          f"> Stationery Drop Watch is a free restock tracker. It checks {N_STORES} shops {CHECK_FREQ} for Hobonichi Techo 2027, dot grid "
-         "journals, everyday notebooks (Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE), Field Notes memo books, indie Tomoe River planners and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't "
+         "journals, everyday notebooks (Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Sterling Ink, Aura Estelle, Wonderland 222, Yu-Sari, Iroful and LIFE), Field Notes memo books, indie Tomoe River planners and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't "
          "resell Hobonichi or any other brand's products.", "",
          "This file lists no prices on purpose. Prices and availability change, so follow a product link to see the current price.", "",
          f"Last updated: {updated}", "",
@@ -8952,7 +8962,7 @@ def build_llms_txt(updated=None):
           *llms_hobonichi_lines(),
           f"- [Dot grid journals]({url_for(DOTGRID_SLUG + '/')}): flagship dot grid notebooks, size by size and color by color.",
           *llms_dotgrid_product_lines(),
-          *([f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE notebooks with ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners."] if "everyday" in LIVE else []),
+          *([f"- [Everyday notebooks]({url_for(EVERYDAY_SLUG + '/')}): Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Sterling Ink, Aura Estelle, Wonderland 222, Yu-Sari, Iroful and LIFE notebooks with ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners."] if "everyday" in LIVE else []),
           *([f"- [{name} everyday notebooks]({url_for(EVERYDAY_SLUG + '/' + slug + '/')}): live stock for {name} listings on the everyday notebooks tracker."
              for bid, slug, name in EVERYDAY_BRAND_PAGES
              if any(dotgrid_brand_of(l.get("canonical") or "") == bid for l in group_listings(next(g for g in GROUPS if g["slug"] == EVERYDAY_SLUG)))]

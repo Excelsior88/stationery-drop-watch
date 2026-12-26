@@ -23,6 +23,9 @@ EVERYDAY_NEW = (
     ("mnemosyne", "maruman-mnemosyne", "Maruman Mnemosyne"),
     ("stalogy", "stalogy", "Stalogy"),
     ("archerandolive", "archer-and-olive", "Archer and Olive"),
+    ("sterling-ink", "sterling-ink", "Sterling Ink"),
+    ("aura-estelle", "aura-estelle", "Aura Estelle"),
+    ("wonderland-222", "wonderland-222", "Wonderland 222"),
     ("life", "life", "LIFE"),
 )
 INK_NEW = (

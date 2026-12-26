@@ -22,6 +22,9 @@ EVERYDAY_BRANDS = (
     "everyday-notebooks/hobonichi",
     "everyday-notebooks/stalogy",
     "everyday-notebooks/maruman-mnemosyne",
+    "everyday-notebooks/sterling-ink",
+    "everyday-notebooks/aura-estelle",
+    "everyday-notebooks/wonderland-222",
     "everyday-notebooks/life",
 )
 INK_BRANDS = (

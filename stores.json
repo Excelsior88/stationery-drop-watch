@@ -1100,6 +1100,342 @@
    "section": "everyday"
   },
   {
+   "id": "si-nb-a6-260-grid",
+   "label": "Sterling Ink · A6 260 Page Grid Notebooks",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-weeks-260-grid",
+   "label": "Sterling Ink · Weeks-size 260 Page Grid Notebooks",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-n1-260-grid",
+   "label": "Sterling Ink · N1 260 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-passport-260-grid-nopg",
+   "label": "Sterling Ink · Passport 260 Page Grid Notebooks - Without Page Numbers",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-passport-272-grid",
+   "label": "Sterling Ink · Passport 272 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-passport-520-grid",
+   "label": "Sterling Ink · Passport 520 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-a6-520-grid",
+   "label": "Sterling Ink · A6 520 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-a6-272-grid",
+   "label": "Sterling Ink · A6 272 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-n2-520-grid",
+   "label": "Sterling Ink · N2 520 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-n2-272-grid",
+   "label": "Sterling Ink · N2 272 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-n1-272-grid",
+   "label": "Sterling Ink · N1 272 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-n1-520-grid",
+   "label": "Sterling Ink · N1 520 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-n1-520-lined",
+   "label": "Sterling Ink · N1 520 Page Lined Notebook",
+   "type": "Ruled notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-n1-272-lined",
+   "label": "Sterling Ink · N1 272 Page Lined Notebook",
+   "type": "Ruled notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-b6-slim-520-grid",
+   "label": "Sterling Ink · B6 Slim 520 Page Grid Notebook (Jibun Techo Mini Size)",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-b6-slim-272-grid",
+   "label": "Sterling Ink · B6 Slim 272 Page Grid Notebook (Jibun Techo Mini Size)",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-b6-520-lined",
+   "label": "Sterling Ink · B6 520 Page Lined Notebook",
+   "type": "Ruled notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-b6-272-lined",
+   "label": "Sterling Ink · B6 272 Page Lined Notebook",
+   "type": "Ruled notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-b6-520-grid",
+   "label": "Sterling Ink · B6 520 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-b6-272-grid",
+   "label": "Sterling Ink · B6 272 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-b6-260-grid-nopg",
+   "label": "Sterling Ink · B6 260 Page Grid Notebook - Without Page Numbers",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-pocket-520-lined",
+   "label": "Sterling Ink · Pocket 520 Page Lined Notebook",
+   "type": "Ruled notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-pocket-272-lined",
+   "label": "Sterling Ink · Pocket 272 Page Lined Notebook",
+   "type": "Ruled notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-pocket-520-grid",
+   "label": "Sterling Ink · Pocket 520 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-pocket-272-grid",
+   "label": "Sterling Ink · Pocket 272 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-a5-slim-272-grid",
+   "label": "Sterling Ink · A5 Slim 272 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-a5-slim-520-grid",
+   "label": "Sterling Ink · A5 Slim 520 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-a5-520-grid",
+   "label": "Sterling Ink · A5 520 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-a5-520-lined",
+   "label": "Sterling Ink · A5 520 Page Lined Notebook",
+   "type": "Ruled notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-a5-272-lined",
+   "label": "Sterling Ink · A5 272 Page Lined Notebook",
+   "type": "Ruled notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-a5-272-grid",
+   "label": "Sterling Ink · A5 272 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-a5-260-grid-nopg",
+   "label": "Sterling Ink · A5 260 Page Grid Notebook - Without Page Numbers",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-b5-520-grid",
+   "label": "Sterling Ink · B5 520 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "si-nb-b5-272-grid",
+   "label": "Sterling Ink · B5 272 Page Grid Notebook",
+   "type": "Graph notebook",
+   "brand": "sterling-ink",
+   "section": "everyday"
+  },
+  {
+   "id": "ae-nb-simple-grid-weeks",
+   "label": "Aura Estelle · Simple Grid Companion Notebook Weeks",
+   "type": "Graph notebook",
+   "brand": "aura-estelle",
+   "section": "everyday"
+  },
+  {
+   "id": "ae-nb-simple-grid-pocket",
+   "label": "Aura Estelle · Simple Grid Companion Notebook Pocket",
+   "type": "Graph notebook",
+   "brand": "aura-estelle",
+   "section": "everyday"
+  },
+  {
+   "id": "ae-nb-simple-grid-a6",
+   "label": "Aura Estelle · Simple Grid Companion Notebook A6",
+   "type": "Graph notebook",
+   "brand": "aura-estelle",
+   "section": "everyday"
+  },
+  {
+   "id": "ae-nb-simple-grid-b6",
+   "label": "Aura Estelle · Simple Grid Companion Notebook B6",
+   "type": "Graph notebook",
+   "brand": "aura-estelle",
+   "section": "everyday"
+  },
+  {
+   "id": "ae-nb-simple-grid-standard",
+   "label": "Aura Estelle · Simple Grid Companion Notebook Standard",
+   "type": "Graph notebook",
+   "brand": "aura-estelle",
+   "section": "everyday"
+  },
+  {
+   "id": "ae-nb-companion-plus-b6",
+   "label": "Aura Estelle · Simple Grid Companion Plus Notebook B6",
+   "type": "Graph notebook",
+   "brand": "aura-estelle",
+   "section": "everyday"
+  },
+  {
+   "id": "ae-nb-companion-plus-a5",
+   "label": "Aura Estelle · Simple Grid Companion Plus Notebook A5",
+   "type": "Graph notebook",
+   "brand": "aura-estelle",
+   "section": "everyday"
+  },
+  {
+   "id": "w222-nb-2027-w1-grid-96",
+   "label": "Wonderland 222 · W1 Notebook | 2027 Edition | Grid | 96",
+   "type": "Graph notebook",
+   "brand": "wonderland-222",
+   "section": "everyday"
+  },
+  {
+   "id": "w222-nb-2027-a6-grid-96",
+   "label": "Wonderland 222 · A6 Notebook | 2027 Edition TRP Sanzen | Grid | 96",
+   "type": "Graph notebook",
+   "brand": "wonderland-222",
+   "section": "everyday"
+  },
+  {
+   "id": "w222-nb-2027-a6-grid-368",
+   "label": "Wonderland 222 · A6 Notebook | 2027 Edition | Grid | 368",
+   "type": "Graph notebook",
+   "brand": "wonderland-222",
+   "section": "everyday"
+  },
+  {
+   "id": "w222-nb-2027-b6-grid-192",
+   "label": "Wonderland 222 · B6 Notebook | 2027 Edition | Grid | 192",
+   "type": "Graph notebook",
+   "brand": "wonderland-222",
+   "section": "everyday"
+  },
+  {
+   "id": "w222-nb-2027-b6-grid-368",
+   "label": "Wonderland 222 · B6 Notebook | 2027 Edition | Grid | 368",
+   "type": "Graph notebook",
+   "brand": "wonderland-222",
+   "section": "everyday"
+  },
+  {
+   "id": "w222-nb-2027-a5-grid-192",
+   "label": "Wonderland 222 · A5 Notebook | 2027 Edition | Grid | 192",
+   "type": "Graph notebook",
+   "brand": "wonderland-222",
+   "section": "everyday"
+  },
+  {
+   "id": "w222-nb-2027-a5-grid-368",
+   "label": "Wonderland 222 · A5 Notebook | 2027 Edition | 368",
+   "type": "Graph notebook",
+   "brand": "wonderland-222",
+   "section": "everyday"
+  },
+  {
    "id": "stm-pro",
    "label": "Scribbles That Matter · Dotted Journal Pro",
    "type": "Dot grid notebook",
@@ -32058,7 +32394,7 @@
    "platform": "shopify",
    "indie": true,
    "section": "tomoe",
-   "note": "Sterling Ink's own store. 2027 52 gsm New Sanzen Tomoe River planners only; Core Planner Cosmo Air is not tracked.",
+   "note": "Sterling Ink's own store. 2027 52 gsm New Sanzen Tomoe River planners on the planner tracker; Tomoe River notebooks on Everyday notebooks. Core Planner Cosmo Air is not tracked.",
    "products": [
     {
      "canonical": "si-academic-planner-a5-vertical-full-year",
@@ -33385,6 +33721,278 @@
      "url": "https://sterling-ink.com/products/softcover-b6-complete-vertical-full-year-2027-common-planner",
      "source_title": "(Softcover) B6 Complete Vertical Full Year | 2027 Common Planner",
      "section": "tomoe"
+    },
+    {
+     "canonical": "si-nb-a6-260-grid",
+     "label": "Sterling Ink · A6 260 Page Grid Notebooks",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/a6-260-page-grid-notebooks-ready-to-ship",
+     "source_title": "A6 260 Page Grid Notebooks",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-weeks-260-grid",
+     "label": "Sterling Ink · Weeks-size 260 Page Grid Notebooks",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/weeks-size-260-page-grid-notebooks",
+     "source_title": "Weeks Size 260 Page Grid Notebooks",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-n1-260-grid",
+     "label": "Sterling Ink · N1 260 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/n1-260-page-grid-notebook",
+     "source_title": "N1 260 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-passport-260-grid-nopg",
+     "label": "Sterling Ink · Passport 260 Page Grid Notebooks - Without Page Numbers",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/passport-260-page-grid-notebooks-without-page-numbers",
+     "source_title": "Passport 260 Page Grid Notebooks - Without Page Numbers",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-passport-272-grid",
+     "label": "Sterling Ink · Passport 272 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/passport-272-page-grid-notebook",
+     "source_title": "Passport 272 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-passport-520-grid",
+     "label": "Sterling Ink · Passport 520 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/passport-520-page-grid-notebook",
+     "source_title": "Passport 520 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-a6-520-grid",
+     "label": "Sterling Ink · A6 520 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/a6-520-page-grid-notebook",
+     "source_title": "A6 520 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-a6-272-grid",
+     "label": "Sterling Ink · A6 272 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/a6-272-page-grid-notebook",
+     "source_title": "A6 272 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-n2-520-grid",
+     "label": "Sterling Ink · N2 520 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/n2-520-page-grid-notebook",
+     "source_title": "N2 520 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-n2-272-grid",
+     "label": "Sterling Ink · N2 272 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/n2-272-page-grid-notebook",
+     "source_title": "N2 272 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-n1-272-grid",
+     "label": "Sterling Ink · N1 272 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/n1-272-page-grid-notebook",
+     "source_title": "N1 272 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-n1-520-grid",
+     "label": "Sterling Ink · N1 520 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/n1-520-page-grid-notebook",
+     "source_title": "N1 520 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-n1-520-lined",
+     "label": "Sterling Ink · N1 520 Page Lined Notebook",
+     "type": "Ruled notebook",
+     "url": "https://sterling-ink.com/products/n1-520-page-lined-notebook",
+     "source_title": "N1 520 Page Lined Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-n1-272-lined",
+     "label": "Sterling Ink · N1 272 Page Lined Notebook",
+     "type": "Ruled notebook",
+     "url": "https://sterling-ink.com/products/n1-272-page-lined-notebook",
+     "source_title": "N1 272 Page Lined Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-b6-slim-520-grid",
+     "label": "Sterling Ink · B6 Slim 520 Page Grid Notebook (Jibun Techo Mini Size)",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/b6-slim-jibun-techo-mini-size-520-page-grid-notebook",
+     "source_title": "B6 Slim 520 Page Grid Notebook (Jibun Techo Mini Size)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-b6-slim-272-grid",
+     "label": "Sterling Ink · B6 Slim 272 Page Grid Notebook (Jibun Techo Mini Size)",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/b6-slim-jibun-techo-mini-size-272-page-grid-notebook",
+     "source_title": "B6 Slim 272 Page Grid Notebook (Jibun Techo Mini Size)",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-b6-520-lined",
+     "label": "Sterling Ink · B6 520 Page Lined Notebook",
+     "type": "Ruled notebook",
+     "url": "https://sterling-ink.com/products/b6-520-page-lined-notebook",
+     "source_title": "B6 520 Page Lined Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-b6-272-lined",
+     "label": "Sterling Ink · B6 272 Page Lined Notebook",
+     "type": "Ruled notebook",
+     "url": "https://sterling-ink.com/products/b6-272-page-lined-notebook",
+     "source_title": "B6 272 Page Lined Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-b6-520-grid",
+     "label": "Sterling Ink · B6 520 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/b6-520-page-grid-notebook",
+     "source_title": "B6 520 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-b6-272-grid",
+     "label": "Sterling Ink · B6 272 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/b6-272-page-grid-notebook",
+     "source_title": "B6 272 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-b6-260-grid-nopg",
+     "label": "Sterling Ink · B6 260 Page Grid Notebook - Without Page Numbers",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/b6-260-page-grid-notebook-without-page-numbers",
+     "source_title": "B6 260 Page Grid Notebook - Without Page Numbers",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-pocket-520-lined",
+     "label": "Sterling Ink · Pocket 520 Page Lined Notebook",
+     "type": "Ruled notebook",
+     "url": "https://sterling-ink.com/products/pocket-520-page-lined-notebook",
+     "source_title": "Pocket 520 Page Lined Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-pocket-272-lined",
+     "label": "Sterling Ink · Pocket 272 Page Lined Notebook",
+     "type": "Ruled notebook",
+     "url": "https://sterling-ink.com/products/pocket-272-page-lined-notebook",
+     "source_title": "Pocket 272 Page Lined Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-pocket-520-grid",
+     "label": "Sterling Ink · Pocket 520 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/pocket-520-page-grid-notebook",
+     "source_title": "Pocket 520 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-pocket-272-grid",
+     "label": "Sterling Ink · Pocket 272 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/pocket-272-page-grid-notebook",
+     "source_title": "Pocket 272 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-a5-slim-272-grid",
+     "label": "Sterling Ink · A5 Slim 272 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/a5-slim-272-page-grid-notebook-1",
+     "source_title": "A5 Slim 272 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-a5-slim-520-grid",
+     "label": "Sterling Ink · A5 Slim 520 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/a5-slim-520-page-grid-notebook",
+     "source_title": "A5 Slim 520 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-a5-520-grid",
+     "label": "Sterling Ink · A5 520 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/a5-520-page-grid-notebook",
+     "source_title": "A5 520 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-a5-520-lined",
+     "label": "Sterling Ink · A5 520 Page Lined Notebook",
+     "type": "Ruled notebook",
+     "url": "https://sterling-ink.com/products/a5-520-page-lined-notebook",
+     "source_title": "A5 520 Page Lined Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-a5-272-lined",
+     "label": "Sterling Ink · A5 272 Page Lined Notebook",
+     "type": "Ruled notebook",
+     "url": "https://sterling-ink.com/products/a5-272-page-lined-notebooks",
+     "source_title": "A5 272 Page Lined Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-a5-272-grid",
+     "label": "Sterling Ink · A5 272 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/a5-272-page-grid-notebooks",
+     "source_title": "A5 272 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-a5-260-grid-nopg",
+     "label": "Sterling Ink · A5 260 Page Grid Notebook - Without Page Numbers",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/a5-260-page-grid-notebooks-without-page-numbers",
+     "source_title": "A5 260 Page Grid Notebook - Without Page Numbers",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-b5-520-grid",
+     "label": "Sterling Ink · B5 520 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/b5-520-page-grid-notebooks-with-page-numbers-1",
+     "source_title": "B5 520 Page Grid Notebook",
+     "section": "everyday"
+    },
+    {
+     "canonical": "si-nb-b5-272-grid",
+     "label": "Sterling Ink · B5 272 Page Grid Notebook",
+     "type": "Graph notebook",
+     "url": "https://sterling-ink.com/products/b5-272-page-grid-notebooks-with-page-numbers-1",
+     "source_title": "B5 272 Page Grid Notebook",
+     "section": "everyday"
     }
    ]
   },
@@ -33517,7 +34125,7 @@
    "platform": "shopify",
    "indie": true,
    "section": "tomoe",
-   "note": "Aura Estelle's own store. 2027 Magnet Planners and undated Daily Magnet Planners; build-your-own sets and undated weekly are not tracked.",
+   "note": "Aura Estelle's own store. 2027 Magnet Planners and undated Daily Magnet Planners on the planner tracker; Simple Grid Companion notebooks on Everyday notebooks. Build-your-own sets and undated weekly are not tracked.",
    "products": [
     {
      "canonical": "ae-2027-magnet-daily-a5",
@@ -33602,6 +34210,82 @@
      "url": "https://www.auraestelle.com/products/undated-daily-b6-magnet-planner",
      "source_title": "Aura Estelle Undated B6 Daily Magnet Planner",
      "section": "tomoe"
+    },
+    {
+     "canonical": "ae-nb-simple-grid-weeks",
+     "label": "Aura Estelle · Simple Grid Companion Notebook Weeks",
+     "type": "Graph notebook",
+     "url": "https://www.auraestelle.com/products/simple-grid-companion-planner-weeks",
+     "source_title": "Simple Grid Companion Notebook Weeks",
+     "section": "everyday"
+    },
+    {
+     "canonical": "ae-nb-simple-grid-pocket",
+     "label": "Aura Estelle · Simple Grid Companion Notebook Pocket · Pocket / Black",
+     "type": "Graph notebook",
+     "url": "https://www.auraestelle.com/products/simple-grid-companion-planner-pocket?variant=48068025221352",
+     "source_title": "Simple Grid Companion Notebook Pocket · Pocket / Black",
+     "section": "everyday",
+     "variant_id": 48068025221352
+    },
+    {
+     "canonical": "ae-nb-simple-grid-pocket",
+     "label": "Aura Estelle · Simple Grid Companion Notebook Pocket · Pocket / Pink",
+     "type": "Graph notebook",
+     "url": "https://www.auraestelle.com/products/simple-grid-companion-planner-pocket?variant=48068025254120",
+     "source_title": "Simple Grid Companion Notebook Pocket · Pocket / Pink",
+     "section": "everyday",
+     "variant_id": 48068025254120
+    },
+    {
+     "canonical": "ae-nb-simple-grid-a6",
+     "label": "Aura Estelle · Simple Grid Companion Notebook A6 · A6 / Black",
+     "type": "Graph notebook",
+     "url": "https://www.auraestelle.com/products/simple-grid-companion-planner-a6?variant=48068023943400",
+     "source_title": "Simple Grid Companion Notebook A6 · A6 / Black",
+     "section": "everyday",
+     "variant_id": 48068023943400
+    },
+    {
+     "canonical": "ae-nb-simple-grid-a6",
+     "label": "Aura Estelle · Simple Grid Companion Notebook A6 · A6 / Pink",
+     "type": "Graph notebook",
+     "url": "https://www.auraestelle.com/products/simple-grid-companion-planner-a6?variant=48068023976168",
+     "source_title": "Simple Grid Companion Notebook A6 · A6 / Pink",
+     "section": "everyday",
+     "variant_id": 48068023976168
+    },
+    {
+     "canonical": "ae-nb-simple-grid-b6",
+     "label": "Aura Estelle · Simple Grid Companion Notebook B6",
+     "type": "Graph notebook",
+     "url": "https://www.auraestelle.com/products/simple-grid-companion-planner-b6",
+     "source_title": "Simple Grid Companion Notebook B6",
+     "section": "everyday"
+    },
+    {
+     "canonical": "ae-nb-simple-grid-standard",
+     "label": "Aura Estelle · Simple Grid Companion Notebook Standard",
+     "type": "Graph notebook",
+     "url": "https://www.auraestelle.com/products/simple-grid-companion-planner-standard",
+     "source_title": "Simple Grid Companion Notebook Standard",
+     "section": "everyday"
+    },
+    {
+     "canonical": "ae-nb-companion-plus-b6",
+     "label": "Aura Estelle · Simple Grid Companion Plus Notebook B6",
+     "type": "Graph notebook",
+     "url": "https://www.auraestelle.com/products/companion-plus-planner-b6",
+     "source_title": "Simple Grid Companion Plus Notebook B6",
+     "section": "everyday"
+    },
+    {
+     "canonical": "ae-nb-companion-plus-a5",
+     "label": "Aura Estelle · Simple Grid Companion Plus Notebook A5",
+     "type": "Graph notebook",
+     "url": "https://www.auraestelle.com/products/companion-plus-planner-a5",
+     "source_title": "Simple Grid Companion Plus Notebook A5",
+     "section": "everyday"
     }
    ]
   },
@@ -33613,7 +34297,7 @@
    "platform": "shopify",
    "indie": true,
    "section": "tomoe",
-   "note": "Wonderland 222's own store. Dated 2027 52 gsm Sanzen Tomoe River planners only.",
+   "note": "Wonderland 222's own store. Dated 2027 52 gsm Sanzen Tomoe River planners on the planner tracker; 2027 Edition Tomoe River notebooks on Everyday notebooks.",
    "products": [
     {
      "canonical": "w222-2027-a5-weekly-all-in-one-stacked-weekends",
@@ -33818,6 +34502,62 @@
      "url": "https://wonderland222.com/products/2027-w1-weekly-planner-core-unstacked-weekends",
      "source_title": "2027 W1 Weekly Planner | Core | Unstacked Weekends",
      "section": "tomoe"
+    },
+    {
+     "canonical": "w222-nb-2027-w1-grid-96",
+     "label": "Wonderland 222 · W1 Notebook | 2027 Edition | Grid | 96",
+     "type": "Graph notebook",
+     "url": "https://wonderland222.com/products/w1-notebook-2027-edition-grid-96",
+     "source_title": "W1 Notebook | 2027 Edition | Grid | 96",
+     "section": "everyday"
+    },
+    {
+     "canonical": "w222-nb-2027-a6-grid-96",
+     "label": "Wonderland 222 · A6 Notebook | 2027 Edition TRP Sanzen | Grid | 96",
+     "type": "Graph notebook",
+     "url": "https://wonderland222.com/products/a6-notebook-2027-edition-trp-sanzen-grid-96",
+     "source_title": "A6 Notebook | 2027 Edition TRP Sanzen | Grid | 96",
+     "section": "everyday"
+    },
+    {
+     "canonical": "w222-nb-2027-a6-grid-368",
+     "label": "Wonderland 222 · A6 Notebook | 2027 Edition | Grid | 368",
+     "type": "Graph notebook",
+     "url": "https://wonderland222.com/products/a6-notebook-2027-edition-grid-368",
+     "source_title": "A6 Notebook | 2027 Edition | Grid | 368",
+     "section": "everyday"
+    },
+    {
+     "canonical": "w222-nb-2027-b6-grid-192",
+     "label": "Wonderland 222 · B6 Notebook | 2027 Edition | Grid | 192",
+     "type": "Graph notebook",
+     "url": "https://wonderland222.com/products/b6-notebook-2027-edition-grid-192",
+     "source_title": "B6 Notebook | 2027 Edition | Grid | 192",
+     "section": "everyday"
+    },
+    {
+     "canonical": "w222-nb-2027-b6-grid-368",
+     "label": "Wonderland 222 · B6 Notebook | 2027 Edition | Grid | 368",
+     "type": "Graph notebook",
+     "url": "https://wonderland222.com/products/b6-notebook-2027-edition-grid-368",
+     "source_title": "B6 Notebook | 2027 Edition | Grid | 368",
+     "section": "everyday"
+    },
+    {
+     "canonical": "w222-nb-2027-a5-grid-192",
+     "label": "Wonderland 222 · A5 Notebook | 2027 Edition | Grid | 192",
+     "type": "Graph notebook",
+     "url": "https://wonderland222.com/products/a5-notebook-2027-edition-grid-192",
+     "source_title": "A5 Notebook | 2027 Edition | Grid | 192",
+     "section": "everyday"
+    },
+    {
+     "canonical": "w222-nb-2027-a5-grid-368",
+     "label": "Wonderland 222 · A5 Notebook | 2027 Edition | 368",
+     "type": "Graph notebook",
+     "url": "https://wonderland222.com/products/a5-notebook-2027-edition-368",
+     "source_title": "A5 Notebook | 2027 Edition | 368",
+     "section": "everyday"
     }
    ]
   }
