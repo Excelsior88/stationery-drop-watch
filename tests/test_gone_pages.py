@@ -100,16 +100,21 @@ class TrackerDataFileTests(unittest.TestCase):
 
 
 class TransparencyTests(unittest.TestCase):
-    def test_table_keeps_the_information_as_plain_text(self):
+    def test_table_keeps_the_information_and_links_the_removal_notice(self):
         doc = site.build_transparency()
         table = doc[doc.index('<table class="tp-table">'):doc.index("</table>")]
         text = html.unescape(re.sub(r"<[^>]+>", " ", table))
         for s in ("MIDORI*", "Traveler’s Company*", "Removal of all MIDORI products from the site.",
                   "Removal of all Traveler’s Company products from the site.", "Nov 19, 2026",
-                  "Every MIDORI listing, stock tracker row, restock alert and restock email."):
+                  "Every MIDORI listing, stock tracker row, restock alert and restock email.",
+                  "a notice page",
+                  "explaining why these brands are no longer tracked."):
             self.assertIn(s, text)
-        self.assertNotIn("<a ", table)
-        self.assertIsNone(re.search(r'href="[^"]*(travelers|midori)', doc, re.I))
+        notice = f'href="/{site.TN_SLUG}/">a notice page</a>'
+        self.assertEqual(table.count(notice), 2)
+        self.assertEqual(len(re.findall(r"<a ", table)), 2)
+        self.assertIsNone(OLD_URL.search(doc))
+        self.assertNotIn("/midori-md-limited-edition/", doc)
 
 
 if __name__ == "__main__":
