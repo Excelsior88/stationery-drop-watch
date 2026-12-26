@@ -75,7 +75,7 @@ class JustRestockedTests(unittest.TestCase):
         self.assertIn("Restocked", item)
         self.assertIn("Checked", item)
         self.assertIn("Sold out", item)
-        self.assertIn("Watch", item)
+        self.assertIn("Add to watchlist", item)
         self.assertIn('data-now="sold_out"', item)
         self.assertIn("In stock now", doc)
         self.assertIn("See all", doc)

@@ -166,9 +166,12 @@ class CountryFilterSourceTests(unittest.TestCase):
 
 class NoTrackingTests(unittest.TestCase):
     def test_new_filter_js_does_not_store_or_call_out(self):
-        for needle in ("localStorage", "sessionStorage", "document.cookie", "indexedDB", "fonts.googleapis", "gtag", "analytics"):
+        for needle in ("sessionStorage", "document.cookie", "indexedDB", "fonts.googleapis", "gtag", "analytics"):
             self.assertNotIn(needle, JS, needle)
             self.assertNotIn(needle, CSS, needle)
+        self.assertIn("sdw-draft-watchlist", JS)
+        self.assertNotIn("email_address", JS.split("localStorage")[0][-20:] if "localStorage" in JS else "")
+        self.assertNotIn("localStorage.setItem(\"email", JS)
 
     def test_site_css_does_not_request_external_fonts(self):
         self.assertNotIn("fonts.google", CSS)

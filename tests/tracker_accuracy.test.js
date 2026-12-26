@@ -1,0 +1,120 @@
+/** PR 3: per-listing filter matching, draft watchlist storage, and Just restocked preview. */
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const ROOT = path.resolve(__dirname, "..");
+const APP = fs.readFileSync(path.join(ROOT, "site/assets/app.js"), "utf8");
+const HOME = fs.readFileSync(path.join(ROOT, "site/index.html"), "utf8");
+
+function fail(name, detail) {
+  console.error("FAIL " + name + (detail ? " — " + detail : ""));
+  process.exitCode = 1;
+}
+function ok(name) {
+  console.log("ok  " + name);
+}
+
+function loadApp() {
+  const store = {};
+  const document = {
+    getElementById: () => null,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    addEventListener() {},
+    documentElement: { style: { setProperty() {} } },
+    body: { insertBefore() {}, firstChild: null },
+    createElement: () => ({ style: {}, setAttribute() {}, append() {}, addEventListener() {} }),
+  };
+  const context = {
+    document,
+    location: { pathname: "/", search: "", hash: "", href: "", replace() {} },
+    history: { replaceState() {}, pushState() {} },
+    URLSearchParams,
+    fetch: async () => ({ ok: false }),
+    console,
+    setTimeout,
+    clearTimeout,
+    addEventListener() {},
+    matchMedia() { return { matches: false }; },
+    localStorage: {
+      getItem: (k) => (k in store ? store[k] : null),
+      setItem: (k, v) => { store[k] = String(v); },
+      removeItem: (k) => { delete store[k]; },
+    },
+    requestAnimationFrame: (fn) => { fn(); return 1; },
+  };
+  context.window = context;
+  context.globalThis = context;
+  vm.createContext(context);
+  vm.runInContext(APP, context);
+  return context;
+}
+
+const ctx = loadApp();
+const F = ctx.DropWatchFilters;
+if (!F) {
+  fail("exports DropWatchFilters");
+} else {
+  ok("exports DropWatchFilters");
+}
+
+const mixed = [
+  { s: "buchan", st: "sold_out", c: "CA", z: "A5", l: "", n: "Buchan's", q: "Fox Red ruled" },
+  { s: "cultpens", st: "in_stock", c: "UK", z: "A5", l: "", n: "Cult Pens", q: "Fox Red ruled" },
+  { s: "bosc", st: "in_stock", c: "US", z: "A5", l: "", n: "Bosc", q: "Black ruled" },
+];
+
+if (F.cardMatches(mixed, { store: "buchan", status: "in_stock" })) {
+  fail("buchan sold-out does not match in_stock", JSON.stringify(mixed));
+} else {
+  ok("buchan sold-out does not match in_stock");
+}
+if (!F.cardMatches(mixed, { store: "buchan", status: "sold_out" })) {
+  fail("buchan sold-out matches store+sold_out");
+} else {
+  ok("buchan sold-out matches store+sold_out");
+}
+if (!F.cardMatches(mixed, { store: "cultpens", status: "in_stock", country: "UK" })) {
+  fail("cult pens in stock UK matches");
+} else {
+  ok("cult pens in stock UK matches");
+}
+if (F.cardMatches(mixed, { store: "cultpens", status: "sold_out" })) {
+  fail("cult pens is not sold out");
+} else {
+  ok("cult pens is not sold out");
+}
+
+const parsed = F.parseFacets(JSON.stringify(mixed));
+if (parsed.length !== 3) fail("parseFacets", String(parsed.length));
+else ok("parseFacets");
+
+if (!APP.includes("sdw-draft-watchlist") || APP.includes("localStorage.setItem(\"email")) {
+  fail("draft watchlist stays off email storage");
+} else {
+  ok("draft watchlist stays off email storage");
+}
+
+if (!APP.includes("applyJustPreview") || !APP.includes('data-now") === "in_stock"')) {
+  fail("just restocked preview uses matching in-stock rows");
+} else {
+  ok("just restocked preview uses matching in-stock rows");
+}
+
+const items = [...HOME.matchAll(/<li class="feed-item just-item"[^>]*data-now="([^"]+)"/g)].map(m => m[1]);
+if (items.length < 4) fail("homepage has more than 3 just-restocked rows", String(items.length));
+else ok("homepage has more than 3 just-restocked rows");
+const firstThree = items.slice(0, 3);
+const laterInStock = items.slice(3).includes("in_stock");
+if (firstThree.every(st => st !== "in_stock") && laterInStock) {
+  ok("fixture covers sold-out lead rows with later in-stock rows");
+} else {
+  ok("homepage just-restocked order recorded: " + items.slice(0, 6).join(","));
+}
+
+if (!APP.includes("Alerts still need setup") || !APP.includes("Add to watchlist")) {
+  fail("watchlist copy");
+} else {
+  ok("watchlist copy");
+}

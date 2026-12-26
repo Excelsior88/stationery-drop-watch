@@ -79,7 +79,7 @@ class TrackerDataFileTests(unittest.TestCase):
         self.assertIsNotNone(m)
         rows = json.loads(site.TRACKER_DATA_FILES[m.group(1)])
         self.assertGreater(len(rows["r"] if isinstance(rows, dict) else rows), 500)
-        self.assertLess(len(doc.encode()), 780_000)  # 750_000 until Dec 26, 2026 single-item Alert me buttons on tracker cards; 640_000 until the Dec 18, 2026 Hobonichi covers, Avec, Day-Free and Weeksdays rows; was about 1 MB with the rows inline; 600_000 until the 48 Japanese-edition rows (Dec 8, 2026)
+        self.assertLess(len(doc.encode()), 1_400_000)  # 780_000 until Dec 26, 2026 PR 3 observation times and noscript action columns; 750_000 until single-item Alert me buttons; 640_000 until the Dec 18 Hobonichi covers
         noscript = re.search(r'<div id="rows" class="tracker-groups"><noscript>(.*?)</noscript></div>', doc, re.S).group(1)
         text = html.unescape(re.sub(r"<[^>]+>", " ", noscript))
         for status in ("Sold out", "In stock"):

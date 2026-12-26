@@ -128,7 +128,7 @@ class SnufkinPoppyRedTests(unittest.TestCase):
             evs = [c for c in site.design_events(ls) if site.is_restock_event(c)]
             self.assertTrue(evs)
             self.assertIn(f"All {len(evs)} recorded restocks", html)
-            self.assertEqual(len(re.findall(r'<time class="time-instant" datetime="[^"]+">', html.split('id="restock-log"')[1].split("</details>")[0])), len(evs))
+            self.assertEqual(len(re.findall(r'<time class="time-instant" datetime="[^"]+"', html.split('id="restock-log"')[1].split("</details>")[0])), len(evs))
             self.assertNotRegex(html, BANNED)
             self.assertNotIn("noindex", html)  # the live pages are indexable like the other design pages once merged
 
