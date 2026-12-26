@@ -17792,5 +17792,24 @@
   "url": "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-medium-black?variant=43642562543859",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-26T13:50:25+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Sneaker: Lime Green (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakerlgreen/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-26T14:02:08+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Hobonichi · Tomitaro Makino graph notebook A5",
+  "url": "https://takenotestore.ca/products/hobonichi-plain-notebook-a5-yamazakura",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
