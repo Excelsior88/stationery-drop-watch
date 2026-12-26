@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site as site  # noqa: E402
 import checker  # noqa: E402
+import new_in_stock  # noqa: E402
 
 PAGE = ROOT / "site" / "tomoe-river-planners" / "index.html"
 BRANDS = ("sterling-ink", "take-a-note", "aura-estelle", "wonderland-222")
@@ -164,6 +165,51 @@ class IndieTomoeRiverPageTests(unittest.TestCase):
             statuses = re.findall(r'data-status="([^"]+)"', body)
             ranked = [{"in_stock": 0, "preorder": 1, "coming_soon": 2, "sold_out": 3, "unknown": 4}.get(s, 9) for s in statuses]
             self.assertEqual(ranked, sorted(ranked), statuses)
+
+
+def tracker_ticks(doc):
+    top = doc[doc.index('id="alerts"'):doc.index("</section>", doc.index('id="alerts"'))]
+    return re.findall(r'value="(\d+)" id="alerts-tag-([a-z-]+)" checked>', top)
+
+
+class IndieTomoeRiverKitTagTests(unittest.TestCase):
+    TAG_ID = "27864106"
+
+    def test_tag_and_label_wiring(self):
+        self.assertIn(("tomoe-river-planners", self.TAG_ID, "Tomoe River planners"), site.KIT_TAGS)
+        self.assertEqual(site.SECTION_KIT_TAG["tomoe"], "tomoe-river-planners")
+        self.assertEqual(site.SIGNUP_LABELS["tomoe"], "Get an email when Tomoe River planners restock")
+        self.assertEqual(len({t[1] for t in site.KIT_TAGS}), len(site.KIT_TAGS))
+
+    def test_tracker_page_ticks_only_its_own_tag_and_every_box_offers_it(self):
+        doc = PAGE.read_text()
+        self.assertIn("Get an email when Tomoe River planners restock", doc)
+        self.assertEqual(tracker_ticks(doc), [(self.TAG_ID, "tomoe-river-planners")])
+        home = text("index.html")
+        self.assertIn(f'value="{self.TAG_ID}" id="alerts-tag-tomoe-river-planners" checked>', home)
+        self.assertNotIn("instant:tomoe-river-planners", doc)
+        self.assertNotIn("instant:tomoe-river-planners", home)
+
+    def test_other_trackers_do_not_tick_tomoe(self):
+        for page in ("everyday-notebooks", "field-notes-restock-tracker", "hobonichi-restock-tracker"):
+            doc = text(f"{page}/index.html")
+            self.assertNotIn(self.TAG_ID, [t for t, _ in tracker_ticks(doc)], page)
+
+    def test_subscribe_and_prefs_map_the_tag_and_its_instant_mirror(self):
+        js = (ROOT / "site/functions/api/subscribe.js").read_text()
+        self.assertIn(f'"{self.TAG_ID}": "Tomoe River planners"', js)
+        self.assertIn(f'"{self.TAG_ID}": "tomoe-river-planners"', js)
+        prefs = (ROOT / "site/functions/api/email-prefs.js").read_text()
+        self.assertIn(f'"{self.TAG_ID}": "tomoe-river-planners"', prefs)
+
+    def test_alert_hold_is_lifted(self):
+        self.assertNotIn("tomoe", new_in_stock.ALERT_HOLD_SECTIONS)
+        self.assertEqual(new_in_stock.ALERT_HOLD_SECTIONS, ())
+
+    def test_privacy_names_tomoe_river_planners(self):
+        doc = text("privacy/index.html")
+        self.assertIn("everyday notebooks, Field Notes, Tomoe River planners", doc)
+        self.assertIn("Tomoe River planners", site.LIST_LINE)
 
 
 if __name__ == "__main__":

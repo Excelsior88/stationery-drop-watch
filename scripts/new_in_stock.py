@@ -44,9 +44,10 @@ LINK_ONLY_STORES = _link_only_ids()
 
 # Sections held back from the drop-alert webhook because the box-side alert code does not know them yet. Field Notes was held
 # on Dec 12, 2026 until facts.py, send_email.py and a Kit tag handled "fieldnotes"; all three do now (Kit tag field-notes,
-# 27299974, owner t3046u), so Field Notes restocks go to that tag only and the hold is empty. Add a section here again if a
-# new tracker lands before its Kit tag and alert routing exist.
-ALERT_HOLD_SECTIONS = ("tomoe",)  # hold until Kit tag tomoe-river-planners and box alert routing exist
+# 27299974, owner t3046u), so Field Notes restocks go to that tag only and the hold is empty. Indie Tomoe River planners
+# were held on Dec 26, 2026 until Kit tag tomoe-river-planners (27864106) existed; that tag is live, so the hold is empty.
+# Add a section here again if a new tracker lands before its Kit tag and alert routing exist.
+ALERT_HOLD_SECTIONS = ()
 
 
 def held(change):

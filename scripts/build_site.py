@@ -1069,25 +1069,25 @@ KIT_SIGNUP_ACTION = "/api/subscribe"
 # Public Turnstile sitekey for stationerydropwatch.com (managed mode). SDW_TURNSTILE_SITEKEY overrides it for local and
 # preview builds (Cloudflare's always-pass test key 1x00000000000000000000AA).
 TURNSTILE_SITEKEY = os.environ.get("SDW_TURNSTILE_SITEKEY", "0x4AAAAAAGM1G3F90gZdAcnK")
-# Kit tag ids (hobonichi, dot-grid, inks, everyday-notebooks, field-notes). The form posts them as tags[]; alerts send to one tag per tracker.
+# Kit tag ids (hobonichi, dot-grid, inks, everyday-notebooks, field-notes, tomoe-river-planners). The form posts them as tags[]; alerts send to one tag per tracker.
 # everyday-notebooks (27283429) was created Dec 12, 2026 (owner t3019u); field-notes (27299974) the same night (owner t3046u).
+# tomoe-river-planners (27864106) was created Dec 26, 2026, with hidden instant:tomoe-river-planners (27864107).
 # site/functions/api/subscribe.js allows the same ids.
-# Indie Tomoe River planners still need a Kit tag (suggested slug tomoe-river-planners). Until that numeric id exists,
-# the page keeps the one-list signup label and restock emails for section "tomoe" stay held (see new_in_stock.py).
 KIT_TAGS = (("hobonichi", "26280763", "Hobonichi"), ("dot-grid", "26280764", "Dot grid journals"), ("inks", "26280765", "Limited-edition inks"),
-            ("everyday-notebooks", "27283429", "Everyday notebooks"), ("field-notes", "27299974", "Field Notes"))
+            ("everyday-notebooks", "27283429", "Everyday notebooks"), ("field-notes", "27299974", "Field Notes"),
+            ("tomoe-river-planners", "27864106", "Tomoe River planners"))
 # Cadence tags (created in Kit for the signup radio and /api/email-prefs). The form posts cadence=instant|daily, not these ids.
 KIT_CADENCE_TAGS = (("instant-alerts", "27596425"), ("daily-roundup", "27596334"))
 # Site section -> Kit tag slug (the tracker page pre-ticks its own tag).
 SECTION_KIT_TAG = {"hobonichi": "hobonichi", "dotgrid": "dot-grid", "inks": "inks", "everyday": "everyday-notebooks",
-                   "fieldnotes": "field-notes"}
+                   "fieldnotes": "field-notes", "tomoe": "tomoe-river-planners"}
 KIT_PRIVACY_URL = "https://kit.com/privacy"
 
 # Page types: trackers (home + GROUPS) use hero + .layout with a sidebar; guides and info pages use article.prose.
 # Every page that offers email signup has at most one signup box, under the intro.
 SIGNUP_ACTION = KIT_SIGNUP_ACTION
 
-# One Kit list with a tag per tracker (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes): a subscriber gets restock emails
+# One Kit list with a tag per tracker (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes, Tomoe River planners): a subscriber gets restock emails
 # for the trackers they tick, plus occasional site updates. Tracker, product and design labels name the brand or category
 # on that page, never a single design or SKU. The signup note is the same on every box,
 # including the shop, and mentions confirmation because Kit's form is double opt-in.
@@ -1096,7 +1096,7 @@ SIGNUP_ACTION = KIT_SIGNUP_ACTION
 # 7 sold out within an hour and 14 within 6 hours. Re-check it before changing the wording.
 SPEED_LINE = "Restocks often sell out within hours."
 LIST_LINE = (
-    "Free restock emails for the trackers you pick: Hobonichi, dot grid journals, limited-edition inks, everyday notebooks and Field Notes. "
+    "Free restock emails for the trackers you pick: Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes and Tomoe River planners. "
     "Pick at least one, plus an occasional update when we add a tracker or release something new. "
     "Unsubscribe anytime. We'll email you a confirmation link. You aren't on the list until you click it."
 )
@@ -1112,6 +1112,7 @@ SIGNUP_LABELS = {
     "inks": "Get an email when limited-edition inks restock",
     "everyday": "Get an email when everyday notebooks restock",
     "fieldnotes": "Get an email when Field Notes restock",
+    "tomoe": "Get an email when Tomoe River planners restock",
 }
 
 def signup_for(subject=None, back=None, section=None, compact=False):
@@ -2386,7 +2387,7 @@ def build_hobonichi():
   <li>Live stock by product: """ + " · ".join(f'<a href="{g["slug"]}/">{E(g["short"])}</a>' for g in GROUPS if not g.get("aux")) + """.</li>
   <li>Shipping times and customs notes are in <a href="#ordering-direct">Ordering direct from Hobonichi</a> above.</li>
   <li>Which shops have it right now: <a href="where-to-buy-hobonichi-2027/">where to buy the Hobonichi Techo 2027</a>. Choosing a size: <a href="hobonichi-techo-vs-cousin-vs-weeks/">Techo vs Cousin vs Weeks</a>.</li>
-  <li><a href="#alerts">Sign up for alerts</a> (above) for free restock emails for Hobonichi, dot grid journals, limited-edition inks, everyday notebooks and Field Notes. You can unsubscribe anytime.</li>
+  <li><a href="#alerts">Sign up for alerts</a> (above) for free restock emails for Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes and Tomoe River planners. You can unsubscribe anytime.</li>
 </ul>
 
 <h2>Sources</h2>
@@ -2436,7 +2437,7 @@ def build_privacy():
 <h1>Privacy</h1>
 <p class="lede">What this site collects, who handles it, and how to reach us. In short: your email address if you sign up for alerts, plus page-view and performance statistics from Cloudflare Web Analytics. The site sets no cookies and runs no ad trackers.</p>
 <h2>Email alerts (Kit)</h2>
-<p>If you sign up for restock alerts, your email address and the trackers you pick (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes) go to <a href="https://kit.com" target="_blank" rel="noopener">Kit</a>, the service that stores the list and sends the emails. Kit sends a confirmation email first; we only add the address to the list after you click the link. We use it only to send restock alerts for the trackers you chose and occasional site updates. Every email has an unsubscribe link, and you can also email us to be removed. Kit's own privacy policy is at <a href="https://kit.com/privacy" target="_blank" rel="noopener">kit.com/privacy</a>.</p>
+<p>If you sign up for restock alerts, your email address and the trackers you pick (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes, Tomoe River planners) go to <a href="https://kit.com" target="_blank" rel="noopener">Kit</a>, the service that stores the list and sends the emails. Kit sends a confirmation email first; we only add the address to the list after you click the link. We use it only to send restock alerts for the trackers you chose and occasional site updates. Every email has an unsubscribe link, and you can also email us to be removed. Kit's own privacy policy is at <a href="https://kit.com/privacy" target="_blank" rel="noopener">kit.com/privacy</a>.</p>
 <p>If you pick a single item instead of a full tracker, we store that item's tag in Kit so we only email you when that specific item restocks.</p>
 <p>When you sign up you choose how often we email you. Instant alerts send every restock right away, which can mean multiple emails per day when items drop. Daily roundup is one evening email at 8:30 PM ET covering only the trackers you picked, with what's still in stock and what's already sold out. You can switch later from a link in a restock email. That link opens stationerydropwatch.com/api/email-prefs with your address filled in. Opening the link does not change anything: the page asks you to confirm the switch and complete a Cloudflare Turnstile check, and we update Kit only after that. The preference page does not store your email address.</p>
 <p>Kit tracks basic email opens and link clicks, for example through Kit tracking links such as click.kit-mail3.com and a standard open pixel, so we can see whether restock alerts are read and clean out inactive addresses. Those are email delivery stats, separate from this website, which sets no cookies and runs no ad trackers.</p>
@@ -5183,7 +5184,7 @@ def build_design(d, oe=None):
           ("How often do you check?",
            f"Every shop is checked {CHECK_FREQ}. Each status is exactly what the shop's public product data said at that time. \"Not yet on sale\" means the shop has a preview page up but isn't taking orders yet, and \"Couldn't check\" means our check failed, so we don't guess."),
           ("Can I get restock alerts?",
-           f"Yes, sign up above. We'll email you a confirmation link; you aren't on the list until you click it. Once you confirm, you'll get free restock emails for the trackers you pick (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes), plus an occasional update when we add a tracker or release something new, not just {d['full']}. You can unsubscribe anytime.")]
+           f"Yes, sign up above. We'll email you a confirmation link; you aren't on the list until you click it. Once you confirm, you'll get free restock emails for the trackers you pick (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes, Tomoe River planners), plus an occasional update when we add a tracker or release something new, not just {d['full']}. You can unsubscribe anytime.")]
     when_html = time_tag(run)
     faq_html = '<section class="card faq" id="faq"><h2>Questions</h2>' + "".join(
         f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a).replace(E(when), when_html, 1)}</p></details>' for q, a in qa) + "</section>"
@@ -5296,7 +5297,7 @@ FAQ = [
      "Yes, our own: we make planners and journals and sell them on our shop page ({shop}), printed on Amazon, as printable PDFs on Etsy, and as classroom printables on Teachers Pay Teachers. "
      "The stationery we track is sold by the shops themselves; we just link you to them. "),
     ("How do restock alerts work?",
-     "Sign up with your email and we'll send a confirmation link. Once you confirm, you'll get free restock emails for the trackers you pick: Hobonichi, dot grid journals, limited-edition inks, everyday notebooks and Field Notes. "
+     "Sign up with your email and we'll send a confirmation link. Once you confirm, you'll get free restock emails for the trackers you pick: Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes and Tomoe River planners. "
      "You choose Instant alerts (every restock right away, which can mean multiple emails per day when items drop) or Daily roundup (once-a-day evening roundup at 8:30 PM ET: a single email covering only the trackers you picked, with what's still in stock and what's already sold out). "
      "You can switch later from a link in a restock email. "
      "We also send an occasional update when we add a tracker or release something new. "
@@ -5730,7 +5731,7 @@ def build_where_to_buy():
         ("Will sold-out 2027 books come back?",
          "Often, but not always. The Paper Mouse says almost all items have been restocked at least once after launch in past years, but it can't guarantee restocks."),
         ("How do I get told when something restocks?",
-         "Sign up for Stationery Drop Watch alerts. We'll email you a confirmation link. Once you confirm, we send free restock emails for the trackers you pick (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks and Field Notes), plus an occasional update when we add a tracker or release something new. We check the shops about every 30 minutes. You can unsubscribe anytime."),
+         "Sign up for Stationery Drop Watch alerts. We'll email you a confirmation link. Once you confirm, we send free restock emails for the trackers you pick (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes and Tomoe River planners), plus an occasional update when we add a tracker or release something new. We check the shops about every 30 minutes. You can unsubscribe anytime."),
     ]
     checked_at = fmt_et(stock["run_finished"])
     faq_html = "".join(
@@ -6340,7 +6341,7 @@ def build_dotgrid_guide():
          "Leuchtturm1917 (numbered pages and a blank table of contents) and Scribbles That Matter (numbered pages, an index, a key page and a pen test page). "
          "Archer and Olive's and Notebook Therapy's product pages don't mention numbered pages or an index."),
         ("How do the email alerts work?",
-         f"Our dot grid tracker checks every journal above {CHECK_FREQ}. Sign up and we'll email you a confirmation link. Once you confirm, you'll get free restock emails for the trackers you pick (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes), plus an occasional update when we add a tracker or release something new, including sold-out sizes and colors coming back. You can unsubscribe anytime."),
+         f"Our dot grid tracker checks every journal above {CHECK_FREQ}. Sign up and we'll email you a confirmation link. Once you confirm, you'll get free restock emails for the trackers you pick (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes, Tomoe River planners), plus an occasional update when we add a tracker or release something new, including sold-out sizes and colors coming back. You can unsubscribe anytime."),
     ]
     faq_html = "".join(f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
     src_items = "".join(f'<li id="src-{k}"><a href="{u}" rel="noopener" target="_blank">{E(t)}</a>, {E(b)} (official product page).</li>'

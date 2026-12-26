@@ -13,9 +13,9 @@ import { CANONICAL_ITEMS } from "./_canonical-items.js";
 
 const KIT_API = "https://api.kit.com/v4";
 const KIT_FORM_ID = "10225471";
-const TAGS = { "26280763": "Hobonichi", "26280764": "Dot grid journals", "26280765": "Limited-edition inks", "27283429": "Everyday notebooks", "27299974": "Field Notes" };
+const TAGS = { "26280763": "Hobonichi", "26280764": "Dot grid journals", "26280765": "Limited-edition inks", "27283429": "Everyday notebooks", "27299974": "Field Notes", "27864106": "Tomoe River planners" };
 // Public tracker tag id -> slug. Used only to name the hidden instant:<slug> mirror tags; the form still posts the ids above.
-const TAG_SLUGS = { "26280763": "hobonichi", "26280764": "dot-grid", "26280765": "inks", "27283429": "everyday-notebooks", "27299974": "field-notes" };
+const TAG_SLUGS = { "26280763": "hobonichi", "26280764": "dot-grid", "26280765": "inks", "27283429": "everyday-notebooks", "27299974": "field-notes", "27864106": "tomoe-river-planners" };
 // Cadence tags: instant-alerts 27596425, daily-roundup 27596334. Applied only for new / unconfirmed (inactive) subscribers.
 const CADENCE_TAGS = { instant: "27596425", daily: "27596334" };
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";

@@ -111,7 +111,7 @@ class GuideAndShopListTests(unittest.TestCase):
     def test_dot_grid_guide_specs_and_detroit_date(self):
         raw = site.build_dotgrid_guide()[1]
         doc = html.unescape(raw)
-        self.assertIn("updated Dec 15, 2026", doc)  # Dec 15: Archer and Olive in-stock versions fold into a disclosure. Dec 12: everyday notebooks added to the alert list. Dec 10: question headings (SEO sweep). Nov 28: Print Drop strip added to the guide template
+        self.assertIn("updated Dec 26, 2026", doc)  # Dec 26: Tomoe River planners added to the alert list. Dec 15: Archer and Olive in-stock versions fold into a disclosure. Dec 12: everyday notebooks added to the alert list. Dec 10: question headings (SEO sweep). Nov 28: Print Drop strip added to the guide template
         self.assertIn("as of Nov 20, 2026", doc)
         self.assertNotIn("Nov 4, 2026", doc)
         self.assertNotIn("dimensions not listed", doc)
