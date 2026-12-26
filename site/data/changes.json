@@ -17539,5 +17539,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorscyellow/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-26T03:59:47+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "A6 5-year cover · Red Leather",
+  "url": "https://minimaru.com/products/hobonichi-techo-5-year-techo-leather-cover-red",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]

@@ -2408,7 +2408,7 @@ def shop_order_note():
             f'directly are listed first: {E(names)}. We don&rsquo;t charge for this, and in-stock shops always '
             f'appear ahead of sold-out ones.</p>')
 
-TRANSPARENCY_LASTMOD = "2026-12-26"  # Dec 26: affiliate-link policy for our own KDP Amazon books
+TRANSPARENCY_LASTMOD = "2026-12-25"  # Dec 25 ET: affiliate-link policy for our own KDP Amazon books
 
 def build_transparency():
     """Transparency page: businesses that asked us to remove or change information, and what we did.
@@ -2479,7 +2479,7 @@ def build_transparency():
 # standing site rule: the User-Agent and per-shop delay come from scripts/checker.py, the check frequency is
 # CHECK_FREQ, link-only shops are never requested (checker LINK_ONLY_HOSTS), and tracked shop links carry no affiliate tag.
 FOR_SHOPS_SLUG = "for-shops"
-FOR_SHOPS_DATE = "2026-12-26"
+FOR_SHOPS_DATE = "2026-12-25"
 _CHECKER_SRC = (ROOT / "scripts/checker.py").read_text()
 CHECKER_UA = re.search(r'^UA = "([^"]+)"', _CHECKER_SRC, re.M).group(1)
 CHECKER_DELAY = re.search(r'^DELAY = ([0-9.]+)', _CHECKER_SRC, re.M).group(1)
@@ -2748,7 +2748,7 @@ def build_tpt_page():
 
 # Detail pages for our undated printed books. Visible copy is the owner's approved text
 # (Dec 16-17, 2026). Do not reword the approved body copy or add a price.
-BOOK_PAGE_DATE = "2026-12-26"
+BOOK_PAGE_DATE = "2026-12-25"
 BOOK_PAGES = [
     {
         "path": "shop/raised-bed-garden-planner/",
@@ -5166,7 +5166,7 @@ def hobo_design_nav():
     return (f'<details class="design-fold" id="by-product"><summary>Design pages ({len(links)})</summary>'
             f'<ul class="link-list">{"".join(links)}</ul></details>')
 
-STATIC_LASTMOD = {"about/": "2026-12-13", "privacy/": "2026-12-26", "terms/": TERMS_UPDATED_ISO, "transparency/": TRANSPARENCY_LASTMOD, TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
+STATIC_LASTMOD = {"about/": "2026-12-13", "privacy/": "2026-12-25", "terms/": TERMS_UPDATED_ISO, "transparency/": TRANSPARENCY_LASTMOD, TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
 
 def build_sitemap():
     home_mod = latest(*[p.get("status_since") for p in stock["products"]], *[c["at"] for c in changes], CONTENT_LASTMOD)
@@ -8219,7 +8219,7 @@ def shop_cta_line():
         return "Planners, journals, and printable inserts we make, printed on Amazon and as PDFs on Etsy"
     return "2027 planners and journals we make, printed on Amazon and printable on Etsy"
 
-SHOP_LASTMOD = "2026-12-26"  # Dec 26: Amazon Associates tag and disclosure on our own KDP book links
+SHOP_LASTMOD = "2026-12-25"  # Dec 25 ET: Amazon Associates tag and disclosure on our own KDP book links
 
 def shop_lastmod():
     """Sitemap lastmod for /shop/: the day its content last changed. Bump SHOP_LASTMOD with any /shop change."""

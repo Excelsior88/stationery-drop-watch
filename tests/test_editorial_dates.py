@@ -47,11 +47,11 @@ class EditorialDateTests(unittest.TestCase):
         self.assertIn(f'"dateModified": "{cal_day}"', cal)
         self.assertEqual(sitemap_day("/hobonichi-2027/"), cal_day)
 
-        self.assertEqual(site.TRANSPARENCY_LASTMOD, "2026-12-26")
-        self.assertEqual(site.STATIC_LASTMOD["transparency/"], "2026-12-26")
-        self.assertIn("updated Dec 26, 2026", trans)
-        self.assertIn('"dateModified": "2026-12-26"', trans)
-        self.assertEqual(sitemap_day("/transparency/"), "2026-12-26")
+        self.assertEqual(site.TRANSPARENCY_LASTMOD, "2026-12-25")
+        self.assertEqual(site.STATIC_LASTMOD["transparency/"], "2026-12-25")
+        self.assertIn("updated Dec 25, 2026", trans)
+        self.assertIn('"dateModified": "2026-12-25"', trans)
+        self.assertEqual(sitemap_day("/transparency/"), "2026-12-25")
 
     def test_static_pages_with_an_updated_line_match_lastmod_and_datemodified(self):
         pages = {
@@ -76,9 +76,9 @@ class EditorialDateTests(unittest.TestCase):
         self.assertIn("updated Dec 24, 2026", cal)
         self.assertIn('"dateModified": "2026-12-24"', cal)
         self.assertIn("<loc>https://stationerydropwatch.com/hobonichi-2027/</loc><lastmod>2026-12-24T00:00:00+00:00</lastmod>", sitemap)
-        self.assertIn("updated Dec 26, 2026", trans)
-        self.assertIn('"dateModified": "2026-12-26"', trans)
-        self.assertIn("<loc>https://stationerydropwatch.com/transparency/</loc><lastmod>2026-12-26T00:00:00+00:00</lastmod>", sitemap)
+        self.assertIn("updated Dec 25, 2026", trans)
+        self.assertIn('"dateModified": "2026-12-25"', trans)
+        self.assertIn("<loc>https://stationerydropwatch.com/transparency/</loc><lastmod>2026-12-25T00:00:00+00:00</lastmod>", sitemap)
         self.assertEqual(trans.count('href="/travelers-company-limited-edition/">a notice page</a>'), 2)
 
 
