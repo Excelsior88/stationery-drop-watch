@@ -17830,5 +17830,15 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-26T15:55:36+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Daily Planner Medium (A5) 2027 · Black",
+  "url": "https://hunterpaperco.com/products/leuchtturm-2027-hardcover-diary-daily-planner-a5-lined?variant=56914935710082",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
