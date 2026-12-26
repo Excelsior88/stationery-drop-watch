@@ -30,6 +30,48 @@
     ? `<span class="lo-wrap"><a class="more-info" href="/transparency/" aria-label="More information about link-only listings (Transparency page)">More Information</a><span class="badge link_only">Link only</span></span>`
     : `<span class="badge ${esc(st)}">${LABEL[st] || esc(st)}</span>`;
   const LABEL = { in_stock: "In stock", preorder: "Preorder", coming_soon: "Not yet on sale", sold_out: "Sold out", unknown: "Couldn't check", link_only: "Link only" };
+  // Shared homepage and tracker search: fold accents, collapse space, match every token.
+  const foldSearch = s => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const searchTokens = q => foldSearch(q).replace(/\s+/g, " ").trim().split(/[^a-z0-9]+/).filter(Boolean);
+  const searchHay = text => foldSearch(text);
+  const searchMatch = (hay, tokens) => {
+    if (!tokens || !tokens.length) return true;
+    const folded = searchHay(hay);
+    return tokens.every(t => folded.includes(t));
+  };
+  const SEARCH_RANK = { h: 0, d: 1, i: 2, p: 3, g: 4 };
+  const itemHay = (idx, item) => foldSearch([item.n, item.q || "", (item.sh || []).map(i => idx.shops[i].n).join(" "), idx.trackers[item.t].l].join(" "));
+  const destinationFromIndex = (idx, raw) => {
+    if (!idx) return "";
+    const tokens = searchTokens(raw);
+    const query = foldSearch(raw).replace(/\s+/g, " ").trim();
+    if (query.length < 2 || !tokens.length) return "";
+    const shopOnly = idx.shops.filter(shop => tokens.every(t => foldSearch(shop.n).includes(t)));
+    if (shopOnly.length === 1 && shopOnly[0].p.length && tokens.every(t => searchTokens(shopOnly[0].n).includes(t) || foldSearch(shopOnly[0].n).includes(t))) {
+      const pages = shopOnly[0].p.slice().sort((a, b) => (b.c - a.c) || ((SEARCH_RANK[a.t] ?? 9) - (SEARCH_RANK[b.t] ?? 9)));
+      return safeHref(pages[0].u);
+    }
+    const named = idx.shops.filter(shop => tokens.some(t => searchTokens(shop.n).includes(t)));
+    const store = named.length === 1 ? named[0] : null;
+    const rest = store ? tokens.filter(t => searchTokens(store.n).indexOf(t) < 0) : tokens;
+    const storeAt = store ? idx.shops.indexOf(store) : -1;
+    const hits = idx.items.filter(item => {
+      if (store && (item.sh || []).indexOf(storeAt) < 0) return false;
+      return rest.every(t => itemHay(idx, item).includes(t));
+    });
+    if (hits.length === 1) return safeHref(hits[0].u);
+    if (!hits.length && !store) return "";
+    const pool = hits.length ? hits : idx.items.filter(item => rest.every(t => itemHay(idx, item).includes(t)));
+    const counts = {};
+    pool.forEach(item => { counts[item.t] = (counts[item.t] || 0) + 1; });
+    const best = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || (SEARCH_RANK[a] ?? 9) - (SEARCH_RANK[b] ?? 9))[0] || (store && store.p[0] && store.p[0].t) || "h";
+    if (best === "g" && !store && pool.some(item => item.t === "g")) return safeHref(pool.find(item => item.t === "g").u);
+    const q = (rest.length ? rest : tokens).join(" ");
+    let url = safeHref((idx.trackers[best] || idx.trackers.h).u) + "?q=" + encodeURIComponent(q);
+    if (store) url += "&store=" + encodeURIComponent(store.i);
+    return url;
+  };
+  window.DropWatchSearch = { fold: foldSearch, tokens: searchTokens, hay: searchHay, match: searchMatch, destination: destinationFromIndex };
 
   const groupSel = "details.fam-block, details.group-fold";
   function bindGroupToggle(btn, root) {
@@ -198,7 +240,7 @@
     function render() {
       const box = $("rows");
       if (!box) return;
-      const q = f.q ? f.q.value.trim().toLowerCase() : "";
+      const qTokens = f.q ? searchTokens(f.q.value) : [];
       const out = rows.filter(r =>
         (!f.product || !f.product.value || (f.product.value === "__other" ? !r.c : r.c === f.product.value)) &&
         (!f.type || !f.type.value || r.t === f.type.value) &&
@@ -207,7 +249,7 @@
         (!f.size || !f.size.value || (r.sz || "") === f.size.value) &&
         (!f.lang || !f.lang.value || (r.lg || "") === f.lang.value) &&
         (!f.country || !f.country.value || (r.rg || "") === f.country.value) &&
-        (!q || (r.p + " " + r.gn + " " + r.title + " " + r.s).toLowerCase().includes(q)));
+        searchMatch((r.p || "") + " " + (r.gn || "") + " " + (r.title || "") + " " + (r.s || ""), qTokens));
       const groups = groupRows(out);
       const hasFam = groups.some(ls => ls[0].fam);
       if (hasFam && limit === PAGE) limit = 1e9;
@@ -335,33 +377,33 @@
       if (scroll) revealHash(el);
     };
     const filter = () => {
-      const q = (qEl.value || "").trim().toLowerCase();
+      const qTokens = searchTokens(qEl.value || "");
       const store = storeEl ? storeEl.value : "";
       const status = statusEl ? statusEl.value : "";
       const size = sizeEl ? sizeEl.value : "";
       const lang = langEl ? langEl.value : "";
       const country = countryEl ? countryEl.value : "";
-      const active = !!(q || store || status || size || lang || country);
+      const active = !!(qTokens.length || store || status || size || lang || country);
       let shown = 0;
       for (const c of cards) {
         let any = false;
         const rows = [...c.querySelectorAll("tbody tr")];
         if (!rows.length) {
-          const text = (c.textContent || "").toLowerCase();
+          const text = c.textContent || "";
           const stores = (c.getAttribute("data-stores") || "").split(/\s+/).filter(Boolean);
           const statuses = (c.getAttribute("data-status") || "").split(/\s+/).filter(Boolean);
           const countries = (c.getAttribute("data-country") || "").split(/\s+/).filter(Boolean);
           const sizes = (c.getAttribute("data-size") || "").split(/\s+/).filter(Boolean);
           const langs = (c.getAttribute("data-lang") || "").split(/\s+/).filter(Boolean);
-          any = (!q || text.includes(q)) && (!store || stores.includes(store)) && (!status || statuses.includes(status)) && (!size || sizes.includes(size)) && (!lang || langs.includes(lang)) && (!country || countries.includes(country));
+          any = searchMatch(text, qTokens) && (!store || stores.includes(store)) && (!status || statuses.includes(status)) && (!size || sizes.includes(size)) && (!lang || langs.includes(lang)) && (!country || countries.includes(country));
         }
         for (const tr of rows) {
           const head = c.closest("details.group-fold")?.querySelector("summary")?.textContent || c.querySelector("h2,h3")?.textContent || "";
-          const text = (head + " " + tr.textContent).toLowerCase();
+          const text = head + " " + tr.textContent;
           const stores = ((tr.getAttribute("data-store") || "") + " " + (tr.getAttribute("data-stores") || "")).trim().split(/\s+/).filter(Boolean);
           const statuses = (tr.getAttribute("data-status") || "").split(/\s+/).filter(Boolean);
           const countries = (tr.getAttribute("data-country") || "").split(/\s+/).filter(Boolean);
-          const hit = (!q || text.includes(q)) && (!store || stores.includes(store)) && (!status || statuses.includes(status)) && (!size || tr.getAttribute("data-size") === size) && (!lang || tr.getAttribute("data-lang") === lang) && (!country || countries.includes(country));
+          const hit = searchMatch(text, qTokens) && (!store || stores.includes(store)) && (!status || statuses.includes(status)) && (!size || tr.getAttribute("data-size") === size) && (!lang || tr.getAttribute("data-lang") === lang) && (!country || countries.includes(country));
           tr.hidden = !hit; any = any || hit;
         }
         const keep = c.contains(form);
@@ -686,12 +728,11 @@
     const params = new URLSearchParams(location.search);
     const sid = params.get("store");
     const inkQ = (params.get("q") || "").trim().slice(0, 100);
-    const inkFold = s => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    const inkWords = inkFold(inkQ).split(/[^a-z0-9]+/).filter(Boolean);
+    const inkWords = searchTokens(inkQ);
     if (sid || inkWords.length) {
       let shown = 0;
       tracker.querySelectorAll(".ink-card").forEach(card => {
-        const hay = inkFold(card.getAttribute("data-q") || card.textContent);
+        const hay = searchHay(card.getAttribute("data-q") || card.textContent);
         const hit = (!sid || (card.getAttribute("data-stores") || "").split(/\s+/).includes(sid))
           && inkWords.every(w => hay.includes(w));
         card.hidden = !hit;
@@ -739,18 +780,22 @@
     let findData = null;
     let findIndexP = null;
     let active = -1;
-    const fold = s => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const fold = foldSearch;
     const loadFindIndex = () => {
       if (!findIndexP) {
         findIndexP = fetch("/data/search-index.json").then(r => {
           if (!r.ok) throw new Error("search index");
           return r.json();
-        }).then(data => { findData = data; return data; });
+        }).then(data => { findData = data; return data; }).catch(err => {
+          findIndexP = null;
+          findData = null;
+          throw err;
+        });
       }
       return findIndexP;
     };
     const say = msg => { if (findCount.textContent !== msg) findCount.textContent = msg; };
-    const fail = () => { if (findInput.value.trim()) say("The item list didn't load. Search still opens the Hobonichi tracker."); };
+    const fail = () => { say("Search is temporarily unavailable. Try again in a moment. You can still open a tracker from the list below."); };
     const options = () => [...findList.querySelectorAll('[role="option"]')];
     const closeList = () => {
       findList.hidden = true;
@@ -775,28 +820,10 @@
       return el ? el.href : "";
     };
     // Result order when scores tie: trackers first, then Lamy releases, then guides.
-    const TYPE_RANK = { h: 0, d: 1, i: 2, p: 3, g: 4 };
-    const tokensOf = q => fold(q).split(/[^a-z0-9]+/).filter(Boolean);
-    const hayOf = item => fold([item.n, item.q || "", (item.sh || []).map(i => findData.shops[i].n).join(" "), findData.trackers[item.t].l].join(" "));
-    const generalUrl = raw => {
-      if (!findData) return "";
-      const query = fold(raw.trim());
-      const tokens = tokensOf(raw);
-      if (query.length < 2 || !tokens.length) return "";
-      const shops = findData.shops.filter(shop => fold(shop.n).includes(query) && tokens.every(t => fold(shop.n).includes(t)));
-      if (shops.length === 1 && shops[0].p.length) {
-        const pages = shops[0].p.slice().sort((a, b) => (b.c - a.c) || ((TYPE_RANK[a.t] ?? 9) - (TYPE_RANK[b.t] ?? 9)));
-        return safeHref(pages[0].u);
-      }
-      const hits = findData.items.filter(item => tokens.every(t => hayOf(item).includes(t)));
-      if (!hits.length) return "";
-      const counts = {};
-      hits.forEach(item => { counts[item.t] = (counts[item.t] || 0) + 1; });
-      const best = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || (TYPE_RANK[a] ?? 9) - (TYPE_RANK[b] ?? 9))[0];
-      // Guides have no search box: Enter opens the best-matching guide. Everything else opens its page filtered by ?q=.
-      if (best === "g") return safeHref(hits.find(item => item.t === "g").u);
-      return safeHref(findData.trackers[best].u) + "?q=" + encodeURIComponent(raw.trim());
-    };
+    const TYPE_RANK = SEARCH_RANK;
+    const tokensOf = searchTokens;
+    const hayOf = item => itemHay(findData, item);
+    const generalUrl = raw => destinationFromIndex(findData, raw);
     const render = () => {
       if (!findData) return;
       const raw = findInput.value.trim();
@@ -872,13 +899,14 @@
     findForm.addEventListener("submit", e => {
       const picked = activeLink();
       if (picked) { e.preventDefault(); location.href = picked; return; }
-      if (!findIndexP) return;
       e.preventDefault();
       const raw = findInput.value;
-      findIndexP.then(() => {
-        location.href = generalUrl(raw) || findForm.action + (raw.trim() ? "?q=" + encodeURIComponent(raw.trim()) : "");
+      const fallback = findForm.action + (raw.trim() ? "?q=" + encodeURIComponent(searchTokens(raw).join(" ") || raw.trim()) : "");
+      loadFindIndex().then(() => {
+        location.href = generalUrl(raw) || fallback;
       }).catch(() => {
-        location.href = findForm.action + (raw.trim() ? "?q=" + encodeURIComponent(raw.trim()) : "");
+        fail();
+        location.href = fallback;
       });
     });
     document.addEventListener("pointerdown", e => { if (!findForm.contains(e.target)) closeList(); });

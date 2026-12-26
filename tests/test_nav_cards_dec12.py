@@ -33,13 +33,13 @@ class HeaderTests(unittest.TestCase):
         self.assertIsNotNone(drop, b)
         self.assertEqual(re.findall(r'href="([^"]+)"', drop.group(1)), TRACKERS)
         self.assertEqual(re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>', drop.group(2)),
-                         [("/hobonichi-2027/", "2027 calendar"), ("/guides/", "Guides"), ("/shop/", "Shop"), ("/about/", "About")])
+                         [("/hobonichi-2027/", "2027 calendar"), ("/guides/", "Guides"), ("/shop/", "Shop"), ("/about/", "About"), ("/#alerts", "Alerts")])
         self.assertNotIn("/follow/", b)
 
     def test_mobile_menu_has_every_link_and_follow_us(self):
         m = menu(self.home)
         self.assertEqual(re.findall(r'href="([^"]+)"', m), TRACKERS + [
-            "/hobonichi-2027/", "/guides/", "/follow/", "/about/", "/shop/"])
+            "/hobonichi-2027/", "/guides/", "/follow/", "/about/", "/shop/", "/#alerts"])
 
     def test_footer_keeps_follow_us(self):
         foot = re.search(r'<nav class="foot-nav"[^>]*>(.*?)</nav>', self.home, re.S).group(1)

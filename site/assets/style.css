@@ -477,8 +477,43 @@ nav a:focus-visible,button:focus-visible,.btn:focus-visible,.btn-ghost:focus-vis
 .hero .section-switch{margin:8px 0 0}
 .nobr{white-space:nowrap}
 .hero{padding-bottom:6px}
-/* Homepage item search. Sits under the signup card, not inside it. Sans for the label, field and button. */
-.find-bar{margin:2px 0 16px}
+/* Homepage item search. First action under the short intro. Sans for the label, field and button. */
+.find-bar{margin:2px 0 12px}
+.stat-strip{margin:0 0 14px;font:500 .95rem/1.4 var(--sans);color:var(--ink-2)}
+.quick-cats{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 14px}
+.quick-cats a{font:600 .92rem/1.3 var(--sans);color:var(--accent);text-decoration:none}
+.quick-cats a:hover{color:var(--accent-2);text-decoration:underline}
+.how-check{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.how-check>summary{cursor:pointer;font:650 .95rem/1.3 var(--sans);color:var(--ink)}
+.how-check p{margin:8px 0}
+.scan-warn{margin:0 0 12px;padding:10px 12px;border:1px solid var(--st-coming-line);border-radius:12px;background:var(--st-coming-bg);color:var(--st-coming);font:600 .92rem/1.4 var(--sans)}
+.just-restocked{margin:8px 0 22px}
+.just-item{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:4px 10px;align-items:start;padding:10px 12px}
+.just-cat{grid-column:1}
+.just-item .feed-now{grid-column:2;margin:0}
+.just-item .feed-now .badge{margin-left:0}
+.just-item .feed-body{grid-column:3;display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:none}
+.just-item .feed-body>a:not(.hub-tag){flex:none}
+.just-item .feed-when{flex:none}
+.just-item .feed-history{grid-column:1/-1;margin:0}
+.just-item .feed-history summary{min-height:32px}
+.just-watch{font:650 .86rem/1.3 var(--sans)}
+.just-more{margin:10px 0 0}
+@media (max-width:760px){
+  .just-item{grid-template-columns:auto minmax(0,1fr);padding:8px 10px}
+  .just-item .feed-now{grid-column:2}
+  .just-item .feed-body{grid-column:1/-1}
+}
+.alerts-cta{margin:8px 0 14px;font:650 1.05rem/1.35 var(--serif)}
+.hero h1{overflow-wrap:anywhere}
+.just-restocks .feed-item:nth-child(n+4){display:none}
+.just-restocks:target .feed-item:nth-child(n+4),.just-restocked:target .feed-item:nth-child(n+4),#restocked-all:target .feed-item{display:grid}
+@media (max-width:760px){
+  .just-item .feed-body{font-size:.95rem}
+  .find-row{flex-wrap:nowrap}
+  .find-field{flex:1 1 auto;min-width:0}
+  .find-bar button{flex:0 0 auto}
+}
 .find-bar label{display:block;margin:0 0 6px;font:650 .95rem/1.3 var(--sans);color:var(--ink)}
 .find-row{display:flex;gap:8px;align-items:stretch}
 .find-bar input[type=search]{flex:1 1 auto;width:auto;min-width:0;min-height:44px;font-family:var(--sans)}
@@ -500,6 +535,7 @@ nav a:focus-visible,button:focus-visible,.btn:focus-visible,.btn-ghost:focus-vis
 .find-sum{grid-column:1/-1;font-family:var(--sans);font-size:.82rem;line-height:1.35;color:var(--ink-2)}
 @media (max-width:380px){
   .find-row{flex-wrap:wrap}
+  .find-bar input[type=search]{width:100%}
   .find-bar button{flex:1 1 100%}
 }
 .hub-trackers{margin-top:12px}
