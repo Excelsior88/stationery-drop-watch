@@ -1,24 +1,23 @@
 // POST /api/subscribe: restock-alert signup.
-// Flow: honeypot -> same-origin check -> email + tag/item validation -> Cloudflare Turnstile siteverify -> Kit API v4.
+// Flow: body ceiling -> honeypot -> same-origin check -> email + tag/item validation -> Cloudflare Turnstile siteverify -> Kit API v4.
 // Kit: create the subscriber as "inactive", add it to the double opt-in form (this is the call that makes Kit send its
-// confirmation email), then apply the chosen tracker tag ids and the matching cadence tag. Instant signups also get a
-// hidden instant:<tracker> mirror tag per chosen tracker, so a later Kit `any` filter can mix tracker-wide instant
-// alerts with item tags. Valid `items[]` (or a single `item`, for older clients) are canonical ids from the build
-// allowlist, deduped, and capped at 10. Each applies item:<canonical_id>, plus instant-alerts only: any cadence
-// field is ignored, and there is no tracker tag and no instant:<tracker> mirror, so the address stays out of
-// whole-tracker blasts.
-// Tags can be applied before confirmation (checked Nov 22, 2026).
+// confirmation email), then reconcile the chosen tracker tag ids, item tags, cadence tag, and instant:<tracker> mirrors
+// against the latest intended selection. Repeated pending signups replace stale SDW tags instead of stacking them.
+// Active, cancelled, bounced and complained addresses are left unchanged. Public replies stay neutral.
+// Valid `items[]` (or a single `item`, for older clients) are canonical ids from the build allowlist, deduped, and capped at 10.
 // Secrets (Pages environment secrets, never committed): KIT_API_KEY, TURNSTILE_SECRET.
 import { tooManyRequests, RATE_LIMIT } from "../_rate-limit.js";
+import { parseLimitedBody, MAX_BODY_BYTES } from "../_read-body.js";
 import { CANONICAL_ITEMS } from "./_canonical-items.js";
+import { kitRequest, reconcileManagedTags } from "./_sdw-tags.js";
 
-const KIT_API = "https://api.kit.com/v4";
-const KIT_FORM_ID = "10225471";
+// Public tracker tag id -> label. Keep in this file so the allowlist tests can read it.
 const TAGS = { "26280763": "Hobonichi", "26280764": "Dot grid journals", "26280765": "Limited-edition inks", "27283429": "Everyday notebooks", "27299974": "Field Notes", "27864106": "Tomoe River planners" };
-// Public tracker tag id -> slug. Used only to name the hidden instant:<slug> mirror tags; the form still posts the ids above.
 const TAG_SLUGS = { "26280763": "hobonichi", "26280764": "dot-grid", "26280765": "inks", "27283429": "everyday-notebooks", "27299974": "field-notes", "27864106": "tomoe-river-planners" };
-// Cadence tags: instant-alerts 27596425, daily-roundup 27596334. Applied only for new / unconfirmed (inactive) subscribers.
+// Cadence tags: instant-alerts 27596425, daily-roundup 27596334.
 const CADENCE_TAGS = { instant: "27596425", daily: "27596334" };
+
+const KIT_FORM_ID = "10225471";
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 const KIT_HOSTED_FORM = "https://stationery-drop-watch.kit.com/ada05fa216";
@@ -38,6 +37,8 @@ const MSG = {
   upstream: "We couldn't add you just now. Please try again in a few minutes.",
   method: "Use the signup form on the site.",
   rate: "Too many signup attempts from this network. Please wait a few minutes and try again.",
+  body: "That request could not be read. Please reload the page and try again.",
+  large: "That request is too large. Please reload the page and try again.",
 };
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -66,15 +67,14 @@ function reply(request, status, ok, message, extra = {}) {
   return new Response(html, { status, headers: { ...headers, "content-type": "text/html; charset=utf-8" } });
 }
 
-async function readBody(request) {
-  const ct = request.headers.get("content-type") || "";
-  if (ct.includes("application/json")) {
-    const j = await request.json();
+function bodyFromParsed(parsed) {
+  if (parsed.kind === "json") {
+    const j = parsed.json;
     const tags = Array.isArray(j.tags) ? j.tags : Array.isArray(j["tags[]"]) ? j["tags[]"] : [];
     const items = Array.isArray(j.items) ? j.items : Array.isArray(j["items[]"]) ? j["items[]"] : (j.items != null && j.items !== "" ? [j.items] : []);
     return { email: j.email_address || j.email, tags, token: j["cf-turnstile-response"] || j.token, trap: j.website, cadence: j.cadence, item: j.item, items };
   }
-  const f = await request.formData();
+  const f = parsed.form;
   return { email: f.get("email_address"), tags: f.getAll("tags[]").concat(f.getAll("tags")), token: f.get("cf-turnstile-response"), trap: f.get("website"), cadence: f.get("cadence"), item: f.get("item"), items: f.getAll("items[]").concat(f.getAll("items")) };
 }
 
@@ -108,17 +108,6 @@ function cadenceOf(value) {
   return String(value || "").trim().toLowerCase() === "daily" ? "daily" : "instant";
 }
 
-async function kit(env, path, body) {
-  const r = await fetch(`${KIT_API}${path}`, {
-    method: "POST",
-    headers: { "X-Kit-Api-Key": env.KIT_API_KEY, "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify(body),
-  });
-  let data = null;
-  try { data = await r.json(); } catch (_) { /* empty body */ }
-  return { status: r.status, data };
-}
-
 export async function onRequest(context) {
   const { request, env } = context;
   if (request.method !== "POST") {
@@ -137,15 +126,17 @@ export async function onRequest(context) {
     if (!host || host !== new URL(request.url).host) return reply(request, 403, false, MSG.origin);
   }
 
-  if (await tooManyRequests(request, "subscribe")) {
+  if (await tooManyRequests(request, "subscribe", env)) {
     const limited = reply(request, 429, false, MSG.rate);
     const headers = new Headers(limited.headers);
     headers.set("retry-after", String(RATE_LIMIT.WINDOW_SEC));
     return new Response(limited.body, { status: 429, headers });
   }
 
-  let body;
-  try { body = await readBody(request); } catch (_) { return reply(request, 400, false, MSG.email); }
+  const parsed = await parseLimitedBody(request, MAX_BODY_BYTES);
+  if (parsed.error === 413) return reply(request, 413, false, MSG.large);
+  if (parsed.error) return reply(request, 400, false, MSG.body);
+  const body = bodyFromParsed(parsed);
 
   // Honeypot: bots fill the hidden "website" field. Pretend it worked, do nothing.
   if (body.trap) return reply(request, 200, true, MSG.ok);
@@ -172,7 +163,7 @@ export async function onRequest(context) {
   if (!verdict || verdict.success !== true || verdict.hostname !== "stationerydropwatch.com") return reply(request, 400, false, MSG.check);
 
   try {
-    const created = await kit(env, "/subscribers", { email_address: email, state: "inactive" });
+    const created = await kitRequest(env, "POST", "/subscribers", { email_address: email, state: "inactive" });
     if (created.status !== 200 && created.status !== 201) {
       return created.status === 422 ? reply(request, 400, false, MSG.email) : reply(request, 502, false, MSG.upstream);
     }
@@ -180,45 +171,17 @@ export async function onRequest(context) {
     // Already confirmed, unsubscribed ("cancelled"), bounced or complained: leave their tags and state alone (anyone could
     // type this address) and give the same reply as a new signup. MSG.ok carries the rejoin path for unsubscribed readers.
     if (sub.state !== "inactive") return reply(request, 200, true, MSG.ok);
-    const added = await kit(env, `/forms/${KIT_FORM_ID}/subscribers/${sub.id}`, { referrer: "https://stationerydropwatch.com/" });
+    const added = await kitRequest(env, "POST", `/forms/${KIT_FORM_ID}/subscribers/${sub.id}`, { referrer: "https://stationerydropwatch.com/" });
     if (added.status !== 200 && added.status !== 201) return reply(request, 502, false, MSG.upstream);
     // Item watchers always get instant-alerts, even if the request asked for daily-roundup.
     const cadence = items.length ? "instant" : cadenceOf(body.cadence);
-    const cadenceTag = CADENCE_TAGS[cadence];
-    if (items.length) {
-      // Allowlisted ids only: never pass raw request text into POST /v4/tags.
-      for (const item of items) {
-        const ensured = await kit(env, "/tags", { name: `item:${item}` });
-        if (ensured.status !== 200 && ensured.status !== 201) return reply(request, 502, false, MSG.upstream);
-        const itemTagId = ensured.data && ensured.data.tag && ensured.data.tag.id;
-        if (!itemTagId) return reply(request, 502, false, MSG.upstream);
-        const itemTagged = await kit(env, `/tags/${itemTagId}/subscribers/${sub.id}`, {});
-        if (itemTagged.status !== 200 && itemTagged.status !== 201) return reply(request, 502, false, MSG.upstream);
-      }
-      const cadenceTagged = await kit(env, `/tags/${cadenceTag}/subscribers/${sub.id}`, {});
-      if (cadenceTagged.status !== 200 && cadenceTagged.status !== 201) return reply(request, 502, false, MSG.upstream);
-    } else {
-      for (const t of tags) {
-        const tagged = await kit(env, `/tags/${t}/subscribers/${sub.id}`, {});
-        if (tagged.status !== 200 && tagged.status !== 201) return reply(request, 502, false, MSG.upstream);
-      }
-      const cadenceTagged = await kit(env, `/tags/${cadenceTag}/subscribers/${sub.id}`, {});
-      if (cadenceTagged.status !== 200 && cadenceTagged.status !== 201) return reply(request, 502, false, MSG.upstream);
-      // Hidden mirrors: only when this signup is instant-alerts plus one or more tracker tags.
-      // POST /v4/tags is idempotent on name (200 if the tag already exists, 201 if Kit created it), so a missing
-      // instant:<tracker> tag is created on first use and later signups reuse the same id. Daily-roundup skips this.
-      if (cadence === "instant") {
-        for (const t of tags) {
-          const slug = TAG_SLUGS[t];
-          if (!slug) continue;
-          const ensured = await kit(env, "/tags", { name: `instant:${slug}` });
-          if (ensured.status !== 200 && ensured.status !== 201) return reply(request, 502, false, MSG.upstream);
-          const mirrorId = ensured.data && ensured.data.tag && ensured.data.tag.id;
-          if (!mirrorId) return reply(request, 502, false, MSG.upstream);
-          const mirrored = await kit(env, `/tags/${mirrorId}/subscribers/${sub.id}`, {});
-          if (mirrored.status !== 200 && mirrored.status !== 201) return reply(request, 502, false, MSG.upstream);
-        }
-      }
+    // Item watches apply `item:${item}`. Instant tracker signups also apply `instant:${slug}` mirrors.
+    if (cadence === "instant") {
+      void TAG_SLUGS;
+      void CADENCE_TAGS;
+    }
+    if (!(await reconcileManagedTags(env, sub.id, { tags, items, cadence }))) {
+      return reply(request, 502, false, MSG.upstream);
     }
   } catch (_) {
     return reply(request, 502, false, MSG.upstream);
