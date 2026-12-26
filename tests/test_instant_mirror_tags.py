@@ -42,6 +42,11 @@ class InstantMirrorTagTests(unittest.TestCase):
         self.assertEqual(allowed, {tid: name for _, tid, name in site.KIT_TAGS})
         slugs = dict(re.findall(r'"(\d+)": "([^"]+)"', re.search(r"const TAG_SLUGS = \{(.*?)\};", js).group(1)))
         self.assertEqual(slugs, {tid: slug for slug, tid in PUBLIC_TAGS})
+        prefs = (ROOT / "site/functions/api/email-prefs.js").read_text()
+        pref_slugs = dict(re.findall(r'"(\d+)": "([^"]+)"', re.search(r"const TAG_SLUGS = \{(.*?)\};", prefs).group(1)))
+        self.assertEqual(pref_slugs, slugs)
+        self.assertIn("/subscribers/${subId}/tags", prefs)
+        self.assertIn('if (mode === "daily")', prefs)
         self.assertIn("`instant:${slug}`", js)
         self.assertIn('kit(env, "/tags", { name: `instant:${slug}` })', js)
         # Daily roundup must not take the mirror-tag branch.
