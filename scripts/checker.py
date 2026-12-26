@@ -1000,9 +1000,9 @@ def note_transition(old, rec, changes, link_only=None):
                 rec["status_held"] = prior
     elif prior and prior != rec["status"]:
         # Every real status change is logged. coming_soon -> sold_out is one of
-        # those changes. It is not a restock: alerts and the restock feed only
-        # take a flip to in_stock or preorder (see new_in_stock.fresh_in_stock
-        # and build_site.is_restock_event). "from" is always a real status, never unknown.
+        # those changes. It is not a restock: alerts and the restock feed share
+        # restock_rule.is_restock_event (sold_out/coming_soon -> in_stock/preorder).
+        # "from" is always a real status, never unknown.
         # status_since is this check's time (set above), which the drop-alert gate matches against "at".
         changes.append(dict(at=rec["checked_at"], store_id=rec["store_id"], store=rec["store"], label=rec["label"],
                             url=rec["url"], **({"section": rec["section"]} if rec.get("section") else {}),

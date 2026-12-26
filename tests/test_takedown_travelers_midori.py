@@ -66,9 +66,9 @@ class CatalogTests(unittest.TestCase):
 
 class AlertTests(unittest.TestCase):
     def test_new_in_stock_never_alerts_for_either_brand(self):
-        events = [{"at": "2026-11-20T00:00:00+00:00", "store_id": "travelerscompanyusa", "label": "x", "to": "in_stock", "url": "u1"},
-                  {"at": "2026-11-20T00:00:00+00:00", "store_id": "papermouse", "label": "y", "to": "in_stock", "url": "u2", "section": "midori"},
-                  {"at": "2026-11-20T00:00:00+00:00", "store_id": "papermouse", "label": "z", "to": "in_stock", "url": "u3"}]
+        events = [{"at": "2026-11-20T00:00:00+00:00", "store_id": "travelerscompanyusa", "label": "x", "from": "sold_out", "to": "in_stock", "url": "u1"},
+                  {"at": "2026-11-20T00:00:00+00:00", "store_id": "papermouse", "label": "y", "from": "sold_out", "to": "in_stock", "url": "u2", "section": "midori"},
+                  {"at": "2026-11-20T00:00:00+00:00", "store_id": "papermouse", "label": "z", "from": "sold_out", "to": "in_stock", "url": "u3"}]
         self.assertEqual([c["url"] for c in new_in_stock.fresh_in_stock([], events)], ["u3"])
 
     def test_old_rows_never_reach_a_page_or_feed(self):
