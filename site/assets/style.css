@@ -584,11 +584,13 @@ nav a:focus-visible,button:focus-visible,.btn:focus-visible,.btn-ghost:focus-vis
 .scan-warn{margin:0 0 12px;padding:10px 12px;border:1px solid var(--st-coming-line);border-radius:12px;background:var(--st-coming-bg);color:var(--st-coming);font:600 .92rem/1.4 var(--sans)}
 .just-restocked{margin:8px 0 22px}
 .just-restocks .feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
-.just-item{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:12px 14px;margin:0;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:0}
+/* Homepage cards inherit row wrap from .feed-item / .feed-body. Column + wrap + flex-basis 100%
+   makes Safari/WebKit lay children out sideways, so keep these stacks nowrap and reset flex-basis. */
+.just-item{display:flex;flex-direction:column;flex-wrap:nowrap;gap:6px;align-items:stretch;padding:12px 14px;margin:0;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:0;min-width:0;max-width:100%;box-sizing:border-box}
 .just-cat{order:0}
 .just-item .feed-now{order:1;margin:0}
 .just-item .feed-now .badge{margin-left:0}
-.just-item .feed-body{order:2;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-width:0}
+.just-item .feed-body{order:2;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px;flex:0 0 auto;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
 .just-title{font:650 1rem/1.3 var(--serif);color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
 .just-title:hover{color:var(--accent)}
 .just-store{font-size:.88rem}
@@ -598,6 +600,15 @@ nav a:focus-visible,button:focus-visible,.btn:focus-visible,.btn-ghost:focus-vis
 .just-visit,.just-watch{font:650 .86rem/1.3 var(--sans)}
 .just-item .feed-history{order:3;width:100%;margin:0}
 .just-item .feed-history summary{min-height:32px}
+.just-item .feed-body,
+.just-item .feed-body>a:not(.hub-tag),
+.just-item .feed-when,
+.just-item .feed-checked,
+.just-item .feed-history,
+.just-item .just-cat,
+.just-item .feed-now,
+.just-item .just-actions,
+.just-item .just-store{flex:0 0 auto;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
 .just-more{margin:10px 0 0;grid-column:1/-1}
 @media (max-width:900px){
   .just-restocks .feed{grid-template-columns:repeat(2,minmax(0,1fr))}
