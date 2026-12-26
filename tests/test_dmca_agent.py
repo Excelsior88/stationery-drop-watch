@@ -62,7 +62,8 @@ class DmcaAgentTests(unittest.TestCase):
         self.assertNotRegex(source, r"and" + "rew@|And" + "rew F")
 
     def test_no_secrets_gives_dummy_values_and_ci_refuses_them(self):
-        with mock.patch.dict(os.environ, {"SDW_DMCA_AGENT_NAME": "", "SDW_DMCA_PHONE": "", "SDW_DMCA_EMAIL": ""}):
+        with mock.patch.dict(os.environ, {"SDW_DMCA_AGENT_NAME": "", "SDW_DMCA_PHONE": "", "SDW_DMCA_EMAIL": "",
+                                          "GITHUB_ACTIONS": ""}):
             self.assertEqual(site.dmca_values(), tuple(d for _, d in site.DMCA_ENV))
             site.require_dmca_secrets()  # not CI: dummies are fine
             with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
