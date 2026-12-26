@@ -523,7 +523,7 @@
         try {
           const payload = new FormData(form);
           const picked = form.querySelector("input[name=cadence]:checked");
-          payload.set("cadence", picked && picked.value === "daily" ? "daily" : "instant");
+          payload.set("cadence", watchingItem ? "instant" : (picked && picked.value === "daily" ? "daily" : "instant"));
           const res = await fetch(form.action, { method: "POST", body: payload, headers: { Accept: "application/json" } });
           const data = await res.json().catch(() => ({}));
           say(data.message || "Something went wrong. Please try again.", !!data.ok);
@@ -545,6 +545,17 @@
       watchLabel.textContent = label || "";
       watch.hidden = !item;
       signupForm.classList.toggle("item-mode", !!item);
+      const instant = signupForm.querySelector('input[name=cadence][value=instant]');
+      const daily = signupForm.querySelector('input[name=cadence][value=daily]');
+      const cadenceNote = signupForm.querySelector(".item-cadence-note");
+      if (item) {
+        if (instant) instant.checked = true;
+        if (daily) { daily.checked = false; daily.disabled = true; }
+        if (cadenceNote) cadenceNote.hidden = false;
+      } else {
+        if (daily) daily.disabled = false;
+        if (cadenceNote) cadenceNote.hidden = true;
+      }
       const box = document.getElementById("alerts") || signupForm;
       const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       box.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });

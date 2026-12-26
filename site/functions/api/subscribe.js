@@ -3,8 +3,9 @@
 // Kit: create the subscriber as "inactive", add it to the double opt-in form (this is the call that makes Kit send its
 // confirmation email), then apply the chosen tracker tag ids and the matching cadence tag. Instant signups also get a
 // hidden instant:<tracker> mirror tag per chosen tracker, so a later Kit `any` filter can mix tracker-wide instant
-// alerts with item tags. A valid `item` (canonical id from the build allowlist) applies item:<canonical_id> plus the
-// cadence tag only: no tracker tag and no instant:<tracker> mirror, so the address stays out of whole-tracker blasts.
+// alerts with item tags. A valid `item` (canonical id from the build allowlist) applies item:<canonical_id> plus
+// instant-alerts only: any cadence field is ignored, and there is no tracker tag and no instant:<tracker> mirror,
+// so the address stays out of whole-tracker blasts.
 // Tags can be applied before confirmation (checked Nov 22, 2026).
 // Secrets (Pages environment secrets, never committed): KIT_API_KEY, TURNSTILE_SECRET.
 import { tooManyRequests, RATE_LIMIT } from "../_rate-limit.js";
@@ -159,7 +160,8 @@ export async function onRequest(context) {
     if (sub.state !== "inactive") return reply(request, 200, true, MSG.ok);
     const added = await kit(env, `/forms/${KIT_FORM_ID}/subscribers/${sub.id}`, { referrer: "https://stationerydropwatch.com/" });
     if (added.status !== 200 && added.status !== 201) return reply(request, 502, false, MSG.upstream);
-    const cadence = cadenceOf(body.cadence);
+    // Single-item watchers always get instant-alerts, even if the request asked for daily-roundup.
+    const cadence = item ? "instant" : cadenceOf(body.cadence);
     const cadenceTag = CADENCE_TAGS[cadence];
     if (item) {
       // Allowlisted id only: never pass raw request text into POST /v4/tags.

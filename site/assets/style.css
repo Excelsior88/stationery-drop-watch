@@ -172,6 +172,10 @@ button:hover,.btn:hover{background:var(--accent-2);color:#fff}
 .signup-strip .item-watch-clear{min-height:0;padding:4px 10px;font:600 .8rem var(--sans);background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px}
 .signup-strip .item-watch-clear:hover{background:var(--accent);color:#fff}
 .signup-form.item-mode .strip-trackers{display:none}
+.signup-form.item-mode .strip-radio-daily{display:none}
+.signup-form.item-mode .strip-cadence-options{grid-template-columns:1fr}
+.signup-strip .item-cadence-note{margin:6px 0 0;font:400 .8rem/1.38 var(--sans);color:var(--ink-2)}
+.signup-strip .item-cadence-note[hidden]{display:none}
 .alert-item-btn{display:inline-block;margin:2px 0 4px;padding:3px 10px;min-height:0;font:600 .78rem var(--sans);background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px}
 .alert-item-btn:hover{background:var(--accent);color:#fff}
 .item-alert-cta{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
