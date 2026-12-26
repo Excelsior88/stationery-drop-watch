@@ -59,6 +59,10 @@ class TrackerAccentProminenceTests(unittest.TestCase):
         self.assertIn("color-mix(in srgb, var(--tracker-accent) 32%, var(--line))", CSS)
         self.assertIn("background:var(--tracker-accent-strong);color:#fff", CSS)
         self.assertIn('body[class*="trk-"] .hero .eyebrow{display:inline-flex', CSS)
+        self.assertIn("background:var(--tracker-accent-strong);color:#fff", CSS)
+        self.assertIn('body[class*="trk-"] .nav-dropdown.is-current > summary', CSS)
+        self.assertIn("border-color:var(--tracker-accent)", CSS)
+        self.assertIn("border-radius:12px;padding:.4em .7em", CSS)
 
     def test_section_heads_and_accordions_use_full_accent(self):
         self.assertIn("border-bottom:3px solid var(--tracker-accent)", CSS)

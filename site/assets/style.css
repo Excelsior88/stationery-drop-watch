@@ -58,8 +58,16 @@ body[class*="trk-"] .fam-block{
   border-left:3px solid var(--tracker-accent)
 }
 body[class*="trk-"] .compare{border-top-color:color-mix(in srgb, var(--tracker-accent) 80%, var(--line))}
-body[class*="trk-"] .nav-dropdown.is-current > summary{color:var(--tracker-accent-strong)}
-body[class*="trk-"] .site-nav a[aria-current=page]{color:var(--tracker-accent-strong)}
+body[class*="trk-"] .nav-dropdown.is-current > summary,
+body[class*="trk-"] .nav-dropdown.is-current > summary:hover,
+body[class*="trk-"] .nav-dropdown.is-current[open] > summary{
+  background:var(--tracker-accent-strong);color:#fff
+}
+body[class*="trk-"] .site-nav a[aria-current=page]{background:var(--tracker-accent-strong);color:#fff}
+body[class*="trk-"] .hero .signup-strip{
+  border-color:var(--tracker-accent);
+  box-shadow:0 10px 24px -18px color-mix(in srgb, var(--tracker-accent) 70%, transparent)
+}
 body[class*="trk-"] .btn,
 body[class*="trk-"] button[type=submit]{background:var(--tracker-accent-strong);color:#fff}
 body[class*="trk-"] .btn:hover,
@@ -92,6 +100,12 @@ body[class*="trk-"] .signup-strip .item-watch-remove:hover{background:var(--trac
   body[class*="trk-"] .hero,
   body[class*="trk-"] .product-page .hero{margin:6px 0 12px;padding:14px 14px 12px}
   body[class*="trk-"] .hero .eyebrow{display:inline-flex;margin:0 0 .55em}
+}
+@media (max-width:640px){
+  body[class*="trk-"] .hero .eyebrow,
+  body[class*="trk-"] .eyebrow{
+    border-radius:12px;padding:.4em .7em;line-height:1.35
+  }
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
