@@ -166,6 +166,16 @@ button:hover,.btn:hover{background:var(--accent-2);color:#fff}
 .signup-strip .strip-label{flex:1 1 100%;font:600 1rem var(--serif);color:var(--ink)}
 .signup-strip input[type=email]{flex:1 1 200px}
 .signup-strip button{flex:0 0 auto}
+.signup-strip .item-watch{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 2px}
+.signup-strip .item-watch[hidden]{display:none}
+.signup-strip .item-watch-pill{margin:0;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font:500 .86rem/1.35 var(--sans);color:var(--ink)}
+.signup-strip .item-watch-clear{min-height:0;padding:4px 10px;font:600 .8rem var(--sans);background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px}
+.signup-strip .item-watch-clear:hover{background:var(--accent);color:#fff}
+.signup-form.item-mode .strip-trackers{display:none}
+.alert-item-btn{display:inline-block;margin:2px 0 4px;padding:3px 10px;min-height:0;font:600 .78rem var(--sans);background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px}
+.alert-item-btn:hover{background:var(--accent);color:#fff}
+.item-alert-cta{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.compare-head .alert-item-btn{margin-left:6px}
 .signup-strip .strip-fine{margin:6px 0 0}
 .signup-strip .strip-note{margin:0;font:400 .8rem/1.38 var(--sans);color:var(--ink-2)}
 .signup-strip .strip-agree{margin:2px 0 0;font:400 .8rem/1.38 var(--sans);color:var(--ink-2);overflow-wrap:break-word}
@@ -496,6 +506,7 @@ nav a:focus-visible,button:focus-visible,.btn:focus-visible,.btn-ghost:focus-vis
 .filter-more>summary{display:none}
 .filter-fields label{flex:1 1 140px}
 #filters{scroll-margin-top:calc(var(--mast) + 8px)}
+#alerts,.signup-strip{scroll-margin-top:calc(var(--mast, 0px) + 12px)}
 .shop-head,.group-sec,.fam-block,.group-fold,.compare{scroll-margin-top:calc(var(--mast) + 12px)}
 .lamy-entry{scroll-margin-top:calc(var(--mast, 0px) + 12px)}
 .filter-note{margin:-4px 0 12px}

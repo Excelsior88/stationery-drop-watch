@@ -183,6 +183,28 @@ assert.ok(!deletedTagIds().includes("26280765"));
 assert.ok(!deletedTagIds().includes("99999"));
 assert.deepEqual(createdMirrorNames(), []);
 
+// Item-only subscriber: cadence swap does not add tracker mirrors (no tracker tags held)
+reset();
+subscriberTags = [
+  { id: 92001, name: "item:weeks-midnight-blue" },
+  { id: 27596425, name: "instant-alerts" },
+];
+r = await post([["email", "a@b.co"], ["mode", "daily"], ["cf-turnstile-response", "tok"]]);
+assert.equal(r.status, 200);
+assert.deepEqual(deletedTagIds(), ["27596425"]);
+assert.ok(!deletedTagIds().includes("92001"));
+assert.deepEqual(createdMirrorNames(), []);
+reset();
+subscriberTags = [
+  { id: 92001, name: "item:weeks-midnight-blue" },
+  { id: 27596334, name: "daily-roundup" },
+];
+r = await post([["email", "a@b.co"], ["mode", "instant"], ["cf-turnstile-response", "tok"]]);
+assert.equal(r.status, 200);
+assert.deepEqual(createdMirrorNames(), []);
+assert.deepEqual(postedTagIds(), ["27596425"]);
+assert.ok(!postedTagIds().includes("92001"));
+
 // Daily -> instant adds instant:<tracker> mirrors for the tracker tags the subscriber holds
 reset();
 subscriberTags = [

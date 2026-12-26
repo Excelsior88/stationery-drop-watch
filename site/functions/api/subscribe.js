@@ -1,11 +1,14 @@
 // POST /api/subscribe: restock-alert signup.
-// Flow: honeypot -> same-origin check -> email + tag validation -> Cloudflare Turnstile siteverify -> Kit API v4.
+// Flow: honeypot -> same-origin check -> email + tag/item validation -> Cloudflare Turnstile siteverify -> Kit API v4.
 // Kit: create the subscriber as "inactive", add it to the double opt-in form (this is the call that makes Kit send its
 // confirmation email), then apply the chosen tracker tag ids and the matching cadence tag. Instant signups also get a
 // hidden instant:<tracker> mirror tag per chosen tracker, so a later Kit `any` filter can mix tracker-wide instant
-// alerts with future item tags. Tags can be applied before confirmation (checked Nov 22, 2026).
+// alerts with item tags. A valid `item` (canonical id from the build allowlist) applies item:<canonical_id> plus the
+// cadence tag only: no tracker tag and no instant:<tracker> mirror, so the address stays out of whole-tracker blasts.
+// Tags can be applied before confirmation (checked Nov 22, 2026).
 // Secrets (Pages environment secrets, never committed): KIT_API_KEY, TURNSTILE_SECRET.
 import { tooManyRequests, RATE_LIMIT } from "../_rate-limit.js";
+import { CANONICAL_ITEMS } from "./_canonical-items.js";
 
 const KIT_API = "https://api.kit.com/v4";
 const KIT_FORM_ID = "10225471";
@@ -26,6 +29,7 @@ const MSG = {
   ok: "Almost done! New here? Check your inbox for a confirmation email and click the link in it (check spam if it doesn't show up).",
   email: "That email address doesn't look right. Please check it and try again.",
   tags: "Pick at least one tracker so we know what to email you about.",
+  item: "That item isn't one we track. Please pick an item from the tracker.",
   check: "The anti-spam check didn't pass. Please reload the page and try again. It needs JavaScript and a browser that can run Cloudflare Turnstile.",
   origin: "That request didn't come from our site.",
   upstream: "We couldn't add you just now. Please try again in a few minutes.",
@@ -64,10 +68,19 @@ async function readBody(request) {
   if (ct.includes("application/json")) {
     const j = await request.json();
     const tags = Array.isArray(j.tags) ? j.tags : Array.isArray(j["tags[]"]) ? j["tags[]"] : [];
-    return { email: j.email_address || j.email, tags, token: j["cf-turnstile-response"] || j.token, trap: j.website, cadence: j.cadence };
+    return { email: j.email_address || j.email, tags, token: j["cf-turnstile-response"] || j.token, trap: j.website, cadence: j.cadence, item: j.item };
   }
   const f = await request.formData();
-  return { email: f.get("email_address"), tags: f.getAll("tags[]").concat(f.getAll("tags")), token: f.get("cf-turnstile-response"), trap: f.get("website"), cadence: f.get("cadence") };
+  return { email: f.get("email_address"), tags: f.getAll("tags[]").concat(f.getAll("tags")), token: f.get("cf-turnstile-response"), trap: f.get("website"), cadence: f.get("cadence"), item: f.get("item") };
+}
+
+const ITEM_RE = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
+// Empty / missing item means a tracker-wide signup. Any other value must be a known canonical id.
+function parseItem(value) {
+  const item = String(value || "").trim();
+  if (!item) return "";
+  if (!ITEM_RE.test(item) || !CANONICAL_ITEMS.has(item)) return null;
+  return item;
 }
 
 function cadenceOf(value) {
@@ -118,8 +131,11 @@ export async function onRequest(context) {
 
   const email = String(body.email || "").trim().toLowerCase();
   if (email.length > 254 || !EMAIL_RE.test(email)) return reply(request, 400, false, MSG.email);
+  const item = parseItem(body.item);
+  if (item === null) return reply(request, 400, false, MSG.item);
   const tags = [...new Set(body.tags.map(String).filter((t) => Object.hasOwn(TAGS, t)))];
-  if (!tags.length) return reply(request, 400, false, MSG.tags);
+  // Single-item signups do not need a tracker checkbox. Tracker-wide signups still do.
+  if (!item && !tags.length) return reply(request, 400, false, MSG.tags);
 
   if (!env.KIT_API_KEY || !env.TURNSTILE_SECRET) return reply(request, 503, false, MSG.upstream);
   if (!body.token) return reply(request, 400, false, MSG.check);
@@ -143,27 +159,39 @@ export async function onRequest(context) {
     if (sub.state !== "inactive") return reply(request, 200, true, MSG.ok);
     const added = await kit(env, `/forms/${KIT_FORM_ID}/subscribers/${sub.id}`, { referrer: "https://stationerydropwatch.com/" });
     if (added.status !== 200 && added.status !== 201) return reply(request, 502, false, MSG.upstream);
-    for (const t of tags) {
-      const tagged = await kit(env, `/tags/${t}/subscribers/${sub.id}`, {});
-      if (tagged.status !== 200 && tagged.status !== 201) return reply(request, 502, false, MSG.upstream);
-    }
     const cadence = cadenceOf(body.cadence);
     const cadenceTag = CADENCE_TAGS[cadence];
-    const cadenceTagged = await kit(env, `/tags/${cadenceTag}/subscribers/${sub.id}`, {});
-    if (cadenceTagged.status !== 200 && cadenceTagged.status !== 201) return reply(request, 502, false, MSG.upstream);
-    // Hidden mirrors: only when this signup is instant-alerts plus one or more tracker tags.
-    // POST /v4/tags is idempotent on name (200 if the tag already exists, 201 if Kit created it), so a missing
-    // instant:<tracker> tag is created on first use and later signups reuse the same id. Daily-roundup skips this.
-    if (cadence === "instant") {
+    if (item) {
+      // Allowlisted id only: never pass raw request text into POST /v4/tags.
+      const ensured = await kit(env, "/tags", { name: `item:${item}` });
+      if (ensured.status !== 200 && ensured.status !== 201) return reply(request, 502, false, MSG.upstream);
+      const itemTagId = ensured.data && ensured.data.tag && ensured.data.tag.id;
+      if (!itemTagId) return reply(request, 502, false, MSG.upstream);
+      const itemTagged = await kit(env, `/tags/${itemTagId}/subscribers/${sub.id}`, {});
+      if (itemTagged.status !== 200 && itemTagged.status !== 201) return reply(request, 502, false, MSG.upstream);
+      const cadenceTagged = await kit(env, `/tags/${cadenceTag}/subscribers/${sub.id}`, {});
+      if (cadenceTagged.status !== 200 && cadenceTagged.status !== 201) return reply(request, 502, false, MSG.upstream);
+    } else {
       for (const t of tags) {
-        const slug = TAG_SLUGS[t];
-        if (!slug) continue;
-        const ensured = await kit(env, "/tags", { name: `instant:${slug}` });
-        if (ensured.status !== 200 && ensured.status !== 201) return reply(request, 502, false, MSG.upstream);
-        const mirrorId = ensured.data && ensured.data.tag && ensured.data.tag.id;
-        if (!mirrorId) return reply(request, 502, false, MSG.upstream);
-        const mirrored = await kit(env, `/tags/${mirrorId}/subscribers/${sub.id}`, {});
-        if (mirrored.status !== 200 && mirrored.status !== 201) return reply(request, 502, false, MSG.upstream);
+        const tagged = await kit(env, `/tags/${t}/subscribers/${sub.id}`, {});
+        if (tagged.status !== 200 && tagged.status !== 201) return reply(request, 502, false, MSG.upstream);
+      }
+      const cadenceTagged = await kit(env, `/tags/${cadenceTag}/subscribers/${sub.id}`, {});
+      if (cadenceTagged.status !== 200 && cadenceTagged.status !== 201) return reply(request, 502, false, MSG.upstream);
+      // Hidden mirrors: only when this signup is instant-alerts plus one or more tracker tags.
+      // POST /v4/tags is idempotent on name (200 if the tag already exists, 201 if Kit created it), so a missing
+      // instant:<tracker> tag is created on first use and later signups reuse the same id. Daily-roundup skips this.
+      if (cadence === "instant") {
+        for (const t of tags) {
+          const slug = TAG_SLUGS[t];
+          if (!slug) continue;
+          const ensured = await kit(env, "/tags", { name: `instant:${slug}` });
+          if (ensured.status !== 200 && ensured.status !== 201) return reply(request, 502, false, MSG.upstream);
+          const mirrorId = ensured.data && ensured.data.tag && ensured.data.tag.id;
+          if (!mirrorId) return reply(request, 502, false, MSG.upstream);
+          const mirrored = await kit(env, `/tags/${mirrorId}/subscribers/${sub.id}`, {});
+          if (mirrored.status !== 200 && mirrored.status !== 201) return reply(request, 502, false, MSG.upstream);
+        }
       }
     }
   } catch (_) {
