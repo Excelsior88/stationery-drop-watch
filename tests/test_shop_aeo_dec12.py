@@ -94,7 +94,7 @@ class ShopAeoTests(unittest.TestCase):
         self.assertNotIn("/faq/", self.llms)
         self.assertIn(site.url_for("index.html#good-to-know"), self.llms)
         for path in ("hobonichi-restock-tracker/", "dot-grid-journal-restock-tracker/", "everyday-notebooks/",
-                     "field-notes-restock-tracker/", "limited-edition-fountain-pen-ink/", "guides/", "follow/", "transparency/"):
+                     "field-notes-restock-tracker/", "tomoe-river-planners/", "limited-edition-fountain-pen-ink/", "guides/", "follow/", "transparency/"):
             self.assertIn(site.url_for(path), self.llms)
         self.assertEqual(self.llms.count("https://www.amazon.com/dp/"), 11)
         for e in site.etsy_listings():

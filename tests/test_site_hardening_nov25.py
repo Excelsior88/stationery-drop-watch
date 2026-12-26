@@ -51,7 +51,7 @@ class HubCardsAndHeaders(unittest.TestCase):
     def test_hub_cards_accessible_name_includes_visible_text(self):
         html = (ROOT / "site/index.html").read_text(encoding="utf-8")
         cards = re.findall(r'<li class="hub-card"><a [^>]*>.*?</a>', html, re.S)
-        self.assertEqual(len(cards), 5)
+        self.assertEqual(len(cards), 6)
         for c in cards:
             self.assertNotIn("aria-labelledby", c)
             self.assertNotIn("aria-label=", c)

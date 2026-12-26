@@ -134,20 +134,20 @@ class ArchArtSuppliesTests(unittest.TestCase):
             self.assertEqual((ROOT / rel).read_text(), base.stdout, rel)
 
     def test_shop_count_is_30_everywhere(self):
-        self.assertEqual(site.N_STORES, 30)
+        self.assertEqual(site.N_STORES, 34)
         home = (ROOT / "site" / "index.html").read_text()
         self.assertIn("<title>Hobonichi, dot grid and ink restock tracker · Drop Watch</title>", home)
-        self.assertIn('content="Live stock at 30 shops:', home)
+        self.assertIn('content="Live stock at 34 shops:', home)
         # "29 shops" may still appear as the Everyday notebooks section count; the site-wide total must be 30.
         self.assertNotRegex(home, r"(Live stock at|We check|shops across all trackers[^0-9]{0,20})29")
         self.assertNotIn("at 29 shops", home)
         for rel in ("about/index.html", "everyday-notebooks/index.html"):
             text = (ROOT / "site" / rel).read_text()
             self.assertIn("ARCH Art Supplies", text, rel)
-        self.assertIn("It checks 30 shops", (ROOT / "site" / "llms.txt").read_text())
+        self.assertIn("It checks 34 shops", (ROOT / "site" / "llms.txt").read_text())
         readme = (ROOT / "README.md").read_text()
-        self.assertIn("The site checks 30 shops", readme)
-        self.assertEqual(json.loads((ROOT / "site" / "assets" / "brand" / "og-image.json").read_text())["shops"], 30)
+        self.assertIn("The site checks 34 shops", readme)
+        self.assertEqual(json.loads((ROOT / "site" / "assets" / "brand" / "og-image.json").read_text())["shops"], 34)
 
     def test_one_signup_form_per_page(self):
         for rel in ("index.html", "about/index.html", "everyday-notebooks/index.html", "hobonichi-restock-tracker/index.html"):

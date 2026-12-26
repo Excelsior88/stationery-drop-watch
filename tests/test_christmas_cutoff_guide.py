@@ -196,7 +196,7 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         posted_ids = set(site.XMAS_POSTED_IDS)
         names = site.tracked_shop_names()
         self.assertEqual(len(posted_ids), 17)  # Cult Pens added Dec 23, 2026 (JetPens Dec 21, Atlas Stationers Dec 18)
-        self.assertEqual(len(names) - 17, 19)  # Bosc Paper Supply Co. added Dec 12, 2026; ARCH Art Supplies Dec 21, 2026
+        self.assertEqual(len(names) - 17, 23)  # +4 indie Tomoe River planner brand stores, Dec 26, 2026
         for sid, name in names.items():
             if sid in posted_ids:
                 continue
@@ -223,7 +223,7 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
     def test_country_badges_match_stores_and_sit_under_shop_names(self):
         html = doc()
         names = site.tracked_shop_names()
-        self.assertEqual(len(names), 36)  # Bosc Paper Supply Co. added Dec 12, 2026; ARCH Art Supplies Dec 21, 2026
+        self.assertEqual(len(names), 40)  # +4 indie Tomoe River planner brand stores, Dec 26, 2026
         article = re.search(r"<article.*?</article>", html, re.S).group(0)
         for sid, name in names.items():
             self.assertIn(sid, site.REGION)

@@ -87,7 +87,7 @@ class LaywinesLeuchtturmTests(unittest.TestCase):
 
     def test_partner_order_and_leuchtturm_shop_count(self):
         self.assertEqual(site.PARTNER_LEAD, ("bosc", "laywines"))
-        self.assertEqual(site.N_STORES, 30)  # +ARCH Art Supplies Dec 21, 2026
+        self.assertEqual(site.N_STORES, 34)  # +4 indie Tomoe River planner brand stores, Dec 26, 2026
         self.assertEqual(site.leuchtturm_independent_count(), 13)
         for sec in ("dotgrid", "everyday"):
             shops = [s["id"] for s in site.section_shops(sec)]

@@ -24,6 +24,7 @@ HUBS = (
     "dot-grid-journal-restock-tracker/",
     "everyday-notebooks/",
     "field-notes-restock-tracker/",
+    "tomoe-river-planners/",
     "limited-edition-fountain-pen-ink/",
 )
 

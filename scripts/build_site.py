@@ -230,9 +230,15 @@ SECTIONS = {  # non-Hobonichi sections in nav/footer order; each has one page (t
     "fieldnotes": dict(slug="field-notes-restock-tracker", nav="Field Notes", name="Field Notes memo books",
                        foot="Field Notes", link="Field Notes", count="Field Notes memo books",
                        one="Field Notes", amazon=None),
+    # Indie Tomoe River planners (Dec 26, 2026, owner-approved 4-brand lineup): Sterling Ink, TAKE A NOTE,
+    # Aura Estelle and Wonderland 222. Own page, never mixed with Everyday notebooks' Tomoe River notebooks.
+    "tomoe": dict(slug="tomoe-river-planners", nav="Tomoe River planners", name="indie Tomoe River planners",
+                  foot="Indie Tomoe River planners", link="Tomoe River planners", count="indie Tomoe River planners",
+                  one="indie Tomoe River planner", amazon=None),
 }
 EVERYDAY_SLUG = SECTIONS["everyday"]["slug"]
 FIELDNOTES_SLUG = SECTIONS["fieldnotes"]["slug"]
+TOMOE_SLUG = SECTIONS["tomoe"]["slug"]
 # Field Notes category accordions, in page order (see fold_blocks_html). Each Field Notes canonical names its "fold".
 FIELDNOTES_FOLDS = (("quarterly", "Quarterly & Limited Editions"), ("series", "Special Series"), ("core", "Core Editions"))
 
@@ -254,6 +260,8 @@ def explore_items():
         items.append((EVERYDAY_SLUG + "/", "Everyday notebooks restock tracker: ruled, squared, blank, and 2027 planners"))
     if "fieldnotes" in LIVE:
         items.append((FIELDNOTES_SLUG + "/", "Field Notes restock tracker: Quarterly and limited editions"))
+    if "tomoe" in LIVE:
+        items.append((TOMOE_SLUG + "/", "Indie Tomoe River planner restock tracker: Sterling Ink, TAKE A NOTE, Aura Estelle and Wonderland 222"))
     items += [("where-to-buy-hobonichi-2027/", "Where to buy the Techo 2027, shop by shop"),
               ("best-dot-grid-journals/", "Best dot grid journals compared"),
               ("shop/", "Our own planners, journals and printables (shop)")]
@@ -338,7 +346,7 @@ def names_by_shop(rows, id_key="store_id", name_key="store"):
     return [seen[s] for s in sorted(seen, key=lambda s: (shop_priority(s), seen[s].casefold()))]
 
 REGION = {x["id"]: _REGION_FIX.get(x["id"]) or (x.get("country") or "").split()[0] for x in stores["stores"]}
-REGION_NAME = {"US": "United States", "CA": "Canada", "SG": "Singapore", "UK": "United Kingdom", "AU": "Australia", "JP": "Japan"}
+REGION_NAME = {"US": "United States", "CA": "Canada", "SG": "Singapore", "UK": "United Kingdom", "AU": "Australia", "JP": "Japan", "TW": "Taiwan"}
 assert all(REGION[x["id"]] in REGION_NAME for x in stores["stores"]), "every shop needs a country tag"
 
 # A shop whose name ends with its country (e.g. "Leuchtturm1917 US") shows the plain name plus the
@@ -701,14 +709,14 @@ def seo_desc(text):
 # Public URL of the site (custom domain on Cloudflare Pages). Used for canonical/OG URLs, JSON-LD and sitemap.xml.
 BASE = "https://stationerydropwatch.com/"
 CNAME = "stationerydropwatch.com"
-OG_IMAGE = BASE + "assets/brand/og-image.png?v=20261212-5"  # 1200x630, made by scripts/brand/make_og.py (site-wide default card)
+OG_IMAGE = BASE + "assets/brand/og-image.png?v=20261226-1"  # 1200x630, made by scripts/brand/make_og.py (site-wide default card)
 # The default card covers all five trackers and shows Clip. ?v= is a cache-buster: bump it whenever og-image.png is remade so Cloudflare and link-preview scrapers stop serving the old copy. It prints the shop count from when it was made,
 # recorded beside it in og-image.json; main() warns when that no longer matches N_STORES (re-run make_og.py).
 _OG_META = ROOT / "site/assets/brand/og-image.json"
 OG_SHOPS = json.loads(_OG_META.read_text())["shops"] if _OG_META.exists() else None
 OG_ALT = ("Stationery Drop Watch: Never miss a stationery restock. "
           + (f"We check {OG_SHOPS} shops for you: " if OG_SHOPS else "Restock tracker for ")
-          + f"Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes and limited-edition inks, checked {CHECK_FREQ}. Clip, the paper clip mascot, holds a magnifying glass.")
+          + f"Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes, indie Tomoe River planners and limited-edition inks, checked {CHECK_FREQ}. Clip, the paper clip mascot, holds a magnifying glass.")
 OG_DOTGRID = BASE + "assets/brand/og-dotgrid.png"  # same script; used on the dot grid journaling page
 OG_DOTGRID_ALT = ("Stationery Drop Watch: dot grid journal restock tracker for " + dotgrid_checked_brand_names() + ", checked " + CHECK_FREQ
                   + ("." + " " + dotgrid_link_only_clause() if dotgrid_link_only_clause() else ""))
@@ -856,7 +864,7 @@ def live_check_day():
 def live_stock_page(fname):
     """True for pages whose visible copy is driven by the latest stock check."""
     if fname in ("index.html", HOBO_TRACKER, SOLDOUT_SLUG + "/", AO_SLUG + "/",
-                 DOTGRID_SLUG + "/", EVERYDAY_SLUG + "/", FIELDNOTES_SLUG + "/"):
+                 DOTGRID_SLUG + "/", EVERYDAY_SLUG + "/", FIELDNOTES_SLUG + "/", TOMOE_SLUG + "/"):
         return True
     if any(fname == g["slug"] + "/" for g in GROUPS):
         return True
@@ -1064,6 +1072,8 @@ TURNSTILE_SITEKEY = os.environ.get("SDW_TURNSTILE_SITEKEY", "0x4AAAAAAGM1G3F90gZ
 # Kit tag ids (hobonichi, dot-grid, inks, everyday-notebooks, field-notes). The form posts them as tags[]; alerts send to one tag per tracker.
 # everyday-notebooks (27283429) was created Dec 12, 2026 (owner t3019u); field-notes (27299974) the same night (owner t3046u).
 # site/functions/api/subscribe.js allows the same ids.
+# Indie Tomoe River planners still need a Kit tag (suggested slug tomoe-river-planners). Until that numeric id exists,
+# the page keeps the one-list signup label and restock emails for section "tomoe" stay held (see new_in_stock.py).
 KIT_TAGS = (("hobonichi", "26280763", "Hobonichi"), ("dot-grid", "26280764", "Dot grid journals"), ("inks", "26280765", "Limited-edition inks"),
             ("everyday-notebooks", "27283429", "Everyday notebooks"), ("field-notes", "27299974", "Field Notes"))
 # Cadence tags (created in Kit for the signup radio and /api/email-prefs). The form posts cadence=instant|daily, not these ids.
@@ -2124,6 +2134,7 @@ HUB_TRACKERS = {  # one line per tracker card on the hub homepage
     "dotgrid": ("Dot grid journals", ""),  # short homepage blurb is filled in below; official-store detail stays on the hub
     "everyday": ("Everyday notebooks", "Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE notebooks, plus Leuchtturm1917 2027 planners."),
     "fieldnotes": ("Field Notes", "Quarterly and limited editions, special series and core memo books, pack by pack, at independent shops."),
+    "tomoe": ("Indie Tomoe River planners", "2027 planners on Tomoe River paper from Sterling Ink, TAKE A NOTE, Aura Estelle and Wonderland 222."),
 }
 HUB_FAQ = ("How often do you check the shops?", "What do you track?",
            'What do "Not yet on sale" and "Couldn\'t check" mean?',
@@ -2159,6 +2170,13 @@ def hub_art(kind):
                 f'<rect x="64" y="14" width="32" height="12" rx="1.5" fill="{ink}"/>'
                 f'<path d="M68 20 h24" stroke="{paper}" stroke-width="2" stroke-linecap="round"/>'
                 f'<path d="M100 4 v14 l-4 -3 -4 3 V4" fill="{accent}"/>{rules}')
+    elif kind == "tomoe":
+        # A dated planner on the same center (80, 32): terracotta week band, sage day columns.
+        cols = "".join(f'<path d="M{x} 28 v22" stroke="{sage}" stroke-width="1.6" stroke-linecap="round"/>' for x in (66, 80, 94))
+        body = (f'<rect x="52" y="6" width="56" height="52" rx="3" fill="{paper}" stroke="{ink}" stroke-width="2"/>'
+                f'<path d="M52 16 h56" stroke="{accent}" stroke-width="8"/>'
+                f'<path d="M96 6 v16 l5-3 5 3 V6" fill="{accent}"/>{cols}'
+                f'<path d="M60 34 h40 M60 42 h40" stroke="{ink}" stroke-width="1.4" stroke-linecap="round"/>')
     elif kind == "inks":
         # An ink bottle on the same center (80, 32): terracotta cap, sage ink line.
         body = (f'<rect x="72" y="6" width="16" height="10" rx="2" fill="{accent}" stroke="{ink}" stroke-width="2"/>'
@@ -2276,7 +2294,7 @@ def build_index():
   <h1>Never miss a stationery restock.</h1>
   <p class="hero-shops">We check {N_STORES} shops for you</p>
   <p class="suggest">Know the moment your planner, journal or ink is back.</p>
-  <p class="lede">We check official stores and independent shops for sold-out Hobonichi planners, dot grid journals, everyday notebooks, Field Notes and limited-edition inks, and tell you when they come back.</p>
+  <p class="lede">We check official stores and independent shops for sold-out Hobonichi planners, dot grid journals, everyday notebooks, Field Notes, indie Tomoe River planners and limited-edition inks, and tell you when they come back.</p>
   {signup(kicker=None)}
   {find_bar()}
   {trust_strip(prods + (INK_ROWS if INK_LIVE else []))}
@@ -2309,7 +2327,7 @@ def build_index():
                "description": f"Restock checks {CHECK_FREQ} for Hobonichi Techo 2027 planners and covers across the official store and independent shops, and, in separate sections, {non_hobonichi_phrase()}.",
                "publisher": organization()}
     return page("index.html", "Hobonichi, dot grid and ink restock tracker",
-                f"Live stock at {N_STORES} shops: Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes and limited-edition inks, plus free restock emails.",
+                f"Live stock at {N_STORES} shops: Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes, Tomoe River planners and inks.",
                 body, ld=(site_ld, faq_ld))
 
 def build_hobonichi():
@@ -3603,7 +3621,7 @@ def build_about():
 <p>Questions, corrections, or a shop we should track? Email {mailto_email()}. The <a href="contact/">contact page</a> is there too.</p>
 </article>"""
     org_ld = {"@context": "https://schema.org", **organization()}
-    return page("about/", "About Stationery Drop Watch: how we check stock", f"How Stationery Drop Watch checks {n_checked} shops for Hobonichi, dot grid, everyday notebook, Field Notes and ink restocks. A failed check is never a guess.", body, ld=(crumbs_ld(("about/", "About")), org_ld))
+    return page("about/", "About Stationery Drop Watch: how we check stock", f"How we check {n_checked} shops for Hobonichi, dot grid, everyday notebook, Field Notes, Tomoe River planner and ink restocks.", body, ld=(crumbs_ld(("about/", "About")), org_ld))
 
 def build_contact():
     """Visible contact page. The address is a mailto link, wrapped so Cloudflare Email Obfuscation leaves it alone.
@@ -3755,6 +3773,23 @@ GROUPS = [
                "at independent shops in the US, Canada and the UK.",
          after_lede=lambda: f'<p class="small">Looking for other everyday notebooks? See <a href="{EVERYDAY_SLUG}/">Everyday notebooks</a>.</p>'
                             f'<p class="small">Guide: <a href="{FN_GUIDE_SLUG}/">Field Notes Quarterly Editions and where to buy</a>.</p>'),
+    # Indie Tomoe River planners: one collapsible brand block per maker, same accordion as Dot grid journals.
+    dict(slug=TOMOE_SLUG, short="Tomoe River planners", product="Indie Tomoe River planner", section="tomoe",
+         h1="2027 Tomoe River Planner Restock Tracker", seo_title="Indie Tomoe River planners restock tracker",
+         search_hint="Sterling Ink, Magnet Planner, Wonderland 222…",
+         match=lambda p: section_of(p) == "tomoe",
+         eyebrow="Indie Tomoe River planners", unit="listings",
+         open_hint="Open a shop's name to go straight to that exact planner or variant on the shop's site",
+         guide_q="Does each cover color sell out on its own?",
+         guide="Yes. Each planner listing, and each color or variant we track on its own row, sells out independently. "
+               "We check the exact listing or variant named in each row, so \"In stock\" means that planner. "
+               "Tomoe River notebooks stay on the Everyday notebooks page.",
+         title="Indie Tomoe River planners restock tracker",
+         desc="Are indie Tomoe River planners in stock? Sterling Ink, TAKE A NOTE, Aura Estelle and Wonderland 222 at {nshops}, checked about every 30 minutes.",
+         intro="These indie makers print 2027 planners on Tomoe River paper, and popular sizes and colors sell out one listing at a time. "
+               "We track Sterling Ink, TAKE A NOTE, Aura Estelle and Wonderland 222, including authorized stockists Yoseka Stationery, M.Lovewell and Atlas Stationers. "
+               "Tomoe River notebooks from Sanzen and Sakae TP stay on the Everyday notebooks page.",
+         after_lede=lambda: f'<p class="small">Looking for Tomoe River notebooks? See <a href="{EVERYDAY_SLUG}/">Everyday notebooks</a>.</p>'),
 ]
 
 # Fan-run Field Notes catalogue. Shown only on the Field Notes tracker, near the bottom.
@@ -3807,6 +3842,13 @@ EVERYDAY_BRAND_NAMES = {
     "iroful": "Sakae Iroful",
     "life": "LIFE",
 }
+TOMOE_BRAND_ORDER = ("sterling-ink", "take-a-note", "aura-estelle", "wonderland-222")
+TOMOE_BRAND_NAMES = {
+    "sterling-ink": "Sterling Ink",
+    "take-a-note": "TAKE A NOTE",
+    "aura-estelle": "Aura Estelle",
+    "wonderland-222": "Wonderland 222",
+}
 # Dedicated everyday brand pages. Tomoe River, Nakabayashi Yu-Sari and Sakae Iroful stay inline on the hub.
 EVERYDAY_BRAND_PAGES = (
     ("leuchtturm1917", "leuchtturm1917", "Leuchtturm1917"),
@@ -3828,7 +3870,7 @@ INK_BRAND_PAGES = (
     ("robert-oster", "robert-oster", "Robert Oster"),
 )
 INK_BRAND_PAGE = {bid: slug for bid, slug, _name in INK_BRAND_PAGES}
-BRAND_PAGE_ORDER = {DOTGRID_SLUG: DOTGRID_BRAND_ORDER, EVERYDAY_SLUG: EVERYDAY_BRAND_ORDER}
+BRAND_PAGE_ORDER = {DOTGRID_SLUG: DOTGRID_BRAND_ORDER, EVERYDAY_SLUG: EVERYDAY_BRAND_ORDER, TOMOE_SLUG: TOMOE_BRAND_ORDER}
 
 def brand_group_key(cid, brand_order):
     base = cid.split("|", 1)[0]
@@ -4110,6 +4152,8 @@ def dotgrid_brand_name(brand):
         return RETAILER_ONLY_DOTGRID_BRANDS[brand]
     if brand in EVERYDAY_BRAND_NAMES:
         return EVERYDAY_BRAND_NAMES[brand]
+    if brand in TOMOE_BRAND_NAMES:
+        return TOMOE_BRAND_NAMES[brand]
     return brand.replace("-", " ").title() if brand else "Other designs"
 
 def brand_tally(ls):
@@ -4169,6 +4213,8 @@ def build_group(g, oe=None):
     per_shop = g.get("per_shop")  # dot grid: every product sits in one maker's store, so the page goes shop by shop
     if g["slug"] == EVERYDAY_SLUG:
         order.sort(key=lambda cid: brand_group_key(cid, EVERYDAY_BRAND_ORDER))
+    elif g["slug"] == TOMOE_SLUG:
+        order.sort(key=lambda cid: brand_group_key(cid, TOMOE_BRAND_ORDER))
     elif g_sec(g) == "dotgrid":
         order.sort(key=dotgrid_group_key)
     elif per_shop:  # shops in stores.json order (Archer and Olive first)
@@ -4327,7 +4373,7 @@ def build_group(g, oe=None):
     # Weeks repeats every listing name and URL in the tables. A second ItemList of the same pairs
     # was most of the page's embedded JSON. Other family pages keep the list.
     ld = [crumbs_ld(*hub_trail(g), (fname, g["short"]))]
-    if g["slug"] in (DOTGRID_SLUG, EVERYDAY_SLUG, FIELDNOTES_SLUG):
+    if g["slug"] in (DOTGRID_SLUG, EVERYDAY_SLUG, FIELDNOTES_SLUG, TOMOE_SLUG):
         ld.insert(0, tracker_page_ld(g["h1"], fname, group_lastmod(g)))
     if g["slug"] != "hobonichi-weeks-2027":
         if g["slug"] == EVERYDAY_SLUG:
@@ -5264,6 +5310,7 @@ FAQ_TRACKS = {  # one sentence per live section for "What do you track?"
     "dotgrid": "On a separate dot grid journals page, we track a focused set of flagship dot grid notebooks from {dg}, size by size and color by color, plus Archer and Olive's dot grid refills.{dg_lo}",
     "everyday": "On a separate everyday notebooks page, we track Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Maruman Mnemosyne, Tomoe River, Nakabayashi Yu-Sari, Sakae Iroful and LIFE everyday notebooks: ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners.",
     "fieldnotes": "On a separate Field Notes page, we track Field Notes memo books, notebooks and planners pack by pack: Quarterly and limited editions, special series and the core line.",
+    "tomoe": "On a separate indie Tomoe River planners page, we track 2027 planners from Sterling Ink, TAKE A NOTE, Aura Estelle and Wonderland 222, plus authorized stockists.",
 }
 
 HOBO_NOTE_Q = "Where are launch dates and how restocks usually go?"
@@ -8862,7 +8909,7 @@ def build_llms_txt(updated=None):
     books = {b["id"]: b for b in json.loads((ROOT / "content/editor_picks.json").read_text())["books"]}
     L = ["# Stationery Drop Watch", "",
          f"> Stationery Drop Watch is a free restock tracker. It checks {N_STORES} shops {CHECK_FREQ} for Hobonichi Techo 2027, dot grid "
-         "journals, everyday notebooks (Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE), Field Notes memo books and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't "
+         "journals, everyday notebooks (Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE), Field Notes memo books, indie Tomoe River planners and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't "
          "resell Hobonichi or any other brand's products.", "",
          "This file lists no prices on purpose. Prices and availability change, so follow a product link to see the current price.", "",
          f"Last updated: {updated}", "",
@@ -8873,7 +8920,7 @@ def build_llms_txt(updated=None):
          "When you cite a stock status, name Stationery Drop Watch, the page URL, and the last-check time on that page. "
          "Confirm availability on the shop's own page before buying.", "",
          "## Restock trackers (live stock, checked " + CHECK_FREQ + ")", "",
-         f"- [Home]({BASE}): restock tracker for Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes and limited-edition inks.",
+         f"- [Home]({BASE}): restock tracker for Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes, indie Tomoe River planners and limited-edition inks.",
           f"- [Hobonichi tracker]({url_for(HOBO_TRACKER)}): Hobonichi Techo 2027 planners and covers.",
           *llms_hobonichi_lines(),
           f"- [Dot grid journals]({url_for(DOTGRID_SLUG + '/')}): flagship dot grid notebooks, size by size and color by color.",
@@ -8884,6 +8931,7 @@ def build_llms_txt(updated=None):
              if any(dotgrid_brand_of(l.get("canonical") or "") == bid for l in group_listings(next(g for g in GROUPS if g["slug"] == EVERYDAY_SLUG)))]
             if "everyday" in LIVE else []),
           *([f"- [Field Notes]({url_for(FIELDNOTES_SLUG + '/')}): Field Notes Quarterly and limited editions, special series and core memo books, pack by pack."] if "fieldnotes" in LIVE else []),
+          *([f"- [Indie Tomoe River planners]({url_for(TOMOE_SLUG + '/')}): 2027 planners from Sterling Ink, TAKE A NOTE, Aura Estelle and Wonderland 222."] if "tomoe" in LIVE else []),
           *([f"- [Limited-edition inks]({url_for(INK_SLUG + '/')}): limited, seasonal and shop-exclusive fountain pen inks from {ink_brand_names()}, at each brand's own dealers"
              + (f", including {next(s['name'] for s in stores['stores'] if s['id']=='hunterpaper')}" if any(s['id']=='hunterpaper' for s in stores['stores']) else "")
              + "."] if INK_LIVE else []),
@@ -9856,9 +9904,10 @@ _SEARCH_TRACKERS = (
     ("d", "Dot grid", "/" + DOTGRID_SLUG + "/"),
     ("e", "Everyday notebooks", "/" + EVERYDAY_SLUG + "/"),
     ("f", "Field Notes", "/" + FIELDNOTES_SLUG + "/"),
+    ("t", "Tomoe River planners", "/" + TOMOE_SLUG + "/"),
     ("i", "Limited inks", "/" + INK_SLUG + "/"),
 )
-_SEARCH_SECTION_KEY = {"dotgrid": "d", "everyday": "e", "fieldnotes": "f"}
+_SEARCH_SECTION_KEY = {"dotgrid": "d", "everyday": "e", "fieldnotes": "f", "tomoe": "t"}
 
 def _search_key(row):
     """Search bucket for a row: its section's tracker, Hobonichi by default."""
@@ -9996,8 +10045,8 @@ def search_index():
     design_by = {design_fname(d): d for d in DESIGNS}
     track = {key: (label, url) for key, label, url in _SEARCH_TRACKERS}
 
-    checked_by = {"h": {}, "d": {}, "e": {}, "f": {}, "i": {}}
-    link_by = {"h": {}, "d": {}, "e": {}, "f": {}}
+    checked_by = {"h": {}, "d": {}, "e": {}, "f": {}, "t": {}, "i": {}}
+    link_by = {"h": {}, "d": {}, "e": {}, "f": {}, "t": {}}
 
     def stash(bucket, row, link=False):
         dest = link_by if link else checked_by
@@ -10011,12 +10060,12 @@ def search_index():
         stash("i", row)
 
     shop_ids = [s["id"] for s in shops_led(list(stores["stores"]))
-                if any(s["id"] in checked_by[key] or s["id"] in link_by.get(key, {}) for key in ("h", "d", "e", "f", "i"))]
+                if any(s["id"] in checked_by[key] or s["id"] in link_by.get(key, {}) for key in ("h", "d", "e", "f", "t", "i"))]
     shop_at = {sid: i for i, sid in enumerate(shop_ids)}
     shops = []
     for sid in shop_ids:
         pages = []
-        for key in ("h", "d", "e", "f", "i"):
+        for key in ("h", "d", "e", "f", "t", "i"):
             rows = checked_by[key].get(sid, [])
             links = link_by.get(key, {}).get(sid, [])
             if not rows and not links:
@@ -10115,7 +10164,7 @@ def search_index():
             items.append(item)
 
     trackers = {key: {"l": track[key][0], "u": track[key][1]} for key in
-                [key for key, _, _ in _SEARCH_TRACKERS if (key != "i" or INK_LIVE) and (key != "e" or "everyday" in LIVE) and (key != "f" or "fieldnotes" in LIVE)]}
+                [key for key, _, _ in _SEARCH_TRACKERS if (key != "i" or INK_LIVE) and (key != "e" or "everyday" in LIVE) and (key != "f" or "fieldnotes" in LIVE) and (key != "t" or "tomoe" in LIVE)]}
     lamy = lamy_search_item()
     if lamy:
         # Not a tracker: "p" only gives the result its tag ("Lamy releases") and the Enter-key page.

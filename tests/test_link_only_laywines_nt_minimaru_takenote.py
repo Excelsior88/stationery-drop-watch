@@ -77,7 +77,7 @@ class LinkOnlyAndNewShopsTests(unittest.TestCase):
         self.assertFalse(site.COUNT_LINK_ONLY_IN_SHOP_TOTALS)
         checked = {s["id"] for s in self.cfg["stores"]
                    if s["products"] and s["platform"] in ("shopify", "hobonichi") and not s.get("link_only")}
-        self.assertEqual(len(checked), 30)  # +ARCH Art Supplies Dec 21, 2026; +Bosc Dec 12, 2026; Laywine's checked again from Nov 26, 2026
+        self.assertEqual(len(checked), 34)  # +4 indie Tomoe River planner brand stores, Dec 26, 2026
         self.assertTrue({"minimaru", "takenote", "laywines"} <= checked)
         self.assertNotIn("notebooktherapy", checked)
         self.assertNotIn("Notebook Therapy", site.dotgrid_where_checked())
