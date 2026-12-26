@@ -605,11 +605,16 @@ r = await post([
 ]);
 t = await r.text();
 assert.equal(r.status, 502);
+assert.match(t, /We couldn(?:'|&#39;)t finish updating those preferences/);
+assert.match(t, /Some changes may already have been applied/);
 assert.match(t, /Request a new management link/);
 assert.match(t, /already been used/);
+assert.equal((t.match(/already been used/g) || []).length, 1);
+assert.equal((t.match(/review the current choices and save again/g) || []).length, 1);
 assert.match(t, /href="\/api\/email-prefs"/);
 assert.doesNotMatch(t, /try again in a few minutes/i);
 assert.doesNotMatch(t, /Preference saved/);
+assert.doesNotMatch(t, /Reload this page/);
 assert.ok(!logs.join("\n").includes("a@b.co"));
 assert.ok(!logs.join("\n").includes(failSaveTok));
 assert.ok(postedTagIds().length >= 1);

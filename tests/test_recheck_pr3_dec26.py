@@ -54,6 +54,10 @@ class SourceGuardTests(unittest.TestCase):
     def test_management_copy_and_retry_docs(self):
         self.assertIn("mail delivery is available", PREFS)
         self.assertIn("Request a new management link", PREFS)
+        self.assertIn('saveFailed: "We couldn\'t finish updating those preferences. Some changes may already have been applied."', PREFS)
+        self.assertIn('stale: "Your saved alerts changed or could not be confirmed, so nothing was changed."', PREFS)
+        self.assertIn("freshLinkPage(MSG.stale)", PREFS)
+        self.assertNotIn("Reload this page and review the current choices before saving", PREFS)
         self.assertIn("no longer monitored for individual alerts", PREFS)
         self.assertNotIn("we sent a management link", PREFS)
         self.assertNotIn("items.slice(0, MAX_WATCH_ITEMS)", TAGS)

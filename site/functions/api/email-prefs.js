@@ -42,10 +42,10 @@ const MSG = {
   large: "That request is too large. Please reload the page and try again.",
   unconfigured: "Email preference changes are unavailable just now. Please try again later.",
   load: "We couldn't load your current alert choices just now. Please try again in a few minutes. Nothing was changed.",
-  stale: "Your saved alerts changed or could not be confirmed. Reload this page and review the current choices before saving. Nothing was changed.",
+  stale: "Your saved alerts changed or could not be confirmed, so nothing was changed.",
   item: "That item isn't one we currently monitor for individual alerts. Search the eligible list and pick a tracked product.",
   itemLimit: "You can watch up to 10 items at once. Uncheck extras, then save.",
-  saveFailed: "We couldn't finish updating those preferences. Some changes may already have been applied. This management link has already been used, so it cannot be retried. Request a new management link, then review the current choices and save again.",
+  saveFailed: "We couldn't finish updating those preferences. Some changes may already have been applied.",
 };
 
 const ACTION = {
@@ -545,7 +545,7 @@ export async function onRequest(context) {
         if (!current) return saveFailedResponse();
         const expected = await loadedStateMac(prefsSecret(env), verified.nonce, current);
         if (expected !== String(body.loaded || "")) {
-          return page(409, "Preference not saved", freshLinkPage(MSG.stale + " Request a new management link to review the current choices."));
+          return page(409, "Preference not saved", freshLinkPage(MSG.stale));
         }
         const reconciled = await reconcileManagedTags(env, sub.id, { tags, items, cadence });
         if (!reconcileSucceeded(reconciled)) {
