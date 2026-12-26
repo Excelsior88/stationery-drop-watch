@@ -9,6 +9,14 @@ let lookup = { subscribers: [{ id: 7, state: "active", email_address: "a@b.co" }
 let lookupStatus = 200;
 let turnstileOk = true;
 let turnstileHostname = "stationerydropwatch.com";
+let subscriberTags = [];
+const MIRROR_IDS = {
+  "instant:hobonichi": 91001,
+  "instant:dot-grid": 91002,
+  "instant:inks": 91003,
+  "instant:everyday-notebooks": 91004,
+  "instant:field-notes": 91005,
+};
 globalThis.fetch = async (url, init = {}) => {
   url = String(url);
   calls.push({ url, init });
@@ -19,6 +27,15 @@ globalThis.fetch = async (url, init = {}) => {
     return json(verdict);
   }
   if (url.includes("/v4/subscribers?")) return json(lookup, lookupStatus);
+  if (init.method === "GET" && /\/v4\/subscribers\/7\/tags/.test(url)) {
+    return json({ tags: subscriberTags, pagination: { has_next_page: false, per_page: 1000 } });
+  }
+  if (init.method === "POST" && url.endsWith("/v4/tags")) {
+    const name = JSON.parse(init.body).name;
+    const id = MIRROR_IDS[name];
+    if (!id) return json({ errors: ["unknown tag"] }, 422);
+    return json({ tag: { id, name } }, 200);
+  }
   if (init.method === "POST" && /\/v4\/tags\/\d+\/subscribers\/7$/.test(url)) return json({ subscriber: { id: 7 } }, 201);
   if (init.method === "DELETE" && /\/v4\/tags\/\d+\/subscribers\/7$/.test(url)) return new Response(null, { status: 204 });
   return json({}, 404);
@@ -30,6 +47,7 @@ const reset = () => {
   lookupStatus = 200;
   turnstileOk = true;
   turnstileHostname = "stationerydropwatch.com";
+  subscriberTags = [];
 };
 const get = (qs) => fn.onRequest({ env, request: new Request("https://stationerydropwatch.com/api/email-prefs" + qs) });
 const post = (fields, headers = {}) => {
@@ -46,6 +64,9 @@ const post = (fields, headers = {}) => {
 };
 const kitCalls = () => calls.filter((c) => c.url.includes("/v4/"));
 const verifyCalls = () => calls.filter((c) => c.url.includes("siteverify"));
+const deletedTagIds = () => kitCalls().filter((c) => c.init.method === "DELETE").map((c) => c.url.match(/tags\/(\d+)/)[1]);
+const postedTagIds = () => kitCalls().filter((c) => c.init.method === "POST" && /\/tags\/\d+\/subscribers\/7$/.test(c.url)).map((c) => c.url.match(/tags\/(\d+)/)[1]);
+const createdMirrorNames = () => kitCalls().filter((c) => c.init.method === "POST" && c.url.endsWith("/v4/tags")).map((c) => JSON.parse(c.init.body).name);
 
 // GET renders the confirmation form with Turnstile and never calls Kit (scanner pre-fetch must not change tags).
 reset();
@@ -122,7 +143,7 @@ assert.equal(r.status, 200);
 assert.match(t, /Preference saved/);
 assert.match(t, /https:\/\/stationerydropwatch.com\//);
 assert.equal(verifyCalls().length, 1);
-assert.equal(kitCalls().length, 3);
+assert.equal(kitCalls().length, 4);
 assert.match(kitCalls()[0].url, /\/v4\/subscribers\?email_address=a%40b.co/);
 assert.equal(kitCalls()[0].init.method, "GET");
 assert.equal(kitCalls()[0].init.headers["X-Kit-Api-Key"], "k");
@@ -130,6 +151,8 @@ assert.ok(kitCalls()[1].url.endsWith("/tags/27596334/subscribers/7"));
 assert.equal(kitCalls()[1].init.method, "POST");
 assert.ok(kitCalls()[2].url.endsWith("/tags/27596425/subscribers/7"));
 assert.equal(kitCalls()[2].init.method, "DELETE");
+assert.match(kitCalls()[3].url, /\/v4\/subscribers\/7\/tags/);
+assert.equal(kitCalls()[3].init.method, "GET");
 assert.doesNotMatch(t, /KIT_API_KEY|X-Kit-Api-Key|TURNSTILE_SECRET/);
 
 // POST instant: add instant-alerts, remove daily-roundup
@@ -140,6 +163,40 @@ assert.ok(kitCalls()[1].url.endsWith("/tags/27596425/subscribers/7"));
 assert.equal(kitCalls()[1].init.method, "POST");
 assert.ok(kitCalls()[2].url.endsWith("/tags/27596334/subscribers/7"));
 assert.equal(kitCalls()[2].init.method, "DELETE");
+assert.match(kitCalls()[3].url, /\/v4\/subscribers\/7\/tags/);
+
+// Instant -> daily removes instant:<tracker> mirrors and leaves tracker tags alone
+reset();
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 26280765, name: "inks" },
+  { id: 27596334, name: "daily-roundup" },
+  { id: 91001, name: "instant:hobonichi" },
+  { id: 91003, name: "instant:inks" },
+  { id: 99999, name: "some-other-tag" },
+];
+r = await post([["email", "a@b.co"], ["mode", "daily"], ["cf-turnstile-response", "tok"]]);
+assert.equal(r.status, 200);
+assert.deepEqual(deletedTagIds(), ["27596425", "91001", "91003"]);
+assert.ok(!deletedTagIds().includes("26280763"));
+assert.ok(!deletedTagIds().includes("26280765"));
+assert.ok(!deletedTagIds().includes("99999"));
+assert.deepEqual(createdMirrorNames(), []);
+
+// Daily -> instant adds instant:<tracker> mirrors for the tracker tags the subscriber holds
+reset();
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 27283429, name: "everyday-notebooks" },
+  { id: 27596425, name: "instant-alerts" },
+];
+r = await post([["email", "a@b.co"], ["mode", "instant"], ["cf-turnstile-response", "tok"]]);
+assert.equal(r.status, 200);
+assert.deepEqual(createdMirrorNames(), ["instant:hobonichi", "instant:everyday-notebooks"]);
+assert.deepEqual(postedTagIds(), ["27596425", "91001", "91004"]);
+assert.deepEqual(deletedTagIds(), ["27596334"]);
+assert.ok(!postedTagIds().includes("26280764"));
+assert.ok(!createdMirrorNames().includes("instant:dot-grid"));
 
 // Referer can stand in when Origin is absent (same-origin form POST from older browsers)
 reset();
@@ -158,7 +215,7 @@ reset();
   });
 }
 assert.equal(r.status, 200);
-assert.equal(kitCalls().length, 3);
+assert.equal(kitCalls().length, 4);
 
 // cross-origin POST is refused and Kit is not called
 reset();

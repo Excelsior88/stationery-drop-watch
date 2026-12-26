@@ -1,13 +1,17 @@
 // POST /api/subscribe: restock-alert signup.
 // Flow: honeypot -> same-origin check -> email + tag validation -> Cloudflare Turnstile siteverify -> Kit API v4.
 // Kit: create the subscriber as "inactive", add it to the double opt-in form (this is the call that makes Kit send its
-// confirmation email), then apply the chosen tracker tag ids and the matching cadence tag. Tags can be applied before confirmation (checked Nov 22, 2026).
+// confirmation email), then apply the chosen tracker tag ids and the matching cadence tag. Instant signups also get a
+// hidden instant:<tracker> mirror tag per chosen tracker, so a later Kit `any` filter can mix tracker-wide instant
+// alerts with future item tags. Tags can be applied before confirmation (checked Nov 22, 2026).
 // Secrets (Pages environment secrets, never committed): KIT_API_KEY, TURNSTILE_SECRET.
 import { tooManyRequests, RATE_LIMIT } from "../_rate-limit.js";
 
 const KIT_API = "https://api.kit.com/v4";
 const KIT_FORM_ID = "10225471";
 const TAGS = { "26280763": "Hobonichi", "26280764": "Dot grid journals", "26280765": "Limited-edition inks", "27283429": "Everyday notebooks", "27299974": "Field Notes" };
+// Public tracker tag id -> slug. Used only to name the hidden instant:<slug> mirror tags; the form still posts the ids above.
+const TAG_SLUGS = { "26280763": "hobonichi", "26280764": "dot-grid", "26280765": "inks", "27283429": "everyday-notebooks", "27299974": "field-notes" };
 // Cadence tags: instant-alerts 27596425, daily-roundup 27596334. Applied only for new / unconfirmed (inactive) subscribers.
 const CADENCE_TAGS = { instant: "27596425", daily: "27596334" };
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
@@ -143,9 +147,25 @@ export async function onRequest(context) {
       const tagged = await kit(env, `/tags/${t}/subscribers/${sub.id}`, {});
       if (tagged.status !== 200 && tagged.status !== 201) return reply(request, 502, false, MSG.upstream);
     }
-    const cadenceTag = CADENCE_TAGS[cadenceOf(body.cadence)];
+    const cadence = cadenceOf(body.cadence);
+    const cadenceTag = CADENCE_TAGS[cadence];
     const cadenceTagged = await kit(env, `/tags/${cadenceTag}/subscribers/${sub.id}`, {});
     if (cadenceTagged.status !== 200 && cadenceTagged.status !== 201) return reply(request, 502, false, MSG.upstream);
+    // Hidden mirrors: only when this signup is instant-alerts plus one or more tracker tags.
+    // POST /v4/tags is idempotent on name (200 if the tag already exists, 201 if Kit created it), so a missing
+    // instant:<tracker> tag is created on first use and later signups reuse the same id. Daily-roundup skips this.
+    if (cadence === "instant") {
+      for (const t of tags) {
+        const slug = TAG_SLUGS[t];
+        if (!slug) continue;
+        const ensured = await kit(env, "/tags", { name: `instant:${slug}` });
+        if (ensured.status !== 200 && ensured.status !== 201) return reply(request, 502, false, MSG.upstream);
+        const mirrorId = ensured.data && ensured.data.tag && ensured.data.tag.id;
+        if (!mirrorId) return reply(request, 502, false, MSG.upstream);
+        const mirrored = await kit(env, `/tags/${mirrorId}/subscribers/${sub.id}`, {});
+        if (mirrored.status !== 200 && mirrored.status !== 201) return reply(request, 502, false, MSG.upstream);
+      }
+    }
   } catch (_) {
     return reply(request, 502, false, MSG.upstream);
   }

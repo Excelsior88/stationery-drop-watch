@@ -2,14 +2,18 @@
 // GET never mutates Kit tags (email security scanners pre-fetch links). It only renders a confirmation form.
 // Kit instant-alert emails link here with Liquid (?email=...&mode=daily); those GET links stay unsigned.
 // POST checks same-origin, verifies Cloudflare Turnstile, looks the address up in Kit v4, and swaps cadence tags
-// only when the subscriber is active. Unknown, unconfirmed and unsubscribed addresses get the same confirmation
-// page, so the reply never says who is on the list.
+// only when the subscriber is active. After that swap it also syncs hidden instant:<tracker> mirror tags so a later
+// Kit filter on those mirrors follows the chosen cadence. Unknown, unconfirmed and unsubscribed addresses get the
+// same confirmation page, so the reply never says who is on the list.
 // Secrets: KIT_API_KEY (same Pages env var as subscribe.js), TURNSTILE_SECRET. Never log or return either key.
 import { tooManyRequests, RATE_LIMIT } from "../_rate-limit.js";
 
 const KIT_API = "https://api.kit.com/v4";
 const INSTANT_TAG = "27596425";
 const DAILY_TAG = "27596334";
+// Same public tracker tag id -> slug map as subscribe.js. Used only to keep hidden instant:<slug> mirrors in sync.
+const TAG_SLUGS = { "26280763": "hobonichi", "26280764": "dot-grid", "26280765": "inks", "27283429": "everyday-notebooks", "27299974": "field-notes" };
+const MIRROR_NAMES = new Set(Object.values(TAG_SLUGS).map((slug) => `instant:${slug}`));
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const TURNSTILE_SITEKEY = "0x4AAAAAAGM1G3F90gZdAcnK";
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
@@ -101,6 +105,49 @@ async function kit(env, method, path, body) {
   return { status: r.status, data };
 }
 
+async function listSubscriberTags(env, subId) {
+  const tags = [];
+  let after = "";
+  for (let pageNum = 0; pageNum < 20; pageNum++) {
+    const qs = after ? `?per_page=1000&after=${encodeURIComponent(after)}` : "?per_page=1000";
+    const listed = await kit(env, "GET", `/subscribers/${subId}/tags${qs}`);
+    if (listed.status !== 200) return null;
+    const pageTags = Array.isArray(listed.data && listed.data.tags) ? listed.data.tags : [];
+    tags.push(...pageTags);
+    const pag = listed.data && listed.data.pagination;
+    if (!pag || !pag.has_next_page || !pag.end_cursor) return tags;
+    after = String(pag.end_cursor);
+  }
+  return null;
+}
+
+// Keep hidden instant:<tracker> mirrors aligned with cadence. Tracker tags themselves are never added or removed here.
+async function syncInstantMirrors(env, subId, mode) {
+  const tags = await listSubscriberTags(env, subId);
+  if (!tags) return false;
+  if (mode === "daily") {
+    for (const tag of tags) {
+      if (!MIRROR_NAMES.has(String(tag.name || ""))) continue;
+      const removed = await kit(env, "DELETE", `/tags/${tag.id}/subscribers/${subId}`);
+      // 404: the mirror was already absent. The subscriber still ends without instant:<tracker> tags.
+      if (removed.status !== 204 && removed.status !== 200 && removed.status !== 404) return false;
+    }
+    return true;
+  }
+  const held = new Set(tags.map((t) => String(t.id)));
+  for (const [tid, slug] of Object.entries(TAG_SLUGS)) {
+    if (!held.has(tid)) continue;
+    // POST /v4/tags is idempotent on name (200 if the tag already exists, 201 if Kit created it).
+    const ensured = await kit(env, "POST", "/tags", { name: `instant:${slug}` });
+    if (ensured.status !== 200 && ensured.status !== 201) return false;
+    const mirrorId = ensured.data && ensured.data.tag && ensured.data.tag.id;
+    if (!mirrorId) return false;
+    const mirrored = await kit(env, "POST", `/tags/${mirrorId}/subscribers/${subId}`, {});
+    if (mirrored.status !== 200 && mirrored.status !== 201) return false;
+  }
+  return true;
+}
+
 async function verifyTurnstile(request, env, token) {
   if (!token) return { ok: false, status: 400 };
   const vf = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(token) });
@@ -175,6 +222,9 @@ export async function onRequest(context) {
       const untagged = await kit(env, "DELETE", `/tags/${remove}/subscribers/${sub.id}`);
       // 404: the other cadence tag was already absent. The subscriber still ends on the requested cadence.
       if (untagged.status !== 204 && untagged.status !== 200 && untagged.status !== 404) {
+        return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
+      }
+      if (!(await syncInstantMirrors(env, sub.id, mode))) {
         return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
       }
     }
