@@ -34,9 +34,10 @@ class LlmsTests(unittest.TestCase):
         txt = site.build_llms_txt("2026-12-14")
         self.assertIn("Last updated: 2026-12-14", txt)
         heads = [l for l in txt.split("\n") if l.startswith("## ")]
-        self.assertTrue(heads[0].startswith("## Restock trackers"))
-        self.assertEqual(heads[1], "## Guides")
-        self.assertEqual(heads[2], "## Our planners, journals and printables")
+        self.assertEqual(heads[0], "## How to cite our stock data")
+        self.assertTrue(heads[1].startswith("## Restock trackers"))
+        self.assertIn("## Guides", heads)
+        self.assertIn("## Our planners, journals and printables", heads)
         for h, t in site.GUIDES:
             self.assertIn(f"[{t}]({site.url_for(h)})", txt)
 

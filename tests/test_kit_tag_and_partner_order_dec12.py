@@ -42,7 +42,8 @@ class EverydayKitTagTests(unittest.TestCase):
         doc = (ROOT / "site/index.html").read_text()
         self.assertIn('value="27283429" id="alerts-tag-everyday-notebooks" checked>', doc)
         self.assertIn('value="27299974" id="alerts-tag-field-notes" checked>', doc)
-        self.assertIn("limited-edition inks, everyday notebooks and Field Notes", site.LIST_LINE)
+        self.assertIn('value="27864106" id="alerts-tag-tomoe-river-planners" checked>', doc)
+        self.assertIn("limited-edition inks, everyday notebooks, Field Notes and Tomoe River planners", site.LIST_LINE)
 
 
 def _listing(store, sid, status, label="Book"):

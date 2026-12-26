@@ -58,11 +58,15 @@ class AskClipWidgetTests(unittest.TestCase):
     def test_css_print_palette_and_safe_area(self):
         self.assertIn(".ask-clip{", CSS)
         self.assertIn("#c1553b", CSS)
+        self.assertIn(".ask-clip-cta{display:inline-block;background:#a8452e}", CSS)
+        self.assertNotIn(".ask-clip-cta{display:inline-block;background:#c1553b}", CSS)
         self.assertIn("env(safe-area-inset-bottom", CSS)
         self.assertIn("env(safe-area-inset-right", CSS)
         self.assertIn("@media print{.ask-clip{display:none!important}}", CSS)
         self.assertIn(".signup-strip button[type=submit]", CSS)
-        self.assertIn("margin-right:7.6rem", CSS)
+        self.assertIn("padding-right:calc(14px + 7.6rem)", CSS)
+        self.assertIn(".hero .signup-strip{padding-right:calc(14px + 7.6rem)", CSS)
+        self.assertIn("Ask Clip pill off signup checkboxes", CSS)
         self.assertNotIn("fonts.googleapis", CSS)
         self.assertNotIn("@import", CSS)
 

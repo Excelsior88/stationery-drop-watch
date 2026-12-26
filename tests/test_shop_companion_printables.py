@@ -42,7 +42,7 @@ class ShopCompanionPrintablesTests(unittest.TestCase):
 
     def test_card_keeps_its_amazon_link(self):
         card = next(c for c in shop_cards() if "<h3>Dump First, Sort Later</h3>" in c)
-        self.assertIn('href="https://www.amazon.com/dp/B0HV12KYY5" data-own-product', card)
+        self.assertIn('href="https://www.amazon.com/dp/B0HV12KYY5?tag=sdwbooks-20" data-own-product', card)
 
     def test_no_nofollow(self):
         card = next(c for c in shop_cards() if "<h3>Dump First, Sort Later</h3>" in c)

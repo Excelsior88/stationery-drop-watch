@@ -316,6 +316,507 @@
    "candidates": [],
    "candidates_checked_at": "2026-12-19T03:02:44+00:00",
    "cleared_because": "listing removed from stores.json"
+  },
+  "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-colors-sea-glass": {
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-colors-sea-glass",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "canonical": "weeks-mega-sea-glass",
+   "label": "Weeks Mega · Colors: Sea Glass",
+   "source_title": "Hobonichi Techo Weeks Mega 2027 English - Colors: Sea Glass",
+   "status": "cleared",
+   "first_seen_gone": "2026-12-22T00:32:25+00:00",
+   "confirmed_at": "2026-12-22T01:05:06+00:00",
+   "last_seen_gone": "2026-12-22T14:05:16+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": "2026-12-22T14:01:48+00:00",
+   "candidates": [],
+   "candidates_checked_at": "2026-12-22T01:05:06+00:00",
+   "cleared_because": "listing removed from stores.json"
+  },
+  "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-canaria-yellow": {
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-canaria-yellow",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "canonical": "weeks-canaria-yellow",
+   "label": "Weeks · Colors: Canaria Yellow",
+   "source_title": "Hobonichi Techo Weeks 2027 English - Colors: Canaria Yellow",
+   "status": "cleared",
+   "first_seen_gone": "2026-12-22T01:01:14+00:00",
+   "confirmed_at": "2026-12-22T01:35:02+00:00",
+   "last_seen_gone": "2026-12-22T14:05:16+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": "2026-12-22T14:01:48+00:00",
+   "candidates": [],
+   "candidates_checked_at": "2026-12-22T01:35:02+00:00",
+   "cleared_because": "listing removed from stores.json"
+  },
+  "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-v-a-series-welcome": {
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-v-a-series-welcome",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "canonical": "weeks-va-welcome",
+   "label": "Weeks · V&A: Welcome to the V&A",
+   "source_title": "Hobonichi Techo Weeks 2027 English - V&A Series:Welcome",
+   "status": "cleared",
+   "first_seen_gone": "2026-12-22T23:01:39+00:00",
+   "confirmed_at": "2026-12-22T23:35:34+00:00",
+   "last_seen_gone": "2026-12-24T07:05:01+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": "2026-12-24T07:35:14+00:00",
+   "candidates": [],
+   "candidates_checked_at": "2026-12-24T00:05:06+00:00",
+   "cleared_because": "listing removed from stores.json"
+  },
+  "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-paper-series-smooth-lavender-milk": {
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-paper-series-smooth-lavender-milk",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "canonical": "weeks-smooth-lavender-milk",
+   "label": "Weeks · Smooth: Lavender Milk",
+   "source_title": "Hobonichi Techo Weeks 2027 English - Smooth: Lavender Milk",
+   "status": "cleared",
+   "first_seen_gone": "2026-12-22T23:02:05+00:00",
+   "confirmed_at": "2026-12-22T23:35:34+00:00",
+   "last_seen_gone": "2026-12-24T07:05:01+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": "2026-12-24T07:35:14+00:00",
+   "candidates": [],
+   "candidates_checked_at": "2026-12-24T00:05:06+00:00",
+   "cleared_because": "listing removed from stores.json"
+  },
+  "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-midnight-blue": {
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-midnight-blue",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "canonical": "weeks-midnight-blue",
+   "label": "Weeks · Colors: Midnight Blue",
+   "source_title": "Hobonichi Techo Weeks 2027 English - Colors: Midnight Blue",
+   "status": "cleared",
+   "first_seen_gone": "2026-12-23T00:31:26+00:00",
+   "confirmed_at": "2026-12-23T01:05:18+00:00",
+   "last_seen_gone": "2026-12-24T07:05:01+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": "2026-12-24T07:35:14+00:00",
+   "candidates": [],
+   "candidates_checked_at": "2026-12-24T02:05:12+00:00",
+   "cleared_because": "listing removed from stores.json"
+  },
+  "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-min-perhonen-felice-blue-4580812701914": {
+   "url": "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-min-perhonen-felice-blue-4580812701914",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "canonical": "cover-a5-mina-perhonen-felice-blue",
+   "label": "A5 cover · minä perhonen: felice (Blue)",
+   "source_title": "Hobonichi Techo A5 Cousins Planner Cover - minä perhonen: felice (Blue)",
+   "status": "cleared",
+   "first_seen_gone": "2026-12-23T02:20:08+00:00",
+   "confirmed_at": "2026-12-23T02:48:26+00:00",
+   "last_seen_gone": "2026-12-24T07:05:01+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": "2026-12-24T07:35:14+00:00",
+   "candidates": [],
+   "candidates_checked_at": "2026-12-24T02:51:34+00:00",
+   "cleared_because": "listing removed from stores.json"
+  },
+  "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-hardcover-medium-a5-forest-green?variant=49927081558259": {
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-hardcover-medium-a5-forest-green?variant=49927081558259",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "canonical": "lt-weekly-medium-a5-2027",
+   "label": "Weekly Planner Medium (A5) 2027 · Forest Green",
+   "source_title": "LEUCHTTURM1917 Weekly Planner 2027 Hardcover Medium A5 Forest Green",
+   "status": "cleared",
+   "first_seen_gone": "2026-12-23T20:29:28+00:00",
+   "confirmed_at": "2026-12-23T21:05:20+00:00",
+   "last_seen_gone": "2026-12-24T00:05:06+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": "2026-12-24T00:35:16+00:00",
+   "candidates": [
+    {
+     "url": "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-411-medium-a5-forest-green",
+     "title": "LEUCHTTURM1917 Hardcover Notebook 411 Medium A5 Forest Green",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-pocket-a6-forest-green",
+     "title": "LEUCHTTURM1917 Weekly Planner 2027 Pocket A6 Forest Green",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-23T21:05:20+00:00",
+   "cleared_because": "listing no longer gone"
+  },
+  "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-softcover-paperback-b6-forest-green?variant=49927080837363": {
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-softcover-paperback-b6-forest-green?variant=49927080837363",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "canonical": "lt-weekly-nb-b6-soft-2027",
+   "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Forest Green",
+   "source_title": "LEUCHTTURM1917 Weekly Planner & Notebook 2027 Softcover Paperback B6+ Forest Green",
+   "status": "cleared",
+   "first_seen_gone": "2026-12-23T20:29:42+00:00",
+   "confirmed_at": "2026-12-23T21:05:20+00:00",
+   "last_seen_gone": "2026-12-24T00:05:06+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": "2026-12-24T00:35:16+00:00",
+   "candidates": [
+    {
+     "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-pocket-a6-forest-green",
+     "title": "LEUCHTTURM1917 Weekly Planner 2027 Pocket A6 Forest Green",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-411-medium-a5-forest-green",
+     "title": "LEUCHTTURM1917 Hardcover Notebook 411 Medium A5 Forest Green",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-23T21:05:20+00:00",
+   "cleared_because": "listing no longer gone"
+  },
+  "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-softcover-medium-a5-black?variant=49926543507699": {
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-softcover-medium-a5-black?variant=49926543507699",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "canonical": "lt-weekly-nb-medium-soft-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Black",
+   "source_title": "LEUCHTTURM1917 Weekly Planner & Notebook 2027 Softcover Medium A5 Black",
+   "status": "cleared",
+   "first_seen_gone": "2026-12-23T20:29:55+00:00",
+   "confirmed_at": "2026-12-23T21:05:20+00:00",
+   "last_seen_gone": "2026-12-24T00:05:06+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": "2026-12-24T00:35:16+00:00",
+   "candidates": [
+    {
+     "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-softcover-medium-a5-black",
+     "title": "LEUCHTTURM1917 Weekly Planner 2027 Softcover Medium A5 Black",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-411-medium-a5-black",
+     "title": "LEUCHTTURM1917 Hardcover Notebook 411 Medium A5 Black",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://cultpens.com/products/rhodia-webplanner-2027-diary-a5-horizontal-black",
+     "title": "Rhodia Webplanner 2027 Diary A5 Horizontal Black",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://cultpens.com/products/rhodia-webplanner-2027-diary-a5-verticle-black",
+     "title": "Rhodia Webplanner 2027 Diary A5 Vertical Black",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://cultpens.com/products/leuchtturm1917-bauhaus-edition-hardcover-notebook-medium-black-dotted",
+     "title": "LEUCHTTURM1917 Bauhaus Edition Hardcover Notebook Medium Black Dotted",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-23T21:05:20+00:00",
+   "cleared_because": "listing no longer gone"
+  },
+  "https://cultpens.com/products/leuchtturm1917-daily-planner-2027-hardcover-master-a4-black?variant=49926950617331": {
+   "url": "https://cultpens.com/products/leuchtturm1917-daily-planner-2027-hardcover-master-a4-black?variant=49926950617331",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "canonical": "lt-daily-master-a4-2027",
+   "label": "Daily Planner Master (A4+) 2027 · Black",
+   "source_title": "LEUCHTTURM1917 Daily Planner 2027 Hardcover Master A4+ Black",
+   "status": "cleared",
+   "first_seen_gone": "2026-12-23T20:30:36+00:00",
+   "confirmed_at": "2026-12-23T21:05:20+00:00",
+   "last_seen_gone": "2026-12-24T00:05:06+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": "2026-12-24T00:35:16+00:00",
+   "candidates": [
+    {
+     "url": "https://cultpens.com/products/leuchtturm1917-bauhaus-edition-hardcover-notebook-medium-black-dotted",
+     "title": "LEUCHTTURM1917 Bauhaus Edition Hardcover Notebook Medium Black Dotted",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://cultpens.com/products/nahvalur-triad-rollerball-black",
+     "title": "Nahvalur Triad Rollerball Black",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://cultpens.com/products/lamy-aquaplus-apron-black",
+     "title": "LAMY aquaplus Apron Black",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://cultpens.com/products/rotring-800-ballpoint-pen-black",
+     "title": "rotring 800 Ballpoint Pen Black",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://cultpens.com/products/diplomat-cobra-guilloche-rollerball-black",
+     "title": "Diplomat Cobra Guilloche Rollerball Black",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    }
+   ],
+   "candidates_checked_at": "2026-12-23T21:05:20+00:00",
+   "cleared_because": "listing no longer gone"
+  },
+  "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-colors-sea-glass": {
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-colors-sea-glass",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "canonical": "weeks-sea-glass",
+   "label": "Weeks · Colors: Sea Glass",
+   "source_title": "Hobonichi Techo Weeks 2027 English - Colors: Sea Glass",
+   "status": "cleared",
+   "first_seen_gone": "2026-12-24T02:01:15+00:00",
+   "confirmed_at": "2026-12-24T02:28:15+00:00",
+   "last_seen_gone": "2026-12-24T07:05:01+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": "2026-12-24T07:35:14+00:00",
+   "candidates": [],
+   "candidates_checked_at": "2026-12-24T02:28:15+00:00",
+   "cleared_because": "listing removed from stores.json"
+  },
+  "https://laywines.com/products/hobonichi-weeksdays-weeksdays-daily-desktop-calendar-2027": {
+   "url": "https://laywines.com/products/hobonichi-weeksdays-weeksdays-daily-desktop-calendar-2027",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "weeksdays-calendar-2027",
+   "label": "Weeksdays Daily Desktop Calendar 2027",
+   "source_title": "Hobonichi Weeksdays: Weeksdays Daily Desktop Calendar 2027",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T22:49:10+00:00",
+   "confirmed_at": "2026-12-25T23:35:01+00:00",
+   "last_seen_gone": "2026-12-26T16:51:03+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-25T23:35:01+00:00"
+  },
+  "https://laywines.com/products/hobonichi-moomin-hobonichi-graph-notebook-a6-moomin": {
+   "url": "https://laywines.com/products/hobonichi-moomin-hobonichi-graph-notebook-a6-moomin",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "hobo-moomin-a6",
+   "label": "Hobonichi · Moomin graph notebook A6",
+   "source_title": "Hobonichi Moomin: Hobonichi Graph Notebook (A6) - Moomin",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T22:50:27+00:00",
+   "confirmed_at": "2026-12-25T23:35:01+00:00",
+   "last_seen_gone": "2026-12-26T16:51:03+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-25T23:35:01+00:00"
+  },
+  "https://laywines.com/products/hobonichi-weeks-one-piece-magazine-very-very-merry-2027": {
+   "url": "https://laywines.com/products/hobonichi-weeks-one-piece-magazine-very-very-merry-2027",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "weeks-one-piece-merry",
+   "label": "Weeks · ONE PIECE magazine: Very Very Merry!",
+   "source_title": "Hobonichi Weeks ONE PIECE magazine: Very Very Merry! 2027",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:18:17+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T16:51:03+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
+  },
+  "https://laywines.com/products/leuchtturm1917-daily-planner-pocket-a6-2027?variant=55508170375467": {
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-pocket-a6-2027?variant=55508170375467",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "lt-daily-pocket-a6-2027",
+   "label": "Daily Planner Pocket (A6) 2027 · Black",
+   "source_title": "Leuchtturm1917 Daily Planner Pocket (A6) 2027 · Black",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:19:09+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T16:51:03+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://laywines.com/products/hobonichi-tragen-flat-pouch-for-a5-size-black",
+     "title": "Hobonichi Tragen Flat Pouch for A5 Size (Black)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
+  },
+  "https://laywines.com/products/leuchtturm1917-daily-planner-pocket-a6-2027?variant=55508170408235": {
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-pocket-a6-2027?variant=55508170408235",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "lt-daily-pocket-a6-2027",
+   "label": "Daily Planner Pocket (A6) 2027 · Cherry",
+   "source_title": "Leuchtturm1917 Daily Planner Pocket (A6) 2027 · Cherry",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:19:09+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T16:51:03+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
+  },
+  "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170211627": {
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170211627",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "lt-daily-medium-a5-2027",
+   "label": "Daily Planner Medium (A5) 2027 · Black",
+   "source_title": "Leuchtturm1917 Daily Planner Medium (A5) 2027 · Black",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T16:51:03+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://laywines.com/products/hobonichi-tragen-flat-pouch-for-a5-size-black",
+     "title": "Hobonichi Tragen Flat Pouch for A5 Size (Black)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    }
+   ],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
+  },
+  "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170244395": {
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170244395",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "lt-daily-medium-a5-2027",
+   "label": "Daily Planner Medium (A5) 2027 · Cherry",
+   "source_title": "Leuchtturm1917 Daily Planner Medium (A5) 2027 · Cherry",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T16:51:03+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
+  },
+  "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170277163": {
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170277163",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "lt-daily-medium-a5-2027",
+   "label": "Daily Planner Medium (A5) 2027 · Sage",
+   "source_title": "Leuchtturm1917 Daily Planner Medium (A5) 2027 · Sage",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T16:51:03+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
+  },
+  "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170309931": {
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170309931",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "lt-daily-medium-a5-2027",
+   "label": "Daily Planner Medium (A5) 2027 · Forest Green",
+   "source_title": "Leuchtturm1917 Daily Planner Medium (A5) 2027 · Forest Green",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T16:51:03+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
+  },
+  "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170342699": {
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170342699",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "lt-daily-medium-a5-2027",
+   "label": "Daily Planner Medium (A5) 2027 · Indigo",
+   "source_title": "Leuchtturm1917 Daily Planner Medium (A5) 2027 · Indigo",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T16:51:03+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
+  },
+  "https://laywines.com/products/leuchtturm1917-daily-planner-master-a4-2027?variant=55508170178859": {
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-master-a4-2027?variant=55508170178859",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "canonical": "lt-daily-master-a4-2027",
+   "label": "Daily Planner Master (A4+) 2027 · Black",
+   "source_title": "Leuchtturm1917 Daily Planner Master (A4+) 2027 · Black",
+   "status": "gone",
+   "first_seen_gone": "2026-12-25T23:19:22+00:00",
+   "confirmed_at": "2026-12-26T00:05:07+00:00",
+   "last_seen_gone": "2026-12-26T16:51:03+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://laywines.com/products/hobonichi-tragen-flat-pouch-for-a5-size-black",
+     "title": "Hobonichi Tragen Flat Pouch for A5 Size (Black)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-26T00:05:07+00:00"
   }
  },
  "events": [
@@ -697,6 +1198,382 @@
    "label": "A5 5-year cover · Moomin: Written Memories",
    "url": "https://minimaru.com/products/hobonichi-techo-a5-5-year-cover-moomin-written-memories-large-5-year-techo-4573630240413",
    "because": "listing removed from stores.json",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-22T01:05:06+00:00",
+   "kind": "gone",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks Mega · Colors: Sea Glass",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-colors-sea-glass",
+   "first_seen_gone": "2026-12-22T00:32:25+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-22T01:35:02+00:00",
+   "kind": "gone",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks · Colors: Canaria Yellow",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-canaria-yellow",
+   "first_seen_gone": "2026-12-22T01:01:14+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-22T14:01:48+00:00",
+   "kind": "cleared",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks Mega · Colors: Sea Glass",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-colors-sea-glass",
+   "because": "listing removed from stores.json",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-22T14:01:48+00:00",
+   "kind": "cleared",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks · Colors: Canaria Yellow",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-canaria-yellow",
+   "because": "listing removed from stores.json",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-22T23:35:34+00:00",
+   "kind": "gone",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks · V&A: Welcome to the V&A",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-v-a-series-welcome",
+   "first_seen_gone": "2026-12-22T23:01:39+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-22T23:35:34+00:00",
+   "kind": "gone",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks · Smooth: Lavender Milk",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-paper-series-smooth-lavender-milk",
+   "first_seen_gone": "2026-12-22T23:02:05+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-23T01:05:18+00:00",
+   "kind": "gone",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks · Colors: Midnight Blue",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-midnight-blue",
+   "first_seen_gone": "2026-12-23T00:31:26+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-23T02:48:26+00:00",
+   "kind": "gone",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "label": "A5 cover · minä perhonen: felice (Blue)",
+   "url": "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-min-perhonen-felice-blue-4580812701914",
+   "first_seen_gone": "2026-12-23T02:20:08+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-23T21:05:20+00:00",
+   "kind": "gone",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "label": "Weekly Planner Medium (A5) 2027 · Forest Green",
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-hardcover-medium-a5-forest-green?variant=49927081558259",
+   "first_seen_gone": "2026-12-23T20:29:28+00:00",
+   "candidates": [
+    "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-411-medium-a5-forest-green",
+    "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-pocket-a6-forest-green"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-23T21:05:20+00:00",
+   "kind": "gone",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Forest Green",
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-softcover-paperback-b6-forest-green?variant=49927080837363",
+   "first_seen_gone": "2026-12-23T20:29:42+00:00",
+   "candidates": [
+    "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-pocket-a6-forest-green",
+    "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-411-medium-a5-forest-green"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-23T21:05:20+00:00",
+   "kind": "gone",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Black",
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-softcover-medium-a5-black?variant=49926543507699",
+   "first_seen_gone": "2026-12-23T20:29:55+00:00",
+   "candidates": [
+    "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-softcover-medium-a5-black",
+    "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-411-medium-a5-black",
+    "https://cultpens.com/products/rhodia-webplanner-2027-diary-a5-horizontal-black",
+    "https://cultpens.com/products/rhodia-webplanner-2027-diary-a5-verticle-black",
+    "https://cultpens.com/products/leuchtturm1917-bauhaus-edition-hardcover-notebook-medium-black-dotted"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-23T21:05:20+00:00",
+   "kind": "gone",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "label": "Daily Planner Master (A4+) 2027 · Black",
+   "url": "https://cultpens.com/products/leuchtturm1917-daily-planner-2027-hardcover-master-a4-black?variant=49926950617331",
+   "first_seen_gone": "2026-12-23T20:30:36+00:00",
+   "candidates": [
+    "https://cultpens.com/products/leuchtturm1917-bauhaus-edition-hardcover-notebook-medium-black-dotted",
+    "https://cultpens.com/products/nahvalur-triad-rollerball-black",
+    "https://cultpens.com/products/lamy-aquaplus-apron-black",
+    "https://cultpens.com/products/rotring-800-ballpoint-pen-black",
+    "https://cultpens.com/products/diplomat-cobra-guilloche-rollerball-black"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-24T00:35:16+00:00",
+   "kind": "cleared",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "label": "Weekly Planner Medium (A5) 2027 · Forest Green",
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-hardcover-medium-a5-forest-green?variant=49927081558259",
+   "because": "listing no longer gone",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-24T00:35:16+00:00",
+   "kind": "cleared",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Forest Green",
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-softcover-paperback-b6-forest-green?variant=49927080837363",
+   "because": "listing no longer gone",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-24T00:35:16+00:00",
+   "kind": "cleared",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Black",
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-softcover-medium-a5-black?variant=49926543507699",
+   "because": "listing no longer gone",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-24T00:35:16+00:00",
+   "kind": "cleared",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "label": "Daily Planner Master (A4+) 2027 · Black",
+   "url": "https://cultpens.com/products/leuchtturm1917-daily-planner-2027-hardcover-master-a4-black?variant=49926950617331",
+   "because": "listing no longer gone",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-24T02:28:15+00:00",
+   "kind": "gone",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks · Colors: Sea Glass",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-colors-sea-glass",
+   "first_seen_gone": "2026-12-24T02:01:15+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-24T07:35:14+00:00",
+   "kind": "cleared",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks · V&A: Welcome to the V&A",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-v-a-series-welcome",
+   "because": "listing removed from stores.json",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-24T07:35:14+00:00",
+   "kind": "cleared",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks · Smooth: Lavender Milk",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-paper-series-smooth-lavender-milk",
+   "because": "listing removed from stores.json",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-24T07:35:14+00:00",
+   "kind": "cleared",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks · Colors: Midnight Blue",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-colors-midnight-blue",
+   "because": "listing removed from stores.json",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-24T07:35:14+00:00",
+   "kind": "cleared",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "label": "A5 cover · minä perhonen: felice (Blue)",
+   "url": "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-min-perhonen-felice-blue-4580812701914",
+   "because": "listing removed from stores.json",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-24T07:35:14+00:00",
+   "kind": "cleared",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks · Colors: Sea Glass",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-colors-sea-glass",
+   "because": "listing removed from stores.json",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-25T23:35:01+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Weeksdays Daily Desktop Calendar 2027",
+   "url": "https://laywines.com/products/hobonichi-weeksdays-weeksdays-daily-desktop-calendar-2027",
+   "first_seen_gone": "2026-12-25T22:49:10+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-25T23:35:01+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Hobonichi · Moomin graph notebook A6",
+   "url": "https://laywines.com/products/hobonichi-moomin-hobonichi-graph-notebook-a6-moomin",
+   "first_seen_gone": "2026-12-25T22:50:27+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Weeks · ONE PIECE magazine: Very Very Merry!",
+   "url": "https://laywines.com/products/hobonichi-weeks-one-piece-magazine-very-very-merry-2027",
+   "first_seen_gone": "2026-12-25T23:18:17+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Daily Planner Pocket (A6) 2027 · Black",
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-pocket-a6-2027?variant=55508170375467",
+   "first_seen_gone": "2026-12-25T23:19:09+00:00",
+   "candidates": [
+    "https://laywines.com/products/hobonichi-tragen-flat-pouch-for-a5-size-black"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Daily Planner Pocket (A6) 2027 · Cherry",
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-pocket-a6-2027?variant=55508170408235",
+   "first_seen_gone": "2026-12-25T23:19:09+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Daily Planner Medium (A5) 2027 · Black",
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170211627",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "candidates": [
+    "https://laywines.com/products/hobonichi-tragen-flat-pouch-for-a5-size-black"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Daily Planner Medium (A5) 2027 · Cherry",
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170244395",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Daily Planner Medium (A5) 2027 · Sage",
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170277163",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Daily Planner Medium (A5) 2027 · Forest Green",
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170309931",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Daily Planner Medium (A5) 2027 · Indigo",
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-medium-a5-2027?variant=55508170342699",
+   "first_seen_gone": "2026-12-25T23:19:16+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-26T00:05:07+00:00",
+   "kind": "gone",
+   "store_id": "laywines",
+   "store": "Laywine's",
+   "label": "Daily Planner Master (A4+) 2027 · Black",
+   "url": "https://laywines.com/products/leuchtturm1917-daily-planner-master-a4-2027?variant=55508170178859",
+   "first_seen_gone": "2026-12-25T23:19:22+00:00",
+   "candidates": [
+    "https://laywines.com/products/hobonichi-tragen-flat-pouch-for-a5-size-black"
+   ],
    "review": "pending"
   }
  ]

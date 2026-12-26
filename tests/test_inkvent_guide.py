@@ -30,13 +30,13 @@ def visible(html):
 class InkventGuideTests(unittest.TestCase):
     def test_slug_and_listing_everywhere(self):
         self.assertIn((SLUG + "/", "Where to buy Diamine Inkvent 2026"), site.GUIDES)
-        self.assertEqual(len(site.GUIDES), 11)  # (Dec 21: +1 restock-frequency guide draft)  # (Dec 13: +1 Field Notes Quarterly Editions guide) (Dec 10: +1 Japanese-edition Hobonichi guide)
+        self.assertEqual(len(site.GUIDES), 12)  # (Dec 26: +1 restock-frequency guide draft) (Dec 23: +1 ADHD and neurodivergent journals guide) (Dec 13: +1 Field Notes Quarterly Editions guide) (Dec 10: +1 Japanese-edition Hobonichi guide)
         self.assertIn(SLUG + "/", site.GUIDE_BLURBS)
         _, idx = site.build_guides_index()
-        self.assertIn("11 guides", idx)
+        self.assertIn("12 guides", idx)
         self.assertIn(f'href="/{SLUG}/"', idx)
         start = idx.index('<ul class="guide-list">')
-        self.assertEqual(idx[start:idx.index("</ul>", start)].count("<li>"), len(site.GUIDES))  # the "10 guides" count matches the list
+        self.assertEqual(idx[start:idx.index("</ul>", start)].count("<li>"), len(site.GUIDES))  # the "12 guides" count matches the list
         self.assertIn(f"/{SLUG}/", site.build_sitemap())
         items = site.search_index()["items"]
         self.assertTrue(any(i["id"] == "guide-" + SLUG and i["u"] == f"/{SLUG}/" for i in items))
@@ -69,7 +69,7 @@ class InkventGuideTests(unittest.TestCase):
         html = doc()
         top = html[html.index('id="alerts"'):html.index('id="quick"')]
         boxes = re.findall(r'<input type="checkbox"[^>]*id="alerts-tag-(\w[\w-]*)"([^>]*)>', top)
-        self.assertEqual([(s, " checked" in a) for s, a in boxes], [("hobonichi", False), ("dot-grid", False), ("inks", True), ("everyday-notebooks", False), ("field-notes", False)])
+        self.assertEqual([(s, " checked" in a) for s, a in boxes], [("hobonichi", False), ("dot-grid", False), ("inks", True), ("everyday-notebooks", False), ("field-notes", False), ("tomoe-river-planners", False)])
 
     def test_every_shop_is_on_diamines_own_list_and_statuses_are_live(self):
         diamine_shops = set(site.INK_CFG["brands"]["diamine"]["shops"])
@@ -88,7 +88,7 @@ class InkventGuideTests(unittest.TestCase):
         self.assertEqual(len(d["teal_inks"]), 25)
         html = doc()
         not_listed = len(re.findall(r'<td data-label="[^"]+"><span class="muted small">Not listed</span></td>', html))
-        links = len(re.findall(r'aria-label="[^"]+ at [^"]+"', html))
+        links = len(re.findall(r'aria-label="[^"]+ · [^"]+ at [^"]+"', html))
         self.assertEqual(not_listed + links,
                          25 * len({r["store_id"] for r in site.INK_ROWS if r["ink_id"] == site.INKVENT_TEAL}))
 

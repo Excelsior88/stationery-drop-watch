@@ -1,20 +1,44 @@
-// GET/POST /api/email-prefs: switch restock-email cadence for a confirmed Kit subscriber.
-// GET never mutates Kit tags (email security scanners pre-fetch links). It only renders a confirmation form.
-// POST checks same-origin, looks the address up in Kit v4, and swaps cadence tags only when the subscriber is active.
-// Unknown, unconfirmed and unsubscribed addresses get the same confirmation page, so the reply never says who is on the list.
-// Secret: KIT_API_KEY (same Pages env var as subscribe.js). Never log or return the key.
-const KIT_API = "https://api.kit.com/v4";
-const INSTANT_TAG = "27596425";
-const DAILY_TAG = "27596334";
+// GET/POST /api/email-prefs: verified management for a confirmed Kit subscriber.
+// GET never mutates Kit tags (email security scanners pre-fetch links). It only renders a confirmation or request form.
+// Unsigned ?email= / ?mode= links are rejected. Restock emails and the Manage existing alerts flow use an opaque
+// HMAC-signed token (?token=) minted with PREFS_TOKEN_SECRET. POST requires that token (or a Turnstile-backed
+// request for a new management email), checks same-origin, and consumes the token nonce before any Kit change.
+// Unknown, unconfirmed and unsubscribed addresses get the same public reply, so the page never says who is on the list.
+// Secrets: KIT_API_KEY, TURNSTILE_SECRET, PREFS_TOKEN_SECRET. Optional: PREFS_NONCES (KV), KIT_MANAGE_SEQUENCE_ID,
+// MANAGE_EMAIL_WEBHOOK. Never log a token, email address, or secret.
+import { tooManyRequests, RATE_LIMIT } from "../_rate-limit.js";
+import { parseLimitedBody, MAX_BODY_BYTES } from "../_read-body.js";
+import { mintPrefsToken, verifyPrefsToken, consumeNonce, nonceConsumed, prefsSecret, manageUrl } from "../_prefs-token.js";
+import { CANONICAL_ITEMS } from "./_canonical-items.js";
+import {
+  TRACKER_TAGS, INSTANT_TAG, DAILY_TAG, MAX_WATCH_ITEMS,
+  kitRequest, listSubscriberTags, findSubscriberByEmail, reconcileManagedTags, selectionFromTags,
+} from "./_sdw-tags.js";
+
+// Same public tracker tag id -> slug map as subscribe.js. Used only to keep hidden instant:<slug> mirrors in sync.
+// Tag listing is GET /subscribers/${subId}/tags and never mutates Kit.
+const TAG_SLUGS = { "26280763": "hobonichi", "26280764": "dot-grid", "26280765": "inks", "27283429": "everyday-notebooks", "27299974": "field-notes", "27864106": "tomoe-river-planners" };
+
+const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+const TURNSTILE_SITEKEY = "0x4AAAAAAGM1G3F90gZdAcnK";
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 const HOME = "https://stationerydropwatch.com/";
+const ITEM_RE = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
+const MANAGE_FIELD = "sdw_manage_url";
 
 const MSG = {
-  missing: "This preference link is incomplete or invalid. Open the switch link from a Stationery Drop Watch email, or go back to the site.",
+  missing: "This preference link is incomplete or invalid. Request a new management link, or open the link from a Stationery Drop Watch email.",
+  expired: "This preference link has expired or was already used. Request a new management link from the site.",
   origin: "That request didn't come from our site.",
-  method: "Open the preference link from a Stationery Drop Watch email.",
+  method: "Open the preference link from a Stationery Drop Watch email, or request a management link.",
+  check: "The anti-spam check didn't pass. Please reload the page and try again. It needs JavaScript and a browser that can run Cloudflare Turnstile.",
   upstream: "We couldn't update that preference just now. Please try again in a few minutes.",
   saved: "Thanks. If this address is on our restock list, the email preference is updated.",
+  sent: "If this address is on our restock list, we sent a management link. Check your inbox, including spam.",
+  rate: "Too many preference changes from this network. Please wait a few minutes and try again.",
+  body: "That request could not be read. Please reload the page and try again.",
+  large: "That request is too large. Please reload the page and try again.",
+  unconfigured: "Email preference changes are unavailable just now. Please try again later.",
 };
 
 const ACTION = {
@@ -24,16 +48,15 @@ const ACTION = {
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-// Pages does not copy cloudflare/_headers onto Functions. Inline CSS is allowed here; the confirm form posts back to this path.
 const SECURITY = {
-  "Content-Security-Policy": "default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
-  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  "Content-Security-Policy": "default-src 'none'; script-src https://challenges.cloudflare.com; style-src 'unsafe-inline' https://challenges.cloudflare.com; img-src https://challenges.cloudflare.com data:; font-src 'self'; connect-src https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
   "Referrer-Policy": "no-referrer",
 };
 
 function page(status, title, body) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} | Stationery Drop Watch</title>
-<style>@font-face{font-family:"Newsreader";src:url(/assets/fonts/newsreader-var.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-bold.woff2) format("woff2");font-weight:600 700;font-style:normal;font-display:swap}body{margin:0;background:#fbf6ec;color:#2a2420;font:17px/1.55 "Liberation Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}main{max-width:560px;margin:12vh auto;padding:0 20px}h1{font-family:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:600;font-size:1.7rem;margin:0 0 .4em}a{color:#a8452e}.brand{font-size:1rem;margin-bottom:1.5rem}.btn{display:inline-block;margin-top:.8rem;padding:.55em 1.1em;background:#a8452e;color:#fff;border:0;border-radius:8px;text-decoration:none;font:600 1rem "Liberation Sans",system-ui,sans-serif;cursor:pointer}form{margin:1rem 0 0}</style></head>
+<style>@font-face{font-family:"Newsreader";src:url(/assets/fonts/newsreader-var.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-bold.woff2) format("woff2");font-weight:600 700;font-style:normal;font-display:swap}body{margin:0;background:#fbf6ec;color:#2d2a32;font:17px/1.55 "Liberation Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}main{max-width:560px;margin:12vh auto;padding:0 20px}h1{font-family:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:600;font-size:1.7rem;margin:0 0 .4em}a{color:#a8452e}.brand{font-size:1rem;margin-bottom:1.5rem}.btn{display:inline-block;margin-top:.8rem;padding:.55em 1.1em;background:#a8452e;color:#fff;border:0;border-radius:8px;text-decoration:none;font:600 1rem "Liberation Sans",system-ui,sans-serif;cursor:pointer}form{margin:1rem 0 0}label{display:block;margin:.45rem 0}input[type=email]{width:100%;padding:.45em .55em;font:inherit}fieldset{border:0;padding:0;margin:.8rem 0}.cf-turnstile{margin:.8rem 0 0}</style></head>
 <body><main><p class="brand"><a href="/">Stationery Drop Watch</a></p>${body}<p><a class="btn" href="${HOME}">Back to the site</a></p></main></body></html>`;
   return new Response(html, {
     status,
@@ -69,47 +92,209 @@ function sameOrigin(request) {
   return false;
 }
 
-async function readPost(request) {
-  const ct = request.headers.get("content-type") || "";
-  if (ct.includes("application/json")) {
-    const j = await request.json();
-    return { email: j.email || j.email_address, mode: j.mode };
+function parseItems(values) {
+  const seen = new Set();
+  const items = [];
+  for (const value of values) {
+    const item = String(value || "").trim();
+    if (!item) continue;
+    if (!ITEM_RE.test(item) || !CANONICAL_ITEMS.has(item)) return { error: "invalid", items: [] };
+    if (seen.has(item)) continue;
+    seen.add(item);
+    items.push(item);
+    if (items.length > MAX_WATCH_ITEMS) return { error: "limit", items };
   }
-  const f = await request.formData();
-  return { email: f.get("email"), mode: f.get("mode") };
+  return { items };
 }
 
-async function kit(env, method, path, body) {
-  const headers = { "X-Kit-Api-Key": env.KIT_API_KEY, Accept: "application/json" };
-  const init = { method, headers };
-  if (body !== undefined) {
-    headers["Content-Type"] = "application/json";
-    init.body = JSON.stringify(body);
+function bodyFromParsed(parsed) {
+  if (parsed.kind === "json") {
+    const j = parsed.json;
+    const tags = Array.isArray(j.tags) ? j.tags : Array.isArray(j["tags[]"]) ? j["tags[]"] : [];
+    const items = Array.isArray(j.items) ? j.items : Array.isArray(j["items[]"]) ? j["items[]"] : (j.items != null && j.items !== "" ? [j.items] : []);
+    return {
+      email: j.email || j.email_address,
+      mode: j.mode || j.cadence,
+      token: j.token || j.prefs_token,
+      turnstile: j["cf-turnstile-response"],
+      action: j.action,
+      tags,
+      items,
+    };
   }
-  const r = await fetch(`${KIT_API}${path}`, init);
-  let data = null;
-  try { data = await r.json(); } catch (_) { /* empty body, including 204 */ }
-  return { status: r.status, data };
+  const f = parsed.form;
+  return {
+    email: f.get("email") || f.get("email_address"),
+    mode: f.get("mode") || f.get("cadence"),
+    token: f.get("token") || f.get("prefs_token"),
+    turnstile: f.get("cf-turnstile-response"),
+    action: f.get("action"),
+    tags: f.getAll("tags[]").concat(f.getAll("tags")),
+    items: f.getAll("items[]").concat(f.getAll("items")).concat(f.get("item") ? [f.get("item")] : []),
+  };
 }
 
-function confirmForm(email, mode) {
-  return `<h1>${esc(ACTION[mode])}</h1>
-<p>Confirm this change for <strong>${esc(email)}</strong>. Nothing changes until you press the button.</p>
+async function verifyTurnstile(request, env, token) {
+  if (!token) return { ok: false, status: 400 };
+  const vf = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(token) });
+  const ip = request.headers.get("cf-connecting-ip");
+  if (ip) vf.set("remoteip", ip);
+  let verdict;
+  try { verdict = await (await fetch(SITEVERIFY, { method: "POST", body: vf })).json(); } catch (_) { return { ok: false, status: 502 }; }
+  if (!verdict || verdict.success !== true || verdict.hostname !== "stationerydropwatch.com") return { ok: false, status: 400 };
+  return { ok: true };
+}
+
+function turnstileWidget() {
+  return `<div class="cf-turnstile" data-sitekey="${TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="compact"></div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>`;
+}
+
+function requestForm() {
+  return `<h1>Manage existing alerts</h1>
+<p>Enter the email you used for restock alerts. If that address is on the list, we will send a management link. Opening a link does not change anything until you confirm.</p>
 <form method="POST" action="/api/email-prefs">
-  <input type="hidden" name="email" value="${esc(email)}">
+  <input type="hidden" name="action" value="request">
+  <label>Email <input type="email" name="email" required autocomplete="email"></label>
+  ${turnstileWidget()}
+  <button class="btn" type="submit">Email me a management link</button>
+</form>`;
+}
+
+function confirmCadenceForm(token, mode) {
+  return `<h1>${esc(ACTION[mode])}</h1>
+<p>Confirm this change. Nothing changes until you press the button.</p>
+<form method="POST" action="/api/email-prefs">
+  <input type="hidden" name="token" value="${esc(token)}">
   <input type="hidden" name="mode" value="${esc(mode)}">
+  <input type="hidden" name="action" value="cadence">
+  ${turnstileWidget()}
   <button class="btn" type="submit">Confirm</button>
 </form>`;
+}
+
+function manageForm(token, selection) {
+  const boxes = Object.entries(TRACKER_TAGS).map(([tid, name]) => {
+    const checked = selection.trackers.includes(tid) && !selection.items.length ? " checked" : "";
+    return `<label><input type="checkbox" name="tags[]" value="${esc(tid)}"${checked}> ${esc(name)}</label>`;
+  }).join("");
+  const itemBoxes = selection.items.map((id) =>
+    `<label><input type="checkbox" name="items[]" value="${esc(id)}" checked> ${esc(id)}</label>`
+  ).join("");
+  const instantChecked = selection.cadence !== "daily" || selection.items.length ? " checked" : "";
+  const dailyChecked = selection.cadence === "daily" && !selection.items.length ? " checked" : "";
+  return `<h1>Manage existing alerts</h1>
+<p>Review the trackers, watched items, and cadence for this confirmed address. Nothing changes until you press Save. Individual item watches use instant alerts. You can watch up to 10 items.</p>
+<form method="POST" action="/api/email-prefs">
+  <input type="hidden" name="token" value="${esc(token)}">
+  <input type="hidden" name="action" value="manage">
+  <fieldset><legend>Trackers</legend>${boxes}</fieldset>
+  ${itemBoxes ? `<fieldset><legend>Watched items</legend>${itemBoxes}<p>While any watched item is checked, alerts stay Instant for those items only. Uncheck all watched items to switch to whole-tracker or Daily alerts.</p></fieldset>` : ""}
+  <fieldset><legend>How often</legend>
+    <label><input type="radio" name="mode" value="instant"${instantChecked}> Instant alerts</label>
+    <label><input type="radio" name="mode" value="daily"${dailyChecked}> Daily roundup</label>
+  </fieldset>
+  ${turnstileWidget()}
+  <button class="btn" type="submit">Save</button>
+</form>`;
+}
+
+async function sendManageEmail(env, sub, url) {
+  const sequenceId = env.KIT_MANAGE_SEQUENCE_ID;
+  if (sequenceId) {
+    const updated = await kitRequest(env, "PUT", `/subscribers/${sub.id}`, { fields: { [MANAGE_FIELD]: url } });
+    if (updated.status !== 200 && updated.status !== 201) {
+      const upsert = await kitRequest(env, "POST", "/subscribers", { email_address: sub.email_address, fields: { [MANAGE_FIELD]: url } });
+      if (upsert.status !== 200 && upsert.status !== 201) return false;
+    }
+    const added = await kitRequest(env, "POST", `/sequences/${sequenceId}/subscribers`, { email_address: sub.email_address });
+    return added.status === 200 || added.status === 201;
+  }
+  const hook = env.MANAGE_EMAIL_WEBHOOK;
+  if (hook) {
+    try {
+      const sent = await fetch(hook, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: sub.email_address, manage_url: url }),
+      });
+      return sent.ok;
+    } catch (_) {
+      return false;
+    }
+  }
+  return false;
+}
+
+async function cadenceSwap(env, subId, mode) {
+  const add = mode === "daily" ? DAILY_TAG : INSTANT_TAG;
+  const remove = mode === "daily" ? INSTANT_TAG : DAILY_TAG;
+  const tagged = await kitRequest(env, "POST", `/tags/${add}/subscribers/${subId}`, {});
+  if (tagged.status !== 200 && tagged.status !== 201) return false;
+  const untagged = await kitRequest(env, "DELETE", `/tags/${remove}/subscribers/${subId}`);
+  if (untagged.status !== 204 && untagged.status !== 200 && untagged.status !== 404) return false;
+  const tags = await listSubscriberTags(env, subId);
+  if (!tags) return false;
+  if (mode === "daily") {
+    for (const tag of tags) {
+      if (!Object.values(TAG_SLUGS).map((slug) => `instant:${slug}`).includes(String(tag.name || ""))) continue;
+      const removed = await kitRequest(env, "DELETE", `/tags/${tag.id}/subscribers/${subId}`);
+      if (removed.status !== 204 && removed.status !== 200 && removed.status !== 404) return false;
+    }
+    return true;
+  }
+  const held = new Set(tags.map((t) => String(t.id)));
+  for (const [tid, slug] of Object.entries(TAG_SLUGS)) {
+    if (!held.has(tid)) continue;
+    const ensured = await kitRequest(env, "POST", "/tags", { name: `instant:${slug}` });
+    if (ensured.status !== 200 && ensured.status !== 201) return false;
+    const mirrorId = ensured.data && ensured.data.tag && ensured.data.tag.id;
+    if (!mirrorId) return false;
+    const mirrored = await kitRequest(env, "POST", `/tags/${mirrorId}/subscribers/${subId}`, {});
+    if (mirrored.status !== 200 && mirrored.status !== 201) return false;
+  }
+  return true;
 }
 
 export async function onRequest(context) {
   const { request, env } = context;
   if (request.method === "GET" || request.method === "HEAD") {
     const url = new URL(request.url);
-    const email = parseEmail(url.searchParams.get("email"));
-    const mode = parseMode(url.searchParams.get("mode"));
-    if (!email || !mode) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
-    const res = page(200, "Confirm email preference", confirmForm(email, mode));
+    if (url.searchParams.get("email") || url.searchParams.get("mode")) {
+      return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
+    }
+    const token = url.searchParams.get("token") || "";
+    if (!token) {
+      const res = page(200, "Manage existing alerts", requestForm());
+      if (request.method === "HEAD") return new Response(null, { status: res.status, headers: res.headers });
+      return res;
+    }
+    if (!prefsSecret(env)) return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
+    const verified = await verifyPrefsToken(env, token);
+    if (!verified.ok) {
+      const msg = verified.reason === "expired" ? MSG.expired : MSG.missing;
+      return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(msg)}</p>`);
+    }
+    if (await nonceConsumed(env, verified.nonce)) {
+      return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.expired)}</p>`);
+    }
+    let body;
+    if (verified.purpose === "cadence") {
+      body = confirmCadenceForm(token, verified.mode);
+    } else {
+      let selection = { trackers: [], items: [], cadence: "instant" };
+      if (env.KIT_API_KEY) {
+        try {
+          const found = await findSubscriberByEmail(env, verified.email);
+          if (found.sub && found.sub.state === "active" && found.sub.id) {
+            const tags = await listSubscriberTags(env, found.sub.id);
+            if (tags) selection = selectionFromTags(tags);
+          }
+        } catch (_) { /* read-only: still show the form */ }
+      }
+      body = manageForm(token, selection);
+    }
+    const res = page(200, verified.purpose === "cadence" ? "Confirm email preference" : "Manage existing alerts", body);
     if (request.method === "HEAD") return new Response(null, { status: res.status, headers: res.headers });
     return res;
   }
@@ -117,28 +302,93 @@ export async function onRequest(context) {
 
   if (!sameOrigin(request)) return page(403, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.origin)}</p>`);
 
-  let body;
-  try { body = await readPost(request); } catch (_) { return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`); }
-  const email = parseEmail(body.email);
-  const mode = parseMode(body.mode);
-  if (!email || !mode) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
+  if (await tooManyRequests(request, "email-prefs", env)) {
+    const limited = page(429, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.rate)}</p>`);
+    const headers = new Headers(limited.headers);
+    headers.set("retry-after", String(RATE_LIMIT.WINDOW_SEC));
+    return new Response(limited.body, { status: 429, headers });
+  }
 
-  if (!env.KIT_API_KEY) return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
+  const parsed = await parseLimitedBody(request, MAX_BODY_BYTES);
+  if (parsed.error === 413) return page(413, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.large)}</p>`);
+  if (parsed.error) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.body)}</p>`);
+  const body = bodyFromParsed(parsed);
+
+  if (!prefsSecret(env)) return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
+  if (!env.KIT_API_KEY || !env.TURNSTILE_SECRET) return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
+
+  const checked = await verifyTurnstile(request, env, body.turnstile);
+  if (!checked.ok) {
+    const msg = checked.status === 502 ? MSG.upstream : MSG.check;
+    return page(checked.status, "Email preference", `<h1>Email preference</h1><p>${esc(msg)}</p>`);
+  }
+
+  const action = String(body.action || "").trim().toLowerCase();
+  if (action === "request") {
+    const email = parseEmail(body.email);
+    if (!email) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
+    try {
+      const found = await findSubscriberByEmail(env, email);
+      if (found.error) return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
+      const sub = found.sub;
+      if (sub && sub.state === "active" && sub.id) {
+        const minted = await mintPrefsToken(env, { email, purpose: "manage" });
+        if (minted) await sendManageEmail(env, sub, manageUrl(minted));
+      }
+    } catch (_) {
+      return page(200, "Check your email", `<h1>Check your email</h1><p>${esc(MSG.sent)}</p>`);
+    }
+    return page(200, "Check your email", `<h1>Check your email</h1><p>${esc(MSG.sent)}</p>`);
+  }
+
+  const verified = await verifyPrefsToken(env, body.token);
+  if (!verified.ok) {
+    const msg = verified.reason === "expired" ? MSG.expired : MSG.missing;
+    return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(msg)}</p>`);
+  }
+
+  // A cadence token is bound to the mode it was signed for. It cannot switch to the
+  // opposite cadence, and it cannot invoke the manage flow.
+  if (verified.purpose === "cadence" && action === "manage") {
+    return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
+  }
+  const cadenceChange = verified.purpose === "cadence";
+  let mode = "";
+  let tags = [];
+  let items = [];
+  let cadence = "instant";
+  if (cadenceChange) {
+    const posted = parseMode(body.mode);
+    if (body.mode && posted !== verified.mode) {
+      return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
+    }
+    mode = verified.mode;
+    if (!mode) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
+  } else if (verified.purpose !== "manage") {
+    return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
+  } else {
+    const parsedItems = parseItems(body.items || []);
+    if (parsedItems.error) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
+    tags = [...new Set((body.tags || []).map(String).filter((t) => Object.hasOwn(TRACKER_TAGS, t)))];
+    items = parsedItems.items;
+    if (!items.length && !tags.length) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
+    cadence = items.length ? "instant" : (parseMode(body.mode) || "instant");
+  }
+
+  if (!(await consumeNonce(env, verified.nonce, verified.exp))) {
+    return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.expired)}</p>`);
+  }
 
   try {
-    const listed = await kit(env, "GET", `/subscribers?email_address=${encodeURIComponent(email)}&status=all`);
-    if (listed.status !== 200) return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
-    const subs = Array.isArray(listed.data && listed.data.subscribers) ? listed.data.subscribers : [];
-    const sub = subs.find((s) => String(s.email_address || "").trim().toLowerCase() === email);
-    // Only a confirmed (active) subscriber is updated. Anyone else gets the same saved page.
+    const found = await findSubscriberByEmail(env, verified.email);
+    if (found.error) return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
+    const sub = found.sub;
     if (sub && sub.state === "active" && sub.id) {
-      const add = mode === "daily" ? DAILY_TAG : INSTANT_TAG;
-      const remove = mode === "daily" ? INSTANT_TAG : DAILY_TAG;
-      const tagged = await kit(env, "POST", `/tags/${add}/subscribers/${sub.id}`, {});
-      if (tagged.status !== 200 && tagged.status !== 201) return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
-      const untagged = await kit(env, "DELETE", `/tags/${remove}/subscribers/${sub.id}`);
-      // 404: the other cadence tag was already absent. The subscriber still ends on the requested cadence.
-      if (untagged.status !== 204 && untagged.status !== 200 && untagged.status !== 404) {
+      if (cadenceChange) {
+        if (!(await cadenceSwap(env, sub.id, mode))) {
+          return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
+        }
+      } else if (!(await reconcileManagedTags(env, sub.id, { tags, items, cadence }))) {
         return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
       }
     }

@@ -24,6 +24,7 @@ HUBS = (
     "dot-grid-journal-restock-tracker/",
     "everyday-notebooks/",
     "field-notes-restock-tracker/",
+    "tomoe-river-planners/",
     "limited-edition-fountain-pen-ink/",
 )
 
@@ -133,7 +134,9 @@ class LinkAndInkTests(unittest.TestCase):
         self.assertIn("notice page", terms)
         self.assertNotIn("recommend", terms.lower().split('href="/travelers-company-limited-edition/"', 1)[1][:180])
         trans = page("transparency")
-        self.assertNotIn('href="/travelers-company-limited-edition/"', trans)
+        self.assertIn('href="/travelers-company-limited-edition/">a notice page</a>', trans)
+        self.assertEqual(trans.count('href="/travelers-company-limited-edition/"'), 2)
+        self.assertNotIn("recommend", trans.lower().split('href="/travelers-company-limited-edition/"', 1)[1][:180])
 
     def test_llms_lists_wave1_ink_brands_and_hunter(self):
         txt = (SITE / "llms.txt").read_text()

@@ -51,6 +51,17 @@ class RestockFrequencyGuideTests(unittest.TestCase):
         self.assertEqual(sum(x["week"] for x in self.g["sections"]), self.g["week"])
         self.assertEqual(sum(x["week"] for x in self.g["shops"]), self.g["week"])
 
+    def test_covers_current_shops_and_trackers(self):
+        self.assertEqual(site.N_STORES, 34)
+        self.assertEqual(len(site.NAV_TRACKERS), 6)
+        self.assertEqual(self.g["shops_checked"], 34)
+        self.assertEqual(len(self.g["shops"]), 34)
+        self.assertEqual([x["key"] for x in self.g["sections"]],
+                         ["hobonichi", "dotgrid", "everyday", "fieldnotes", "tomoe", "inks"])
+        self.assertIn("34 shops we check", self.text)
+        self.assertIn("Tomoe River planners", self.text)
+        self.assertEqual(site.RESTOCK_GUIDE_PUBLISHED, "2026-12-21")
+
     def test_one_signup_form(self):
         self.assertEqual(self.doc.count("kit-signup-form"), 1)
 
@@ -75,6 +86,8 @@ class RestockFrequencyGuideTests(unittest.TestCase):
 
     def test_links_resolve_inside_the_site(self):
         for href in set(re.findall(r'href="(/[^"#?]*)', self.doc)):
+            if href.startswith("/api/"):
+                continue
             target = ROOT / "site" / href.lstrip("/")
             with self.subTest(href=href):
                 self.assertTrue(target.exists() or (target / "index.html").exists(), href)

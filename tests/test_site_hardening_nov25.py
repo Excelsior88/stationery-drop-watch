@@ -48,14 +48,17 @@ class AppGuardsAndEncoding(unittest.TestCase):
 
 
 class HubCardsAndHeaders(unittest.TestCase):
-    def test_hub_cards_are_named_by_their_heading(self):
+    def test_hub_cards_accessible_name_includes_visible_text(self):
         html = (ROOT / "site/index.html").read_text(encoding="utf-8")
-        cards = re.findall(r'<li class="hub-card"><a [^>]*>', html)
-        if not any("aria-labelledby" in c for c in cards):
-            self.skipTest("site/index.html not rebuilt yet")
+        cards = re.findall(r'<li class="hub-card"><a [^>]*>.*?</a>', html, re.S)
+        self.assertEqual(len(cards), 6)
         for c in cards:
-            m = re.search(r'aria-labelledby="([^"]+)"', c)
-            self.assertTrue(m and f'id="{m.group(1)}"' in html, c)
+            self.assertNotIn("aria-labelledby", c)
+            self.assertNotIn("aria-label=", c)
+            heading = re.search(r"<h3[^>]*>(.*?)</h3>", c)
+            self.assertTrue(heading, c)
+            self.assertIn("View tracker", c)
+            self.assertIn(heading.group(1), c)
 
     def test_no_cors_header_on_static_files(self):
         # Pages keeps one rule per pattern: a second "/*" block replaced the first live on Nov 25, 2026.
@@ -67,10 +70,9 @@ class HubCardsAndHeaders(unittest.TestCase):
         patterns = re.findall(r"(?m)^(\S+)$", HEADERS)
         self.assertEqual(len(patterns), len(set(patterns)), "each URL pattern may appear only once")
 
-    def test_hsts_covers_subdomains_without_preload(self):
+    def test_hsts_covers_subdomains_with_preload(self):
         line = next(l for l in HEADERS.splitlines() if l.strip().startswith("Strict-Transport-Security:"))
-        self.assertIn("max-age=31536000; includeSubDomains", line)
-        self.assertNotIn("preload", line)
+        self.assertIn("max-age=31536000; includeSubDomains; preload", line)
 
     def test_js_charset(self):
         for path in ("/assets/app.js", "/assets/local-time.js"):

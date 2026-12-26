@@ -1,54 +1,58 @@
 {
+ "build_adhd_guide": {
+  "date": "2026-12-23",
+  "hash": "5e360cb3cb1b9ac8"
+ },
  "build_christmas_cutoffs": {
-  "date": "2026-12-21",
-  "hash": "ac2f0b104bb0e2e6"
+  "date": "2026-12-24",
+  "hash": "21aa048b700bd3b3"
  },
  "build_dotgrid_guide": {
-  "date": "2026-12-15",
-  "hash": "78f683456ee18cdc"
+  "date": "2026-12-26",
+  "hash": "7a1f0dbd60698239"
  },
  "build_field_notes_guide": {
   "date": "2026-12-13",
   "hash": "036fa6e4e269c6df"
  },
  "build_gift_guide": {
-  "date": "2026-12-20",
-  "hash": "135cd501b66d6db3"
+  "date": "2026-12-25",
+  "hash": "06980e74e5c8fdd7"
  },
  "build_hobonichi": {
-  "date": "2026-12-20",
-  "hash": "c059c50c6beae7ad"
+  "date": "2026-12-26",
+  "hash": "0603c88184dc2459"
  },
  "build_inkvent": {
-  "date": "2026-12-15",
-  "hash": "179122da7093516b"
+  "date": "2026-12-22",
+  "hash": "2789cb8d4f397b8b"
  },
  "build_january_april": {
   "date": "2026-12-11",
   "hash": "e335e88700dc3d00"
  },
  "build_japanese_edition": {
-  "date": "2026-12-20",
-  "hash": "15312c0cbf28faea"
+  "date": "2026-12-24",
+  "hash": "e47210c8b9715b74"
  },
  "build_lamy": {
   "date": "2026-12-17",
   "hash": "lamy-verified"
  },
  "build_restock_frequency_guide": {
-  "date": "2026-12-21",
-  "hash": "f625d853e35c1c5b"
+  "date": "2026-12-26",
+  "hash": "b4a0de2a07a16499"
  },
  "build_tn_sizes": {
   "date": "2026-11-16",
   "hash": "ea4c9b1e001d912e"
  },
  "build_vs": {
-  "date": "2026-12-14",
-  "hash": "735a832690339cc1"
+  "date": "2026-12-24",
+  "hash": "1e64e3e75b39c2e6"
  },
  "build_where_to_buy": {
-  "date": "2026-12-15",
-  "hash": "756ea42872f93557"
+  "date": "2026-12-26",
+  "hash": "bc833f6673e96082"
  }
 }

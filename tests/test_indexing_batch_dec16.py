@@ -129,7 +129,8 @@ class IndexingBatchTests(unittest.TestCase):
     def test_meteor_title_keeps_hobonichi(self):
         d = next(x for x in site.DESIGNS if x["slug"] == "meteor-shower-in-the-light-blue-forest")
         title, desc = meta(site.build_design(d)[1])
-        self.assertEqual(site.title_core(title), "Hobonichi Weeks 2027 Meteor Shower in the Light Blue Forest")
+        self.assertEqual(site.title_core(title), "Hobonichi Weeks 2027 Meteor Shower restock")
+        self.assertIn("Hobonichi", title)
         self.assertIn("Hiroko Kubota", desc)
         self.assertIn("Light Blue Forest", desc)
 

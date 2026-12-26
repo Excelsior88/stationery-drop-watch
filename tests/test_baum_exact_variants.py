@@ -138,7 +138,7 @@ class BaumExactVariantTests(unittest.TestCase):
         self.assertIn("not the Weeks White Cat Wallpaper", site.design_about(cover))
         cal = site.build_hobonichi()
         self.assertIn("<time>Aug 25, 2026</time>", cal)
-        self.assertIn("updated Dec 20, 2026", cal)  # Dec 20: New Year shipping notice kept after merging main. Dec 16: notice first added. Dec 14: title, H1 and description reworded. Dec 12: everyday notebooks added to the alert list. Dec 11: Spring 2027 title, description, and above-the-fold alert signup. Dec 10: Article schema + og:type added.
+        self.assertIn("updated Dec 26, 2026", cal)  # Dec 26: Tomoe River planners added to the alert list. Dec 24: restock section notes there is no single next restock date. Dec 20: New Year shipping notice kept after merging main. Dec 16: notice first added. Dec 14: title, H1 and description reworded. Dec 12: everyday notebooks added to the alert list. Dec 11: Spring 2027 title, description, and above-the-fold alert signup. Dec 10: Article schema + og:type added.
         self.assertNotIn("Everything goes live at the same moment worldwide", cal)
         self.assertIn("September 1, 2026 at 11:00 AM Japan time (August 31, 2026 at 10:00 PM ET / 9:00 PM CT)", cal)
         self.assertIn("official Hobonichi Store's online launch time", cal)
@@ -210,8 +210,10 @@ class BaumExactVariantTests(unittest.TestCase):
             self.assertIn(url, cal)
         self.assertNotIn("Traveler", cal)
         self.assertNotIn("MIDORI", cal)
-        self.assertEqual(site.STATIC_LASTMOD["hobonichi-2027/"], "2026-11-27")
-        self.assertIn("https://stationerydropwatch.com/hobonichi-2027/</loc><lastmod>2026-11-27T00:00:00+00:00</lastmod>", site.build_sitemap())
+        self.assertNotIn("hobonichi-2027/", site.STATIC_LASTMOD)
+        cal_day = site.guide_modified(site.build_hobonichi)
+        self.assertEqual(cal_day, "2026-12-26")
+        self.assertIn(f"https://stationerydropwatch.com/hobonichi-2027/</loc><lastmod>{cal_day}T00:00:00+00:00</lastmod>", site.build_sitemap())
         about = site.design_about(canaria)
         self.assertIn("includes the English and Japanese books", about)
         self.assertNotIn("English book is in stock", about)

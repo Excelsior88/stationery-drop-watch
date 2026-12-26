@@ -79,7 +79,7 @@ class TrackerDataFileTests(unittest.TestCase):
         self.assertIsNotNone(m)
         rows = json.loads(site.TRACKER_DATA_FILES[m.group(1)])
         self.assertGreater(len(rows["r"] if isinstance(rows, dict) else rows), 500)
-        self.assertLess(len(doc.encode()), 750_000)  # 640_000 until the Dec 18, 2026 Hobonichi covers, Avec, Day-Free and Weeksdays rows; was about 1 MB with the rows inline; 600_000 until the 48 Japanese-edition rows (Dec 8, 2026)
+        self.assertLess(len(doc.encode()), 1_400_000)  # 780_000 until Dec 26, 2026 PR 3 observation times and noscript action columns; 750_000 until single-item Alert me buttons; 640_000 until the Dec 18 Hobonichi covers
         noscript = re.search(r'<div id="rows" class="tracker-groups"><noscript>(.*?)</noscript></div>', doc, re.S).group(1)
         text = html.unescape(re.sub(r"<[^>]+>", " ", noscript))
         for status in ("Sold out", "In stock"):
@@ -100,16 +100,21 @@ class TrackerDataFileTests(unittest.TestCase):
 
 
 class TransparencyTests(unittest.TestCase):
-    def test_table_keeps_the_information_as_plain_text(self):
+    def test_table_keeps_the_information_and_links_the_removal_notice(self):
         doc = site.build_transparency()
         table = doc[doc.index('<table class="tp-table">'):doc.index("</table>")]
         text = html.unescape(re.sub(r"<[^>]+>", " ", table))
         for s in ("MIDORI*", "Traveler’s Company*", "Removal of all MIDORI products from the site.",
                   "Removal of all Traveler’s Company products from the site.", "Nov 19, 2026",
-                  "Every MIDORI listing, stock tracker row, restock alert and restock email."):
+                  "Every MIDORI listing, stock tracker row, restock alert and restock email.",
+                  "a notice page",
+                  "explaining why these brands are no longer tracked."):
             self.assertIn(s, text)
-        self.assertNotIn("<a ", table)
-        self.assertIsNone(re.search(r'href="[^"]*(travelers|midori)', doc, re.I))
+        notice = f'href="/{site.TN_SLUG}/">a notice page</a>'
+        self.assertEqual(table.count(notice), 2)
+        self.assertEqual(len(re.findall(r"<a ", table)), 2)
+        self.assertIsNone(OLD_URL.search(doc))
+        self.assertNotIn("/midori-md-limited-edition/", doc)
 
 
 if __name__ == "__main__":

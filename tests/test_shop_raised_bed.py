@@ -11,7 +11,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_site as site  # noqa: E402
 
 ASIN = "B0HWCRKFQS"
-URL = f"https://www.amazon.com/dp/{ASIN}"
+CANONICAL = f"https://www.amazon.com/dp/{ASIN}"
+URL = f"{CANONICAL}?tag=sdwbooks-20"
 TIPINS = "theprintdrop.com/tip-ins/raised-bed-garden-planner"
 
 
@@ -41,7 +42,7 @@ class RaisedBedShopCardTests(unittest.TestCase):
         self.assertIn("Paperback · on Amazon", card)
         self.assertEqual(card.count(URL), 2)
         self.assertIn(f'href="{URL}" data-own-product', card)
-        self.assertNotIn("tag=", card)
+        self.assertIn("tag=sdwbooks-20", card)
         self.assertIn(
             '<p class="muted small shop-companion"><a href="https://theprintdrop.com/tip-ins/raised-bed-garden-planner" rel="noopener" target="_blank">'
             'Free companion printables</a> made to fit this planner are available on The Print Drop, '
@@ -85,12 +86,12 @@ class RaisedBedShopCardTests(unittest.TestCase):
         self.assertIn("Black and white, cream paper", row)
         self.assertIn("Undated, write-in dates", row)
         self.assertIn(f'href="{URL}"', row)
-        self.assertNotIn("tag=", row)
+        self.assertIn("tag=sdwbooks-20", row)
         blocks = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.shop, re.S)]
         data = next(b for b in blocks if b["@type"] == "ItemList")
         self.assertEqual(data["numberOfItems"], len(data["itemListElement"]))
         item = next(el for el in data["itemListElement"] if el["name"] == "The Raised-Bed Garden Planner")
-        self.assertEqual(item["url"], URL)
+        self.assertEqual(item["url"], CANONICAL)
         self.assertEqual(item["image"], f"https://stationerydropwatch.com/assets/books/{ASIN}.jpg")
         book = item["item"]
         self.assertEqual(book["@type"], "Book")

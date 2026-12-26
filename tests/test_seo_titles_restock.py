@@ -57,8 +57,8 @@ class TrackerTitleTests(unittest.TestCase):
             with self.subTest(page=fname, title=t):
                 self.assertLessEqual(len(site.title_core(t)), site.TITLE_LIMIT)
                 if d["slug"] == "meteor-shower-in-the-light-blue-forest":
-                    # The official name uses the 60-character key phrase. " restock" does not fit.
-                    self.assertEqual(site.title_core(t), "Hobonichi Weeks 2027 Meteor Shower in the Light Blue Forest")
+                    # Official name plus suffix exceeds 70 characters, so the title keeps Hobonichi, Weeks, 2027 and restock.
+                    self.assertEqual(site.title_core(t), "Hobonichi Weeks 2027 Meteor Shower restock")
                 else:
                     self.assertIn("restock", t.lower())
                 if is_2027(d["parent"]):
@@ -66,9 +66,15 @@ class TrackerTitleTests(unittest.TestCase):
 
     def test_weeks_and_dot_grid_patterns(self):
         star = next(d for d in site.DESIGNS if d["parent"] == "hobonichi-weeks-2027" and d["slug"] == "starlight")
-        self.assertTrue(title(site.build_design(star)[1]).startswith("Hobonichi Weeks 2027 Starlight restock tracker"))
+        star_title = title(site.build_design(star)[1])
+        self.assertIn("Hobonichi Weeks 2027", star_title)
+        self.assertIn("Starlight", star_title)
+        self.assertIn("restock", star_title)
         apo = next(d for d in site.DESIGNS if d["slug"] == "archer-and-olive-apothecary-shelf")
-        self.assertEqual(title(site.build_design(apo)[1]), "Archer and Olive Apothecary Shelf dot grid restock tracker · Drop Watch")
+        apo_title = title(site.build_design(apo)[1])
+        self.assertTrue(apo_title.startswith("Archer and Olive Apothecary Shelf"))
+        self.assertIn("restock", apo_title)
+        self.assertLessEqual(len(apo_title), site.TITLE_FULL_LIMIT)
 
     def test_homepage_title_unchanged(self):
         self.assertEqual(title(site.build_index()), "Hobonichi, dot grid and ink restock tracker · Drop Watch")

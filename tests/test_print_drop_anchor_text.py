@@ -45,7 +45,8 @@ class PrintDropAnchorTextTests(unittest.TestCase):
                     rel = page.relative_to(SITE).as_posix()
                     book_pages = {b["path"] + "index.html" for b in site.BOOK_PAGES}
                     # Reading Journal and Habit & Mood name The Print Drop in the approved sentence.
-                    if not (rel in book_pages and label == "The Print Drop"):
+                    # The ADHD journals guide uses the same approved name as the link text.
+                    if not ((rel in book_pages or rel == "adhd-neurodivergent-journals/index.html") and label == "The Print Drop"):
                         self.assertIn("planner", label.lower(), page)
         self.assertGreater(found, 0)
 
