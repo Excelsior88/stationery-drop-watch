@@ -129,8 +129,8 @@ class PrivacyPageTests(unittest.TestCase):
         cls.text = text_of(cls.doc)
 
     def test_dated_and_in_the_sitemap(self):
-        self.assertIn("updated Dec 25, 2026", self.text)  # Dec 25 ET: Amazon Associates policy for our own KDP books
-        self.assertEqual(site.STATIC_LASTMOD["privacy/"], "2026-12-25")
+        self.assertIn("updated Dec 26, 2026", self.text)  # Dec 26 ET: single-item alert tags in Kit
+        self.assertEqual(site.STATIC_LASTMOD["privacy/"], "2026-12-26")
 
     def test_new_sections_exist(self):
         for heading in ("Email you send us", "How long we keep it", "If you are in the EU, UK or similar places",

@@ -114,8 +114,8 @@ class PolicyWordingTests(unittest.TestCase):
     def test_privacy_discloses_confirmation_tpt_and_github(self):
         doc = html_of(site.build_privacy())
         text = html.unescape(re.sub(r"<[^>]+>", " ", doc))
-        self.assertIn("updated Dec 25, 2026", text)
-        self.assertEqual(site.STATIC_LASTMOD["privacy/"], "2026-12-25")
+        self.assertIn("updated Dec 26, 2026", text)
+        self.assertEqual(site.STATIC_LASTMOD["privacy/"], "2026-12-26")
         self.assertIn("Instant alerts", text)
         self.assertIn("Daily roundup", text)
         self.assertIn("/api/email-prefs", text)

@@ -93,6 +93,15 @@ class SingleItemAlertTests(unittest.TestCase):
         self.assertIn('name="item"', doc)
         self.assertEqual(doc.count("kit-signup-form"), 1)
         self.assertNotIn("<form", doc.split("kit-signup-form", 1)[1].split("</form>", 1)[1])
+        self.assertIn("Single-item alerts go out right away when that item restocks.", doc)
+        self.assertIn('class="item-cadence-note"', doc)
+        js = (ROOT / "site/assets/app.js").read_text(encoding="utf-8")
+        self.assertIn('payload.set("cadence", watchingItem ? "instant"', js)
+        self.assertIn("daily.disabled = true", js)
+        css = (ROOT / "site/assets/style.css").read_text(encoding="utf-8")
+        self.assertIn(".signup-form.item-mode .strip-radio-daily{display:none}", css)
+        src = (SITE / "functions" / "api" / "subscribe.js").read_text(encoding="utf-8")
+        self.assertIn('const cadence = item ? "instant" : cadenceOf(body.cadence);', src)
 
 
 if __name__ == "__main__":

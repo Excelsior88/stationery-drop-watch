@@ -188,13 +188,15 @@ assert.ok(!appliedTagIds().includes("26280763"));
 assert.ok(!createdMirrorNames().some(n => n.startsWith("instant:")));
 assert.equal(calls.filter(c => c.url.includes("/v4/")).length, 5);
 
-// item + daily applies daily-roundup, still no tracker or mirror tags
+// item + cadence=daily still applies instant-alerts, never daily-roundup, still no tracker or mirror tags
 reset();
 r = await post([["email_address", "a@b.co"], ["item", "weeks-midnight-blue"], ["cadence", "daily"], ["tags[]", "26280763"], ["cf-turnstile-response", "t"]]);
 assert.equal(r.status, 200);
 assert.deepEqual(createdMirrorNames(), ["item:weeks-midnight-blue"]);
-assert.deepEqual(appliedTagIds(), ["92001", "27596334"]);
+assert.deepEqual(appliedTagIds(), ["92001", "27596425"]);
 assert.ok(!appliedTagIds().includes("26280763"));
+assert.ok(!appliedTagIds().includes("27596334"));
+assert.ok(!createdMirrorNames().some(n => n.startsWith("instant:")));
 
 // unknown / injected item is rejected with 400 before Kit (and before Turnstile)
 for (const bad of ["not-a-real-item", "item:weeks-midnight-blue", "weeks-midnight-blue;drop", "../weeks-midnight-blue", "instant:hobonichi"]) {
