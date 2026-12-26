@@ -665,6 +665,11 @@ def classify_html(html):
 # the same shop's own product feed. Candidates are suggestions for the owner to approve; nothing is ever swapped.
 GONE_CODES = (404, 410)
 DEAD_LINKS_FILE = ROOT / "data" / "dead-links.json"
+
+
+def dead_links_path():
+    """Resolve at call time so tests that patch ROOT never write the repo's real data/dead-links.json."""
+    return ROOT / "data" / "dead-links.json"
 CANDIDATE_MAX = 5
 CANDIDATE_PAGES = 10          # product-feed pages (250 products each) read per shop when looking for candidates
 CANDIDATE_RECHECK_HOURS = 24  # a standing alert re-searches the shop's feed at most once a day
@@ -804,7 +809,7 @@ def update_dead_links(doc, results, stores, at, catalog_for=None, recheck_hours=
     return doc
 
 def write_dead_links(stores, results, at, path=None, catalog_for=shopify_catalog):
-    path = path or DEAD_LINKS_FILE
+    path = path or dead_links_path()
     try:
         old = json.loads(path.read_text()) if path.exists() else {}
         new = update_dead_links(old, results, stores, at, catalog_for=catalog_for)

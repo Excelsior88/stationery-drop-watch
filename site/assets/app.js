@@ -12,6 +12,17 @@
     window.addEventListener("resize", pinMast);
     if (filterBar && typeof ResizeObserver !== "undefined") new ResizeObserver(pinMast).observe(filterBar);
   }
+  // Desktop CSS hides the Filters summary, so <details class="filter-more"> must stay open above 640px.
+  // Collapse it only on narrow phones; reopen if the viewport grows past 640px.
+  (function () {
+    const details = document.querySelectorAll("details.filter-more");
+    if (!details.length || !window.matchMedia) return;
+    const mq = window.matchMedia("(max-width: 640px)");
+    const sync = () => { details.forEach(el => { el.open = !mq.matches; }); };
+    sync();
+    if (mq.addEventListener) mq.addEventListener("change", sync);
+    else if (mq.addListener) mq.addListener(sync);
+  })();
   // The Hobonichi tracker moved from the homepage to its own page. Old links such as /#listings, /#tracker or
   // /?product=x#tracker can't be redirected by the server (the part after # never reaches it), so forward them here.
   // #sold-out-everywhere used to be a block on the tracker. That list now lives on its own page.

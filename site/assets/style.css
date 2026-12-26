@@ -620,6 +620,7 @@ nav a:focus-visible,button:focus-visible,.btn:focus-visible,.btn-ghost:focus-vis
   .filter-more{flex:1 1 100%}
   .filter-more>summary{display:none}
   .filter-more .filter-fields{display:flex}
+  .filter-more:not([open]) .filter-fields{display:none}
 }
 @media (max-width:640px){
   .filter-more:not([open]) .filter-fields{display:none}

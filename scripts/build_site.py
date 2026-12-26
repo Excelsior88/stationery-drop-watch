@@ -1920,7 +1920,7 @@ def tracker_block(prods, rows, search_hint, other_opt="", extra="", prefix=""):
           <option value="alpha">Alphabetical</option>
           <option value="added">Recently added</option>
         </select></label>
-        <details class="filter-more">
+        <details class="filter-more" open>
           <summary>Filters</summary>
           <div class="filter-fields">
             {product_label}
@@ -4415,7 +4415,7 @@ def list_filter(ls, hint, require_two_languages=False, language=True):
         <option value="alpha">Alphabetical</option>
         <option value="added">Recently added</option>
       </select></label>
-      <details class="filter-more">
+      <details class="filter-more" open>
         <summary>Filters</summary>
         <div class="filter-fields">
           {size_label}
@@ -6270,7 +6270,7 @@ def build_vs():
     meta = guide_meta_html("Hobonichi", "2026-10-29", upd, draft + rows_html,
                            HOBO_TRACKER, "Hobonichi restock tracker")
     body = draft + meta + f"""
-<p class="muted small">Need printable inserts in matching sizes? Make <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">custom planner pages</a> at The Print Drop (size and page context only).</p>
+<p class="muted small">Need printable inserts in matching sizes? Make <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">custom planner pages</a> at The Print Drop.</p>
 {signup()}
 
 <h2>Which Hobonichi should you get: Original, Cousin or Weeks?</h2>
@@ -6355,7 +6355,7 @@ def build_january_april():
 <h1>Hobonichi Techo January-start vs April-start</h1>
 <p class="lede">Hobonichi offers January-start planners and April-start editions called "Spring". Not every book comes in both versions. Which one suits you depends on when you want to begin planning and which book you want.</p>
 {guide_meta_html("Hobonichi", JAN_APR_PUBLISHED, guide_updated(build_january_april), "", HOBO_TRACKER, "Hobonichi restock tracker")}
-<p class="muted small">Need printable inserts in matching sizes? Make <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">custom planner pages</a> at The Print Drop (size and page context only).</p>
+<p class="muted small">Need printable inserts in matching sizes? Make <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">custom planner pages</a> at The Print Drop.</p>
 {spring_signup()}
 
 <h2>Should you get a January-start or April-start Hobonichi?</h2>
@@ -7667,7 +7667,7 @@ def build_adhd_guide():
 <p>Our <a href="shop/habit-and-mood-tracker-journal/">Habit &amp; Mood Tracker Journal</a> is our own undated 12-month journal, sold on Amazon, with a habit tracker, a 31-day mood log and a month review for each month, plus a two-page weekly check-in for all 52 weeks. Because it's undated, you can pick it back up after a break without wasted pages.</p>
 <p><strong>You'd rather have a blank page?</strong> Try a dot grid journal.</p>
 <p>A dot grid journal gives you open pages for lists, notes, sketches and trackers, set up however you like. For setups that are ready out of the box, see our <a href="{DG_GUIDE_SLUG}/">dot grid journal comparison</a>. The Scribbles That Matter Dotted Journal Pro comes with numbered pages, an index and a key, and the Leuchtturm1917 Hardcover Medium (A5) has numbered pages and a blank table of contents. Live stock is on the <a href="{DOTGRID_SLUG}/">dot grid journal tracker</a>.</p>
-<p><strong>You want pages built your way?</strong> Make <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">custom planner pages</a> at The Print Drop (size and page context only). You can start from templates like the Done List or the Full-Energy / Low-Energy Day page, then print them at home.</p>
+<p><strong>You want pages built your way?</strong> <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">The Print Drop</a> is our free tool for making custom planner pages. You can start from templates like the Done List or the Full-Energy / Low-Energy Day page, then print them at home.</p>
 
 <h2>Skipped some days? Here's what to do</h2>
 <ol>

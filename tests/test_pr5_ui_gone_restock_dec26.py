@@ -92,6 +92,8 @@ class TrackerAccentAndFilterTests(unittest.TestCase):
         self.assertIn("Clear all", block)
         self.assertIn("In stock only", block)
         self.assertIn("Recently restocked", block)
+        self.assertIn('<details class="filter-more" open>', block)
+        self.assertIn('matchMedia("(max-width: 640px)")', APP)
 
 
 class GuidePolishTests(unittest.TestCase):
@@ -111,6 +113,16 @@ class GuidePolishTests(unittest.TestCase):
         self.assertIn("guide-meta", doc)
         self.assertIn("custom planner pages", doc)
         self.assertIn("https://theprintdrop.com/", doc)
+        self.assertNotIn("size and page context only", doc)
+        self.assertIn("Make <a href=\"https://theprintdrop.com/\" rel=\"noopener\" target=\"_blank\">custom planner pages</a> at The Print Drop.", doc)
+
+    def test_january_april_and_adhd_guides_keep_natural_print_drop_copy(self):
+        _, jan = site.build_january_april()
+        _, adhd = site.build_adhd_guide()
+        self.assertNotIn("size and page context only", jan)
+        self.assertNotIn("size and page context only", adhd)
+        self.assertIn("Make <a href=\"https://theprintdrop.com/\" rel=\"noopener\" target=\"_blank\">custom planner pages</a> at The Print Drop.", jan)
+        self.assertIn('<a href="https://theprintdrop.com/" rel="noopener" target="_blank">The Print Drop</a> is our free tool for making custom planner pages.', adhd)
 
 
 if __name__ == "__main__":
