@@ -60,7 +60,7 @@ class SearchIndexAdditions(unittest.TestCase):
     def test_guides_are_the_guides_page_list(self):
         self.assertEqual([(g["u"], g["n"]) for g in self.guides], [("/" + h, t) for h, t in site.GUIDES])
         for g in self.guides:
-            self.assertEqual(g["s"], site.GUIDE_BLURBS["/".join([g["u"].strip("/"), ""])])
+            self.assertEqual(g["s"], site.guide_blurb("/".join([g["u"].strip("/"), ""])))
         self.assertEqual(self.idx["trackers"]["g"], {"l": "Guides", "u": "/guides/"})
 
     def test_new_entries_follow_house_style(self):
