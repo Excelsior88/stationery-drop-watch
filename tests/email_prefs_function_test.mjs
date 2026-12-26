@@ -16,6 +16,7 @@ const MIRROR_IDS = {
   "instant:inks": 91003,
   "instant:everyday-notebooks": 91004,
   "instant:field-notes": 91005,
+  "instant:tomoe-river-planners": 91006,
 };
 globalThis.fetch = async (url, init = {}) => {
   url = String(url);
@@ -219,6 +220,19 @@ assert.deepEqual(postedTagIds(), ["27596425", "91001", "91004"]);
 assert.deepEqual(deletedTagIds(), ["27596334"]);
 assert.ok(!postedTagIds().includes("26280764"));
 assert.ok(!createdMirrorNames().includes("instant:dot-grid"));
+
+// Daily -> instant also mirrors Tomoe River planners when that tracker tag is held
+reset();
+subscriberTags = [
+  { id: 27864106, name: "tomoe-river-planners" },
+  { id: 27596425, name: "instant-alerts" },
+];
+r = await post([["email", "a@b.co"], ["mode", "instant"], ["cf-turnstile-response", "tok"]]);
+assert.equal(r.status, 200);
+assert.deepEqual(createdMirrorNames(), ["instant:tomoe-river-planners"]);
+assert.deepEqual(postedTagIds(), ["27596425", "91006"]);
+assert.ok(!postedTagIds().includes("27864106"));
+assert.deepEqual(deletedTagIds(), ["27596334"]);
 
 // Referer can stand in when Origin is absent (same-origin form POST from older browsers)
 reset();

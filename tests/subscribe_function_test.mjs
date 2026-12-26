@@ -18,6 +18,7 @@ const MIRROR_IDS = {
   "instant:inks": 91003,
   "instant:everyday-notebooks": 91004,
   "instant:field-notes": 91005,
+  "instant:tomoe-river-planners": 91006,
 };
 const ITEM_IDS = {
   "item:weeks-midnight-blue": 92001,
@@ -85,15 +86,21 @@ assert.equal(r.status, 200);
 assert.deepEqual(appliedTagIds(), ["26280763", "27596425", "91001"]);
 assert.deepEqual(createdMirrorNames(), ["instant:hobonichi"]);
 
-// instant-alerts + every tracker applies all five mirrors
+// instant-alerts + every tracker applies all six mirrors
 reset(); r = await post([
   ["email_address", "a@b.co"],
-  ["tags[]", "26280763"], ["tags[]", "26280764"], ["tags[]", "26280765"], ["tags[]", "27283429"], ["tags[]", "27299974"],
+  ["tags[]", "26280763"], ["tags[]", "26280764"], ["tags[]", "26280765"], ["tags[]", "27283429"], ["tags[]", "27299974"], ["tags[]", "27864106"],
   ["cf-turnstile-response", "t"],
 ]);
 assert.equal(r.status, 200);
-assert.deepEqual(appliedTagIds(), ["26280763", "26280764", "26280765", "27283429", "27299974", "27596425", "91001", "91002", "91003", "91004", "91005"]);
-assert.deepEqual(createdMirrorNames(), ["instant:hobonichi", "instant:dot-grid", "instant:inks", "instant:everyday-notebooks", "instant:field-notes"]);
+assert.deepEqual(appliedTagIds(), ["26280763", "26280764", "26280765", "27283429", "27299974", "27864106", "27596425", "91001", "91002", "91003", "91004", "91005", "91006"]);
+assert.deepEqual(createdMirrorNames(), ["instant:hobonichi", "instant:dot-grid", "instant:inks", "instant:everyday-notebooks", "instant:field-notes", "instant:tomoe-river-planners"]);
+
+// instant-alerts + Tomoe River planners applies that tracker, instant-alerts, and instant:tomoe-river-planners
+reset(); r = await post([["email_address", "a@b.co"], ["tags[]", "27864106"], ["cf-turnstile-response", "t"]]);
+assert.equal(r.status, 200);
+assert.deepEqual(appliedTagIds(), ["27864106", "27596425", "91006"]);
+assert.deepEqual(createdMirrorNames(), ["instant:tomoe-river-planners"]);
 
 // Kit returning 200 for an existing mirror tag is treated as success (idempotent create)
 reset(); tagCreateStatus = 200; r = await post(base); assert.equal(r.status, 200);

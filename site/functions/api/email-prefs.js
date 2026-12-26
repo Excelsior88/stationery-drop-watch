@@ -12,7 +12,7 @@ const KIT_API = "https://api.kit.com/v4";
 const INSTANT_TAG = "27596425";
 const DAILY_TAG = "27596334";
 // Same public tracker tag id -> slug map as subscribe.js. Used only to keep hidden instant:<slug> mirrors in sync.
-const TAG_SLUGS = { "26280763": "hobonichi", "26280764": "dot-grid", "26280765": "inks", "27283429": "everyday-notebooks", "27299974": "field-notes" };
+const TAG_SLUGS = { "26280763": "hobonichi", "26280764": "dot-grid", "26280765": "inks", "27283429": "everyday-notebooks", "27299974": "field-notes", "27864106": "tomoe-river-planners" };
 const MIRROR_NAMES = new Set(Object.values(TAG_SLUGS).map((slug) => `instant:${slug}`));
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const TURNSTILE_SITEKEY = "0x4AAAAAAGM1G3F90gZdAcnK";

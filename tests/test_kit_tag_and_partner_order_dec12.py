@@ -21,7 +21,7 @@ class EverydayKitTagTests(unittest.TestCase):
         self.assertEqual(site.SECTION_KIT_TAG["everyday"], "everyday-notebooks")
         self.assertIn(FIELDNOTES_TAG, site.KIT_TAGS)
         self.assertEqual(site.SECTION_KIT_TAG["fieldnotes"], "field-notes")
-        self.assertEqual([sec for sec in site.LIVE if sec not in site.SECTION_KIT_TAG], ["tomoe"])  # Kit tag pending
+        self.assertEqual([sec for sec in site.LIVE if sec not in site.SECTION_KIT_TAG], [])
         for sec in site.LIVE + ["hobonichi"]:
             if sec in site.SECTION_KIT_TAG:
                 self.assertIn(site.SECTION_KIT_TAG[sec], {s for s, _, _ in site.KIT_TAGS}, sec)
@@ -42,7 +42,8 @@ class EverydayKitTagTests(unittest.TestCase):
         doc = (ROOT / "site/index.html").read_text()
         self.assertIn('value="27283429" id="alerts-tag-everyday-notebooks" checked>', doc)
         self.assertIn('value="27299974" id="alerts-tag-field-notes" checked>', doc)
-        self.assertIn("limited-edition inks, everyday notebooks and Field Notes", site.LIST_LINE)
+        self.assertIn('value="27864106" id="alerts-tag-tomoe-river-planners" checked>', doc)
+        self.assertIn("limited-edition inks, everyday notebooks, Field Notes and Tomoe River planners", site.LIST_LINE)
 
 
 def _listing(store, sid, status, label="Book"):

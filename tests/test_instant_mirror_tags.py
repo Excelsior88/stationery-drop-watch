@@ -1,6 +1,6 @@
 """Hidden Kit mirror tags instant:<tracker> are applied by /api/subscribe for instant signups.
 
-The public form still posts only the five tracker tag ids. Mirror names stay off the HTML.
+The public form still posts only the six tracker tag ids. Mirror names stay off the HTML.
 """
 import re
 import sys
@@ -11,13 +11,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site as site  # noqa: E402
 
-MIRROR_SLUGS = ("hobonichi", "dot-grid", "inks", "everyday-notebooks", "field-notes")
+MIRROR_SLUGS = ("hobonichi", "dot-grid", "inks", "everyday-notebooks", "field-notes", "tomoe-river-planners")
 PUBLIC_TAGS = (
     ("hobonichi", "26280763"),
     ("dot-grid", "26280764"),
     ("inks", "26280765"),
     ("everyday-notebooks", "27283429"),
     ("field-notes", "27299974"),
+    ("tomoe-river-planners", "27864106"),
 )
 
 
@@ -28,7 +29,7 @@ class InstantMirrorTagTests(unittest.TestCase):
 
     def test_signup_form_does_not_offer_mirror_tags(self):
         doc = site.signup()
-        self.assertEqual(len(re.findall(r'name="tags\[\]"', doc)), 5)
+        self.assertEqual(len(re.findall(r'name="tags\[\]"', doc)), 6)
         for slug in MIRROR_SLUGS:
             self.assertNotIn(f"instant:{slug}", doc)
             self.assertNotIn(f'id="alerts-tag-instant:{slug}"', doc)
@@ -36,7 +37,7 @@ class InstantMirrorTagTests(unittest.TestCase):
         for slug in MIRROR_SLUGS:
             self.assertNotIn(f"instant:{slug}", home)
 
-    def test_subscribe_allowlist_stays_the_five_public_tracker_ids(self):
+    def test_subscribe_allowlist_stays_the_six_public_tracker_ids(self):
         js = (ROOT / "site/functions/api/subscribe.js").read_text()
         allowed = dict(re.findall(r'"(\d+)": "([^"]+)"', re.search(r"const TAGS = \{(.*?)\};", js).group(1)))
         self.assertEqual(allowed, {tid: name for _, tid, name in site.KIT_TAGS})
