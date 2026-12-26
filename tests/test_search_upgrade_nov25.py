@@ -60,7 +60,7 @@ class SearchIndexAdditions(unittest.TestCase):
     def test_guides_are_the_guides_page_list(self):
         self.assertEqual([(g["u"], g["n"]) for g in self.guides], [("/" + h, t) for h, t in site.GUIDES])
         for g in self.guides:
-            self.assertEqual(g["s"], site.GUIDE_BLURBS["/".join([g["u"].strip("/"), ""])])
+            self.assertEqual(g["s"], site.guide_blurb("/".join([g["u"].strip("/"), ""])))
         self.assertEqual(self.idx["trackers"]["g"], {"l": "Guides", "u": "/guides/"})
 
     def test_new_entries_follow_house_style(self):
@@ -88,7 +88,8 @@ class InkPageAndEnter(unittest.TestCase):
         self.assertIn('`No ink on the tracker matches "${inkQ}". `', APP)
         self.assertIn('all.textContent = "Show all inks";', APP)
         self.assertNotIn('hits.find(item => item.t === "i")', APP)
-        self.assertIn('const TYPE_RANK = { h: 0, d: 1, i: 2, p: 3, g: 4 };', APP)
+        self.assertIn('const SEARCH_RANK = { h: 0, d: 1, i: 2, p: 3, g: 4 };', APP)
+        self.assertIn('const TYPE_RANK = SEARCH_RANK;', APP)
 
     def test_lamy_older_fold_opens_for_a_linked_card(self):
         self.assertIn("if (older && older.contains(el) && !older.open) older.open = true;", APP)

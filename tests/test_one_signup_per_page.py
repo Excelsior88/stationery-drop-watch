@@ -11,6 +11,7 @@ MAIN_PAGES_WITH_TOP_SIGNUP = (
     "dot-grid-journal-restock-tracker/index.html",
     "everyday-notebooks/index.html",
     "field-notes-restock-tracker/index.html",
+    "tomoe-river-planners/index.html",
     "limited-edition-fountain-pen-ink/index.html",
     "guides/index.html",
     "holiday-stationery-gift-guide-2026/index.html",

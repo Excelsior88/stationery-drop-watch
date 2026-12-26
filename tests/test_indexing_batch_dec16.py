@@ -42,7 +42,10 @@ class IndexingBatchTests(unittest.TestCase):
         doc = site.build_christmas_cutoffs()[1]
         title, desc = meta(doc)
         self.assertEqual(site.title_core(title), "Last day to order stationery for Christmas 2026")
-        self.assertIn(f"{len(site.XMAS_POSTED_IDS)} have", desc)
+        if site.christmas_archived():
+            self.assertEqual(desc, site.XMAS_ARCHIVE_BLURB)
+        else:
+            self.assertIn(f"{len(site.XMAS_POSTED_IDS)} have", desc)
         self.assertLessEqual(len(desc), site.DESC_LIMIT)
         quick = html.unescape(doc.split('id="quick"', 1)[1].split("</ul>", 1)[0])
         self.assertNotIn("Still open:", quick)
@@ -129,7 +132,8 @@ class IndexingBatchTests(unittest.TestCase):
     def test_meteor_title_keeps_hobonichi(self):
         d = next(x for x in site.DESIGNS if x["slug"] == "meteor-shower-in-the-light-blue-forest")
         title, desc = meta(site.build_design(d)[1])
-        self.assertEqual(site.title_core(title), "Hobonichi Weeks 2027 Meteor Shower in the Light Blue Forest")
+        self.assertEqual(site.title_core(title), "Hobonichi Weeks 2027 Meteor Shower restock")
+        self.assertIn("Hobonichi", title)
         self.assertIn("Hiroko Kubota", desc)
         self.assertIn("Light Blue Forest", desc)
 

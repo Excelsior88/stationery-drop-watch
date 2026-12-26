@@ -10,6 +10,8 @@ charset-normalizer==3.5.3
     # via requests
 idna==3.21
     # via requests
+numpy==1.26.4
+    # via -r requirements.in
 pillow==13.0.0
     # via -r requirements.in
 requests==2.34.2

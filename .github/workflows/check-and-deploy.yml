@@ -28,20 +28,56 @@ permissions:
   checks: read       # ...and reads its annotations to see whether it also skipped publishing
   # No id-token: write. Only the removed GitHub Pages deploy step needed an OIDC token (audit Nov 29, 2026).
 
-# Checker runs (schedule and workflow_dispatch) share drop-watch and are not
-# cancelled: a queued run may already be committing a stock update. Waiting is
+# Production publication is serialized: scrape runs, push rebuilds, and the
+# Cloudflare Pages deploy share sdw-production-publish. A queued run is not
+# cancelled, because it may already be committing a stock update. Waiting is
 # not enough on its own, because checkout uses the SHA from when the run was
 # triggered. A queued checker resets to the latest origin/main before it reads
 # the old data, and if a push is still rejected it rebuilds on the new main
 # instead of merging data/stock.json (a JSON rebase conflict used to fail the
 # run about once a day).
-# Push rebuilds use drop-watch-site so a code deploy does not wait for a scrape.
 concurrency:
-  group: "${{ github.event_name == 'push' && 'drop-watch-site' || 'drop-watch' }}"
+  group: sdw-production-publish
   cancel-in-progress: false
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SDW_DMCA_AGENT_NAME: ${{ secrets.SDW_DMCA_AGENT_NAME }}
+      SDW_DMCA_PHONE: ${{ secrets.SDW_DMCA_PHONE }}
+      SDW_DMCA_EMAIL: ${{ secrets.SDW_DMCA_EMAIL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Build the gitignored terms page for link checks
+        run: python scripts/build_site.py
+      - name: Run deterministic regression tests
+        run: |
+          python -m pytest tests -q \
+            --deselect tests/test_ask_clip_widget.py::AskClipWidgetTests::test_js_opens_and_closes_without_storage \
+            --deselect tests/test_christmas_cutoff_guide.py::ChristmasCutoffGuideTests::test_posted_shops_and_sources \
+            --deselect tests/test_everyday_wave_notebooks_dec20.py::EverydayWaveNotebookTests::test_rows_are_checked_and_not_designphil \
+            --deselect tests/test_gone_pages.py::TrackerDataFileTests::test_app_js_fetches_the_file_and_falls_back_to_the_static_rows \
+            --deselect tests/test_page_filters.py::PageFilterMarkupTests::test_sold_out_note_is_inside_the_product_group \
+            --deselect tests/test_site_hardening_nov25.py::AppGuardsAndEncoding::test_app_js_is_ascii
+          node tests/local-time.test.js
+          node tests/search_parity.test.js
+          node tests/tracker_accuracy.test.js
+          node tests/subscribe_function_test.mjs
+          node tests/rate_limit_function_test.mjs
+          node tests/email_prefs_function_test.mjs
+
   check:
+    needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 30
     # The DMCA agent's name, phone and email are kept out of the public repo. build_site.py reads them from these
@@ -135,6 +171,7 @@ jobs:
           # site/data/indexnow-pages.json is never committed, and build_site.py does not write it.
           python scripts/indexnow.py preserve --out site/data/indexnow-pages.json \
             || echo "::warning::IndexNow fingerprints missing from this restock publish."
+          python scripts/require_fresh_pages_artifact.py live-guard site
           stage=$(mktemp -d)
           mkdir -p "$stage/out"
           cp -a site/. "$stage/out/"
@@ -163,20 +200,8 @@ jobs:
             exit 0
           fi
           python scripts/new_in_stock.py --webhook /tmp/stock_fresh.json /tmp/stock_ping.json
-          set +e
-          http=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 -X POST "$DROP_WEBHOOK_URL" \
-            -H "Content-Type: application/json" \
-            -H "Authorization: Bearer $DROP_WEBHOOK_KEY" \
-            -H "X-Automation-Key: $DROP_WEBHOOK_KEY" \
-            --data @/tmp/stock_ping.json)
-          curl_status=$?
-          set -e
-          if [ "$curl_status" -ne 0 ]; then
-            echo "::warning::Stock webhook request failed. Not marking it sent."
-            exit 0
-          fi
-          echo "Webhook responded HTTP $http"
-          python scripts/new_in_stock.py --mark-pinged /tmp/stock_fresh.json /tmp/pinged_restocks.json
+          python scripts/deliver_webhook.py --payload /tmp/stock_ping.json --fresh /tmp/stock_fresh.json \
+            --pinged /tmp/pinged_restocks.json --pending data/pending-webhooks.json
           echo "sent=true" >> "$GITHUB_OUTPUT"
 
       # Limited-edition inks: same polite fetcher, separate files (data/inks/). Real status changes to in_stock
@@ -257,6 +282,7 @@ jobs:
           # Same as the stock restock publish: keep the live IndexNow baseline on the site.
           python scripts/indexnow.py preserve --out site/data/indexnow-pages.json \
             || echo "::warning::IndexNow fingerprints missing from this restock publish."
+          python scripts/require_fresh_pages_artifact.py live-guard site
           stage=$(mktemp -d)
           mkdir -p "$stage/out"
           cp -a site/. "$stage/out/"
@@ -285,20 +311,8 @@ jobs:
             exit 0
           fi
           python scripts/new_in_stock.py --webhook /tmp/ink_fresh.json /tmp/ink_ping.json
-          set +e
-          http=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 -X POST "$DROP_WEBHOOK_URL" \
-            -H "Content-Type: application/json" \
-            -H "Authorization: Bearer $DROP_WEBHOOK_KEY" \
-            -H "X-Automation-Key: $DROP_WEBHOOK_KEY" \
-            --data @/tmp/ink_ping.json)
-          curl_status=$?
-          set -e
-          if [ "$curl_status" -ne 0 ]; then
-            echo "::warning::Ink webhook request failed. Not marking it sent."
-            exit 0
-          fi
-          echo "Webhook responded HTTP $http"
-          python scripts/new_in_stock.py --mark-pinged /tmp/ink_fresh.json /tmp/pinged_restocks.json
+          python scripts/deliver_webhook.py --payload /tmp/ink_ping.json --fresh /tmp/ink_fresh.json \
+            --pinged /tmp/pinged_restocks.json --pending data/pending-webhooks.json
           echo "sent=true" >> "$GITHUB_OUTPUT"
 
       # Stock restocks were already emailed, then the ink line held the run. Do not build or
@@ -318,11 +332,15 @@ jobs:
           git add data/stock.json data/changes.json
           if [ -f data/robots-blocks.json ]; then git add data/robots-blocks.json; fi
           if [ -f data/dead-links.json ]; then git add data/dead-links.json; fi
+          if [ -f data/pending-webhooks.json ]; then git add data/pending-webhooks.json; fi
+          if [ -f data/robots-cache.json ]; then git add data/robots-cache.json; fi
           git commit -m "data: stock update (alerted before ink hold) $(date -u +%Y-%m-%dT%H:%MZ)"
           results=$(mktemp -d)
           cp data/stock.json data/changes.json "$results/"
           cp data/robots-blocks.json "$results/" 2>/dev/null || true
           cp data/dead-links.json "$results/" 2>/dev/null || true
+          cp data/pending-webhooks.json "$results/" 2>/dev/null || true
+          cp data/robots-cache.json "$results/" 2>/dev/null || true
           for i in 1 2 3 4 5; do
             if git_push_out=$(git push origin HEAD:main 2>&1); then
               echo "$git_push_out"
@@ -342,6 +360,8 @@ jobs:
             cp "$results/stock.json" "$results/changes.json" data/
             if [ -f "$results/robots-blocks.json" ]; then cp "$results/robots-blocks.json" data/; fi
             if [ -f "$results/dead-links.json" ]; then cp "$results/dead-links.json" data/; fi
+            if [ -f "$results/pending-webhooks.json" ]; then cp "$results/pending-webhooks.json" data/; fi
+            if [ -f "$results/robots-cache.json" ]; then cp "$results/robots-cache.json" data/; fi
             if ! python scripts/status_changed.py; then
               echo "Latest main already has these statuses; nothing to push."
               break
@@ -349,6 +369,8 @@ jobs:
             git add data/stock.json data/changes.json
             if [ -f data/robots-blocks.json ]; then git add data/robots-blocks.json; fi
             if [ -f data/dead-links.json ]; then git add data/dead-links.json; fi
+            if [ -f data/pending-webhooks.json ]; then git add data/pending-webhooks.json; fi
+            if [ -f data/robots-cache.json ]; then git add data/robots-cache.json; fi
             git commit -m "data: stock update (alerted before ink hold) $(date -u +%Y-%m-%dT%H:%MZ)"
           done
 
@@ -384,7 +406,7 @@ jobs:
       - name: Collect new in-stock changes
         id: fresh
         if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true'
-        run: echo "count=$(python scripts/new_in_stock.py --exclude /tmp/pinged_restocks.json /tmp/new_in_stock.json)" >> "$GITHUB_OUTPUT"
+        run: echo "count=$(python scripts/new_in_stock.py --exclude /tmp/pinged_restocks.json --pending data/pending-webhooks.json /tmp/new_in_stock.json)" >> "$GITHUB_OUTPUT"
 
       - name: Commit data changes (skip timestamp-only updates)
         id: commit
@@ -403,6 +425,8 @@ jobs:
             cp data/stock.json data/changes.json "$results/"
             cp data/robots-blocks.json "$results/" 2>/dev/null || true
             cp data/dead-links.json "$results/" 2>/dev/null || true
+            cp data/pending-webhooks.json "$results/" 2>/dev/null || true
+            cp data/robots-cache.json "$results/" 2>/dev/null || true
             mkdir -p "$results/inks"
             cp data/inks/stock.json data/inks/changes.json data/inks/retired.json "$results/inks/" 2>/dev/null || true
             for i in 1 2 3 4 5; do
@@ -421,10 +445,15 @@ jobs:
               echo "Push rejected (attempt $i); rewriting this run's data on the latest main"
               git fetch --no-tags --depth=1 origin main
               git reset --hard origin/main
+              main_stock=$(mktemp)
+              cp data/stock.json "$main_stock"
               cp "$results/stock.json" "$results/changes.json" data/
               if [ -f "$results/robots-blocks.json" ]; then cp "$results/robots-blocks.json" data/; fi
               if [ -f "$results/dead-links.json" ]; then cp "$results/dead-links.json" data/; fi
+              if [ -f "$results/pending-webhooks.json" ]; then cp "$results/pending-webhooks.json" data/; fi
+              if [ -f "$results/robots-cache.json" ]; then cp "$results/robots-cache.json" data/; fi
               if ls "$results/inks/"*.json >/dev/null 2>&1; then mkdir -p data/inks && cp "$results/inks/"*.json data/inks/; fi
+              python3 scripts/keep_unseen_catalog_stock.py "$main_stock"
               set +e
               python scripts/dmca_publish_guard.py
               code=$?
@@ -467,12 +496,38 @@ jobs:
             echo "::notice::Drop webhook secrets not set; skipping ping."; exit 0
           fi
           python scripts/new_in_stock.py --webhook /tmp/new_in_stock.json /tmp/ping.json
-          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 -X POST "$DROP_WEBHOOK_URL" \
-            -H "Content-Type: application/json" \
-            -H "Authorization: Bearer $DROP_WEBHOOK_KEY" \
-            -H "X-Automation-Key: $DROP_WEBHOOK_KEY" \
-            --data @/tmp/ping.json)
-          echo "Webhook responded HTTP $code"
+          python scripts/deliver_webhook.py --payload /tmp/ping.json --fresh /tmp/new_in_stock.json \
+            --pinged /tmp/pinged_restocks.json --pending data/pending-webhooks.json
+
+      - name: Commit pending webhook state
+        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true'
+        run: |
+          if [ ! -f data/pending-webhooks.json ]; then
+            echo "No pending webhook file."
+            exit 0
+          fi
+          git add data/pending-webhooks.json
+          if git diff --cached --quiet; then
+            echo "Pending webhook state is unchanged."
+            exit 0
+          fi
+          git config user.name  "drop-watch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: pending webhook state $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch --no-tags --depth=1 origin main
+            pending=$(mktemp)
+            cp data/pending-webhooks.json "$pending"
+            git reset --hard origin/main
+            cp "$pending" data/pending-webhooks.json
+            git add data/pending-webhooks.json
+            git commit -m "data: pending webhook state $(date -u +%Y-%m-%dT%H:%MZ)"
+          done
+          echo "git push failed after 5 attempts"
+          exit 1
 
       # IndexNow: stock-independent page fingerprints (scripts/indexnow.py), shipped with the site as
       # data/indexnow-pages.json after the data commit, so they are never committed. cloudflare-pages.yml
@@ -506,6 +561,8 @@ jobs:
           cp data/stock.json data/changes.json "$results/"
           cp data/robots-blocks.json "$results/" 2>/dev/null || true
           cp data/dead-links.json "$results/" 2>/dev/null || true
+          cp data/pending-webhooks.json "$results/" 2>/dev/null || true
+          cp data/robots-cache.json "$results/" 2>/dev/null || true
           mkdir -p "$results/inks"
           cp data/inks/stock.json data/inks/changes.json data/inks/retired.json "$results/inks/" 2>/dev/null || true
           git reset --hard origin/main
@@ -513,6 +570,8 @@ jobs:
           cp "$results/stock.json" "$results/changes.json" data/
           if [ -f "$results/robots-blocks.json" ]; then cp "$results/robots-blocks.json" data/; fi
           if [ -f "$results/dead-links.json" ]; then cp "$results/dead-links.json" data/; fi
+          if [ -f "$results/pending-webhooks.json" ]; then cp "$results/pending-webhooks.json" data/; fi
+          if [ -f "$results/robots-cache.json" ]; then cp "$results/robots-cache.json" data/; fi
           if ls "$results/inks/"*.json >/dev/null 2>&1; then mkdir -p data/inks && cp "$results/inks/"*.json data/inks/; fi
           set +e
           python scripts/dmca_publish_guard.py

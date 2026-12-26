@@ -115,6 +115,14 @@ class Catalog(unittest.TestCase):
             self.assertIn("variant_id", p)
 
     def test_herbin_inks(self):
+        # Dec 21, 2026: the Dec 7 Herbin 1670 Anniversary 50ml ink was removed (permanent catalog line).
+        # The brand stays configured so discovery still watches Herbin dealers for genuinely limited inks.
+        b = self.inks["brands"]["herbin"]
+        self.assertEqual(set(b["shops"]), {"goulet", "penboutique", "atlas", "goldspot", "dromgooles"})
+        self.assertNotIn("herbin-1670-anniversary", {i["id"] for i in self.inks["inks"]})
+
+    @unittest.skip("Dec 21, 2026: superseded; the Herbin 1670 50ml ink was removed by the approved-Herbin audit.")
+    def test_herbin_inks_dec07_listings(self):
         b = self.inks["brands"]["herbin"]
         self.assertEqual(set(b["shops"]), {"goulet", "penboutique", "atlas", "goldspot", "dromgooles"})
         ink = next(i for i in self.inks["inks"] if i["id"] == "herbin-1670-anniversary")

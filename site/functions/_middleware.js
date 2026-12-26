@@ -32,7 +32,7 @@ const NOSTR_NAMES = { stationerydropwatch: "dbad092b8c48d741a3051171f28c2ee57a21
 // security.txt is also wrapped here so a response that comes through this middleware still carries them.
 // nostr.json keeps Access-Control-Allow-Origin: * (NIP-05 clients read it from the browser).
 const SECURITY_HEADERS = {
-  "strict-transport-security": "max-age=31536000; includeSubDomains",
+  "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
   "x-frame-options": "SAMEORIGIN",
   "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
   "content-security-policy": "default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com 'unsafe-hashes' 'sha256-GZIcz60Uwd6wT3vaYke/atSr53TehbYAPepOa3d03Vw='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",

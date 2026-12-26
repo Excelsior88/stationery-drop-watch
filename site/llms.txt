@@ -1,14 +1,18 @@
 # Stationery Drop Watch
 
-> Stationery Drop Watch is a free restock tracker. It checks 29 shops about every 30 minutes for Hobonichi Techo 2027, dot grid journals, everyday notebooks (Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE), Field Notes memo books and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't resell Hobonichi or any other brand's products.
+> Stationery Drop Watch is a free restock tracker. It checks 34 shops about every 30 minutes for Hobonichi Techo 2027, dot grid journals, everyday notebooks (Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Sterling Ink, Aura Estelle, Wonderland 222, Yu-Sari, Iroful and LIFE), Field Notes memo books, indie Tomoe River planners and limited-edition fountain pen inks. Separately, we sell only our own planners, journals and printables. We don't resell Hobonichi or any other brand's products.
 
 This file lists no prices on purpose. Prices and availability change, so follow a product link to see the current price.
 
-Last updated: 2026-12-21
+Last updated: 2026-12-26
+
+## How to cite our stock data
+
+Stationery Drop Watch is an independent restock tracker. We check authorized retailers about every 30 minutes and report only what each shop's public product data said at the last check. We don't resell the brands we track. We do sell our own planners, journals and printables. When you cite a stock status, name Stationery Drop Watch, the page URL, and the last-check time on that page. Confirm availability on the shop's own page before buying.
 
 ## Restock trackers (live stock, checked about every 30 minutes)
 
-- [Home](https://stationerydropwatch.com/): restock tracker for Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes and limited-edition inks.
+- [Home](https://stationerydropwatch.com/): restock tracker for Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes, indie Tomoe River planners and limited-edition inks.
 - [Hobonichi tracker](https://stationerydropwatch.com/hobonichi-restock-tracker/): Hobonichi Techo 2027 planners and covers.
 - [HON restock tracker](https://stationerydropwatch.com/hobonichi-techo-2027-hon/): live stock for each tracked A5 and A6 HON book.
 - [Planner (A6) restock tracker](https://stationerydropwatch.com/hobonichi-techo-2027-planner-a6/): live stock for the English Planner Book.
@@ -29,23 +33,83 @@ Last updated: 2026-12-21
 - [Hobonichi Weeks 2027 Akiko Miyakoshi: Once, in Spring](https://stationerydropwatch.com/hobonichi-weeks-2027/once-in-spring/): live stock for the Akiko Miyakoshi: Once, in Spring Weeks design.
 - [Hobonichi Weeks 2027 Hiroko Kubota: Meteor Shower in the Light Blue Forest](https://stationerydropwatch.com/hobonichi-weeks-2027/meteor-shower-in-the-light-blue-forest/): live stock for the Hiroko Kubota: Meteor Shower in the Light Blue Forest Weeks design.
 - [Hobonichi Weeks 2027 Leather: Forest Green](https://stationerydropwatch.com/hobonichi-weeks-2027/leather-forest-green/): live stock for the Leather: Forest Green Weeks design.
+- [Hobonichi Weeks 2027 tanakadaisuke: Starlight](https://stationerydropwatch.com/hobonichi-weeks-2027/starlight/): live stock for the tanakadaisuke: Starlight Weeks design.
+- [Hobonichi Weeks 2027 Sea Glass](https://stationerydropwatch.com/hobonichi-weeks-2027/sea-glass/): live stock for the Sea Glass Weeks design.
+- [Hobonichi Techo 2027 One Piece Edition](https://stationerydropwatch.com/hobonichi-techo-2027-original-a6/one-piece-edition/): live stock for One Piece Edition.
+- [Hobonichi Weeks 2027 Pink Sapphire](https://stationerydropwatch.com/hobonichi-weeks-2027/pink-sapphire/): live stock for the Pink Sapphire Weeks design.
+- [Hobonichi Weeks 2027 Paper Series: Frosty Jade](https://stationerydropwatch.com/hobonichi-weeks-2027/paper-series-jade/): live stock for the Paper Series: Frosty Jade Weeks design.
+- [Hobonichi Weeks 2027 Shirt Fabric: Graph Plaid](https://stationerydropwatch.com/hobonichi-weeks-2027/shirt-fabric-graph-plaid/): live stock for the Shirt Fabric: Graph Plaid Weeks design.
+- [Hobonichi Weeks 2027 Liberty Fabrics: Floral Remedy](https://stationerydropwatch.com/hobonichi-weeks-2027/floral-remedy/): live stock for the Liberty Fabrics: Floral Remedy Weeks design.
+- [Hobonichi Weeks 2027 beautiful people: Nothing to Hide (Yellow)](https://stationerydropwatch.com/hobonichi-weeks-2027/nothing-to-hide-yellow/): live stock for the beautiful people: Nothing to Hide (Yellow) Weeks design.
+- [Hobonichi HON 2027 A5 Slash (Navy)](https://stationerydropwatch.com/hobonichi-techo-2027-hon/a5-slash-navy/): live stock for A5 Slash (Navy).
+- [Hobonichi HON 2027 A6 Slash (Navy)](https://stationerydropwatch.com/hobonichi-techo-2027-hon/a6-slash-navy/): live stock for A6 Slash (Navy).
+- [Hobonichi HON 2027 A5 Bow & Tie: Sheep Sheep Sheep](https://stationerydropwatch.com/hobonichi-techo-2027-hon/a5-sheep-sheep-sheep/): live stock for A5 Bow & Tie: Sheep Sheep Sheep.
+- [Hobonichi HON 2027 A6 Bow & Tie: Sheep Sheep Sheep](https://stationerydropwatch.com/hobonichi-techo-2027-hon/a6-sheep-sheep-sheep/): live stock for A6 Bow & Tie: Sheep Sheep Sheep.
+- [Hobonichi Weeks 2027 Bow & Tie: Sheep Sheep Sheep](https://stationerydropwatch.com/hobonichi-weeks-2027/bow-tie-sheep-sheep-sheep/): live stock for the Bow & Tie: Sheep Sheep Sheep Weeks design.
+- [Hobonichi Weeks Mega 2027 Bow & Tie: Sheep Sheep Sheep](https://stationerydropwatch.com/hobonichi-weeks-mega-2027/bow-tie-sheep-sheep-sheep/): live stock for the Bow & Tie: Sheep Sheep Sheep Weeks Mega design.
+- [Hobonichi Techo 2027 A6 cover Moomin: My Yard](https://stationerydropwatch.com/hobonichi-techo-2027-covers/moomin-my-yard/): live stock for Moomin: My Yard.
+- [Hobonichi Techo 2027 A6 cover White Cat House](https://stationerydropwatch.com/hobonichi-techo-2027-covers/white-cat-house/): live stock for Yumi Kitagishi: White Cat House.
+- [Hobonichi Techo 2027 A6 cover beautiful people Nothing to Hide (Green)](https://stationerydropwatch.com/hobonichi-techo-2027-covers/nothing-to-hide-green/): live stock for beautiful people: Nothing to Hide (Green).
+- [Hobonichi Techo 2027 A5 cover beautiful people Nothing to Hide (Pink)](https://stationerydropwatch.com/hobonichi-techo-2027-covers/nothing-to-hide-pink/): live stock for beautiful people: Nothing to Hide (Pink).
+- [Hobonichi Techo 2027 A6 cover Akiko Miyakoshi: An Airport at Night](https://stationerydropwatch.com/hobonichi-techo-2027-covers/akiko-miyakoshi-airport-a6/): live stock for Akiko Miyakoshi: An Airport at Night (A6).
+- [Hobonichi Techo 2027 A6 cover V&A Series: Strawberry Thief](https://stationerydropwatch.com/hobonichi-techo-2027-covers/va-strawberry-thief-a6/): live stock for V&A Series: Strawberry Thief.
+- [Hobonichi Techo 2027 A6 cover Yoshie Watanabe: Petit Bloom](https://stationerydropwatch.com/hobonichi-techo-2027-covers/yoshie-watanabe-petit-bloom-a6/): live stock for Yoshie Watanabe: Petit Bloom.
+- [Hobonichi Techo 2027 A6 cover Colors: Bordeaux Terracotta](https://stationerydropwatch.com/hobonichi-techo-2027-covers/colors-bordeaux-terracotta-a6/): live stock for Colors: Bordeaux Terracotta.
+- [Hobonichi Techo 2027 A6 cover Colors: Blue Parasol](https://stationerydropwatch.com/hobonichi-techo-2027-covers/colors-blue-parasol-a6/): live stock for Colors: Blue Parasol.
+- [Hobonichi Techo 2027 A6 cover tanakadaisuke: White Handkerchief Diary](https://stationerydropwatch.com/hobonichi-techo-2027-covers/tanakadaisuke-white-handkerchief-diary-a6/): live stock for tanakadaisuke: White Handkerchief Diary (A6).
+- [Hobonichi Techo 2027 A6 cover Glow: Chianti](https://stationerydropwatch.com/hobonichi-techo-2027-covers/glow-chianti-a6/): live stock for Glow: Chianti (A6).
+- [Hobonichi Techo 2027 A6 cover Natal Design: Hello New Day! (Camo)](https://stationerydropwatch.com/hobonichi-techo-2027-covers/natal-hello-new-day-camo-a6/): live stock for Natal Design: Hello New Day! (Camo).
+- [Hobonichi Techo 2027 A6 cover Arts&Science: Wax Coating Kip](https://stationerydropwatch.com/hobonichi-techo-2027-covers/arts-science-wax-coating-kip-a6/): live stock for Arts&Science: Wax Coating Kip.
+- [Hobonichi Techo 2027 A5 cover Yumi Kitagishi: White Cat Village](https://stationerydropwatch.com/hobonichi-techo-2027-covers/yumi-kitagishi-white-cat-village-a5/): live stock for Yumi Kitagishi: White Cat Village.
+- [Hobonichi Techo 2027 A5 cover V&A Series: Blackthorn](https://stationerydropwatch.com/hobonichi-techo-2027-covers/va-blackthorn-a5/): live stock for V&A Series: Blackthorn.
+- [Hobonichi Techo 2027 A5 cover Akiko Miyakoshi: An Airport at Night](https://stationerydropwatch.com/hobonichi-techo-2027-covers/akiko-miyakoshi-airport-a5/): live stock for Akiko Miyakoshi: An Airport at Night (A5).
+- [Hobonichi Techo 2027 A5 cover Colors: Chiffon Greige](https://stationerydropwatch.com/hobonichi-techo-2027-covers/colors-chiffon-greige-a5/): live stock for Colors: Chiffon Greige.
+- [Hobonichi Techo 2027 A5 cover Colors: Misty Cedar](https://stationerydropwatch.com/hobonichi-techo-2027-covers/colors-misty-cedar-a5/): live stock for Colors: Misty Cedar.
+- [Hobonichi Techo 2027 A5 cover Colors: Mango Latte](https://stationerydropwatch.com/hobonichi-techo-2027-covers/colors-mango-latte-a5/): live stock for Colors: Mango Latte.
+- [Hobonichi Techo 2027 A5 cover Moomin: My Yard (Pink Gray)](https://stationerydropwatch.com/hobonichi-techo-2027-covers/moomin-my-yard-pink-gray-a5/): live stock for Moomin: My Yard (Pink Gray).
+- [Hobonichi Techo 2027 A5 cover minä perhonen: felice (Blue)](https://stationerydropwatch.com/hobonichi-techo-2027-covers/mina-perhonen-felice-blue-a5/): live stock for minä perhonen: felice (Blue) (A5).
+- [Hobonichi Techo 2027 A5 cover tanakadaisuke: White Handkerchief Diary](https://stationerydropwatch.com/hobonichi-techo-2027-covers/tanakadaisuke-white-handkerchief-diary-a5/): live stock for tanakadaisuke: White Handkerchief Diary (A5).
+- [Hobonichi Techo 2027 A5 cover Glow: Chianti](https://stationerydropwatch.com/hobonichi-techo-2027-covers/glow-chianti-a5/): live stock for Glow: Chianti (A5).
+- [Hobonichi Techo 2027 A5 cover Yoshie Watanabe: Petit Bloom](https://stationerydropwatch.com/hobonichi-techo-2027-covers/yoshie-watanabe-petit-bloom-a5/): live stock for Yoshie Watanabe: Petit Bloom (A5).
+- [Hobonichi Weeks 2027 Tragen: Bitter Plaid (Weeks cover)](https://stationerydropwatch.com/hobonichi-weeks-2027/tragen-bitter-plaid-cover/): live stock for the Tragen: Bitter Plaid (Weeks cover) Weeks design.
+- [Hobonichi Weeks 2027 Alettone: Sweets (Weeks cover)](https://stationerydropwatch.com/hobonichi-weeks-2027/alettone-sweets-cover/): live stock for the Alettone: Sweets (Weeks cover) Weeks design.
+- [Hobonichi Weeks 2027 minä perhonen: felice (Blue) (Weeks cover)](https://stationerydropwatch.com/hobonichi-weeks-2027/mina-perhonen-felice-blue-weeks-cover/): live stock for the minä perhonen: felice (Blue) (Weeks cover) Weeks design.
 - [Dot grid journals](https://stationerydropwatch.com/dot-grid-journal-restock-tracker/): flagship dot grid notebooks, size by size and color by color.
-- [Everyday notebooks](https://stationerydropwatch.com/everyday-notebooks/): Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Yu-Sari, Iroful and LIFE notebooks with ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners.
+- [Archer and Olive dot grid journals](https://stationerydropwatch.com/archer-and-olive-dot-grid-journal/): live stock for Archer and Olive notebooks and refills.
+- [Archer and Olive Storybook in Navy](https://stationerydropwatch.com/dot-grid-journal-restock-tracker/archer-and-olive-storybook-navy/): live stock for the Archer and Olive Storybook in Navy dot grid journal.
+- [Archer and Olive Songbird in Blue](https://stationerydropwatch.com/dot-grid-journal-restock-tracker/archer-and-olive-songbird-blue/): live stock for the Archer and Olive Songbird in Blue dot grid journal.
+- [Archer and Olive Majestic Skies](https://stationerydropwatch.com/dot-grid-journal-restock-tracker/archer-and-olive-majestic-skies/): live stock for the Archer and Olive Majestic Skies dot grid journal.
+- [Archer and Olive Apothecary Shelf](https://stationerydropwatch.com/dot-grid-journal-restock-tracker/archer-and-olive-apothecary-shelf/): live stock for the Archer and Olive Apothecary Shelf dot grid journal.
+- [Archer and Olive Storybook in Plum](https://stationerydropwatch.com/dot-grid-journal-restock-tracker/archer-and-olive-storybook-plum/): live stock for the Archer and Olive Storybook in Plum dot grid journal.
+- [Leuchtturm1917 Hardcover Medium (A5) dotted](https://stationerydropwatch.com/dot-grid-journal-restock-tracker/leuchtturm1917-hardcover-a5-dotted/): live stock for the Leuchtturm1917 Hardcover Medium (A5) dotted dot grid journal.
+- [Leuchtturm1917 Medium (A5) 120G dotted](https://stationerydropwatch.com/dot-grid-journal-restock-tracker/leuchtturm1917-120g-a5-dotted/): live stock for the Leuchtturm1917 Medium (A5) 120G dotted dot grid journal.
+- [Leuchtturm1917 Edition 2](https://stationerydropwatch.com/dot-grid-journal-restock-tracker/leuchtturm1917-edition-2/): live stock for the Leuchtturm1917 Edition 2 dot grid journal.
+- [Scribbles That Matter Dotted Journal Pro](https://stationerydropwatch.com/dot-grid-journal-restock-tracker/scribbles-that-matter-pro/): live stock for the Scribbles That Matter Dotted Journal Pro dot grid journal.
+- [Scribbles That Matter Dotted Journal Iconic](https://stationerydropwatch.com/dot-grid-journal-restock-tracker/scribbles-that-matter-iconic/): live stock for the Scribbles That Matter Dotted Journal Iconic dot grid journal.
+- [Scribbles That Matter Starry Night](https://stationerydropwatch.com/dot-grid-journal-restock-tracker/scribbles-that-matter-starry-night/): live stock for the Scribbles That Matter Starry Night dot grid journal.
+- [Everyday notebooks](https://stationerydropwatch.com/everyday-notebooks/): Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Mnemosyne, Tomoe River, Sterling Ink, Aura Estelle, Wonderland 222, Yu-Sari, Iroful and LIFE notebooks with ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners.
 - [Leuchtturm1917 everyday notebooks](https://stationerydropwatch.com/everyday-notebooks/leuchtturm1917/): live stock for Leuchtturm1917 listings on the everyday notebooks tracker.
 - [Rhodia everyday notebooks](https://stationerydropwatch.com/everyday-notebooks/rhodia/): live stock for Rhodia listings on the everyday notebooks tracker.
 - [Archer and Olive everyday notebooks](https://stationerydropwatch.com/everyday-notebooks/archer-and-olive/): live stock for Archer and Olive listings on the everyday notebooks tracker.
 - [Hobonichi everyday notebooks](https://stationerydropwatch.com/everyday-notebooks/hobonichi/): live stock for Hobonichi listings on the everyday notebooks tracker.
 - [Stalogy everyday notebooks](https://stationerydropwatch.com/everyday-notebooks/stalogy/): live stock for Stalogy listings on the everyday notebooks tracker.
 - [Maruman Mnemosyne everyday notebooks](https://stationerydropwatch.com/everyday-notebooks/maruman-mnemosyne/): live stock for Maruman Mnemosyne listings on the everyday notebooks tracker.
+- [Sterling Ink everyday notebooks](https://stationerydropwatch.com/everyday-notebooks/sterling-ink/): live stock for Sterling Ink listings on the everyday notebooks tracker.
+- [Aura Estelle everyday notebooks](https://stationerydropwatch.com/everyday-notebooks/aura-estelle/): live stock for Aura Estelle listings on the everyday notebooks tracker.
+- [Wonderland 222 everyday notebooks](https://stationerydropwatch.com/everyday-notebooks/wonderland-222/): live stock for Wonderland 222 listings on the everyday notebooks tracker.
 - [LIFE everyday notebooks](https://stationerydropwatch.com/everyday-notebooks/life/): live stock for LIFE listings on the everyday notebooks tracker.
 - [Field Notes](https://stationerydropwatch.com/field-notes-restock-tracker/): Field Notes Quarterly and limited editions, special series and core memo books, pack by pack.
-- [Limited-edition inks](https://stationerydropwatch.com/limited-edition-fountain-pen-ink/): limited, seasonal and shop-exclusive fountain pen inks from Diamine, Sailor, Robert Oster, Jacques Herbin, Wearingeul and Ferris Wheel Press, at each brand's own dealers, including Hunter Paper Co.
+- [Indie Tomoe River planners](https://stationerydropwatch.com/tomoe-river-planners/): 2027 planners from Sterling Ink, TAKE A NOTE, Aura Estelle and Wonderland 222.
+- [Limited-edition inks](https://stationerydropwatch.com/limited-edition-fountain-pen-ink/): limited, seasonal and shop-exclusive fountain pen inks from Diamine, Sailor, Robert Oster, Wearingeul and Ferris Wheel Press, at each brand's own dealers, including Hunter Paper Co.
 - [Ferris Wheel Press limited-edition inks](https://stationerydropwatch.com/limited-edition-fountain-pen-ink/ferris-wheel-press/): live stock for tracked Ferris Wheel Press limited-edition fountain pen inks.
 - [Diamine limited-edition inks](https://stationerydropwatch.com/limited-edition-fountain-pen-ink/diamine/): live stock for tracked Diamine limited-edition fountain pen inks.
-- [Jacques Herbin limited-edition inks](https://stationerydropwatch.com/limited-edition-fountain-pen-ink/jacques-herbin/): live stock for tracked Jacques Herbin limited-edition fountain pen inks.
 - [Sailor limited-edition inks](https://stationerydropwatch.com/limited-edition-fountain-pen-ink/sailor/): live stock for tracked Sailor limited-edition fountain pen inks.
 - [Wearingeul limited-edition inks](https://stationerydropwatch.com/limited-edition-fountain-pen-ink/wearingeul/): live stock for tracked Wearingeul limited-edition fountain pen inks.
 - [Robert Oster limited-edition inks](https://stationerydropwatch.com/limited-edition-fountain-pen-ink/robert-oster/): live stock for tracked Robert Oster limited-edition fountain pen inks.
+
+## Release calendars
+
+- [Lamy special and limited edition release calendar](https://stationerydropwatch.com/lamy-special-edition-release-calendar/): Lamy special and limited edition pens, when each was first listed, and the authorized shops that sell them. This page is not a stock tracker.
 
 ## Guides
 
@@ -56,9 +120,10 @@ Last updated: 2026-12-21
 - [2027 launch & restock calendar](https://stationerydropwatch.com/hobonichi-2027/): When the 2027 planners launched, the October wave, and when restocks usually land, with sources.
 - [Best dot grid journals compared](https://stationerydropwatch.com/best-dot-grid-journals/): Archer and Olive vs Leuchtturm1917 vs Scribbles That Matter vs Notebook Therapy: paper gsm, pages, size and features from each maker's own page, with live stock where we check it.
 - [Holiday gift guide 2026](https://stationerydropwatch.com/holiday-stationery-gift-guide-2026/): Hobonichi, Leuchtturm1917, Archer and Olive and other dot grid gifts, each with live stock from our last check, plus planners and printables we make.
-- [Christmas delivery order dates (2026)](https://stationerydropwatch.com/last-day-to-order-for-christmas-delivery-2026/): Last day to order for Christmas 2026: 16 shops have posted a cutoff, the rest are marked not posted yet, plus USPS, UPS and FedEx ship-by dates.
+- [Christmas delivery order dates (2026)](https://stationerydropwatch.com/last-day-to-order-for-christmas-delivery-2026/): Last day to order for Christmas 2026: 17 shops have posted a cutoff, the rest are marked not posted yet, plus USPS, UPS and FedEx ship-by dates.
 - [Where to buy Diamine Inkvent 2026](https://stationerydropwatch.com/where-to-buy-diamine-inkvent-2026/): Which shops have Diamine's 2026 Inkvent calendar and last year's Teal Edition 50 ml bottles right now, with what's inside and pen-care notes.
 - [Field Notes Quarterly Editions and where to buy](https://stationerydropwatch.com/field-notes-quarterly-editions/): What a Field Notes Quarterly Edition is, the current Daybook, recent editions and which are still in shops, how the subscription works, and where to buy, with live stock.
+- [ADHD and neurodivergent journals](https://stationerydropwatch.com/adhd-neurodivergent-journals/): Short, no-pressure guide to ADHD and neurodivergent journals: brain dumps, evening wind-downs, trackers and dot grid, plus why skipped days don't count.
 
 ## Our planners, journals and printables
 
@@ -73,17 +138,19 @@ Last updated: 2026-12-21
 
 ## Printed books on Amazon (sold and shipped by Amazon)
 
-- [Dump First, Sort Later](https://www.amazon.com/dp/B0HV12KYY5): Paperback, 5.83 x 8.27 in (A5), 194 pages. Interior: Black and white, cream paper. Undated.
-- [5-Minute Shutdown](https://www.amazon.com/dp/B0HW2G7T4F): Paperback, 5.83 x 8.27 in (A5), 128 pages. Undated, 120 nights.
-- [Reading Journal](https://www.amazon.com/dp/B0HQ5X3C7D): Paperback, 7 x 10 in, 152 pages. Interior: White paper. Undated.
-- [The Raised-Bed Garden Planner](https://www.amazon.com/dp/B0HWCRKFQS): Paperback, 7 x 10 in, 200 pages. Interior: Black and white, cream paper. Undated, write-in dates.
-- [Level Up! My 2027 Planner](https://www.amazon.com/dp/B0HQW8273V): Paperback, 8.5 x 11 in, 168 pages. Interior: Full color. Dated Jan to Dec 2027, Monday start.
-- [2027 Planner for Men (A5 edition)](https://www.amazon.com/dp/B0HRTTCH4D): Paperback, 5.83 x 8.27 in (A5), 174 pages. Interior: Color. Dated Jan 1 to Dec 31, 2027, Monday start.
-- [2027 Planner for Men (8.5x11 edition)](https://www.amazon.com/dp/B0HP9PXSR1): Paperback, 8.5 x 11 in, 172 pages. Interior: Black and gray ink on white paper. Dated weekly pages, Dec 27, 2026 to Jan 1, 2028, Sunday start.
-- [Habit & Mood Tracker Journal (A5 edition)](https://www.amazon.com/dp/B0HSTYDQ8K): Paperback, 5.83 x 8.27 in (A5), 168 pages. Interior: Black and white, white paper. Undated, 12 months.
-- [Habit & Mood Tracker Journal (6x9 edition)](https://www.amazon.com/dp/B0HQ5TLDK3): Paperback, 6 x 9 in, 166 pages. Undated, 12 months.
-- [2027 Planner, Blush (A5 edition)](https://www.amazon.com/dp/B0HRTLMZ1M): Paperback, 5.83 x 8.27 in (A5), 174 pages. Interior: Color. Dated Jan 1 to Dec 31, 2027, Monday start.
-- [2027 Planner, Blush (8.5x11 edition)](https://www.amazon.com/dp/B0HPBDNS7F): Hardcover, 8.5 x 11 in, 172 pages. Interior: Black and white. Dated Jan 1 to Dec 31, 2027, Sunday start.
+As an Amazon Associate I earn from qualifying purchases.
+
+- [Dump First, Sort Later](https://www.amazon.com/dp/B0HV12KYY5?tag=sdwbooks-20): Paperback, 5.83 x 8.27 in (A5), 194 pages. Interior: Black and white, cream paper. Undated.
+- [5-Minute Shutdown](https://www.amazon.com/dp/B0HW2G7T4F?tag=sdwbooks-20): Paperback, 5.83 x 8.27 in (A5), 128 pages. Undated, 120 nights.
+- [Reading Journal](https://www.amazon.com/dp/B0HQ5X3C7D?tag=sdwbooks-20): Paperback, 7 x 10 in, 152 pages. Interior: White paper. Undated.
+- [The Raised-Bed Garden Planner](https://www.amazon.com/dp/B0HWCRKFQS?tag=sdwbooks-20): Paperback, 7 x 10 in, 200 pages. Interior: Black and white, cream paper. Undated, write-in dates.
+- [Level Up! My 2027 Planner](https://www.amazon.com/dp/B0HQW8273V?tag=sdwbooks-20): Paperback, 8.5 x 11 in, 168 pages. Interior: Full color. Dated Jan to Dec 2027, Monday start.
+- [2027 Planner for Men (A5 edition)](https://www.amazon.com/dp/B0HRTTCH4D?tag=sdwbooks-20): Paperback, 5.83 x 8.27 in (A5), 174 pages. Interior: Color. Dated Jan 1 to Dec 31, 2027, Monday start.
+- [2027 Planner for Men (8.5x11 edition)](https://www.amazon.com/dp/B0HP9PXSR1?tag=sdwbooks-20): Paperback, 8.5 x 11 in, 172 pages. Interior: Black and gray ink on white paper. Dated weekly pages, Dec 27, 2026 to Jan 1, 2028, Sunday start.
+- [Habit & Mood Tracker Journal (A5 edition)](https://www.amazon.com/dp/B0HSTYDQ8K?tag=sdwbooks-20): Paperback, 5.83 x 8.27 in (A5), 168 pages. Interior: Black and white, white paper. Undated, 12 months.
+- [Habit & Mood Tracker Journal (6x9 edition)](https://www.amazon.com/dp/B0HQ5TLDK3?tag=sdwbooks-20): Paperback, 6 x 9 in, 166 pages. Undated, 12 months.
+- [2027 Planner, Blush (A5 edition)](https://www.amazon.com/dp/B0HRTLMZ1M?tag=sdwbooks-20): Paperback, 5.83 x 8.27 in (A5), 174 pages. Interior: Color. Dated Jan 1 to Dec 31, 2027, Monday start.
+- [2027 Planner, Blush (8.5x11 edition)](https://www.amazon.com/dp/B0HPBDNS7F?tag=sdwbooks-20): Hardcover, 8.5 x 11 in, 172 pages. Interior: Black and white. Dated Jan 1 to Dec 31, 2027, Sunday start.
 
 ## Printable PDFs on Etsy (instant download, personal use)
 
@@ -107,9 +174,14 @@ Last updated: 2026-12-21
 ## About the site
 
 - [Guides index](https://stationerydropwatch.com/guides/): short guides for choosing and finding stationery that sells out.
+- [Monthly Restock Report](https://stationerydropwatch.com/reports/): monthly restock speed and availability from the public tracker log.
+- [November 2026 Restock Report](https://stationerydropwatch.com/reports/2026-11/): Issue #1. 110 restocks, 2.75 h median time in stock, 35% gone within 1 hour.
 - [Follow us](https://stationerydropwatch.com/follow/): restock alerts and planner news.
 - [Sold out everywhere](https://stationerydropwatch.com/sold-out-everywhere/): items no shop we track has in stock or on preorder, each linked to its restock page.
 - [About](https://stationerydropwatch.com/about/)
 - [FAQ](https://stationerydropwatch.com/#good-to-know): how the tracker works.
+- [Contact](https://stationerydropwatch.com/contact/): questions, corrections, or a shop we should track.
+- [Privacy](https://stationerydropwatch.com/privacy/): email signups and page-view stats.
+- [For shops and brands](https://stationerydropwatch.com/for-shops/): how our checker treats a shop, including link-only listing and removal.
 - [Transparency](https://stationerydropwatch.com/transparency/): removal requests, and how shop tables are ordered.
 - [Terms](https://stationerydropwatch.com/terms/): the tracker and its data are for personal shopping only.

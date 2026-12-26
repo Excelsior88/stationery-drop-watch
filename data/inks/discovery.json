@@ -159,6 +159,15 @@
    "ferris-wheel-press-x-lord-of-the-rings-dawning-silver-bottled-ink-special-edition",
    "ferris-wheel-press-x-lord-of-the-rings-shadows-of-mordor-bottled-ink-special-edition",
    "ferris-wheel-press-x-lord-of-the-rings-verdant-voyage-bottled-ink-special-edition",
+   "herbin-1670-ink-caroube-de-chypre-50ml-bottled-ink",
+   "herbin-1670-ink-emerald-of-chivor-50ml-bottled-ink",
+   "herbin-1670-ink-rouge-hematite-50ml-bottled-ink",
+   "herbin-1670-ink-vert-atlantide-50ml-bottled-ink-1",
+   "herbin-1670-ink-violet-imperial-50ml-bottled-ink",
+   "jacques-herbin-1670-ink-fuchsia-de-magellan-50ml-bottled-ink",
+   "jacques-herbin-1670-opale-nocturne-50ml-bottled-ink",
+   "jacques-herbin-1670-terre-du-maroc-50ml-bottled-ink",
+   "jacques-herbin-1670-turquoise-de-perse-50ml-bottled-ink",
    "robert-oster-50ml-bottled-ink-polar-vortex-atlas-exclusive",
    "robert-oster-50ml-bottled-ink-ten-dollar-note-green-limited-edition",
    "robert-oster-50ml-bottled-ink-vampire-pigeon-atlas-exclusive",
@@ -223,6 +232,16 @@
    "diamine-tudor-blue-ink-cartridges-set-of-20-150th-anniversary",
    "diamine-wax-seal-75ml-bottled-ink-160th-anniversary",
    "j-herbin-1670-anniversary-gift-set-rouge-hematite-stormy-grey-emerald-of-chivor-bleu-ocean-caroube-de-chypre-10ml-each",
+   "j-herbin-1670-bleu-ocean-blue-ocean-50ml-bottled-ink",
+   "j-herbin-1670-caroube-de-chypre-carob-from-cyprus-50ml-bottled-ink",
+   "j-herbin-1670-emeraude-de-chivor-emerald-of-chivor-50ml-bottled-ink",
+   "j-herbin-1670-fuchsia-de-magellan-pink-50ml-bottled-ink",
+   "j-herbin-1670-gris-orage-stormy-grey-50ml-bottled-ink",
+   "j-herbin-1670-opale-nocturne-night-opal-50ml-bottled-ink",
+   "j-herbin-1670-rouge-hematite-red-hematite-50ml-bottled-ink",
+   "j-herbin-1670-terre-du-maroc-50ml-bottled-ink",
+   "j-herbin-1670-turquoise-de-perse-turquoise-50ml-bottled-ink",
+   "j-herbin-1670-violet-imperial-50ml-bottled-ink",
    "j-herbin-terre-de-feu-30ml-bottled-ink-10",
    "jacques-herbin-350th-anniversary-vert-atlantide-deep-green-15ml-bottled-ink",
    "sailor-2026-advent-calendar-set-keep-the-sparkle-limited-edition",
@@ -1164,12 +1183,19 @@
    "ferris-wheel-press-x-coca-cola-masque-pen-38ml-ink-set-georgia-green-limited-edition",
    "ferris-wheel-press-x-coca-cola-masque-pen-38ml-ink-set-midnight-black-limited-edition",
    "jacques-herbin-1670-anniversary-ink-gift-set",
+   "jacques-herbin-1670-bleu-ocean-50ml-bottled-ink",
+   "jacques-herbin-1670-caroube-de-chypre-50ml-bottled-ink",
    "jacques-herbin-1670-emerald-chivor-50ml-bottled-ink",
    "jacques-herbin-1670-emerald-of-chivor-15ml-bottled-ink",
+   "jacques-herbin-1670-fuchsia-de-magellan-50ml-bottled-ink",
+   "jacques-herbin-1670-opale-nocturne-50ml-bottled-ink",
    "jacques-herbin-1670-rouge-hematite-15ml-bottled-ink",
    "jacques-herbin-1670-rouge-hematite-50ml-bottled-ink",
+   "jacques-herbin-1670-stormy-grey-50ml-bottled-ink",
+   "jacques-herbin-1670-terre-du-maroc-50ml-bottled-ink",
    "jacques-herbin-1670-turquoise-de-perse-15ml-bottled-ink",
    "jacques-herbin-1670-turquoise-de-perse-50ml-bottled-ink",
+   "jacques-herbin-1670-violet-imperial-50ml-bottled-ink",
    "jacques-herbin-350-vert-atlantide-15ml-bottled-ink",
    "jacques-herbin-350-vert-atlantide-50ml-bottled-ink",
    "jacques-herbin-shogun-50ml-bottled-ink",
@@ -1345,50 +1371,50 @@
  },
  "shops": {
   "atlas": {
-   "last_ok": "2026-12-20T16:13:22+00:00",
-   "products_scanned": 8864,
+   "last_ok": "2026-12-25T17:51:23+00:00",
+   "products_scanned": 8891,
    "candidates": 174,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "dromgooles": {
-   "last_ok": "2026-12-20T16:13:22+00:00",
-   "products_scanned": 11532,
+   "last_ok": "2026-12-25T17:51:23+00:00",
+   "products_scanned": 11557,
    "candidates": 42,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "goldspot": {
-   "last_ok": "2026-12-20T16:13:22+00:00",
-   "products_scanned": 8075,
+   "last_ok": "2026-12-25T17:51:23+00:00",
+   "products_scanned": 7988,
    "candidates": 196,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "penboutique": {
-   "last_ok": "2026-12-20T16:13:22+00:00",
-   "products_scanned": 11383,
+   "last_ok": "2026-12-25T17:51:23+00:00",
+   "products_scanned": 11398,
    "candidates": 647,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "goulet": {
-   "last_ok": "2026-12-20T16:13:22+00:00",
-   "products_scanned": 3568,
+   "last_ok": "2026-12-25T17:51:23+00:00",
+   "products_scanned": 3561,
    "candidates": 62,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "cultpens": {
-   "last_ok": "2026-12-20T16:13:22+00:00",
-   "products_scanned": 11005,
-   "candidates": 57,
+   "last_ok": "2026-12-25T17:51:23+00:00",
+   "products_scanned": 10958,
+   "candidates": 56,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "yoseka": {
-   "last_ok": "2026-12-20T16:13:22+00:00",
-   "products_scanned": 16082,
+   "last_ok": "2026-12-25T17:51:23+00:00",
+   "products_scanned": 16254,
    "candidates": 17,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "wonder": {
-   "last_ok": "2026-12-20T16:13:22+00:00",
-   "products_scanned": 10010,
+   "last_ok": "2026-12-25T17:51:23+00:00",
+   "products_scanned": 10011,
    "candidates": 13,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
@@ -1399,59 +1425,59 @@
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "hunterpaper": {
-   "last_ok": "2026-12-20T16:13:22+00:00",
-   "products_scanned": 5122,
+   "last_ok": "2026-12-25T17:51:23+00:00",
+   "products_scanned": 5132,
    "candidates": 1,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   },
   "bobo": {
-   "last_ok": "2026-12-20T16:13:22+00:00",
-   "products_scanned": 1835,
+   "last_ok": "2026-12-25T17:51:23+00:00",
+   "products_scanned": 1836,
    "candidates": 1,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   },
   "buchan": {
-   "last_ok": "2026-12-20T16:13:22+00:00",
-   "products_scanned": 8085,
-   "candidates": 13,
+   "last_ok": "2026-12-25T17:51:23+00:00",
+   "products_scanned": 7710,
+   "candidates": 11,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   },
   "colorswatch": {
-   "last_ok": "2026-12-20T16:13:22+00:00",
-   "products_scanned": 3799,
+   "last_ok": "2026-12-25T17:51:23+00:00",
+   "products_scanned": 3833,
    "candidates": 0,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   },
   "jennibick": {
-   "last_ok": "2026-12-20T16:13:22+00:00",
-   "products_scanned": 4489,
+   "last_ok": "2026-12-25T17:51:23+00:00",
+   "products_scanned": 4497,
    "candidates": 1,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   },
   "mlovewell": {
-   "last_ok": "2026-12-20T16:13:22+00:00",
-   "products_scanned": 5237,
+   "last_ok": "2026-12-25T17:51:23+00:00",
+   "products_scanned": 5170,
    "candidates": 2,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   },
   "papermouse": {
-   "last_ok": "2026-12-20T16:13:22+00:00",
-   "products_scanned": 5438,
+   "last_ok": "2026-12-25T17:51:23+00:00",
+   "products_scanned": 5477,
    "candidates": 29,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   },
   "zakkajoy": {
-   "last_ok": "2026-12-20T16:13:22+00:00",
-   "products_scanned": 9987,
+   "last_ok": "2026-12-25T17:51:23+00:00",
+   "products_scanned": 10020,
    "candidates": 2,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   },
   "laywines": {
-   "last_ok": "2026-12-20T16:13:22+00:00",
-   "products_scanned": 1572,
+   "last_ok": "2026-12-25T17:51:23+00:00",
+   "products_scanned": 1566,
    "candidates": 0,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   }
  },
- "last_run": "2026-12-20T16:13:22+00:00"
+ "last_run": "2026-12-25T17:51:23+00:00"
 }

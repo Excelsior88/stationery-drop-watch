@@ -56,7 +56,7 @@ class SlashStyleTests(unittest.TestCase):
         built -= {"/./"}
         for path, doc in pages():
             for href in re.findall(r'href="(/[^"#?]*)', doc):
-                if "." in href.rsplit("/", 1)[-1] or href.startswith("/assets/"):
+                if "." in href.rsplit("/", 1)[-1] or href.startswith("/assets/") or href.startswith("/api/"):
                     continue
                 self.assertTrue(href in built or href in ("/",), (path, href))
 

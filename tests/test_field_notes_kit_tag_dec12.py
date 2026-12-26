@@ -52,7 +52,7 @@ class FieldNotesKitTagTests(unittest.TestCase):
         for page in ("index.html", "about/index.html", "privacy/index.html"):
             doc = (ROOT / "site" / page).read_text()
             self.assertNotIn("limited-edition inks and everyday notebooks", doc, page)
-            self.assertIn("everyday notebooks and Field Notes", doc.replace("<", " <"), page) if page == "index.html" else None
+            self.assertIn("everyday notebooks, Field Notes and Tomoe River planners", doc.replace("<", " <"), page) if page == "index.html" else None
 
 
 class SiteConsistencyTests(unittest.TestCase):

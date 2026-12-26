@@ -1,0 +1,100 @@
+"""Monthly Restock Report hub and November 2026 Issue #1 (owner-approved copy, Dec 23, 2026)."""
+import html
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_site as site  # noqa: E402
+
+SITE = ROOT / "site"
+HUB = SITE / "reports" / "index.html"
+ISSUE = SITE / "reports" / "2026-11" / "index.html"
+
+
+def ld_types(doc):
+    return [json.loads(block)["@type"] for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', doc, re.S)]
+
+
+class MonthlyRestockReportTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.hub = HUB.read_text(encoding="utf-8")
+        cls.issue = ISSUE.read_text(encoding="utf-8")
+        cls.home = (SITE / "index.html").read_text(encoding="utf-8")
+
+    def test_pages_are_built(self):
+        self.assertTrue(HUB.is_file())
+        self.assertTrue(ISSUE.is_file())
+
+    def test_issue_title_and_description_are_the_approved_strings(self):
+        self.assertIn("<title>November 2026 Restock Report: Sellout Speed · Drop Watch</title>", self.issue)
+        self.assertIn(
+            'content="November 2026: 110 restocks across tracked stationery shops. The median restock sold out in 2.75 hours, and 35% were gone within an hour."',
+            self.issue,
+        )
+        self.assertIn("<h1>November 2026 Restock Report</h1>", self.issue)
+
+    def test_issue_keeps_the_approved_headline_numbers(self):
+        text = html.unescape(self.issue)
+        for needle in ("110", "94", "2.75 h", "35.1%", "1.95 h", "20.11 h", "27.6 hours", "60.6%", "80.9%"):
+            self.assertIn(needle, text)
+
+    def test_issue_has_kpi_strip_and_both_charts(self):
+        self.assertIn('class="kpi-strip"', self.issue)
+        self.assertEqual(self.issue.count('class="kpi-strip"'), 1)
+        self.assertIn('id="c1t"', self.issue)
+        self.assertIn('id="c2t"', self.issue)
+        self.assertIn("official brand stores 1.95 hours (64 cycles)", self.issue)
+        self.assertIn("within 1 hour (35.1%), 4 hours (60.6%) and 24 hours (80.9%)", self.issue)
+        self.assertNotIn("cdn.jsdelivr", self.issue)
+        self.assertNotIn("chart.js", self.issue.lower())
+
+    def test_issue_json_ld_and_one_signup_link(self):
+        self.assertEqual(ld_types(self.issue), ["BreadcrumbList", "Article"])
+        self.assertEqual(self.issue.count("kit-signup-form"), 0)
+        body = self.issue.split('<main id="content"', 1)[1].split("</main>", 1)[0]
+        self.assertEqual(body.count('href="/follow/"'), 1)
+        self.assertNotIn("data/stock.json", self.issue)
+        self.assertNotIn("changes.json", self.issue)
+
+    def test_issue_copy_rules(self):
+        body = self.issue.split('<main id="content"', 1)[1].split("</main>", 1)[0]
+        low = html.unescape(body).lower()
+        self.assertNotIn("bullet journal", low)
+        self.assertNotIn("weekday", low)
+        self.assertNotRegex(low, r"\$\d")
+        self.assertIn("dot grid", low)
+        self.assertIn("never ranked against each other", low)
+
+    def test_hub_intro_card_and_json_ld(self):
+        self.assertIn("publishes monthly restock speed and availability reports", self.hub)
+        self.assertIn("never ranked against each other", self.hub)
+        self.assertIn('href="/reports/2026-11/"', self.hub)
+        self.assertRegex(self.hub, r'<a href="/reports/2026-11/"><strong>Issue #1')
+        self.assertIn("110 restocks, 2.75 h median time in stock, 35% gone within 1 hour", self.hub)
+        self.assertIn("Issue #2 (December 2026) will follow in early January.", self.hub)
+        self.assertEqual(ld_types(self.hub), ["BreadcrumbList", "CollectionPage"])
+        self.assertEqual(self.hub.count("kit-signup-form"), 0)
+
+    def test_footer_links_reports_and_top_nav_does_not(self):
+        foot = re.search(r'<nav class="foot-nav"[^>]*>(.*?)</nav>', self.home, re.S).group(1)
+        self.assertIn('<a href="/reports/">Reports</a>', foot)
+        bar = re.search(r'<nav class="site-nav site-nav-bar" aria-label="Main">(.*?)</nav>', self.home, re.S).group(1)
+        self.assertNotIn("/reports/", bar)
+        self.assertIn(
+            "<title>Hobonichi, dot grid and ink restock tracker · Drop Watch</title>",
+            self.home,
+        )
+
+    def test_sitemap_lists_both_report_urls(self):
+        sitemap = site.build_sitemap()
+        self.assertIn("https://stationerydropwatch.com/reports/</loc>", sitemap)
+        self.assertIn("https://stationerydropwatch.com/reports/2026-11/</loc>", sitemap)
+
+
+if __name__ == "__main__":
+    unittest.main()

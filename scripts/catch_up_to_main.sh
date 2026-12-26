@@ -11,6 +11,7 @@ if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
 fi
 results=$(mktemp -d)
 for f in data/stock.json data/changes.json data/robots-blocks.json data/dead-links.json \
+         data/pending-webhooks.json data/robots-cache.json \
          data/inks/stock.json data/inks/changes.json data/inks/retired.json; do
   if [ -f "$f" ]; then
     mkdir -p "$results/$(dirname "$f")"
@@ -20,4 +21,8 @@ done
 echo "Main moved during this run; moving from $(git rev-parse --short HEAD) to $(git rev-parse --short origin/main) with this run's data."
 git reset --hard origin/main
 git clean -fd -- site
+# Latest main may already have checked listings this run started too early to see.
+main_stock=$(mktemp)
+cp data/stock.json "$main_stock"
 cp -a "$results/." .
+python3 scripts/keep_unseen_catalog_stock.py "$main_stock"

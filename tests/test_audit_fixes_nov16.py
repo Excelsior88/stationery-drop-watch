@@ -80,11 +80,10 @@ class CheckerWorkflowTests(unittest.TestCase):
         self.steps = self.wf["jobs"]["check"]["steps"]
 
     def test_one_checker_at_a_time(self):
-        # Push rebuilds are the other group (drop-watch-site) and do not take this lock.
+        # Scrape, push rebuild, and Pages deploy share one production lock.
         concurrency = self.wf["concurrency"]
         self.assertFalse(concurrency["cancel-in-progress"])
-        self.assertIn("|| 'drop-watch'", concurrency["group"])
-        self.assertIn("drop-watch-site", concurrency["group"])
+        self.assertEqual(concurrency["group"], "sdw-production-publish")
 
     def test_run_starts_from_latest_main_before_the_checker(self):
         names = [s.get("name") or s.get("uses") for s in self.steps]

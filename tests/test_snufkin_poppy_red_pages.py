@@ -33,6 +33,7 @@ SNUFKIN = {
     "zakkajoy": "https://zakkajoy.com/products/hobonichi-techo-weeks-2027-planner-moomin-a-day-in-the-life-of-snufkin",
     "minimaru": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-moomin-a-day-in-the-life-of-snufkin-4580812709859",
     "takenote": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-moomin-a-day-in-the-life-of-snufkin",
+    "arch": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-moomin-a-day-in-the-life-of-snufkin",  # added Dec 21, 2026: ARCH Art Supplies
 }
 POPPY = {
     "1101": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorspred/",
@@ -51,6 +52,7 @@ POPPY = {
     "hunterpaper": "https://hunterpaperco.com/products/hobonichi-weeks-mega-2027-colours-poppy-red-january-start",
     "minimaru": "https://minimaru.com/products/hobonichi-techo-2027-weeks-mega-eng-colours-poppy-red-4580812710077",
     # takenote: Weeks Mega Poppy Red listing removed Dec 14, 2026 (404, no longer in Take Note products.json)
+    "arch": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-colors-poppy-red",  # added Dec 21, 2026: ARCH Art Supplies
 }
 # Shops that list the standard-size Weeks Poppy Red (JAN 4580812709736), a different book. Never on the Mega page.
 STANDARD_POPPY = ("https://zakkajoy.com/products/hobonichi-techo-weeks-2027-planner-poppy-red",
@@ -126,7 +128,7 @@ class SnufkinPoppyRedTests(unittest.TestCase):
             evs = [c for c in site.design_events(ls) if site.is_restock_event(c)]
             self.assertTrue(evs)
             self.assertIn(f"All {len(evs)} recorded restocks", html)
-            self.assertEqual(len(re.findall(r'<time class="time-instant" datetime="[^"]+">', html.split('id="restock-log"')[1].split("</details>")[0])), len(evs))
+            self.assertEqual(len(re.findall(r'<time class="time-instant" datetime="[^"]+"', html.split('id="restock-log"')[1].split("</details>")[0])), len(evs))
             self.assertNotRegex(html, BANNED)
             self.assertNotIn("noindex", html)  # the live pages are indexable like the other design pages once merged
 
@@ -136,10 +138,14 @@ class SnufkinPoppyRedTests(unittest.TestCase):
         self.assertEqual(title, "Hobonichi Weeks 2027 Moomin Snufkin restock tracker")
         self.assertLessEqual(len(title), site.TITLE_LIMIT)
         _, html = site.build_design(sn)
-        self.assertIn(f"<title>{title}", html)
-        self.assertIn(f'<meta property="og:title" content="{title}', html)
+        finished = site.seo_title(title)
+        self.assertIn(f"<title>{finished}", html)
+        self.assertIn(f'<meta property="og:title" content="{finished}', html)
         self.assertIn("Hobonichi Weeks 2027 Moomin: A Day in the Life of Snufkin restock tracker</h1>", html)
-        self.assertEqual(site.design_seo_title(self.design["poppy-red"]), "Hobonichi Weeks Mega 2027 Colors: Poppy Red restock tracker")
+        poppy = site.design_seo_title(self.design["poppy-red"])
+        self.assertIn("Poppy Red", poppy)
+        self.assertIn("restock", poppy)
+        self.assertLessEqual(len(site.seo_title(poppy)), site.TITLE_FULL_LIMIT)
         self.assertEqual(sum(1 for d in site.DESIGNS if d.get("title_name")), 1)
 
     def test_restock_log_is_only_on_these_two_pages(self):

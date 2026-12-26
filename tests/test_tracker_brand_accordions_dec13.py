@@ -35,10 +35,12 @@ class EverydayBrandAccordionTests(unittest.TestCase):
         self.assertEqual([b[0] for b in self.blocks],
                          ["brand-leuchtturm1917", "brand-rhodia", "brand-archerandolive",
                           "brand-hobonichi", "brand-stalogy", "brand-mnemosyne", "brand-tomoe-river",
+                          "brand-sterling-ink", "brand-aura-estelle", "brand-wonderland-222",
                           "brand-yusari", "brand-iroful", "brand-life"])
         self.assertEqual([b[1] for b in self.blocks],
                          ["Leuchtturm1917", "Rhodia", "Archer and Olive", "Hobonichi", "Stalogy",
-                          "Maruman Mnemosyne", "Tomoe River", "Nakabayashi Yu-Sari", "Sakae Iroful", "LIFE"])
+                          "Maruman Mnemosyne", "Tomoe River", "Sterling Ink", "Aura Estelle",
+                          "Wonderland 222", "Nakabayashi Yu-Sari", "Sakae Iroful", "LIFE"])
         for _id, _name, tally in self.blocks:
             self.assertRegex(tally, r"^\d+ of \d+ in stock")
         self.assertNotRegex(self.tracker, r'<details class="fam-block brand-accordion"[^>]*\sopen')

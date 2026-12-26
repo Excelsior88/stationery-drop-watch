@@ -128,9 +128,9 @@ class RestockFeedTests(unittest.TestCase):
         self.assertIn("<details", sold)
         self.assertNotIn("<details open", sold)
         self.assertEqual(badge(sold), [("sold_out", "Sold out")])
-        self.assertEqual(badge(still), [("in_stock", "In stock")])
+        self.assertEqual(badge(still), [("in_stock", "In stock at last check")])
         self.assertEqual(badge(failed), [("unknown", "Couldn't check")])
-        self.assertEqual(badge(preorder), [("preorder", "Preorder")])
+        self.assertEqual(badge(preorder), [("preorder", "Preorder at last check")])
         for li in (sold, failed, preorder):
             self.assertNotIn('data-now="in_stock"', li)
             self.assertNotIn(">In stock<", li)
@@ -138,12 +138,14 @@ class RestockFeedTests(unittest.TestCase):
         self.assertIn('href="https://example.test/sold"', sold)
         self.assertIn("Fixture Shop (official)", sold)
         self.assertIn('href="/dot-grid-journal-restock-tracker/"', sold)
-        self.assertIn("restocked", sold)
+        self.assertIn("Restocked", sold)
+        self.assertIn("Checked", sold)
+        self.assertIn("Watch", sold)
         self.assertLess(doc.find("https://example.test/sold"), doc.find("https://example.test/still"))
         self.assertLess(doc.find("https://example.test/still"), doc.find("https://example.test/failed"))
         self.assertLess(doc.find("https://example.test/failed"), doc.find("https://example.test/preorder"))
-        self.assertIn("Every tracker, newest first. Last 14 days.", doc)
-        self.assertIn(site.RESTOCK_NOW_NOTE, doc)
+        self.assertIn("Just restocked", doc)
+        self.assertIn("Newest first. Last 14 days.", doc)
         self.assertIn('class="restock-all" checked', doc)
         self.assertIn('class="restock-in"', doc)
         self.assertIn("None of these are in stock now.", doc)
@@ -173,6 +175,32 @@ class RestockFeedTests(unittest.TestCase):
         self.assertIn("https://example.test/limit-0", items[0])
         self.assertNotIn("https://example.test/limit-12", "".join(items))
         self.assertEqual(badge(items[0]), [("sold_out", "Sold out")])
+
+    def test_shared_base_titles_include_variant_color(self):
+        now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+        events = [
+            {"url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=1",
+             "to": "in_stock", "from": "sold_out", "at": now,
+             "label": "Rhodia · Goalbook softcover dot grid notebook", "store": "Atlas Stationers"},
+            {"url": "https://www.atlasstationers.com/products/rhodia-softcover-goalbook?variant=2",
+             "to": "in_stock", "from": "sold_out", "at": now,
+             "label": "Rhodia · Goalbook softcover dot grid notebook", "store": "Atlas Stationers"},
+        ]
+        products = [
+            {"url": events[0]["url"], "status": "in_stock", "store_id": "atlas",
+             "label": events[0]["label"], "title": "Rhodia Softcover Goalbook · Anise"},
+            {"url": events[1]["url"], "status": "in_stock", "store_id": "atlas",
+             "label": events[1]["label"], "title": "Rhodia Softcover Goalbook · Iris"},
+        ]
+        orig = site.stock["products"]
+        try:
+            site.stock["products"] = products
+            doc = site.restock_feed(events, feed_id="goalbook")
+        finally:
+            site.stock["products"] = orig
+        self.assertIn("Rhodia · Goalbook softcover dot grid notebook · Anise", doc)
+        self.assertIn("Rhodia · Goalbook softcover dot grid notebook · Iris", doc)
+        self.assertEqual(doc.count(">Rhodia · Goalbook softcover dot grid notebook</a>"), 0)
 
     def test_same_listing_groups_and_different_listings_stay_apart(self):
         now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
