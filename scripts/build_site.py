@@ -1211,6 +1211,145 @@ def is_restock_event(c):
     """A restock is a listing becoming buyable. coming_soon -> sold_out is not one, and it must not alert."""
     return c.get("to") in BUYABLE and c.get("from") in NOT_BUYABLE
 
+# 30-day restock counts (site-build only). Events map to a product by exact listing URL, never by label.
+RESTOCK_WINDOW_DAYS = 30
+
+def url_canonical_map(products=None):
+    """Exact listing URL -> canonical id. Labels can differ across shops, so they are never the key."""
+    rows = stock["products"] if products is None else products
+    return {p["url"]: p["canonical"] for p in rows if p.get("url") and p.get("canonical")}
+
+def restock_window_now(now=None):
+    """The instant the 30-day window ends: the last check, so a rebuild of the same data stays stable."""
+    if now is None:
+        now = stock["run_finished"]
+    if isinstance(now, str):
+        now = dt.datetime.fromisoformat(now)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=dt.timezone.utc)
+    return now
+
+def restock_counts_by_canonical(changes_=None, products=None, now=None, window_days=RESTOCK_WINDOW_DAYS):
+    """Restock events in the last `window_days`, counted per canonical after an exact URL match."""
+    now = restock_window_now(now)
+    cutoff = now - dt.timedelta(days=window_days)
+    url_to_canon = url_canonical_map(products)
+    counts = {}
+    for c in (changes if changes_ is None else changes_):
+        if not is_restock_event(c):
+            continue
+        canon = url_to_canon.get(c.get("url"))
+        if not canon:
+            continue
+        at = dt.datetime.fromisoformat(c["at"])
+        if at.tzinfo is None:
+            at = at.replace(tzinfo=dt.timezone.utc)
+        if at < cutoff:
+            continue
+        counts[canon] = counts.get(canon, 0) + 1
+    return counts
+
+def canonical_tracking_starts(products=None):
+    """Earliest first_seen per canonical: when we started tracking that product."""
+    starts = {}
+    for p in (stock["products"] if products is None else products):
+        canon, seen = p.get("canonical"), p.get("first_seen")
+        if not canon or not seen:
+            continue
+        if canon not in starts or seen < starts[canon]:
+            starts[canon] = seen
+    return starts
+
+_URL_CANONICAL = url_canonical_map()
+_RESTOCK_COUNTS_30D = restock_counts_by_canonical()
+_CANONICAL_STARTS = canonical_tracking_starts()
+
+def canonicals_for_listings(ls):
+    """Canonical ids for these listings, from the listing row or an exact URL match."""
+    out = []
+    seen = set()
+    for l in ls:
+        canon = l.get("canonical") or _URL_CANONICAL.get(l.get("url"))
+        if canon and canon not in seen:
+            seen.add(canon)
+            out.append(canon)
+    return out
+
+def restock_count_for_canonicals(canons, counts=None):
+    counts = _RESTOCK_COUNTS_30D if counts is None else counts
+    return sum(counts.get(c, 0) for c in canons)
+
+def restock_count_for_listings(ls, counts=None):
+    return restock_count_for_canonicals(canonicals_for_listings(ls), counts)
+
+def tracking_start_for_listings(ls, starts=None):
+    starts = _CANONICAL_STARTS if starts is None else starts
+    found = [starts[c] for c in canonicals_for_listings(ls) if c in starts]
+    if found:
+        return min(found)
+    return tracking_start(ls)
+
+def tracked_full_window(started_iso, now=None, window_days=RESTOCK_WINDOW_DAYS):
+    start = dt.datetime.fromisoformat(started_iso)
+    if start.tzinfo is None:
+        start = start.replace(tzinfo=dt.timezone.utc)
+    return (restock_window_now(now) - start) >= dt.timedelta(days=window_days)
+
+def fmt_track_date(iso):
+    """Calendar date in Eastern Time, e.g. "Dec 12, 2026"."""
+    t = dt.datetime.fromisoformat(iso).astimezone(ET)
+    return t.strftime("%b %-d, %Y")
+
+def restock_count_copy(count, started_iso, now=None):
+    """Design-page line: full 30-day window, or the shorter window since tracking started."""
+    full = tracked_full_window(started_iso, now)
+    if full:
+        if count <= 0:
+            return "No restocks recorded in the last 30 days"
+        if count == 1:
+            return "Restocked once in the last 30 days"
+        return f"Restocked {count} times in the last 30 days"
+    day = fmt_track_date(started_iso)
+    if count <= 0:
+        return f"No restocks recorded since we started tracking on {day}"
+    if count == 1:
+        return f"Restocked once since we started tracking on {day}"
+    return f"Restocked {count} times since we started tracking on {day}"
+
+def restock_count_line_html(ls, now=None):
+    """One line under a design-page hero. Empty when the page has no checked listings."""
+    if not ls:
+        return ""
+    started = tracking_start_for_listings(ls)
+    copy = restock_count_copy(restock_count_for_listings(ls), started, now)
+    return f'<p class="muted small restock-count-line">{E(copy)}</p>'
+
+def restock_badge_label(count, started_iso, now=None):
+    """Compact hub badge text. Empty when the count is 0 so those rows stay clean."""
+    if count <= 0:
+        return ""
+    times = "1 restock" if count == 1 else f"{count} restocks"
+    if tracked_full_window(started_iso, now):
+        return f"{times} in 30 days"
+    return times
+
+def restock_badge_html(count, started_iso, now=None):
+    label = restock_badge_label(count, started_iso, now)
+    if not label:
+        return ""
+    return f'<span class="badge restock-count">{E(label)}</span>'
+
+def restock_badge_for_listings(ls, now=None):
+    if not ls:
+        return ""
+    return restock_badge_html(restock_count_for_listings(ls), tracking_start_for_listings(ls), now)
+
+def restock_badge_for_canonical(canon, now=None):
+    if not canon:
+        return ""
+    started = _CANONICAL_STARTS.get(canon) or stock["run_started"]
+    return restock_badge_html(_RESTOCK_COUNTS_30D.get(canon, 0), started, now)
+
 def link_listings(match):
     """Link-only listings that a page's own matcher (group or design) covers."""
     return [r for r in LINK_ROWS if match(r)]
@@ -1423,6 +1562,8 @@ def compare_product(ls):
     if h.get("dp"):
         bits.append(f'<a href="{E(h["dp"])}">{E(h.get("dpl") or "Design page")}</a>')
     note = sold_everywhere_html(ls, "st", "sid")
+    badge = (f'<span class="badge restock-count">{E(h["rl"])}</span>' if h.get("rl")
+             else restock_badge_for_canonical(h.get("c") or h.get("g") or ""))
     items = []
     for r in ls:
         region = f' <span class="region" title="Shop\'s home country">{E(r["rg"])}</span> ' if r.get("rg") else ""
@@ -1434,7 +1575,7 @@ def compare_product(ls):
             + (f'<span class="official-note">{E(r["on"])}</span>' if r.get("on") and r.get("st") == "sold_out" else "") + '</li>')
     anchor = f' id="{E(h["g"])}"' if re.fullmatch(r"[A-Za-z][\w-]*", h.get("g") or "") else ""
     return f'''<article class="compare"{anchor}>
-  <header class="compare-head"><h3>{name}</h3><p class="compare-tally">{E(shop_tally(ls))}</p><p class="sub">{" · ".join(b for b in bits if b)}</p>{note}</header>
+  <header class="compare-head"><h3>{name}</h3>{badge}<p class="compare-tally">{E(shop_tally(ls))}</p><p class="sub">{" · ".join(b for b in bits if b)}</p>{note}</header>
   <ul class="compare-shops">{"".join(items)}</ul>
 </article>'''
 
@@ -1534,6 +1675,11 @@ def tracker_rows(prods, out_everywhere=None, links=()):
         note = official_note(p)
         if note:
             rows[-1]["on"] = note  # app.js shows it under the shop, like compare_product does
+        cid = p.get("canonical") or ""
+        started = _CANONICAL_STARTS.get(cid) or stock["run_started"]
+        label = restock_badge_label(_RESTOCK_COUNTS_30D.get(cid, 0), started)
+        if label:
+            rows[-1]["rl"] = label  # compact 30-day restock badge text; omitted when the count is 0
     for r, p in zip(rows, prods):  # design page link (FIX-09), shown on the product's group header
         dp = design_page_for([p])
         if dp:
@@ -3677,8 +3823,9 @@ def fold_blocks_html(g, order, sections, link_sections, ls):
             head = label.split(" · ", 1)[1] if " · " in label else label
             meta = (f"{E(count_line(sl, g.get('unit', 'listings')).capitalize())} · {checked_line(sl)}"
                     if sl else "Link only, we don't check stock")
+            badge = restock_badge_for_listings(sl)
             secs.append(f"""<section class="compare group-sec" id="{E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')}">
-  <header class="compare-head"><h3>{E(head)}</h3><p class="compare-tally">{meta}</p></header>
+  <header class="compare-head"><h3>{E(head)}</h3>{badge}<p class="compare-tally">{meta}</p></header>
   {sold_everywhere_html(sl)}
   <div class="table-wrap"><table class="stock">
     <thead><tr><th>Shop</th><th>Status</th></tr></thead>
@@ -3997,12 +4144,13 @@ def build_group(g, oe=None):
             bs[0].extend(link_sections.get(cid, []))
             cid_id = E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')
             page_slug = EVERYDAY_BRAND_PAGE.get(br) if g["slug"] == EVERYDAY_SLUG else None
+            badge = restock_badge_for_listings(sl)
             if page_slug:
                 # Keep the product searchable on the hub; the full shop table lives on the brand page.
                 bs[1].append(everyday_hub_brand_card(sl, cid, name, meta, g, page_slug))
             else:
                 bs[1].append(f"""<section class="compare group-sec" id="{cid_id}">
-  <header class="compare-head"><h3>{E(name)}</h3><p class="compare-tally">{meta}</p></header>
+  <header class="compare-head"><h3>{E(name)}</h3>{badge}<p class="compare-tally">{meta}</p></header>
   {sold_html}
   <div class="table-wrap"><table class="stock">
     <thead><tr><th>Shop</th><th>Status</th></tr></thead>
@@ -4013,8 +4161,9 @@ def build_group(g, oe=None):
   <p class="muted small">{g.get('open_hint', "Open a shop's name to go straight to its listing")}{tracker}{dp_link}</p>
 </section>""")
             continue
+        badge = restock_badge_for_listings(sl)
         parts.append(f"""<details class="card group-fold">
-  <summary><{hx} class="fam-name">{E(name)}</{hx}><span class="fam-meta">{meta}</span></summary>
+  <summary><{hx} class="fam-name">{E(name)}</{hx}>{badge}<span class="fam-meta">{meta}</span></summary>
   <section class="group-sec" id="{E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')}">
   {sold_html}
   <div class="table-wrap"><table class="stock">
@@ -4137,8 +4286,9 @@ def everyday_hub_brand_card(sl, cid, name, meta, g, page_slug):
     instock = sum(1 for l in sl if l["status"] == "in_stock")
     shop_list = E(names_and(names_by_shop(sl)))
     cid_id = E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')
+    badge = restock_badge_for_listings(sl)
     return f"""<section class="compare group-sec" id="{cid_id}" data-stores="{E(store_ids)}" data-status="{E(statuses)}" data-country="{E(countries)}" data-size="{E(sizes)}" data-lang="{E(langs)}" data-in-stock="{instock}" data-listings="{len(sl)}">
-  <header class="compare-head"><h3>{E(name)}</h3><p class="compare-tally">{meta}</p></header>
+  <header class="compare-head"><h3>{E(name)}</h3>{badge}<p class="compare-tally">{meta}</p></header>
   <p class="muted small">{E(count_line(sl, g.get('unit', 'listings')).capitalize())} at {shop_list}. <a href="/{EVERYDAY_SLUG}/{page_slug}/#{cid_id}">See every shop listing</a>.</p>
 </section>"""
 
@@ -4219,8 +4369,9 @@ def build_everyday_brand(brand):
         label = canon.get(cid, cid or "Listings")
         meta = f"{E(count_line(sl, g.get('unit', 'listings')).capitalize())} · {checked_line(sl)}"
         cid_id = E(re.sub(r'[^A-Za-z0-9]+', '-', cid).strip('-') or 'other')
+        badge = restock_badge_for_listings(sl)
         blocks.append(f"""<section class="compare group-sec" id="{cid_id}">
-  <header class="compare-head"><h2>{E(label)}</h2><p class="compare-tally">{meta}</p></header>
+  <header class="compare-head"><h2>{E(label)}</h2>{badge}<p class="compare-tally">{meta}</p></header>
   {sold_everywhere_html(sl)}
   <div class="table-wrap"><table class="stock">
     <thead><tr><th>Shop</th><th>Status</th></tr></thead>
@@ -4965,6 +5116,7 @@ def build_design(d, oe=None):
   {signup_for(section=sec, compact=True)}
   {facts_html}
 </section>
+{restock_count_line_html(ls)}
 <div class="layout">
   <div class="main-col">
     <div class="m-lead">{table}</div>
