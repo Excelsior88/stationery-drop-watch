@@ -1153,5 +1153,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "fwp-lotr-ferritales-28ml"
+ },
+ {
+  "at": "2026-12-26T16:53:08+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Ferris Wheel Press x Batman Batman Marquise Pen and 38ml Ink Set",
+  "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-batman-batman-marquise-pen-and-38ml-ink-set",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "fwp-batman-sets"
  }
 ]

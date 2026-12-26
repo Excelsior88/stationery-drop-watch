@@ -17849,5 +17849,34 @@
   "url": "https://takenotestore.ca/products/hobonichi-techo-2027-english-planner-book-a6-size-daily-jan-start-mon-start",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-26T16:39:01+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Nakabayashi Yu-Sari · A5 grid notebook",
+  "url": "https://www.thepapermouse.com/products/yu-sari-graph-notebook?variant=43381052113125",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-26T16:37:37+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "5E Gaming · Character Journal",
+  "url": "https://www.atlasstationers.com/products/field-notes-5e-character-journal",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-26T16:45:03+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "The Writer's Desk · A5 128-page dot grid",
+  "url": "https://www.archerandolive.com/products/the-writers-desk-notebook?variant=48547990208667",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
