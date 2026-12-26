@@ -17993,5 +17993,14 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-26T16:18:13+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Planner A6 book (English)",
+  "url": "https://takenotestore.ca/products/hobonichi-techo-2027-english-planner-book-a6-size-daily-jan-start-mon-start",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
