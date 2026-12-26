@@ -20,4 +20,8 @@ done
 echo "Main moved during this run; moving from $(git rev-parse --short HEAD) to $(git rev-parse --short origin/main) with this run's data."
 git reset --hard origin/main
 git clean -fd -- site
+# Latest main may already have checked listings this run started too early to see.
+main_stock=$(mktemp)
+cp data/stock.json "$main_stock"
 cp -a "$results/." .
+python3 scripts/keep_unseen_catalog_stock.py "$main_stock"

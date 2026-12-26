@@ -421,10 +421,13 @@ jobs:
               echo "Push rejected (attempt $i); rewriting this run's data on the latest main"
               git fetch --no-tags --depth=1 origin main
               git reset --hard origin/main
+              main_stock=$(mktemp)
+              cp data/stock.json "$main_stock"
               cp "$results/stock.json" "$results/changes.json" data/
               if [ -f "$results/robots-blocks.json" ]; then cp "$results/robots-blocks.json" data/; fi
               if [ -f "$results/dead-links.json" ]; then cp "$results/dead-links.json" data/; fi
               if ls "$results/inks/"*.json >/dev/null 2>&1; then mkdir -p data/inks && cp "$results/inks/"*.json data/inks/; fi
+              python3 scripts/keep_unseen_catalog_stock.py "$main_stock"
               set +e
               python scripts/dmca_publish_guard.py
               code=$?
