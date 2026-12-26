@@ -17656,5 +17656,23 @@
   "url": "https://minimaru.com/products/hobonichi-techo-2027-japanese-original-book-a6-size-daily-jan-start-mon-start-4580812710343",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-26T07:47:50+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Midnight Blue (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-26T07:47:50+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Colors: Canaria Yellow (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_colorscyellow/",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
