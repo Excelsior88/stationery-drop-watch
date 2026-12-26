@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalog  # noqa: E402
+from restock_rule import BUYABLE, NOT_BUYABLE, is_restock_event  # noqa: E402  # SDW-11 shared rule
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = Path(os.environ["DROPWATCH_SITE_OUT"]) if os.environ.get("DROPWATCH_SITE_OUT") else ROOT / "site"  # draft builds write elsewhere
@@ -120,9 +121,27 @@ LINK_LABEL = "Link only"
 MORE_INFO_LABEL = "More Information"
 MORE_INFO_HREF = "/transparency/"
 
-def status_badge(st):
+GONE_LABEL = "Listing unavailable · under review"
+
+
+def listing_gone(listing):
+    """True when the checker confirmed the product page is gone (SDW-13). Never invents sold_out."""
+    return bool(listing.get("gone_confirmed") or listing.get("gc"))
+
+
+def display_status(listing):
+    """Visitor-facing status key for badges and filters. gone_confirmed stays distinct from sold_out."""
+    if listing_gone(listing):
+        return "gone_confirmed"
+    return listing.get("status") or listing.get("st") or ""
+
+
+def status_badge(st, gone_confirmed=False):
     """Status pill. A link-only pill gets a "More Information" link to /transparency/ immediately to its left
-    (owner t1866u, Nov 23, 2026). app.js statusBadge() does the same for rows it renders in the browser."""
+    (owner t1866u, Nov 23, 2026). app.js statusBadge() does the same for rows it renders in the browser.
+    Confirmed-gone listings (SDW-13) show an under-review state instead of "Couldn't check" or sold_out."""
+    if gone_confirmed or st == "gone_confirmed":
+        return f'<span class="badge gone_confirmed">{GONE_LABEL}</span>'
     if st == "link_only":
         return (f'<span class="lo-wrap"><a class="more-info" href="{MORE_INFO_HREF}" aria-label="More information about link-only listings (Transparency page)">{MORE_INFO_LABEL}</a>'
                 f'<span class="badge link_only">{LINK_LABEL}</span></span>')
@@ -584,10 +603,13 @@ def checked_line(ls):
     return f'checked {time_tag(times[0])}–{time_tag(times[-1])}'
 
 def observation_flag(listing, run_started=None):
-    """Failed and stale observations stay distinct from a successful sold-out check."""
-    if listing.get("status") == "unknown":
+    """Failed and stale observations stay distinct from a successful sold-out check.
+    Confirmed-gone rows use the unavailable badge instead of a 'Check failed' flag."""
+    if listing_gone(listing):
+        return ""
+    if listing.get("status") == "unknown" or listing.get("st") == "unknown":
         return '<span class="obs-flag obs-failed">Check failed</span>'
-    checked = listing.get("checked_at")
+    checked = listing.get("checked_at") or listing.get("ck")
     started = run_started or stock.get("run_started")
     if checked and started and checked < started:
         return '<span class="obs-flag obs-stale">Stale observation</span>'
@@ -600,7 +622,7 @@ def item_is_watchable(cid):
 def listing_facet(l):
     """One listing's filter fields, kept together so store and status cannot cross-match."""
     sid = l.get("store_id") or l.get("sid") or ""
-    status = l.get("status") or l.get("st") or ""
+    status = "gone_confirmed" if listing_gone(l) else (l.get("status") or l.get("st") or "")
     hay = " ".join(x for x in (
         l.get("store") or l.get("s"), l.get("title"), l.get("label") or l.get("p"), l.get("canonical")
     ) if x)
@@ -643,6 +665,27 @@ def guide_modified(fn):
     import json as _j
     return _j.loads(GUIDE_DATES.read_text())[fn.__name__]["date"]
 
+def reading_time_mins(text, wpm=220):
+    """Whole-minute reading time from visible words (UI #14)."""
+    words = len(re.findall(r"[A-Za-z0-9']+", re.sub(r"<[^>]+>", " ", text or "")))
+    return max(1, (words + wpm - 1) // wpm)
+
+def guide_meta_html(category, published, updated=None, body="", tracker_href=None, tracker_label=None):
+    """Category, reading time, published/updated dates, optional filtered-tracker cross-link (UI #14)."""
+    mins = reading_time_mins(body)
+    pub = dt.date.fromisoformat(str(published)[:10])
+    pub_s = f"{pub.strftime('%b')} {pub.day}, {pub.year}"
+    bits = [f'<span class="guide-cat">{E(category)}</span>',
+            f'<span class="guide-read">{mins} min read</span>',
+            f'<span class="guide-pub">Published {E(pub_s)}</span>']
+    if updated:
+        bits.append(f'<span class="guide-upd">{E(updated if updated.startswith("updated") else "updated " + updated)}</span>')
+    meta = '<p class="guide-meta">' + " · ".join(bits) + "</p>"
+    if tracker_href and tracker_label:
+        meta += (f'<p class="guide-track-link muted small">Live stock: '
+                 f'<a href="{E(tracker_href)}">{E(tracker_label)}</a></p>')
+    return meta
+
 def updated_on(iso):
     """Visible "updated Mon D, YYYY" label for a YYYY-MM-DD content date."""
     d = dt.date.fromisoformat(str(iso)[:10])
@@ -664,7 +707,8 @@ def article_modified(fn, *checks):
     return max(dates)
 
 STATUS = {"in_stock": "In stock", "preorder": "Preorder", "coming_soon": "Not yet on sale",
-          "sold_out": "Sold out", "unknown": "Couldn't check"}
+          "sold_out": "Sold out", "unknown": "Couldn't check",
+          "gone_confirmed": GONE_LABEL}
 DOTGRID_SLUG = SECTIONS["dotgrid"]["slug"]
 # The old tracker URL. It is now a page about Archer and Olive only (a GROUPS entry with aux=True).
 AO_SLUG = "archer-and-olive-dot-grid-journal"
@@ -1018,34 +1062,35 @@ def ensure_page_dates(fname, title, ld):
                        "name": title_core(title), "url": url_for(fname), "dateModified": day})
     return tuple(out)
 
-ASK_CLIP_HREF = "https://chatgpt.com/b/stationery-drop-watch"
-ASK_CLIP_DISCLAIMER = (
-    "This is an experimental feature hosted and maintained by ChatGPT, and requires a ChatGPT login. "
-    "It is an AI and may make mistakes. Please contact "
-    f'<a href="mailto:{PUBLIC_EMAIL}">{PUBLIC_EMAIL}</a> for any additional questions.'
-)
+# Per-tracker accent keys (UI #12). Availability badges stay shared; accents only tint chrome.
+TRACKER_ACCENT = {
+    HOBO_TRACKER.rstrip("/"): "hobonichi",
+    "hobonichi-restock-tracker": "hobonichi",
+    DOTGRID_SLUG.rstrip("/"): "dotgrid",
+    INK_SLUG.rstrip("/"): "inks",
+    FIELDNOTES_SLUG.rstrip("/"): "fieldnotes",
+    EVERYDAY_SLUG.rstrip("/"): "everyday",
+    TOMOE_SLUG.rstrip("/"): "tomoe",
+}
 
-def ask_clip_widget():
-    """Floating Ask Clip pill and disclaimer popover. Local HTML/CSS/JS only: no third-party scripts or cookies.
-    Uses the existing Clip art (assets/brand/clip.webp). app.js opens and closes the panel."""
-    clip = ('<img class="ask-clip-icon" src="assets/brand/clip.webp" width="28" height="42" '
-            'alt="" decoding="async">')
-    return f'''<div class="ask-clip" id="ask-clip">
-  <div class="ask-clip-panel" id="ask-clip-panel" role="dialog" aria-modal="false" aria-labelledby="ask-clip-title" hidden>
-    <div class="ask-clip-head">
-      {clip}
-      <p class="ask-clip-title" id="ask-clip-title">Ask Clip</p>
-      <span class="ask-clip-badge">Experimental</span>
-      <button type="button" class="ask-clip-close" aria-label="Close Ask Clip">Close</button>
-    </div>
-    <p class="ask-clip-copy">{ASK_CLIP_DISCLAIMER}</p>
-    <a class="btn ask-clip-cta" href="{ASK_CLIP_HREF}" target="_blank" rel="noopener noreferrer">Open in ChatGPT</a>
-  </div>
-  <button type="button" class="ask-clip-trigger" aria-expanded="false" aria-controls="ask-clip-panel" aria-haspopup="dialog">
-    {clip}
-    <span>Ask Clip</span>
-  </button>
-</div>'''
+
+def tracker_accent_class(fname):
+    """Body class for subtle per-tracker accents on headings, dividers, cards, and nav."""
+    key = fname.rstrip("/")
+    if key in TRACKER_ACCENT:
+        return f"trk-{TRACKER_ACCENT[key]}"
+    for prefix, accent in (
+        ("hobonichi-techo-", "hobonichi"), ("hobonichi-weeks-", "hobonichi"),
+        ("archer-and-olive-", "dotgrid"), ("dot-grid-", "dotgrid"),
+        ("limited-edition-fountain-pen-ink", "inks"),
+        ("field-notes-", "fieldnotes"),
+        ("everyday-notebooks", "everyday"),
+        ("tomoe-river-planners", "tomoe"),
+    ):
+        if key.startswith(prefix) or key == prefix.rstrip("-"):
+            return f"trk-{accent}"
+    return ""
+
 
 def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE, og_alt=OG_ALT, noindex=False):
     url = url_for(fname)
@@ -1098,6 +1143,8 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
         (TIP_URL, "Tip Drop Watch")]  # owner approved, card t2550s11366, 2026-12-05
     foot_nav = "".join(f'<a href="{h}">{E(t)}</a>' for h, t in foot_items)
     ld_html = "".join(jsonld(x) for x in ld)
+    body_cls = tracker_accent_class(fname)
+    body_attr = f' class="{body_cls}"' if body_cls else ""
     doc = f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1123,7 +1170,7 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
 <meta name="google-site-verification" content="ehGQbmQs5JxWElUIdG8edUxqUYenrSKHsw-bf0v0YzU" />
 <meta name="google-site-verification" content="TIX916oAoBcBQiw9fOlEYtdMJCR7GQYKtW67hfrmcA8" />
 {ld_html}
-</head><body>
+</head><body{body_attr}>
 <a class="skip" href="#content">Skip to content</a>
 <header class="masthead"><div class="wrap">
   <a class="brand" href="index.html" aria-label="Stationery Drop Watch home"><picture><source media="(max-width:340px)" srcset="assets/brand/icon.svg"><img class="brand-logo" src="assets/brand/logo.svg" alt="Stationery Drop Watch" width="248" height="44"></picture></a>
@@ -1139,7 +1186,6 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
   <p class="muted">{independent_note()}</p>
   <p class="foot-badge"><a href="https://www.saashub.com/stationery-drop-watch?utm_source=badge&utm_campaign=badge&utm_content=stationery-drop-watch&badge_variant=color&badge_kind=approved" target="_blank" rel="noopener"><img class="badge-saashub" src="/assets/badges/saashub_v2_150x50.png" srcset="/assets/badges/saashub_v2_150x50.png 1x, /assets/badges/saashub_v2_300x100.png 2x" alt="Stationery Drop Watch on SaaSHub" width="150" height="63" loading="lazy"></a> <a href="/privacy/"><img class="badge-zero-cookies" src="/assets/badges/zero-cookies-badge_v2_150x50@1x.png" srcset="/assets/badges/zero-cookies-badge_v2_150x50@1x.png 1x, /assets/badges/zero-cookies-badge_v2_300x100@2x.png 2x" alt="Zero cookies: this site sets no cookies" width="150" height="63" loading="lazy"></a> <img class="badge-hamtramck" src="/assets/badges/sdw-hamtramck_FT-D_compact-pill_150x50@1x_bold.png" srcset="/assets/badges/sdw-hamtramck_FT-D_compact-pill_150x50@1x_bold.png 1x, /assets/badges/sdw-hamtramck_FT-D_compact-pill_300x100@2x_bold.png 2x" alt="Designed in Hamtramck, Michigan" width="150" height="63" loading="lazy" decoding="async"></p>
 </div></footer>
-{ask_clip_widget()}
 <script src="assets/local-time.js?v={ASSET_V['local-time.js']}" defer></script>
 <script src="assets/app.js?v={ASSET_V['app.js']}" defer></script>
 </body></html>"""
@@ -1405,12 +1451,7 @@ def editor_block(page="home"):
   <p class="muted small">Our own planners and journals. <a href="shop/">See them all</a>.</p>
 </section>"""
 
-BUYABLE = ("in_stock", "preorder")
-NOT_BUYABLE = ("sold_out", "coming_soon")  # coming_soon = preview page, no preorder
-
-def is_restock_event(c):
-    """A restock is a listing becoming buyable. coming_soon -> sold_out is not one, and it must not alert."""
-    return c.get("to") in BUYABLE and c.get("from") in NOT_BUYABLE
+# BUYABLE / NOT_BUYABLE / is_restock_event come from restock_rule (SDW-11): shared with alerts.
 
 # 30-day restock counts (site-build only). Events map to a product by exact listing URL, never by label.
 RESTOCK_WINDOW_DAYS = 30
@@ -1464,6 +1505,21 @@ def canonical_tracking_starts(products=None):
 _URL_CANONICAL = url_canonical_map()
 _RESTOCK_COUNTS_30D = restock_counts_by_canonical()
 _CANONICAL_STARTS = canonical_tracking_starts()
+
+
+def latest_restock_by_url(changes_=None):
+    """Most recent restock timestamp per listing URL (UI #8 Recently restocked)."""
+    latest = {}
+    for c in (changes if changes_ is None else changes_):
+        if not is_restock_event(c):
+            continue
+        url, at = c.get("url"), c.get("at")
+        if url and at and (url not in latest or at > latest[url]):
+            latest[url] = at
+    return latest
+
+
+_LATEST_RESTOCK = latest_restock_by_url()
 
 def canonicals_for_listings(ls):
     """Canonical ids for these listings, from the listing row or an exact URL match."""
@@ -1773,10 +1829,11 @@ def compare_product(ls):
         variant = f'<span class="sub variant">{E(r["p"])}</span>' if r.get("p") and r["p"] != r.get("gn") else ""
         title = f'<span class="sub">{E(r["title"])}</span>' if r.get("title") and r["title"] not in (r.get("gn"), r.get("p")) else ""
         observed = f'<span class="sub obs-when">Observed {time_tag(r["ck"])}</span>' if r.get("ck") else ""
-        flag = observation_flag({"status": r["st"], "checked_at": r.get("ck")})
+        flag = observation_flag({"status": r["st"], "checked_at": r.get("ck"), "gc": r.get("gc"), "gone_confirmed": r.get("gc")})
+        dst = display_status(r)
         items.append(
             f'<li><span class="compare-shop"><a href="{E(r["u"])}" target="_blank" rel="noopener">{E(r["s"])}</a>{region}{variant}{title}</span>'
-            f'{status_badge(r["st"])}{observed}{flag}'
+            f'{status_badge(dst, gone_confirmed=bool(r.get("gc")))}{observed}{flag}'
             + (f'<span class="official-note">{E(r["on"])}</span>' if r.get("on") and r.get("st") == "sold_out" else "")
             + f'<a class="shop-action" href="{E(r["u"])}" target="_blank" rel="noopener">{"Shop" if r["st"] in ("in_stock", "preorder") else "Check shop"}</a></li>')
     anchor = f' id="{E(h["g"])}"' if re.fullmatch(r"[A-Za-z][\w-]*", h.get("g") or "") else ""
@@ -1818,7 +1875,18 @@ def tracker_block(prods, rows, search_hint, other_opt="", extra="", prefix=""):
     store_opts = "".join(f'<option value="{E(x["id"])}">{E(x["name"])}</option>' for x in shops_led([x for x in stores["stores"] if x["id"] in sids]))
     prod_opts = "".join(f'<option value="{E(k)}">{E(v)}</option>' for k, v in canon.items() if any(p.get("canonical") == k for p in prods))
     type_opts = "".join(f'<option value="{E(t)}">{E(t)}</option>' for t in sorted({p["type"] for p in prods}))
-    status_opts = "".join(f'<option value="{k}">{v}</option>' for k, v in STATUS.items() if any(p["status"] == k for p in prods))
+    # Status filter: known statuses present on the page, plus gone_confirmed when any listing needs review.
+    present_status = []
+    for k, v in STATUS.items():
+        if k == "gone_confirmed":
+            if any(listing_gone(p) for p in prods) or any(r.get("gc") for r in rows):
+                present_status.append((k, v))
+        elif k == "unknown":
+            if any(p["status"] == "unknown" and not listing_gone(p) for p in prods):
+                present_status.append((k, v))
+        elif any(p["status"] == k for p in prods):
+            present_status.append((k, v))
+    status_opts = "".join(f'<option value="{k}">{v}</option>' for k, v in present_status)
     if any(r["st"] == "link_only" for r in rows):
         status_opts += f'<option value="link_only">{LINK_LABEL}</option>'
     link_help = (' "Link only" means we don\'t check that shop\'s stock, so no status is shown; the link goes to the shop\'s own page.'
@@ -1835,15 +1903,28 @@ def tracker_block(prods, rows, search_hint, other_opt="", extra="", prefix=""):
         if any(not listing_language(p) for p in prods):
             lang_note = '<p class="muted small filter-note">Language is taken from the shop\'s own title. Listings that don\'t name one stay under All languages.</p>'
     country_label = country_filter_label(sids, 'id="f-country"')
+    type_label = (f'<label>Type<select id="f-type"><option value="">All types</option>{type_opts}</select></label>'
+                  if type_opts.count("<option") > 1 else "")
+    product_label = (f'<label>Product<select id="f-product"><option value="">All products</option>{prod_opts}{other_opt}</select></label>'
+                     if prod_opts or other_opt else "")
     noscript_rows = tracker_static(rows)
     return f"""<section class="card" id="tracker">
       <div class="section-head"><h2>Every listing we track</h2><p class="muted small"><span id="count"></span> · {checked_line(prods)}</p></div>
       <form class="filters" id="filters" role="search" aria-label="Filters" onsubmit="return false">
+        <label class="grow">Search<input id="f-q" type="search" placeholder="Search design or shop…" aria-label="Search design or shop, for example {E(search_hint.rstrip("…"))}" autocomplete="off"></label>
+        <label class="filter-instock"><input type="checkbox" id="f-instock" value="1"> In stock only</label>
+        <label class="filter-sort">Sort<select id="f-sort" aria-label="Sort listings">
+          <option value="status">Default</option>
+          <option value="restocked">Recently restocked</option>
+          <option value="shops">Most shops in stock</option>
+          <option value="alpha">Alphabetical</option>
+          <option value="added">Recently added</option>
+        </select></label>
         <details class="filter-more" open>
           <summary>Filters</summary>
           <div class="filter-fields">
-            <label>Product<select id="f-product"><option value="">All products</option>{prod_opts}{other_opt}</select></label>
-            <label>Type<select id="f-type"><option value="">All types</option>{type_opts}</select></label>
+            {product_label}
+            {type_label}
             {size_label}
             {lang_label}
             <label>Store<select id="f-store"><option value="">All stores</option>{store_opts}</select></label>
@@ -1851,15 +1932,15 @@ def tracker_block(prods, rows, search_hint, other_opt="", extra="", prefix=""):
             <label>Status<select id="f-status"><option value="">Any status</option>{status_opts}</select></label>
           </div>
         </details>
-        <label class="grow">Search<input id="f-q" type="search" placeholder="Search design or shop…" aria-label="Search design or shop, for example {E(search_hint.rstrip("…"))}" autocomplete="off"></label>
-        <button type="button" class="filter-reset" id="f-reset">Reset</button>
+        <div class="filter-chips" id="filter-chips" hidden></div>
+        <button type="button" class="filter-reset" id="f-reset">Clear all</button>
         {group_toggle_html()}
       </form>
       {lang_note}
       {prefix}
       <div id="rows" class="tracker-groups"><noscript>{noscript_rows}</noscript></div>
       <button type="button" id="more" class="btn-ghost more" hidden>Show all</button>
-      <p class="muted small">Groups can be collapsed. "Not yet on sale" means the store has a preview page up but isn't taking orders yet. "Couldn't check" is a failed check, not a sold-out guess.{link_help}</p>
+      <p class="muted small">Groups can be collapsed. "Not yet on sale" means the store has a preview page up but isn't taking orders yet. "Couldn't check" is a failed check, not a sold-out guess. "{GONE_LABEL}" means the shop page is missing and under review.{link_help}</p>
       {region_legend(p["store_id"] for p in prods)}
       {extra}
     </section>"""
@@ -1876,6 +1957,13 @@ def tracker_rows(prods, out_everywhere=None, links=()):
                  u=safe_href(p["url"], p.get("store_id", "")), title=p.get("title") or "",
                  sz=listing_size(p), lg=listing_language(p), famn=famn, fam=fam, fo=fam_index.get(fam, 99),
                  ck=p.get("checked_at") or ""))
+        if p.get("gone_confirmed"):
+            rows[-1]["gc"] = True  # SDW-13: app.js shows Listing unavailable · under review
+        if p.get("first_seen"):
+            rows[-1]["fs"] = p["first_seen"]  # UI #8 Recently added
+        ra = _LATEST_RESTOCK.get(p["url"])
+        if ra:
+            rows[-1]["ra"] = ra  # UI #8 Recently restocked
         rank = partner_row_rank(p["store_id"])
         if rank:
             rows[-1]["pr"] = rank  # app.js lists a higher pr first within the same status (Bosc, then Laywine's)
@@ -2218,15 +2306,18 @@ JUST_STATUS = {
     "coming_soon": "Not yet on sale",
     "sold_out": "Sold out",
     "unknown": "Couldn't check",
+    "gone_confirmed": GONE_LABEL,
 }
 
 
 def just_restocked_item(events, category, href, now=None):
-    """One homepage Just restocked row: category, live status, restock age, check age, watch when sold through."""
+    """One homepage Just restocked card: category, live status, restock age, check age, Visit shop, watch when sold through."""
     group = events if isinstance(events, list) else [events]
     newest = group[0]
     row, checked_at = listing_now(newest["url"])
     st, _status_label = availability_now(newest["url"])
+    if row and listing_gone(row):
+        st = "gone_confirmed"
     status_label = JUST_STATUS.get(st, "Couldn't check")
     feed_label = restock_feed_label(newest)
     tone = {"in_stock": "live", "preorder": "hold", "sold_out": "sold"}.get(st, "past")
@@ -2248,11 +2339,17 @@ def just_restocked_item(events, category, href, now=None):
             f'<div class="feed-earlier">Restocked <time datetime="{E(old["at"])}">{E(ago_phrase(old["at"], now))}</time></div>'
             for old in earlier)
         history = f'<details class="feed-history"><summary>Earlier {word} ({n})</summary>{rows}</details>'
+    visit = f'<a class="just-visit" href="{E(newest["url"])}" rel="noopener" target="_blank">Visit shop</a>'
+    badge = (f'<span class="badge gone_confirmed">{GONE_LABEL}</span>' if st == "gone_confirmed"
+             else f'<span class="badge {E(st)}">{E(status_label)}</span>')
     return f"""<li class="feed-item just-item" data-tone="{tone}" data-now="{E(st)}">
   <span class="just-cat"><a class="hub-tag" href="{E(href)}">{E(category)}</a></span>
-  <span class="feed-now"><span class="badge {E(st)}">{E(status_label)}</span></span>
-  <span class="feed-body"><a href="{E(newest['url'])}" rel="noopener" target="_blank">{E(feed_label)}</a> <span class="muted">at {E(newest['store'])}</span>{watch}
-  <span class="feed-when">Restocked <time datetime="{E(newest['at'])}" title="{E(fmt_et(newest['at']))}">{E(restocked)}</time> <span class="exact-time">{time_tag(newest['at'])}</span> · Checked <time datetime="{E(checked_at or newest['at'])}" title="{E(fmt_et(checked_at or newest['at']))}">{E(checked)}</time> <span class="exact-time">{time_tag(checked_at or newest['at'])}</span></span></span>{history}</li>"""
+  <span class="feed-now">{badge}</span>
+  <span class="feed-body"><a class="just-title" href="{E(newest['url'])}" rel="noopener" target="_blank">{E(feed_label)}</a>
+  <span class="muted just-store">at {E(newest['store'])}</span>
+  <span class="feed-when"><span class="just-restock-label">Restocked</span> <time datetime="{E(newest['at'])}" title="{E(fmt_et(newest['at']))}">{E(restocked)}</time> <span class="exact-time">{time_tag(newest['at'])}</span></span>
+  <span class="feed-checked"><span class="just-check-label">Checked</span> <time datetime="{E(checked_at or newest['at'])}" title="{E(fmt_et(checked_at or newest['at']))}">{E(checked)}</time> <span class="exact-time">{time_tag(checked_at or newest['at'])}</span></span>
+  <span class="just-actions">{visit}{watch}</span></span>{history}</li>"""
 
 
 def just_restocked_feed(groups, limit=12, now=None):
@@ -2426,10 +2523,10 @@ def trust_strip(prods):
   <li><b class="trust-when">{time_tag(stock["run_finished"])}</b> <span>last check</span></li>
   <li><b>{checked} of {len(prods)}</b> <span>listings checked successfully</span>{missed}</li>
 </ul>'''
-    # Clip sits beside the cards, about their height on a wide screen. The file is a scaled copy of the approved art, with no caption.
+    # Clip sits beside the cards, about their height on a wide screen. Decorative only (UI #13): hide from screen readers.
     return f'''<div class="trust-with-clip">
   {facts}
-  <img class="clip" src="assets/brand/clip.webp" width="360" height="539" sizes="(max-width:700px) 84px, 67px" alt="Clip, the Stationery Drop Watch paper clip, checking stock" loading="lazy" decoding="async">
+  <img class="clip" src="assets/brand/clip.webp" width="360" height="539" sizes="(max-width:700px) 84px, 67px" alt="" role="presentation" aria-hidden="true" loading="lazy" decoding="async">
 </div>'''
 
 
@@ -2549,7 +2646,7 @@ def build_index():
         feed_html = f"""<div class="empty"><p><strong>{lead}</strong> Tracking started {time_tag(start)}.
   A restock shows up here the moment a sold-out item flips back to in stock or preorder between two checks.</p>
   <p class="muted">Right now: {s['sold_out']} tracked listings are sold out and {s['coming_soon']} aren't on sale yet.</p></div>"""
-    guides = "".join(f'<li><a href="{h}">{E(t)}</a>{f"<p class=\"muted small\">{E(GUIDE_BLURBS[h])}</p>" if h in GUIDE_BLURBS else ""}</li>' for h, t in GUIDES)
+    guides = "".join(f'<li><a href="{h}">{E(t)}</a>{f"<p class=\"muted small\">{E(guide_blurb(h))}</p>" if h in GUIDE_BLURBS else ""}</li>' for h, t in GUIDES)
     faq_html, faq_ld = faq_block(only=HUB_FAQ, sid="good-to-know")
     last_scan = ago_phrase(stock["run_finished"])
     body = f"""
@@ -2711,8 +2808,6 @@ def build_privacy():
 <p>Clicking unsubscribe stops future alerts by placing your address on a suppression list so we don't re-email you, whereas emailing {mailto_email()} permanently deletes your record.</p>
 <p>We never sell, rent, or share subscriber emails. Alerts run on your consent, and you can email {mailto_email()} anytime to request access, export, or permanent deletion. Data is processed in the United States. The site and alerts are for people 13 and older. If a child under 13 signed up, email {mailto_email()} and we will delete it.</p>
 <p>The signup form and the email-preference confirmation page are protected from bots by <a href="https://www.cloudflare.com/application-services/products/turnstile/" target="_blank" rel="noopener">Cloudflare Turnstile</a>, an anti-spam check. On pages with the form or the preference confirmation, your browser loads a script from Cloudflare (challenges.cloudflare.com) and, when you submit, sends Cloudflare a token that we verify on our server. Cloudflare may look at things like your IP address and browser details to tell people from bots, and may use browser storage for that, under <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">its privacy policy</a>. The signup form goes through our own server at stationerydropwatch.com/api/subscribe, which passes your email address, chosen trackers, and Instant or Daily choice to Kit and doesn't store them itself. Confirming a preference change goes through stationerydropwatch.com/api/email-prefs, which uses the signed token from your email to look up the address in Kit and doesn't store the token or the address itself. To slow automated abuse, those two endpoints keep a short-lived salted hash of the visitor's IP address for the current ten-minute window. The raw IP address is not written into that abuse-protection store.</p>
-<h2 id="ask-clip-privacy">Ask Clip</h2>
-<p>Ask Clip is a floating button on the site. Opening it shows a short note, then a link that opens ChatGPT, a third-party service with its own login and its own privacy policy. We do not send ChatGPT your email address or alert preferences. ChatGPT may ask you to sign in before you can use it. Ask Clip is experimental.</p>
 <h2 id="email-you-send-us">Email you send us</h2>
 <p>Email sent to {mailto_email()} is received in a <a href="https://proton.me" target="_blank" rel="noopener">Proton Mail</a> inbox run by Proton AG, our email provider for that address. Your message, your email address and the name your email account shows are stored there under <a href="https://proton.me/legal/privacy" target="_blank" rel="noopener">Proton's privacy policy</a>. We use them to answer you, to carry out a removal or deletion request, and to keep a record of what we said. Writing to us does not add you to the alert list.</p>
 <h2>Hosting</h2>
@@ -2743,7 +2838,6 @@ def build_privacy():
 <p>If we start collecting something new or change who handles your information, we'll update this page and the date at the top.</p>
 <h2>Links to other sites</h2>
 <p>When you follow a link to a shop we track, or to Amazon, Etsy, or Teachers Pay Teachers for our own planners, journals, and printables, that site has its own privacy policy. This site doesn't set cookies to credit those visits.</p>
-<p>Ask Clip opens ChatGPT, which is a third-party service with its own login and privacy policy. Using Ask Clip is optional.</p>
 <p>{AFFILIATE_POLICY}</p>
 <h2>Contact</h2>
 <p>This site is operated by Stationery Drop Watch LLC. Our mailing address is {mailing_address_inline()}.</p>
@@ -4167,9 +4261,10 @@ def dotgrid_group_key(cid):
     return brand_group_key(cid, DOTGRID_BRAND_ORDER)
 
 def status_rows(ls, oe=None, compact=False):
-    order = {"in_stock": 0, "preorder": 1, "coming_soon": 2, "sold_out": 3, "unknown": 4}
+    order = {"in_stock": 0, "preorder": 1, "coming_soon": 2, "sold_out": 3, "unknown": 4, "gone_confirmed": 4}
     rows = []
-    for l in sorted(ls, key=lambda l: (order.get(l["status"], 9), shop_priority(l["store_id"]), l["store"])):
+    for l in sorted(ls, key=lambda l: (order.get(display_status(l), 9), shop_priority(l["store_id"]), l["store"])):
+        dst = display_status(l)
         since = l.get("status_since")
         since_html = f' <span class="sub">since {time_tag(since)}</span>' if since and l["status"] != "unknown" else ""
         note = official_note(l)
@@ -4183,7 +4278,7 @@ def status_rows(ls, oe=None, compact=False):
             since_html += " " + flag
         size, lang = listing_size(l), listing_language(l)
         country = REGION.get(l["store_id"], "")
-        attrs = [f'data-store="{E(l["store_id"])}"', f'data-status="{E(l["status"])}"']
+        attrs = [f'data-store="{E(l["store_id"])}"', f'data-status="{E(dst)}"']
         if size or not compact:
             attrs.append(f'data-size="{E(size)}"')
         if lang or not compact:
@@ -4193,7 +4288,7 @@ def status_rows(ls, oe=None, compact=False):
         region = region_tag(l["store_id"], compact=compact)
         action = "Check shop" if l["status"] in ("sold_out", "unknown", "coming_soon") else "Shop"
         rows.append(f'<tr {" ".join(attrs)}><td><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(l["store"])}</a>{region} <span class="sub variant">{E(l.get("title") or l["label"])}</span></td>'
-                    f'<td><span class="badge {E(l["status"])}">{E(STATUS[l["status"]])}</span>{since_html}</td>'
+                    f'<td>{status_badge(dst)}{since_html}</td>'
                     f'<td class="shop-action"><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(action)}</a></td></tr>')
     return "".join(rows)
 
@@ -4283,7 +4378,17 @@ def list_filter(ls, hint, require_two_languages=False, language=True):
         if l["store_id"] not in {s for s, _ in seen}:
             seen.append((l["store_id"], l["store"]))
     store_opts = "".join(f'<option value="{E(sid)}">{E(name)}</option>' for sid, name in seen)
-    status_opts = "".join(f'<option value="{k}">{STATUS[k]}</option>' for k in STATUS if any(l["status"] == k for l in ls))
+    present_status = []
+    for k, v in STATUS.items():
+        if k == "gone_confirmed":
+            if any(listing_gone(l) for l in ls):
+                present_status.append((k, v))
+        elif k == "unknown":
+            if any(l["status"] == "unknown" and not listing_gone(l) for l in ls):
+                present_status.append((k, v))
+        elif any(l["status"] == k for l in ls):
+            present_status.append((k, v))
+    status_opts = "".join(f'<option value="{k}">{v}</option>' for k, v in present_status)
     if any(l["status"] == "link_only" for l in ls):
         status_opts += f'<option value="link_only">{LINK_LABEL}</option>'
     sizes = facet_values(ls, listing_size)
@@ -4301,6 +4406,15 @@ def list_filter(ls, hint, require_two_languages=False, language=True):
             lang_note = '<p class="muted small filter-note">Language is taken from the shop\'s own title. Listings that don\'t name one stay under All languages.</p>'
     country_label = country_filter_label((sid for sid, _ in seen), 'data-filter="country"')
     return f"""<form class="filters page-filter card-filter" id="filters" role="search" aria-label="Filters" onsubmit="return false">
+      <label class="grow">Search<input data-filter="q" type="search" placeholder="Search design or shop…" aria-label="Search design or shop, for example {E(hint.rstrip("…"))}" autocomplete="off"></label>
+      <label class="filter-instock"><input type="checkbox" data-filter="instock" value="1"> In stock only</label>
+      <label class="filter-sort">Sort<select data-filter="sort" aria-label="Sort listings">
+        <option value="status">Default</option>
+        <option value="restocked">Recently restocked</option>
+        <option value="shops">Most shops in stock</option>
+        <option value="alpha">Alphabetical</option>
+        <option value="added">Recently added</option>
+      </select></label>
       <details class="filter-more" open>
         <summary>Filters</summary>
         <div class="filter-fields">
@@ -4311,8 +4425,8 @@ def list_filter(ls, hint, require_two_languages=False, language=True):
           <label>Status<select data-filter="status"><option value="">Any status</option>{status_opts}</select></label>
         </div>
       </details>
-      <label class="grow">Search<input data-filter="q" type="search" placeholder="Search design or shop…" aria-label="Search design or shop, for example {E(hint.rstrip("…"))}" autocomplete="off"></label>
-      <button type="button" class="filter-reset" data-filter="reset">Reset</button>
+      <div class="filter-chips" data-filter="chips" hidden></div>
+      <button type="button" class="filter-reset" data-filter="reset">Clear all</button>
       {group_toggle_html()}
     </form>
     {lang_note}"""
@@ -5851,6 +5965,40 @@ def christmas_order_line(today=None):
     if today > XMAS_LINK_THROUGH:
         return ""
     return f'<p class="small">Christmas delivery: <a href="{XMAS_SLUG}/">last day to order, shop by shop</a>.</p>'
+
+
+# Post-Christmas switch (owner approved Dec 21, 2026; merge on Dec 26 after owner review).
+# From Dec 26, 2026 (America/Detroit) the Christmas cutoff guide stays up as an archived 2026
+# reference: a notice at the top links to the Hobonichi tracker and the January vs April guide,
+# and the home, /guides/, llms.txt and search blurbs stop describing current cutoffs.
+XMAS_ARCHIVE_FROM = dt.date(2026, 12, 26)
+XMAS_ARCHIVE_BLURB = ("Archived 2026 reference: the shop and carrier last-order dates we recorded "
+                     "for Christmas delivery 2026. The 2026 cutoffs have passed.")
+
+
+def christmas_archived(today=None):
+    """True from Dec 26, 2026 (America/Detroit), when the Christmas cutoff guide becomes an archive."""
+    today = today or dt.datetime.now(DETROIT).date()
+    return today >= XMAS_ARCHIVE_FROM
+
+
+def christmas_archive_notice(today=None):
+    """Notice at the top of the Christmas cutoff guide from Dec 26, 2026; empty before then."""
+    if not christmas_archived(today):
+        return ""
+    return """<aside class="gift-note xmas-archive-notice" id="after-christmas" aria-label="After Christmas 2026">
+  <p><strong>The 2026 Christmas shipping cutoffs have passed.</strong> We're keeping this page as an archived reference to the 2026 shop and carrier dates, so the dates below are no longer current. Shopping with a gift card? See the <a href="/hobonichi-restock-tracker/">Hobonichi restock tracker</a> for live restocks. Planning for a Spring or April start? See <a href="/hobonichi-january-start-vs-april-start/">Hobonichi January-start vs April-start</a>.</p>
+</aside>
+"""
+
+
+def guide_blurb(h, today=None):
+    """A guide's blurb on the home Guides card, /guides/, llms.txt and search."""
+    if h == XMAS_SLUG + "/" and christmas_archived(today):
+        return XMAS_ARCHIVE_BLURB
+    return GUIDE_BLURBS[h]
+
+
 FN_GUIDE_SLUG = "field-notes-quarterly-editions"
 FN_GUIDE_PUBLISHED = "2026-12-13"  # planned live date; move it if the PR merges later
 ADHD_GUIDE_SLUG = "adhd-neurodivergent-journals"
@@ -6058,6 +6206,7 @@ def build_where_to_buy():
 {eyebrow("Guide", "Hobonichi Techo 2027", f"live stock from {n_shops} shops")}
 <h1>Where to buy the Hobonichi Techo 2027</h1>
 <p class="lede">Right now, {n_buy_shops} of the {n_shops} shops we track have at least one 2027 Hobonichi item in stock or on preorder (last check {last}). Below is each edition, shop by shop: {E(format_list)}. Every status below is what the shop's own product data said at that check.</p>
+{guide_meta_html("Hobonichi", "2026-10-29", guide_updated(build_where_to_buy), "", HOBO_TRACKER, "Hobonichi restock tracker")}
 {christmas_order_line()}
 {signup()}
     <section class="card" id="quick">
@@ -6144,12 +6293,18 @@ def build_vs():
     ]
     faq_html = "".join(f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
     src_items = "".join(f'<li id="src-{k}"><a href="{u}" rel="noopener" target="_blank">{E(t)}</a>, Hobonichi (official).</li>' for k, (u, t) in H_SRC.items() if k != "shop")
-    body = f"""
+    upd = guide_updated(build_vs)
+    draft = f"""
 <article class="prose guide vs-page">
 {crumbs(("guides/", "Guides"), (fname, "Techo vs Cousin vs Weeks"))}
-{eyebrow("Guide", "Hobonichi Techo 2027", guide_updated(build_vs))}
+{eyebrow("Guide", "Hobonichi Techo 2027", upd)}
 <h1>Hobonichi Techo vs Cousin vs Weeks: which 2027 planner fits you?</h1>
 <p class="lede">The three most popular Hobonichi books, the Techo Original A6, the Hobonichi Cousin planner (A5) and Weeks, differ in size, layout and how much you carry. Here's an honest side-by-side from Hobonichi's own 2027 specifications, with live stock for each.</p>
+"""
+    meta = guide_meta_html("Hobonichi", "2026-10-29", upd, draft + rows_html,
+                           HOBO_TRACKER, "Hobonichi restock tracker")
+    body = draft + meta + f"""
+<p class="muted small">Need printable inserts in matching sizes? Make <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">custom planner pages</a> at The Print Drop.</p>
 {signup()}
 
 <h2>Which Hobonichi should you get: Original, Cousin or Weeks?</h2>
@@ -6233,6 +6388,8 @@ def build_january_april():
 {eyebrow("Guide", "Hobonichi Techo", guide_updated(build_january_april))}
 <h1>Hobonichi Techo January-start vs April-start</h1>
 <p class="lede">Hobonichi offers January-start planners and April-start editions called "Spring". Not every book comes in both versions. Which one suits you depends on when you want to begin planning and which book you want.</p>
+{guide_meta_html("Hobonichi", JAN_APR_PUBLISHED, guide_updated(build_january_april), "", HOBO_TRACKER, "Hobonichi restock tracker")}
+<p class="muted small">Need printable inserts in matching sizes? Make <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">custom planner pages</a> at The Print Drop.</p>
 {spring_signup()}
 
 <h2>Should you get a January-start or April-start Hobonichi?</h2>
@@ -6397,6 +6554,7 @@ def build_japanese_edition():
 {eyebrow("Guide", "Hobonichi Techo", guide_updated(build_japanese_edition))}
 <h1>{E(headline)}</h1>
 <p class="lede">Thinking about an April-start Hobonichi? The April-start Original (A6), Cousin (A5) and Weeks come only as Japanese editions. You can still use one. A few parts of the book will be in Japanese, and this guide shows which parts, what people do about them, and when and where to buy.</p>
+{guide_meta_html("Hobonichi", JP_PUBLISHED, guide_updated(build_japanese_edition), "", HOBO_TRACKER, "Hobonichi restock tracker")}
 <p class="muted small">How to read this page: {APR} marks what applies only to the Spring (April-start) books, such as the launch, the formats and the EU notice. {BOTH} marks what applies to the Japanese edition whichever month it starts, such as the Japanese-language parts and the tips. Hobonichi's Spring 2027 pages aren't out, so the specs come from its January-start Japanese pages.</p>
 {signup()}
 
@@ -6670,6 +6828,7 @@ def build_dotgrid_guide():
 {eyebrow("Guide", "Dot grid journals", guide_updated(build_dotgrid_guide))}
 <h1>Best dot grid journals compared: Archer and Olive vs Leuchtturm1917 vs Scribbles That Matter vs Notebook Therapy</h1>
 <p class="lede">Four popular dot grid journals, side by side: paper weight, pages, size and what comes in the book. Every spec is from the maker's own product page, and stock is live from our tracker.</p>
+{guide_meta_html("Dot grid", "2026-11-04", guide_updated(build_dotgrid_guide), "", DOTGRID_SLUG + "/", "Dot grid journal restock tracker")}
 {signup()}
 
 <h2>Which dot grid journal should you pick?</h2>
@@ -6944,6 +7103,7 @@ def build_gift_guide():
 {eyebrow("Guide", "Gifts", guide_updated(build_gift_guide))}
 <h1>Stationery gifts that are actually in stock</h1>
 <p class="lede">Every stock line below is from our last check, {asof}, and each pick links to its live restock page. Specs come from the maker's or the shop's own product page.</p>
+{guide_meta_html("Gifts", "2026-12-10", guide_updated(build_gift_guide), "", HOBO_TRACKER, "Hobonichi restock tracker")}
 {amazon_associate_note()}
 {signup(label="Get an email when these gifts restock", note=LIST_LINE)}
 
@@ -7187,6 +7347,7 @@ def build_inkvent():
 {eyebrow("Guide", "Diamine Inkvent 2026", f"calendar at {n_cal} shops, Teal bottles at {n_teal}")}
 <h1>Where to buy Diamine Inkvent 2026</h1>
 <p class="lede">{ink_lead}</p>
+{guide_meta_html("Inks", INKVENT_PUBLISHED, guide_updated(build_inkvent), "", INK_SLUG + "/", "Limited-edition ink restock tracker")}
 {signup_for(section="inks")}
 <section class="card" id="quick">
   <h2>Where can you buy the Diamine Inkvent 2026 calendar?</h2>
@@ -7396,6 +7557,7 @@ def build_field_notes_guide():
 {eyebrow("Guide", "Field Notes", guide_updated(build_field_notes_guide))}
 <h1>{E(headline)}</h1>
 <p class="lede">Field Notes makes a new limited Quarterly Edition four times a year, and most past editions are marked Sold Out on the maker's own site. This guide covers what a Quarterly Edition is, the current one (Daybook), the recent editions, how the subscription works, and which shops we track still have Field Notes. Shop numbers on this page come from our latest check, so they stay current.</p>
+{guide_meta_html("Field Notes", FN_GUIDE_PUBLISHED, guide_updated(build_field_notes_guide), "", FIELDNOTES_SLUG + "/", "Field Notes restock tracker")}
 <p class="muted small">How to read this page: edition facts come from Field Notes' own pages, read on {E(d["read_on"])}. Stock counts are live from our <a href="{FIELDNOTES_SLUG}/">Field Notes restock tracker</a> (last check {last}) and move with every check. We don't list prices, because we don't track them.</p>
 {signup_for(section="fieldnotes")}
 
@@ -7519,6 +7681,7 @@ def build_adhd_guide():
 {eyebrow("Guide", "Journals", "updated Dec 2026")}
 <h1>{E(headline)}</h1>
 <p class="lede">A journal doesn't have to be daily to count. If you haven't opened yours in a day, a week, or a month, you haven't failed. You don't need a fresh notebook or a clean start on Monday. Flip to the next blank page and keep going.</p>
+{guide_meta_html("Journals", ADHD_GUIDE_PUBLISHED, "updated Dec 2026", "", DOTGRID_SLUG + "/", "Dot grid journal restock tracker")}
 {signup()}
 
 <h2>The short version</h2>
@@ -7853,6 +8016,8 @@ def build_christmas_cutoffs():
         f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
     desc = (f"Which stationery shops have posted a last day to order for Christmas 2026? "
             f"{n_posted} have, with each cutoff, plus USPS, UPS and FedEx ship-by dates.")
+    if christmas_archived():  # from Dec 26, 2026: archived phrasing, same as the archived guide blurb
+        desc = XMAS_ARCHIVE_BLURB
     guide_updated(build_christmas_cutoffs)  # records the template date that guide_modified() and the sitemap read
     published = XMAS_PUBLISHED
     modified = max(published, guide_modified(build_christmas_cutoffs))
@@ -7860,9 +8025,10 @@ def build_christmas_cutoffs():
     body = f"""
 <article class="prose guide xmas-cutoffs">
 {crumbs(("guides/", "Guides"), (fname, "Christmas delivery order dates (2026)"))}
-<p class="eyebrow">Guide · Christmas delivery 2026 · checked {checked}, {n_posted} shops have posted a cutoff</p>
+{christmas_archive_notice()}<p class="eyebrow">Guide · Christmas delivery 2026 · checked {checked}, {n_posted} shops have posted a cutoff</p>
 <h1>{title}</h1>
 <p class="lede">Some stationery shops have posted a last day to order if you want a Christmas delivery in 2026. This page lists only those dates, taken from each shop's own page, plus recommended ship-by dates from USPS, UPS and FedEx. We last opened every source on Thursday, Dec 24, 2026, around 7:19 AM ET. Dates can change, so confirm on the shop's page before you order.</p>
+{guide_meta_html("Shipping", XMAS_PUBLISHED, guide_updated(build_christmas_cutoffs), "")}
 {signup()}
 <section class="card" id="quick">
   <h2>When is the last day to order stationery for Christmas delivery?</h2>
@@ -8130,9 +8296,40 @@ def build_reports_index():
                        ld=(crumbs_ld((fname, "Reports")), collection))
 
 
+GUIDE_CATEGORIES = {
+    "where-to-buy-hobonichi-2027/": "Hobonichi",
+    "hobonichi-techo-vs-cousin-vs-weeks/": "Hobonichi",
+    "hobonichi-january-start-vs-april-start/": "Hobonichi",
+    "hobonichi-japanese-edition-for-english-speakers/": "Hobonichi",
+    "hobonichi-2027/": "Hobonichi",
+    "best-dot-grid-journals/": "Dot grid journals",
+    "holiday-stationery-gift-guide-2026/": "Gifts",
+    "last-day-to-order-for-christmas-delivery-2026/": "Shipping",
+    "where-to-buy-diamine-inkvent-2026/": "Limited-edition inks",
+    "field-notes-quarterly-editions/": "Field Notes",
+    "adhd-neurodivergent-journals/": "Journals",
+}
+GUIDE_TRACKER_LINKS = {
+    "where-to-buy-hobonichi-2027/": (HOBO_TRACKER, "Hobonichi restock tracker"),
+    "hobonichi-techo-vs-cousin-vs-weeks/": (HOBO_TRACKER, "Hobonichi restock tracker"),
+    "hobonichi-january-start-vs-april-start/": (HOBO_TRACKER, "Hobonichi restock tracker"),
+    "hobonichi-japanese-edition-for-english-speakers/": (HOBO_TRACKER + "?lang=Japanese", "Japanese Hobonichi listings"),
+    "best-dot-grid-journals/": (DOTGRID_SLUG + "/", "Dot grid journal restock tracker"),
+    "where-to-buy-diamine-inkvent-2026/": (INK_SLUG + "/", "Limited-edition ink restock tracker"),
+    "field-notes-quarterly-editions/": (FIELDNOTES_SLUG + "/", "Field Notes restock tracker"),
+    "adhd-neurodivergent-journals/": (DOTGRID_SLUG + "/", "Dot grid journal restock tracker"),
+}
+
+
 def build_guides_index():
     fname = "guides/"
-    items = "".join(f'<li><a href="{h}"><strong>{E(t)}</strong></a><br><span class="muted">{E(GUIDE_BLURBS[h])}</span></li>' for h, t in GUIDES)
+    items = []
+    for h, t in GUIDES:
+        cat = GUIDE_CATEGORIES.get(h, "Guide")
+        items.append(
+            f'<li><a href="{h}"><strong>{E(t)}</strong></a>'
+            f'<br><span class="guide-meta"><span class="guide-cat">{E(cat)}</span></span>'
+            f'<br><span class="muted">{E(guide_blurb(h))}</span></li>')
     body = f"""
 <article class="prose">
 {crumbs((fname, "Guides"))}
@@ -8140,7 +8337,7 @@ def build_guides_index():
 <h1>Stationery buying guides</h1>
 <p class="lede">Short, sourced guides to help you choose and find stationery that sells out. Live stock on the guides comes from the same checks as the tracker, {CHECK_FREQ}.</p>
 {signup()}
-<ul class="guide-list">{items}</ul>
+<ul class="guide-list">{"".join(items)}</ul>
 {lamy_see_also()}
 {design_index_block()}
 </article>"""
@@ -9259,7 +9456,7 @@ def build_llms_txt(updated=None):
               f"- [Lamy special and limited edition release calendar]({url_for(LAMY_SLUG + '/')}): Lamy special and limited edition pens, when each was first listed, and the authorized shops that sell them. This page is not a stock tracker."]
     L += ["", "## Guides", ""]
     for h, t in GUIDES:
-        L.append(f"- [{t}]({url_for(h)}): {GUIDE_BLURBS[h]}")
+        L.append(f"- [{t}]({url_for(h)}): {guide_blurb(h)}")
     L += ["", "## Our planners, journals and printables", "",
          f"- [Shop]({url_for('shop/')}): every planner, journal and printable we make, with sizes and formats, and a short FAQ.",
          f"- [Teachers Pay Teachers resources]({url_for(TPT_PAGE_PATH)}): all {len(TPT_PRODUCTS)} classroom printables in our Teachers Pay Teachers store.",
@@ -10340,7 +10537,7 @@ def guide_search_items():
     items = []
     for h, t in GUIDES:
         name = _search_public(t)
-        blurb = _search_public(GUIDE_BLURBS.get(h, ""))
+        blurb = _search_public(guide_blurb(h) if h in GUIDE_BLURBS else "")
         if _SEARCH_BANNED.search(name) or _SEARCH_BANNED.search(blurb):
             continue
         item = {"id": "guide-" + h.strip("/"), "n": name, "t": "g", "s": blurb, "u": "/" + h, "sh": []}

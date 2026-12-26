@@ -114,7 +114,7 @@ class PartnerOrderTests(unittest.TestCase):
         for r in rows:
             self.assertEqual(r.get("pr"), 2 if r["sid"] == "laywines" else None, r["sid"])
         js = (ROOT / "site/assets/app.js").read_text()
-        self.assertIn("(order[a.st] - order[b.st]) || ((b.pr || 0) - (a.pr || 0)) || a.s.localeCompare(b.s)", js)
+        self.assertIn("(order[displayStatus(a)] - order[displayStatus(b)]) || ((b.pr || 0) - (a.pr || 0)) || a.s.localeCompare(b.s)", js)
         bosc = site.tracker_rows([p for p in site.stock["products"] if p["store_id"] == "bosc"][:1])
         self.assertEqual(bosc[0].get("pr"), 3)
 
