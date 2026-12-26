@@ -79,7 +79,7 @@ def default_card(out, shops):
     d.text((left, y), f"We check {shops} shops for you", font=sub, fill=TERRA)
     y += 62
     x = left
-    for t in ("Hobonichi Techo 2027", "Dot grid journals", "Everyday notebooks", "Field Notes", "Limited-edition inks"):
+    for t in ("Hobonichi Techo 2027", "Dot grid journals", "Everyday notebooks", "Field Notes", "Tomoe River planners", "Limited-edition inks"):
         w = d.textlength(t, font=chip)
         if x > left and x + w + 32 > 780:  # wrap to a second row so the chips stay well clear of Clip
             x = left

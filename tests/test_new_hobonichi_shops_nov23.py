@@ -71,7 +71,7 @@ class NewHobonichiShopsTests(unittest.TestCase):
         self.assertEqual(link_only, {"blesket", "milligram", "kinousa", "kinosg", "notebooktherapy"})  # Laywine's checked again Nov 26
         checked = {s["id"] for s in self.cfg["stores"]
                    if s["products"] and s["platform"] in ("shopify", "hobonichi") and not s.get("link_only")}
-        self.assertEqual(len(checked), 30)  # +ARCH Art Supplies Dec 21, 2026; +Bosc Dec 12, 2026; Laywine's back Nov 26 (written permission); 25 after Laywine's and Notebook Therapy went link-only, +Minimaru +Take Note
+        self.assertEqual(len(checked), 34)  # +4 indie Tomoe River planner brand stores, Dec 26, 2026
 
     def test_a_new_listing_is_a_first_observation_not_a_restock(self):
         rec = dict(checked_at="2026-11-23T09:00:00+00:00", status="in_stock", store_id="zakkajoy", store="Zakka Joy",

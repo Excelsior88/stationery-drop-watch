@@ -143,8 +143,8 @@ class StatusPaletteTests(unittest.TestCase):
 
 class CountryFilterSourceTests(unittest.TestCase):
     def test_region_map_comes_from_stores_json(self):
-        self.assertEqual(set(site.REGION_NAME), {"US", "CA", "SG", "UK", "AU", "JP"})
-        self.assertEqual(set(site.REGION.values()), {"US", "CA", "SG", "UK", "AU", "JP"})
+        self.assertEqual(set(site.REGION_NAME), {"US", "CA", "SG", "UK", "AU", "JP", "TW"})
+        self.assertEqual(set(site.REGION.values()), {"US", "CA", "SG", "UK", "AU", "JP", "TW"})
         fixes = {}
         for store in site.stores["stores"]:
             raw = (store.get("country") or "").split()[0] if (store.get("country") or "").split() else ""
@@ -154,7 +154,7 @@ class CountryFilterSourceTests(unittest.TestCase):
 
     def test_countries_present_accepts_a_one_shot_iterable(self):
         ids = (p["store_id"] for p in site.hobo_products() + [r for r in site.LINK_ROWS if site.section_of(r) == "hobonichi"])
-        self.assertEqual(site.countries_present(ids), ["US", "CA", "SG", "UK", "AU", "JP"])
+        self.assertEqual(site.countries_present(ids), ["US", "CA", "SG", "UK", "AU", "JP"])  # Hobonichi shops; TW is TAKE A NOTE only
 
     def test_filter_omits_a_country_the_page_does_not_use(self):
         dot = site.countries_present(p["store_id"] for p in site.section_products("dotgrid"))

@@ -41,7 +41,7 @@ class LabelInNameTests(unittest.TestCase):
     def test_home_hub_cards_name_includes_visible_text(self):
         html = site.build_index()
         cards = re.findall(r'<li class="hub-card"><a href="[^"]+">(.*?)</a>', html, re.S)
-        self.assertEqual(len(cards), 5)
+        self.assertEqual(len(cards), 6)
         self.assertNotIn("aria-labelledby=\"hub-h-", html)
         for inner in cards:
             name = norm(visible_text(inner))

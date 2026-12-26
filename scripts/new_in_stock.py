@@ -46,7 +46,7 @@ LINK_ONLY_STORES = _link_only_ids()
 # on Dec 12, 2026 until facts.py, send_email.py and a Kit tag handled "fieldnotes"; all three do now (Kit tag field-notes,
 # 27299974, owner t3046u), so Field Notes restocks go to that tag only and the hold is empty. Add a section here again if a
 # new tracker lands before its Kit tag and alert routing exist.
-ALERT_HOLD_SECTIONS = ()
+ALERT_HOLD_SECTIONS = ("tomoe",)  # hold until Kit tag tomoe-river-planners and box alert routing exist
 
 
 def held(change):
