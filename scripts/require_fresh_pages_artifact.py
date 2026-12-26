@@ -13,6 +13,9 @@ The artifact must also be built from main's current code. A checker run that sta
 older main (PR #261 incident, Dec 16, 2026) is refused when main has gained a code commit
 since the commit the artifact records in data/build-source.json. Data commits by the stock
 bot do not count, so they still deploy.
+
+Immediately before promotion, stock and ink observation times are compared with the live
+release. An older code build must not overwrite fresher stock or ink data.
 """
 import json, os, re, shutil, sys, tarfile, urllib.request, datetime as dt
 from pathlib import Path
@@ -87,6 +90,24 @@ def _load_stock(stock_path):
     return started, finished
 
 
+def _load_ink(ink_path):
+    if not ink_path.is_file() or ink_path.stat().st_size == 0:
+        return None, None
+    try:
+        ink = json.loads(ink_path.read_text())
+    except (OSError, json.JSONDecodeError):
+        raise DeployRefused("refusing deploy: artifact ink stock.json is missing or corrupt") from None
+    if not isinstance(ink, dict):
+        raise DeployRefused("refusing deploy: artifact ink stock.json is missing or corrupt")
+    if ink.get("run_started") is None and ink.get("run_finished") is None:
+        return None, None
+    started = _parse_time(ink.get("run_started"), "ink run_started")
+    finished = _parse_time(ink.get("run_finished"), "ink run_finished")
+    if finished < started:
+        raise DeployRefused("refusing deploy: ink run_finished is before run_started")
+    return started, finished
+
+
 def _require_site_files(out_dir):
     for name in ("index.html", "404.html"):
         path = out_dir / name
@@ -94,21 +115,21 @@ def _require_site_files(out_dir):
             raise DeployRefused(f"refusing deploy: artifact has no {name}")
 
 
-def _require_stock_time(stock_started, stock_finished, run_started, run_updated, trigger_event):
+def _require_stock_time(stock_started, stock_finished, run_started, run_updated, trigger_event, label="stock"):
     """A scrape's stock check must fall inside that run. A push ships the committed check."""
     window_end = run_updated + SKEW
     if trigger_event == "push":
         if stock_started <= window_end and stock_finished <= window_end:
             return
         raise DeployRefused(
-            "refusing deploy: stock run_finished "
+            f"refusing deploy: {label} run_finished "
             f"{stock_finished.isoformat()} is after this code deploy "
             f"{run_started.isoformat()}..{run_updated.isoformat()}")
     window_start = run_started - SKEW
     if window_start <= stock_started <= window_end and window_start <= stock_finished <= window_end:
         return
     raise DeployRefused(
-        "refusing deploy: stock run_finished "
+        f"refusing deploy: {label} run_finished "
         f"{stock_finished.isoformat()} is outside the checker run "
         f"{run_started.isoformat()}..{run_updated.isoformat()}")
 
@@ -142,6 +163,9 @@ def accept(tar_path, out_dir, event_name, conclusion, branch, run_id, head_sha, 
         _require_site_files(staging)
         stock_started, stock_finished = _load_stock(staging / "data" / "stock.json")
         _require_stock_time(stock_started, stock_finished, run_started, run_updated, trigger_event)
+        ink_started, ink_finished = _load_ink(staging / "data" / "inks" / "stock.json")
+        if ink_finished is not None:
+            _require_stock_time(ink_started, ink_finished, run_started, run_updated, trigger_event, label="ink")
     except Exception:
         shutil.rmtree(staging, ignore_errors=True)
         raise
@@ -223,6 +247,54 @@ def _github(path):
         raise DeployRefused(f"refusing deploy: could not compare the artifact source with main ({exc})") from None
 
 
+LIVE_ORIGIN = "https://stationerydropwatch.com"
+
+
+def _observation_finished(doc, label):
+    if not isinstance(doc, dict):
+        raise DeployRefused(f"refusing deploy: live {label} is missing or corrupt")
+    return _parse_time(doc.get("run_finished"), f"live {label} run_finished")
+
+
+def fetch_live_json(path, opener=None):
+    req = urllib.request.Request(
+        LIVE_ORIGIN + path,
+        headers={"Cache-Control": "no-cache", "Pragma": "no-cache", "User-Agent": "stationery-drop-watch-deploy-guard"},
+    )
+    open_ = opener or urllib.request.urlopen
+    try:
+        with open_(req, timeout=20) as resp:
+            return json.load(resp)
+    except Exception as exc:
+        raise DeployRefused(f"refusing deploy: could not read live {path} ({exc})") from None
+
+
+def older_than_live(out_dir, live_stock=None, live_ink=None, fetch=None):
+    """Refuse an artifact whose stock or ink observation is older than the live release."""
+    out_dir = Path(out_dir)
+    fetch = fetch or fetch_live_json
+    artifact_stock = json.loads((out_dir / "data" / "stock.json").read_text())
+    artifact_stock_finished = _parse_time(artifact_stock.get("run_finished"), "artifact stock run_finished")
+    live_stock = live_stock if live_stock is not None else fetch("/data/stock.json")
+    live_stock_finished = _observation_finished(live_stock, "stock")
+    if artifact_stock_finished < live_stock_finished:
+        raise DeployRefused(
+            "refusing deploy: artifact stock "
+            f"{artifact_stock_finished.isoformat()} is older than live stock {live_stock_finished.isoformat()}")
+    ink_path = out_dir / "data" / "inks" / "stock.json"
+    if ink_path.is_file():
+        artifact_ink = json.loads(ink_path.read_text())
+        if artifact_ink.get("run_finished"):
+            artifact_ink_finished = _parse_time(artifact_ink.get("run_finished"), "artifact ink run_finished")
+            live_ink = live_ink if live_ink is not None else fetch("/data/inks/stock.json")
+            live_ink_finished = _observation_finished(live_ink, "ink")
+            if artifact_ink_finished < live_ink_finished:
+                raise DeployRefused(
+                    "refusing deploy: artifact ink "
+                    f"{artifact_ink_finished.isoformat()} is older than live ink {live_ink_finished.isoformat()}")
+    return artifact_stock_finished
+
+
 def current(out_dir, head_sha, compare_fn=None, files_fn=None):
     """Return (source_sha, newer code commits on main). Non-empty means the artifact is superseded."""
     source = _source_sha(out_dir, head_sha)
@@ -262,15 +334,26 @@ def main(argv):
             preflight(*env)
             source, newer = current(argv[2], env[4])
             superseded = bool(newer)
-            if superseded:
+            if not superseded:
+                try:
+                    older_than_live(argv[2])
+                except DeployRefused as exc:
+                    superseded = True
+                    print(f"::warning::Not deploying: {exc}")
+            if superseded and newer:
                 print(f"::warning::Not deploying: this artifact was built from {source[:7]}, and main has "
                       f"newer code ({'; '.join(newer[:5])}). That code's own run deploys it.")
-            else:
-                print(f"Artifact source {source[:7]} has main's current code.")
+            elif not superseded:
+                print(f"Artifact source {source[:7]} has main's current code and is not older than the live stock or ink.")
             out = os.environ.get("GITHUB_OUTPUT")
             if out:
                 with open(out, "a", encoding="utf-8") as fh:
                     fh.write(f"superseded={'true' if superseded else 'false'}\n")
+        elif command == "live-guard":
+            if len(argv) != 3:
+                raise DeployRefused("refusing deploy: live-guard needs the site directory")
+            older_than_live(argv[2])
+            print("Site stock and ink observations are not older than the live release.")
         else:
             raise DeployRefused("refusing deploy: unknown command")
     except DeployRefused as exc:

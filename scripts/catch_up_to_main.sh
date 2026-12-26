@@ -11,6 +11,7 @@ if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
 fi
 results=$(mktemp -d)
 for f in data/stock.json data/changes.json data/robots-blocks.json data/dead-links.json \
+         data/pending-webhooks.json data/robots-cache.json \
          data/inks/stock.json data/inks/changes.json data/inks/retired.json; do
   if [ -f "$f" ]; then
     mkdir -p "$results/$(dirname "$f")"

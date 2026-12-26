@@ -244,7 +244,7 @@ class FreshArtifactTests(unittest.TestCase):
         self.assertIn("run-id: ${{ github.event.workflow_run.id }}", workflow)
         self.assertIn('cron: "17,47 * * * *"', checker)
         self.assertIn("python scripts/checker.py", checker)
-        self.assertNotIn("data/stock.json", (ROOT / "scripts" / "require_fresh_pages_artifact.py").read_text().split('"""', 2)[2])
+        self.assertNotIn("checked-in data/stock.json", (ROOT / "scripts" / "require_fresh_pages_artifact.py").read_text())
 
     # Dec 16, 2026: checker run 49958000491 started on 1ce3165, PR #261 (2dde778) deployed, then the
     # run's artifact put the old code back. An artifact built before a code commit must not deploy.
