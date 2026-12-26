@@ -1153,18 +1153,21 @@ def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None,
         f'<span class="strip-radio-copy"><span class="strip-radio-label">Daily roundup</span>'
         f'<span class="strip-radio-desc">Once-a-day evening roundup (8:30 PM ET) — a single email covering only the trackers you picked, with what\'s still in stock and what\'s already sold out.</span></span></label>'
         f'</div>'
-        f'<p class="item-cadence-note" hidden>Single-item alerts go out right away when that item restocks.</p>'
+        f'<p class="item-cadence-note" hidden>Item alerts go out right away when those items restock.</p>'
         f'</fieldset>')
     return f"""<section class="signup-strip{extra}" id="{sid}" aria-label="{E(label)}">
   {kicker_html}<form class="signup-form kit-signup-form" action="{SIGNUP_ACTION}" method="post" data-turnstile="1">
     <label class="strip-label" for="{eid}">{E(label)}</label>
     <div class="item-watch" hidden>
-      <p class="item-watch-pill">Watching just this item: <span class="item-watch-label"></span></p>
+      <p class="item-watch-count">Watching 0 of 10 items</p>
+      <ul class="item-watch-chips" aria-label="Watched items"></ul>
+      <p class="item-watch-limit" hidden>You can watch up to 10 items at once. Remove one to add another.</p>
       <button type="button" class="item-watch-clear">Watch full tracker instead</button>
     </div>
     <input type="hidden" name="item" value="">
+    <div class="item-watch-fields" hidden></div>
     <input id="{eid}" type="email" name="email_address" aria-label="{E(label)}" placeholder="you@example.com" required autocomplete="email">
-    <fieldset class="strip-trackers"><legend>Email me about</legend>{boxes}<p class="strip-item-hint">Pick whole trackers, or click Alert me on any product to get alerts for just that item.</p></fieldset>
+    <fieldset class="strip-trackers"><legend>Email me about</legend>{boxes}<p class="strip-item-hint">Pick whole trackers, or click Alert me on up to 10 products to get instant alerts for just those items.</p></fieldset>
     {cadence}
     <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="compact"></div>
@@ -1178,12 +1181,13 @@ def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None,
 </section>{tip}"""
 
 def item_alert_button(cid, label=None, text="Alert me"):
-    """Subtle control that switches the page's single signup form into single-item mode. Not a form."""
+    """Subtle control that adds a product to the page's single signup form watch list. Not a form."""
     if not cid or cid not in CANON_IDS:
         return ""
     label = label or CANON_LABEL[cid]
     return (f'<button type="button" class="alert-item-btn" data-alert-item="{E(cid)}" '
-            f'data-alert-label="{E(label)}" aria-label="{E("Alert me about " + label)}">{E(text)}</button>')
+            f'data-alert-label="{E(label)}" data-alert-text="{E(text)}" aria-pressed="false" '
+            f'aria-label="{E("Alert me about " + label)}">{E(text)}</button>')
 
 def design_canonical_ids(d):
     """Canonical ids covered by a design page, in stores.json order."""
@@ -2438,7 +2442,7 @@ def build_privacy():
 <p class="lede">What this site collects, who handles it, and how to reach us. In short: your email address if you sign up for alerts, plus page-view and performance statistics from Cloudflare Web Analytics. The site sets no cookies and runs no ad trackers.</p>
 <h2>Email alerts (Kit)</h2>
 <p>If you sign up for restock alerts, your email address and the trackers you pick (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes, Tomoe River planners) go to <a href="https://kit.com" target="_blank" rel="noopener">Kit</a>, the service that stores the list and sends the emails. Kit sends a confirmation email first; we only add the address to the list after you click the link. We use it only to send restock alerts for the trackers you chose and occasional site updates. Every email has an unsubscribe link, and you can also email us to be removed. Kit's own privacy policy is at <a href="https://kit.com/privacy" target="_blank" rel="noopener">kit.com/privacy</a>.</p>
-<p>If you pick a single item instead of a full tracker, we store that item's tag in Kit so we only email you when that specific item restocks.</p>
+<p>If you pick specific items (up to 10) instead of a full tracker, we store those items' tags in Kit so we only email you when those items restock.</p>
 <p>When you sign up you choose how often we email you. Instant alerts send every restock right away, which can mean multiple emails per day when items drop. Daily roundup is one evening email at 8:30 PM ET covering only the trackers you picked, with what's still in stock and what's already sold out. You can switch later from a link in a restock email. That link opens stationerydropwatch.com/api/email-prefs with your address filled in. Opening the link does not change anything: the page asks you to confirm the switch and complete a Cloudflare Turnstile check, and we update Kit only after that. The preference page does not store your email address.</p>
 <p>Kit tracks basic email opens and link clicks, for example through Kit tracking links such as click.kit-mail3.com and a standard open pixel, so we can see whether restock alerts are read and clean out inactive addresses. Those are email delivery stats, separate from this website, which sets no cookies and runs no ad trackers.</p>
 <p>Clicking unsubscribe stops future alerts by placing your address on a suppression list so we don't re-email you, whereas emailing {mailto_email()} permanently deletes your record.</p>

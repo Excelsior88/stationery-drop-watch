@@ -65,7 +65,8 @@ class SingleItemAlertTests(unittest.TestCase):
             self.assertEqual(html.count("kit-signup-form"), 1, rel)
             self.assertEqual(html.count('data-turnstile="1"'), 1, rel)
             self.assertIn('name="item"', html, rel)
-            self.assertIn("Watching just this item:", html, rel)
+            self.assertIn("Watching 0 of 10 items", html, rel)
+            self.assertIn("You can watch up to 10 items at once. Remove one to add another.", html, rel)
             self.assertIn("Watch full tracker instead", html, rel)
 
     def test_item_alert_triggers_use_known_canonical_ids(self):
@@ -93,18 +94,24 @@ class SingleItemAlertTests(unittest.TestCase):
         self.assertIn('name="item"', doc)
         self.assertEqual(doc.count("kit-signup-form"), 1)
         self.assertNotIn("<form", doc.split("kit-signup-form", 1)[1].split("</form>", 1)[1])
-        self.assertIn("Single-item alerts go out right away when that item restocks.", doc)
+        self.assertIn("Item alerts go out right away when those items restock.", doc)
         self.assertIn('class="item-cadence-note"', doc)
-        self.assertIn("Pick whole trackers, or click Alert me on any product to get alerts for just that item.", doc)
+        self.assertIn("Pick whole trackers, or click Alert me on up to 10 products to get instant alerts for just those items.", doc)
         self.assertEqual(doc.count('class="strip-item-hint"'), 1)
+        self.assertIn("Watching 0 of 10 items", doc)
+        self.assertIn("You can watch up to 10 items at once. Remove one to add another.", doc)
         js = (ROOT / "site/assets/app.js").read_text(encoding="utf-8")
         self.assertIn('payload.set("cadence", watchingItem ? "instant"', js)
         self.assertIn("daily.disabled = true", js)
+        self.assertIn("ITEM_WATCH_LIMIT = 10", js)
+        self.assertIn('input.name = "items[]"', js)
+        self.assertIn("Added ✓", js)
         css = (ROOT / "site/assets/style.css").read_text(encoding="utf-8")
         self.assertIn(".signup-form.item-mode .strip-radio-daily{display:none}", css)
         self.assertIn(".signup-form.item-mode .strip-trackers{display:none}", css)
         src = (SITE / "functions" / "api" / "subscribe.js").read_text(encoding="utf-8")
-        self.assertIn('const cadence = item ? "instant" : cadenceOf(body.cadence);', src)
+        self.assertIn('const cadence = items.length ? "instant" : cadenceOf(body.cadence);', src)
+        self.assertIn("MAX_WATCH_ITEMS = 10", src)
 
 
 if __name__ == "__main__":

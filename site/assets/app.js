@@ -62,6 +62,20 @@
   // Anything else (javascript:, data:, http:, protocol-relative) becomes "#". build_site.py checks the same rule.
   const safeHref = u => { const s = String(u ?? "").trim(); return /^(?:https:\/\/|\/(?![\/\\]))/i.test(s) ? s : "#"; };
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const ITEM_WATCH_LIMIT = 10;
+  const watchedItems = [];
+  function syncAlertButtons() {
+    const selected = new Set(watchedItems.map(it => it.id));
+    document.querySelectorAll("[data-alert-item]").forEach(btn => {
+      const id = btn.getAttribute("data-alert-item") || "";
+      const on = selected.has(id);
+      if (!btn.getAttribute("data-alert-text")) btn.setAttribute("data-alert-text", (btn.textContent || "").trim());
+      const idle = btn.getAttribute("data-alert-text") || "Alert me";
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.classList.toggle("is-added", on);
+      btn.textContent = on ? "Added ✓" : idle;
+    });
+  }
   const dataEl = document.getElementById("stock-data");
   // The tracker's rows are a separate, content-hashed file (data-src); older pages carry them inline.
   // If the file can't be loaded, the server-rendered table from <noscript> is shown instead.
@@ -159,7 +173,7 @@
       const shopsHtml = ls.map(r => `<li><span class="compare-shop"><a href="${esc(safeHref(r.u))}" target="_blank" rel="noopener">${esc(r.s)}</a>${r.rg ? ` <span class="region" title="Shop's home country">${esc(r.rg)}</span> ` : ""}${r.p && r.p !== r.gn ? `<span class="sub variant">${esc(r.p)}</span>` : ""}${r.title && r.title !== r.gn && r.title !== r.p ? `<span class="sub">${esc(r.title)}</span>` : ""}</span>${statusBadge(r.st)}${r.on && r.st === "sold_out" ? `<span class="official-note">${esc(r.on)}</span>` : ""}</li>`).join("");
       const restockBadge = h.rl ? `<span class="badge restock-count">${esc(h.rl)}</span>` : "";
       const alertBtn = h.c && /^[A-Za-z][\w-]*$/.test(h.c)
-        ? `<button type="button" class="alert-item-btn" data-alert-item="${esc(h.c)}" data-alert-label="${esc(h.gn)}" aria-label="${esc("Alert me about " + h.gn)}">Alert me</button>`
+        ? `<button type="button" class="alert-item-btn" data-alert-item="${esc(h.c)}" data-alert-label="${esc(h.gn)}" data-alert-text="Alert me" aria-pressed="false" aria-label="${esc("Alert me about " + h.gn)}">Alert me</button>`
         : "";
       return `<article class="compare"${anchor}><header class="compare-head"><h3>${h.dp && !h.dpl ? `<a href="${esc(safeHref(h.dp))}">${esc(h.gn)}</a>` : esc(h.gn)}</h3>${restockBadge}${alertBtn}<p class="compare-tally">${esc(shopTally(ls))}</p><p class="sub">${bits.join(" \u00b7 ")}</p>${soldEverywhereNote(ls)}</header><ul class="compare-shops">${shopsHtml}</ul></article>`;
     }
@@ -233,6 +247,7 @@
         }).join("");
       }
       box.innerHTML = html;
+      syncAlertButtons();
       if (honorHash) openHashTarget(false);
       const countEl = $("count");
       if (countEl) countEl.textContent = `Showing ${n} of ${out.length} matching listings in ${groups.length} ${groups.length === 1 ? "product" : "products"} (${rows.filter(r => r.st !== "link_only").length} tracked${rows.some(r => r.st === "link_only") ? ", " + rows.filter(r => r.st === "link_only").length + " link only" : ""})`;
@@ -512,11 +527,10 @@
         status.append(" Unsubscribed before? ", a, ".");
       };
       const tokenOf = () => (form.querySelector("[name=cf-turnstile-response]") || {}).value || "";
-      const itemInput = form.querySelector("input[name=item]");
       form.addEventListener("submit", async e => {
         e.preventDefault();
         if (btn.disabled) return;
-        const watchingItem = !!(itemInput && itemInput.value);
+        const watchingItem = watchedItems.length > 0;
         if (!watchingItem && ![...form.querySelectorAll("input[name='tags[]']")].some(c => c.checked)) { say("Pick at least one tracker so we know what to email you about.", false); return; }
         btn.disabled = true; status.hidden = true;
         for (let i = 0; i < 40 && !tokenOf(); i++) await new Promise(r => setTimeout(r, 250));
@@ -535,20 +549,54 @@
       });
     });
     const signupForm = document.querySelector("form.kit-signup-form");
-    const setItemMode = (item, label) => {
+    const writeItemFields = () => {
       if (!signupForm) return;
       const itemInput = signupForm.querySelector("input[name=item]");
+      const fields = signupForm.querySelector(".item-watch-fields");
+      if (itemInput) itemInput.value = watchedItems[0] ? watchedItems[0].id : "";
+      if (!fields) return;
+      fields.replaceChildren();
+      watchedItems.forEach(it => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = "items[]";
+        input.value = it.id;
+        fields.appendChild(input);
+      });
+    };
+    const renderWatch = (opts) => {
+      if (!signupForm) return;
       const watch = signupForm.querySelector(".item-watch");
-      const watchLabel = signupForm.querySelector(".item-watch-label");
-      if (!itemInput || !watch || !watchLabel) return;
-      itemInput.value = item || "";
-      watchLabel.textContent = label || "";
-      watch.hidden = !item;
-      signupForm.classList.toggle("item-mode", !!item);
+      const count = signupForm.querySelector(".item-watch-count");
+      const chips = signupForm.querySelector(".item-watch-chips");
+      const limitNote = signupForm.querySelector(".item-watch-limit");
+      if (!watch || !count || !chips) return;
+      const n = watchedItems.length;
+      const watching = n > 0;
+      watch.hidden = !watching;
+      signupForm.classList.toggle("item-mode", watching);
+      count.textContent = `Watching ${n} of ${ITEM_WATCH_LIMIT} items`;
+      chips.replaceChildren();
+      watchedItems.forEach(it => {
+        const li = document.createElement("li");
+        li.className = "item-watch-chip";
+        const label = document.createElement("span");
+        label.className = "item-watch-chip-label";
+        label.textContent = it.label;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "item-watch-remove";
+        remove.setAttribute("data-remove-item", it.id);
+        remove.setAttribute("aria-label", "Remove " + it.label);
+        remove.textContent = "×";
+        li.append(label, remove);
+        chips.appendChild(li);
+      });
+      if (limitNote && !(opts && opts.keepLimit)) limitNote.hidden = true;
       const instant = signupForm.querySelector('input[name=cadence][value=instant]');
       const daily = signupForm.querySelector('input[name=cadence][value=daily]');
       const cadenceNote = signupForm.querySelector(".item-cadence-note");
-      if (item) {
+      if (watching) {
         if (instant) instant.checked = true;
         if (daily) { daily.checked = false; daily.disabled = true; }
         if (cadenceNote) cadenceNote.hidden = false;
@@ -556,25 +604,62 @@
         if (daily) daily.disabled = false;
         if (cadenceNote) cadenceNote.hidden = true;
       }
-      const box = document.getElementById("alerts") || signupForm;
-      const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      box.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
-      const email = signupForm.querySelector("input[type=email]");
-      if (email) email.focus({ preventScroll: true });
+      writeItemFields();
+      syncAlertButtons();
+      if (opts && opts.scroll) {
+        const box = document.getElementById("alerts") || signupForm;
+        const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        box.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+        const email = signupForm.querySelector("input[type=email]");
+        if (email) email.focus({ preventScroll: true });
+      }
+    };
+    const addWatchedItem = (item, label) => {
+      if (!signupForm || !item) return;
+      const limitNote = signupForm.querySelector(".item-watch-limit");
+      if (watchedItems.some(it => it.id === item)) {
+        renderWatch({ scroll: true });
+        return;
+      }
+      if (watchedItems.length >= ITEM_WATCH_LIMIT) {
+        if (limitNote) limitNote.hidden = false;
+        renderWatch({ scroll: true, keepLimit: true });
+        if (limitNote) limitNote.hidden = false;
+        return;
+      }
+      watchedItems.push({ id: item, label: label || item });
+      renderWatch({ scroll: true });
+    };
+    const removeWatchedItem = (item) => {
+      const idx = watchedItems.findIndex(it => it.id === item);
+      if (idx < 0) return;
+      watchedItems.splice(idx, 1);
+      renderWatch({ scroll: false });
+    };
+    const clearWatchedItems = () => {
+      watchedItems.splice(0, watchedItems.length);
+      renderWatch({ scroll: false });
     };
     document.addEventListener("click", ev => {
       const trigger = ev.target.closest && ev.target.closest("[data-alert-item]");
       if (trigger) {
         ev.preventDefault();
-        setItemMode(trigger.getAttribute("data-alert-item") || "", trigger.getAttribute("data-alert-label") || "");
+        addWatchedItem(trigger.getAttribute("data-alert-item") || "", trigger.getAttribute("data-alert-label") || "");
+        return;
+      }
+      const remove = ev.target.closest && ev.target.closest("[data-remove-item]");
+      if (remove && signupForm && signupForm.contains(remove)) {
+        ev.preventDefault();
+        removeWatchedItem(remove.getAttribute("data-remove-item") || "");
         return;
       }
       const clear = ev.target.closest && ev.target.closest(".item-watch-clear");
       if (clear && signupForm && signupForm.contains(clear)) {
         ev.preventDefault();
-        setItemMode("", "");
+        clearWatchedItems();
       }
     });
+    syncAlertButtons();
   }
   // Brand jump links (dot grid, everyday notebooks, Field Notes, limited inks): open that block and scroll to it.
   // Instantly when the reader prefers reduced motion. A block hidden by a filter does not move.

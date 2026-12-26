@@ -3,9 +3,10 @@
 // Kit: create the subscriber as "inactive", add it to the double opt-in form (this is the call that makes Kit send its
 // confirmation email), then apply the chosen tracker tag ids and the matching cadence tag. Instant signups also get a
 // hidden instant:<tracker> mirror tag per chosen tracker, so a later Kit `any` filter can mix tracker-wide instant
-// alerts with item tags. A valid `item` (canonical id from the build allowlist) applies item:<canonical_id> plus
-// instant-alerts only: any cadence field is ignored, and there is no tracker tag and no instant:<tracker> mirror,
-// so the address stays out of whole-tracker blasts.
+// alerts with item tags. Valid `items[]` (or a single `item`, for older clients) are canonical ids from the build
+// allowlist, deduped, and capped at 10. Each applies item:<canonical_id>, plus instant-alerts only: any cadence
+// field is ignored, and there is no tracker tag and no instant:<tracker> mirror, so the address stays out of
+// whole-tracker blasts.
 // Tags can be applied before confirmation (checked Nov 22, 2026).
 // Secrets (Pages environment secrets, never committed): KIT_API_KEY, TURNSTILE_SECRET.
 import { tooManyRequests, RATE_LIMIT } from "../_rate-limit.js";
@@ -31,6 +32,7 @@ const MSG = {
   email: "That email address doesn't look right. Please check it and try again.",
   tags: "Pick at least one tracker so we know what to email you about.",
   item: "That item isn't one we track. Please pick an item from the tracker.",
+  itemLimit: "You can watch up to 10 items at once. Remove one to add another.",
   check: "The anti-spam check didn't pass. Please reload the page and try again. It needs JavaScript and a browser that can run Cloudflare Turnstile.",
   origin: "That request didn't come from our site.",
   upstream: "We couldn't add you just now. Please try again in a few minutes.",
@@ -69,19 +71,37 @@ async function readBody(request) {
   if (ct.includes("application/json")) {
     const j = await request.json();
     const tags = Array.isArray(j.tags) ? j.tags : Array.isArray(j["tags[]"]) ? j["tags[]"] : [];
-    return { email: j.email_address || j.email, tags, token: j["cf-turnstile-response"] || j.token, trap: j.website, cadence: j.cadence, item: j.item };
+    const items = Array.isArray(j.items) ? j.items : Array.isArray(j["items[]"]) ? j["items[]"] : (j.items != null && j.items !== "" ? [j.items] : []);
+    return { email: j.email_address || j.email, tags, token: j["cf-turnstile-response"] || j.token, trap: j.website, cadence: j.cadence, item: j.item, items };
   }
   const f = await request.formData();
-  return { email: f.get("email_address"), tags: f.getAll("tags[]").concat(f.getAll("tags")), token: f.get("cf-turnstile-response"), trap: f.get("website"), cadence: f.get("cadence"), item: f.get("item") };
+  return { email: f.get("email_address"), tags: f.getAll("tags[]").concat(f.getAll("tags")), token: f.get("cf-turnstile-response"), trap: f.get("website"), cadence: f.get("cadence"), item: f.get("item"), items: f.getAll("items[]").concat(f.getAll("items")) };
 }
 
 const ITEM_RE = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
-// Empty / missing item means a tracker-wide signup. Any other value must be a known canonical id.
-function parseItem(value) {
-  const item = String(value || "").trim();
-  if (!item) return "";
-  if (!ITEM_RE.test(item) || !CANONICAL_ITEMS.has(item)) return null;
-  return item;
+const MAX_WATCH_ITEMS = 10;
+function rawItemValues(body) {
+  const out = [];
+  if (Array.isArray(body.items)) out.push(...body.items);
+  else if (body.items != null && body.items !== "") out.push(body.items);
+  if (body.item != null && body.item !== "") out.push(body.item);
+  return out;
+}
+// Empty / missing items means a tracker-wide signup. Every provided value must be a known canonical id.
+// Duplicate ids collapse to one. More than 10 unique ids is rejected.
+function parseItems(body) {
+  const seen = new Set();
+  const items = [];
+  for (const value of rawItemValues(body)) {
+    const item = String(value || "").trim();
+    if (!item) continue;
+    if (!ITEM_RE.test(item) || !CANONICAL_ITEMS.has(item)) return { error: "invalid", items: [] };
+    if (seen.has(item)) continue;
+    seen.add(item);
+    items.push(item);
+    if (items.length > MAX_WATCH_ITEMS) return { error: "limit", items };
+  }
+  return { items };
 }
 
 function cadenceOf(value) {
@@ -132,11 +152,13 @@ export async function onRequest(context) {
 
   const email = String(body.email || "").trim().toLowerCase();
   if (email.length > 254 || !EMAIL_RE.test(email)) return reply(request, 400, false, MSG.email);
-  const item = parseItem(body.item);
-  if (item === null) return reply(request, 400, false, MSG.item);
+  const parsedItems = parseItems(body);
+  if (parsedItems.error === "invalid") return reply(request, 400, false, MSG.item);
+  if (parsedItems.error === "limit") return reply(request, 400, false, MSG.itemLimit);
+  const items = parsedItems.items;
   const tags = [...new Set(body.tags.map(String).filter((t) => Object.hasOwn(TAGS, t)))];
-  // Single-item signups do not need a tracker checkbox. Tracker-wide signups still do.
-  if (!item && !tags.length) return reply(request, 400, false, MSG.tags);
+  // Item-watch signups do not need a tracker checkbox. Tracker-wide signups still do.
+  if (!items.length && !tags.length) return reply(request, 400, false, MSG.tags);
 
   if (!env.KIT_API_KEY || !env.TURNSTILE_SECRET) return reply(request, 503, false, MSG.upstream);
   if (!body.token) return reply(request, 400, false, MSG.check);
@@ -160,17 +182,19 @@ export async function onRequest(context) {
     if (sub.state !== "inactive") return reply(request, 200, true, MSG.ok);
     const added = await kit(env, `/forms/${KIT_FORM_ID}/subscribers/${sub.id}`, { referrer: "https://stationerydropwatch.com/" });
     if (added.status !== 200 && added.status !== 201) return reply(request, 502, false, MSG.upstream);
-    // Single-item watchers always get instant-alerts, even if the request asked for daily-roundup.
-    const cadence = item ? "instant" : cadenceOf(body.cadence);
+    // Item watchers always get instant-alerts, even if the request asked for daily-roundup.
+    const cadence = items.length ? "instant" : cadenceOf(body.cadence);
     const cadenceTag = CADENCE_TAGS[cadence];
-    if (item) {
-      // Allowlisted id only: never pass raw request text into POST /v4/tags.
-      const ensured = await kit(env, "/tags", { name: `item:${item}` });
-      if (ensured.status !== 200 && ensured.status !== 201) return reply(request, 502, false, MSG.upstream);
-      const itemTagId = ensured.data && ensured.data.tag && ensured.data.tag.id;
-      if (!itemTagId) return reply(request, 502, false, MSG.upstream);
-      const itemTagged = await kit(env, `/tags/${itemTagId}/subscribers/${sub.id}`, {});
-      if (itemTagged.status !== 200 && itemTagged.status !== 201) return reply(request, 502, false, MSG.upstream);
+    if (items.length) {
+      // Allowlisted ids only: never pass raw request text into POST /v4/tags.
+      for (const item of items) {
+        const ensured = await kit(env, "/tags", { name: `item:${item}` });
+        if (ensured.status !== 200 && ensured.status !== 201) return reply(request, 502, false, MSG.upstream);
+        const itemTagId = ensured.data && ensured.data.tag && ensured.data.tag.id;
+        if (!itemTagId) return reply(request, 502, false, MSG.upstream);
+        const itemTagged = await kit(env, `/tags/${itemTagId}/subscribers/${sub.id}`, {});
+        if (itemTagged.status !== 200 && itemTagged.status !== 201) return reply(request, 502, false, MSG.upstream);
+      }
       const cadenceTagged = await kit(env, `/tags/${cadenceTag}/subscribers/${sub.id}`, {});
       if (cadenceTagged.status !== 200 && cadenceTagged.status !== 201) return reply(request, 502, false, MSG.upstream);
     } else {
