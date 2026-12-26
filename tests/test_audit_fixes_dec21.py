@@ -63,13 +63,11 @@ class AuditFixTests(unittest.TestCase):
         self.assertGreaterEqual(guide.count('href="/dot-grid-journal-restock-tracker/#nt-tsuki-160"'), 2)
         self.assertIn("Notebook Therapy on the tracker", guide)
 
-    def test_privacy_ask_clip_heading_id_is_unique(self):
+    def test_privacy_no_longer_ships_ask_clip(self):
         doc = (SITE / "privacy" / "index.html").read_text()
-        ids = page_ids(doc)
-        self.assertEqual(ids.count("ask-clip"), 1)
-        self.assertIn('id="ask-clip-privacy"', doc)
-        self.assertIn('<div class="ask-clip" id="ask-clip">', doc)
-        self.assertNotIn("<h2 id=\"ask-clip\">", doc)
+        self.assertNotIn('id="ask-clip"', doc)
+        self.assertNotIn('id="ask-clip-privacy"', doc)
+        self.assertNotIn("Ask Clip", doc)
 
     def test_no_duplicate_ids_on_content_pages(self):
         dups = []
