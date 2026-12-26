@@ -147,7 +147,40 @@
   };
   const matchingListings = (listings, filters) => (listings || []).filter(l => listingMatches(l, filters));
   const cardMatches = (listings, filters) => matchingListings(listings, filters).length > 0;
-  window.DropWatchFilters = { parseFacets, listingMatches, matchingListings, cardMatches };
+  const checkedListings = (listings) => (listings || []).filter(l => l && l.st !== "link_only");
+  const distinctShopIds = (listings) => [...new Set(checkedListings(listings).map(l => l.s).filter(Boolean))];
+  const availabilityPhrase = (statusFilter) => statusFilter === "in_stock" ? "in stock" : "in stock or on preorder";
+  const buyableCount = (listings, statusFilter) => {
+    const rows = checkedListings(listings);
+    if (statusFilter === "in_stock") return rows.filter(l => l.st === "in_stock").length;
+    return rows.filter(l => l.st === "in_stock" || l.st === "preorder").length;
+  };
+  const listingTallyCopy = (listings, statusFilter) => {
+    const rows = checkedListings(listings);
+    return buyableCount(rows, statusFilter) + " of " + rows.length + " listings " + availabilityPhrase(statusFilter);
+  };
+  const shopNameOf = (listings, storeId) => {
+    const hit = (listings || []).find(l => l && l.s === storeId && l.n);
+    return (hit && hit.n) || storeId || "";
+  };
+  const filteredCardCopy = (listings, matched, filters) => {
+    const allShops = "All shops \u00b7 " + listingTallyCopy(listings, "");
+    if (filters && filters.store) {
+      const shopRows = checkedListings(listings).filter(l => l.s === filters.store);
+      return shopNameOf(listings, filters.store) + " \u00b7 " + listingTallyCopy(shopRows, filters.status) + " \u00b7 " + allShops;
+    }
+    const shops = distinctShopIds(matched);
+    const listingN = checkedListings(matched).length;
+    if (filters && filters.status === "sold_out") {
+      const soldShown = checkedListings(matched).filter(l => l.st === "sold_out").length;
+      const other = distinctShopIds(checkedListings(listings).filter(l => l.st === "in_stock")).length;
+      return soldShown + " sold-out listings shown \u00b7 " + other + " other shops have stock \u00b7 " + allShops;
+    }
+    return shops.length + " matching shops"
+      + " \u00b7 " + listingN + " matching " + (listingN === 1 ? "listing" : "listings")
+      + " \u00b7 " + allShops;
+  };
+  window.DropWatchFilters = { parseFacets, listingMatches, matchingListings, cardMatches, distinctShopIds, listingTallyCopy, filteredCardCopy };
   function loadDraftWatch() {
     try {
       const raw = JSON.parse(localStorage.getItem(WATCH_KEY) || "[]");
@@ -339,14 +372,12 @@
     function filteredTally(shown, full) {
       const overall = shopTally(full);
       if (!filtersActive() || shown.length === full.length) return overall;
-      const matchShops = new Set(shown.map(r => r.sid)).size;
-      const inShops = new Set(full.filter(r => r.st === "in_stock").map(r => r.sid)).size;
-      if (f.status && f.status.value === "sold_out") {
-        const soldShown = shown.filter(r => r.st === "sold_out").length;
-        const other = new Set(full.filter(r => r.st === "in_stock").map(r => r.sid)).size;
-        return soldShown + " sold-out listings shown \u00b7 " + other + " other shops have stock \u00b7 " + overall;
-      }
-      return matchShops + " matching shops \u00b7 " + inShops + " shops in stock overall \u00b7 " + overall;
+      const listings = (full || []).map(r => ({ s: r.sid, st: r.st, n: r.s }));
+      const matched = (shown || []).map(r => ({ s: r.sid, st: r.st, n: r.s }));
+      return filteredCardCopy(listings, matched, {
+        store: f.store && f.store.value,
+        status: f.status && f.status.value,
+      });
     }
     function productCard(ls, full) {
       full = full || ls;
@@ -508,6 +539,14 @@
     const empty = wrap.querySelector(".card-empty");
     const brands = [...wrap.querySelectorAll("details.brand-accordion")];
     brands.forEach(b => { const m = b.querySelector("summary [data-brand-count]"); b.dataset.fullTally = m ? m.textContent : ""; });
+    const cardShopLine = (c) => c.querySelector(".shop-names")
+      || [...c.querySelectorAll("p.muted.small")].find(p => /listings in stock/.test(p.textContent || ""));
+    cards.forEach(c => {
+      const tally = c.querySelector(".compare-tally");
+      if (tally) tally.dataset.fullHtml = tally.innerHTML;
+      const shopLine = cardShopLine(c);
+      if (shopLine) shopLine.dataset.fullHtml = shopLine.innerHTML;
+    });
     let preFilter = null;
     const qEl = form.querySelector("[data-filter=q]");
     const storeEl = form.querySelector("[data-filter=store]");
@@ -639,20 +678,32 @@
         }
         const any = !active || (rows.length ? rows.some(tr => !tr.hidden) : matched.length > 0);
         const names = c.querySelector("[data-shop-names]");
-        if (names) {
-          const shops = [...new Set((active ? matched : listings).map(l => l.n).filter(Boolean))];
-          if (shops.length) names.textContent = shops.join(", ");
-        }
+        const shopLine = cardShopLine(c);
         const tally = c.querySelector(".compare-tally");
-        if (tally && active) {
-          const full = listings.filter(l => l.st !== "link_only");
-          const inn = new Set(full.filter(l => l.st === "in_stock").map(l => l.s)).size;
-          if (status === "sold_out") tally.textContent = matched.length + " sold-out listings shown \u00b7 " + inn + " other shops have stock";
-          else tally.textContent = matched.length + " matching shops \u00b7 " + inn + " shops in stock overall";
-        } else if (tally && tally.dataset.fullTally) {
-          tally.textContent = tally.dataset.fullTally;
-        } else if (tally && !tally.dataset.fullTally) {
-          tally.dataset.fullTally = tally.textContent;
+        if (active) {
+          const copy = filteredCardCopy(listings, matched, filters);
+          if (tally) tally.textContent = copy;
+          if (shopLine) {
+            const link = shopLine.querySelector("a");
+            const href = link ? link.getAttribute("href") : "";
+            const label = link ? link.textContent : "";
+            shopLine.replaceChildren();
+            shopLine.append(document.createTextNode(copy + ". "));
+            if (href) {
+              const next = document.createElement("a");
+              next.href = href;
+              next.textContent = label;
+              shopLine.append(next);
+            }
+          } else if (names) {
+            const shops = [...new Set((matched.length ? matched : listings).map(l => l.n).filter(Boolean))];
+            if (store) names.textContent = shopNameOf(listings, store);
+            else if (shops.length) names.textContent = shops.join(", ");
+          }
+        } else {
+          if (tally && tally.dataset.fullHtml) tally.innerHTML = tally.dataset.fullHtml;
+          if (shopLine && shopLine.dataset.fullHtml) shopLine.innerHTML = shopLine.dataset.fullHtml;
+          if (window.DropWatchTime) window.DropWatchTime.showLocalTimes(c);
         }
         const keep = c.contains(form);
         c.hidden = !keep && active && !any;
@@ -699,6 +750,33 @@
           el = el.nextElementSibling;
         }
         h.hidden = !vis;
+      }
+      const inkNote = wrap.querySelector("#ink-store-note");
+      if (inkNote) {
+        if (store || qTokens.length) {
+          inkNote.hidden = false;
+          inkNote.replaceChildren();
+          if (qTokens.length) {
+            const qText = (qEl && qEl.value.trim()) || "";
+            inkNote.append(document.createTextNode(shown
+              ? 'Showing inks that match "' + qText + '". '
+              : 'No ink on the tracker matches "' + qText + '". '));
+            const all = document.createElement("a");
+            all.href = location.pathname + "#tracker";
+            all.textContent = "Show all inks";
+            inkNote.append(all);
+          } else {
+            const listed = [...wrap.querySelectorAll(".ink-card, .group-sec")].some(card => {
+              const facets = parseFacets(card.getAttribute("data-listing-facets"));
+              return facets.length ? facets.some(l => l.s === store) : (card.getAttribute("data-stores") || "").split(/\s+/).includes(store);
+            });
+            inkNote.textContent = shown ? "Showing inks this shop lists."
+              : (listed ? "This shop has no matching ink for those filters." : "This shop has no ink on the tracker.");
+          }
+        } else {
+          inkNote.hidden = true;
+          inkNote.replaceChildren();
+        }
       }
       if (empty) {
         empty.hidden = shown > 0;
@@ -1093,62 +1171,6 @@
     history.replaceState(null, "", location.pathname + location.search + "#" + b.id);
     const sum = b.querySelector("summary"); if (sum) sum.focus({ preventScroll: true });
   }));
-  // A shop link from homepage search lands on the ink tracker with ?store=. Hide the other inks.
-  // A search from the homepage lands here with ?q=: show only the inks whose words (data-q) contain every search word.
-  // Matching brand accordions open and the rest hide, the same way the dot grid tracker does while filtering.
-  const inkNote = document.getElementById("ink-store-note");
-  if (inkNote) {
-    const tracker = inkNote.closest("#tracker") || document;
-    const inkBrands = [...tracker.querySelectorAll("details.brand-accordion")];
-    inkBrands.forEach(b => { const m = b.querySelector("summary [data-brand-count]"); b.dataset.fullTally = m ? m.textContent : ""; });
-    const syncInkToggle = bindGroupToggle(tracker.querySelector("[data-group-toggle]"), tracker);
-    const params = new URLSearchParams(location.search);
-    const sid = params.get("store");
-    const inkQ = (params.get("q") || "").trim().slice(0, 100);
-    const inkWords = searchTokens(inkQ);
-    if (sid || inkWords.length) {
-      let shown = 0;
-      tracker.querySelectorAll(".ink-card").forEach(card => {
-        const hay = searchHay(card.getAttribute("data-q") || card.textContent);
-        const facets = parseFacets(card.getAttribute("data-listing-facets"));
-        const hit = (!sid || (facets.length ? facets.some(l => l.s === sid) : (card.getAttribute("data-stores") || "").split(/\s+/).includes(sid)))
-          && inkWords.every(w => hay.includes(w));
-        card.hidden = !hit;
-        if (hit) shown += 1;
-      });
-      inkBrands.forEach(b => {
-        const cards = [...b.querySelectorAll(".ink-card")].filter(c => !c.hidden);
-        const badges = cards.flatMap(c => [...c.querySelectorAll("tbody .badge")]);
-        const inn = badges.length
-          ? badges.filter(el => el.classList.contains("in_stock")).length
-          : cards.reduce((n, c) => n + Number(c.getAttribute("data-in-stock") || 0), 0);
-        const matching = badges.length
-          ? badges.length
-          : cards.reduce((n, c) => n + Number(c.getAttribute("data-listings") || 1), 0);
-        const text = inn + " in stock \u00b7 " + matching + " matching";
-        b.querySelectorAll("[data-brand-count]").forEach(el => { el.textContent = text; });
-        const pill = document.querySelector('[data-brand-jump="' + b.id + '"]');
-        if (pill) {
-          pill.querySelectorAll("[data-brand-count]").forEach(el => { el.textContent = text; });
-          pill.classList.toggle("is-empty", !cards.length);
-          if (!cards.length) pill.setAttribute("aria-disabled", "true"); else pill.removeAttribute("aria-disabled");
-        }
-        b.hidden = !cards.length;
-        b.open = cards.length > 0;
-      });
-      inkNote.hidden = false;
-      if (inkWords.length) {
-        inkNote.textContent = shown ? `Showing inks that match "${inkQ}". ` : `No ink on the tracker matches "${inkQ}". `;
-        const all = document.createElement("a");
-        all.href = location.pathname + "#tracker";
-        all.textContent = "Show all inks";
-        inkNote.append(all);
-      } else {
-        inkNote.textContent = shown ? "Showing inks this shop lists." : "This shop has no ink on the tracker.";
-      }
-      syncInkToggle();
-    }
-  }
   // find-item: homepage search. The index is fetched only from focus or input, never on load.
   const findInput = document.getElementById("find-q");
   if (findInput) {

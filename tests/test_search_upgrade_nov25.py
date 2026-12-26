@@ -83,9 +83,9 @@ class InkPageAndEnter(unittest.TestCase):
             self.assertNotRegex(m.group(1), BANNED)
 
     def test_app_reads_q_on_the_ink_page_and_enter_goes_there(self):
-        self.assertIn('const inkQ = (params.get("q") || "").trim().slice(0, 100);', APP)
-        self.assertIn('`Showing inks that match "${inkQ}". `', APP)
-        self.assertIn('`No ink on the tracker matches "${inkQ}". `', APP)
+        self.assertIn('if (qEl) qEl.value = params.get("q") || "";', APP)
+        self.assertIn('Showing inks that match "', APP)
+        self.assertIn('No ink on the tracker matches "', APP)
         self.assertIn('all.textContent = "Show all inks";', APP)
         self.assertNotIn('hits.find(item => item.t === "i")', APP)
         self.assertIn('const SEARCH_RANK = { h: 0, d: 1, i: 2, p: 3, g: 4 };', APP)

@@ -125,10 +125,10 @@ class InkBrandAccordionTests(unittest.TestCase):
         self.assertEqual(len(seen), inside.count('class="compare group-sec ink-card"'))
 
     def test_search_opens_matching_brand_accordions(self):
-        self.assertIn('tracker.querySelectorAll(".ink-card")', APP)
-        self.assertIn("b.open = cards.length > 0", APP)
+        self.assertIn('wrap.querySelectorAll(".group-sec")', APP)
+        self.assertIn("if (active) b.open = matches > 0", APP)
         self.assertIn('b.dataset.fullTally', APP)
-        self.assertIn('Showing inks that match "${inkQ}". ', APP)
+        self.assertIn('Showing inks that match "', APP)
         self.assertIn("prefers-reduced-motion", APP)
         self.assertIn("data-brand-jump", APP)
         # The shared page filter (everyday notebooks, dot grid, Field Notes) opens a matching brand.

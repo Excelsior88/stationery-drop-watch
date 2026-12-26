@@ -128,6 +128,20 @@ def fresh_ink_in_stock(old, new):
     return out
 
 
+def synthetic_test_change(run_at):
+    """Diagnostic payload for workflow_dispatch test_ping. Never sourced from live stock files."""
+    return {
+        "at": run_at,
+        "store_id": "sdw-test",
+        "store": "Stationery Drop Watch",
+        "label": "Diagnostic test ping",
+        "url": "https://stationerydropwatch.com/",
+        "from": "sold_out",
+        "to": "in_stock",
+        "test": True,
+    }
+
+
 def webhook_body(changes, run_at, test=False):
     tagged = []
     for change in changes:
@@ -338,6 +352,14 @@ def main(argv=None):
             if i + 2 >= len(argv):
                 raise SystemExit("--live-ready needs stock or ink, and the fresh file")
             return live_ready_file(argv[i + 1], argv[i + 2])
+        elif argv[i] == "--test-ping":
+            if i + 1 >= len(argv):
+                raise SystemExit("--test-ping needs an output file")
+            run_at = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+            body = webhook_body([synthetic_test_change(run_at)], run_at, test=True)
+            json.dump(body, open(argv[i + 1], "w"))
+            print("test ping payload written")
+            return 0
         else:
             args.append(argv[i])
             i += 1

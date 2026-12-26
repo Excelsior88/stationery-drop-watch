@@ -252,6 +252,7 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertLess(names.index("Skip publish when most checks failed"), names.index("Ping ink restocks"))
         self.assertLess(names.index("Ping ink restocks"), names.index("Build site"))
         self.assertLess(names.index("Build site"), names.index("Ping drop-alert webhook"))
+        self.assertLess(names.index("Ping drop-alert webhook"), names.index("Send diagnostic test ping"))
 
         stock_block = named("Stock mass-block check")
         self.assertEqual(stock_block["id"], "stockblock")

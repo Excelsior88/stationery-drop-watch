@@ -106,7 +106,7 @@ jobs:
       # request shops, rewrite data/stock.json or data/changes.json, or alert.
       # Same polite checker as local: robots.txt respected, 2.5 s/host, one worker per host.
       - name: Run stock checker
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && inputs.test_ping != true
         run: python scripts/checker.py
 
       # Hobonichi, dot grid, everyday notebooks and Field Notes are not separate phases: one shop
@@ -118,7 +118,7 @@ jobs:
       # webhook at the end of the run.
       - name: Stock mass-block check
         id: stockblock
-        if: success() && github.event_name != 'push'
+        if: success() && github.event_name != 'push' && inputs.test_ping != true
         run: python scripts/mass_block_guard.py --stock-only
 
       # Deploy this check first. The webhook is only sent after the live data files show each
@@ -209,7 +209,7 @@ jobs:
       # committed ink check.
       - name: Run ink checker
         id: ink
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && inputs.test_ping != true
         continue-on-error: true
         run: python scripts/ink_tracker.py check
 
@@ -231,6 +231,11 @@ jobs:
           if [ "$EVENT_NAME" = "push" ]; then
             echo "blocked=false" >> "$GITHUB_OUTPUT"
             echo "Push rebuild: mass-block guard not run."
+            exit 0
+          fi
+          if [ "${{ inputs.test_ping }}" = "true" ]; then
+            echo "blocked=false" >> "$GITHUB_OUTPUT"
+            echo "Test ping: mass-block guard not run."
             exit 0
           fi
           python scripts/mass_block_guard.py
@@ -319,7 +324,7 @@ jobs:
       # Commit the stock files so the next run does not email the same restock again.
       - name: Commit alerted stock when ink checks are held
         id: stockkeep
-        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked == 'true' && steps.stockblock.outputs.blocked != 'true' && steps.stockping.outputs.sent == 'true'
+        if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.massblock.outputs.blocked == 'true' && steps.stockblock.outputs.blocked != 'true' && steps.stockping.outputs.sent == 'true'
         run: |
           git checkout HEAD -- data/inks
           if ! python scripts/status_changed.py; then
@@ -404,12 +409,12 @@ jobs:
       # --exclude drops restocks the stock or ink ping already sent in this run.
       - name: Collect new in-stock changes
         id: fresh
-        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true'
+        if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true'
         run: echo "count=$(python scripts/new_in_stock.py --exclude /tmp/pinged_restocks.json --pending data/pending-webhooks.json /tmp/new_in_stock.json)" >> "$GITHUB_OUTPUT"
 
       - name: Commit data changes (skip timestamp-only updates)
         id: commit
-        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true'
+        if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}  # for dmca_publish_guard.py's previous-run check
         run: |
@@ -476,20 +481,20 @@ jobs:
             echo "No status changes; not committing."
           fi
 
-      # Catch-up for a restock whose section publish or webhook did not succeed, and for a
-      # manual test, which skips the section pings and sends this one webhook. Those events
-      # were not marked sent. This ping is still before "Deploy to Cloudflare Pages", which
-      # starts when this workflow finishes; the alert routine's retries cover that gap.
+      # Catch-up for a restock whose section publish or webhook did not succeed.
+      # Those events were not marked sent. This ping is still before "Deploy to Cloudflare Pages",
+      # which starts when this workflow finishes; the alert routine's retries cover that gap.
       # Never on a push: a skipped "Collect" step leaves count empty, and empty is not 0.
+      # Never on a diagnostic test_ping: that run sends a separate synthetic payload and must
+      # not read or rewrite pending-webhooks.json, changes.json, stock.json, or sent records.
       # Never when the mass-block guard held the run. URL and key live in repo secrets.
       # A failed ping never fails the run.
       - name: Ping drop-alert webhook
-        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true' && (steps.fresh.outputs.count != '0' || inputs.test_ping)
+        if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true' && steps.fresh.outputs.count != '0'
         continue-on-error: true
         env:
           DROP_WEBHOOK_URL: ${{ secrets.DROP_WEBHOOK_URL }}
           DROP_WEBHOOK_KEY: ${{ secrets.DROP_WEBHOOK_KEY }}
-          TEST_PING: ${{ inputs.test_ping && 'true' || 'false' }}
         run: |
           if [ -z "$DROP_WEBHOOK_URL" ] || [ -z "$DROP_WEBHOOK_KEY" ]; then
             echo "::notice::Drop webhook secrets not set; skipping ping."; exit 0
@@ -498,8 +503,22 @@ jobs:
           python scripts/deliver_webhook.py --payload /tmp/ping.json --fresh /tmp/new_in_stock.json \
             --pinged /tmp/pinged_restocks.json --pending data/pending-webhooks.json
 
+      - name: Send diagnostic test ping
+        if: success() && github.event_name != 'push' && inputs.test_ping
+        continue-on-error: true
+        env:
+          DROP_WEBHOOK_URL: ${{ secrets.DROP_WEBHOOK_URL }}
+          DROP_WEBHOOK_KEY: ${{ secrets.DROP_WEBHOOK_KEY }}
+          TEST_PING: "true"
+        run: |
+          if [ -z "$DROP_WEBHOOK_URL" ] || [ -z "$DROP_WEBHOOK_KEY" ]; then
+            echo "::notice::Drop webhook secrets not set; skipping ping."; exit 0
+          fi
+          python scripts/new_in_stock.py --test-ping /tmp/test_ping.json
+          python scripts/deliver_webhook.py --payload /tmp/test_ping.json --test
+
       - name: Commit pending webhook state
-        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true'
+        if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true'
         run: |
           if [ ! -f data/pending-webhooks.json ]; then
             echo "No pending webhook file."
@@ -546,7 +565,7 @@ jobs:
       # not fail the deploy.
       - name: Rebuild site if main moved during the check
         id: rebuild
-        if: success() && github.event_name != 'push' && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true'
+        if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}  # for dmca_publish_guard.py's previous-run check
         run: |

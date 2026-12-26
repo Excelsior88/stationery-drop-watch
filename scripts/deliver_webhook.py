@@ -146,12 +146,20 @@ def drop_pending(doc, changes):
     return doc
 
 
-def deliver(payload, url, key, pending_path=PENDING_PATH, opener=None, sleeper=None, timeout=10):
-    """Send payload. Returns (ok, status, error). Persists pending events on failure."""
+def is_test_payload(payload):
+    return bool(isinstance(payload, dict) and payload.get("test") is True)
+
+
+def deliver(payload, url, key, pending_path=PENDING_PATH, opener=None, sleeper=None, timeout=10, test=False):
+    """Send payload. Returns (ok, status, error). Persists pending events on failure.
+
+    A diagnostic test ping never reads or writes pending-webhooks.json.
+    """
     sleeper = sleeper or time.sleep
     changes = payload.get("changes") if isinstance(payload, dict) else None
     if not isinstance(changes, list):
         changes = []
+    test = bool(test or is_test_payload(payload) or os.environ.get("TEST_PING") == "true")
     status, retry_after, error = post_webhook(url, key, payload, timeout=timeout, opener=opener)
     kind = classify_status(status, error)
     if kind == "transient" and status == 429:
@@ -160,6 +168,13 @@ def deliver(payload, url, key, pending_path=PENDING_PATH, opener=None, sleeper=N
             sleeper(delay)
             status, retry_after, error = post_webhook(url, key, payload, timeout=timeout, opener=opener)
             kind = classify_status(status, error)
+    if test:
+        if kind == "success":
+            print(f"Test webhook accepted HTTP {status} for {len(changes)} event(s); live pending state was not changed")
+            return True, status, None
+        detail = error or f"HTTP {status}"
+        print(f"::warning::Test webhook delivery failed ({detail}); live pending state was not changed")
+        return False, status, detail
     doc = load_pending(pending_path)
     if kind == "success":
         drop_pending(doc, changes)
@@ -192,6 +207,7 @@ def main(argv=None):
     parser.add_argument("--pinged")
     parser.add_argument("--pending", default=str(PENDING_PATH))
     parser.add_argument("--timeout", type=int, default=10)
+    parser.add_argument("--test", action="store_true", help="Send a diagnostic ping without touching pending webhook state")
     args = parser.parse_args(argv)
     url = os.environ.get("DROP_WEBHOOK_URL", "")
     key = os.environ.get("DROP_WEBHOOK_KEY", "")
@@ -199,11 +215,12 @@ def main(argv=None):
         print("::notice::Drop webhook secrets not set; skipping ping.")
         return 0
     payload = json.loads(Path(args.payload).read_text())
-    ok, status, error = deliver(payload, url, key, pending_path=args.pending, timeout=args.timeout)
+    test = bool(args.test or is_test_payload(payload) or os.environ.get("TEST_PING") == "true")
+    ok, status, error = deliver(payload, url, key, pending_path=args.pending, timeout=args.timeout, test=test)
     if not ok:
         print(f"Webhook was not accepted ({error or status}); events were not marked sent.")
         return 1
-    if args.fresh and args.pinged:
+    if not test and args.fresh and args.pinged:
         mark_pinged_file(args.fresh, args.pinged)
     return 0
 

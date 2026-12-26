@@ -119,7 +119,7 @@ class PerListingFilterTests(unittest.TestCase):
 class OverallAvailabilityTests(unittest.TestCase):
     def test_filtered_tally_keeps_overall_stock(self):
         self.assertIn("matching shops", APP)
-        self.assertIn("shops in stock overall", APP)
+        self.assertIn("All shops", APP)
         self.assertIn("sold-out listings shown", APP)
         self.assertIn("other shops have stock", APP)
         self.assertIn("fullByGroup", APP)
