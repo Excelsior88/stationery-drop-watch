@@ -60,6 +60,8 @@ class RestockFrequencyGuideTests(unittest.TestCase):
                          ["hobonichi", "dotgrid", "everyday", "fieldnotes", "tomoe", "inks"])
         self.assertIn("34 shops we check", self.text)
         self.assertIn("Tomoe River planners", self.text)
+        self.assertIn("guide-meta", self.doc)
+        self.assertIn("Published Dec 21, 2026", self.text)
         self.assertEqual(site.RESTOCK_GUIDE_PUBLISHED, "2026-12-21")
 
     def test_one_signup_form(self):

@@ -116,8 +116,8 @@ class FieldNotesPageTests(unittest.TestCase):
 
 
 class FieldNotesAlertHoldTests(unittest.TestCase):
-    EVENTS = [{"at": "2026-12-13T00:00:00+00:00", "store_id": "atlas", "label": "x", "to": "in_stock", "url": "u1", "section": "fieldnotes"},
-              {"at": "2026-12-13T00:00:00+00:00", "store_id": "atlas", "label": "y", "to": "in_stock", "url": "u2", "section": "everyday"}]
+    EVENTS = [{"at": "2026-12-13T00:00:00+00:00", "store_id": "atlas", "label": "x", "from": "sold_out", "to": "in_stock", "url": "u1", "section": "fieldnotes"},
+              {"at": "2026-12-13T00:00:00+00:00", "store_id": "atlas", "label": "y", "from": "sold_out", "to": "in_stock", "url": "u2", "section": "everyday"}]
 
     def test_field_notes_restocks_reach_the_webhook_now_that_the_kit_tag_exists(self):
         # Hold lifted Dec 12, 2026 (owner t3046u): Kit tag field-notes (27299974) and the box alert routing handle "fieldnotes".

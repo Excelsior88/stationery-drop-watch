@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Write this run's NEW changes to in_stock (in data/changes.json but not in HEAD's copy).
+"""Write this run's NEW restock changes (in data/changes.json but not in HEAD's copy).
 
-Every new to=in_stock change is included (limited-edition inks too, from data/inks/changes.json, tagged tracker=inks), except Traveler's Company and MIDORI (removed Nov 19, 2026).
+Every new restock per restock_rule.is_restock_event is included (sold_out/coming_soon ->
+in_stock or preorder; limited-edition inks too, from data/inks/changes.json, tagged
+tracker=inks), except Traveler's Company and MIDORI (removed Nov 19, 2026).
 There is no product, cover, or Weeks filter, and no cooldown: two restocks are two alerts.
 The webhook body is that list plus the run clock.
 
@@ -9,10 +11,10 @@ The webhook body is that list plus the run clock.
 this run (same at/store/label/to key). --pending FILE adds unresolved webhook events from a
 previous run. --mark-pinged FRESH PINGED records them after a ping succeeds. --live-ready
 stock|ink FRESH exits 0 only when the live site already shows each change: the change is in
-the live changes file, and the stock row is in_stock with status_since equal to the change
-time. The checker workflow deploys that section, waits for this check, and only then pings.
-The end-of-run ping passes --exclude so it does not send a change that this check already
-released.
+the live changes file, and the stock row matches the change's `to` status with status_since
+equal to the change time. The checker workflow deploys that section, waits for this check,
+and only then pings. The end-of-run ping passes --exclude so it does not send a change that
+this check already released.
 """
 import datetime
 import json
@@ -25,6 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import catalog  # noqa: E402
+from restock_rule import is_restock_event  # noqa: E402  # SDW-11 shared with build_site
 
 
 def key(change):
@@ -102,21 +105,24 @@ def catalog_allows_ink(change):
 
 
 def fresh_in_stock(old, new):
+    """New restocks not already in HEAD's copy (shared rule with the site counter)."""
     seen = {key(change) for change in old}
     return [change for change in new
-            if change.get("to") == "in_stock" and key(change) not in seen and not taken_down(change) and not held(change)]
+            if is_restock_event(change) and key(change) not in seen
+            and not taken_down(change) and not held(change)]
 
 
 def fresh_ink_in_stock(old, new):
-    """New ink changes to in_stock, tagged tracker=inks (and section=inks so the email step picks the inks tag).
+    """New ink restocks, tagged tracker=inks (and section=inks so the email step picks the inks tag).
 
-    Same rule as fresh_in_stock: only changes that are not already in HEAD's copy. ink_tracker.check only writes a change
+    Same rule as fresh_in_stock (restock_rule.is_restock_event). ink_tracker.check only writes a change
     when a listing it already had a status for flips, so a newly tracked ink never produces an event. Hidden rows
     (ink_tracker marks them hidden) never alert."""
     seen = {key(change) for change in old}
     out = []
     for change in new:
-        if change.get("to") != "in_stock" or change.get("hidden") or key(change) in seen or taken_down(change):
+        if (not is_restock_event(change) or change.get("hidden") or key(change) in seen
+                or taken_down(change)):
             continue
         out.append(dict(change, tracker="inks", section="inks"))
     return out
@@ -153,9 +159,9 @@ def _same_change(row, change):
 
 
 def _recorded_row(row, change):
-    """The checker wrote this row: in stock, and status_since is the change time."""
+    """The checker wrote this row: status matches the change's `to`, and status_since is the change time."""
     return (row.get("store_id") == change.get("store_id") and row.get("url") == change.get("url")
-            and row.get("label") == change.get("label") and row.get("status") == "in_stock"
+            and row.get("label") == change.get("label") and row.get("status") == change.get("to")
             and row.get("status_since") == change.get("at"))
 
 
@@ -271,7 +277,7 @@ def merge_pending(fresh, pending, only=None):
             continue
         if event_id(change) in seen:
             continue
-        if change.get("to") != "in_stock":
+        if not is_restock_event(change):
             continue
         out.append(change)
         seen.add(event_id(change))
@@ -279,7 +285,7 @@ def merge_pending(fresh, pending, only=None):
 
 
 def fresh_changes(only=None, pending_path=None):
-    """New in_stock changes versus HEAD. only='stock' or only='ink' reads just that checker."""
+    """New restock changes versus HEAD. only='stock' or only='ink' reads just that checker."""
     if only not in (None, "stock", "ink"):
         raise SystemExit("--only must be stock or ink")
     fresh = []

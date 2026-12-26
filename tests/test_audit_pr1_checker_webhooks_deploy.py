@@ -52,6 +52,7 @@ class WebhookDeliveryTests(unittest.TestCase):
             "store_id": "atlas",
             "url": "https://shop.example/weeks",
             "label": "Weeks",
+            "from": "sold_out",
             "to": "in_stock",
         }
         self.payload = {"source": "stationery-drop-watch", "changes": [self.change]}

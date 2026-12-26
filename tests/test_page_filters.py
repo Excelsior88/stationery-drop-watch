@@ -34,7 +34,7 @@ class PageFilterMarkupTests(unittest.TestCase):
     def test_every_multi_shop_list_has_the_same_filter(self):
         for name, doc in self.docs:
             if name == "hobonichi-restock-tracker/":
-                for needle in ('id="f-product"', 'id="f-type"', 'id="f-store"', 'id="f-status"', 'id="f-q"', 'id="f-reset"', 'id="f-country"', 'aria-label="Filters"', "Based in", "All countries", "data-group-toggle"):
+                for needle in ('id="f-product"', 'id="f-type"', 'id="f-store"', 'id="f-status"', 'id="f-q"', 'id="f-reset"', 'id="f-country"', 'id="f-instock"', 'id="f-sort"', 'aria-label="Filters"', "Based in", "All countries", "data-group-toggle", "Clear all", "Recently restocked"):
                     self.assertIn(needle, doc, name)
                 self.assertIn("<noscript>", doc, name)
                 continue
@@ -47,6 +47,9 @@ class PageFilterMarkupTests(unittest.TestCase):
             self.assertIn('data-filter="status"', doc, name)
             self.assertIn('data-filter="q"', doc, name)
             self.assertIn('data-filter="reset"', doc, name)
+            self.assertIn('data-filter="instock"', doc, name)
+            self.assertIn('data-filter="sort"', doc, name)
+            self.assertIn("Clear all", doc, name)
             self.assertIn("Nothing on this page matches those filters.", doc, name)
             self.assertGreaterEqual(rows, 2, name)
             if "data-country=" in doc:

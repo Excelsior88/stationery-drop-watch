@@ -63,7 +63,6 @@ jobs:
       - name: Run deterministic regression tests
         run: |
           python -m pytest tests -q \
-            --deselect tests/test_ask_clip_widget.py::AskClipWidgetTests::test_js_opens_and_closes_without_storage \
             --deselect tests/test_christmas_cutoff_guide.py::ChristmasCutoffGuideTests::test_posted_shops_and_sources \
             --deselect tests/test_everyday_wave_notebooks_dec20.py::EverydayWaveNotebookTests::test_rows_are_checked_and_not_designphil \
             --deselect tests/test_gone_pages.py::TrackerDataFileTests::test_app_js_fetches_the_file_and_falls_back_to_the_static_rows \
