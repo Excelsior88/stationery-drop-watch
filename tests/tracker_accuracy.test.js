@@ -124,3 +124,27 @@ if (APP.includes("empty.innerHTML") || !APP.includes("empty.replaceChildren()"))
 } else {
   ok("empty filter state writes search text as text, not HTML");
 }
+
+const atlas = [
+  { s: "atlas", st: "in_stock", n: "Atlas Stationers" },
+  { s: "atlas", st: "sold_out", n: "Atlas Stationers" },
+  { s: "atlas", st: "in_stock", n: "Atlas Stationers" },
+  { s: "goulet", st: "in_stock", n: "The Goulet Pen Company" },
+];
+const matchedAtlas = F.matchingListings(atlas, { store: "atlas", status: "in_stock" });
+if (F.distinctShopIds(matchedAtlas).length !== 1 || matchedAtlas.length !== 2) {
+  fail("store filter counts distinct shops separately from listings", JSON.stringify(matchedAtlas));
+} else {
+  ok("store filter counts distinct shops separately from listings");
+}
+const atlasCopy = F.filteredCardCopy(atlas, matchedAtlas, { store: "atlas", status: "in_stock" });
+if (!/Atlas Stationers/.test(atlasCopy) || !/2 of 3 listings in stock/.test(atlasCopy) || !/All shops/.test(atlasCopy) || /2 matching shops/.test(atlasCopy)) {
+  fail("store filter tally uses that shop listing count", atlasCopy);
+} else {
+  ok("store filter tally uses that shop listing count");
+}
+if (APP.includes("Hide the other inks") || APP.includes('card.hidden = !hit')) {
+  fail("ink tracker no longer has a second visibility pass");
+} else {
+  ok("ink tracker no longer has a second visibility pass");
+}

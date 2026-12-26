@@ -11,6 +11,7 @@ let lookupStatus = 200;
 let turnstileOk = true;
 let turnstileHostname = "stationerydropwatch.com";
 let subscriberTags = [];
+let tagsStatus = 200;
 const MIRROR_IDS = {
   "instant:hobonichi": 91001,
   "instant:dot-grid": 91002,
@@ -30,7 +31,7 @@ globalThis.fetch = async (url, init = {}) => {
   }
   if (url.includes("/v4/subscribers?")) return json(lookup, lookupStatus);
   if (init.method === "GET" && /\/v4\/subscribers\/7\/tags/.test(url)) {
-    return json({ tags: subscriberTags, pagination: { has_next_page: false, per_page: 1000 } });
+    return json({ tags: subscriberTags, pagination: { has_next_page: false, per_page: 1000 } }, tagsStatus);
   }
   if (init.method === "POST" && url.endsWith("/v4/tags")) {
     const name = JSON.parse(init.body).name;
@@ -52,6 +53,11 @@ const reset = () => {
   turnstileOk = true;
   turnstileHostname = "stationerydropwatch.com";
   subscriberTags = [];
+  tagsStatus = 200;
+};
+const loadedFrom = (html) => {
+  const m = String(html).match(/name="loaded" value="([^"]*)"/);
+  return m ? m[1] : "";
 };
 const get = (qs, useEnv = env) => fn.onRequest({ env: useEnv, request: new Request("https://stationerydropwatch.com/api/email-prefs" + qs) });
 const post = (fields, headers = {}, useEnv = env) => {
@@ -369,6 +375,8 @@ assert.equal(r.status, 200);
 assert.ok(kitCalls().every((c) => c.init.method === "GET"));
 assert.match(t, /Manage existing alerts/);
 assert.match(t, /name="tags\[\]" value="26280763" checked/);
+assert.match(t, /name="loaded" value="[^"]+"/);
+assert.match(t, />Save</);
 assert.doesNotMatch(t, /a@b.co/);
 
 reset();
@@ -392,9 +400,14 @@ subscriberTags = [
   { id: 99999, name: "some-other-tag" },
 ];
 const manageTok2 = await mint({ email: "a@b.co", purpose: "manage" });
+r = await get("?token=" + encodeURIComponent(manageTok2));
+t = await r.text();
+const loaded2 = loadedFrom(t);
+assert.ok(loaded2);
 r = await post([
   ["token", manageTok2],
   ["action", "manage"],
+  ["loaded", loaded2],
   ["tags[]", "26280765"],
   ["mode", "daily"],
   ["cf-turnstile-response", "tok"],
@@ -402,6 +415,72 @@ r = await post([
 assert.equal(r.status, 200);
 assert.ok(postedTagIds().includes("26280765"));
 assert.ok(postedTagIds().includes("27596334"));
+
+// R8: a failed Kit lookup must not render an editable Save form, and a follow-up POST cannot wipe unseen tags.
+reset();
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 26280765, name: "inks" },
+  { id: 27596425, name: "instant-alerts" },
+];
+lookupStatus = 500;
+const failManage = await mint({ email: "a@b.co", purpose: "manage" });
+r = await get("?token=" + encodeURIComponent(failManage));
+t = await r.text();
+assert.equal(r.status, 503);
+assert.match(t, /couldn(?:'|&#39;)t load your current alert choices/);
+assert.match(t, /Try again/);
+assert.doesNotMatch(t, />Save</);
+assert.doesNotMatch(t, /name="tags\[\]"/);
+assert.doesNotMatch(t, /name="loaded"/);
+lookupStatus = 200;
+r = await post([
+  ["token", failManage],
+  ["action", "manage"],
+  ["tags[]", "26280764"],
+  ["mode", "instant"],
+  ["cf-turnstile-response", "tok"],
+]);
+t = await r.text();
+assert.equal(r.status, 409);
+assert.deepEqual(deletedTagIds(), []);
+assert.deepEqual(postedTagIds(), []);
+assert.ok(subscriberTags.some((tag) => tag.id === 26280763));
+assert.ok(subscriberTags.some((tag) => tag.id === 26280765));
+
+reset();
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 27596425, name: "instant-alerts" },
+];
+tagsStatus = 500;
+const failTags = await mint({ email: "a@b.co", purpose: "manage" });
+r = await get("?token=" + encodeURIComponent(failTags));
+t = await r.text();
+assert.equal(r.status, 503);
+assert.doesNotMatch(t, />Save</);
+tagsStatus = 200;
+r = await get("?token=" + encodeURIComponent(failTags));
+t = await r.text();
+assert.equal(r.status, 200);
+const loadedRetry = loadedFrom(t);
+assert.ok(loadedRetry);
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 26280765, name: "inks" },
+  { id: 27596425, name: "instant-alerts" },
+];
+r = await post([
+  ["token", failTags],
+  ["action", "manage"],
+  ["loaded", loadedRetry],
+  ["tags[]", "26280763"],
+  ["mode", "instant"],
+  ["cf-turnstile-response", "tok"],
+]);
+assert.equal(r.status, 409);
+assert.deepEqual(deletedTagIds(), []);
+assert.ok(subscriberTags.some((tag) => tag.id === 26280765));
 
 // Body limits
 reset();

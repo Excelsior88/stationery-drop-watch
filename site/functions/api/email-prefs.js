@@ -13,6 +13,7 @@ import { CANONICAL_ITEMS } from "./_canonical-items.js";
 import {
   TRACKER_TAGS, INSTANT_TAG, DAILY_TAG, MAX_WATCH_ITEMS,
   kitRequest, listSubscriberTags, findSubscriberByEmail, reconcileManagedTags, selectionFromTags,
+  isManagedTag,
 } from "./_sdw-tags.js";
 
 // Same public tracker tag id -> slug map as subscribe.js. Used only to keep hidden instant:<slug> mirrors in sync.
@@ -39,6 +40,8 @@ const MSG = {
   body: "That request could not be read. Please reload the page and try again.",
   large: "That request is too large. Please reload the page and try again.",
   unconfigured: "Email preference changes are unavailable just now. Please try again later.",
+  load: "We couldn't load your current alert choices just now. Please try again in a few minutes. Nothing was changed.",
+  stale: "Your saved alerts changed or could not be confirmed. Reload this page and review the current choices before saving. Nothing was changed.",
 };
 
 const ACTION = {
@@ -120,6 +123,7 @@ function bodyFromParsed(parsed) {
       action: j.action,
       tags,
       items,
+      loaded: j.loaded,
     };
   }
   const f = parsed.form;
@@ -131,6 +135,7 @@ function bodyFromParsed(parsed) {
     action: f.get("action"),
     tags: f.getAll("tags[]").concat(f.getAll("tags")),
     items: f.getAll("items[]").concat(f.getAll("items")).concat(f.get("item") ? [f.get("item")] : []),
+    loaded: f.get("loaded"),
   };
 }
 
@@ -173,7 +178,29 @@ function confirmCadenceForm(token, mode) {
 </form>`;
 }
 
-function manageForm(token, selection) {
+function retryLoadPage(token) {
+  return `<h1>Manage existing alerts</h1>
+<p>${esc(MSG.load)}</p>
+<p><a class="btn" href="/api/email-prefs?token=${esc(token)}">Try again</a></p>`;
+}
+
+function managedTagFingerprint(tags) {
+  return (Array.isArray(tags) ? tags : [])
+    .filter((tag) => isManagedTag(tag))
+    .map((tag) => String(tag.id || "") + ":" + String(tag.name || ""))
+    .sort()
+    .join("|");
+}
+
+async function loadedStateMac(secret, nonce, tags) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const bytes = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(String(nonce || "") + "\n" + managedTagFingerprint(tags))));
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+function manageForm(token, selection, loaded) {
   const boxes = Object.entries(TRACKER_TAGS).map(([tid, name]) => {
     const checked = selection.trackers.includes(tid) && !selection.items.length ? " checked" : "";
     return `<label><input type="checkbox" name="tags[]" value="${esc(tid)}"${checked}> ${esc(name)}</label>`;
@@ -188,6 +215,7 @@ function manageForm(token, selection) {
 <form method="POST" action="/api/email-prefs">
   <input type="hidden" name="token" value="${esc(token)}">
   <input type="hidden" name="action" value="manage">
+  <input type="hidden" name="loaded" value="${esc(loaded || "")}">
   <fieldset><legend>Trackers</legend>${boxes}</fieldset>
   ${itemBoxes ? `<fieldset><legend>Watched items</legend>${itemBoxes}<p>While any watched item is checked, alerts stay Instant for those items only. Uncheck all watched items to switch to whole-tracker or Daily alerts.</p></fieldset>` : ""}
   <fieldset><legend>How often</legend>
@@ -282,17 +310,30 @@ export async function onRequest(context) {
     if (verified.purpose === "cadence") {
       body = confirmCadenceForm(token, verified.mode);
     } else {
-      let selection = { trackers: [], items: [], cadence: "instant" };
-      if (env.KIT_API_KEY) {
-        try {
-          const found = await findSubscriberByEmail(env, verified.email);
-          if (found.sub && found.sub.state === "active" && found.sub.id) {
-            const tags = await listSubscriberTags(env, found.sub.id);
-            if (tags) selection = selectionFromTags(tags);
-          }
-        } catch (_) { /* read-only: still show the form */ }
+      if (!env.KIT_API_KEY) {
+        return page(503, "Manage existing alerts", retryLoadPage(token));
       }
-      body = manageForm(token, selection);
+      let selection = { trackers: [], items: [], cadence: "instant" };
+      let loaded = "";
+      try {
+        const found = await findSubscriberByEmail(env, verified.email);
+        if (found.error) {
+          return page(503, "Manage existing alerts", retryLoadPage(token));
+        }
+        if (found.sub && found.sub.state === "active" && found.sub.id) {
+          const tags = await listSubscriberTags(env, found.sub.id);
+          if (!tags) {
+            return page(503, "Manage existing alerts", retryLoadPage(token));
+          }
+          selection = selectionFromTags(tags);
+          loaded = await loadedStateMac(prefsSecret(env), verified.nonce, tags);
+        } else {
+          loaded = await loadedStateMac(prefsSecret(env), verified.nonce, []);
+        }
+      } catch (_) {
+        return page(503, "Manage existing alerts", retryLoadPage(token));
+      }
+      body = manageForm(token, selection, loaded);
     }
     const res = page(200, verified.purpose === "cadence" ? "Confirm email preference" : "Manage existing alerts", body);
     if (request.method === "HEAD") return new Response(null, { status: res.status, headers: res.headers });
@@ -373,6 +414,23 @@ export async function onRequest(context) {
     items = parsedItems.items;
     if (!items.length && !tags.length) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
     cadence = items.length ? "instant" : (parseMode(body.mode) || "instant");
+    if (!String(body.loaded || "").trim()) {
+      return page(409, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.stale)}</p>`);
+    }
+    try {
+      const preview = await findSubscriberByEmail(env, verified.email);
+      if (preview.error) return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
+      if (preview.sub && preview.sub.state === "active" && preview.sub.id) {
+        const current = await listSubscriberTags(env, preview.sub.id);
+        if (!current) return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
+        const expected = await loadedStateMac(prefsSecret(env), verified.nonce, current);
+        if (expected !== String(body.loaded || "")) {
+          return page(409, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.stale)}</p>`);
+        }
+      }
+    } catch (_) {
+      return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
+    }
   }
 
   if (!(await consumeNonce(env, verified.nonce, verified.exp))) {
@@ -388,8 +446,16 @@ export async function onRequest(context) {
         if (!(await cadenceSwap(env, sub.id, mode))) {
           return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
         }
-      } else if (!(await reconcileManagedTags(env, sub.id, { tags, items, cadence }))) {
-        return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
+      } else {
+        const current = await listSubscriberTags(env, sub.id);
+        if (!current) return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
+        const expected = await loadedStateMac(prefsSecret(env), verified.nonce, current);
+        if (expected !== String(body.loaded || "")) {
+          return page(409, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.stale)}</p>`);
+        }
+        if (!(await reconcileManagedTags(env, sub.id, { tags, items, cadence }))) {
+          return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
+        }
       }
     }
   } catch (_) {
