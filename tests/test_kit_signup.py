@@ -27,6 +27,11 @@ class KitSignup(unittest.TestCase):
         self.assertIn("Dot grid journals", doc)
         self.assertIn("Limited-edition inks", doc)
         self.assertIn("Pick whole trackers, or click Add to watchlist on up to 10 products to get instant alerts for just those items.", doc)
+        self.assertIn("What would you like to watch?", doc)
+        self.assertIn("How often should we email you?", doc)
+        self.assertIn("Where should we send alerts?", doc)
+        self.assertIn("Manage existing alerts", doc)
+        self.assertEqual(doc.count('data-step="'), 3)
         self.assertNotIn("bullet journal", doc.lower())
 
     def test_cadence_radios_default_to_instant(self):

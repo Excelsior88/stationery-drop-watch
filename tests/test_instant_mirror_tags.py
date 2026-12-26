@@ -49,7 +49,9 @@ class InstantMirrorTagTests(unittest.TestCase):
         self.assertIn("/subscribers/${subId}/tags", prefs)
         self.assertIn('if (mode === "daily")', prefs)
         self.assertIn("`instant:${slug}`", js)
-        self.assertIn('kit(env, "/tags", { name: `instant:${slug}` })', js)
+        shared = (ROOT / "site/functions/api/_sdw-tags.js").read_text()
+        self.assertIn("`instant:${slug}`", shared)
+        self.assertIn('kitRequest(env, "POST", "/tags", { name })', shared)
         # Daily roundup must not take the mirror-tag branch.
         self.assertIn('if (cadence === "instant")', js)
         for slug in MIRROR_SLUGS:

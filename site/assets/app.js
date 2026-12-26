@@ -815,6 +815,20 @@
       saveDraftWatch();
       syncAlertButtons();
       syncDraftBar();
+      updateSignupSummary();
+    };
+    const updateSignupSummary = () => {
+      if (!signupForm) return;
+      const summary = signupForm.querySelector(".signup-summary");
+      if (!summary) return;
+      if (watchedItems.length) {
+        summary.textContent = watchedItems.length + " item" + (watchedItems.length === 1 ? "" : "s") + " \u00b7 Instant alerts";
+        return;
+      }
+      const names = [...signupForm.querySelectorAll("input[name='tags[]']:checked")].map(box => (box.parentElement && box.parentElement.textContent || "").trim()).filter(Boolean);
+      const picked = signupForm.querySelector("input[name=cadence]:checked");
+      const cadence = picked && picked.value === "daily" ? "Daily roundup" : "Instant alerts";
+      summary.textContent = (names.length ? names.join(", ") : "No trackers picked") + " \u00b7 " + cadence;
     };
     const confirmNear = (btn, msg) => {
       if (!btn) return;
@@ -886,6 +900,12 @@
         clearWatchedItems();
       }
     });
+    if (signupForm) {
+      signupForm.addEventListener("change", ev => {
+        const t = ev.target;
+        if (t && (t.name === "cadence" || t.name === "tags[]")) updateSignupSummary();
+      });
+    }
     renderWatch();
   }
   // Homepage Just restocked: All shows the first 3 rows; In stock now shows up to 3 matching

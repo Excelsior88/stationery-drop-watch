@@ -1245,30 +1245,45 @@ def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None,
         f'</div>'
         f'<p class="item-cadence-note" hidden>Item alerts need Instant delivery, so they go out right away when those items restock. Your previous Daily or Instant choice returns when the draft list is empty.</p>'
         f'</fieldset>')
+    watch_hint = ("Pick whole trackers, or click Add to watchlist on up to 10 products to get instant alerts for just those items."
+                  if item_watch else "Pick whole trackers for restock emails. This page uses whole-tracker alerts.")
     return f"""<section class="signup-strip{extra}" id="{sid}" aria-label="{E(label)}">
   {kicker_html}<form class="signup-form kit-signup-form" action="{SIGNUP_ACTION}" method="post" data-turnstile="1">
     <label class="strip-label" for="{eid}">{E(label)}</label>
-    <div class="item-watch" hidden>
-      <p class="item-watch-count" aria-live="polite">0 of 10 selected · Alerts still need setup</p>
-      <ul class="item-watch-chips" aria-label="Draft watchlist"></ul>
-      <p class="item-watch-limit" hidden>You can watch up to 10 items at once. Remove one to add another.</p>
-      <p class="item-watch-draft-note">This is a draft on this device. Alerts start only after you enter your email and confirm.</p>
-      <button type="button" class="item-watch-review">Review list</button>
-      <button type="button" class="item-watch-clear">Clear list</button>
+    <div class="signup-step" data-step="1">
+      <p class="signup-step-kicker">Step 1</p>
+      <fieldset class="strip-trackers"><legend>What would you like to watch?</legend>{boxes}<p class="strip-item-hint">{E(watch_hint)}</p></fieldset>
+      <div class="item-watch" hidden>
+        <p class="item-watch-count" aria-live="polite">0 of 10 selected · Alerts still need setup</p>
+        <ul class="item-watch-chips" aria-label="Draft watchlist"></ul>
+        <p class="item-watch-limit" hidden>You can watch up to 10 items at once. Remove one to add another.</p>
+        <p class="item-watch-draft-note">This is a draft on this device. Alerts start only after you enter your email and confirm.</p>
+        <button type="button" class="item-watch-review">Review list</button>
+        <button type="button" class="item-watch-clear">Clear list</button>
+      </div>
+      <input type="hidden" name="item" value="">
+      <div class="item-watch-fields" hidden></div>
     </div>
-    <input type="hidden" name="item" value="">
-    <div class="item-watch-fields" hidden></div>
-    <input id="{eid}" type="email" name="email_address" aria-label="{E(label)}" placeholder="you@example.com" required autocomplete="email">
-    <fieldset class="strip-trackers"><legend>Email me about</legend>{boxes}<p class="strip-item-hint">{E("Pick whole trackers, or click Add to watchlist on up to 10 products to get instant alerts for just those items." if item_watch else "Pick whole trackers for restock emails. This page uses whole-tracker alerts.")}</p></fieldset>
-    {cadence}
-    <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="compact"></div>
-    <button type="submit">Notify me</button>
-    <p class="signup-status" role="status" aria-live="polite" hidden></p>
+    <div class="signup-step" data-step="2">
+      <p class="signup-step-kicker">Step 2</p>
+      {cadence}
+    </div>
+    <div class="signup-step" data-step="3">
+      <p class="signup-step-kicker">Step 3</p>
+      <p class="signup-step-legend">Where should we send alerts?</p>
+      <input id="{eid}" type="email" name="email_address" aria-label="{E(label)}" placeholder="you@example.com" required autocomplete="email">
+      <p class="signup-summary" aria-live="polite">We'll email the trackers and cadence you picked above.</p>
+      <p class="signup-confirm-note">We'll email you a confirmation link. You aren't on the list until you click it.</p>
+      <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="compact"></div>
+      <button type="submit">Notify me</button>
+      <p class="signup-status" role="status" aria-live="polite" hidden></p>
+    </div>
   </form>
   <div class="strip-fine">
   <p class="strip-note">{E(note)} Emails are sent via <a href="https://kit.com" target="_blank" rel="noopener">Kit</a>.</p>
   <p class="strip-agree">By signing up, you agree to our <a href="terms/">Terms</a> (personal use only, no reselling or bots) and <a href="privacy/">Privacy notice</a>.</p>
+  <p class="strip-manage"><a href="/api/email-prefs">Manage existing alerts</a></p>
   </div>
 </section>{tip}"""
 
@@ -2691,11 +2706,11 @@ def build_privacy():
 <h2>Email alerts (Kit)</h2>
 <p>If you sign up for restock alerts, your email address and the trackers you pick (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes, Tomoe River planners) go to <a href="https://kit.com" target="_blank" rel="noopener">Kit</a>, the service that stores the list and sends the emails. Kit sends a confirmation email first; we only add the address to the list after you click the link. We use it only to send restock alerts for the trackers you chose and occasional site updates. Every email has an unsubscribe link, and you can also email us to be removed. Kit's own privacy policy is at <a href="https://kit.com/privacy" target="_blank" rel="noopener">kit.com/privacy</a>.</p>
 <p>If you pick specific items (up to 10) instead of a full tracker, we store those items' tags in Kit so we only email you when those items restock.</p>
-<p>When you sign up you choose how often we email you. Instant alerts send every restock right away, which can mean multiple emails per day when items drop. Daily roundup is one evening email at 8:30 PM ET covering only the trackers you picked, with what's still in stock and what's already sold out. You can switch later from a link in a restock email. That link opens stationerydropwatch.com/api/email-prefs with your address filled in. Opening the link does not change anything: the page asks you to confirm the switch and complete a Cloudflare Turnstile check, and we update Kit only after that. The preference page does not store your email address.</p>
+<p>When you sign up you choose how often we email you. Instant alerts send every restock right away, which can mean multiple emails per day when items drop. Daily roundup is one evening email at 8:30 PM ET covering only the trackers you picked, with what's still in stock and what's already sold out. You can switch later from a signed link in a restock email, or use Manage existing alerts on the signup box to request a management link. Those links open stationerydropwatch.com/api/email-prefs with a short-lived token, not your email address. Opening the link does not change anything: the page asks you to confirm and complete a Cloudflare Turnstile check, and we update Kit only after that. Management tokens expire and can be used once. The preference page does not store your email address.</p>
 <p>Kit tracks basic email opens and link clicks, for example through Kit tracking links such as click.kit-mail3.com and a standard open pixel, so we can see whether restock alerts are read and clean out inactive addresses. Those are email delivery stats, separate from this website, which sets no cookies and runs no ad trackers.</p>
 <p>Clicking unsubscribe stops future alerts by placing your address on a suppression list so we don't re-email you, whereas emailing {mailto_email()} permanently deletes your record.</p>
 <p>We never sell, rent, or share subscriber emails. Alerts run on your consent, and you can email {mailto_email()} anytime to request access, export, or permanent deletion. Data is processed in the United States. The site and alerts are for people 13 and older. If a child under 13 signed up, email {mailto_email()} and we will delete it.</p>
-<p>The signup form and the email-preference confirmation page are protected from bots by <a href="https://www.cloudflare.com/application-services/products/turnstile/" target="_blank" rel="noopener">Cloudflare Turnstile</a>, an anti-spam check. On pages with the form or the preference confirmation, your browser loads a script from Cloudflare (challenges.cloudflare.com) and, when you submit, sends Cloudflare a token that we verify on our server. Cloudflare may look at things like your IP address and browser details to tell people from bots, and may use browser storage for that, under <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">its privacy policy</a>. The signup form goes through our own server at stationerydropwatch.com/api/subscribe, which passes your email address, chosen trackers, and Instant or Daily choice to Kit and doesn't store them itself. Confirming a cadence switch goes through stationerydropwatch.com/api/email-prefs, which passes the address and the chosen cadence to Kit and doesn't store them itself.</p>
+<p>The signup form and the email-preference confirmation page are protected from bots by <a href="https://www.cloudflare.com/application-services/products/turnstile/" target="_blank" rel="noopener">Cloudflare Turnstile</a>, an anti-spam check. On pages with the form or the preference confirmation, your browser loads a script from Cloudflare (challenges.cloudflare.com) and, when you submit, sends Cloudflare a token that we verify on our server. Cloudflare may look at things like your IP address and browser details to tell people from bots, and may use browser storage for that, under <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">its privacy policy</a>. The signup form goes through our own server at stationerydropwatch.com/api/subscribe, which passes your email address, chosen trackers, and Instant or Daily choice to Kit and doesn't store them itself. Confirming a preference change goes through stationerydropwatch.com/api/email-prefs, which uses the signed token from your email to look up the address in Kit and doesn't store the token or the address itself. To slow automated abuse, those two endpoints keep a short-lived salted hash of the visitor's IP address for the current ten-minute window. The raw IP address is not written into that abuse-protection store.</p>
 <h2 id="ask-clip-privacy">Ask Clip</h2>
 <p>Ask Clip is a floating button on the site. Opening it shows a short note, then a link that opens ChatGPT, a third-party service with its own login and its own privacy policy. We do not send ChatGPT your email address or alert preferences. ChatGPT may ask you to sign in before you can use it. Ask Clip is experimental.</p>
 <h2 id="email-you-send-us">Email you send us</h2>
@@ -2709,18 +2724,19 @@ def build_privacy():
 <li><strong>Alert signups (Kit):</strong> until you unsubscribe. After you unsubscribe, Kit keeps your address marked as unsubscribed so we don't re-email you. If you email {mailto_email()}, we delete your record completely.</li>
 <li><strong>Email you send us:</strong> for as long as it helps us answer you and keep a record of our reply. We delete it sooner if you ask.</li>
 <li><strong>Page-view statistics:</strong> Cloudflare Web Analytics keeps the full beacon data for 7 days, then rolls it into combined figures (about a tenth of the original volume). Its dashboard shows the previous six months, per <a href="https://developers.cloudflare.com/web-analytics/faq/" target="_blank" rel="noopener">Cloudflare's Web Analytics FAQ</a>. We see totals such as pages visited, not individual people.</li>
-<li><strong>Hosting and anti-spam check:</strong> Cloudflare keeps standard request data and Turnstile check data under its own policies. The code behind our signup form and the email-preference page doesn't save your email address or IP address; it passes the email address, chosen trackers, and Instant or Daily cadence to Kit.</li>
+<li><strong>Hosting and anti-spam check:</strong> Cloudflare keeps standard request data and Turnstile check data under its own policies. The code behind our signup form and the email-preference page doesn't save your email address. It does keep a salted hash of the visitor's IP address for up to ten minutes, only to count signup and preference posts from the same network. The raw IP address is not stored in that abuse-protection cache. After the window ends, the hash expires. The form still passes the email address, chosen trackers, watched items, and Instant or Daily cadence to Kit.</li>
+<li><strong>Alert management links:</strong> a signed token in the link identifies the request. Tokens expire after one day for a requested management link, or after 7 days for a cadence link in a restock email, and stop working after a confirmed change. We do not put your email address in those URLs.</li>
 </ul>
 <h2 id="eu-uk">If you are in the EU, UK or similar places</h2>
 <p>Stationery Drop Watch LLC, a Michigan limited liability company, decides how the information in this notice is used. We rely on:</p>
 <ul>
 <li><strong>Your consent</strong> to email you restock alerts. You pick the trackers, then click the confirmation link in Kit's email. You can withdraw consent at any time by clicking unsubscribe in any alert or emailing {mailto_email()}.</li>
-<li><strong>Our legitimate interests</strong> in running, securing and improving the site (hosting, the Turnstile anti-spam check, Cloudflare Web Analytics page-view statistics, and Kit's open and click counts that show whether alerts are read), and in answering the emails you send us. We keep this light: the site sets no cookies and runs no ad trackers.</li>
+<li><strong>Our legitimate interests</strong> in running, securing and improving the site (hosting, the Turnstile anti-spam check, short-lived hashed IP counts that slow automated signup abuse, Cloudflare Web Analytics page-view statistics, and Kit's open and click counts that show whether alerts are read), and in answering the emails you send us. We keep this light: the site sets no cookies and runs no ad trackers.</li>
 </ul>
 <p>You have the right to access your personal data, correct it, have it deleted, restrict or object to how we use it, receive a copy of it, and withdraw your consent. You can also complain to your local data protection authority, such as the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">UK Information Commissioner's Office</a> or one on the <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en" target="_blank" rel="noopener">EU list</a>. To use these rights, email {mailto_email()}. We may need to confirm the request comes from you, and we'll reply within 30 days. We don't make decisions about you by automated means or build profiles of you.</p>
 <p>We are based in the United States. Our providers (Kit, Cloudflare and Proton) may process information in the United States and other countries where they operate, under their own privacy policies and agreements with us.</p>
 <h2 id="california">California residents</h2>
-<p>If you live in California, you have the right to know what personal information we collect and how we use it, to ask us to delete or correct it, and to opt out of its sale or sharing. We collect your email address, the trackers you pick, and whether you want Instant alerts or the Daily roundup (from you, when you sign up or change that preference), email open and click counts (from Kit), and what you write to us if you email us. We use it for the purposes described above. We do not sell personal information, we do not share it for cross-context behavioral advertising, and we do not use or disclose sensitive personal information. We only share it with the service providers named in this notice, so they can run the site, send alerts and handle email for us. To make a request, email {mailto_email()}. We may need to confirm the request comes from you, and we won't treat you differently for using your rights.</p>
+<p>If you live in California, you have the right to know what personal information we collect and how we use it, to ask us to delete or correct it, and to opt out of its sale or sharing. We collect your email address, the trackers you pick, any individual items you watch, and whether you want Instant alerts or the Daily roundup (from you, when you sign up or change that preference), a short-lived salted hash of your IP address to limit automated signup and preference posts, email open and click counts (from Kit), and what you write to us if you email us. We use it for the purposes described above. We do not sell personal information, we do not share it for cross-context behavioral advertising, and we do not use or disclose sensitive personal information. We only share it with the service providers named in this notice, so they can run the site, send alerts and handle email for us. To make a request, email {mailto_email()}. We may need to confirm the request comes from you, and we won't treat you differently for using your rights.</p>
 <h2 id="children">Children</h2>
 <p>The site and alerts are for people 13 and older. We don't knowingly collect personal information from children under 13, in line with the U.S. Children's Online Privacy Protection Act (COPPA). If you believe a child under 13 has signed up for alerts or emailed us, email {mailto_email()} and we will delete it.</p>
 <h2 id="changes">Changes to this notice</h2>
