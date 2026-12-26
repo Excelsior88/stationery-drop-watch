@@ -26,6 +26,7 @@ class KitSignup(unittest.TestCase):
         self.assertNotIn("buttondown", doc.lower())
         self.assertIn("Dot grid journals", doc)
         self.assertIn("Limited-edition inks", doc)
+        self.assertIn("Pick whole trackers, or click Alert me on any product to get alerts for just that item.", doc)
         self.assertNotIn("bullet journal", doc.lower())
 
     def test_cadence_radios_default_to_instant(self):

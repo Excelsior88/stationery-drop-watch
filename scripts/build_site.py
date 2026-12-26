@@ -1164,7 +1164,7 @@ def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None,
     </div>
     <input type="hidden" name="item" value="">
     <input id="{eid}" type="email" name="email_address" aria-label="{E(label)}" placeholder="you@example.com" required autocomplete="email">
-    <fieldset class="strip-trackers"><legend>Email me about</legend>{boxes}</fieldset>
+    <fieldset class="strip-trackers"><legend>Email me about</legend>{boxes}<p class="strip-item-hint">Pick whole trackers, or click Alert me on any product to get alerts for just that item.</p></fieldset>
     {cadence}
     <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="compact"></div>
