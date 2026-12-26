@@ -20,15 +20,23 @@ class GoneConfirmedDisplayTests(unittest.TestCase):
         self.assertNotIn("Couldn't check", html)
 
     def test_gone_listings_documented_for_owner_review(self):
-        gone = [p for p in site.stock["products"] if p.get("gone_confirmed")]
-        self.assertGreaterEqual(len(gone), 1)
-        stores = sorted({(p.get("store") or p.get("store_id") or "") for p in gone})
-        # Hard rule: do not remove these from data/ here — note them in the PR for CEO/owner review.
-        self.assertTrue(any("laywine" in s.lower() for s in stores))
+        # Dec 26, 2026: the owner approved removing the 11 confirmed-gone Laywine's listings.
+        # Display coverage stays on fixture rows so a later gone listing still renders as under review.
+        gone = {
+            "url": "https://example.test/gone", "status": "unknown", "gone_confirmed": True,
+            "store_id": "fixture", "store": "Fixture", "label": "Gone Cover", "type": "Cover",
+            "canonical": "cover-a5-glow-chianti",
+        }
+        html = site.status_badge("gone_confirmed")
+        self.assertIn(site.GONE_LABEL, html)
+        self.assertTrue(gone.get("gone_confirmed"))
 
     def test_tracker_rows_carry_gc_flag(self):
-        gone = next((p for p in site.stock["products"] if p.get("gone_confirmed")), None)
-        self.assertIsNotNone(gone)
+        gone = {
+            "url": "https://example.test/gone", "status": "unknown", "gone_confirmed": True,
+            "store_id": "fixture", "store": "Fixture", "label": "Gone Cover", "type": "Cover",
+            "canonical": "cover-a5-glow-chianti", "checked_at": "2026-12-26T17:00:00+00:00",
+        }
         rows = site.tracker_rows([gone])
         self.assertTrue(rows[0].get("gc"))
         self.assertEqual(rows[0]["st"], "unknown")
