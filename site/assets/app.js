@@ -158,7 +158,10 @@
       if (h.dp) bits.push(`<a href="${esc(safeHref(h.dp))}">${esc(h.dpl || "Design page")}</a>`);
       const shopsHtml = ls.map(r => `<li><span class="compare-shop"><a href="${esc(safeHref(r.u))}" target="_blank" rel="noopener">${esc(r.s)}</a>${r.rg ? ` <span class="region" title="Shop's home country">${esc(r.rg)}</span> ` : ""}${r.p && r.p !== r.gn ? `<span class="sub variant">${esc(r.p)}</span>` : ""}${r.title && r.title !== r.gn && r.title !== r.p ? `<span class="sub">${esc(r.title)}</span>` : ""}</span>${statusBadge(r.st)}${r.on && r.st === "sold_out" ? `<span class="official-note">${esc(r.on)}</span>` : ""}</li>`).join("");
       const restockBadge = h.rl ? `<span class="badge restock-count">${esc(h.rl)}</span>` : "";
-      return `<article class="compare"${anchor}><header class="compare-head"><h3>${h.dp && !h.dpl ? `<a href="${esc(safeHref(h.dp))}">${esc(h.gn)}</a>` : esc(h.gn)}</h3>${restockBadge}<p class="compare-tally">${esc(shopTally(ls))}</p><p class="sub">${bits.join(" \u00b7 ")}</p>${soldEverywhereNote(ls)}</header><ul class="compare-shops">${shopsHtml}</ul></article>`;
+      const alertBtn = h.c && /^[A-Za-z][\w-]*$/.test(h.c)
+        ? `<button type="button" class="alert-item-btn" data-alert-item="${esc(h.c)}" data-alert-label="${esc(h.gn)}" aria-label="${esc("Alert me about " + h.gn)}">Alert me</button>`
+        : "";
+      return `<article class="compare"${anchor}><header class="compare-head"><h3>${h.dp && !h.dpl ? `<a href="${esc(safeHref(h.dp))}">${esc(h.gn)}</a>` : esc(h.gn)}</h3>${restockBadge}${alertBtn}<p class="compare-tally">${esc(shopTally(ls))}</p><p class="sub">${bits.join(" \u00b7 ")}</p>${soldEverywhereNote(ls)}</header><ul class="compare-shops">${shopsHtml}</ul></article>`;
     }
     let honorHash = true;
     const filtersActive = () => Object.values(f).some(el => (el.value || "").trim() !== "");
@@ -509,10 +512,12 @@
         status.append(" Unsubscribed before? ", a, ".");
       };
       const tokenOf = () => (form.querySelector("[name=cf-turnstile-response]") || {}).value || "";
+      const itemInput = form.querySelector("input[name=item]");
       form.addEventListener("submit", async e => {
         e.preventDefault();
         if (btn.disabled) return;
-        if (![...form.querySelectorAll("input[name='tags[]']")].some(c => c.checked)) { say("Pick at least one tracker so we know what to email you about.", false); return; }
+        const watchingItem = !!(itemInput && itemInput.value);
+        if (!watchingItem && ![...form.querySelectorAll("input[name='tags[]']")].some(c => c.checked)) { say("Pick at least one tracker so we know what to email you about.", false); return; }
         btn.disabled = true; status.hidden = true;
         for (let i = 0; i < 40 && !tokenOf(); i++) await new Promise(r => setTimeout(r, 250));
         try {
@@ -528,6 +533,36 @@
         if (window.turnstile) { try { window.turnstile.reset(); } catch (_) {} }
         btn.disabled = false;
       });
+    });
+    const signupForm = document.querySelector("form.kit-signup-form");
+    const setItemMode = (item, label) => {
+      if (!signupForm) return;
+      const itemInput = signupForm.querySelector("input[name=item]");
+      const watch = signupForm.querySelector(".item-watch");
+      const watchLabel = signupForm.querySelector(".item-watch-label");
+      if (!itemInput || !watch || !watchLabel) return;
+      itemInput.value = item || "";
+      watchLabel.textContent = label || "";
+      watch.hidden = !item;
+      signupForm.classList.toggle("item-mode", !!item);
+      const box = document.getElementById("alerts") || signupForm;
+      const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      box.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+      const email = signupForm.querySelector("input[type=email]");
+      if (email) email.focus({ preventScroll: true });
+    };
+    document.addEventListener("click", ev => {
+      const trigger = ev.target.closest && ev.target.closest("[data-alert-item]");
+      if (trigger) {
+        ev.preventDefault();
+        setItemMode(trigger.getAttribute("data-alert-item") || "", trigger.getAttribute("data-alert-label") || "");
+        return;
+      }
+      const clear = ev.target.closest && ev.target.closest(".item-watch-clear");
+      if (clear && signupForm && signupForm.contains(clear)) {
+        ev.preventDefault();
+        setItemMode("", "");
+      }
     });
   }
   // Brand jump links (dot grid, everyday notebooks, Field Notes, limited inks): open that block and scroll to it.

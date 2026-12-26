@@ -12,7 +12,7 @@
 <meta name="twitter:title" content="Hobonichi Weeks 2027 Sea Glass restock tracker · Drop Watch"><meta name="twitter:description" content="Is the Hobonichi Weeks 2027 Sea Glass in stock? Live status at 15 shops, with a link to each shop&#x27;s listing."><meta name="twitter:image" content="https://stationerydropwatch.com/assets/brand/og-image.png?v=20261212-5"><meta name="twitter:image:alt" content="Stationery Drop Watch: Never miss a stationery restock. We check 30 shops for you: Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes and limited-edition inks, checked about every 30 minutes. Clip, the paper clip mascot, holds a magnifying glass.">
 <link rel="preload" href="/assets/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/liberation-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=984346cf">
+<link rel="stylesheet" href="/assets/style.css?v=be33d327">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
@@ -41,6 +41,11 @@
   <p class="strip-kicker">Never miss a stationery restock</p>
   <form class="signup-form kit-signup-form" action="/api/subscribe" method="post" data-turnstile="1">
     <label class="strip-label" for="email-top">Get an email when Hobonichi items restock</label>
+    <div class="item-watch" hidden>
+      <p class="item-watch-pill">Watching just this item: <span class="item-watch-label"></span></p>
+      <button type="button" class="item-watch-clear">Watch full tracker instead</button>
+    </div>
+    <input type="hidden" name="item" value="">
     <input id="email-top" type="email" name="email_address" aria-label="Get an email when Hobonichi items restock" placeholder="you@example.com" required autocomplete="email">
     <fieldset class="strip-trackers"><legend>Email me about</legend><label class="strip-check"><input type="checkbox" name="tags[]" value="26280763" id="alerts-tag-hobonichi" checked> Hobonichi</label><label class="strip-check"><input type="checkbox" name="tags[]" value="26280764" id="alerts-tag-dot-grid"> Dot grid journals</label><label class="strip-check"><input type="checkbox" name="tags[]" value="26280765" id="alerts-tag-inks"> Limited-edition inks</label><label class="strip-check"><input type="checkbox" name="tags[]" value="27283429" id="alerts-tag-everyday-notebooks"> Everyday notebooks</label><label class="strip-check"><input type="checkbox" name="tags[]" value="27299974" id="alerts-tag-field-notes"> Field Notes</label></fieldset>
     <fieldset class="strip-cadence"><legend>How often should we email you?</legend><div class="strip-cadence-options"><label class="strip-radio"><input type="radio" name="cadence" value="instant" id="alerts-cadence-instant" checked><span class="strip-radio-copy"><span class="strip-radio-label">Instant alerts</span><span class="strip-radio-desc">Every restock right away — can mean multiple emails per day when items drop.</span></span></label><label class="strip-radio"><input type="radio" name="cadence" value="daily" id="alerts-cadence-daily"><span class="strip-radio-copy"><span class="strip-radio-label">Daily roundup</span><span class="strip-radio-desc">Once-a-day evening roundup (8:30 PM ET) — a single email covering only the trackers you picked, with what's still in stock and what's already sold out.</span></span></label></div></fieldset>
@@ -55,6 +60,7 @@
   </div>
 </section>
 <p class="muted tip-line">Drop Watch is free. If it's helped you, you can <a href="https://stationery-drop-watch.kit.com/products/keep-drop-watch-free">tip to help keep it free</a>.</p>
+  <p class="item-alert-cta"><button type="button" class="alert-item-btn" data-alert-item="weeks-sea-glass" data-alert-label="Hobonichi Weeks 2027 Sea Glass" aria-label="Alert me about Hobonichi Weeks 2027 Sea Glass">Watch this item</button></p>
   <div class="stats five">
     <div><b>2</b><span>in stock</span></div>
     <div><b>0</b><span>preorder</span></div>
@@ -149,5 +155,5 @@
   </button>
 </div>
 <script src="/assets/local-time.js?v=0f8524ee" defer></script>
-<script src="/assets/app.js?v=c1880909" defer></script>
+<script src="/assets/app.js?v=703de133" defer></script>
 </body></html>

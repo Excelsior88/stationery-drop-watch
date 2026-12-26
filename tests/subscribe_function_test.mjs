@@ -19,6 +19,10 @@ const MIRROR_IDS = {
   "instant:everyday-notebooks": 91004,
   "instant:field-notes": 91005,
 };
+const ITEM_IDS = {
+  "item:weeks-midnight-blue": 92001,
+  "item:original-a6-en": 92002,
+};
 globalThis.fetch = async (url, init) => {
   url = String(url);
   calls.push({ url, init });
@@ -33,7 +37,7 @@ globalThis.fetch = async (url, init) => {
   if (url.endsWith("/v4/tags") && init && init.method === "POST") {
     if (!tagCreateOk) return json({ errors: ["nope"] }, 500);
     const name = JSON.parse(init.body).name;
-    const id = MIRROR_IDS[name];
+    const id = MIRROR_IDS[name] || ITEM_IDS[name];
     if (!id) return json({ errors: ["unknown tag"] }, 422);
     return json({ tag: { id, name } }, tagCreateStatus);
   }
@@ -173,6 +177,42 @@ globalThis.fetch = real;
 // mirror tag create failure -> friendly 502, signup does not succeed
 reset(); tagCreateOk = false; r = await post(base); j = await r.json();
 assert.equal(r.status, 502); assert.equal(j.ok, false);
+
+// valid item signup: item:<canonical> + instant-alerts, no tracker tag, no instant:<tracker> mirror
+reset();
+r = await post([["email_address", "a@b.co"], ["item", "weeks-midnight-blue"], ["cf-turnstile-response", "t"]]);
+assert.equal(r.status, 200);
+assert.deepEqual(createdMirrorNames(), ["item:weeks-midnight-blue"]);
+assert.deepEqual(appliedTagIds(), ["92001", "27596425"]);
+assert.ok(!appliedTagIds().includes("26280763"));
+assert.ok(!createdMirrorNames().some(n => n.startsWith("instant:")));
+assert.equal(calls.filter(c => c.url.includes("/v4/")).length, 5);
+
+// item + daily applies daily-roundup, still no tracker or mirror tags
+reset();
+r = await post([["email_address", "a@b.co"], ["item", "weeks-midnight-blue"], ["cadence", "daily"], ["tags[]", "26280763"], ["cf-turnstile-response", "t"]]);
+assert.equal(r.status, 200);
+assert.deepEqual(createdMirrorNames(), ["item:weeks-midnight-blue"]);
+assert.deepEqual(appliedTagIds(), ["92001", "27596334"]);
+assert.ok(!appliedTagIds().includes("26280763"));
+
+// unknown / injected item is rejected with 400 before Kit (and before Turnstile)
+for (const bad of ["not-a-real-item", "item:weeks-midnight-blue", "weeks-midnight-blue;drop", "../weeks-midnight-blue", "instant:hobonichi"]) {
+  reset();
+  r = await post([["email_address", "a@b.co"], ["item", bad], ["tags[]", "26280763"], ["cf-turnstile-response", "t"]]);
+  j = await r.json();
+  assert.equal(r.status, 400, bad);
+  assert.equal(j.ok, false);
+  assert.match(j.message, /isn't one we track/);
+  assert.equal(calls.length, 0, bad);
+}
+
+// empty item keeps the existing tracker-wide instant path
+reset();
+r = await post([...base, ["item", ""]]);
+assert.equal(r.status, 200);
+assert.deepEqual(appliedTagIds(), ["26280763", "26280765", "27596425", "91001", "91003"]);
+assert.deepEqual(createdMirrorNames(), ["instant:hobonichi", "instant:inks"]);
 
 // GET redirects to the box
 r = await fn.onRequest({ env, request: new Request("https://stationerydropwatch.com/api/subscribe") });
