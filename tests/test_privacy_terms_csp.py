@@ -44,8 +44,7 @@ class CspHeaderTests(unittest.TestCase):
 
     def test_existing_security_and_cache_headers_stay(self):
         self.assertIn("Strict-Transport-Security: max-age=31536000", self.headers)
-        self.assertIn("Strict-Transport-Security: max-age=31536000; includeSubDomains\n", self.headers)  # owner yes Nov 25, 2026
-        self.assertNotIn("preload", self.headers.split("Strict-Transport-Security:", 1)[1].split("\n", 1)[0])
+        self.assertIn("Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n", self.headers)  # owner yes Dec 21, 2026
         self.assertIn("X-Frame-Options: SAMEORIGIN", self.headers)
         self.assertIn("Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()", self.headers)
         rules = {}
@@ -70,7 +69,14 @@ class PrivacyCopyTests(unittest.TestCase):
         self.text = visible(self.doc)
 
     def test_hosting_analytics_and_required_disclosures(self):
-        self.assertIn("updated Dec 8, 2026", self.text)
+        self.assertIn("updated Dec 26, 2026", self.text)
+        self.assertIn("If you pick specific items (up to 10) instead of a full tracker, we store those items' tags in Kit so we only email you when those items restock.", self.text)
+        self.assertIn("Instant alerts", self.text)
+        self.assertIn("Daily roundup", self.text)
+        self.assertIn("/api/email-prefs", self.text)
+        self.assertIn("Ask Clip", self.text)
+        self.assertIn("ChatGPT", self.text)
+        self.assertIn("third-party service with its own login", self.text)
         self.assertIn("The site is hosted on Cloudflare Pages.", self.text)
         self.assertNotIn("GitHub Pages", self.text)
         self.assertNotIn("backup copy", self.text)
@@ -93,7 +99,8 @@ class PrivacyCopyTests(unittest.TestCase):
         self.assertIn("Data is processed in the United States.", self.text)
         self.assertIn("The site and alerts are for people 13 and older.", self.text)
         self.assertIn("If a child under 13 signed up, email admin@stationerydropwatch.com and we will delete it.", self.text)
-        self.assertIn("We don't use affiliate links on Stationery Drop Watch.", self.text)
+        self.assertIn(site.AFFILIATE_POLICY, self.text)
+        self.assertNotIn("We don't use affiliate links on Stationery Drop Watch.", self.text)
 
     def test_no_inline_handlers_styles_or_forbidden_terms(self):
         assert_clean(self.doc)

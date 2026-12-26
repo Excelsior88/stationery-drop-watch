@@ -1087,5 +1087,82 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "fwp-harry-potter-sets"
+ },
+ {
+  "at": "2026-12-23T17:37:08+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Dawning Silver",
+  "url": "https://www.gouletpens.com/products/ferris-wheel-press-lord-of-the-rings-dawning-silver-28ml-bottled-ink",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "fwp-lotr-ferritales-28ml"
+ },
+ {
+  "at": "2026-12-23T23:06:50+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Wearingeul The Night Before Christmas (Winter limited edition, 30ml)",
+  "url": "https://goldspot.com/products/wearingeul-christmas-edition-ink-in-the-night-before-christmas-30-ml",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "wearingeul-night-before-christmas"
+ },
+ {
+  "at": "2026-12-24T08:06:06+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Wearingeul The Night Before Christmas (Winter limited edition, 30ml)",
+  "url": "https://www.penboutique.com/products/wearingeul-the-night-before-christmas-ink-30ml",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "wearingeul-night-before-christmas"
+ },
+ {
+  "at": "2026-12-24T21:37:23+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Wearingeul A Kidnapped Santa Claus (Christmas edition, 30ml)",
+  "url": "https://www.dromgooles.com/products/wearingeul-a-kidnapped-santa-claus-30ml-bottled-ink-christmas-edition",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "wearingeul-kidnapped-santa-claus"
+ },
+ {
+  "at": "2026-12-25T04:07:32+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Wearingeul The Night Before Christmas (Winter limited edition, 30ml)",
+  "url": "https://www.dromgooles.com/products/wearingeul-the-night-before-christmas-30ml-bottled-ink-christmas-edition",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "wearingeul-night-before-christmas"
+ },
+ {
+  "at": "2026-12-26T06:38:37+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Dawning Silver",
+  "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-lord-of-the-rings-dawning-silver-bottled-ink-special-edition?variant=52657321836908",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "fwp-lotr-ferritales-28ml"
+ },
+ {
+  "at": "2026-12-26T16:53:08+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Ferris Wheel Press x Batman Batman Marquise Pen and 38ml Ink Set",
+  "url": "https://www.atlasstationers.com/products/ferris-wheel-press-x-batman-batman-marquise-pen-and-38ml-ink-set",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "fwp-batman-sets"
  }
 ]

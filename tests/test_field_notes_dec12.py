@@ -95,6 +95,25 @@ class FieldNotesPageTests(unittest.TestCase):
         text = re.sub(r"<script.*?<\/script>", "", self.doc, flags=re.S)
         self.assertNotRegex(text, r"[$£€]\s?\d")
 
+    def test_collector_resources_card_links_the_fan_archive(self):
+        self.assertIn('<section class="card" id="collector-resources">', self.doc)
+        self.assertIn("<h2>Collector Resources</h2>", self.doc)
+        self.assertIn(
+            '<a href="https://fncarchive.com/" target="_blank" rel="noopener noreferrer">FN Collectors Archive</a>',
+            self.doc,
+        )
+        self.assertIn(
+            "A free, fan-run Field Notes catalogue where collectors can log editions they own, "
+            "keep a wishlist, and match trades for older or sold-out releases.",
+            self.doc,
+        )
+        faq_at = self.doc.find('id="faq"')
+        card_at = self.doc.find('id="collector-resources"')
+        more_at = self.doc.find("More restock pages")
+        self.assertTrue(0 <= faq_at < card_at < more_at)
+        self.assertEqual(self.doc.count("kit-signup-form"), 1)
+        self.assertEqual(self.doc.count("https://fncarchive.com/"), 1)
+
 
 class FieldNotesAlertHoldTests(unittest.TestCase):
     EVENTS = [{"at": "2026-12-13T00:00:00+00:00", "store_id": "atlas", "label": "x", "to": "in_stock", "url": "u1", "section": "fieldnotes"},
@@ -102,6 +121,7 @@ class FieldNotesAlertHoldTests(unittest.TestCase):
 
     def test_field_notes_restocks_reach_the_webhook_now_that_the_kit_tag_exists(self):
         # Hold lifted Dec 12, 2026 (owner t3046u): Kit tag field-notes (27299974) and the box alert routing handle "fieldnotes".
+        self.assertNotIn("fieldnotes", new_in_stock.ALERT_HOLD_SECTIONS)
         self.assertEqual(new_in_stock.ALERT_HOLD_SECTIONS, ())
         out = new_in_stock.fresh_in_stock([], self.EVENTS)
         self.assertEqual([(c["url"], c["section"]) for c in out], [("u1", "fieldnotes"), ("u2", "everyday")])

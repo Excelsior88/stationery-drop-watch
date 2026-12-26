@@ -17,8 +17,8 @@ class FiveMinuteShutdownCardTests(unittest.TestCase):
         cls.book = next(b for b in books if b["id"] == ASIN)
 
     def card(self):
-        self.assertEqual(self.shop.count(f'<a class="shop-img" href="https://www.amazon.com/dp/{ASIN}"'), 1)
-        start = self.shop.rfind('<li class="shop-card"', 0, self.shop.index(f'<a class="shop-img" href="https://www.amazon.com/dp/{ASIN}"'))
+        self.assertEqual(self.shop.count(f'<a class="shop-img" href="https://www.amazon.com/dp/{ASIN}?tag=sdwbooks-20"'), 1)
+        start = self.shop.rfind('<li class="shop-card"', 0, self.shop.index(f'<a class="shop-img" href="https://www.amazon.com/dp/{ASIN}?tag=sdwbooks-20"'))
         nxt = self.shop.find('<li class="shop-card"', start + 1)
         end = self.shop.find('</ul>\n<h2', start)
         return self.shop[start:min(x for x in (nxt, end) if x != -1)]
@@ -26,8 +26,8 @@ class FiveMinuteShutdownCardTests(unittest.TestCase):
     def test_card_uses_plain_amazon_link_and_local_cover(self):
         card = self.card()
         self.assertIn("<h3>5-Minute Shutdown</h3>", card)
-        self.assertIn(f'href="https://www.amazon.com/dp/{ASIN}" data-own-product', card)
-        self.assertNotIn("tag=", card)
+        self.assertIn(f'href="https://www.amazon.com/dp/{ASIN}?tag=sdwbooks-20" data-own-product', card)
+        self.assertIn("tag=sdwbooks-20", card)
         self.assertIn(f'src="/assets/books/{ASIN}.jpg?v=1"', card)
         self.assertTrue((ROOT / f"site/assets/books/{ASIN}.jpg").is_file())
         self.assertIn("See price on Amazon", card)

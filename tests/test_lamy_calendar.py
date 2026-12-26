@@ -128,7 +128,7 @@ class PageTests(unittest.TestCase):
         self.assertNotIn(site.LAMY_SLUG + "/", [h for h, _ in site.NAV_TRACKERS])
 
     def test_shop_count_stays_29(self):
-        self.assertEqual(site.N_STORES, 29)  # +Bosc Dec 12, 2026; 27 + Laywine's checked again (Nov 26, 2026)
+        self.assertEqual(site.N_STORES, 34)  # +4 indie Tomoe River planner brand stores, Dec 26, 2026
 
 
 class LamyMentionTests(unittest.TestCase):
@@ -150,7 +150,7 @@ class LamyMentionTests(unittest.TestCase):
                       "Lamy&#x27;s special and limited edition pens, when each was first listed, and the authorized shops that sell them.",
                       html)
         self.assertIn(f"{len(site.GUIDES)} guides", html)
-        self.assertEqual(len(site.GUIDES), 11)  # (Dec 21: +1 after-Christmas restock watch guide)  # (Dec 13: +1 Field Notes Quarterly Editions guide) (Dec 10: +1 Japanese-edition Hobonichi guide)
+        self.assertEqual(len(site.GUIDES), 12)  # (Dec 26: +1 after-Christmas restock watch guide) (Dec 23: +1 ADHD and neurodivergent journals guide) (Dec 13: +1 Field Notes Quarterly Editions guide) (Dec 10: +1 Japanese-edition Hobonichi guide)
         self.assertNotIn(site.LAMY_SLUG, [h.strip("/") for h, _ in site.GUIDES])
         self.assertNotIn(site.LAMY_SLUG, html[html.index('<ul class="guide-list">'):html.index("</ul>", html.index('<ul class="guide-list">'))])
 

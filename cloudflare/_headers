@@ -7,7 +7,7 @@ https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
 
 # HSTS covers subdomains (checked Nov 25, 2026: www redirects to the apex over HTTPS, media is an R2 custom domain that
-# serves HTTPS; every other name is a DNS-only mail record). Not on the preload list: that is hard to undo and needs the owner's yes.
+# serves HTTPS; every other name is a DNS-only mail record). Preload enabled Dec 21, 2026 with the owner's yes.
 # Security headers for the live site. Cloudflare Pages already sends X-Content-Type-Options: nosniff and
 # Referrer-Policy: strict-origin-when-cross-origin (checked live Nov 22, 2026), so they are not repeated here.
 # Pages Functions (including /api/subscribe) do not receive these headers. The subscribe function sets its own
@@ -27,7 +27,7 @@ https://:version.:project.pages.dev/*
 # this block. Pages sends Access-Control-Allow-Origin: * on every static file by default; nothing on or off the site needs
 # it (our pages fetch only same-origin files; Relay, the checker and the alert routine read the site server-side).
 /*
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   ! Access-Control-Allow-Origin

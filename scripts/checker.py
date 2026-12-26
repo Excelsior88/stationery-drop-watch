@@ -16,7 +16,7 @@ price_max_cents when the product's variants differ), but only when the shop's ow
 says it sells in USD (currency). Any other shop, a failed /meta.json, or a non-Shopify check
 records no price, so pages can say "see price at the shop" instead of guessing.
 """
-import json, re, shutil, subprocess, time, threading, datetime as dt
+import json, os, re, shutil, subprocess, sys, tempfile, time, threading, datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, urlunparse
@@ -51,8 +51,14 @@ class LinkOnlyHostError(RuntimeError):
 def link_only_stores(cfg):
     return [s for s in cfg.get("stores", []) if s.get("link_only")]
 
+STORES_PARSE_COUNT = 0  # tests count stores.json parses; production never reads this
+
+
 def link_only_ids(cfg=None):
-    cfg = cfg or json.loads((ROOT / "stores.json").read_text())
+    global STORES_PARSE_COUNT
+    if cfg is None:
+        STORES_PARSE_COUNT += 1
+        cfg = json.loads((ROOT / "stores.json").read_text())
     return {s["id"] for s in link_only_stores(cfg)}
 
 def _host_variants(url):
@@ -270,11 +276,26 @@ class Robots:
 # "events" entry with review "pending" for the CEO, who asks the owner about a Transparency entry.
 # Nothing is emailed or posted, and the Transparency page is never edited from here.
 ROBOTS_DISALLOWED = "disallowed by robots.txt"
+ROBOTS_UNAVAILABLE = "robots.txt unavailable"
 ROBOTS_BLOCKS_FILE = ROOT / "data" / "robots-blocks.json"
+def robots_cache_path():
+    override = os.environ.get("SDW_ROBOTS_CACHE")
+    if override:
+        return Path(override)
+    if "unittest" in sys.modules or "pytest" in sys.modules:
+        return Path(tempfile.gettempdir()) / "sdw-robots-cache.json"
+    return ROOT / "data" / "robots-cache.json"
+
+
+ROBOTS_CACHE_FILE = ROOT / "data" / "robots-cache.json"
+ROBOTS_CACHE_TTL = dt.timedelta(hours=24)
+ROBOTS_ABSENT = tuple(range(400, 500))  # RFC 9309: 4xx means the file is unavailable, so allow. 429 is handled as transient below.
+ROBOTS_TRANSIENT_4XX = (429,)
 ROBOTS_SNAPSHOT_MAX = 20000   # characters of robots.txt kept per record
 ROBOTS_SAMPLE_URLS = 5
 _robots_lock = threading.Lock()
 ROBOTS_HITS = {}              # this run: host base -> {"urls": [...], "robots_txt": str, "rules": str}
+ROBOTS_PAUSED = {}            # this run: host base -> reason when permission is uncertain
 
 def note_robots_block(host, url):
     with _robots_lock:
@@ -344,6 +365,60 @@ def write_robots_blocks(stores, results, at, path=None):
     except Exception as exc:  # never let the record stop a stock check
         print(f"robots-blocks record skipped: {type(exc).__name__}: {exc}")
 
+def _parse_cache_time(value):
+    try:
+        parsed = dt.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=dt.timezone.utc)
+    return parsed.astimezone(dt.timezone.utc)
+
+
+def load_robots_cache(path=None):
+    path = Path(path or robots_cache_path())
+    try:
+        doc = json.loads(path.read_text()) if path.exists() else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return doc if isinstance(doc, dict) else {}
+
+
+def cached_robots_policy(base, now=None, path=None):
+    """A still-valid cached robots policy, or None."""
+    entry = load_robots_cache(path).get(base)
+    if not isinstance(entry, dict):
+        return None
+    fetched = _parse_cache_time(entry.get("fetched_at"))
+    if fetched is None:
+        return None
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if now - fetched > ROBOTS_CACHE_TTL:
+        return None
+    return entry
+
+
+def remember_robots_policy(base, status, body, path=None):
+    path = Path(path or robots_cache_path())
+    with _robots_lock:
+        doc = load_robots_cache(path)
+        doc[base] = {
+            "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "status": status,
+            "body": body if status == 200 else "",
+        }
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+
+
+def robots_lines_from_cache(entry):
+    if not entry:
+        return []
+    if entry.get("status") == 200:
+        return str(entry.get("body") or "").splitlines()
+    return []
+
+
 class Host:
     """Per-host session, robots.txt, rate limit, and a per-run fetch cache.
 
@@ -355,6 +430,12 @@ class Host:
     A connection error is tried once more, then that host does not retry again
     this run. robots.txt is not retried. An HTTP response, including 4xx and
     5xx, is not a failed attempt and is not retried.
+
+    robots.txt: HTTP 200 is the live policy. HTTP 404/410, and other 4xx
+    except 429, mean the file is unavailable, so every path is allowed.
+    A 429, 5xx, timeout, or connection error reuses a still-valid cached
+    policy when one exists; otherwise checks for that host pause and the
+    last known stock is kept.
     """
     def __init__(self, base):
         if (urlparse(base).hostname or "").lower() in LINK_ONLY_HOSTS:
@@ -367,15 +448,46 @@ class Host:
         self.retry_spent = False  # one connection-error retry per host per run
         self.transport = "requests"   # "curl" once this host has challenged requests and curl got through
         self.curl_tried = False       # curl is tried at most once per host per run
-        try:
-            r = self.get(f"{base}/robots.txt", check_robots=False, retry=False)
-            lines = r.text.splitlines() if r.ok else []
-        except Exception:
-            lines = []
+        self.robots_paused = False
+        self.robots_pause_reason = None
+        self.robots_source = "live"
+        lines, text = self._read_robots()
         self.robots = Robots(lines)
-        self.robots_text = "\n".join(lines)
+        self.robots_text = text
+
+    def _read_robots(self):
+        url = f"{self.base}/robots.txt"
+        try:
+            response = self.get(url, check_robots=False, retry=False)
+        except Exception as exc:
+            return self._robots_fallback(f"{type(exc).__name__}: {exc}")
+        if response.ok:
+            remember_robots_policy(self.base, 200, response.text)
+            self.robots_source = "live"
+            return response.text.splitlines(), response.text
+        if response.status_code in ROBOTS_ABSENT and response.status_code not in ROBOTS_TRANSIENT_4XX:
+            remember_robots_policy(self.base, response.status_code, "")
+            self.robots_source = "absent"
+            return [], ""
+        return self._robots_fallback(f"HTTP {response.status_code}")
+
+    def _robots_fallback(self, reason):
+        cached = cached_robots_policy(self.base)
+        if cached:
+            self.robots_source = "cache"
+            print(f"::notice::{self.base}: robots.txt {reason}; using cached policy from {cached.get('fetched_at')}")
+            lines = robots_lines_from_cache(cached)
+            return lines, "\n".join(lines)
+        self.robots_paused = True
+        self.robots_pause_reason = reason
+        self.robots_source = "paused"
+        ROBOTS_PAUSED[self.base] = reason
+        print(f"::warning::{self.base}: robots.txt {reason}; pausing checks and keeping the last known stock")
+        return ["User-agent: *", "Disallow: /"], ""
 
     def allowed(self, url):
+        if self.robots_paused:
+            return False
         return self.robots.allowed(UA, url)
 
     def _send(self, url):
@@ -404,6 +516,8 @@ class Host:
             if isinstance(hit, BaseException):
                 raise hit
             return hit
+        if check_robots and self.robots_paused:
+            raise PermissionError(f"{ROBOTS_UNAVAILABLE}: {self.robots_pause_reason}")
         if check_robots and not self.allowed(url):
             note_robots_block(self, url)
             raise PermissionError(ROBOTS_DISALLOWED)
@@ -709,8 +823,42 @@ def write_dead_links(stores, results, at, path=None, catalog_for=shopify_catalog
     except Exception as exc:  # never let the record stop a stock check
         print(f"dead-links record skipped: {type(exc).__name__}: {exc}")
 
+def paused_store_rows(store, reason, checked_at=None):
+    """Placeholder rows for a host whose robots.txt permission is uncertain. main() restores last known stock."""
+    checked_at = checked_at or now()
+    rows = []
+    for p in store["products"]:
+        rows.append(dict(store_id=store["id"], store=store["name"], canonical=p.get("canonical"), label=p["label"],
+                         type=p["type"], url=p["url"], checked_at=checked_at, status="unknown", method=None,
+                         available_variants=None, total_variants=None, title=p.get("source_title"),
+                         error=f"{ROBOTS_UNAVAILABLE}: {reason}"[:200],
+                         robots_paused=True,
+                         **({"section": p["section"]} if p.get("section") else {})))
+    return rows
+
+
+def restore_paused_rows(results, prev, key_fn=None):
+    """Keep the last known stock row when robots.txt permission was uncertain this run."""
+    key_fn = key_fn or (lambda row: canonical_stock_url(row["url"]))
+    restored = []
+    for rec in results:
+        if rec.get("robots_paused"):
+            old = prev.get(key_fn(rec))
+            if old:
+                kept = dict(old)
+                kept.pop("robots_paused", None)
+                restored.append(kept)
+                continue
+            rec = dict(rec)
+            rec.pop("robots_paused", None)
+        restored.append(rec)
+    return restored
+
+
 def check_shopify_store(store):
     base = store["url"].rstrip("/"); h = Host(base); out = []
+    if getattr(h, "robots_paused", False):
+        return paused_store_rows(store, h.robots_pause_reason)
     currency = shop_currency(h, base)  # prices are recorded only for USD shops
     for p in store["products"]:
         rec = dict(store_id=store["id"], store=store["name"], canonical=p.get("canonical"), label=p["label"],
@@ -776,6 +924,8 @@ def hobonichi_note(item, status):
 def check_hobonichi(store):
     """Official 1101.com store: one public JSON feed covers every 2027 item."""
     h = Host("https://www.1101.com"); out = []
+    if getattr(h, "robots_paused", False):
+        return paused_store_rows(store, h.robots_pause_reason)
     try:
         feed = h.get("https://www.1101.com/store/techo/2027/items.json").json()["items"]; err = None
     except Exception as e:
@@ -824,7 +974,7 @@ def last_real_status(old):
     return held if held in REAL_STATUSES else None
 
 
-def note_transition(old, rec, changes):
+def note_transition(old, rec, changes, link_only=None):
     """Record one listing against its previous row.
 
     A first observation only sets first_seen. A later real status change is appended
@@ -835,7 +985,8 @@ def note_transition(old, rec, changes):
     keeps the earlier status_since. A row with no real read yet never logs a change,
     and neither does a row coming back from gone.
     """
-    if rec.get("store_id") in link_only_ids():
+    ids = link_only if link_only is not None else link_only_ids()
+    if rec.get("store_id") in ids:
         return changes  # link-only shops never log restock events (owner t1866u, Nov 23, 2026)
     rec["first_seen"] = old.get("first_seen", rec["checked_at"]) if old else rec["checked_at"]
     rec["status_since"] = old.get("status_since") if old and old["status"] == rec["status"] else rec["checked_at"]
@@ -872,6 +1023,8 @@ def check_store(store):
 def main():
     cfg = json.loads((ROOT / "stores.json").read_text())
     started = now()
+    ROBOTS_PAUSED.clear()
+    link_only = link_only_ids(cfg)
     with ThreadPoolExecutor(max_workers=8) as ex:   # one worker per host, hosts in parallel
         results = [r for rs in ex.map(check_store, cfg["stores"]) for r in rs]
     data_dir = ROOT / "data"; data_dir.mkdir(exist_ok=True)
@@ -880,17 +1033,17 @@ def main():
     if stock_f.exists():
         for old in json.loads(stock_f.read_text())["products"]:
             prev[canonical_stock_url(old["url"])] = old
+    results = restore_paused_rows(results, prev)
     changes = json.loads(changes_f.read_text()) if changes_f.exists() else []
     for r in results:
         note_gone(prev.get(canonical_stock_url(r["url"])), r)
-        note_transition(prev.get(canonical_stock_url(r["url"])), r, changes)
+        note_transition(prev.get(canonical_stock_url(r["url"])), r, changes, link_only=link_only)
     summary = {k: sum(1 for r in results if r["status"] == k) for k in ("in_stock", "preorder", "coming_soon", "sold_out", "unknown")}
     blocked = [dict(id=s["id"], name=s["name"], url=s["url"], reason=s.get("note")) for s in cfg["stores"] if s["platform"] not in ("shopify", "hobonichi")]
-    link_only = [dict(id=s["id"], name=s["name"], url=s["url"], reason=s.get("link_only_reason")) for s in link_only_stores(cfg)]
+    link_only_rows = [dict(id=s["id"], name=s["name"], url=s["url"], reason=s.get("link_only_reason")) for s in link_only_stores(cfg)]
     stock_f.write_text(json.dumps(dict(run_started=started, run_finished=now(), summary=summary,
-                                       not_checked=blocked, link_only=link_only, products=results), indent=1, ensure_ascii=False))
-    lo = link_only_ids(cfg)
-    changes = [c for c in changes if c.get("store_id") not in lo]  # self-heals if a stale copy brings old link-only events back
+                                       not_checked=blocked, link_only=link_only_rows, products=results), indent=1, ensure_ascii=False))
+    changes = [c for c in changes if c.get("store_id") not in link_only]  # self-heals if a stale copy brings old link-only events back
     changes_f.write_text(json.dumps(changes, indent=1, ensure_ascii=False))
     write_robots_blocks(cfg["stores"], results, now())
     write_dead_links(cfg["stores"], results, now())

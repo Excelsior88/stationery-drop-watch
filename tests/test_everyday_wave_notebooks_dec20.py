@@ -59,7 +59,7 @@ class EverydayWaveNotebookTests(unittest.TestCase):
     def test_everyday_page_lists_new_brands_and_hobonichi_tracker_does_not(self):
         page = (SITE / "everyday-notebooks" / "index.html").read_text()
         hobo = (SITE / "hobonichi-restock-tracker" / "index.html").read_text()
-        for name in ("Hobonichi", "Stalogy", "Maruman Mnemosyne", "Tomoe River", "Nakabayashi Yu-Sari", "Sakae Iroful", "LIFE"):
+        for name in ("Hobonichi", "Stalogy", "Maruman Mnemosyne", "Tomoe River", "Sterling Ink", "Aura Estelle", "Wonderland 222", "Nakabayashi Yu-Sari", "Sakae Iroful", "LIFE"):
             self.assertIn(name, page)
         self.assertIn('id="brand-hobonichi"', page)
         self.assertNotIn("hobo-graph-a5", hobo)

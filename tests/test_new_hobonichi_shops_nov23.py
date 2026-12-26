@@ -63,7 +63,7 @@ class NewHobonichiShopsTests(unittest.TestCase):
 
     def test_counts_per_shop(self):
         counts = {sid: len(self.stores[sid]["products"]) for sid in NEW}
-        self.assertEqual(counts, {"hunterpaper": 87, "zakkajoy": 29, "colorswatch": 18, "greenstar": 4})  # Dec 18, 2026: Hunter Paper Co +9 Hobonichi covers, Avec, Day-Free and Weeksdays; Dec 7, 2026: new Weeks, Weeks Mega and HON designs
+        self.assertEqual(counts, {"hunterpaper": 88, "zakkajoy": 29, "colorswatch": 18, "greenstar": 4})  # Dec 21, 2026: +1 A5 cover Yoshie Watanabe: Petit Bloom; Dec 18, 2026: Hunter Paper Co +9 Hobonichi covers, Avec, Day-Free and Weeksdays; Dec 7, 2026: new Weeks, Weeks Mega and HON designs
 
     def test_shop_totals_leave_out_link_only_shops(self):
         self.assertFalse(site.COUNT_LINK_ONLY_IN_SHOP_TOTALS)
@@ -71,7 +71,7 @@ class NewHobonichiShopsTests(unittest.TestCase):
         self.assertEqual(link_only, {"blesket", "milligram", "kinousa", "kinosg", "notebooktherapy"})  # Laywine's checked again Nov 26
         checked = {s["id"] for s in self.cfg["stores"]
                    if s["products"] and s["platform"] in ("shopify", "hobonichi") and not s.get("link_only")}
-        self.assertEqual(len(checked), 29)  # +Bosc Dec 12, 2026; Laywine's back Nov 26 (written permission); 25 after Laywine's and Notebook Therapy went link-only, +Minimaru +Take Note
+        self.assertEqual(len(checked), 34)  # +4 indie Tomoe River planner brand stores, Dec 26, 2026
 
     def test_a_new_listing_is_a_first_observation_not_a_restock(self):
         rec = dict(checked_at="2026-11-23T09:00:00+00:00", status="in_stock", store_id="zakkajoy", store="Zakka Joy",

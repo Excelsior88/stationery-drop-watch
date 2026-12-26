@@ -23,12 +23,15 @@ EVERYDAY_NEW = (
     ("mnemosyne", "maruman-mnemosyne", "Maruman Mnemosyne"),
     ("stalogy", "stalogy", "Stalogy"),
     ("archerandolive", "archer-and-olive", "Archer and Olive"),
+    ("sterling-ink", "sterling-ink", "Sterling Ink"),
+    ("aura-estelle", "aura-estelle", "Aura Estelle"),
+    ("wonderland-222", "wonderland-222", "Wonderland 222"),
     ("life", "life", "LIFE"),
 )
 INK_NEW = (
     ("ferris-wheel-press", "ferris-wheel-press", "Ferris Wheel Press"),
     ("diamine", "diamine", "Diamine"),
-    ("herbin", "jacques-herbin", "Jacques Herbin"),
+    # Dec 21, 2026: the Jacques Herbin brand page was removed with its permanent 1670/1798/350th lines; it now redirects to the ink hub.
     ("sailor", "sailor", "Sailor"),
     ("wearingeul", "wearingeul", "Wearingeul"),
     ("robert-oster", "robert-oster", "Robert Oster"),
@@ -141,12 +144,14 @@ class BrandSeoSubpageTests(unittest.TestCase):
         self.assertNotIn('href="/everyday-notebooks/rhodia/"', rhodia.split("Other brands:", 1)[1].split("</p>", 1)[0])
         diamine = page("limited-edition-fountain-pen-ink/diamine")
         self.assertIn('href="/limited-edition-fountain-pen-ink/sailor/"', diamine)
-        self.assertIn('href="/limited-edition-fountain-pen-ink/jacques-herbin/"', diamine)
+        # Dec 21, 2026: no Jacques Herbin brand page any more, so no sibling link may point at it.
+        self.assertNotIn('href="/limited-edition-fountain-pen-ink/jacques-herbin/"', diamine)
+        self.assertIn('href="/limited-edition-fountain-pen-ink/wearingeul/"', diamine)
         home = (SITE / "index.html").read_text()
         self.assertIn("<title>Hobonichi, dot grid and ink restock tracker · Drop Watch</title>", home)
 
     def test_hubs_are_smaller_than_the_old_full_table_pages(self):
-        self.assertLess((SITE / "everyday-notebooks" / "index.html").stat().st_size, 250_000)
+        self.assertLess((SITE / "everyday-notebooks" / "index.html").stat().st_size, 700_000)  # Dec 26, 2026 PR 3: per-listing facets on compact hub cards
         self.assertLess((SITE / "limited-edition-fountain-pen-ink" / "index.html").stat().st_size, 300_000)
         self.assertGreater((SITE / "everyday-notebooks" / "leuchtturm1917" / "index.html").stat().st_size, 100_000)
 

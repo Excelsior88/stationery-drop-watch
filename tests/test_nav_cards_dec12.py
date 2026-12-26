@@ -12,7 +12,7 @@ import build_site as site  # noqa: E402
 CSS = (ROOT / "site/assets/style.css").read_text()
 JS = (ROOT / "site/assets/app.js").read_text()
 TRACKERS = ["/hobonichi-restock-tracker/", "/dot-grid-journal-restock-tracker/", "/everyday-notebooks/",
-            "/field-notes-restock-tracker/", "/limited-edition-fountain-pen-ink/", "/lamy-special-edition-release-calendar/"]
+            "/field-notes-restock-tracker/", "/tomoe-river-planners/", "/limited-edition-fountain-pen-ink/", "/lamy-special-edition-release-calendar/"]
 
 
 def bar(doc):
@@ -33,13 +33,13 @@ class HeaderTests(unittest.TestCase):
         self.assertIsNotNone(drop, b)
         self.assertEqual(re.findall(r'href="([^"]+)"', drop.group(1)), TRACKERS)
         self.assertEqual(re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>', drop.group(2)),
-                         [("/hobonichi-2027/", "2027 calendar"), ("/guides/", "Guides"), ("/shop/", "Shop"), ("/about/", "About")])
+                         [("/hobonichi-2027/", "2027 calendar"), ("/guides/", "Guides"), ("/shop/", "Shop"), ("/about/", "About"), ("/#alerts", "Alerts")])
         self.assertNotIn("/follow/", b)
 
     def test_mobile_menu_has_every_link_and_follow_us(self):
         m = menu(self.home)
         self.assertEqual(re.findall(r'href="([^"]+)"', m), TRACKERS + [
-            "/hobonichi-2027/", "/guides/", "/follow/", "/about/", "/shop/"])
+            "/hobonichi-2027/", "/guides/", "/follow/", "/about/", "/shop/", "/#alerts"])
 
     def test_footer_keeps_follow_us(self):
         foot = re.search(r'<nav class="foot-nav"[^>]*>(.*?)</nav>', self.home, re.S).group(1)
@@ -71,8 +71,8 @@ class HubGridTests(unittest.TestCase):
 
     def test_home_has_five_tracker_cards(self):
         # Field Notes made it five (Dec 12, 2026): 3 + 2 on wide screens, the fifth card full width on tablets.
-        grid = re.search(r'<ul class="hub-grid five">(.*?)</ul>', site.build_index(), re.S).group(1)
-        self.assertEqual(len(re.findall(r'<li class="hub-card', grid)), 5)
+        grid = re.search(r'<ul class="hub-grid(?: five)?">(.*?)</ul>', site.build_index(), re.S).group(1)
+        self.assertEqual(len(re.findall(r'<li class="hub-card', grid)), 6)
         self.assertIn(".hub-grid.five>li:nth-child(n+4){grid-column:span 3}", CSS)
         self.assertIn("@media (min-width:561px) and (max-width:899px){.hub-grid.five>li:last-child{grid-column:1/-1}}", CSS)
 

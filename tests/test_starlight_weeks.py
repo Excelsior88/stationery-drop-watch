@@ -29,6 +29,7 @@ URLS = {
     "hunterpaper": "https://hunterpaperco.com/products/hobonichi-weeks-2027-tanakadaisuke-starlight-january-start",  # added Nov 23, 2026 (new Hobonichi shops)
     # "minimaru" removed Dec 17, 2026: Minimaru pulled the listing (404), owner-approved
     "takenote": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-tanakadaisuke-starlight",  # added Nov 23, 2026 (Minimaru / Take Note)
+    "arch": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-tanakadaisuke-starlight",  # added Dec 21, 2026: ARCH Art Supplies
 }
 
 

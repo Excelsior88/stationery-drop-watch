@@ -507,7 +507,7 @@ class PageFilterMarkupTests(unittest.TestCase):
             text = path.read_text()
             for href in re.findall(r'\b(?:href|src)="(/[^"]*)"', text):
                 bare = href.split("#", 1)[0].split("?", 1)[0]
-                if not bare or bare.startswith("//"):
+                if not bare or bare.startswith("//") or bare.startswith("/api/"):
                     continue
                 rel = bare.lstrip("/")
                 if rel.endswith("/"):

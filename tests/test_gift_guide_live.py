@@ -98,17 +98,17 @@ class GiftGuideCopyTests(unittest.TestCase):
             self.assertNotIn(banned, low)
         self.assertNotIn("bullet journal", low.replace("bullet journal edition 2", ""))
 
-    def test_only_own_books_link_to_amazon_with_no_tag(self):
+    def test_only_own_books_link_to_amazon_with_the_owner_tag(self):
         links = re.findall(r'<a\b[^>]*amazon\.com[^>]*>', self.doc)
         self.assertTrue(links)
         for a in links:
             asin = re.search(r"/dp/([A-Z0-9]{10})", a).group(1)
             self.assertIn(asin, {row[0] for row in site.SHOP_SPECS})
             self.assertIn("data-own-product", a)
-            self.assertNotIn("tag=", a)
+            self.assertIn("tag=sdwbooks-20", a)
+        self.assertIn(site.AMAZON_ASSOCIATE_DISCLOSURE, self.doc)
         low = text(self.doc).lower()
-        for banned in ("affiliate link", "amazon associate", "qualifying purchases", "also on amazon"):
-            self.assertNotIn(banned, low)
+        self.assertNotIn("also on amazon", low)
 
     def test_one_signup_and_faq_markup_matches_visible_questions(self):
         self.assertEqual(self.doc.count("<form "), 1)

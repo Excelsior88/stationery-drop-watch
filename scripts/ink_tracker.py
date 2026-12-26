@@ -148,6 +148,16 @@ def check_shop(sid, store, listings, cfg):
     base = store["url"].rstrip("/")
     h = checker.Host(base)
     out, cache = [], {}
+    if getattr(h, "robots_paused", False):
+        for listing in listings:
+            rec = dict(store_id=sid, store=store["name"], ink_id=listing["ink_id"], ink=listing["ink"], brand=listing["brand"],
+                       label=listing.get("color") or listing["ink"], type="Ink", url=listing["url"], section=SECTION,
+                       checked_at=checker.now(), status="unknown", method=None, title=listing.get("source_title"),
+                       error=f"{checker.ROBOTS_UNAVAILABLE}: {h.robots_pause_reason}"[:200], robots_paused=True,
+                       **({"color": listing["color"]} if listing.get("color") else {}),
+                       **({"hidden": True} if listing["hidden"] else {}))
+            out.append(rec)
+        return out
 
     def colls(kind):
         if kind not in cache:
@@ -222,7 +232,8 @@ def check(argv=None):
     validate(cfg, shops)
     pending = load(DATA / "pending.json", [])
     retired = load(DATA / "retired.json", {})
-    skip = checker.link_only_ids()  # link-only shops are never requested
+    stores_cfg = json.loads((ROOT / "stores.json").read_text())
+    skip = checker.link_only_ids(stores_cfg)  # parse stores.json once for this run
     listings = [l for l in tracked(cfg, pending, retired) if l["store_id"] not in skip]
     started = checker.now()
     by = {}
@@ -232,10 +243,13 @@ def check(argv=None):
         results = [r for rs in ex.map(lambda sid: check_shop(sid, shops[sid], by[sid], cfg), by) for r in rs]
     prev = {checker.canonical_stock_url(p["url"]) + "|" + str(p.get("color", "")): p
             for p in load(DATA / "stock.json", {"products": []})["products"]}
+    results = checker.restore_paused_rows(
+        results, prev, key_fn=lambda row: checker.canonical_stock_url(row["url"]) + "|" + str(row.get("color", "")))
     changes = load(DATA / "changes.json", [])
     for r in results:
         before = len(changes)
-        checker.note_transition(prev.get(checker.canonical_stock_url(r["url"]) + "|" + str(r.get("color", ""))), r, changes)
+        checker.note_transition(prev.get(checker.canonical_stock_url(r["url"]) + "|" + str(r.get("color", ""))), r, changes,
+                                link_only=skip)
         for c in changes[before:]:
             c.update(ink_id=r["ink_id"], **({"hidden": True} if r.get("hidden") else {}))
     finished = checker.now()
@@ -328,7 +342,7 @@ def discover(argv=None):
     pending = load(DATA / "pending.json", [])
     tracked_urls = {l["url"] for ink in cfg["inks"] for l in ink["listings"]} | {f["url"] for f in pending}
     shop_brands = {}
-    skip = checker.link_only_ids()  # link-only shops are never scanned
+    skip = checker.link_only_ids(json.loads((ROOT / "stores.json").read_text()))  # link-only shops are never scanned
     for b, info in cfg["brands"].items():
         for sid in info["shops"]:
             if sid in skip:

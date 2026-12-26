@@ -67,11 +67,11 @@ class SearchIndexTests(unittest.TestCase):
 
     def test_covers_every_active_canonical_and_live_ink(self):
         keys = {item["t"] for item in self.idx["items"]}
-        self.assertEqual(keys, {"h", "d", "e", "f", "i", "p", "g"})
-        self.assertEqual(set(self.idx["trackers"]), {"h", "d", "e", "f", "i", "p", "g"})
+        self.assertEqual(keys, {"h", "d", "e", "f", "t", "i", "p", "g"})
+        self.assertEqual(set(self.idx["trackers"]), {"h", "d", "e", "f", "t", "i", "p", "g"})
         self.assertEqual(
-            {key: self.idx["trackers"][key]["l"] for key in ("h", "d", "e", "f", "i")},
-            {"h": "Hobonichi", "d": "Dot grid", "e": "Everyday notebooks", "f": "Field Notes", "i": "Limited inks"})
+            {key: self.idx["trackers"][key]["l"] for key in ("h", "d", "e", "f", "t", "i")},
+            {"h": "Hobonichi", "d": "Dot grid", "e": "Everyday notebooks", "f": "Field Notes", "t": "Tomoe River planners", "i": "Limited inks"})
         active = {p["canonical"] for p in site.stock["products"] + site.LINK_ROWS if p.get("canonical")}
         got = {item["id"] for item in self.idx["items"] if item["t"] not in ("i", "p", "g")}
         self.assertEqual(got, active)
@@ -108,7 +108,7 @@ class SearchIndexTests(unittest.TestCase):
                 rows = [r for r in site.INK_ROWS if r["ink_id"] == item["id"]]
                 self.assertEqual(item["s"], site.count_line(rows).capitalize(), item["id"])
                 self.assertTrue(item["u"].endswith("#ink-" + item["id"]))
-            elif item["t"] in ("h", "d", "e", "f") and "#" in item["u"]:
+            elif item["t"] in ("h", "d", "e", "f", "t") and "#" in item["u"]:
                 rows = [p for p in site.stock["products"] if p.get("canonical") == item["id"]]
                 expected = site.count_line(rows).capitalize() if rows else LINK_ONLY
                 self.assertEqual(item["s"], expected, item["id"])
@@ -118,13 +118,15 @@ class SearchIndexTests(unittest.TestCase):
         for shop in self.idx["shops"]:
             for page in shop["p"]:
                 if page["t"] == "h":
-                    rows = [p for p in site.stock["products"] if p["store_id"] == shop["i"] and site.section_of(p) not in ("dotgrid", "everyday", "fieldnotes")]
+                    rows = [p for p in site.stock["products"] if p["store_id"] == shop["i"] and site.section_of(p) not in ("dotgrid", "everyday", "fieldnotes", "tomoe")]
                 elif page["t"] == "d":
                     rows = [p for p in site.stock["products"] if p["store_id"] == shop["i"] and site.section_of(p) == "dotgrid"]
                 elif page["t"] == "e":
                     rows = [p for p in site.stock["products"] if p["store_id"] == shop["i"] and site.section_of(p) == "everyday"]
                 elif page["t"] == "f":
                     rows = [p for p in site.stock["products"] if p["store_id"] == shop["i"] and site.section_of(p) == "fieldnotes"]
+                elif page["t"] == "t":
+                    rows = [p for p in site.stock["products"] if p["store_id"] == shop["i"] and site.section_of(p) == "tomoe"]
                 else:
                     rows = [r for r in site.INK_ROWS if r["store_id"] == shop["i"]]
                 self.assertEqual(page["c"], len(rows), (shop["i"], page["t"]))
@@ -163,8 +165,8 @@ class SearchIndexTests(unittest.TestCase):
     def test_compact_and_written_by_the_build(self):
         raw = raw_index(self.idx)
         zipped = len(gzip.compress(raw, mtime=0))
-        self.assertLess(len(raw), 120000)  # 95000 until the Dec 20, 2026 Hobonichi notebooks and everyday notebook lines; 80000 until the Dec 18, 2026 Hobonichi covers and Leuchtturm1917 2027 planners; 74000 until Rhodia and Archer and Olive everyday rows (Dec 13, 2026); 66000 until the Field Notes tracker (Dec 12, 2026: 26 items, about 5.7 KB); 64000 until the Everyday notebooks tracker (Dec 12, 2026); 62000 until the Japanese-edition guide (Dec 10, 2026); 60000 until the 48 Japanese-edition official rows (Dec 8, 2026)
-        self.assertLess(zipped, 18000, zipped)  # 14000 until the Dec 20, 2026 notebook lines; 12000 until Rhodia and Archer and Olive everyday rows (Dec 13, 2026)
+        self.assertLess(len(raw), 160000)  # 120000 until the Dec 26, 2026 indie Tomoe River planner tracker; 95000 until the Dec 20, 2026 Hobonichi notebooks and everyday notebook lines
+        self.assertLess(zipped, 24000, zipped)  # 18000 until the Dec 26, 2026 indie Tomoe River planner tracker
         try:
             import brotli
         except ImportError:
@@ -182,10 +184,10 @@ class HomepageSearchMarkupTests(unittest.TestCase):
     def setUpClass(cls):
         cls.doc = site.build_index()
         start = cls.doc.index('class="find-bar"')
-        cls.bar = cls.doc[start:cls.doc.index('id="trackers"')]
+        cls.bar = cls.doc[start:cls.doc.index('<nav class="quick-cats"')]
 
     def test_bar_sits_below_the_signup_card_and_outside_any_nav(self):
-        self.assertLess(self.doc.index("signup-strip"), self.doc.index('class="find-bar"'))
+        self.assertLess(self.doc.index('class="find-bar"'), self.doc.index("signup-strip"))
         self.assertLess(self.doc.index('class="find-bar"'), self.doc.index('id="trackers"'))
         self.assertNotIn("find-bar", self.doc[self.doc.index("signup-strip"):self.doc.index("</form>")])
         probe = NavProbe()
@@ -221,10 +223,11 @@ class LazyClientAndHeadersTests(unittest.TestCase):
     def test_index_fetch_is_only_on_focus_or_input(self):
         src = (ROOT / "site" / "assets" / "app.js").read_text()
         self.assertEqual(src.count('"/data/search-index.json"'), 1)
-        self.assertEqual(src.count("loadFindIndex()"), 2)
+        self.assertEqual(src.count("loadFindIndex()"), 3)
         focus = src.index('findInput.addEventListener("focus"')
         typed = src.index('findInput.addEventListener("input"')
         self.assertEqual(src[focus:typed + 80].count("loadFindIndex()"), 2)
+        self.assertIn("findIndexP = null", src)
         self.assertNotIn("search-index.json", src[:src.index("find-item:")])
         tail = src[src.index("find-item:"):]
         self.assertNotIn("innerHTML", tail)

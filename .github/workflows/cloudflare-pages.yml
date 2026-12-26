@@ -21,7 +21,7 @@ permissions:
   deployments: write
 
 concurrency:
-  group: cloudflare-pages
+  group: sdw-production-publish
   cancel-in-progress: false
 
 env:

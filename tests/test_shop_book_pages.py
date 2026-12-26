@@ -2,7 +2,7 @@
 
 The Raised-Bed Garden Planner, Dump First, Sort Later and 5-Minute Shutdown each get
 /shop/<slug>/ in the same shell as /shop/teachers-pay-teachers/. No prices, and the
-Amazon links stay plain https://www.amazon.com/dp/<ASIN> with no affiliate tag.
+Amazon links use https://www.amazon.com/dp/<ASIN>?tag=sdwbooks-20.
 """
 import html
 import json
@@ -53,7 +53,7 @@ class BookPageTests(unittest.TestCase):
                 "An undated 7 x 10 in garden planner for three seasons of raised beds: bed maps, seed-starting logs, weekly pages and free printable tip-in pages.",
             ),
             "B0HV12KYY5": (
-                "Dump First, Sort Later Journal · Drop Watch",
+                "Dump First, Sort Later: ADHD Brain Dump Journal · Drop Watch",
                 "An undated, neurodivergent-friendly A5 brain dump and task journal: 64 dump-and-triage spreads, task slicers and free printable add-on pages.",
             ),
             "B0HW2G7T4F": (
@@ -131,9 +131,9 @@ class BookPageTests(unittest.TestCase):
 
     def test_see_inside_images_and_plain_amazon_links(self):
         for book, doc in self.pages.values():
-            url = f"https://www.amazon.com/dp/{book['asin']}"
+            url = f"https://www.amazon.com/dp/{book['asin']}?tag=sdwbooks-20"
             self.assertEqual(doc.count(f'href="{url}"'), 2, book["path"])
-            self.assertNotIn("tag=", doc)
+            self.assertIn(site.AMAZON_ASSOCIATE_DISCLOSURE, doc)
             self.assertIsNone(re.search(r"\$\s?\d", doc))
             self.assertNotIn('"Offer"', doc)
             self.assertNotIn('"price"', doc.lower())
@@ -151,7 +151,7 @@ class BookPageTests(unittest.TestCase):
                 self.assertNotIn("theprintdrop.com/tip-ins/", doc)
             self.assertNotIn("nofollow", doc)
             for edition in book.get("editions") or []:
-                self.assertEqual(doc.count(f'href="https://www.amazon.com/dp/{edition["asin"]}"'), 2, book["path"])
+                self.assertEqual(doc.count(f'href="https://www.amazon.com/dp/{edition["asin"]}?tag=sdwbooks-20"'), 2, book["path"])
 
     def test_book_and_faq_jsonld_match_the_approved_draft(self):
         for book, doc in self.pages.values():
@@ -193,7 +193,7 @@ class BookPageTests(unittest.TestCase):
         for book, _doc in self.pages.values():
             label = book.get("card", book["h1"])
             card = card_for(self.shop, html.escape(label))
-            url = f"https://www.amazon.com/dp/{book['asin']}"
+            url = f"https://www.amazon.com/dp/{book['asin']}?tag=sdwbooks-20"
             self.assertEqual(card.count(url), 2, label)
             self.assertIn(f'href="{url}" data-own-product', card)
             self.assertIn("View on Amazon", card)
@@ -207,7 +207,7 @@ class BookPageTests(unittest.TestCase):
                 self.assertNotIn("shop-companion", card)
         self.assertEqual(self.shop.count('class="btn-ghost" href="/shop/'), 5)
         habit = card_for(self.shop, "Habit &amp; Mood Tracker Journal")
-        self.assertIn('href="https://www.amazon.com/dp/B0HQ5TLDK3" data-own-product', habit)
+        self.assertIn('href="https://www.amazon.com/dp/B0HQ5TLDK3?tag=sdwbooks-20" data-own-product', habit)
         self.assertEqual(habit.count('href="/shop/habit-and-mood-tracker-journal/">About this journal</a>'), 1)
 
     def test_sitemap_and_llms_list_the_pages(self):

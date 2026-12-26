@@ -14,17 +14,24 @@ class KitSignup(unittest.TestCase):
         self.assertEqual(site.KIT_SIGNUP_ACTION, "/api/subscribe")
         self.assertEqual([(s, i) for s, i, _ in site.KIT_TAGS],
                          [("hobonichi", "26280763"), ("dot-grid", "26280764"), ("inks", "26280765"),
-                          ("everyday-notebooks", "27283429"), ("field-notes", "27299974")])  # everyday-notebooks and field-notes created Dec 12, 2026
+                          ("everyday-notebooks", "27283429"), ("field-notes", "27299974"),
+                          ("tomoe-river-planners", "27864106")])  # everyday-notebooks and field-notes created Dec 12, 2026; tomoe-river-planners Dec 26, 2026
 
     def test_plain_form_post_no_buttondown(self):
         doc = site.signup()
         self.assertIn('method="post"', doc)
         self.assertIn('name="email_address"', doc)
-        self.assertEqual(len(re.findall(r'name="tags\[\]"', doc)), 5)
-        self.assertEqual(len(re.findall(r'type="checkbox"[^>]* checked>', doc)), 5)
+        self.assertEqual(len(re.findall(r'name="tags\[\]"', doc)), 6)
+        self.assertEqual(len(re.findall(r'type="checkbox"[^>]* checked>', doc)), 6)
         self.assertNotIn("buttondown", doc.lower())
         self.assertIn("Dot grid journals", doc)
         self.assertIn("Limited-edition inks", doc)
+        self.assertIn("Pick whole trackers, or click Add to watchlist on up to 10 products to get instant alerts for just those items.", doc)
+        self.assertIn("What would you like to watch?", doc)
+        self.assertIn("How often should we email you?", doc)
+        self.assertIn("Where should we send alerts?", doc)
+        self.assertIn("Manage existing alerts", doc)
+        self.assertEqual(doc.count('data-step="'), 3)
         self.assertNotIn("bullet journal", doc.lower())
 
     def test_cadence_radios_default_to_instant(self):
@@ -69,7 +76,7 @@ class KitSignup(unittest.TestCase):
     def test_tracker_page_preselects_its_own(self):
         doc = site.signup_for(section="hobonichi")
         self.assertEqual(re.findall(r'value="(\d+)" id="[^"]*"( checked)?', doc),
-                         [("26280763", " checked"), ("26280764", ""), ("26280765", ""), ("27283429", ""), ("27299974", "")])
+                         [("26280763", " checked"), ("26280764", ""), ("26280765", ""), ("27283429", ""), ("27299974", ""), ("27864106", "")])
 
     def test_no_surface_says_inks_are_not_emailed(self):
         for name, doc in [("home", site.build_index()), ("about", site.build_about()),
@@ -100,7 +107,8 @@ class InkPageSignupTests(unittest.TestCase):
                 "shop/reading-journal/", "shop/habit-and-mood-tracker-journal/",
                 "travelers-company-limited-edition/", "travelers-notebook-regular-vs-passport-vs-card-size/",
                 "midori-md-limited-edition/",
-                "lamy-special-edition-release-calendar/")  # no signup on the Lamy calendar until the owner picks one (no Lamy Kit tag)
+                "lamy-special-edition-release-calendar/",
+                "reports/")  # hub has no signup; Issue #1 links once to /follow/
         for f in glob.glob(str(ROOT / "site/**/index.html"), recursive=True):
             rel = f.split("/site/", 1)[1]
             if rel.startswith(skip):
@@ -134,6 +142,7 @@ class TurnstileSignupTests(unittest.TestCase):
         doc = (ROOT / "site/privacy/index.html").read_text()
         self.assertIn("Cloudflare Turnstile", doc)
         self.assertIn("/api/subscribe", doc)
+        self.assertIn("/api/email-prefs", doc)
 
     def test_function_behaviour_with_mocked_fetch(self):
         import shutil, subprocess
