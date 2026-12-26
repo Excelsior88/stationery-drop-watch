@@ -20,6 +20,19 @@ LAMY = ROOT / "lamy.json"
 CHRISTMAS_END = dt.date(2026, 12, 25)
 LAMY_MAX_AGE_DAYS = 21
 CHRISTMAS_MAX_AGE_DAYS = 3
+# After-Christmas restock watch: dated Hobonichi copy that goes stale once each date passes.
+ACW_KEY = "build_after_christmas_watch"
+ACW_NAME = "After-Christmas restock watch guide"
+ACW_DATED = [
+    (dt.date(2026, 12, 22), "the Dec 22 official-store restock wave (Dec 21, 9:00 PM ET) has passed; "
+                           "update the Dec 22 wave section so it no longer reads as upcoming"),
+    (dt.date(2027, 1, 31), "the Feb 1 restock wave and the Spring 2027 release land tonight (Jan 31, 9:00 PM ET); "
+                           "check the Feb 1 wave and Spring sections before then"),
+    (dt.date(2027, 2, 1), "the Feb 1 official-store restock wave and Spring 2027 release have passed; "
+                          "update the Feb 1 wave, Spring 2027 and sold-out sections"),
+]
+ACW_MAX_AGE_DAYS = 7
+ACW_NOTES_UNTIL = dt.date(2027, 1, 7)  # New Year shipping notes stop mattering after the holidays
 
 
 def load_json(path, default):
@@ -84,6 +97,20 @@ def check(today=None):
                     f"{official.isoformat()}, after the last review on {lamy_day.isoformat()}."
                 )
                 break
+    acw = dates.get(ACW_KEY)
+    if acw is not None:  # only once the guide exists in this build
+        acw_day = parse_day(acw.get("date"))
+        if not acw_day:
+            findings.append(f"{ACW_NAME}: data/guide_dates.json has no date for {ACW_KEY}.")
+        else:
+            for day, why in ACW_DATED:
+                if today >= day and acw_day < day:
+                    findings.append(f"{ACW_NAME}: {why} (last guide change {acw_day.isoformat()}).")
+            if today <= ACW_NOTES_UNTIL and (today - acw_day).days > ACW_MAX_AGE_DAYS:
+                findings.append(
+                    f"{ACW_NAME}: last guide change {acw_day.isoformat()}, more than {ACW_MAX_AGE_DAYS} days "
+                    f"before {today.isoformat()}; recheck the shops' New Year shipping and closure notes."
+                )
     return findings
 
 
@@ -95,7 +122,7 @@ def main(argv=None):
     today = parse_day(args.today) if args.today else None
     findings = check(today)
     if not findings:
-        print("Guide freshness: Christmas delivery and Lamy calendar dates look current.")
+        print("Guide freshness: Christmas delivery, Lamy calendar and after-Christmas restock watch dates look current.")
         return 0
     print("Guide freshness: stale date-sensitive guides")
     for line in findings:
