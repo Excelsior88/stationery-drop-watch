@@ -1,0 +1,108 @@
+"""26 Dec 2026 PR 2: homepage search-first layout, Just restocked, and SDW-12 search parity."""
+import datetime as dt
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_site as site  # noqa: E402
+
+APP = (ROOT / "site/assets/app.js").read_text(encoding="utf-8")
+HOME_TITLE = "Hobonichi, dot grid and ink restock tracker · Drop Watch"
+
+
+class HomepageLayoutTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = site.build_index()
+
+    def test_title_and_single_signup_stay(self):
+        self.assertIn(f"<title>{HOME_TITLE}</title>", self.doc)
+        self.assertEqual(self.doc.count("kit-signup-form"), 1)
+        self.assertEqual(self.doc.count('id="alerts"'), 1)
+        self.assertIn('id="signup"', self.doc)
+
+    def test_search_is_the_first_action_above_alerts(self):
+        self.assertLess(self.doc.index("<h1>"), self.doc.index('class="find-bar"'))
+        self.assertLess(self.doc.index('class="find-bar"'), self.doc.index('id="restocked"'))
+        self.assertLess(self.doc.index('id="restocked"'), self.doc.index('id="trackers"'))
+        self.assertLess(self.doc.index('id="trackers"'), self.doc.index('id="alerts"'))
+        self.assertIn('href="/#alerts">Alerts</a>', self.doc)
+        self.assertIn("Still looking? Set up restock alerts", self.doc)
+        self.assertIn(">Find my item</label>", self.doc)
+        self.assertIn('aria-keyshortcuts="/ Control+K Meta+K"', self.doc)
+
+    def test_short_intro_stats_and_how_we_check(self):
+        self.assertIn("Search live stock for Hobonichi, dot grid journals, notebooks, Field Notes, planners and inks.", self.doc)
+        self.assertIn(f"{site.N_STORES} shops · Checked {site.CHECK_FREQ} · Last scan", self.doc)
+        self.assertIn(site.tracker_count_label(), self.doc)
+        self.assertIn("<summary>How we check stock</summary>", self.doc)
+        self.assertIn("listings checked successfully", self.doc)
+        self.assertNotIn("We check official stores and independent shops for sold-out Hobonichi planners", self.doc)
+        self.assertNotIn("bullet journal", self.doc.lower())
+
+    def test_category_quick_links(self):
+        nav = re.search(r'<nav class="quick-cats"[^>]*>(.*?)</nav>', self.doc, re.S).group(1)
+        self.assertEqual(re.findall(r">([^<]+)</a>", nav),
+                         ["Hobonichi", "Dot grid", "Notebooks", "Field Notes", "Planners", "Inks"])
+
+
+class JustRestockedTests(unittest.TestCase):
+    def test_separate_restock_and_check_labels_and_sold_through_watch(self):
+        now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+        restock_at = (now - dt.timedelta(minutes=12)).isoformat()
+        url = "https://example.test/just-sold"
+        products = [{
+            "url": url, "status": "sold_out", "section": "hobonichi", "store_id": "fixture",
+            "store": "Fixture", "label": "Sold Through Cover", "type": "Cover",
+            "canonical": "cover-a5-glow-chianti",
+        }]
+        events = [{
+            "url": url, "to": "in_stock", "from": "sold_out", "at": restock_at,
+            "label": "Sold Through Cover", "store": "Fixture Shop",
+        }]
+        orig_products, orig_changes = site.stock["products"], site.changes
+        try:
+            site.stock["products"] = list(orig_products) + products
+            site.changes = list(orig_changes) + events
+            doc = site.build_index()
+        finally:
+            site.stock["products"] = orig_products
+            site.changes = orig_changes
+        item = next(li for li in re.findall(r'<li class="feed-item just-item\b.*?</li>', doc, re.S) if url in li)
+        self.assertIn("Restocked", item)
+        self.assertIn("Checked", item)
+        self.assertIn("Sold out", item)
+        self.assertIn("Watch", item)
+        self.assertIn('data-now="sold_out"', item)
+        self.assertIn("In stock now", doc)
+        self.assertIn("See all", doc)
+
+    def test_empty_state_when_nothing_new(self):
+        orig_changes, orig_ink = site.changes, site.INK_CHANGES
+        try:
+            site.changes = []
+            site.INK_CHANGES = []
+            doc = site.build_index()
+        finally:
+            site.changes = orig_changes
+            site.INK_CHANGES = orig_ink
+        self.assertIn("Just restocked", doc)
+        self.assertTrue("Nothing new" in doc or "No restocks" in doc)
+
+
+class SearchParitySourceTests(unittest.TestCase):
+    def test_shared_helpers_and_retryable_fetch(self):
+        self.assertIn("window.DropWatchSearch", APP)
+        self.assertIn("searchTokens", APP)
+        self.assertIn("searchMatch", APP)
+        self.assertIn("findIndexP = null", APP)
+        self.assertIn("Search is temporarily unavailable", APP)
+        self.assertIn("destinationFromIndex", APP)
+        self.assertNotIn('.toLowerCase().includes(q)', APP)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -184,10 +184,10 @@ class HomepageSearchMarkupTests(unittest.TestCase):
     def setUpClass(cls):
         cls.doc = site.build_index()
         start = cls.doc.index('class="find-bar"')
-        cls.bar = cls.doc[start:cls.doc.index('id="trackers"')]
+        cls.bar = cls.doc[start:cls.doc.index('<nav class="quick-cats"')]
 
     def test_bar_sits_below_the_signup_card_and_outside_any_nav(self):
-        self.assertLess(self.doc.index("signup-strip"), self.doc.index('class="find-bar"'))
+        self.assertLess(self.doc.index('class="find-bar"'), self.doc.index("signup-strip"))
         self.assertLess(self.doc.index('class="find-bar"'), self.doc.index('id="trackers"'))
         self.assertNotIn("find-bar", self.doc[self.doc.index("signup-strip"):self.doc.index("</form>")])
         probe = NavProbe()
@@ -223,10 +223,11 @@ class LazyClientAndHeadersTests(unittest.TestCase):
     def test_index_fetch_is_only_on_focus_or_input(self):
         src = (ROOT / "site" / "assets" / "app.js").read_text()
         self.assertEqual(src.count('"/data/search-index.json"'), 1)
-        self.assertEqual(src.count("loadFindIndex()"), 2)
+        self.assertEqual(src.count("loadFindIndex()"), 3)
         focus = src.index('findInput.addEventListener("focus"')
         typed = src.index('findInput.addEventListener("input"')
         self.assertEqual(src[focus:typed + 80].count("loadFindIndex()"), 2)
+        self.assertIn("findIndexP = null", src)
         self.assertNotIn("search-index.json", src[:src.index("find-item:")])
         tail = src[src.index("find-item:"):]
         self.assertNotIn("innerHTML", tail)

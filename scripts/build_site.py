@@ -638,10 +638,11 @@ NAV_TRACKERS = ([(HOBO_TRACKER, "Hobonichi tracker")] + [(SECTIONS[k]["slug"] + 
 # Desktop header (owner t3027u, Dec 12, 2026): a Trackers dropdown, then these four links on one row.
 # Follow us lives in the footer and the mobile Menu panel only.
 NAV = [("hobonichi-2027/", "2027 calendar"), ("guides/", "Guides"),
-       ("shop/", "Shop"), ("about/", "About")]
+       ("shop/", "Shop"), ("about/", "About"), ("/#alerts", "Alerts")]
 # Mobile Menu panel: every tracker, then the rest of the site, including Follow us.
 NAV_MENU = [("hobonichi-2027/", "2027 calendar"), ("guides/", "Guides"),
-            ("follow/", "Follow us"), ("about/", "About"), ("shop/", "Shop")]
+            ("follow/", "Follow us"), ("about/", "About"), ("shop/", "Shop"),
+            ("/#alerts", "Alerts")]
 
 def tracker_count_label():
     """Eyebrow count of restock trackers only (Hobonichi plus each section that has listings)."""
@@ -1966,14 +1967,50 @@ def availability_now(url):
 
     Uses the current stock check only. The restock event's `to` value is the status at that
     moment, not availability now. A missing, conflicting, or unrecognized check is not in stock.
+    Ink listings live in data/inks/stock.json, so they are checked there when the URL is not
+    a planner or notebook row.
     """
     hits = [p for p in stock["products"] if p.get("url") == url]
+    if not hits:
+        hits = [p for p in INK_ROWS if p.get("url") == url]
     statuses = {p.get("status") for p in hits}
     if len(statuses) == 1:
         st = next(iter(statuses))
         if st in STATUS:
             return st, STATUS[st]
     return "unknown", "No current check"
+
+
+def listing_now(url):
+    """Current listing row and the check time for that tracker run."""
+    hits = [p for p in stock["products"] if p.get("url") == url]
+    if len(hits) == 1:
+        return hits[0], stock.get("run_finished")
+    ihits = [p for p in INK_ROWS if p.get("url") == url]
+    if len(ihits) == 1:
+        return ihits[0], INK_STOCK.get("run_finished") or ihits[0].get("checked_at") or stock.get("run_finished")
+    return None, stock.get("run_finished")
+
+
+def ago_phrase(iso, now=None):
+    """Relative age for homepage restock and check stamps. Clock times stay on tracker feeds."""
+    if not iso:
+        return "just now"
+    now = now or dt.datetime.now(dt.timezone.utc)
+    then = dt.datetime.fromisoformat(iso)
+    if then.tzinfo is None:
+        then = then.replace(tzinfo=dt.timezone.utc)
+    secs = max(0, int((now - then.astimezone(dt.timezone.utc)).total_seconds()))
+    mins = secs // 60
+    if mins < 1:
+        return "just now"
+    if mins < 60:
+        return f"{mins} min ago"
+    hours = mins // 60
+    if hours < 24:
+        return "1 hr ago" if hours == 1 else f"{hours} hr ago"
+    days = hours // 24
+    return "1 day ago" if days == 1 else f"{days} days ago"
 
 def restock_groups(events):
     """One group per listing URL, newest event first. A different shop, variant, or edition has a different URL."""
@@ -2084,6 +2121,69 @@ def restock_feed(events, extra="", feed_id="restocks", limit=None):
   </div>
   <ol class="feed">{items}</ol>
   <p class="feed-empty muted small" hidden>None of these are in stock now.</p>
+</div>"""
+
+
+JUST_STATUS = {
+    "in_stock": "In stock at last check",
+    "preorder": "Preorder at last check",
+    "coming_soon": "Not yet on sale",
+    "sold_out": "Sold out",
+    "unknown": "Couldn't check",
+}
+
+
+def just_restocked_item(events, category, href, now=None):
+    """One homepage Just restocked row: category, live status, restock age, check age, watch when sold through."""
+    group = events if isinstance(events, list) else [events]
+    newest = group[0]
+    row, checked_at = listing_now(newest["url"])
+    st, _status_label = availability_now(newest["url"])
+    status_label = JUST_STATUS.get(st, "Couldn't check")
+    feed_label = restock_feed_label(newest)
+    tone = {"in_stock": "live", "preorder": "hold", "sold_out": "sold"}.get(st, "past")
+    watch = ""
+    if st == "sold_out":
+        cid = (row or {}).get("canonical") or ""
+        if cid in CANON_IDS:
+            watch = " " + item_alert_button(cid, feed_label, text="Watch")
+        else:
+            watch = ' <a class="just-watch" href="#alerts">Watch</a>'
+    restocked = ago_phrase(newest["at"], now)
+    checked = ago_phrase(checked_at, now) if checked_at else "just now"
+    earlier = group[1:]
+    history = ""
+    if earlier:
+        n = len(earlier)
+        word = "restock" if n == 1 else "restocks"
+        rows = "".join(
+            f'<div class="feed-earlier">Restocked <time datetime="{E(old["at"])}">{E(ago_phrase(old["at"], now))}</time></div>'
+            for old in earlier)
+        history = f'<details class="feed-history"><summary>Earlier {word} ({n})</summary>{rows}</details>'
+    return f"""<li class="feed-item just-item" data-tone="{tone}" data-now="{E(st)}">
+  <span class="just-cat"><a class="hub-tag" href="{E(href)}">{E(category)}</a></span>
+  <span class="feed-now"><span class="badge {E(st)}">{E(status_label)}</span></span>
+  <span class="feed-body"><a href="{E(newest['url'])}" rel="noopener" target="_blank">{E(feed_label)}</a> <span class="muted">at {E(newest['store'])}</span>{watch}
+  <span class="feed-when">Restocked <time datetime="{E(newest['at'])}">{E(restocked)}</time> · Checked <time datetime="{E(checked_at or newest['at'])}">{E(checked)}</time></span></span>{history}</li>"""
+
+
+def just_restocked_feed(groups, limit=12, now=None):
+    """Homepage Just restocked list. Wide screens show three rows; See all reveals the rest."""
+    shown = groups[:limit]
+    items = "".join(just_restocked_item(g["events"], g["category"], g["href"], now) for g in shown)
+    more = ""
+    if len(shown) > 3:
+        more = '<p class="just-more"><a href="#restocked-all">See all →</a></p>'
+    elif shown:
+        more = '<p class="just-more"><a href="#restocked">See all →</a></p>'
+    return f"""<div class="restocks just-restocks" id="hub-restocks">
+  <div class="feed-controls" role="radiogroup" aria-label="Which restocks to show">
+    <label><input type="radio" name="hub-restocks-view" class="restock-all" checked> All</label>
+    <label><input type="radio" name="hub-restocks-view" class="restock-in"> In stock now</label>
+  </div>
+  <ol class="feed" id="restocked-all">{items}</ol>
+  <p class="feed-empty muted small" hidden>None of these are in stock now.</p>
+  {more}
 </div>"""
 
 def build_hobo_tracker():
@@ -2244,6 +2344,26 @@ def trust_strip(prods):
   <img class="clip" src="assets/brand/clip.webp" width="360" height="539" sizes="(max-width:700px) 84px, 67px" alt="Clip, the Stationery Drop Watch paper clip, checking stock" loading="lazy" decoding="async">
 </div>'''
 
+
+def scan_warning(prods):
+    """Visible banner when a significant share of this scan could not be checked."""
+    total = len(prods)
+    unknown = sum(p["status"] == "unknown" for p in prods)
+    if not total or unknown / total < 0.10:
+        return ""
+    return (f'<p class="scan-warn" role="status">{unknown} of {total} listings couldn\'t be checked this run. '
+            f'Some statuses may be older than the last scan.</p>')
+
+
+def how_we_check(prods):
+    """Coverage detail sits behind a disclosure so the homepage intro stays short."""
+    return f'''<details class="how-check" id="how-we-check">
+  <summary>How we check stock</summary>
+  <p>We read each shop's public product data {CHECK_FREQ}. A listing we could not check stays marked unresolved instead of guessed as in stock or sold out. <span class="time-zone-note">Times are labeled Eastern Time.</span></p>
+  {trust_strip(prods)}
+</details>'''
+
+
 def find_bar():
     """Compact homepage search. Without JavaScript the form opens the Hobonichi tracker search.
     With JavaScript, app.js loads the search index on focus and shows matches under the field."""
@@ -2258,6 +2378,19 @@ def find_bar():
     <ul id="find-list" class="find-list" role="listbox" aria-label="Matching items" hidden></ul>
   </form>
 </div>"""
+
+
+def category_quick_links():
+    """Six tracker shortcuts under homepage search. Text links wrap on a narrow screen."""
+    labels = {"dotgrid": "Dot grid", "everyday": "Notebooks", "fieldnotes": "Field Notes", "tomoe": "Planners"}
+    links = [(HOBO_TRACKER, "Hobonichi")]
+    for key in LIVE:
+        if key in labels:
+            links.append((SECTIONS[key]["slug"] + "/", labels[key]))
+    if INK_LIVE:
+        links.append((INK_SLUG + "/", "Inks"))
+    items = "".join(f'<a href="{href}">{E(label)}</a>' for href, label in links)
+    return f'<nav class="quick-cats" aria-label="Tracker categories">{items}</nav>'
 
 def build_index():
     """Hub homepage: hero and signup, the four trackers, recent restocks from every tracker, guides, FAQ.
@@ -2303,34 +2436,52 @@ def build_index():
     # /{TN_SLUG}/, in the sitemap, and linked from the gift guide.
     sec_of_url = {p["url"]: section_of(p) for p in prods}
     restocks = [c for c in changes if c["url"] in sec_of_url and is_restock_event(c)]
+    ink_urls = {r["url"] for r in INK_ROWS} if INK_LIVE else set()
+    restocks += [c for c in INK_CHANGES if c.get("url") in ink_urls and is_restock_event(c)]
     restocks.sort(key=lambda c: c["at"], reverse=True)
     cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=14)
     recent = [c for c in restocks if dt.datetime.fromisoformat(c["at"]) >= cutoff]
-    short = {"hobonichi": "Hobonichi", **{k: SECTIONS[k]["nav"] for k in LIVE}}
-    def hub_tag(c):
-        sec = sec_of_url[c["url"]]
-        return f'<a class="hub-tag" href="{href[sec]}">{E(short[sec])}</a>\n  '
-    if recent:
-        feed_html = restock_feed(recent, hub_tag, feed_id="hub-restocks", limit=12)
+    short = {"hobonichi": "Hobonichi", "dotgrid": "Dot grid", "everyday": "Notebooks",
+             "fieldnotes": "Field Notes", "tomoe": "Planners", "inks": "Inks"}
+    grouped = []
+    for events in restock_groups(recent):
+        url = events[0]["url"]
+        if url in ink_urls:
+            grouped.append({"events": events, "category": "Inks", "href": "/" + INK_SLUG + "/"})
+        else:
+            sec = sec_of_url.get(url, "hobonichi")
+            grouped.append({"events": events, "category": short.get(sec, "Hobonichi"),
+                            "href": "/" + href.get(sec, HOBO_TRACKER)})
+    scan_rows = prods + (INK_ROWS if INK_LIVE else [])
+    if grouped:
+        feed_html = just_restocked_feed(grouped, limit=12)
     else:
         start = tracking_start(prods)
-        lead = "No restocks spotted yet." if not restocks else "No restocks in the last 14 days."
+        lead = "Nothing new has appeared yet." if not restocks else "Nothing new in the last 14 days."
         feed_html = f"""<div class="empty"><p><strong>{lead}</strong> Tracking started {time_tag(start)}.
   A restock shows up here the moment a sold-out item flips back to in stock or preorder between two checks.</p>
   <p class="muted">Right now: {s['sold_out']} tracked listings are sold out and {s['coming_soon']} aren't on sale yet.</p></div>"""
     guides = "".join(f'<li><a href="{h}">{E(t)}</a>{f"<p class=\"muted small\">{E(GUIDE_BLURBS[h])}</p>" if h in GUIDE_BLURBS else ""}</li>' for h, t in GUIDES)
     faq_html, faq_ld = faq_block(only=HUB_FAQ, sid="good-to-know")
+    last_scan = ago_phrase(stock["run_finished"])
     body = f"""
 <section class="hero">
-  {eyebrow(tracker_count_label(), f"{N_STORES} shops", f"checked {CHECK_FREQ}")}
   <h1>Never miss a stationery restock.</h1>
-  <p class="hero-shops">We check {N_STORES} shops for you</p>
-  <p class="suggest">Know the moment your planner, journal or ink is back.</p>
-  <p class="lede">We check official stores and independent shops for sold-out Hobonichi planners, dot grid journals, everyday notebooks, Field Notes, indie Tomoe River planners and limited-edition inks, and tell you when they come back.</p>
-  {signup(kicker=None)}
+  <p class="lede">Search live stock for Hobonichi, dot grid journals, notebooks, Field Notes, planners and inks.</p>
+  <p class="stat-strip">{tracker_count_label()} · {N_STORES} shops · Checked {CHECK_FREQ} · Last scan <time datetime="{E(stock["run_finished"])}">{E(last_scan)}</time></p>
   {find_bar()}
-  {trust_strip(prods + (INK_ROWS if INK_LIVE else []))}
+  {category_quick_links()}
+  {how_we_check(scan_rows)}
+  {scan_warning(scan_rows)}
   <p class="small section-switch">More on the site: <a href="hobonichi-2027/">2027 calendar</a> · {f'<a href="{LAMY_SLUG}/">Lamy release calendar</a> · ' if LAMY_LIVE else ""}<a href="guides/">Guides</a> · <a href="shop/">Shop</a> · <a class="nobr" href="sold-out-everywhere/">Sold out everywhere</a>.</p>
+</section>
+
+<section class="card just-restocked" id="restocked" aria-labelledby="just-restocked-h">
+  <div class="section-head">
+    <h2 id="just-restocked-h">Just restocked</h2>
+  </div>
+  <p class="muted small">Newest first. Last 14 days. Restock time and the latest availability check are labeled separately.</p>
+  {feed_html}
 </section>
 
 <section class="hub-trackers" id="trackers" aria-labelledby="trackers-h">
@@ -2338,18 +2489,15 @@ def build_index():
   <ul class="hub-grid{' five' if len(cards) == 5 else ''}">{"".join(cards)}</ul>
 </section>
 
-<div class="hub-cols">
-  <section class="card" id="restocked">
-    <h2>Recent restocks</h2>
-    <p class="muted small">Every tracker, newest first. Last 14 days.{' ' + RESTOCK_NOW_NOTE if recent else ''}</p>
-    {feed_html}
-  </section>
-  <section class="card" id="guides">
-    <h2>Guides</h2>
-    <ul class="link-list hub-guides">{guides}</ul>
-    <p class="small"><a href="guides/">All guides →</a></p>
-  </section>
-</div>
+<p class="alerts-cta"><a href="#alerts">Still looking? Set up restock alerts</a></p>
+<span id="signup" class="sr">Restock alerts</span>
+{signup(kicker=None)}
+
+<section class="card" id="guides">
+  <h2>Guides</h2>
+  <ul class="link-list hub-guides">{guides}</ul>
+  <p class="small"><a href="guides/">All guides →</a></p>
+</section>
 
 {print_drop_card()}
 
