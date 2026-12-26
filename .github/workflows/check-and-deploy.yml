@@ -482,8 +482,11 @@ jobs:
           fi
 
       # Catch-up for a restock whose section publish or webhook did not succeed.
-      # Those events were not marked sent. This ping is still before "Deploy to Cloudflare Pages",
-      # which starts when this workflow finishes; the alert routine's retries cover that gap.
+      # Those events were not marked sent. This ping still runs before the follow-up
+      # "Deploy to Cloudflare Pages" workflow, so it first checks that the live Pages
+      # files already contain each event's observation. Ready events can be delivered
+      # and cleared; unready events stay pending for the next run. Never accept or
+      # clear a catch-up alert before the live stock/ink files agree.
       # Never on a push: a skipped "Collect" step leaves count empty, and empty is not 0.
       # Never on a diagnostic test_ping: that run sends a separate synthetic payload and must
       # not read or rewrite pending-webhooks.json, changes.json, stock.json, or sent records.
@@ -498,6 +501,17 @@ jobs:
         run: |
           if [ -z "$DROP_WEBHOOK_URL" ] || [ -z "$DROP_WEBHOOK_KEY" ]; then
             echo "::notice::Drop webhook secrets not set; skipping ping."; exit 0
+          fi
+          ready=$(python scripts/new_in_stock.py --pending data/pending-webhooks.json --live-split /tmp/new_in_stock.json)
+          echo "catch-up restocks live on Pages: $ready"
+          if [ "$ready" = "0" ]; then
+            echo "No catch-up events are on the live Pages files yet; unready events stay pending."
+            exit 0
+          fi
+          if ! python scripts/require_fresh_pages_artifact.py live-events /tmp/new_in_stock.json; then
+            echo "::warning::Live Pages files no longer show every catch-up event. Holding them pending."
+            python scripts/new_in_stock.py --pending data/pending-webhooks.json --live-split /tmp/new_in_stock.json
+            exit 0
           fi
           python scripts/new_in_stock.py --webhook /tmp/new_in_stock.json /tmp/ping.json
           python scripts/deliver_webhook.py --payload /tmp/ping.json --fresh /tmp/new_in_stock.json \

@@ -9,7 +9,7 @@
 import { tooManyRequests, RATE_LIMIT } from "../_rate-limit.js";
 import { parseLimitedBody, MAX_BODY_BYTES } from "../_read-body.js";
 import { CANONICAL_ITEMS } from "./_canonical-items.js";
-import { kitRequest, reconcileManagedTags } from "./_sdw-tags.js";
+import { kitRequest, reconcileManagedTags, reconcileSucceeded } from "./_sdw-tags.js";
 
 // Public tracker tag id -> label. Keep in this file so the allowlist tests can read it.
 const TAGS = { "26280763": "Hobonichi", "26280764": "Dot grid journals", "26280765": "Limited-edition inks", "27283429": "Everyday notebooks", "27299974": "Field Notes", "27864106": "Tomoe River planners" };
@@ -180,7 +180,7 @@ export async function onRequest(context) {
       void TAG_SLUGS;
       void CADENCE_TAGS;
     }
-    if (!(await reconcileManagedTags(env, sub.id, { tags, items, cadence }))) {
+    if (!reconcileSucceeded(await reconcileManagedTags(env, sub.id, { tags, items, cadence }))) {
       return reply(request, 502, false, MSG.upstream);
     }
   } catch (_) {

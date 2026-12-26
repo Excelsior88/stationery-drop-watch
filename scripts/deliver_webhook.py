@@ -3,8 +3,11 @@
 
 A delivery counts as sent only when the receiver returns HTTP 2xx. Timeouts,
 rate limits, and 5xx responses stay in data/pending-webhooks.json so the next
-run can retry them. Permanent 4xx responses are marked exhausted and printed
-as workflow errors. Each event carries a stable id for receiver-side dedupe.
+run can retry them. After MAX_ATTEMPTS (8) failed deliveries, or after a
+permanent 4xx, the event is marked exhausted and is not retried. Exhausted
+events stay in the pending file and are printed as a workflow error/summary
+so operators can see them. Each event carries a stable id for receiver-side
+dedupe.
 """
 import argparse
 import json
@@ -48,11 +51,42 @@ def save_pending(doc, path=PENDING_PATH):
     path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
 
 
+def event_exhausted(row):
+    """True when this pending row must not be retried."""
+    if not isinstance(row, dict):
+        return False
+    if row.get("exhausted") or row.get("permanent"):
+        return True
+    try:
+        return int(row.get("attempts") or 0) >= MAX_ATTEMPTS
+    except (TypeError, ValueError):
+        return False
+
+
+def exhausted_events(path=PENDING_PATH):
+    """Pending rows that have hit the retry limit or a permanent rejection."""
+    return [row for row in load_pending(path)["events"] if event_exhausted(row)]
+
+
+def report_exhausted(path=PENDING_PATH):
+    rows = exhausted_events(path)
+    if not rows:
+        return 0
+    ids = [str(row.get("id") or "?") for row in rows]
+    print("::warning::Webhook retries exhausted for " + str(len(rows)) + " event(s); they will not be retried: " + ", ".join(ids))
+    return len(rows)
+
+
 def pending_changes(path=PENDING_PATH, only=None):
-    """Unresolved pending change objects, optionally limited to stock or ink."""
+    """Unresolved pending change objects, optionally limited to stock or ink.
+
+    Exhausted events (8 failed attempts, or a permanent 4xx) stay in the file
+    for operators and are not returned for retry.
+    """
+    report_exhausted(path)
     out = []
     for row in load_pending(path)["events"]:
-        if row.get("exhausted") and row.get("permanent"):
+        if event_exhausted(row):
             continue
         change = row.get("change") if isinstance(row.get("change"), dict) else row
         tracker = change.get("tracker") or ("inks" if change.get("section") == "inks" else "stock")
@@ -143,6 +177,32 @@ def upsert_pending(doc, change, status, error, kind):
 def drop_pending(doc, changes):
     gone = {event_id(change) for change in changes}
     doc["events"] = [row for row in doc.get("events", []) if row.get("id") not in gone]
+    return doc
+
+
+def hold_unready(doc, changes):
+    """Keep events pending without counting a delivery attempt.
+
+    Used when catch-up cannot send yet because the live Pages files do not
+    show the observation. Existing attempt counts stay unchanged.
+    """
+    events = doc.setdefault("events", [])
+    known = {row.get("id"): row for row in events if isinstance(row, dict)}
+    for change in changes:
+        eid = event_id(change)
+        if eid in known:
+            continue
+        events.append({
+            "id": eid,
+            "change": change,
+            "attempts": 0,
+            "last_status": None,
+            "last_error": "live files do not show this observation yet",
+            "kind": "unready",
+            "exhausted": False,
+            "permanent": False,
+        })
+        known[eid] = events[-1]
     return doc
 
 

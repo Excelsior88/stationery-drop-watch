@@ -12,6 +12,12 @@ let turnstileOk = true;
 let turnstileHostname = "stationerydropwatch.com";
 let subscriberTags = [];
 let tagsStatus = 200;
+let sequenceStatus = 200;
+let failAddAfter = 0;
+let addCount = 0;
+let failRemove = false;
+const ITEM_IDS = {};
+let nextItemId = 92001;
 const MIRROR_IDS = {
   "instant:hobonichi": 91001,
   "instant:dot-grid": 91002,
@@ -20,6 +26,9 @@ const MIRROR_IDS = {
   "instant:field-notes": 91005,
   "instant:tomoe-river-planners": 91006,
 };
+const logs = [];
+const origError = console.error;
+console.error = (...args) => { logs.push(args.map(String).join(" ")); };
 globalThis.fetch = async (url, init = {}) => {
   url = String(url);
   calls.push({ url, init });
@@ -35,14 +44,26 @@ globalThis.fetch = async (url, init = {}) => {
   }
   if (init.method === "POST" && url.endsWith("/v4/tags")) {
     const name = JSON.parse(init.body).name;
-    const id = MIRROR_IDS[name] || (name.startsWith("item:") ? 92001 : 0);
+    let id = MIRROR_IDS[name] || 0;
+    if (!id && name.startsWith("item:")) {
+      if (!ITEM_IDS[name]) ITEM_IDS[name] = nextItemId++;
+      id = ITEM_IDS[name];
+    }
     if (!id) return json({ errors: ["unknown tag"] }, 422);
     return json({ tag: { id, name } }, 200);
   }
-  if (init.method === "POST" && /\/v4\/tags\/\d+\/subscribers\/7$/.test(url)) return json({ subscriber: { id: 7 } }, 201);
-  if (init.method === "DELETE" && /\/v4\/tags\/\d+\/subscribers\/7$/.test(url)) return new Response(null, { status: 204 });
+  if (init.method === "POST" && /\/v4\/tags\/\d+\/subscribers\/7$/.test(url)) {
+    addCount += 1;
+    if (failAddAfter && addCount > failAddAfter) return json({ errors: ["unavailable"] }, 503);
+    return json({ subscriber: { id: 7 } }, 201);
+  }
+  if (init.method === "DELETE" && /\/v4\/tags\/\d+\/subscribers\/7$/.test(url)) {
+    if (failRemove) return json({ errors: ["unavailable"] }, 503);
+    return new Response(null, { status: 204 });
+  }
   if (init.method === "PUT" && /\/v4\/subscribers\/7$/.test(url)) return json({ subscriber: { id: 7 } }, 200);
-  if (init.method === "POST" && /\/v4\/sequences\//.test(url)) return json({ subscriber: { id: 7 } }, 200);
+  if (init.method === "POST" && /\/v4\/sequences\//.test(url)) return json({ subscriber: { id: 7 } }, sequenceStatus);
+  if (init.method === "POST" && url.endsWith("/v4/subscribers")) return json({ subscriber: { id: 7 } }, 200);
   return json({}, 404);
 };
 const env = { KIT_API_KEY: "k", TURNSTILE_SECRET: "s", PREFS_TOKEN_SECRET: "prefs-test-secret", KIT_MANAGE_SEQUENCE_ID: "55" };
@@ -54,6 +75,11 @@ const reset = () => {
   turnstileHostname = "stationerydropwatch.com";
   subscriberTags = [];
   tagsStatus = 200;
+  sequenceStatus = 200;
+  failAddAfter = 0;
+  addCount = 0;
+  failRemove = false;
+  logs.length = 0;
 };
 const loadedFrom = (html) => {
   const m = String(html).match(/name="loaded" value="([^"]*)"/);
@@ -327,7 +353,9 @@ const failTok = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" 
 r = await post([["token", failTok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
 t = await r.text();
 assert.equal(r.status, 502);
-assert.match(t, /couldn(?:'|&#39;)t update/);
+assert.match(t, /Request a new management link/);
+assert.match(t, /already been used/);
+assert.doesNotMatch(t, /try again in a few minutes/i);
 assert.doesNotMatch(t, /KIT_API_KEY|X-Kit-Api-Key|TURNSTILE_SECRET/);
 
 // Unsigned email+mode POST must not change Kit tags.
@@ -341,7 +369,8 @@ reset();
 r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
 t = await r.text();
 assert.equal(r.status, 200);
-assert.match(t, /If this address is on our restock list, we sent a management link/);
+assert.match(t, /If that address is subscribed and mail delivery is available, a management link is on its way/);
+assert.doesNotMatch(t, /we sent a management link/);
 assert.ok(kitCalls().some((c) => c.url.includes("/v4/subscribers?")));
 assert.ok(kitCalls().some((c) => /\/sequences\/55\/subscribers/.test(c.url)));
 assert.doesNotMatch(t, /a@b.co/);
@@ -351,7 +380,7 @@ lookup = { subscribers: [] };
 r = await post([["action", "request"], ["email", "nobody@example.com"], ["cf-turnstile-response", "tok"]]);
 t = await r.text();
 assert.equal(r.status, 200);
-assert.match(t, /If this address is on our restock list, we sent a management link/);
+assert.match(t, /If that address is subscribed and mail delivery is available, a management link is on its way/);
 assert.ok(!kitCalls().some((c) => /\/sequences\//.test(c.url)));
 
 reset();
@@ -389,8 +418,10 @@ r = await get("?token=" + encodeURIComponent(manageItems));
 t = await r.text();
 assert.equal(r.status, 200);
 assert.match(t, /Watched items/);
+assert.match(t, /Weeks · Colors: Midnight Blue/);
 assert.match(t, /While any watched item is checked, alerts stay Instant for those items only/);
 assert.match(t, /Uncheck all watched items to switch to whole-tracker or Daily alerts/);
+assert.match(t, /Find an eligible item to add/);
 assert.ok(kitCalls().every((c) => c.init.method === "GET"));
 
 reset();
@@ -528,4 +559,166 @@ r = await fn.onRequest({
 assert.equal(r.status, 400);
 assert.equal(kitCalls().length, 0);
 
+// R9: provider rejection and missing delivery config keep a uniform public reply and log without email/token.
+reset();
+sequenceStatus = 500;
+r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
+t = await r.text();
+assert.equal(r.status, 200);
+assert.match(t, /If that address is subscribed and mail delivery is available, a management link is on its way/);
+assert.doesNotMatch(t, /we sent a management link/);
+assert.doesNotMatch(t, /a@b.co/);
+assert.ok(logs.some((line) => /manage_email_send_failed/.test(line) && /kit_sequence_rejected/.test(line)));
+assert.ok(logs.every((line) => !/a@b\.co/i.test(line) && !/token=/i.test(line) && !/manage_url/.test(line)));
+
+reset();
+r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]], {}, {
+  KIT_API_KEY: "k", TURNSTILE_SECRET: "s", PREFS_TOKEN_SECRET: "prefs-test-secret",
+});
+t = await r.text();
+assert.equal(r.status, 200);
+assert.match(t, /If that address is subscribed and mail delivery is available, a management link is on its way/);
+assert.ok(logs.some((line) => /missing_delivery_config/.test(line)));
+assert.ok(logs.every((line) => !/a@b\.co/i.test(line)));
+assert.ok(!kitCalls().some((c) => /\/sequences\//.test(c.url)));
+
+// R9 / SDW-09: a mid-save Kit failure reports honestly and offers a fresh-link recovery path.
+reset();
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 27596425, name: "instant-alerts" },
+  { id: 91001, name: "instant:hobonichi" },
+];
+const failSaveTok = await mint({ email: "a@b.co", purpose: "manage" });
+r = await get("?token=" + encodeURIComponent(failSaveTok));
+t = await r.text();
+const loadedFailSave = loadedFrom(t);
+failAddAfter = 1;
+r = await post([
+  ["token", failSaveTok],
+  ["action", "manage"],
+  ["loaded", loadedFailSave],
+  ["items[]", "weeks-midnight-blue"],
+  ["items[]", "original-a6-en"],
+  ["mode", "instant"],
+  ["cf-turnstile-response", "tok"],
+]);
+t = await r.text();
+assert.equal(r.status, 502);
+assert.match(t, /We couldn(?:'|&#39;)t finish updating those preferences/);
+assert.match(t, /Some changes may already have been applied/);
+assert.match(t, /Request a new management link/);
+assert.match(t, /already been used/);
+assert.equal((t.match(/already been used/g) || []).length, 1);
+assert.equal((t.match(/review the current choices and save again/g) || []).length, 1);
+assert.match(t, /href="\/api\/email-prefs"/);
+assert.doesNotMatch(t, /try again in a few minutes/i);
+assert.doesNotMatch(t, /Preference saved/);
+assert.doesNotMatch(t, /Reload this page/);
+assert.ok(!logs.join("\n").includes("a@b.co"));
+assert.ok(!logs.join("\n").includes(failSaveTok));
+assert.ok(postedTagIds().length >= 1);
+assert.deepEqual(deletedTagIds(), []);
+r = await post([
+  ["token", failSaveTok],
+  ["action", "manage"],
+  ["loaded", loadedFailSave],
+  ["tags[]", "26280763"],
+  ["mode", "instant"],
+  ["cf-turnstile-response", "tok"],
+]);
+t = await r.text();
+assert.equal(r.status, 400);
+assert.match(t, /expired or was already used/);
+
+// SDW-08: human-readable held names, ineligible explanation, search/add, reject unknown ids.
+reset();
+subscriberTags = [
+  { id: 92001, name: "item:weeks-midnight-blue" },
+  { id: 92002, name: "item:nt-tsuki-160" },
+  { id: 27596425, name: "instant-alerts" },
+];
+ITEM_IDS["item:weeks-midnight-blue"] = 92001;
+ITEM_IDS["item:nt-tsuki-160"] = 92002;
+const namedTok = await mint({ email: "a@b.co", purpose: "manage" });
+r = await get("?token=" + encodeURIComponent(namedTok));
+t = await r.text();
+assert.equal(r.status, 200);
+assert.match(t, /Weeks · Colors: Midnight Blue/);
+assert.match(t, /Notebook Therapy · Tsuki 160GSM Bullet Journal/);
+assert.match(t, /no longer monitored for individual alerts/);
+assert.doesNotMatch(t, /name="items\[\]" value="nt-tsuki-160"/);
+
+r = await get("?token=" + encodeURIComponent(namedTok) + "&q=Original%20A6");
+t = await r.text();
+assert.equal(r.status, 200);
+assert.match(t, /Original A6 book \(English\)|original-a6-en/);
+assert.match(t, /name="items\[\]" value="original-a6-en"/);
+
+const loadedNamed = loadedFrom(await (await get("?token=" + encodeURIComponent(namedTok))).text());
+r = await post([
+  ["token", namedTok],
+  ["action", "manage"],
+  ["loaded", loadedNamed],
+  ["items[]", "weeks-midnight-blue"],
+  ["items[]", "original-a6-en"],
+  ["mode", "instant"],
+  ["cf-turnstile-response", "tok"],
+]);
+assert.equal(r.status, 200);
+assert.ok(createdMirrorNames().includes("item:original-a6-en"));
+
+reset();
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 27596425, name: "instant-alerts" },
+];
+const rejectTok = await mint({ email: "a@b.co", purpose: "manage" });
+r = await get("?token=" + encodeURIComponent(rejectTok));
+const loadedReject = loadedFrom(await r.text());
+r = await post([
+  ["token", rejectTok],
+  ["action", "manage"],
+  ["loaded", loadedReject],
+  ["items[]", "nt-tsuki-160"],
+  ["mode", "instant"],
+  ["cf-turnstile-response", "tok"],
+]);
+t = await r.text();
+assert.equal(r.status, 400);
+assert.match(t, /isn(?:'|&#39;)t one we currently monitor/);
+assert.equal(kitCalls().filter((c) => c.init.method === "POST" || c.init.method === "DELETE").length, 0);
+
+// SDW-09: more than 10 held items are all shown and are not deleted on a refused save.
+reset();
+const manyItems = [
+  "weeks-midnight-blue", "original-a6-en", "cousin-a5-en", "planner-a6-en", "weeks-starlight",
+  "weeks-sea-glass", "ao-majestic-skies", "fn-original-kraft", "lt-hardcover-a5", "rhodia-goalbook",
+  "stalogy-365-a5",
+];
+subscriberTags = manyItems.map((id, i) => ({ id: 93000 + i, name: `item:${id}` }));
+subscriberTags.push({ id: 27596425, name: "instant-alerts" });
+const manyTok = await mint({ email: "a@b.co", purpose: "manage" });
+r = await get("?token=" + encodeURIComponent(manyTok));
+t = await r.text();
+assert.equal(r.status, 200);
+for (const id of manyItems) assert.match(t, new RegExp(`name="items\\[\\]" value="${id}" checked`));
+assert.match(t, /currently watches 11 individual items/);
+assert.match(t, /none are dropped silently/);
+const loadedMany = loadedFrom(t);
+r = await post([
+  ["token", manyTok],
+  ["action", "manage"],
+  ["loaded", loadedMany],
+  ...manyItems.map((id) => ["items[]", id]),
+  ["mode", "instant"],
+  ["cf-turnstile-response", "tok"],
+]);
+t = await r.text();
+assert.equal(r.status, 400);
+assert.match(t, /up to 10 items/);
+assert.deepEqual(deletedTagIds(), []);
+assert.equal(subscriberTags.filter((tag) => String(tag.name).startsWith("item:")).length, 11);
+
+console.error = origError;
 console.log("email-prefs function: all checks passed");
