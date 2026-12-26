@@ -72,14 +72,14 @@ class ShopAeoTests(unittest.TestCase):
         table = self.doc.split('<h2 id="sizes-and-formats">', 1)[1].split("</table>", 1)[0]
         self.assertEqual(table.count("<tr><th scope=\"row\">"), 11)
         for asin in ("B0HRTLMZ1M", "B0HPBDNS7F", "B0HSTYDQ8K", "B0HQ5TLDK3", "B0HQ5X3C7D", "B0HWCRKFQS", "B0HV12KYY5", "B0HW2G7T4F", "B0HRTTCH4D", "B0HP9PXSR1", "B0HQW8273V"):
-            self.assertIn(f'href="https://www.amazon.com/dp/{asin}"', table)
+            self.assertIn(f'href="https://www.amazon.com/dp/{asin}?tag=sdwbooks-20"', table)
         self.assertEqual(table.count("Hardcover"), 1)
         self.assertIn("Sold and shipped by Amazon", self.doc)
 
     def test_copy_rules(self):
         for text in (self.doc, self.llms):
             low = html.unescape(text).lower()
-            for banned in ("designphil", "midori", "traveler", "bullet journal", "tag=", "never sells"):
+            for banned in ("designphil", "midori", "traveler", "bullet journal", "never sells"):
                 self.assertNotIn(banned, low)
             # "Arden" was an old author name. A word boundary keeps it banned without matching "garden".
             self.assertIsNone(re.search(r"\barden\b", low))
@@ -101,8 +101,8 @@ class ShopAeoTests(unittest.TestCase):
             self.assertIn(site.etsy_listing_url(e), self.llms)
 
     def test_sitemap_and_tpt_title(self):
-        self.assertEqual(site.shop_lastmod(), "2026-12-17")
-        self.assertIn("https://stationerydropwatch.com/shop/</loc><lastmod>2026-12-17T00:00:00+00:00</lastmod>", site.build_sitemap())
+        self.assertEqual(site.shop_lastmod(), "2026-12-25")
+        self.assertIn("https://stationerydropwatch.com/shop/</loc><lastmod>2026-12-25T00:00:00+00:00</lastmod>", site.build_sitemap())
         _, tpt = site.build_tpt_page()
         title = html.unescape(re.search(r"<title>(.*?)</title>", tpt).group(1))
         self.assertTrue(title.endswith(" · Drop Watch"), title)

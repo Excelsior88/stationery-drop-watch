@@ -69,7 +69,7 @@ class PrivacyCopyTests(unittest.TestCase):
         self.text = visible(self.doc)
 
     def test_hosting_analytics_and_required_disclosures(self):
-        self.assertIn("updated Dec 21, 2026", self.text)
+        self.assertIn("updated Dec 25, 2026", self.text)
         self.assertIn("Instant alerts", self.text)
         self.assertIn("Daily roundup", self.text)
         self.assertIn("/api/email-prefs", self.text)
@@ -98,7 +98,8 @@ class PrivacyCopyTests(unittest.TestCase):
         self.assertIn("Data is processed in the United States.", self.text)
         self.assertIn("The site and alerts are for people 13 and older.", self.text)
         self.assertIn("If a child under 13 signed up, email admin@stationerydropwatch.com and we will delete it.", self.text)
-        self.assertIn("We don't use affiliate links on Stationery Drop Watch.", self.text)
+        self.assertIn(site.AFFILIATE_POLICY, self.text)
+        self.assertNotIn("We don't use affiliate links on Stationery Drop Watch.", self.text)
 
     def test_no_inline_handlers_styles_or_forbidden_terms(self):
         assert_clean(self.doc)

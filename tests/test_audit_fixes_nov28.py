@@ -129,8 +129,8 @@ class PrivacyPageTests(unittest.TestCase):
         cls.text = text_of(cls.doc)
 
     def test_dated_and_in_the_sitemap(self):
-        self.assertIn("updated Dec 21, 2026", self.text)  # Dec 21: Instant/Daily cadence, email-prefs, Ask Clip
-        self.assertEqual(site.STATIC_LASTMOD["privacy/"], "2026-12-21")
+        self.assertIn("updated Dec 25, 2026", self.text)  # Dec 25 ET: Amazon Associates policy for our own KDP books
+        self.assertEqual(site.STATIC_LASTMOD["privacy/"], "2026-12-25")
 
     def test_new_sections_exist(self):
         for heading in ("Email you send us", "How long we keep it", "If you are in the EU, UK or similar places",
@@ -170,7 +170,8 @@ class PrivacyPageTests(unittest.TestCase):
 
     def test_no_forbidden_names_and_no_affiliate_claims_reversed(self):
         self.assertNotRegex(self.text, re.compile(r"midori|traveler'?s company|designphil|bullet journal", re.I))
-        self.assertIn("We don't use affiliate links on Stationery Drop Watch.", self.text)
+        self.assertIn(site.AFFILIATE_POLICY, self.text)
+        self.assertNotIn("We don't use affiliate links on Stationery Drop Watch.", self.text)
         self.assertIn("This site doesn't set its own cookies and doesn't run ad trackers.", self.text)
 
 

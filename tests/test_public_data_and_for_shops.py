@@ -107,6 +107,7 @@ class ForShopsTests(unittest.TestCase):
         for banned in ("Designphil", "MIDORI", "Midori", "Traveler", "Kinokuniya", "LLC", "ullet journal", "affiliate link"):
             self.assertNotIn(banned, body, banned)
         self.assertIn("no affiliate tag", body)
+        self.assertIn("tracked stationery shops", body)
 
 
 if __name__ == "__main__":

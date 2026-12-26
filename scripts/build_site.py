@@ -25,14 +25,33 @@ def safe_href(url, where=""):
     print(f"WARNING: unsafe link replaced with '#'{' (' + where + ')' if where else ''}: {u[:120]!r}")
     return "#"
 
-# Amazon links on this site are only for the owner's own planners and journals on /shop.
-# Those stay as plain amazon.com/dp/<ASIN> URLs with no Associates tag.
+# Amazon links on this site are only for the owner's own KDP planners and journals.
+# Clickable links use the owner's Amazon Associates tag. JSON-LD keeps the canonical /dp/<ASIN> URL.
+AMAZON_ASSOCIATE_TAG = "sdwbooks-20"
+AMAZON_ASSOCIATE_DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
+AFFILIATE_POLICY = (
+    "Tracked third-party stationery store links on Stationery Drop Watch do not use affiliate links. "
+    "Links to our own KDP books and planners on Amazon use our Amazon Associates tag (sdwbooks-20), "
+    "so we earn a small commission on qualifying purchases of our own books at no extra cost."
+)
 _ASIN = re.compile(r"/(?:dp|gp/product|gp/aw/d)/([A-Z0-9]{10})")
 
-def own_amazon_link(url):
-    """Plain amazon.com/dp/<ASIN> URL with no tag or ref params (for the owner's own products)."""
+def own_amazon_canonical(url):
+    """Canonical amazon.com/dp/<ASIN> URL with no tag or ref params."""
     m = _ASIN.search(url)
     return f"https://www.amazon.com/dp/{m.group(1)}" if m else url.split("?")[0]
+
+def own_amazon_link(url):
+    """Canonical amazon.com/dp/<ASIN> URL with the owner's Associates tag."""
+    base = own_amazon_canonical(url)
+    if "/dp/" not in base:
+        return base
+    sep = "&" if "?" in base else "?"
+    return f"{base}{sep}tag={AMAZON_ASSOCIATE_TAG}"
+
+def amazon_associate_note():
+    """Required Amazon Associates disclosure, in the site's muted note style."""
+    return f'<p class="muted small">{AMAZON_ASSOCIATE_DISCLOSURE}</p>'
 
 stores = json.loads((ROOT / "stores.json").read_text())
 stock = json.loads((ROOT / "data/stock.json").read_text())
@@ -2380,7 +2399,7 @@ def build_privacy():
 <h2>Links to other sites</h2>
 <p>When you follow a link to a shop we track, or to Amazon, Etsy, or Teachers Pay Teachers for our own planners, journals, and printables, that site has its own privacy policy. This site doesn't set cookies to credit those visits.</p>
 <p>Ask Clip opens ChatGPT, which is a third-party service with its own login and privacy policy. Using Ask Clip is optional.</p>
-<p>We don't use affiliate links on Stationery Drop Watch.</p>
+<p>{AFFILIATE_POLICY}</p>
 <h2>Contact</h2>
 <p>This site is operated by Stationery Drop Watch LLC. Our mailing address is {mailing_address_inline()}.</p>
 <p>Questions, or want your email address removed? Email {mailto_email()}.</p>
@@ -2535,7 +2554,7 @@ def shop_order_note():
             f'directly are listed first: {E(names)}. We don&rsquo;t charge for this, and in-stock shops always '
             f'appear ahead of sold-out ones.</p>')
 
-TRANSPARENCY_LASTMOD = "2026-12-25"  # Dec 25: MIDORI and Traveler's Company rows link the removal notice
+TRANSPARENCY_LASTMOD = "2026-12-25"  # Dec 25 ET: affiliate-link policy for our own KDP Amazon books
 
 def build_transparency():
     """Transparency page: businesses that asked us to remove or change information, and what we did.
@@ -2594,6 +2613,8 @@ def build_transparency():
 {outstanding}
 </tbody></table></div>
 {shop_order_note()}
+<h2 id="affiliate-links">Affiliate links</h2>
+<p>{AFFILIATE_POLICY}</p>
 <p>Dates are US Eastern Time. If you run a shop or brand and would like something removed, write to {mailto_email()}.</p>
 </article>"""
     desc = "Businesses that asked Stationery Drop Watch to remove or change information, what we removed, and our open permission requests to link-only shops."
@@ -2602,9 +2623,9 @@ def build_transparency():
 # For shops page (/for-shops/): what our checker does on a shop's site, in plain words, for shop owners
 # deciding whether to let us check their stock. Every claim is read from the code at build time or is a
 # standing site rule: the User-Agent and per-shop delay come from scripts/checker.py, the check frequency is
-# CHECK_FREQ, link-only shops are never requested (checker LINK_ONLY_HOSTS), and shop links carry no affiliate tag.
+# CHECK_FREQ, link-only shops are never requested (checker LINK_ONLY_HOSTS), and tracked shop links carry no affiliate tag.
 FOR_SHOPS_SLUG = "for-shops"
-FOR_SHOPS_DATE = "2026-11-24"
+FOR_SHOPS_DATE = "2026-12-25"
 _CHECKER_SRC = (ROOT / "scripts/checker.py").read_text()
 CHECKER_UA = re.search(r'^UA = "([^"]+)"', _CHECKER_SRC, re.M).group(1)
 CHECKER_DELAY = re.search(r'^DELAY = ([0-9.]+)', _CHECKER_SRC, re.M).group(1)
@@ -2626,7 +2647,7 @@ def build_for_shops():
 <ul>
 <li>We check {CHECK_FREQ}. Each check reads the same public product information your shop already shows every visitor: whether a product or option is available, and the product title.</li>
 <li>Every listing links straight to your own product page, so readers buy from you, on your site, at your price.</li>
-<li>Our links carry no affiliate tag and no referral code. We don't charge shops anything, and we don't take a cut of any sale.</li>
+<li>Links to tracked stationery shops carry no affiliate tag and no referral code. We don't charge shops anything, and we don't take a cut of any sale of a tracked shop's products.</li>
 </ul>
 
 <h2>How our checker behaves on your site</h2>
@@ -2872,8 +2893,8 @@ def build_tpt_page():
     return fname, page(fname, title, desc, body, ld=(crumbs_ld(("shop/", "Shop"), (fname, "Teachers Pay Teachers")), items_ld))
 
 # Detail pages for our undated printed books. Visible copy is the owner's approved text
-# (Dec 16-17, 2026). Do not reword it, add a price, or put an affiliate tag on the Amazon links.
-BOOK_PAGE_DATE = "2026-12-17"
+# (Dec 16-17, 2026). Do not reword the approved body copy or add a price.
+BOOK_PAGE_DATE = "2026-12-25"
 BOOK_PAGES = [
     {
         "path": "shop/raised-bed-garden-planner/",
@@ -3488,6 +3509,7 @@ def build_book_page(book):
 {eyebrow("Shop")}
 <h1>{E(book["h1"])}</h1>
 <p class="lede">{E(book["lede"])}</p>
+{amazon_associate_note()}
 {_book_blocks(book)}
 {_book_faq_html(book)}
 {_book_closing(book)}
@@ -5296,7 +5318,7 @@ def hobo_design_nav():
     return (f'<details class="design-fold" id="by-product"><summary>Design pages ({len(links)})</summary>'
             f'<ul class="link-list">{"".join(links)}</ul></details>')
 
-STATIC_LASTMOD = {"about/": "2026-12-13", "privacy/": "2026-12-21", "terms/": TERMS_UPDATED_ISO, "transparency/": TRANSPARENCY_LASTMOD, TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
+STATIC_LASTMOD = {"about/": "2026-12-13", "privacy/": "2026-12-25", "terms/": TERMS_UPDATED_ISO, "transparency/": TRANSPARENCY_LASTMOD, TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
 
 def build_sitemap():
     home_mod = latest(*[p.get("status_since") for p in stock["products"]], *[c["at"] for c in changes], CONTENT_LASTMOD)
@@ -6444,8 +6466,8 @@ def gift_note_html():
             f'<a href="{TN_SLUG}/">Read the full story</a>.</p></aside>')
 
 def gift_own(asin, label):
-    """Our own Amazon book: plain link (data-own-product), no availability claim."""
-    return f'<a href="https://www.amazon.com/dp/{E(asin)}" data-own-product rel="noopener" target="_blank">{E(label)}</a>'
+    """Our own Amazon book: Associates-tagged link (data-own-product), no availability claim."""
+    return f'<a href="{E(own_amazon_link("https://www.amazon.com/dp/" + asin))}" data-own-product rel="noopener" target="_blank">{E(label)}</a>'
 
 def build_gift_guide():
     fname = GIFT_SLUG + "/"
@@ -6495,6 +6517,7 @@ def build_gift_guide():
 {eyebrow("Guide", "Gifts", guide_updated(build_gift_guide))}
 <h1>Stationery gifts that are actually in stock</h1>
 <p class="lede">Every stock line below is from our last check, {asof}, and each pick links to its live restock page. Specs come from the maker's or the shop's own product page.</p>
+{amazon_associate_note()}
 {signup(label="Get an email when these gifts restock", note=LIST_LINE)}
 
 <h2 id="prices">Every pick: stock</h2>
@@ -8348,7 +8371,7 @@ def shop_cta_line():
         return "Planners, journals, and printable inserts we make, printed on Amazon and as PDFs on Etsy"
     return "2027 planners and journals we make, printed on Amazon and printable on Etsy"
 
-SHOP_LASTMOD = "2026-12-17"  # Dec 17: detail pages for The Raised-Bed Garden Planner, Dump First, Sort Later and 5-Minute Shutdown, each linked from its shop card
+SHOP_LASTMOD = "2026-12-25"  # Dec 25 ET: Amazon Associates tag and disclosure on our own KDP book links
 
 def shop_lastmod():
     """Sitemap lastmod for /shop/: the day its content last changed. Bump SHOP_LASTMOD with any /shop change."""
@@ -8669,7 +8692,7 @@ def shop_itemlist_ld(books):
     Printed books are schema.org Book entries with no price or offers (nothing here keeps a price current)."""
     elements = []
     for a in SHOP_ORDER:
-        url = own_amazon_link(books[a]["url"])
+        url = own_amazon_canonical(books[a]["url"])
         el = {"@type": "ListItem", "name": SHOP_LABELS[a], "url": url, "image": _abs_img(books[a]["cover"])}
         book = shop_book_ld(a, url)
         if book:
@@ -8814,7 +8837,8 @@ def build_llms_txt(updated=None):
          f"- [Teachers Pay Teachers resources]({url_for(TPT_PAGE_PATH)}): all {len(TPT_PRODUCTS)} classroom printables in our Teachers Pay Teachers store.",
          *[f"- [{b['h1']}]({url_for(b['path'])}): {b['desc']}" for b in BOOK_PAGES],
          f"- [The Print Drop]({PRINT_DROP_URL}): our free beta tool for making custom planner pages you print at home.", "",
-         "## Printed books on Amazon (sold and shipped by Amazon)", ""]
+         "## Printed books on Amazon (sold and shipped by Amazon)", "",
+         AMAZON_ASSOCIATE_DISCLOSURE, ""]
     for asin, title, edition, binding, trim, pages, interior, dating in SHOP_SPECS:
         name = f"{title} ({edition})" if edition else title
         inner = f" Interior: {interior}." if interior != "\u2014" else ""
@@ -9001,7 +9025,8 @@ def build_shop():
         etsy_intro = ""
     title, desc = SHOP_TITLE, SHOP_DESC
     amz_intro = ('<p class="muted">Sold and shipped by Amazon. Each card links to the book\'s own Amazon page, '
-                 'where you can see the current price.</p>')
+                 'where you can see the current price.</p>\n'
+                 + amazon_associate_note())
     tpt_intro = "Printable classroom resources from our Teachers Pay Teachers store."
     faq_html, faq_ld = shop_faq_parts()
     body = f"""
