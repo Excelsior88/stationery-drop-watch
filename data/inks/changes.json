@@ -1223,5 +1223,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "fwp-lotr-signature-38ml"
+ },
+ {
+  "at": "2026-12-26T23:33:07+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "Wearingeul A Kidnapped Santa Claus (Christmas edition, 30ml)",
+  "url": "https://www.mlovewell.com/products/wearingeul-fountain-pen-ink-a-kidnapped-santa-claus",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "wearingeul-kidnapped-santa-claus"
  }
 ]

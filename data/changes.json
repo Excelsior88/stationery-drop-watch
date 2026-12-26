@@ -18145,5 +18145,23 @@
   "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-english-weeks-smooth-cafe-au-lait",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-26T23:17:48+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · Leo Lionni: Frederick (Poet)",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-leo-lionni-frederick-poet-english",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-26T23:17:56+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry!",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-one-piece-magazine-very-very-merry",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
