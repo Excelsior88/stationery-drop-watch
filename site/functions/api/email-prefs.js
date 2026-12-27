@@ -63,7 +63,7 @@ const SECURITY = {
 
 function page(status, title, body) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} | Stationery Drop Watch</title>
-<style>@font-face{font-family:"Newsreader";src:url(/assets/fonts/newsreader-var.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-bold.woff2) format("woff2");font-weight:600 700;font-style:normal;font-display:swap}*,*::before,*::after{box-sizing:border-box}body{margin:0;background:#fbf6ec;color:#2d2a32;font:17px/1.55 "Liberation Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}main{max-width:640px;margin:8vh auto;padding:0 20px 3rem}h1{font-family:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:600;font-size:1.7rem;margin:0 0 .4em}a{color:#a8452e}.brand{font-size:1rem;margin-bottom:1.5rem}.btn{display:inline-block;margin-top:.8rem;padding:.55em 1.1em;background:#a8452e;color:#fff;border:0;border-radius:8px;text-decoration:none;font:600 1rem "Liberation Sans",system-ui,sans-serif;cursor:pointer}.back-link{display:inline-block;margin-top:1rem;padding:0;background:none;border:0;color:#a8452e;text-decoration:underline;text-underline-offset:2px;font:600 1rem "Liberation Sans",system-ui,sans-serif}form{margin:1rem 0 0}label{display:block;margin:.45rem 0}input[type=email],input[type=search]{width:100%;max-width:100%;padding:.45em .55em;font:inherit}fieldset{border:0;padding:0;margin:.8rem 0;min-width:0}.cf-turnstile{margin:.8rem 0 0;width:100%;max-width:100%;min-width:min(100%,300px);overflow:visible}.cf-turnstile iframe{display:block;max-width:100%;border:0}.note{background:#fff;border:1px solid #e4d8c4;border-radius:8px;padding:.7rem .85rem;margin:.8rem 0}.muted{color:#5c5660}.add-list{max-height:16rem;overflow:auto;border:1px solid #e4d8c4;border-radius:8px;padding:.4rem .7rem;background:#fff}</style></head>
+<style>@font-face{font-family:"Newsreader";src:url(/assets/fonts/newsreader-var.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-bold.woff2) format("woff2");font-weight:600 700;font-style:normal;font-display:swap}*,*::before,*::after{box-sizing:border-box}body{margin:0;background:#fbf6ec;color:#2d2a32;font:17px/1.55 "Liberation Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}main{max-width:640px;margin:8vh auto;padding:0 20px 3rem}h1{font-family:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:600;font-size:1.7rem;margin:0 0 .4em}a{color:#a8452e}.brand{font-size:1rem;margin-bottom:1.5rem}.btn{display:inline-block;margin-top:.8rem;padding:.55em 1.1em;background:#a8452e;color:#fff;border:0;border-radius:8px;text-decoration:none;font:600 1rem "Liberation Sans",system-ui,sans-serif;cursor:pointer}.btn-secondary{display:inline-block;margin-top:.8rem;padding:.5em 1em;background:#fff;color:#a8452e;border:1px solid #a8452e;border-radius:8px;text-decoration:none;font:600 1rem "Liberation Sans",system-ui,sans-serif;cursor:pointer}.back-link{display:inline-block;margin-top:1rem;padding:0;background:none;border:0;color:#a8452e;text-decoration:underline;text-underline-offset:2px;font:600 1rem "Liberation Sans",system-ui,sans-serif}form{margin:1rem 0 0}label{display:block;margin:.45rem 0}input[type=email],input[type=search]{width:100%;max-width:100%;padding:.45em .55em;font:inherit}fieldset{border:0;padding:0;margin:.8rem 0;min-width:0}fieldset[disabled]{opacity:.72}.cf-turnstile{margin:.8rem 0 0;width:100%;max-width:100%;min-width:min(100%,300px);overflow:visible}.cf-turnstile iframe{display:block;max-width:100%;border:0}.note{background:#fff;border:1px solid #e4d8c4;border-radius:8px;padding:.7rem .85rem;margin:.8rem 0}.muted{color:#5c5660}.add-list,.selected-list{max-height:16rem;overflow:auto;border:1px solid #e4d8c4;border-radius:8px;padding:.4rem .7rem;background:#fff}.search-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.search-actions .btn,.search-actions .btn-secondary{margin-top:.4rem}.prefs-summary{margin:1rem 0 .2rem;font-weight:600}.item-mode-note[hidden],.item-limit-note[hidden]{display:none}</style></head>
 <body><main><p class="brand"><a href="/">Stationery Drop Watch</a></p>${body}<p><a class="back-link" href="${HOME}">Back to the site</a></p></main></body></html>`;
   return new Response(html, {
     status,
@@ -250,10 +250,28 @@ function matchingEligible(query, held) {
   return { q, total: matched.length, rows: matched.slice(0, ADD_MATCH_LIMIT) };
 }
 
+function catalogMarkup() {
+  return `<ul id="eligible-catalog" hidden>${eligibleCatalog().map((row) =>
+    `<li data-id="${esc(row.id)}" data-label="${esc(row.label)}"></li>`
+  ).join("")}</ul>`;
+}
+
+function effectiveSummary(selection) {
+  if (selection.items.length) {
+    const names = selection.items.map((id) => itemLabel(id));
+    return `${names.join(", ")} · Instant alerts`;
+  }
+  const names = selection.trackers.map((tid) => TRACKER_TAGS[tid]).filter(Boolean);
+  const cadence = selection.cadence === "daily" ? "Daily roundup" : "Instant alerts";
+  return `${names.length ? names.join(", ") : "No trackers picked"} · ${cadence}`;
+}
+
 function manageForm(token, selection, loaded, query) {
+  const itemMode = selection.items.length > 0;
   const boxes = Object.entries(TRACKER_TAGS).map(([tid, name]) => {
-    const checked = selection.trackers.includes(tid) && !selection.items.length ? " checked" : "";
-    return `<label><input type="checkbox" name="tags[]" value="${esc(tid)}"${checked}> ${esc(name)}</label>`;
+    const checked = selection.trackers.includes(tid) && !itemMode ? " checked" : "";
+    const disabled = itemMode ? " disabled" : "";
+    return `<label><input type="checkbox" name="tags[]" value="${esc(tid)}"${checked}${disabled}> ${esc(name)}</label>`;
   }).join("");
   const heldEligible = [];
   const heldIneligible = [];
@@ -277,29 +295,36 @@ function manageForm(token, selection, loaded, query) {
   const addNote = add.q
     ? (add.total ? `Showing ${add.rows.length} of ${add.total} matching eligible items.` : "No eligible items match that search.")
     : `Search by product name to add an eligible item. Showing ${add.rows.length} of ${add.total} items you can still add.`;
-  const instantChecked = selection.cadence !== "daily" || selection.items.length ? " checked" : "";
-  const dailyChecked = selection.cadence === "daily" && !selection.items.length ? " checked" : "";
+  const instantChecked = selection.cadence !== "daily" || itemMode ? " checked" : "";
+  const dailyChecked = selection.cadence === "daily" && !itemMode ? " checked" : "";
+  const dailyDisabled = itemMode ? " disabled" : "";
+  const trackerNoteHidden = itemMode ? "" : " hidden";
   return `<h1>Manage existing alerts</h1>
 <p>Review the trackers, watched items, and cadence for this confirmed address. Nothing changes until you press Save. Individual item watches use instant alerts. You can watch up to 10 items.</p>
 ${overLimit}
-<form method="GET" action="/api/email-prefs" class="item-search">
+<form method="GET" action="/api/email-prefs" class="item-search" id="item-search">
   <input type="hidden" name="token" value="${esc(token)}">
-  <label>Find an eligible item to add <input type="search" name="q" value="${esc(add.q)}" maxlength="80" autocomplete="off"></label>
-  <button class="btn" type="submit">Search items</button>
+  <label>Find an eligible item to add <input type="search" name="q" id="item-search-q" value="${esc(add.q)}" maxlength="80" autocomplete="off"></label>
+  <div class="search-actions">
+    <button class="btn-secondary" type="submit">Search items</button>
+    <button class="btn-secondary" type="button" id="item-search-clear">Clear search</button>
+  </div>
 </form>
-<form method="POST" action="/api/email-prefs" id="prefs-manage">
+<form method="POST" action="/api/email-prefs" id="prefs-manage" data-max-items="${MAX_WATCH_ITEMS}">
   <input type="hidden" name="token" value="${esc(token)}">
   <input type="hidden" name="action" value="manage">
   <input type="hidden" name="loaded" value="${esc(loaded || "")}">
-  <fieldset><legend>Trackers</legend>${boxes}</fieldset>
-  <fieldset><legend>Watched items</legend>
-    ${itemBoxes || `<p class="muted">No currently monitored individual items are selected.</p>`}
+  <fieldset id="tracker-fieldset"${itemMode ? " disabled" : ""}><legend>Trackers</legend>${boxes}</fieldset>
+  <p class="note item-mode-note" id="tracker-scope-note"${trackerNoteHidden}>While any watched item is selected, tracker checkboxes are paused. Saving watches only the selected items, with Instant alerts. Uncheck or remove every watched item to restore your previous tracker and cadence choices.</p>
+  <fieldset><legend>Selected items</legend>
+    <div class="selected-list" id="selected-item-list">${itemBoxes || `<p class="muted" id="selected-empty">No currently monitored individual items are selected.</p>`}</div>
     ${retired ? `<div class="note"><p>Some previously watched items are no longer monitored for individual alerts:</p><ul>${retired}</ul></div>` : ""}
-    <p>While any watched item is checked, alerts stay Instant for those items only. Uncheck all watched items to switch to whole-tracker or Daily alerts.</p>
+    <p class="note item-limit-note" id="item-limit-note" hidden>You can watch up to 10 items at once. Uncheck extras, then save.</p>
   </fieldset>
   <fieldset><legend>Add eligible items</legend>
-    <p class="muted">${esc(addNote)} Only currently monitored products can be added.</p>
+    <p class="muted" id="add-item-note">${esc(addNote)} Only currently monitored products can be added.</p>
     <div class="add-list" id="add-item-list">${addBoxes || `<p class="muted">No eligible items to show.</p>`}</div>
+    ${catalogMarkup()}
     <div class="note" id="draft-import" hidden>
       <p>This browser has a saved draft watchlist. Review the items below, then add the ones you want. Nothing is saved until you press Save.</p>
       <div id="draft-import-list"></div>
@@ -307,9 +332,11 @@ ${overLimit}
   </fieldset>
   <fieldset><legend>How often</legend>
     <label><input type="radio" name="mode" value="instant"${instantChecked}> Instant alerts</label>
-    <label><input type="radio" name="mode" value="daily"${dailyChecked}> Daily roundup</label>
+    <label><input type="radio" name="mode" value="daily" id="prefs-cadence-daily"${dailyChecked}${dailyDisabled}> Daily roundup</label>
+    <p class="note item-mode-note" id="item-cadence-note"${trackerNoteHidden}>Item alerts need Instant delivery, so they go out right away when those items restock. Your previous Daily or Instant choice returns when no watched items remain.</p>
   </fieldset>
   ${turnstileWidget()}
+  <p class="prefs-summary" id="prefs-summary" aria-live="polite">${esc(effectiveSummary(selection))}</p>
   <button class="btn" type="submit">Save</button>
 </form>
 <script src="/assets/email-prefs.js" defer></script>`;
@@ -325,15 +352,15 @@ async function sendManageEmail(env, sub, url) {
   const sequenceId = env.KIT_MANAGE_SEQUENCE_ID;
   if (sequenceId) {
     const updated = await kitRequest(env, "PUT", `/subscribers/${sub.id}`, { fields: { [MANAGE_FIELD]: url } });
-    if (updated.status !== 200 && updated.status !== 201) {
+    if (!((updated.status === 200 || updated.status === 201) && updated.jsonOk)) {
       const upsert = await kitRequest(env, "POST", "/subscribers", { email_address: sub.email_address, fields: { [MANAGE_FIELD]: url } });
-      if (upsert.status !== 200 && upsert.status !== 201) {
+      if (!((upsert.status === 200 || upsert.status === 201) && upsert.jsonOk)) {
         logManageSend("kit_field_update_rejected", upsert.status);
         return false;
       }
     }
     const added = await kitRequest(env, "POST", `/sequences/${sequenceId}/subscribers`, { email_address: sub.email_address });
-    if (added.status === 200 || added.status === 201) return true;
+    if ((added.status === 200 || added.status === 201) && added.jsonOk) return true;
     logManageSend("kit_sequence_rejected", added.status);
     return false;
   }
@@ -361,30 +388,53 @@ async function cadenceSwap(env, subId, mode) {
   const add = mode === "daily" ? DAILY_TAG : INSTANT_TAG;
   const remove = mode === "daily" ? INSTANT_TAG : DAILY_TAG;
   const tagged = await kitRequest(env, "POST", `/tags/${add}/subscribers/${subId}`, {});
-  if (tagged.status !== 200 && tagged.status !== 201) return false;
+  if (!((tagged.status === 200 || tagged.status === 201) && tagged.jsonOk)) return false;
   const untagged = await kitRequest(env, "DELETE", `/tags/${remove}/subscribers/${subId}`);
-  if (untagged.status !== 204 && untagged.status !== 200 && untagged.status !== 404) return false;
+  if (untagged.status !== 204 && untagged.status !== 404 && !((untagged.status === 200) && untagged.jsonOk)) return false;
   const tags = await listSubscriberTags(env, subId);
   if (!tags) return false;
   if (mode === "daily") {
     for (const tag of tags) {
       if (!Object.values(TAG_SLUGS).map((slug) => `instant:${slug}`).includes(String(tag.name || ""))) continue;
       const removed = await kitRequest(env, "DELETE", `/tags/${tag.id}/subscribers/${subId}`);
-      if (removed.status !== 204 && removed.status !== 200 && removed.status !== 404) return false;
+      if (removed.status !== 204 && removed.status !== 404 && !((removed.status === 200) && removed.jsonOk)) return false;
     }
-    return true;
+    const confirmed = await listSubscriberTags(env, subId);
+    return cadenceConfirmed(confirmed, "daily");
   }
   const held = new Set(tags.map((t) => String(t.id)));
   for (const [tid, slug] of Object.entries(TAG_SLUGS)) {
     if (!held.has(tid)) continue;
     const ensured = await kitRequest(env, "POST", "/tags", { name: `instant:${slug}` });
-    if (ensured.status !== 200 && ensured.status !== 201) return false;
+    if (!((ensured.status === 200 || ensured.status === 201) && ensured.jsonOk)) return false;
     const mirrorId = ensured.data && ensured.data.tag && ensured.data.tag.id;
     if (!mirrorId) return false;
     const mirrored = await kitRequest(env, "POST", `/tags/${mirrorId}/subscribers/${subId}`, {});
-    if (mirrored.status !== 200 && mirrored.status !== 201) return false;
+    if (!((mirrored.status === 200 || mirrored.status === 201) && mirrored.jsonOk)) return false;
   }
-  return true;
+  const confirmed = await listSubscriberTags(env, subId);
+  return cadenceConfirmed(confirmed, "instant");
+}
+
+function sameIdSet(left, right) {
+  const a = [...new Set((left || []).map(String))].sort();
+  const b = [...new Set((right || []).map(String))].sort();
+  return a.length === b.length && a.every((value, index) => value === b[index]);
+}
+
+function cadenceConfirmed(tags, mode) {
+  if (!tags) return false;
+  return selectionFromTags(tags).cadence === mode;
+}
+
+function manageConfirmed(tags, { tags: wantedTags = [], items = [], cadence = "instant" } = {}) {
+  if (!tags) return false;
+  const got = selectionFromTags(tags);
+  if (items.length) {
+    return sameIdSet(got.items, items) && got.cadence === "instant" && !got.trackers.length;
+  }
+  const wantedCadence = cadence === "daily" ? "daily" : "instant";
+  return !got.items.length && sameIdSet(got.trackers, wantedTags) && got.cadence === wantedCadence;
 }
 
 function saveFailedResponse() {
@@ -477,7 +527,10 @@ export async function onRequest(context) {
     if (!email) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
     try {
       const found = await findSubscriberByEmail(env, email);
-      if (found.error) return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
+      if (found.error) {
+        logManageSend("lookup_failed");
+        return page(200, "Check your email", `<h1>Check your email</h1><p>${esc(MSG.sent)}</p>`);
+      }
       const sub = found.sub;
       if (sub && sub.state === "active" && sub.id) {
         const minted = await mintPrefsToken(env, { email, purpose: "manage" });
@@ -573,6 +626,11 @@ export async function onRequest(context) {
             reason: (reconciled && reconciled.reason) || "kit",
             partial: !!(reconciled && reconciled.partial),
           }));
+          return saveFailedResponse();
+        }
+        const confirmed = await listSubscriberTags(env, sub.id);
+        if (!manageConfirmed(confirmed, { tags, items, cadence })) {
+          console.error(JSON.stringify({ event: "prefs_save_failed", reason: "unconfirmed" }));
           return saveFailedResponse();
         }
       }
