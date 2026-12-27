@@ -1194,7 +1194,12 @@
       if (node.tagName === "DETAILS") node.open = true;
       node = node.parentElement;
     }
-    if (scroll) revealHash(el);
+    const signupBox = (el.id === "alerts" || el.id === "signup") ? (document.getElementById("alerts") || el) : el.closest("#alerts");
+    if (signupBox) {
+      const disclosure = signupBox.querySelector("details.signup-disclosure");
+      if (disclosure) disclosure.open = true;
+    }
+    if (scroll) revealHash(el.id === "signup" ? (document.getElementById("alerts") || el) : el);
   };
   function revealHash(el) {
     if (window.DropWatchRevealHash) window.DropWatchRevealHash(el);
@@ -1291,7 +1296,16 @@
     signupForms.forEach(form => {
       const status = form.querySelector(".signup-status");
       const btn = form.querySelector("button[type=submit]");
-      const say = (msg, ok) => { status.textContent = msg; status.hidden = false; status.dataset.state = ok ? "ok" : "error"; };
+      const expandSignup = (opts) => {
+        const box = document.getElementById("alerts");
+        const disclosure = box && box.querySelector("details.signup-disclosure");
+        if (disclosure) disclosure.open = true;
+        if (opts && opts.scroll && box) {
+          if (window.DropWatchRevealHash) window.DropWatchRevealHash(box);
+          else box.scrollIntoView({ block: "start" });
+        }
+      };
+      const say = (msg, ok) => { status.textContent = msg; status.hidden = false; status.dataset.state = ok ? "ok" : "error"; expandSignup(); };
       // Kit only lets people who unsubscribed rejoin through its own form. The link is built here from this fixed URL,
       // never from the server reply; the reply only says whether to show it (rejoin: true on every success).
       const KIT_REJOIN = "https://stationery-drop-watch.kit.com/ada05fa216";
@@ -1418,6 +1432,21 @@
       syncAlertButtons();
       syncDraftBar();
       updateSignupSummary();
+      const badge = document.querySelector("#alerts .signup-draft-badge");
+      if (badge) {
+        if (n) {
+          badge.hidden = false;
+          badge.textContent = n + " item" + (n === 1 ? "" : "s") + " in draft";
+        } else {
+          badge.hidden = true;
+          badge.textContent = "";
+        }
+      }
+      if (asking) {
+        const box = document.getElementById("alerts");
+        const disclosure = box && box.querySelector("details.signup-disclosure");
+        if (disclosure) disclosure.open = true;
+      }
     };
     const updateSignupSummary = () => {
       if (!signupForm) return;
@@ -1466,6 +1495,9 @@
       draftScope = "draft";
       renderWatch();
       confirmNear(btn, "Added to draft watchlist.");
+      const box = document.getElementById("alerts");
+      const disclosure = box && box.querySelector("details.signup-disclosure");
+      if (disclosure) disclosure.open = true;
     };
     const removeWatchedItem = (item, fromEl) => {
       const idx = watchedItems.findIndex(it => it.id === item);
@@ -1505,7 +1537,12 @@
       if (review) {
         ev.preventDefault();
         const box = document.getElementById("alerts") || signupForm;
-        if (box) box.scrollIntoView({ block: "start" });
+        const disclosure = box && box.querySelector && box.querySelector("details.signup-disclosure");
+        if (disclosure) disclosure.open = true;
+        if (box) {
+          if (window.DropWatchRevealHash) window.DropWatchRevealHash(box);
+          else box.scrollIntoView({ block: "start" });
+        }
         return;
       }
       const clear = ev.target.closest && ev.target.closest(".item-watch-clear");
@@ -1539,6 +1576,29 @@
         const t = ev.target;
         if (t && (t.name === "cadence" || t.name === "tags[]")) updateSignupSummary();
       });
+    }
+    document.addEventListener("click", ev => {
+      const link = ev.target.closest && ev.target.closest('a[href="#alerts"], a[href="/#alerts"], a[href$="#alerts"]');
+      if (!link || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      const href = link.getAttribute("href") || "";
+      const here = location.pathname.replace(/index\.html$/, "") || "/";
+      const targetPath = href.charAt(0) === "/" ? (href.split("#")[0] || "/") : here;
+      const samePage = href.charAt(0) === "#" || targetPath === here || (targetPath === "/" && (here === "/" || here === ""));
+      if (!samePage) return;
+      const box = document.getElementById("alerts");
+      if (!box) return;
+      ev.preventDefault();
+      const disclosure = box.querySelector("details.signup-disclosure");
+      if (disclosure) disclosure.open = true;
+      if (location.hash !== "#alerts") history.pushState(null, "", location.pathname + location.search + "#alerts");
+      if (window.DropWatchRevealHash) window.DropWatchRevealHash(box);
+      else box.scrollIntoView({ block: "start" });
+    });
+    if ((location.hash || "") === "#alerts" || (location.hash || "") === "#signup") {
+      const box = document.getElementById("alerts");
+      const disclosure = box && box.querySelector("details.signup-disclosure");
+      if (disclosure) disclosure.open = true;
+      if (box && window.DropWatchRevealHash) window.DropWatchRevealHash(box);
     }
     renderWatch();
   }

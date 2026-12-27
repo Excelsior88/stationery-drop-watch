@@ -20,11 +20,10 @@ HOME_TITLE = "Hobonichi, dot grid and ink restock tracker · Drop Watch"
 class SignupStepsTests(unittest.TestCase):
     def test_signup_box_has_three_compact_steps(self):
         doc = site.signup()
-        self.assertIn('data-step="1"', doc)
-        self.assertIn('data-step="2"', doc)
-        self.assertIn('data-step="3"', doc)
+        self.assertIn('class="signup-disclosure"', doc)
+        self.assertNotIn('data-step="', doc)
         self.assertLess(doc.index("What would you like to watch?"), doc.index("How often should we email you?"))
-        self.assertLess(doc.index("How often should we email you?"), doc.index("Where should we send alerts?"))
+        self.assertLess(doc.index("How often should we email you?"), doc.index('name="email_address"'))
         self.assertIn("up to 10", doc)
         self.assertIn("Item alerts need Instant delivery", doc)
         self.assertIn("Your previous Daily or Instant choice returns when the draft list is empty.", doc)
@@ -43,7 +42,8 @@ class SignupStepsTests(unittest.TestCase):
     def test_css_and_js_keep_step_summary_and_cadence_restore(self):
         css = (ROOT / "site/assets/style.css").read_text(encoding="utf-8")
         js = (ROOT / "site/assets/app.js").read_text(encoding="utf-8")
-        self.assertIn(".signup-strip .signup-step{", css)
+        self.assertIn(".signup-disclosure-summary{", css)
+        self.assertIn("details.signup-disclosure", js)
         self.assertIn(".signup-form.item-mode .strip-radio-daily{display:none}", css)
         self.assertIn("updateSignupSummary", js)
         self.assertIn("sdw-draft-cadence", js)
