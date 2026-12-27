@@ -18216,5 +18216,42 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_avec/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-27T16:21:41+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-akiko-miyakoshi-once-in-spring-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-27T16:26:55+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "A6 cover · Colors: Black x Clear Blue",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-a6-original-planner-cover-colors-black-x-clear-blue",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-27T16:27:21+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "A5 cover · Colors: Chamomile Mint",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-a5-cousin-cover-colors-chamomile-mint",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-27T16:26:51+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Black",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-black-softcover?variant=44083370885219",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
