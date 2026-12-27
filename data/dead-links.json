@@ -828,6 +828,2430 @@
    ],
    "candidates_checked_at": "2026-12-26T00:05:07+00:00",
    "cleared_because": "listing removed from stores.json"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-plain-notebook-rising-sun": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-plain-notebook-rising-sun",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-hardcover-a5-blank",
+   "label": "Hardcover Medium (A5) · blank · Rising Sun",
+   "source_title": "Leuchtturm1917 A5 Medium Hardcover Plain Notebook - Rising Sun",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:47:02+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-dotted-notebook-rising-sun": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-dotted-notebook-rising-sun",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-hardcover-a5",
+   "label": "Hardcover Medium (A5) · dotted · Rising Sun",
+   "source_title": "Leuchtturm1917 A5 Medium Hardcover Dotted Notebook - Rising Sun",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:47:07+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-black?variant=49716018282736": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-black?variant=49716018282736",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-pocket-2027",
+   "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Black",
+   "source_title": "Leuchtturm1917 2027 A6 Pocket Hardcover Weekly Planner & Notebook - Black",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:50:24+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-black-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Dotted Notebook Set - Black (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-black-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Plain Notebook Set - Black (Pack of 3)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/apica-cd-notebook-a6-black-lined",
+     "title": "Apica CD Notebook A6 - Black (Lined)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/the-superior-labor-a6-love-is-bittersweet-leather-note-keeper-black",
+     "title": "The Superior Labor A6 \"Love is Bittersweet\" Leather Note Keeper - Black",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-black",
+     "title": "Leuchtturm1917 2027 Wallet-Sized Weekly Planner & Dotted Notebook - Black",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-sunflower?variant=49716194738416": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-sunflower?variant=49716194738416",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-b6-soft-2027",
+   "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Sunflower",
+   "source_title": "Leuchtturm1917 2027 B6+ Paperback Softcover Weekly Planner & Notebook - Sunflower",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:50:34+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-16-monthly-planner-notebook-sunflower",
+     "title": "Leuchtturm1917 2027 B6+ Paperback Softcover 16-Monthly Planner & Notebook - Sunflower",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-sunflower",
+     "title": "Leuchtturm1917 2027 Wallet-Sized Weekly Planner & Dotted Notebook - Sunflower",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-new-work-journal-b5-composition-hardcover-sunflower",
+     "title": "Leuchtturm1917 New Work Journal B5 Composition Hardcover - Sunflower",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/sailor-king-of-pen-color-urushi-ebonite-fountain-pen-sunflower-bespoke",
+     "title": "Sailor King of Pen Color Urushi Ebonite Fountain Pen - Sunflower (Bespoke)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-sunflower",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Sunflower",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-sage?variant=49716147290352": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-sage?variant=49716147290352",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-soft-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Sage",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner & Notebook - Sage",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:50:40+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sage",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Sage",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-master-classic-a4-hardcover-dotted-notebook-sage",
+     "title": "Leuchtturm1917 Master Classic A4+ Hardcover Dotted Notebook - Sage",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/uni-ball-jetstream-4-1-multi-pen-sage-0-5mm",
+     "title": "Uni-ball JETSTREAM 4&1 Multi Pen - Sage (0.5mm)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/toms-studio-the-studio-pocket-fountain-pen-2-0-sage",
+     "title": "Tom's Studio The Studio Pocket Fountain Pen 2.0 - Sage",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-forest-green?variant=49716205748464": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-forest-green?variant=49716205748464",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-b6-soft-2027",
+   "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Forest Green",
+   "source_title": "Leuchtturm1917 2027 B6+ Paperback Softcover Weekly Planner & Notebook - Forest Green",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:50:53+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-forest-green",
+     "title": "Leuchtturm1917 2027 Wallet-Sized Weekly Planner & Dotted Notebook - Forest Green",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-composition-b5-hardcover-ruled-notebook-forest-green",
+     "title": "Leuchtturm1917 Composition B5 Hardcover Ruled Notebook - Forest Green",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/conklin-endura-deco-crest-ballpoint-forest-green-with-chrome-trim",
+     "title": "Conklin Endura Deco Crest Ballpoint - Forest Green with Chrome Trim",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/conklin-endura-deco-crest-rollerball-forest-green-with-chrome-trim",
+     "title": "Conklin Endura Deco Crest Rollerball - Forest Green with Chrome Trim",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/conklin-endura-deco-crest-fountain-pen-forest-green-with-chrome-trim",
+     "title": "Conklin Endura Deco Crest Fountain Pen - Forest Green with Chrome Trim",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-black?variant=49716050297072": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-black?variant=49716050297072",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-soft-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Black",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner & Notebook - Black",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:51:14+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-black",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Black",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-black",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Black",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-black",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover 18-Monthly Planner & Notebook - Black",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-month-academic-weekly-planner-black",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover 18-Month Academic Weekly Planner - Black",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-black",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover Dotted Daily Planner - Black",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-b5-composition-hardcover-weekly-planner-notebook-dusty-rose?variant=49715893141744": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b5-composition-hardcover-weekly-planner-notebook-dusty-rose?variant=49715893141744",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-comp-2027",
+   "label": "Weekly Planner & Notebook Composition (B5) 2027 · Dusty Rose",
+   "source_title": "Leuchtturm1917 2027 B5 Composition Hardcover Weekly Planner & Notebook - Dusty Rose",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:51:19+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b5-composition-softcover-16-monthly-planner-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 B5 Composition Softcover 16-Monthly Planner & Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 Wallet-Sized Weekly Planner & Dotted Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-16-monthly-planner-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 B6+ Paperback Softcover 16-Monthly Planner & Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover 18-Monthly Planner & Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-indigo?variant=49716015235312": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-indigo?variant=49716015235312",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Indigo",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Hardcover Weekly Planner & Notebook - Indigo",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:51:30+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-indigo",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Indigo",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-indigo-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Dotted Notebook Set - Indigo (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-indigo-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Plain Notebook Set - Indigo (Pack of 3)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-paperback-b6-hardcover-plain-notebook-indigo",
+     "title": "Leuchtturm1917 Paperback B6+ Hardcover Plain Notebook - Indigo",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-hardcover-squared-notebook-indigo",
+     "title": "Leuchtturm1917 A6 Pocket Hardcover Squared Notebook - Indigo",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-indigo?variant=49716206272752": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-indigo?variant=49716206272752",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-b6-soft-2027",
+   "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Indigo",
+   "source_title": "Leuchtturm1917 2027 B6+ Paperback Softcover Weekly Planner & Notebook - Indigo",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:51:38+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-paperback-b6-hardcover-plain-notebook-indigo",
+     "title": "Leuchtturm1917 Paperback B6+ Hardcover Plain Notebook - Indigo",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-paperback-b6-hardcover-dotted-notebook-indigo",
+     "title": "Leuchtturm1917 Paperback B6+ Hardcover Dotted Notebook - Indigo",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-new-work-journal-b5-composition-hardcover-indigo",
+     "title": "Leuchtturm1917 New Work Journal B5 Composition Hardcover - Indigo",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/toyo-steel-trunk-shape-stackable-storage-box-t-192-indigo",
+     "title": "TOYO Steel Trunk-Shape Stackable Storage Box T-192 - Indigo",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/s-t-dupont-slimmy-lacquered-lighter-indigo-blue-with-gold",
+     "title": "S.T. Dupont Slimmy Lacquered Lighter - Indigo Blue with Gold",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-cherry?variant=49716006977776": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-cherry?variant=49716006977776",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Cherry",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Hardcover Weekly Planner & Notebook - Cherry",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:51:43+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-cherry",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Cherry",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-cherry-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Dotted Notebook Set - Cherry (Pack of 3)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-cherry-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Plain Notebook Set - Cherry (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-cherry-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Dotted Notebook Set - Cherry (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-cherry-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Plain Notebook Set - Cherry (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-cherry?variant=49716258406640": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-cherry?variant=49716258406640",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-pocket-soft-2027",
+   "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Cherry",
+   "source_title": "Leuchtturm1917 2027 A6 Pocket Softcover Weekly Planner & Notebook - Cherry",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:51:56+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-cherry-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Dotted Notebook Set - Cherry (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-cherry-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Plain Notebook Set - Cherry (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-cherry",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Cherry",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-cherry-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Dotted Notebook Set - Cherry (Pack of 3)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-cherry-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Plain Notebook Set - Cherry (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-dusty-rose?variant=49716250837232": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-dusty-rose?variant=49716250837232",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-pocket-soft-2027",
+   "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Dusty Rose",
+   "source_title": "Leuchtturm1917 2027 A6 Pocket Softcover Weekly Planner & Notebook - Dusty Rose",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:52:01+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-dusty-rose-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Dotted Notebook Set - Dusty Rose (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-dusty-rose-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Plain Notebook Set - Dusty Rose (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 Wallet-Sized Weekly Planner & Dotted Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-black?variant=49716239532272": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-black?variant=49716239532272",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-pocket-soft-2027",
+   "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Black",
+   "source_title": "Leuchtturm1917 2027 A6 Pocket Softcover Weekly Planner & Notebook - Black",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:52:07+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-black-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Dotted Notebook Set - Black (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-black-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Plain Notebook Set - Black (Pack of 3)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/apica-cd-notebook-a6-black-lined",
+     "title": "Apica CD Notebook A6 - Black (Lined)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/the-superior-labor-a6-love-is-bittersweet-leather-note-keeper-black",
+     "title": "The Superior Labor A6 \"Love is Bittersweet\" Leather Note Keeper - Black",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-black",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Black",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-sage?variant=49716195098864": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-sage?variant=49716195098864",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-b6-soft-2027",
+   "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Sage",
+   "source_title": "Leuchtturm1917 2027 B6+ Paperback Softcover Weekly Planner & Notebook - Sage",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:52:12+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-master-classic-a4-hardcover-dotted-notebook-sage",
+     "title": "Leuchtturm1917 Master Classic A4+ Hardcover Dotted Notebook - Sage",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/uni-ball-jetstream-4-1-multi-pen-sage-0-5mm",
+     "title": "Uni-ball JETSTREAM 4&1 Multi Pen - Sage (0.5mm)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/toms-studio-the-studio-pocket-fountain-pen-2-0-sage",
+     "title": "Tom's Studio The Studio Pocket Fountain Pen 2.0 - Sage",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sage",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Sage",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-cherry?variant=49716194410736": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-cherry?variant=49716194410736",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-b6-soft-2027",
+   "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Cherry",
+   "source_title": "Leuchtturm1917 2027 B6+ Paperback Softcover Weekly Planner & Notebook - Cherry",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:52:17+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/twsbi-eco-fountain-pen-cherry-blossom",
+     "title": "TWSBI ECO Fountain Pen - Cherry Blossom",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/zebra-clickart-retractable-marker-cherry-pink-0-6mm",
+     "title": "ZEBRA CLiCKART Retractable Marker - Cherry Pink (0.6mm)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/retro-51-tornado™-stealth-lacquer-fountain-pen-black-cherry",
+     "title": "Retro 51 Tornado™ Stealth Lacquer Fountain Pen - Black Cherry",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/esterbrook-x-sakuradragon-sakura-street-collection-dark-cherry-wood-bottled-ink-30ml",
+     "title": "Esterbrook x Sakuradragon Sakura Street Collection: Dark Cherry Wood Bottled Ink (30ml)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-cherry",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Cherry",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-dusty-rose?variant=49716193460464": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-dusty-rose?variant=49716193460464",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-b6-soft-2027",
+   "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Dusty Rose",
+   "source_title": "Leuchtturm1917 2027 B6+ Paperback Softcover Weekly Planner & Notebook - Dusty Rose",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:52:23+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-16-monthly-planner-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 B6+ Paperback Softcover 16-Monthly Planner & Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 Wallet-Sized Weekly Planner & Dotted Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b5-composition-softcover-16-monthly-planner-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 B5 Composition Softcover 16-Monthly Planner & Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-forest-green?variant=49716049871088": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-forest-green?variant=49716049871088",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-pocket-2027",
+   "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Forest Green",
+   "source_title": "Leuchtturm1917 2027 A6 Pocket Hardcover Weekly Planner & Notebook - Forest Green",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:52:28+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-hardcover-ruled-notebook-forest-green",
+     "title": "Leuchtturm1917 A6 Pocket Hardcover Ruled Notebook - Forest Green",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-hardcover-plain-notebook-forest-green",
+     "title": "Leuchtturm1917 A6 Pocket Hardcover Plain Notebook - Forest Green",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-forest-green-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Dotted Notebook Set - Forest Green (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-forest-green-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Plain Notebook Set - Forest Green (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-forest-green",
+     "title": "Leuchtturm1917 2027 Wallet-Sized Weekly Planner & Dotted Notebook - Forest Green",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-sage?variant=49716049740016": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-sage?variant=49716049740016",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-pocket-2027",
+   "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Sage",
+   "source_title": "Leuchtturm1917 2027 A6 Pocket Hardcover Weekly Planner & Notebook - Sage",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:52:33+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sage",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Sage",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-master-classic-a4-hardcover-dotted-notebook-sage",
+     "title": "Leuchtturm1917 Master Classic A4+ Hardcover Dotted Notebook - Sage",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/toms-studio-the-studio-pocket-fountain-pen-2-0-sage",
+     "title": "Tom's Studio The Studio Pocket Fountain Pen 2.0 - Sage",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/uni-ball-jetstream-4-1-multi-pen-sage-0-5mm",
+     "title": "Uni-ball JETSTREAM 4&1 Multi Pen - Sage (0.5mm)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-cherry?variant=49716045545712": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-cherry?variant=49716045545712",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-pocket-2027",
+   "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Cherry",
+   "source_title": "Leuchtturm1917 2027 A6 Pocket Hardcover Weekly Planner & Notebook - Cherry",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:52:39+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-cherry-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Dotted Notebook Set - Cherry (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-cherry-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Plain Notebook Set - Cherry (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-cherry",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Cherry",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-cherry-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Dotted Notebook Set - Cherry (Pack of 3)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-cherry-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Plain Notebook Set - Cherry (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-forest-green?variant=49716015169776": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-forest-green?variant=49716015169776",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Forest Green",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Hardcover Weekly Planner & Notebook - Forest Green",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:52:44+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-forest-green",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover 18-Monthly Planner & Notebook - Forest Green",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-forest-green",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Forest Green",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-forest-green",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Forest Green",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-month-academic-weekly-planner-forest-green",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover 18-Month Academic Weekly Planner - Forest Green",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-forest-green",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover Dotted Daily Planner - Forest Green",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-dusty-rose?variant=49715955368176": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-dusty-rose?variant=49715955368176",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Dusty Rose",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Hardcover Weekly Planner & Notebook - Dusty Rose",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:52:49+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover 18-Monthly Planner & Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-month-academic-weekly-planner-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover 18-Month Academic Weekly Planner - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover Dotted Daily Planner - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-lilac?variant=49715937738992": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-lilac?variant=49715937738992",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Lilac",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Hardcover Weekly Planner & Notebook - Lilac",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:52:55+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-address-book-lilac-discontinued",
+     "title": "Leuchtturm1917 A5 Medium Hardcover Address Book - Lilac (Discontinued)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-lilac-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Dotted Notebook Set - Lilac (Pack of 3)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-lilac-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Plain Notebook Set - Lilac (Pack of 3)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/rhodia-rhodiarama-a5-soft-webnotebook-lilac-dotted",
+     "title": "Rhodia Rhodiarama A5 Soft Webnotebook - Lilac (Dotted)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-b6-paperback-softcover-ruled-notebook-lilac",
+     "title": "Leuchtturm1917 B6+ Paperback Softcover Ruled Notebook - Lilac",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-dotted-notebook-black?variant=49716276625648": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-dotted-notebook-black?variant=49716276625648",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-dotted-a5-2027",
+   "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Black",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Hardcover Weekly Planner & Dotted Notebook - Black",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:53:32+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-black",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover 18-Monthly Planner & Notebook - Black",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-black",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover Dotted Daily Planner - Black",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-black",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Black",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-black",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Black",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-month-academic-weekly-planner-black",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover 18-Month Academic Weekly Planner - Black",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-indigo?variant=49716265943280": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-indigo?variant=49716265943280",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-pocket-soft-2027",
+   "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Indigo",
+   "source_title": "Leuchtturm1917 2027 A6 Pocket Softcover Weekly Planner & Notebook - Indigo",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:53:37+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-softcover-plain-notebook-indigo",
+     "title": "Leuchtturm1917 A6 Pocket Softcover Plain Notebook - Indigo",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-hardcover-squared-notebook-indigo",
+     "title": "Leuchtturm1917 A6 Pocket Hardcover Squared Notebook - Indigo",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-indigo-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Dotted Notebook Set - Indigo (Pack of 3)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-indigo-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Plain Notebook Set - Indigo (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-indigo",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Indigo",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-forest-green?variant=49716265353456": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-forest-green?variant=49716265353456",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-pocket-soft-2027",
+   "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Forest Green",
+   "source_title": "Leuchtturm1917 2027 A6 Pocket Softcover Weekly Planner & Notebook - Forest Green",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:53:42+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-hardcover-ruled-notebook-forest-green",
+     "title": "Leuchtturm1917 A6 Pocket Hardcover Ruled Notebook - Forest Green",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-hardcover-plain-notebook-forest-green",
+     "title": "Leuchtturm1917 A6 Pocket Hardcover Plain Notebook - Forest Green",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-forest-green-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Dotted Notebook Set - Forest Green (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-forest-green-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Plain Notebook Set - Forest Green (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-forest-green",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Forest Green",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-sage?variant=49716264665328": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-sage?variant=49716264665328",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-pocket-soft-2027",
+   "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Sage",
+   "source_title": "Leuchtturm1917 2027 A6 Pocket Softcover Weekly Planner & Notebook - Sage",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:53:48+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sage",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Sage",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-master-classic-a4-hardcover-dotted-notebook-sage",
+     "title": "Leuchtturm1917 Master Classic A4+ Hardcover Dotted Notebook - Sage",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/toms-studio-the-studio-pocket-fountain-pen-2-0-sage",
+     "title": "Tom's Studio The Studio Pocket Fountain Pen 2.0 - Sage",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/uni-ball-jetstream-4-1-multi-pen-sage-0-5mm",
+     "title": "Uni-ball JETSTREAM 4&1 Multi Pen - Sage (0.5mm)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-indigo?variant=49716158005488": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-indigo?variant=49716158005488",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-soft-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Indigo",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner & Notebook - Indigo",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:53:53+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-indigo",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Indigo",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-indigo-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Dotted Notebook Set - Indigo (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-indigo-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Plain Notebook Set - Indigo (Pack of 3)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-softcover-plain-notebook-indigo",
+     "title": "Leuchtturm1917 A6 Pocket Softcover Plain Notebook - Indigo",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-paperback-b6-hardcover-plain-notebook-indigo",
+     "title": "Leuchtturm1917 Paperback B6+ Hardcover Plain Notebook - Indigo",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-forest-green?variant=49716148502768": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-forest-green?variant=49716148502768",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-soft-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Forest Green",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner & Notebook - Forest Green",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:53:58+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-forest-green",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Forest Green",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-forest-green",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Forest Green",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-forest-green",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover 18-Monthly Planner & Notebook - Forest Green",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-month-academic-weekly-planner-forest-green",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover 18-Month Academic Weekly Planner - Forest Green",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-forest-green",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover Dotted Daily Planner - Forest Green",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-sunflower?variant=49716147028208": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-sunflower?variant=49716147028208",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-soft-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Sunflower",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner & Notebook - Sunflower",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:54:03+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-sunflower",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Sunflower",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sunflower",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Sunflower",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-sunflower",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover Dotted Daily Planner - Sunflower",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-sunflower-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Dotted Notebook Set - Sunflower (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-sunflower-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Plain Notebook Set - Sunflower (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-cherry?variant=49716094206192": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-cherry?variant=49716094206192",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-soft-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Cherry",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner & Notebook - Cherry",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:54:09+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-cherry",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Cherry",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-cherry-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Dotted Notebook Set - Cherry (Pack of 3)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-cherry-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Plain Notebook Set - Cherry (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-cherry-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Dotted Notebook Set - Cherry (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-cherry-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Plain Notebook Set - Cherry (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-port-red?variant=49716090011888": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-port-red?variant=49716090011888",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-soft-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Port Red",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner & Notebook - Port Red",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:54:14+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-dusty-rose?variant=49716057571568": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-dusty-rose?variant=49716057571568",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-soft-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Dusty Rose",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner & Notebook - Dusty Rose",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:54:19+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover 18-Monthly Planner & Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-month-academic-weekly-planner-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover 18-Month Academic Weekly Planner - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover Dotted Daily Planner - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-lilac?variant=49716053180656": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-lilac?variant=49716053180656",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-soft-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Lilac",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner & Notebook - Lilac",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:54:25+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-address-book-lilac-discontinued",
+     "title": "Leuchtturm1917 A5 Medium Hardcover Address Book - Lilac (Discontinued)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-lilac-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Dotted Notebook Set - Lilac (Pack of 3)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-lilac-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Plain Notebook Set - Lilac (Pack of 3)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/rhodia-rhodiarama-a5-soft-webnotebook-lilac-dotted",
+     "title": "Rhodia Rhodiarama A5 Soft Webnotebook - Lilac (Dotted)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-b6-paperback-softcover-ruled-notebook-lilac",
+     "title": "Leuchtturm1917 B6+ Paperback Softcover Ruled Notebook - Lilac",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-indigo?variant=49716050231536": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-indigo?variant=49716050231536",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-pocket-2027",
+   "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Indigo",
+   "source_title": "Leuchtturm1917 2027 A6 Pocket Hardcover Weekly Planner & Notebook - Indigo",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:54:30+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-hardcover-squared-notebook-indigo",
+     "title": "Leuchtturm1917 A6 Pocket Hardcover Squared Notebook - Indigo",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-softcover-plain-notebook-indigo",
+     "title": "Leuchtturm1917 A6 Pocket Softcover Plain Notebook - Indigo",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-indigo-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Dotted Notebook Set - Indigo (Pack of 3)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-indigo-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Plain Notebook Set - Indigo (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-indigo",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Indigo",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-sunflower?variant=49716048593136": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-sunflower?variant=49716048593136",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-pocket-2027",
+   "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Sunflower",
+   "source_title": "Leuchtturm1917 2027 A6 Pocket Hardcover Weekly Planner & Notebook - Sunflower",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:54:35+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-sunflower-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Dotted Notebook Set - Sunflower (Pack of 3)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-sunflower-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Plain Notebook Set - Sunflower (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-sunflower",
+     "title": "Leuchtturm1917 2027 Wallet-Sized Weekly Planner & Dotted Notebook - Sunflower",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-sunflower",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Sunflower",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-16-monthly-planner-notebook-sunflower",
+     "title": "Leuchtturm1917 2027 B6+ Paperback Softcover 16-Monthly Planner & Notebook - Sunflower",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-dusty-rose?variant=49716045250800": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-dusty-rose?variant=49716045250800",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-pocket-2027",
+   "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Dusty Rose",
+   "source_title": "Leuchtturm1917 2027 A6 Pocket Hardcover Weekly Planner & Notebook - Dusty Rose",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:54:41+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-dusty-rose-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Dotted Notebook Set - Dusty Rose (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-dusty-rose-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Plain Notebook Set - Dusty Rose (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 Wallet-Sized Weekly Planner & Dotted Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover 18-Monthly Planner & Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-navy?variant=49716015399152": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-navy?variant=49716015399152",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Navy",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Hardcover Weekly Planner & Notebook - Navy",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:54:46+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-finish-journal-a5-medium-hardcover-journal-navy",
+     "title": "Leuchtturm1917 Finish Journal A5 Medium Hardcover Journal - Navy",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/kokuyo-jibun-2027-techo-biz-planner-navy-a5-slim",
+     "title": "Kokuyo Jibun 2027 Techo Biz Planner - Navy (A5 Slim)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/apica-cd-notebook-a5-navy-lined",
+     "title": "Apica CD Notebook A5 - Navy (Lined)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/kokuyo-jibun-2027-techo-lite-navy-a5-slim",
+     "title": "Kokuyo Jibun 2027 Techo Lite - Navy (A5 Slim)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/kokuyo-soft-ring-a5-notebook-navy-6mm-dot-lined",
+     "title": "KOKUYO Soft Ring A5 Notebook - Navy (6mm Dot Lined)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-spring-leaf?variant=49716015071472": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-spring-leaf?variant=49716015071472",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Spring Leaf",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Hardcover Weekly Planner & Notebook - Spring Leaf",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:54:51+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-sage?variant=49716012056816": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-sage?variant=49716012056816",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Sage",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Hardcover Weekly Planner & Notebook - Sage",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:54:56+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sage",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Sage",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-master-classic-a4-hardcover-dotted-notebook-sage",
+     "title": "Leuchtturm1917 Master Classic A4+ Hardcover Dotted Notebook - Sage",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/uni-ball-jetstream-4-1-multi-pen-sage-0-5mm",
+     "title": "Uni-ball JETSTREAM 4&1 Multi Pen - Sage (0.5mm)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/toms-studio-the-studio-pocket-fountain-pen-2-0-sage",
+     "title": "Tom's Studio The Studio Pocket Fountain Pen 2.0 - Sage",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-sunflower?variant=49716011925744": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-sunflower?variant=49716011925744",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Sunflower",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Hardcover Weekly Planner & Notebook - Sunflower",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:55:02+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-sunflower",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Sunflower",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sunflower",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Sunflower",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-sunflower",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover Dotted Daily Planner - Sunflower",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-sunflower-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Dotted Notebook Set - Sunflower (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-sunflower-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Plain Notebook Set - Sunflower (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-pumpkin?variant=49716011237616": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-pumpkin?variant=49716011237616",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Pumpkin",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Hardcover Weekly Planner & Notebook - Pumpkin",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:55:07+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-port-red?variant=49716001374448": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-port-red?variant=49716001374448",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Port Red",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Hardcover Weekly Planner & Notebook - Port Red",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:55:12+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-b5-composition-hardcover-weekly-planner-notebook-sage?variant=49715916570864": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b5-composition-hardcover-weekly-planner-notebook-sage?variant=49715916570864",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-comp-2027",
+   "label": "Weekly Planner & Notebook Composition (B5) 2027 · Sage",
+   "source_title": "Leuchtturm1917 2027 B5 Composition Hardcover Weekly Planner & Notebook - Sage",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:55:18+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-master-classic-a4-hardcover-dotted-notebook-sage",
+     "title": "Leuchtturm1917 Master Classic A4+ Hardcover Dotted Notebook - Sage",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/uni-ball-jetstream-4-1-multi-pen-sage-0-5mm",
+     "title": "Uni-ball JETSTREAM 4&1 Multi Pen - Sage (0.5mm)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/toms-studio-the-studio-pocket-fountain-pen-2-0-sage",
+     "title": "Tom's Studio The Studio Pocket Fountain Pen 2.0 - Sage",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sage",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Sage",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-indigo?variant=49716308738288": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-indigo?variant=49716308738288",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-medium-a5-2027",
+   "label": "Weekly Planner Medium (A5) 2027 · Indigo",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Hardcover Weekly Planner - Indigo",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:55:23+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-indigo",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Indigo",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-indigo-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Dotted Notebook Set - Indigo (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-indigo-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A5 Medium Flexcover Plain Notebook Set - Indigo (Pack of 3)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-paperback-b6-hardcover-plain-notebook-indigo",
+     "title": "Leuchtturm1917 Paperback B6+ Hardcover Plain Notebook - Indigo",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-hardcover-squared-notebook-indigo",
+     "title": "Leuchtturm1917 A6 Pocket Hardcover Squared Notebook - Indigo",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-dotted-notebook-dusty-rose?variant=49716277936368": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-dotted-notebook-dusty-rose?variant=49716277936368",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-dotted-a5-2027",
+   "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Dusty Rose",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Hardcover Weekly Planner & Dotted Notebook - Dusty Rose",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:55:36+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover 18-Monthly Planner & Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover Dotted Daily Planner - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-month-academic-weekly-planner-dusty-rose",
+     "title": "Leuchtturm1917 2027 A5 Medium Hardcover 18-Month Academic Weekly Planner - Dusty Rose",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-sunflower?variant=49716262633712": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-sunflower?variant=49716262633712",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-pocket-soft-2027",
+   "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Sunflower",
+   "source_title": "Leuchtturm1917 2027 A6 Pocket Softcover Weekly Planner & Notebook - Sunflower",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:55:41+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-sunflower-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Dotted Notebook Set - Sunflower (Pack of 3)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-sunflower-pack-of-3",
+     "title": "Leuchtturm1917 Jottbook Pur A6 Pocket Flexcover Plain Notebook Set - Sunflower (Pack of 3)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-sunflower",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover 18-Month Weekly Planner & Notebook - Sunflower",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-sunflower",
+     "title": "Leuchtturm1917 2027 Wallet-Sized Weekly Planner & Dotted Notebook - Sunflower",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sunflower",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Sunflower",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-navy?variant=49716162035952": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-navy?variant=49716162035952",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-soft-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Navy",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner & Notebook - Navy",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:55:47+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-finish-journal-a5-medium-hardcover-journal-navy",
+     "title": "Leuchtturm1917 Finish Journal A5 Medium Hardcover Journal - Navy",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/kokuyo-jibun-2027-techo-biz-planner-navy-a5-slim",
+     "title": "Kokuyo Jibun 2027 Techo Biz Planner - Navy (A5 Slim)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/apica-cd-notebook-a5-navy-lined",
+     "title": "Apica CD Notebook A5 - Navy (Lined)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/kokuyo-jibun-2027-techo-lite-navy-a5-slim",
+     "title": "Kokuyo Jibun 2027 Techo Lite - Navy (A5 Slim)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/kokuyo-soft-ring-a5-notebook-navy-6mm-dot-lined",
+     "title": "KOKUYO Soft Ring A5 Notebook - Navy (6mm Dot Lined)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-pumpkin?variant=49716094566640": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-pumpkin?variant=49716094566640",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-medium-soft-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Pumpkin",
+   "source_title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner & Notebook - Pumpkin",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:55:52+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
+  },
+  "https://www.dromgooles.com/products/leuchtturm1917-2027-master-a4-weekly-planner-notebook-cherry?variant=49715878101232": {
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-master-a4-weekly-planner-notebook-cherry?variant=49715878101232",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "canonical": "lt-weekly-nb-master-2027",
+   "label": "Weekly Planner & Notebook Master (A4+) 2027 · Cherry",
+   "source_title": "Leuchtturm1917 2027 Master A4+ Weekly Planner & Notebook - Cherry",
+   "status": "gone",
+   "first_seen_gone": "2026-12-27T17:55:57+00:00",
+   "confirmed_at": "2026-12-27T18:25:41+00:00",
+   "last_seen_gone": "2026-12-27T18:25:41+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/twsbi-eco-fountain-pen-cherry-blossom",
+     "title": "TWSBI ECO Fountain Pen - Cherry Blossom",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/zebra-clickart-retractable-marker-cherry-pink-0-6mm",
+     "title": "ZEBRA CLiCKART Retractable Marker - Cherry Pink (0.6mm)",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/retro-51-tornado™-stealth-lacquer-fountain-pen-black-cherry",
+     "title": "Retro 51 Tornado™ Stealth Lacquer Fountain Pen - Black Cherry",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/esterbrook-x-sakuradragon-sakura-street-collection-dark-cherry-wood-bottled-ink-30ml",
+     "title": "Esterbrook x Sakuradragon Sakura Street Collection: Dark Cherry Wood Bottled Ink (30ml)",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-cherry",
+     "title": "Leuchtturm1917 2027 A5 Medium Softcover Weekly Planner - Cherry",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-27T18:25:41+00:00"
   }
  },
  "events": [
@@ -1695,6 +4119,808 @@
    "label": "Daily Planner Master (A4+) 2027 · Black",
    "url": "https://laywines.com/products/leuchtturm1917-daily-planner-master-a4-2027?variant=55508170178859",
    "because": "listing removed from stores.json",
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Hardcover Medium (A5) · blank · Rising Sun",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-plain-notebook-rising-sun",
+   "first_seen_gone": "2026-12-27T17:47:02+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Hardcover Medium (A5) · dotted · Rising Sun",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-dotted-notebook-rising-sun",
+   "first_seen_gone": "2026-12-27T17:47:07+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Black",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-black?variant=49716018282736",
+   "first_seen_gone": "2026-12-27T17:50:24+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-black-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-black-pack-of-3",
+    "https://www.dromgooles.com/products/apica-cd-notebook-a6-black-lined",
+    "https://www.dromgooles.com/products/the-superior-labor-a6-love-is-bittersweet-leather-note-keeper-black",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-black"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Sunflower",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-sunflower?variant=49716194738416",
+   "first_seen_gone": "2026-12-27T17:50:34+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-16-monthly-planner-notebook-sunflower",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-sunflower",
+    "https://www.dromgooles.com/products/leuchtturm1917-new-work-journal-b5-composition-hardcover-sunflower",
+    "https://www.dromgooles.com/products/sailor-king-of-pen-color-urushi-ebonite-fountain-pen-sunflower-bespoke",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-sunflower"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Sage",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-sage?variant=49716147290352",
+   "first_seen_gone": "2026-12-27T17:50:40+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sage",
+    "https://www.dromgooles.com/products/leuchtturm1917-master-classic-a4-hardcover-dotted-notebook-sage",
+    "https://www.dromgooles.com/products/uni-ball-jetstream-4-1-multi-pen-sage-0-5mm",
+    "https://www.dromgooles.com/products/toms-studio-the-studio-pocket-fountain-pen-2-0-sage"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Forest Green",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-forest-green?variant=49716205748464",
+   "first_seen_gone": "2026-12-27T17:50:53+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-forest-green",
+    "https://www.dromgooles.com/products/leuchtturm1917-composition-b5-hardcover-ruled-notebook-forest-green",
+    "https://www.dromgooles.com/products/conklin-endura-deco-crest-ballpoint-forest-green-with-chrome-trim",
+    "https://www.dromgooles.com/products/conklin-endura-deco-crest-rollerball-forest-green-with-chrome-trim",
+    "https://www.dromgooles.com/products/conklin-endura-deco-crest-fountain-pen-forest-green-with-chrome-trim"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Black",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-black?variant=49716050297072",
+   "first_seen_gone": "2026-12-27T17:51:14+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-black",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-black",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-black",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-month-academic-weekly-planner-black",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-black"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Composition (B5) 2027 · Dusty Rose",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b5-composition-hardcover-weekly-planner-notebook-dusty-rose?variant=49715893141744",
+   "first_seen_gone": "2026-12-27T17:51:19+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-b5-composition-softcover-16-monthly-planner-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-16-monthly-planner-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-dusty-rose"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Indigo",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-indigo?variant=49716015235312",
+   "first_seen_gone": "2026-12-27T17:51:30+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-indigo",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-indigo-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-indigo-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-paperback-b6-hardcover-plain-notebook-indigo",
+    "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-hardcover-squared-notebook-indigo"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Indigo",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-indigo?variant=49716206272752",
+   "first_seen_gone": "2026-12-27T17:51:38+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-paperback-b6-hardcover-plain-notebook-indigo",
+    "https://www.dromgooles.com/products/leuchtturm1917-paperback-b6-hardcover-dotted-notebook-indigo",
+    "https://www.dromgooles.com/products/leuchtturm1917-new-work-journal-b5-composition-hardcover-indigo",
+    "https://www.dromgooles.com/products/toyo-steel-trunk-shape-stackable-storage-box-t-192-indigo",
+    "https://www.dromgooles.com/products/s-t-dupont-slimmy-lacquered-lighter-indigo-blue-with-gold"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Cherry",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-cherry?variant=49716006977776",
+   "first_seen_gone": "2026-12-27T17:51:43+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-cherry",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-cherry-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-cherry-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-cherry-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-cherry-pack-of-3"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Cherry",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-cherry?variant=49716258406640",
+   "first_seen_gone": "2026-12-27T17:51:56+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-cherry-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-cherry-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-cherry",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-cherry-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-cherry-pack-of-3"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Dusty Rose",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-dusty-rose?variant=49716250837232",
+   "first_seen_gone": "2026-12-27T17:52:01+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-dusty-rose-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-dusty-rose-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-dusty-rose"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Black",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-black?variant=49716239532272",
+   "first_seen_gone": "2026-12-27T17:52:07+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-black-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-black-pack-of-3",
+    "https://www.dromgooles.com/products/apica-cd-notebook-a6-black-lined",
+    "https://www.dromgooles.com/products/the-superior-labor-a6-love-is-bittersweet-leather-note-keeper-black",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-black"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Sage",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-sage?variant=49716195098864",
+   "first_seen_gone": "2026-12-27T17:52:12+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-master-classic-a4-hardcover-dotted-notebook-sage",
+    "https://www.dromgooles.com/products/uni-ball-jetstream-4-1-multi-pen-sage-0-5mm",
+    "https://www.dromgooles.com/products/toms-studio-the-studio-pocket-fountain-pen-2-0-sage",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sage"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Cherry",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-cherry?variant=49716194410736",
+   "first_seen_gone": "2026-12-27T17:52:17+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/twsbi-eco-fountain-pen-cherry-blossom",
+    "https://www.dromgooles.com/products/zebra-clickart-retractable-marker-cherry-pink-0-6mm",
+    "https://www.dromgooles.com/products/retro-51-tornado™-stealth-lacquer-fountain-pen-black-cherry",
+    "https://www.dromgooles.com/products/esterbrook-x-sakuradragon-sakura-street-collection-dark-cherry-wood-bottled-ink-30ml",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-cherry"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Paperback (B6+) Softcover 2027 · Dusty Rose",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-dusty-rose?variant=49716193460464",
+   "first_seen_gone": "2026-12-27T17:52:23+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-16-monthly-planner-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-b5-composition-softcover-16-monthly-planner-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-dusty-rose"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Forest Green",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-forest-green?variant=49716049871088",
+   "first_seen_gone": "2026-12-27T17:52:28+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-hardcover-ruled-notebook-forest-green",
+    "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-hardcover-plain-notebook-forest-green",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-forest-green-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-forest-green-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-forest-green"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Sage",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-sage?variant=49716049740016",
+   "first_seen_gone": "2026-12-27T17:52:33+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sage",
+    "https://www.dromgooles.com/products/leuchtturm1917-master-classic-a4-hardcover-dotted-notebook-sage",
+    "https://www.dromgooles.com/products/toms-studio-the-studio-pocket-fountain-pen-2-0-sage",
+    "https://www.dromgooles.com/products/uni-ball-jetstream-4-1-multi-pen-sage-0-5mm"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Cherry",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-cherry?variant=49716045545712",
+   "first_seen_gone": "2026-12-27T17:52:39+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-cherry-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-cherry-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-cherry",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-cherry-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-cherry-pack-of-3"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Forest Green",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-forest-green?variant=49716015169776",
+   "first_seen_gone": "2026-12-27T17:52:44+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-forest-green",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-forest-green",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-forest-green",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-month-academic-weekly-planner-forest-green",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-forest-green"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Dusty Rose",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-dusty-rose?variant=49715955368176",
+   "first_seen_gone": "2026-12-27T17:52:49+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-month-academic-weekly-planner-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-dusty-rose"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Lilac",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-lilac?variant=49715937738992",
+   "first_seen_gone": "2026-12-27T17:52:55+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-address-book-lilac-discontinued",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-lilac-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-lilac-pack-of-3",
+    "https://www.dromgooles.com/products/rhodia-rhodiarama-a5-soft-webnotebook-lilac-dotted",
+    "https://www.dromgooles.com/products/leuchtturm1917-b6-paperback-softcover-ruled-notebook-lilac"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Black",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-dotted-notebook-black?variant=49716276625648",
+   "first_seen_gone": "2026-12-27T17:53:32+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-black",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-black",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-black",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-black",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-month-academic-weekly-planner-black"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Indigo",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-indigo?variant=49716265943280",
+   "first_seen_gone": "2026-12-27T17:53:37+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-softcover-plain-notebook-indigo",
+    "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-hardcover-squared-notebook-indigo",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-indigo-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-indigo-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-indigo"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Forest Green",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-forest-green?variant=49716265353456",
+   "first_seen_gone": "2026-12-27T17:53:42+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-hardcover-ruled-notebook-forest-green",
+    "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-hardcover-plain-notebook-forest-green",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-forest-green-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-forest-green-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-forest-green"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Sage",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-sage?variant=49716264665328",
+   "first_seen_gone": "2026-12-27T17:53:48+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sage",
+    "https://www.dromgooles.com/products/leuchtturm1917-master-classic-a4-hardcover-dotted-notebook-sage",
+    "https://www.dromgooles.com/products/toms-studio-the-studio-pocket-fountain-pen-2-0-sage",
+    "https://www.dromgooles.com/products/uni-ball-jetstream-4-1-multi-pen-sage-0-5mm"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Indigo",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-indigo?variant=49716158005488",
+   "first_seen_gone": "2026-12-27T17:53:53+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-indigo",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-indigo-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-indigo-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-softcover-plain-notebook-indigo",
+    "https://www.dromgooles.com/products/leuchtturm1917-paperback-b6-hardcover-plain-notebook-indigo"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Forest Green",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-forest-green?variant=49716148502768",
+   "first_seen_gone": "2026-12-27T17:53:58+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-forest-green",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-forest-green",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-forest-green",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-month-academic-weekly-planner-forest-green",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-forest-green"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Sunflower",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-sunflower?variant=49716147028208",
+   "first_seen_gone": "2026-12-27T17:54:03+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-sunflower",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sunflower",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-sunflower",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-sunflower-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-sunflower-pack-of-3"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Cherry",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-cherry?variant=49716094206192",
+   "first_seen_gone": "2026-12-27T17:54:09+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-cherry",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-cherry-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-cherry-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-cherry-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-cherry-pack-of-3"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Port Red",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-port-red?variant=49716090011888",
+   "first_seen_gone": "2026-12-27T17:54:14+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Dusty Rose",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-dusty-rose?variant=49716057571568",
+   "first_seen_gone": "2026-12-27T17:54:19+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-month-academic-weekly-planner-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-dusty-rose"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Lilac",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-lilac?variant=49716053180656",
+   "first_seen_gone": "2026-12-27T17:54:25+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-address-book-lilac-discontinued",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-lilac-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-lilac-pack-of-3",
+    "https://www.dromgooles.com/products/rhodia-rhodiarama-a5-soft-webnotebook-lilac-dotted",
+    "https://www.dromgooles.com/products/leuchtturm1917-b6-paperback-softcover-ruled-notebook-lilac"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Indigo",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-indigo?variant=49716050231536",
+   "first_seen_gone": "2026-12-27T17:54:30+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-hardcover-squared-notebook-indigo",
+    "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-softcover-plain-notebook-indigo",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-indigo-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-indigo-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-indigo"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Sunflower",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-sunflower?variant=49716048593136",
+   "first_seen_gone": "2026-12-27T17:54:35+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-sunflower-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-sunflower-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-sunflower",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-sunflower",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-16-monthly-planner-notebook-sunflower"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Dusty Rose",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-dusty-rose?variant=49716045250800",
+   "first_seen_gone": "2026-12-27T17:54:41+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-dusty-rose-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-dusty-rose-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-dusty-rose"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Navy",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-navy?variant=49716015399152",
+   "first_seen_gone": "2026-12-27T17:54:46+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-finish-journal-a5-medium-hardcover-journal-navy",
+    "https://www.dromgooles.com/products/kokuyo-jibun-2027-techo-biz-planner-navy-a5-slim",
+    "https://www.dromgooles.com/products/apica-cd-notebook-a5-navy-lined",
+    "https://www.dromgooles.com/products/kokuyo-jibun-2027-techo-lite-navy-a5-slim",
+    "https://www.dromgooles.com/products/kokuyo-soft-ring-a5-notebook-navy-6mm-dot-lined"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Spring Leaf",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-spring-leaf?variant=49716015071472",
+   "first_seen_gone": "2026-12-27T17:54:51+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Sage",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-sage?variant=49716012056816",
+   "first_seen_gone": "2026-12-27T17:54:56+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sage",
+    "https://www.dromgooles.com/products/leuchtturm1917-master-classic-a4-hardcover-dotted-notebook-sage",
+    "https://www.dromgooles.com/products/uni-ball-jetstream-4-1-multi-pen-sage-0-5mm",
+    "https://www.dromgooles.com/products/toms-studio-the-studio-pocket-fountain-pen-2-0-sage"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Sunflower",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-sunflower?variant=49716011925744",
+   "first_seen_gone": "2026-12-27T17:55:02+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-sunflower",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sunflower",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-sunflower",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-sunflower-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-sunflower-pack-of-3"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Pumpkin",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-pumpkin?variant=49716011237616",
+   "first_seen_gone": "2026-12-27T17:55:07+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Port Red",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-port-red?variant=49716001374448",
+   "first_seen_gone": "2026-12-27T17:55:12+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Composition (B5) 2027 · Sage",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b5-composition-hardcover-weekly-planner-notebook-sage?variant=49715916570864",
+   "first_seen_gone": "2026-12-27T17:55:18+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-master-classic-a4-hardcover-dotted-notebook-sage",
+    "https://www.dromgooles.com/products/uni-ball-jetstream-4-1-multi-pen-sage-0-5mm",
+    "https://www.dromgooles.com/products/toms-studio-the-studio-pocket-fountain-pen-2-0-sage",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sage"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner Medium (A5) 2027 · Indigo",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-indigo?variant=49716308738288",
+   "first_seen_gone": "2026-12-27T17:55:23+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-indigo",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-dotted-notebook-set-indigo-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a5-medium-flexcover-plain-notebook-set-indigo-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-paperback-b6-hardcover-plain-notebook-indigo",
+    "https://www.dromgooles.com/products/leuchtturm1917-a6-pocket-hardcover-squared-notebook-indigo"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Dusty Rose",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-dotted-notebook-dusty-rose?variant=49716277936368",
+   "first_seen_gone": "2026-12-27T17:55:36+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-monthly-planner-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-dotted-daily-planner-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-dusty-rose",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-18-month-academic-weekly-planner-dusty-rose"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Sunflower",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-sunflower?variant=49716262633712",
+   "first_seen_gone": "2026-12-27T17:55:41+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-dotted-notebook-set-sunflower-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-jottbook-pur-a6-pocket-flexcover-plain-notebook-set-sunflower-pack-of-3",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-18-month-weekly-planner-notebook-sunflower",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-sunflower",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-sunflower"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Navy",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-navy?variant=49716162035952",
+   "first_seen_gone": "2026-12-27T17:55:47+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/leuchtturm1917-finish-journal-a5-medium-hardcover-journal-navy",
+    "https://www.dromgooles.com/products/kokuyo-jibun-2027-techo-biz-planner-navy-a5-slim",
+    "https://www.dromgooles.com/products/apica-cd-notebook-a5-navy-lined",
+    "https://www.dromgooles.com/products/kokuyo-jibun-2027-techo-lite-navy-a5-slim",
+    "https://www.dromgooles.com/products/kokuyo-soft-ring-a5-notebook-navy-6mm-dot-lined"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Pumpkin",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-pumpkin?variant=49716094566640",
+   "first_seen_gone": "2026-12-27T17:55:52+00:00",
+   "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-27T18:25:41+00:00",
+   "kind": "gone",
+   "store_id": "dromgooles",
+   "store": "Dromgoole's",
+   "label": "Weekly Planner & Notebook Master (A4+) 2027 · Cherry",
+   "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-master-a4-weekly-planner-notebook-cherry?variant=49715878101232",
+   "first_seen_gone": "2026-12-27T17:55:57+00:00",
+   "candidates": [
+    "https://www.dromgooles.com/products/twsbi-eco-fountain-pen-cherry-blossom",
+    "https://www.dromgooles.com/products/zebra-clickart-retractable-marker-cherry-pink-0-6mm",
+    "https://www.dromgooles.com/products/retro-51-tornado™-stealth-lacquer-fountain-pen-black-cherry",
+    "https://www.dromgooles.com/products/esterbrook-x-sakuradragon-sakura-street-collection-dark-cherry-wood-bottled-ink-30ml",
+    "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-cherry"
+   ],
    "review": "pending"
   }
  ]

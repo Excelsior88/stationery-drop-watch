@@ -18355,5 +18355,32 @@
   "section": "tomoe",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-27T18:09:31+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · ONE PIECE magazine: Very Very Merry!",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-one-piece-magazine-very-very-merry",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-27T18:07:21+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "A6 cover · TRAGEN: Black",
+  "url": "https://wonderpens.ca/products/b-preview-b-hobonichi-2027-a6-cover-tragen-black",
+  "from": "in_stock",
+  "to": "coming_soon"
+ },
+ {
+  "at": "2026-12-27T18:17:18+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "A5 5-year cover · Red Leather",
+  "url": "https://hunterpaperco.com/products/hobonichi-a5-5-year-techo-cover-red-leather",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
