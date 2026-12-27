@@ -335,11 +335,14 @@ p.muted.tip-line{font-size:1rem}
   .signup-strip .strip-radio-desc{display:none}
   .signup-strip .strip-cadence{margin:0}
 }
+@media (max-width:420px){
+  .signup-strip button{flex:1 1 100%}
+  .signup-email-row button[type=submit]{flex:0 0 auto;width:auto}
+}
 @media (max-width:360px){
   .signup-email-row{flex-direction:column}
-  .signup-email-row button[type=submit]{width:100%}
+  .signup-email-row button[type=submit]{width:100%;flex:1 1 100%}
 }
-@media (max-width:420px){.signup-strip button{flex:1 1 100%}}
 
 
 .editor{background:#fffaf2}

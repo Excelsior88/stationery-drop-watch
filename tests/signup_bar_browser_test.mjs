@@ -202,7 +202,7 @@ try {
     })()`);
   }
 
-  const views = [[1280, 800], [390, 844], [340, 568], [320, 568]];
+  const views = [[1280, 800], [414, 896], [390, 844], [340, 568], [320, 568]];
   const pages = ["/", "/everyday-notebooks/"];
 
   await setViewport(1280, 800);
@@ -320,6 +320,28 @@ try {
       assert.ok(view.stripRight <= width, `${pagePath} expanded strip right ${view.stripRight} > ${width}`);
       assert.ok(view.childRights.every((right) => right <= width + 0.5), `${pagePath} expanded child right overflow at ${width}: ${Math.max(...view.childRights)}`);
       assert.equal(view.termsVisible, true, `${pagePath} Terms/Privacy stay visible when expanded`);
+      if (width >= 361 && width <= 420) {
+        const fit = await evaluate(`(() => {
+          const input = document.querySelector(".signup-email-row input[type=email]");
+          const btn = document.querySelector(".signup-email-row button[type=submit]");
+          const cs = getComputedStyle(input);
+          const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+          ctx.font = cs.font;
+          const placeholderWidth = ctx.measureText(input.getAttribute("placeholder") || "you@example.com").width;
+          return {
+            inner: input.clientWidth - pad,
+            placeholderWidth,
+            buttonWidth: btn.getBoundingClientRect().width,
+            inputWidth: input.getBoundingClientRect().width,
+            stacked: getComputedStyle(document.querySelector(".signup-email-row")).flexDirection === "column",
+          };
+        })()`);
+        assert.equal(fit.stacked, false, `${pagePath} email row stays side-by-side at ${width}`);
+        assert.ok(fit.inner >= fit.placeholderWidth, `${pagePath} placeholder clipped at ${width}: inner ${fit.inner} < ${fit.placeholderWidth}`);
+        assert.ok(fit.buttonWidth < fit.inputWidth, `${pagePath} Notify me wider than email at ${width}: ${fit.buttonWidth} >= ${fit.inputWidth}`);
+      }
     }
   }
 
