@@ -18192,5 +18192,23 @@
   "section": "tomoe",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-27T02:07:32+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Sneaker: Lime Green (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakerlgreen/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-27T02:13:04+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring",
+  "url": "https://www.mlovewell.com/products/2027-hobonichi-techo-english-weeks-akiko-miyakoshi-once-in-spring",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
