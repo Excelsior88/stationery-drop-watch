@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
+import { existsSync } from "node:fs";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
@@ -62,17 +63,36 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const port = server.address().port;
 const origin = `http://127.0.0.1:${port}`;
 
-const chromePath = process.env.CHROME_PATH || "/usr/bin/google-chrome-stable";
-const debugServer = createServer();
-await new Promise((resolve) => debugServer.listen(0, "127.0.0.1", resolve));
-const debugPort = debugServer.address().port;
-await new Promise((resolve) => debugServer.close(resolve));
-const profileDir = await mkdtemp(path.join(tmpdir(), "sdw-prefs-chrome-"));
-const chrome = spawn(chromePath, [
+function chromeBinary() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    "/usr/bin/google-chrome-stable",
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium-browser",
+    "/usr/bin/chromium",
+  ].filter(Boolean);
+  const found = candidates.find((candidate) => existsSync(candidate));
+  if (!found) throw new Error("Chrome is required for email-prefs client tests");
+  return found;
+}
+
+async function freePort() {
+  const probe = createServer();
+  await new Promise((resolve) => probe.listen(0, "127.0.0.1", resolve));
+  const chosen = probe.address().port;
+  await new Promise((resolve) => probe.close(resolve));
+  return chosen;
+}
+
+const chromePath = chromeBinary();
+let debugPort = await freePort();
+let profileDir = await mkdtemp(path.join(tmpdir(), "sdw-prefs-chrome-"));
+let chrome = spawn(chromePath, [
   "--headless=new",
   "--disable-gpu",
   "--no-sandbox",
   "--disable-dev-shm-usage",
+  "--remote-debugging-address=127.0.0.1",
   `--user-data-dir=${profileDir}`,
   `--remote-debugging-port=${debugPort}`,
   "about:blank",
@@ -88,13 +108,37 @@ async function waitFor(fn, timeout = 8000) {
   throw last || new Error("timeout");
 }
 
+async function chromeVersion() {
+  return waitFor(async () => {
+    if (chrome.exitCode != null) throw new Error("chrome exited before DevTools was ready");
+    const res = await fetch(`http://127.0.0.1:${debugPort}/json/version`);
+    if (!res.ok) throw new Error("chrome not ready");
+    return res.json();
+  }, 20000);
+}
+
 let ws;
 try {
-const version = await waitFor(async () => {
-  const res = await fetch(`http://127.0.0.1:${debugPort}/json/version`);
-  if (!res.ok) throw new Error("chrome not ready");
-  return res.json();
-});
+let version;
+try {
+  version = await chromeVersion();
+} catch (_) {
+  try { chrome.kill("SIGKILL"); } catch (_) {}
+  await new Promise((r) => setTimeout(r, 300));
+  debugPort = await freePort();
+  profileDir = await mkdtemp(path.join(tmpdir(), "sdw-prefs-chrome-"));
+  chrome = spawn(chromePath, [
+    "--headless=new",
+    "--disable-gpu",
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--remote-debugging-address=127.0.0.1",
+    `--user-data-dir=${profileDir}`,
+    `--remote-debugging-port=${debugPort}`,
+    "about:blank",
+  ], { stdio: "ignore" });
+  version = await chromeVersion();
+}
 
 ws = new WebSocket(version.webSocketDebuggerUrl);
 await new Promise((resolve, reject) => {
