@@ -1386,10 +1386,10 @@ def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None,
   </form>
   <div class="strip-fine">
   <p class="signup-confirm-note strip-manage">We'll email you a confirmation link. You aren't on the list until you click it. <a href="/api/email-prefs">Manage existing alerts</a></p>
+  <p class="strip-agree">By signing up, you agree to our <a href="terms/">Terms</a> (personal use only, no reselling or bots) and <a href="privacy/">Privacy notice</a>.</p>
   <details class="signup-legal">
     <summary>About these emails</summary>
     <p class="strip-note">{E(note)} Emails are sent via <a href="https://kit.com" target="_blank" rel="noopener">Kit</a>.</p>
-    <p class="strip-agree">By signing up, you agree to our <a href="terms/">Terms</a> (personal use only, no reselling or bots) and <a href="privacy/">Privacy notice</a>.</p>
   </details>
   </div>
     </div>

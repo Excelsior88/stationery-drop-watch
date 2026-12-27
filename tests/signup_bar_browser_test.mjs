@@ -181,7 +181,8 @@ try {
       const box = document.getElementById("alerts");
       const disclosure = box && box.querySelector("details.signup-disclosure");
       const how = document.getElementById("how-we-check");
-      const rect = box ? box.getBoundingClientRect() : { height: 0 };
+      const rect = box ? box.getBoundingClientRect() : { height: 0, right: 0 };
+      const kids = [...(disclosure ? disclosure.querySelectorAll(".strip-trackers, .strip-cadence, .signup-email-row, .strip-check, input[type=email]") : [])];
       return {
         open: !!(disclosure && disclosure.open),
         height: Math.round(rect.height),
@@ -192,14 +193,16 @@ try {
         howOpen: how ? how.open : null,
         scrollWidth: document.documentElement.scrollWidth,
         innerWidth: window.innerWidth,
-        overflow: document.documentElement.scrollWidth > window.innerWidth,
+        stripRight: rect.right,
+        childRights: kids.map((el) => el.getBoundingClientRect().right),
         badge: (document.querySelector(".signup-draft-badge") || {}).textContent || "",
         badgeHidden: !document.querySelector(".signup-draft-badge") || document.querySelector(".signup-draft-badge").hidden,
+        termsVisible: !!(document.querySelector(".strip-agree a[href='/terms/']") && document.querySelector(".strip-agree").offsetParent),
       };
     })()`);
   }
 
-  const views = [[1280, 800], [390, 844], [320, 568]];
+  const views = [[1280, 800], [390, 844], [340, 568], [320, 568]];
   const pages = ["/", "/everyday-notebooks/"];
 
   await setViewport(1280, 800);
@@ -307,14 +310,16 @@ try {
       await goto(origin + pagePath);
       let view = await signupState();
       assert.equal(view.open, false, `${pagePath} collapsed at ${width}x${height}`);
-      assert.equal(view.overflow, false, `${pagePath} collapsed overflow ${width}x${height}: ${view.scrollWidth}>${view.innerWidth}`);
-      assert.ok(view.scrollWidth <= view.innerWidth, `${pagePath} collapsed scrollWidth`);
+      assert.ok(view.scrollWidth <= width, `${pagePath} collapsed scrollWidth ${view.scrollWidth} > ${width}`);
+      assert.ok(view.stripRight <= width, `${pagePath} collapsed strip right ${view.stripRight} > ${width}`);
       await evaluate(`document.querySelector(".signup-disclosure-summary").click()`);
       await evaluate("new Promise((r) => setTimeout(r, 50))");
       view = await signupState();
       assert.equal(view.open, true, `${pagePath} expanded at ${width}x${height}`);
-      assert.equal(view.overflow, false, `${pagePath} expanded overflow ${width}x${height}: ${view.scrollWidth}>${view.innerWidth}`);
-      assert.ok(view.scrollWidth <= view.innerWidth, `${pagePath} expanded scrollWidth`);
+      assert.ok(view.scrollWidth <= width, `${pagePath} expanded scrollWidth ${view.scrollWidth} > ${width}`);
+      assert.ok(view.stripRight <= width, `${pagePath} expanded strip right ${view.stripRight} > ${width}`);
+      assert.ok(view.childRights.every((right) => right <= width + 0.5), `${pagePath} expanded child right overflow at ${width}: ${Math.max(...view.childRights)}`);
+      assert.equal(view.termsVisible, true, `${pagePath} Terms/Privacy stay visible when expanded`);
     }
   }
 
