@@ -18173,5 +18173,24 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-27T00:49:27+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Sneaker: Lime Green (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakerlgreen/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-27T00:59:52+00:00",
+  "store_id": "mlovewell",
+  "store": "M.Lovewell",
+  "label": "TAKE A NOTE · 2027 Medium Weeks B6",
+  "url": "https://www.mlovewell.com/products/take-a-note-2027-medium-planner-b6",
+  "section": "tomoe",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
