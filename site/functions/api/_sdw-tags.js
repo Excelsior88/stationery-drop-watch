@@ -40,9 +40,36 @@ export async function kitRequest(env, method, path, body) {
     init.body = JSON.stringify(body);
   }
   const r = await fetch(`https://api.kit.com/v4${path}`, init);
-  let data = null;
-  try { data = await r.json(); } catch (_) { /* empty body, including 204 */ }
-  return { status: r.status, data };
+  const text = await r.text();
+  if (!text) return { status: r.status, data: null, jsonOk: false, empty: true };
+  try {
+    return { status: r.status, data: JSON.parse(text), jsonOk: true, empty: false };
+  } catch (_) {
+    return { status: r.status, data: null, jsonOk: false, empty: false };
+  }
+}
+
+function kitReadOk(listed) {
+  return !!(listed && listed.status === 200 && listed.jsonOk && listed.data && typeof listed.data === "object");
+}
+
+function kitWriteOk(result) {
+  if (!result) return false;
+  if (result.status === 204) return true;
+  return (result.status === 200 || result.status === 201) && result.jsonOk;
+}
+
+function paginationStep(pag) {
+  if (!pag || !pag.has_next_page) return { done: true };
+  const cursor = pag.end_cursor;
+  if (cursor == null || String(cursor).trim() === "") return { error: true };
+  return { after: String(cursor) };
+}
+
+function validKitId(id) {
+  if (id == null) return false;
+  const value = String(id).trim();
+  return !!value && value !== "undefined" && value !== "null";
 }
 
 export async function listSubscriberTags(env, subId) {
@@ -51,31 +78,33 @@ export async function listSubscriberTags(env, subId) {
   for (let pageNum = 0; pageNum < 20; pageNum++) {
     const qs = after ? `?per_page=1000&after=${encodeURIComponent(after)}` : "?per_page=1000";
     const listed = await kitRequest(env, "GET", `/subscribers/${subId}/tags${qs}`);
-    if (listed.status !== 200) return null;
-    const pageTags = Array.isArray(listed.data && listed.data.tags) ? listed.data.tags : [];
-    tags.push(...pageTags);
-    const pag = listed.data && listed.data.pagination;
-    if (!pag || !pag.has_next_page || !pag.end_cursor) return tags;
-    after = String(pag.end_cursor);
+    if (!kitReadOk(listed) || !Array.isArray(listed.data.tags)) return null;
+    tags.push(...listed.data.tags);
+    const step = paginationStep(listed.data.pagination);
+    if (step.error) return null;
+    if (step.done) return tags;
+    after = step.after;
   }
   return null;
 }
 
 async function ensureNamedTag(env, name) {
   const ensured = await kitRequest(env, "POST", "/tags", { name });
-  if (ensured.status !== 200 && ensured.status !== 201) return "";
+  if (!kitWriteOk(ensured) || ensured.status === 204) return "";
   const id = ensured.data && ensured.data.tag && ensured.data.tag.id;
-  return id ? String(id) : "";
+  return validKitId(id) ? String(id) : "";
 }
 
 async function addTag(env, tagId, subId) {
   const tagged = await kitRequest(env, "POST", `/tags/${tagId}/subscribers/${subId}`, {});
-  return tagged.status === 200 || tagged.status === 201;
+  return kitWriteOk(tagged) && tagged.status !== 204;
 }
 
 async function removeTag(env, tagId, subId) {
   const removed = await kitRequest(env, "DELETE", `/tags/${tagId}/subscribers/${subId}`);
-  return removed.status === 204 || removed.status === 200 || removed.status === 404;
+  if (removed.status === 404) return true;
+  if (removed.status === 204) return true;
+  return kitWriteOk(removed);
 }
 
 function failResult({ reason, added = [], removed = [], failed = null, partial = false } = {}) {
@@ -171,11 +200,24 @@ export function reconcileSucceeded(result) {
 }
 
 export async function findSubscriberByEmail(env, email) {
-  const listed = await kitRequest(env, "GET", `/subscribers?email_address=${encodeURIComponent(email)}&status=all`);
-  if (listed.status !== 200) return { error: true };
-  const subs = Array.isArray(listed.data && listed.data.subscribers) ? listed.data.subscribers : [];
-  const sub = subs.find((s) => String(s.email_address || "").trim().toLowerCase() === email) || null;
-  return { sub };
+  let after = "";
+  let match = null;
+  for (let pageNum = 0; pageNum < 20; pageNum++) {
+    const qs = `?email_address=${encodeURIComponent(email)}&status=all${after ? `&after=${encodeURIComponent(after)}` : ""}`;
+    const listed = await kitRequest(env, "GET", `/subscribers${qs}`);
+    if (!kitReadOk(listed) || !Array.isArray(listed.data.subscribers)) return { error: true };
+    for (const row of listed.data.subscribers) {
+      if (!row || typeof row !== "object") return { error: true };
+      if (String(row.email_address || "").trim().toLowerCase() !== email) continue;
+      if (String(row.state || "") === "active" && !validKitId(row.id)) return { error: true };
+      match = row;
+    }
+    const step = paginationStep(listed.data.pagination);
+    if (step.error) return { error: true };
+    if (step.done) return { sub: match };
+    after = step.after;
+  }
+  return { error: true };
 }
 
 export function selectionFromTags(tags) {

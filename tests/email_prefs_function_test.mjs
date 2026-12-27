@@ -8,10 +8,15 @@ const tokens = await import(pathToFileURL(path.resolve(import.meta.dirname, "../
 let calls = [];
 let lookup = { subscribers: [{ id: 7, state: "active", email_address: "a@b.co" }] };
 let lookupStatus = 200;
+let lookupRaw = null;
 let turnstileOk = true;
 let turnstileHostname = "stationerydropwatch.com";
 let subscriberTags = [];
 let tagsStatus = 200;
+let tagsRaw = null;
+let tagsPayload = null;
+let tagsFailAfter = 0;
+let tagsGetCount = 0;
 let sequenceStatus = 200;
 let failAddAfter = 0;
 let addCount = 0;
@@ -38,8 +43,17 @@ globalThis.fetch = async (url, init = {}) => {
     if (turnstileHostname !== null) verdict.hostname = turnstileHostname;
     return json(verdict);
   }
-  if (url.includes("/v4/subscribers?")) return json(lookup, lookupStatus);
+  if (url.includes("/v4/subscribers?")) {
+    if (lookupRaw != null) return new Response(lookupRaw, { status: lookupStatus, headers: { "content-type": "application/json" } });
+    return json(lookup, lookupStatus);
+  }
   if (init.method === "GET" && /\/v4\/subscribers\/7\/tags/.test(url)) {
+    tagsGetCount += 1;
+    if (tagsFailAfter && tagsGetCount > tagsFailAfter) {
+      return json({ errors: ["unavailable"] }, 503);
+    }
+    if (tagsRaw != null) return new Response(tagsRaw, { status: tagsStatus, headers: { "content-type": "application/json" } });
+    if (tagsPayload) return json(tagsPayload, tagsStatus);
     return json({ tags: subscriberTags, pagination: { has_next_page: false, per_page: 1000 } }, tagsStatus);
   }
   if (init.method === "POST" && url.endsWith("/v4/tags")) {
@@ -71,10 +85,15 @@ const reset = () => {
   calls = [];
   lookup = { subscribers: [{ id: 7, state: "active", email_address: "a@b.co" }] };
   lookupStatus = 200;
+  lookupRaw = null;
   turnstileOk = true;
   turnstileHostname = "stationerydropwatch.com";
   subscriberTags = [];
   tagsStatus = 200;
+  tagsRaw = null;
+  tagsPayload = null;
+  tagsFailAfter = 0;
+  tagsGetCount = 0;
   sequenceStatus = 200;
   failAddAfter = 0;
   addCount = 0;
@@ -431,7 +450,11 @@ const manageItems = await mint({ email: "a@b.co", purpose: "manage" });
 r = await get("?token=" + encodeURIComponent(manageItems));
 t = await r.text();
 assert.equal(r.status, 200);
-assert.match(t, /Watched items/);
+assert.match(t, /Selected items/);
+assert.match(t, /id="prefs-summary"/);
+assert.match(t, /id="prefs-cadence-daily"[^>]*disabled/);
+assert.match(t, /Item alerts need Instant delivery/);
+assert.match(t, /tracker checkboxes are paused/);
 assert.match(t, /Weeks · Colors: Midnight Blue/);
 assert.match(t, /While any watched item is checked, alerts stay Instant for those items only/);
 assert.match(t, /Uncheck all watched items to switch to whole-tracker or Daily alerts/);
@@ -797,6 +820,98 @@ assert.equal(r.status, 400);
 assert.match(t, /up to 10 items/);
 assert.deepEqual(deletedTagIds(), []);
 assert.equal(subscriberTags.filter((tag) => String(tag.name).startsWith("item:")).length, 11);
+
+// A3: valid empty Kit collections still load a blank management form.
+reset();
+lookup = { subscribers: [] };
+subscriberTags = [];
+const emptyTok = await mint({ email: "a@b.co", purpose: "manage" });
+r = await get("?token=" + encodeURIComponent(emptyTok));
+t = await r.text();
+assert.equal(r.status, 200);
+assert.match(t, />Save</);
+assert.match(t, /No currently monitored individual items are selected/);
+assert.doesNotMatch(t, /couldn(?:'|&#39;)t load your current alert choices/);
+
+reset();
+subscriberTags = [];
+tagsPayload = { tags: [], pagination: { has_next_page: false } };
+const emptyTagsTok = await mint({ email: "a@b.co", purpose: "manage" });
+r = await get("?token=" + encodeURIComponent(emptyTagsTok));
+t = await r.text();
+assert.equal(r.status, 200);
+assert.match(t, />Save</);
+
+async function assertManageReadFails(setup) {
+  reset();
+  setup();
+  const tok = await mint({ email: "a@b.co", purpose: "manage" });
+  const res = await get("?token=" + encodeURIComponent(tok));
+  const html = await res.text();
+  assert.equal(res.status, 503);
+  assert.match(html, /couldn(?:'|&#39;)t load your current alert choices/);
+  assert.match(html, /Try again/);
+  assert.doesNotMatch(html, />Save</);
+  assert.doesNotMatch(html, /name="tags\[\]"/);
+  assert.doesNotMatch(html, /name="loaded"/);
+  return tok;
+}
+
+await assertManageReadFails(() => { lookupRaw = "{not-json"; });
+await assertManageReadFails(() => { lookup = { pagination: { has_next_page: false } }; });
+await assertManageReadFails(() => { lookup = { subscribers: { id: 7 } }; });
+await assertManageReadFails(() => { lookup = { subscribers: [{ state: "active", email_address: "a@b.co" }] }; });
+await assertManageReadFails(() => {
+  lookup = { subscribers: [{ id: 7, state: "active", email_address: "a@b.co" }], pagination: { has_next_page: true } };
+});
+await assertManageReadFails(() => { tagsRaw = "not-json"; });
+await assertManageReadFails(() => { tagsPayload = { pagination: { has_next_page: false } }; });
+await assertManageReadFails(() => { tagsPayload = { tags: { id: 1 }, pagination: { has_next_page: false } }; });
+await assertManageReadFails(() => {
+  tagsPayload = { tags: [{ id: 26280763, name: "hobonichi" }], pagination: { has_next_page: true } };
+});
+
+// Public email-request stays neutral when Kit reads are malformed.
+reset();
+lookupRaw = "{bad";
+r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
+t = await r.text();
+assert.equal(r.status, 502);
+assert.match(t, /couldn(?:'|&#39;)t update that preference|try again/i);
+assert.doesNotMatch(t, /a@b.co/);
+assert.doesNotMatch(t, /subscribed|not on (the|our) list|unknown address/i);
+
+reset();
+lookup = { subscribers: [{ state: "active", email_address: "a@b.co" }] };
+r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
+t = await r.text();
+assert.equal(r.status, 502);
+assert.doesNotMatch(t, /a@b.co/);
+assert.ok(!kitCalls().some((c) => /\/sequences\//.test(c.url)));
+
+// POST save shows success only after the Kit update is confirmed.
+reset();
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 27596425, name: "instant-alerts" },
+];
+const confirmTok = await mint({ email: "a@b.co", purpose: "manage" });
+r = await get("?token=" + encodeURIComponent(confirmTok));
+t = await r.text();
+const loadedConfirm = loadedFrom(t);
+tagsFailAfter = 2;
+r = await post([
+  ["token", confirmTok],
+  ["action", "manage"],
+  ["loaded", loadedConfirm],
+  ["tags[]", "26280763"],
+  ["mode", "instant"],
+  ["cf-turnstile-response", "tok"],
+]);
+t = await r.text();
+assert.equal(r.status, 502);
+assert.match(t, /Request a new management link/);
+assert.doesNotMatch(t, /Preference saved/);
 
 console.error = origError;
 console.log("email-prefs function: all checks passed");
