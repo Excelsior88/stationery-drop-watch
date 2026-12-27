@@ -18521,5 +18521,14 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-27T23:33:07+00:00",
+  "store_id": "baum",
+  "store": "Baum-kuchen",
+  "label": "Weeks · Colors: Pink Sapphire",
+  "url": "https://www.baum-kuchen.net/products/hobonichi-2027-weeks-colors-english?variant=43546059636803",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
