@@ -118,6 +118,11 @@ assert.doesNotMatch(t, /data-size="compact"/);
 assert.match(t, /\.cf-turnstile\{[^}]*min-width:min\(100%,300px\)/);
 assert.match(t, /\.cf-turnstile iframe\{[^}]*max-width:100%/);
 assert.doesNotMatch(t, /name="email" value=/);
+assert.match(t, /<button class="btn" type="submit">Email me a management link<\/button>/);
+assert.match(t, /<a class="back-link" href="https:\/\/stationerydropwatch.com\/">Back to the site<\/a>/);
+assert.doesNotMatch(t, /<a class="btn" href="https:\/\/stationerydropwatch.com\/">Back to the site<\/a>/);
+assert.match(t, /\.back-link\{[^}]*text-decoration:underline/);
+assert.match(t, /\.btn\{[^}]*background:#a8452e/);
 
 reset();
 r = await get("?email=A%40B.co&mode=daily");

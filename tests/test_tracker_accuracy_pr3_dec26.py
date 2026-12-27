@@ -120,8 +120,9 @@ class OverallAvailabilityTests(unittest.TestCase):
     def test_filtered_tally_keeps_overall_stock(self):
         self.assertIn("matching shops", APP)
         self.assertIn("All shops", APP)
-        self.assertIn("sold-out listings shown", APP)
-        self.assertIn("other shops have stock", APP)
+        self.assertIn("sold-out ", APP)
+        self.assertIn("another variant in stock", APP)
+        self.assertIn("other ", APP)
         self.assertIn("fullByGroup", APP)
         self.assertIn('monitored.some(r => r.st !== "sold_out")', APP)
 

@@ -254,24 +254,101 @@
     const hit = (listings || []).find(l => l && l.s === storeId && l.n);
     return (hit && hit.n) || storeId || "";
   };
-  const filteredCardCopy = (listings, matched, filters) => {
-    const allShops = "All shops \u00b7 " + listingTallyCopy(listings, "");
+  const pluralWord = (n, one, many) => (n === 1 ? one : many);
+  const countByStatus = (listings, status) => checkedListings(listings).filter(l => l.st === status).length;
+  const availableCount = (listings) => checkedListings(listings).filter(l => l.st === "in_stock" || l.st === "preorder").length;
+  const allShopsLine = (listings) => "All shops \u00b7 " + listingTallyCopy(listings, "");
+  const conditionLead = (listings, statusFilter) => {
+    const rows = checkedListings(listings);
+    if (statusFilter === "sold_out") {
+      const sold = countByStatus(rows, "sold_out");
+      return sold + " sold-out " + pluralWord(sold, "listing", "listings") + " \u00b7 " + availableCount(rows) + " available";
+    }
+    if (statusFilter === "preorder") {
+      const pre = countByStatus(rows, "preorder");
+      return pre + " preorder " + pluralWord(pre, "listing", "listings") + " \u00b7 " + countByStatus(rows, "in_stock") + " in stock";
+    }
+    if (statusFilter === "in_stock") return listingTallyCopy(rows, "in_stock");
+    if (statusFilter === "unknown") {
+      const unk = countByStatus(rows, "unknown");
+      return unk + " " + pluralWord(unk, "listing", "listings") + " couldn't be checked";
+    }
+    if (statusFilter === "coming_soon") {
+      const n = countByStatus(rows, "coming_soon");
+      return n + " " + pluralWord(n, "listing", "listings") + " not yet on sale";
+    }
+    if (statusFilter === "gone_confirmed") {
+      const n = rows.filter(l => l.st === "gone_confirmed" || l.gc).length;
+      return n + " unavailable " + pluralWord(n, "listing", "listings");
+    }
+    return listingTallyCopy(rows, statusFilter);
+  };
+  const soldOutShopNote = (listings, matched) => {
+    const soldShops = new Set(checkedListings(matched).filter(l => l.st === "sold_out").map(l => l.s).filter(Boolean));
+    const stockShops = distinctShopIds(checkedListings(listings).filter(l => l.st === "in_stock"));
+    if (!stockShops.length) return "";
+    const overlap = stockShops.filter(id => soldShops.has(id));
+    if (!overlap.length) {
+      return stockShops.length + " other " + pluralWord(stockShops.length, "shop has", "shops have") + " stock";
+    }
+    return stockShops.length + " " + pluralWord(stockShops.length, "shop has", "shops have") + " another variant in stock";
+  };
+  const filteredCardParts = (listings, matched, filters) => {
+    const secondary = allShopsLine(listings);
+    const status = filters && filters.status;
     if (filters && filters.store) {
       const shopRows = checkedListings(listings).filter(l => l.s === filters.store);
-      return shopNameOf(listings, filters.store) + " \u00b7 " + listingTallyCopy(shopRows, filters.status) + " \u00b7 " + allShops;
+      const primary = shopNameOf(listings, filters.store) + " \u00b7 " + (status ? conditionLead(shopRows, status) : listingTallyCopy(shopRows, ""));
+      return { primary, secondary };
+    }
+    if (status === "sold_out") {
+      const soldShown = countByStatus(matched, "sold_out");
+      const note = soldOutShopNote(listings, matched);
+      const primary = soldShown + " sold-out " + pluralWord(soldShown, "listing", "listings") + (note ? " \u00b7 " + note : "");
+      return { primary, secondary };
+    }
+    if (status) {
+      const shops = distinctShopIds(matched);
+      const primary = conditionLead(matched, status) + " \u00b7 " + shops.length + " matching " + pluralWord(shops.length, "shop", "shops");
+      return { primary, secondary };
     }
     const shops = distinctShopIds(matched);
     const listingN = checkedListings(matched).length;
-    if (filters && filters.status === "sold_out") {
-      const soldShown = checkedListings(matched).filter(l => l.st === "sold_out").length;
-      const other = distinctShopIds(checkedListings(listings).filter(l => l.st === "in_stock")).length;
-      return soldShown + " sold-out listings shown \u00b7 " + other + " other shops have stock \u00b7 " + allShops;
-    }
-    return shops.length + " matching shops"
-      + " \u00b7 " + listingN + " matching " + (listingN === 1 ? "listing" : "listings")
-      + " \u00b7 " + allShops;
+    const primary = shops.length + (shops.length === 1 ? " matching shop" : " matching shops")
+      + " \u00b7 " + listingN + " matching " + pluralWord(listingN, "listing", "listings");
+    return { primary, secondary };
   };
-  window.DropWatchFilters = { parseFacets, listingMatches, matchingListings, cardMatches, distinctShopIds, listingTallyCopy, filteredCardCopy };
+  const filteredCardCopy = (listings, matched, filters) => {
+    const parts = filteredCardParts(listings, matched, filters);
+    return parts.secondary ? parts.primary + " \u00b7 " + parts.secondary : parts.primary;
+  };
+  const filteredBrandCopy = (brandListings, matched, filters, fullTally) => {
+    const listingN = checkedListings(matched).length;
+    const storeName = filters && filters.store ? shopNameOf(brandListings, filters.store) : "";
+    let lead;
+    if (filters && filters.status === "sold_out") {
+      const sold = countByStatus(matched, "sold_out");
+      lead = sold + " sold-out " + pluralWord(sold, "listing", "listings") + (storeName ? " at " + storeName : "");
+    } else {
+      lead = listingN + " matching " + pluralWord(listingN, "listing", "listings") + (storeName ? " at " + storeName : "");
+    }
+    return lead + " \u00b7 All shops \u00b7 " + (fullTally || listingTallyCopy(brandListings, ""));
+  };
+  const writeFilteredTally = (tally, parts) => {
+    if (!tally || !parts) return;
+    tally.replaceChildren();
+    const primary = document.createElement("span");
+    primary.className = "tally-primary";
+    primary.textContent = parts.primary;
+    tally.append(primary);
+    if (parts.secondary) {
+      const secondary = document.createElement("span");
+      secondary.className = "tally-secondary";
+      secondary.textContent = parts.secondary;
+      tally.append(secondary);
+    }
+  };
+  window.DropWatchFilters = { parseFacets, listingMatches, matchingListings, cardMatches, distinctShopIds, listingTallyCopy, filteredCardCopy, filteredCardParts, filteredBrandCopy, conditionLead, soldOutShopNote };
   function loadDraftWatch() {
     try {
       const raw = JSON.parse(localStorage.getItem(WATCH_KEY) || "[]");
@@ -295,7 +372,7 @@
       const idle = btn.getAttribute("data-alert-text") || "Add to watchlist";
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       btn.classList.toggle("is-added", on);
-      btn.textContent = on ? "Added" : idle;
+      btn.textContent = on ? "On watchlist" : idle;
       if (on && !btn.parentElement.querySelector(".watch-remove-inline")) {
         const remove = document.createElement("button");
         remove.type = "button";
@@ -470,15 +547,37 @@
       const action = `<a class="shop-action" href="${esc(safeHref(r.u))}" target="_blank" rel="noopener">${r.st === "in_stock" || r.st === "preorder" ? "Shop" : "Check shop"}</a>`;
       return when + flag + action;
     }
+    function listingView(rows) {
+      return (rows || []).map(r => ({ s: r.sid, st: r.st, n: r.s }));
+    }
+    function contentFiltersOn() {
+      return Object.values(f).some(el => {
+        if (el === f.sort) return false;
+        if (el === f.status) return !!(el.value && el.value !== "in_stock");
+        return (el.value || "").trim() !== "";
+      }) || stockFilterOn();
+    }
+    function filteredTallyParts(shown, full) {
+      const listings = listingView(full);
+      const matched = listingView(shown);
+      return filteredCardParts(listings, matched, {
+        store: f.store && f.store.value,
+        status: stockFilterOn() ? "in_stock" : (f.status && f.status.value),
+      });
+    }
     function filteredTally(shown, full) {
       const overall = shopTally(full);
-      if (!filtersActive() || shown.length === full.length) return overall;
-      const listings = (full || []).map(r => ({ s: r.sid, st: r.st, n: r.s }));
-      const matched = (shown || []).map(r => ({ s: r.sid, st: r.st, n: r.s }));
-      return filteredCardCopy(listings, matched, {
+      if (!contentFiltersOn() || shown.length === full.length) return overall;
+      return filteredCardCopy(listingView(full), listingView(shown), {
         store: f.store && f.store.value,
-        status: f.status && f.status.value,
+        status: stockFilterOn() ? "in_stock" : (f.status && f.status.value),
       });
+    }
+    function tallyMarkup(shown, full) {
+      if (!contentFiltersOn() || shown.length === full.length) return esc(shopTally(full));
+      const parts = filteredTallyParts(shown, full);
+      return `<span class="tally-primary">${esc(parts.primary)}</span>`
+        + (parts.secondary ? `<span class="tally-secondary">${esc(parts.secondary)}</span>` : "");
     }
     function productCard(ls, full) {
       full = full || ls;
@@ -493,7 +592,7 @@
       const alertBtn = watchable && h.c && /^[A-Za-z][\w-]*$/.test(h.c)
         ? `<button type="button" class="alert-item-btn" data-alert-item="${esc(h.c)}" data-alert-label="${esc(h.gn)}" data-alert-text="Add to watchlist" aria-pressed="false" aria-label="${esc("Add " + h.gn + " to watchlist")}">Add to watchlist</button>`
         : "";
-      return `<article class="compare"${anchor}><header class="compare-head"><h3>${h.dp && !h.dpl ? `<a href="${esc(safeHref(h.dp))}">${esc(h.gn)}</a>` : esc(h.gn)}</h3>${restockBadge}${alertBtn}<p class="compare-tally">${esc(filteredTally(ls, full))}</p><p class="sub">${bits.join(" \u00b7 ")}</p>${soldEverywhereNote(full)}</header><ul class="compare-shops">${shopsHtml}</ul></article>`;
+      return `<article class="compare"${anchor}><header class="compare-head"><h3>${h.dp && !h.dpl ? `<a href="${esc(safeHref(h.dp))}">${esc(h.gn)}</a>` : esc(h.gn)}</h3>${restockBadge}${alertBtn}<p class="compare-tally">${tallyMarkup(ls, full)}</p><p class="sub">${bits.join(" \u00b7 ")}</p>${soldEverywhereNote(full)}</header><ul class="compare-shops">${shopsHtml}</ul></article>`;
     }
     let honorHash = true;
     const stockFilterOn = () => !!((instockEl && instockEl.checked) || (f.status && f.status.value === "in_stock"));
@@ -594,7 +693,13 @@
           const linkedHere = honorHash && linked && (linked === fam.key || fam.items.some(ls => ls.some(r => r.g === linked || r.c === linked)));
           const open = active || linkedHere ? " open" : "";
           const fid = /^[A-Za-z][\w-]*$/.test(fam.key) ? ` id="${esc(fam.key)}"` : "";
-          return `<details class="fam-block"${fid}${open}><summary><span class="fam-name">${esc(fam.name)}</span><span class="fam-meta">${esc(active ? filteredTally(flat, fullFlat) : tally(fullFlat))}</span></summary><div class="fam-products">${fam.items.map(ls => productCard(ls, fullByGroup.get(ls[0].g) || ls)).join("")}</div></details>`;
+          const famCopy = active && contentFiltersOn()
+            ? filteredBrandCopy(listingView(fullFlat), listingView(flat), {
+              store: f.store && f.store.value,
+              status: stockFilterOn() ? "in_stock" : (f.status && f.status.value),
+            }, tally(fullFlat))
+            : tally(fullFlat);
+          return `<details class="fam-block"${fid}${open}><summary><span class="fam-name">${esc(fam.name)}</span><span class="fam-meta">${esc(famCopy)}</span></summary><div class="fam-products">${fam.items.map(ls => productCard(ls, fullByGroup.get(ls[0].g) || ls)).join("")}</div></details>`;
         }).join("");
       }
       box.innerHTML = html;
@@ -665,8 +770,14 @@
     const empty = wrap.querySelector(".card-empty");
     const brands = [...wrap.querySelectorAll("details.brand-accordion")];
     brands.forEach(b => { const m = b.querySelector("summary [data-brand-count]"); b.dataset.fullTally = m ? m.textContent : ""; });
-    const cardShopLine = (c) => c.querySelector(".shop-names")
-      || [...c.querySelectorAll("p.muted.small")].find(p => /listings in stock/.test(p.textContent || ""));
+    const cardShopLine = (c) => {
+      const marked = c.querySelector("[data-shop-line]");
+      if (marked) return marked;
+      const line = c.querySelector(".shop-names")
+        || [...c.querySelectorAll("p.muted.small")].find(p => /listings in stock/.test(p.textContent || ""));
+      if (line) line.dataset.shopLine = "1";
+      return line;
+    };
     cards.forEach(c => {
       const tally = c.querySelector(".compare-tally");
       if (tally) tally.dataset.fullHtml = tally.innerHTML;
@@ -842,7 +953,9 @@
       const lang = langEl ? langEl.value : "";
       const country = countryEl ? countryEl.value : "";
       const filters = { qTokens, store, status, size, lang, country, qRaw };
-      const active = !!(qRaw.trim() || store || status || size || lang || country || (sortEl && sortEl.value && sortEl.value !== "status"));
+      const filtersOn = !!(qRaw.trim() || store || status || size || lang || country);
+      const sortOn = !!(sortEl && sortEl.value && sortEl.value !== "status");
+      const active = filtersOn || sortOn;
       applyCardSort();
       let shown = 0;
       for (const c of cards) {
@@ -853,25 +966,24 @@
         for (const tr of rows) {
           const facets = parseFacets(tr.getAttribute("data-listing-facets"));
           const hit = facets.length ? cardMatches(facets, filters) : listingMatches(rowListing(tr, head), filters);
-          tr.hidden = active && !hit;
+          tr.hidden = filtersOn && !hit;
         }
-        const any = !active || (rows.length ? rows.some(tr => !tr.hidden) : matched.length > 0);
+        const any = !filtersOn || (rows.length ? rows.some(tr => !tr.hidden) : matched.length > 0);
         const names = c.querySelector("[data-shop-names]");
         const shopLine = cardShopLine(c);
         const tally = c.querySelector(".compare-tally");
-        if (active) {
-          const copy = filteredCardCopy(listings, matched, filters);
-          if (tally) tally.textContent = copy;
+        if (filtersOn) {
+          const parts = filteredCardParts(listings, matched, filters);
+          writeFilteredTally(tally, parts);
           if (shopLine) {
             const link = shopLine.querySelector("a");
             const href = link ? link.getAttribute("href") : "";
-            const label = link ? link.textContent : "";
             shopLine.replaceChildren();
-            shopLine.append(document.createTextNode(copy + ". "));
             if (href) {
               const next = document.createElement("a");
               next.href = href;
-              next.textContent = label;
+              next.className = "see-every-shop";
+              next.textContent = "See every shop listing \u2192";
               shopLine.append(next);
             }
           } else if (names) {
@@ -885,41 +997,44 @@
           if (window.DropWatchTime) window.DropWatchTime.showLocalTimes(c);
         }
         const keep = c.contains(form);
-        c.hidden = !keep && active && !any;
+        c.hidden = !keep && filtersOn && !any;
         const fold = c.closest("details.group-fold");
         if (fold) {
           fold.hidden = c.hidden;
-          if (active && any) fold.open = true;
-          else if (!active) fold.open = false;
+          if (filtersOn && any) fold.open = true;
+          else if (!filtersOn) fold.open = false;
         }
         if (any) shown++;
       }
       // Brand accordions (dot grid tracker): open the brands that have matching rows, hide the rest, keep the counts live.
       if (brands.length) {
-        if (active && !preFilter) preFilter = brands.map(b => b.open);
+        if (filtersOn && !preFilter) preFilter = brands.map(b => b.open);
         brands.forEach((b, i) => {
           const filtersNow = { qTokens, store, status, size, lang, country };
-          const secs = [...b.querySelectorAll(".group-sec")].filter(sec => !sec.hidden);
-          let matches = 0, inn = 0;
-          secs.forEach(sec => {
+          const secs = [...b.querySelectorAll(".group-sec")];
+          const visibleSecs = secs.filter(sec => !sec.hidden);
+          const brandListings = secs.flatMap(sec => cardListings(sec));
+          let matches = 0;
+          const matchedRows = [];
+          visibleSecs.forEach(sec => {
             const listings = cardListings(sec);
-            const hit = active ? matchingListings(listings, filtersNow) : listings;
+            const hit = filtersOn ? matchingListings(listings, filtersNow) : listings;
             matches += hit.length;
-            inn += hit.filter(l => l.st === "in_stock").length;
+            matchedRows.push(...hit);
           });
-          const text = !active ? b.dataset.fullTally : (inn + " in stock \u00b7 " + matches + " matching");
+          const text = !filtersOn ? b.dataset.fullTally : filteredBrandCopy(brandListings, matchedRows, filtersNow, b.dataset.fullTally);
           b.querySelectorAll("[data-brand-count]").forEach(el => { el.textContent = text; });
           const pill = document.querySelector('[data-brand-jump="' + b.id + '"]');
           if (pill) {
             pill.querySelectorAll("[data-brand-count]").forEach(el => { el.textContent = text; });
-            pill.classList.toggle("is-empty", active && !matches);
-            if (active && !matches) pill.setAttribute("aria-disabled", "true"); else pill.removeAttribute("aria-disabled");
+            pill.classList.toggle("is-empty", filtersOn && !matches);
+            if (filtersOn && !matches) pill.setAttribute("aria-disabled", "true"); else pill.removeAttribute("aria-disabled");
           }
-          b.hidden = active && !matches;
-          if (active) b.open = matches > 0;
+          b.hidden = filtersOn && !matches;
+          if (filtersOn) b.open = matches > 0;
           else if (preFilter) b.open = preFilter[i];
         });
-        if (!active) preFilter = null;
+        if (!filtersOn) preFilter = null;
       }
       for (const h of heads) {
         let el = h.nextElementSibling, vis = false;
