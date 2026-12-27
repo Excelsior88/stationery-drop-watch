@@ -770,8 +770,14 @@
     const empty = wrap.querySelector(".card-empty");
     const brands = [...wrap.querySelectorAll("details.brand-accordion")];
     brands.forEach(b => { const m = b.querySelector("summary [data-brand-count]"); b.dataset.fullTally = m ? m.textContent : ""; });
-    const cardShopLine = (c) => c.querySelector(".shop-names")
-      || [...c.querySelectorAll("p.muted.small")].find(p => /listings in stock/.test(p.textContent || ""));
+    const cardShopLine = (c) => {
+      const marked = c.querySelector("[data-shop-line]");
+      if (marked) return marked;
+      const line = c.querySelector(".shop-names")
+        || [...c.querySelectorAll("p.muted.small")].find(p => /listings in stock/.test(p.textContent || ""));
+      if (line) line.dataset.shopLine = "1";
+      return line;
+    };
     cards.forEach(c => {
       const tally = c.querySelector(".compare-tally");
       if (tally) tally.dataset.fullHtml = tally.innerHTML;

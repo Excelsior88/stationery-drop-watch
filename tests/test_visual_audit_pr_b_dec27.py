@@ -98,6 +98,14 @@ process.stdout.write(JSON.stringify({ parts, copy: F.filteredCardCopy(listings, 
         self.assertIn("All shops · 414 of 680 in stock", result["brand"])
         self.assertNotIn("100 in stock · 100 matching", result["brand"])
 
+    def test_v5_ink_shop_line_is_marked_so_clear_can_restore_it(self):
+        self.assertIn('c.querySelector("[data-shop-line]")', APP)
+        self.assertIn('line.dataset.shopLine = "1"', APP)
+        self.assertIn("shopLine.dataset.fullHtml", APP)
+        ink = (ROOT / "site" / "limited-edition-fountain-pen-ink" / "index.html").read_text(encoding="utf-8")
+        self.assertGreaterEqual(ink.count("See every shop listing"), 42)
+        self.assertIn("listings in stock or on preorder at", ink)
+
     def test_v5_sort_only_does_not_rewrite_unfiltered_copy(self):
         self.assertIn("const filtersOn = !!(qRaw.trim() || store || status || size || lang || country);", APP)
         self.assertIn("if (filtersOn) {", APP)
@@ -186,7 +194,8 @@ process.stdout.write(JSON.stringify({
         self.assertIn(".back-link{", PREFS)
         self.assertIn("background:#a8452e", PREFS)
         self.assertIn('data-size="flexible"', PREFS)
-        self.assertIn(".back-link", CSS)
+        self.assertNotIn(".email-prefs .btn", CSS)
+        self.assertNotIn("a.back-link", CSS)
         built = site.build_index()
         self.assertEqual(built.count("kit-signup-form"), 1)
         self.assertIn("<title>Hobonichi, dot grid and ink restock tracker · Drop Watch</title>", built)

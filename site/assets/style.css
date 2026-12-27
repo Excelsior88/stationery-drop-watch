@@ -1235,7 +1235,3 @@ nav a{white-space:nowrap}
   .report .stock td,.report .stock th{overflow-wrap:break-word;word-break:normal;hyphens:none}
   .report .stock td:not(:first-child),.report .stock th:not(:first-child){white-space:nowrap}
 }
-/* /api/email-prefs is a standalone document with inline CSS. These rules match that page:
-   filled primary actions stay .btn; Back to the site is a secondary text link. */
-.email-prefs .btn,a.btn.email-prefs-primary{background:#a8452e;color:#fff}
-.email-prefs .back-link,a.back-link{background:none;border:0;padding:0;color:#a8452e;text-decoration:underline;font-weight:600}
