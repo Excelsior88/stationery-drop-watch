@@ -63,7 +63,7 @@ const SECURITY = {
 
 function page(status, title, body) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} | Stationery Drop Watch</title>
-<style>@font-face{font-family:"Newsreader";src:url(/assets/fonts/newsreader-var.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-bold.woff2) format("woff2");font-weight:600 700;font-style:normal;font-display:swap}body{margin:0;background:#fbf6ec;color:#2d2a32;font:17px/1.55 "Liberation Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}main{max-width:640px;margin:8vh auto;padding:0 20px 3rem}h1{font-family:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:600;font-size:1.7rem;margin:0 0 .4em}a{color:#a8452e}.brand{font-size:1rem;margin-bottom:1.5rem}.btn{display:inline-block;margin-top:.8rem;padding:.55em 1.1em;background:#a8452e;color:#fff;border:0;border-radius:8px;text-decoration:none;font:600 1rem "Liberation Sans",system-ui,sans-serif;cursor:pointer}form{margin:1rem 0 0}label{display:block;margin:.45rem 0}input[type=email],input[type=search]{width:100%;padding:.45em .55em;font:inherit}fieldset{border:0;padding:0;margin:.8rem 0}.cf-turnstile{margin:.8rem 0 0}.note{background:#fff;border:1px solid #e4d8c4;border-radius:8px;padding:.7rem .85rem;margin:.8rem 0}.muted{color:#5c5660}.add-list{max-height:16rem;overflow:auto;border:1px solid #e4d8c4;border-radius:8px;padding:.4rem .7rem;background:#fff}</style></head>
+<style>@font-face{font-family:"Newsreader";src:url(/assets/fonts/newsreader-var.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Liberation Sans";src:url(/assets/fonts/liberation-sans-bold.woff2) format("woff2");font-weight:600 700;font-style:normal;font-display:swap}*,*::before,*::after{box-sizing:border-box}body{margin:0;background:#fbf6ec;color:#2d2a32;font:17px/1.55 "Liberation Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}main{max-width:640px;margin:8vh auto;padding:0 20px 3rem}h1{font-family:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:600;font-size:1.7rem;margin:0 0 .4em}a{color:#a8452e}.brand{font-size:1rem;margin-bottom:1.5rem}.btn{display:inline-block;margin-top:.8rem;padding:.55em 1.1em;background:#a8452e;color:#fff;border:0;border-radius:8px;text-decoration:none;font:600 1rem "Liberation Sans",system-ui,sans-serif;cursor:pointer}form{margin:1rem 0 0}label{display:block;margin:.45rem 0}input[type=email],input[type=search]{width:100%;max-width:100%;padding:.45em .55em;font:inherit}fieldset{border:0;padding:0;margin:.8rem 0;min-width:0}.cf-turnstile{margin:.8rem 0 0;width:100%;max-width:100%;min-width:min(100%,300px);overflow:visible}.cf-turnstile iframe{display:block;max-width:100%;border:0}.note{background:#fff;border:1px solid #e4d8c4;border-radius:8px;padding:.7rem .85rem;margin:.8rem 0}.muted{color:#5c5660}.add-list{max-height:16rem;overflow:auto;border:1px solid #e4d8c4;border-radius:8px;padding:.4rem .7rem;background:#fff}</style></head>
 <body><main><p class="brand"><a href="/">Stationery Drop Watch</a></p>${body}<p><a class="btn" href="${HOME}">Back to the site</a></p></main></body></html>`;
   return new Response(html, {
     status,
@@ -160,7 +160,7 @@ async function verifyTurnstile(request, env, token) {
 }
 
 function turnstileWidget() {
-  return `<div class="cf-turnstile" data-sitekey="${TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="compact"></div>
+  return `<div class="cf-turnstile" data-sitekey="${TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="flexible"></div>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>`;
 }
 
@@ -221,13 +221,32 @@ function eligibleCatalog() {
     .sort((a, b) => a.label.localeCompare(b.label) || a.id.localeCompare(b.id));
 }
 
+function searchTokens(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+function itemSearchHaystack(row) {
+  return searchTokens(String(row.label || "") + " " + String(row.id || "")).join(" ");
+}
+
 function matchingEligible(query, held) {
   const q = String(query || "").trim().toLowerCase();
+  const tokens = searchTokens(q);
   const heldSet = new Set(held);
   const rows = eligibleCatalog().filter((row) => !heldSet.has(row.id));
-  const matched = q
-    ? rows.filter((row) => row.label.toLowerCase().includes(q) || row.id.toLowerCase().includes(q))
-    : rows;
+  const matched = !q
+    ? rows
+    : tokens.length
+      ? rows.filter((row) => {
+        const hay = itemSearchHaystack(row);
+        return tokens.every((tok) => hay.includes(tok));
+      })
+      : [];
   return { q, total: matched.length, rows: matched.slice(0, ADD_MATCH_LIMIT) };
 }
 

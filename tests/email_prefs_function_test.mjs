@@ -112,6 +112,11 @@ assert.equal(r.status, 200);
 assert.equal(calls.length, 0);
 assert.match(t, /Manage existing alerts/);
 assert.match(t, /name="action" value="request"/);
+assert.match(t, /class="cf-turnstile"/);
+assert.match(t, /data-size="flexible"/);
+assert.doesNotMatch(t, /data-size="compact"/);
+assert.match(t, /\.cf-turnstile\{[^}]*min-width:min\(100%,300px\)/);
+assert.match(t, /\.cf-turnstile iframe\{[^}]*max-width:100%/);
 assert.doesNotMatch(t, /name="email" value=/);
 
 reset();
@@ -136,6 +141,10 @@ assert.doesNotMatch(t, /a@b.co/);
 assert.match(t, /name="mode" value="daily"/);
 assert.match(t, /Confirm/);
 assert.match(t, /class="cf-turnstile"/);
+assert.match(t, /data-size="flexible"/);
+assert.doesNotMatch(t, /data-size="compact"/);
+assert.match(t, /\.cf-turnstile\{[^}]*max-width:100%/);
+assert.match(t, /\.cf-turnstile iframe\{[^}]*max-width:100%/);
 assert.equal(r.headers.get("cache-control"), "no-store");
 assert.match(r.headers.get("content-security-policy"), /form-action 'self'/);
 assert.equal(r.headers.get("set-cookie"), null);
@@ -654,6 +663,70 @@ t = await r.text();
 assert.equal(r.status, 200);
 assert.match(t, /Original A6 book \(English\)|original-a6-en/);
 assert.match(t, /name="items\[\]" value="original-a6-en"/);
+
+// Multi-word item search ignores punctuation between label parts and matches every token.
+reset();
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 27596425, name: "instant-alerts" },
+];
+const searchTok = await mint({ email: "a@b.co", purpose: "manage" });
+r = await get("?token=" + encodeURIComponent(searchTok));
+t = await r.text();
+assert.equal(r.status, 200);
+assert.match(t, /data-size="flexible"/);
+assert.doesNotMatch(t, /data-size="compact"/);
+assert.match(t, /\*,\*::before,\*::after\{box-sizing:border-box\}/);
+assert.match(t, /input\[type=email\],input\[type=search\]\{width:100%;max-width:100%/);
+assert.match(t, /\.cf-turnstile\{[^}]*width:100%;max-width:100%/);
+assert.match(t, /\.cf-turnstile iframe\{[^}]*max-width:100%/);
+
+async function searchItems(qs) {
+  const res = await get("?token=" + encodeURIComponent(searchTok) + "&q=" + encodeURIComponent(qs));
+  const html = await res.text();
+  assert.equal(res.status, 200, qs);
+  return html;
+}
+function addIds(html) {
+  return [...html.matchAll(/data-add-item="([^"]+)"/g)].map((m) => m[1]);
+}
+
+t = await searchItems("leo lionni");
+assert.ok(addIds(t).includes("weeks-lionni-frederick"), "leo lionni");
+assert.match(t, /Weeks · Leo Lionni: Frederick \(Poet\)/);
+
+t = await searchItems("weeks leo lionni");
+assert.ok(addIds(t).includes("weeks-lionni-frederick"), "weeks leo lionni");
+assert.match(t, /name="items\[\]" value="weeks-lionni-frederick"/);
+assert.doesNotMatch(t, /No eligible items match that search/);
+
+t = await searchItems("lionni leo weeks");
+assert.ok(addIds(t).includes("weeks-lionni-frederick"), "reversed word order");
+
+t = await searchItems("WeEkS LeO LiOnNi");
+assert.ok(addIds(t).includes("weeks-lionni-frederick"), "mixed case");
+
+t = await searchItems("weeks · leo lionni: frederick (poet)");
+assert.ok(addIds(t).includes("weeks-lionni-frederick"), "punctuation in query");
+
+t = await searchItems("weeks lionni-frederick");
+assert.ok(addIds(t).includes("weeks-lionni-frederick"), "hyphenated id tokens");
+
+t = await searchItems("weeks rhodia");
+assert.ok(!addIds(t).includes("weeks-lionni-frederick"), "non-matching multi-word");
+assert.match(t, /No eligible items match that search/);
+
+t = await searchItems("leo lionni planner");
+assert.ok(!addIds(t).includes("weeks-lionni-frederick"), "extra non-matching token");
+assert.match(t, /No eligible items match that search/);
+
+t = await searchItems("···");
+assert.equal(addIds(t).length, 0);
+assert.match(t, /No eligible items match that search/);
+
+t = await searchItems("weeks");
+assert.ok(addIds(t).length <= 25);
+assert.ok(addIds(t).length > 0);
 
 const loadedNamed = loadedFrom(await (await get("?token=" + encodeURIComponent(namedTok))).text());
 r = await post([
