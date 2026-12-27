@@ -215,6 +215,9 @@ table.stock{width:100%;border-collapse:collapse;font-size:.93rem}
 .stock tbody tr:hover{background:#fdf8ee}
 .stock td a{text-decoration:none;color:var(--ink);font-weight:500}
 .stock td a:hover{color:var(--accent)}
+.stock td.shop-action a,a.shop-action,.compare-shops a.shop-action{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.stock td.shop-action a:hover,a.shop-action:hover,.compare-shops a.shop-action:hover{color:var(--accent-2);text-decoration-thickness:2px}
+.stock td.shop-action a::after,a.shop-action::after,.compare-shops a.shop-action::after{content:" \2192"}
 .stock .sub{display:block;font-size:.8rem;color:var(--ink-2)}
 .stock .official-note{margin-top:3px;font-style:italic;line-height:1.3;overflow-wrap:anywhere}
 .badge{display:inline-block;white-space:nowrap;font-size:.76rem;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid}
@@ -283,10 +286,10 @@ button:hover,.btn:hover{background:var(--accent-2);color:#fff}
 .signup-form.item-mode .strip-cadence-options{grid-template-columns:1fr}
 .signup-strip .item-cadence-note{margin:6px 0 0;font:400 .8rem/1.38 var(--sans);color:var(--ink-2)}
 .signup-strip .item-cadence-note[hidden]{display:none}
-.alert-item-btn{display:inline-block;margin:2px 0 4px;padding:3px 10px;min-height:0;font:600 .78rem var(--sans);background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px}
+.alert-item-btn{display:inline-flex;align-items:center;justify-content:center;margin:4px 0 6px;padding:8px 14px;min-height:44px;min-width:44px;font:650 .86rem/1.2 var(--sans);background:#fff;color:var(--accent);border:1.5px solid var(--accent);border-radius:10px;box-sizing:border-box;cursor:pointer}
 .alert-item-btn:hover,.alert-item-btn[aria-pressed="true"],.alert-item-btn.is-added{background:var(--accent);color:#fff}
 .item-alert-cta{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
-.compare-head .alert-item-btn{margin-left:6px}
+.compare-head .alert-item-btn{margin-left:6px;vertical-align:middle}
 .signup-strip .strip-fine{margin:6px 0 0}
 .signup-strip .strip-note{margin:0;font:400 .8rem/1.38 var(--sans);color:var(--ink-2)}
 .signup-strip .strip-agree{margin:2px 0 0;font:400 .8rem/1.38 var(--sans);color:var(--ink-2);overflow-wrap:break-word}
@@ -631,7 +634,7 @@ nav a:focus-visible,button:focus-visible,.btn:focus-visible,.btn-ghost:focus-vis
 .obs-flag{display:inline-block;margin-left:6px;font-size:.75rem;font-weight:650}
 .obs-failed{color:var(--st-unknown)}
 .obs-stale{color:var(--mustard)}
-.shop-action{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+.shop-action{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .row-fold{margin:8px 0}
 .row-fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .buy-decision{margin:0 0 12px}
@@ -642,6 +645,7 @@ nav a:focus-visible,button:focus-visible,.btn:focus-visible,.btn-ghost:focus-vis
 @media (max-width:700px){
   table.stock td .sub.variant{display:block}
   table.stock td,table.stock .shop-action a{min-height:44px}
+  .alert-item-btn{min-height:44px;min-width:44px}
 }
 @media (max-width:760px){
   .just-item .feed-body{font-size:.95rem}
@@ -755,6 +759,9 @@ table.stock.compare thead th{vertical-align:top}
 .compare-head h2 a,.compare-head h3 a{color:var(--ink);text-decoration:none}
 .compare-head h2 a:hover,.compare-head h3 a:hover{color:var(--accent)}
 .compare-tally{margin:0 0 4px}
+.compare-tally .tally-primary{display:block;font-weight:650;color:var(--ink)}
+.compare-tally .tally-secondary{display:block;margin-top:2px;font-weight:500;color:var(--ink-2);font-size:.92em}
+.shop-names a.see-every-shop{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
 .compare-shops{list-style:none;margin:8px 0 0;padding:0}
 .compare-shops li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;padding:6px 0;border-top:1px dashed var(--line)}
 .compare-shop{flex:1 1 180px;min-width:0}
@@ -774,9 +781,11 @@ nav.brand-jump{justify-content:flex-start;gap:8px}
 .brand-jump-label{font:600 .8rem/1.2 var(--sans);letter-spacing:.02em;color:var(--ink-2);margin-right:2px}
 a.brand-pill{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-height:44px;min-width:0;max-width:100%;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 .85rem/1.25 var(--sans);text-decoration:none;align-content:center}
 .brand-jump{min-width:0;max-width:100%}
-.brand-pill-name,.brand-pill-count{min-width:0;overflow-wrap:anywhere}
+.brand-pill-name,.brand-pill-count{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+nav.brand-jump a.brand-pill,nav.brand-jump .brand-pill-name,nav.brand-jump .brand-pill-count{white-space:normal}
 a.brand-pill:hover,a.brand-pill:focus-visible{border-color:var(--ink);background:var(--paper-2)}
 .brand-pill-count{font-weight:500;font-size:.78rem;color:var(--ink-2)}
+.fam-block>summary .fam-meta{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
 a.brand-pill.is-empty{opacity:.45;pointer-events:none}
 .brand-accordion>summary::before{transition:transform .2s ease,top .2s ease}
 .brand-accordion .compare:first-child,.brand-accordion .fam-products>.compare:first-of-type{border-top:0}
@@ -1226,3 +1235,7 @@ nav a{white-space:nowrap}
   .report .stock td,.report .stock th{overflow-wrap:break-word;word-break:normal;hyphens:none}
   .report .stock td:not(:first-child),.report .stock th:not(:first-child){white-space:nowrap}
 }
+/* /api/email-prefs is a standalone document with inline CSS. These rules match that page:
+   filled primary actions stay .btn; Back to the site is a secondary text link. */
+.email-prefs .btn,a.btn.email-prefs-primary{background:#a8452e;color:#fff}
+.email-prefs .back-link,a.back-link{background:none;border:0;padding:0;color:#a8452e;text-decoration:underline;font-weight:600}

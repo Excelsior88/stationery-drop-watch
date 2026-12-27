@@ -41,7 +41,7 @@ async function run() {
     check("interactive Atlas tally uses that shop's listings", /Atlas Stationers/.test(state.tally) && /2 of 3 listings in stock/.test(state.tally), state.tally);
     check("interactive Atlas tally labels the global total", /All shops/.test(state.tally) && /35 of 54/.test(state.tally), state.tally);
     check("interactive Atlas tally does not call listings shops", !/2 matching shops/.test(state.tally), state.tally);
-    check("interactive shop line uses Atlas listing counts", /Atlas Stationers/.test(state.shopLine) && /2 of 3/.test(state.shopLine) && !/35 of 54 listings in stock or on preorder at Atlas/.test(state.shopLine), state.shopLine);
+    check("interactive shop line keeps a clean listing link", /See every shop listing/.test(state.shopLine) && !/Atlas Stationers/.test(state.shopLine) && !/2 of 3/.test(state.shopLine), state.shopLine);
 
     await page.click("[data-filter=reset]");
     await page.waitForFunction(() => !location.search);

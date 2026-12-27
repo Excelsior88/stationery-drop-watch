@@ -106,7 +106,7 @@ class SingleItemAlertTests(unittest.TestCase):
         self.assertIn("daily.disabled = true", js)
         self.assertIn("ITEM_WATCH_LIMIT = 10", js)
         self.assertIn('input.name = "items[]"', js)
-        self.assertIn('btn.textContent = on ? "Added"', js)
+        self.assertIn('btn.textContent = on ? "On watchlist"', js)
         self.assertIn("sdw-draft-watchlist", js)
         self.assertNotIn("localStorage.setItem(\"sdw-draft-email\"", js)
         css = (ROOT / "site/assets/style.css").read_text(encoding="utf-8")
