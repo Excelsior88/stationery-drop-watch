@@ -1308,39 +1308,54 @@ def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None,
     id="alerts", so "#alerts" links work on every page. Every page has at most one signup form.
     Every box carries the TAGLINE kicker except the home hero, whose h1 already says it.
     preselect is a tag slug to tick by default on a tracker page; otherwise every tracker is ticked.
-    compact adds signup-bar (tighter padding) and does not change fields or ids."""
+    compact adds signup-bar (tighter padding) and does not change fields or ids.
+    The form sits in a disclosure that loads collapsed; #alerts, Add to watchlist, and
+    form status messages expand it."""
     d_label, d_note = SIGNUP_COPY[kind]
     label, note = label or d_label, note or d_note
     sid = "alerts"
     eid = "email-top"
     extra = " signup-bar" if compact else ""
-    kicker_html = f'<p class="strip-kicker">{E(kicker)}</p>\n  ' if kicker else ""
+    kicker_html = f'<p class="strip-kicker">{E(kicker)}</p>\n    ' if kicker else ""
     # Owner approved, card t2552s11381, 2026-12-05: one tip line directly below the sign-up box.
     tip = f"\n{TIP_LINE}"
     boxes = "".join(
         f'<label class="strip-check"><input type="checkbox" name="tags[]" value="{tid}" id="{sid}-tag-{slug}"'
         f'{" checked" if (preselect is None or preselect == slug) else ""}> {E(name)}</label>'
         for slug, tid, name in KIT_TAGS)
-    # Owner-approved cadence copy. Instant is the default.
+    # Instant is the default. Descriptions stay one line so the expanded bar stays compact.
     cadence = (
         f'<fieldset class="strip-cadence"><legend>How often should we email you?</legend>'
         f'<div class="strip-cadence-options">'
         f'<label class="strip-radio"><input type="radio" name="cadence" value="instant" id="{sid}-cadence-instant" checked>'
         f'<span class="strip-radio-copy"><span class="strip-radio-label">Instant alerts</span>'
-        f'<span class="strip-radio-desc">Every restock right away — can mean multiple emails per day when items drop.</span></span></label>'
+        f'<span class="strip-radio-desc">Every restock, right away</span></span></label>'
         f'<label class="strip-radio strip-radio-daily"><input type="radio" name="cadence" value="daily" id="{sid}-cadence-daily">'
-        f'<span class="strip-radio-copy"><span class="strip-radio-label">Daily roundup</span>'
-        f'<span class="strip-radio-desc">Once-a-day evening roundup (8:30 PM ET) — a single email covering only the trackers you picked, with what\'s still in stock and what\'s already sold out.</span></span></label>'
+        f'<span class="strip-radio-copy"><span class="strip-radio-label">Daily roundup (8:30 PM ET)</span>'
+        f'<span class="strip-radio-desc">One evening email</span></span></label>'
         f'</div>'
         f'<p class="item-cadence-note" hidden>Item alerts need Instant delivery, so they go out right away when those items restock. Your previous Daily or Instant choice returns when the draft list is empty.</p>'
         f'</fieldset>')
     watch_hint = ("Pick whole trackers, or click Add to watchlist on up to 10 products to get instant alerts for just those items."
                   if item_watch else "Pick whole trackers for restock emails. This page uses whole-tracker alerts.")
+    bar_heading = "Get restock emails"
+    bar_line = "Instant alerts or 8:30 PM ET daily roundup · whole trackers or up to 10 items"
     return f"""<section class="signup-strip{extra}" id="{sid}" aria-label="{E(label)}">
-  {kicker_html}<form class="signup-form kit-signup-form" action="{SIGNUP_ACTION}" method="post" data-turnstile="1">
+  <details class="signup-disclosure">
+    <summary class="signup-disclosure-summary">
+      <span class="signup-bar-copy">
+        <span class="signup-bar-heading">{E(bar_heading)}</span>
+        <span class="signup-bar-line">{bar_line}</span>
+        <span class="signup-draft-badge" hidden></span>
+      </span>
+      <span class="signup-disclosure-toggle">
+        <span class="signup-toggle-closed">Set up alerts ▾</span>
+        <span class="signup-toggle-open">Close ▴</span>
+      </span>
+    </summary>
+    <div class="signup-disclosure-body">
+    {kicker_html}<form class="signup-form kit-signup-form" action="{SIGNUP_ACTION}" method="post" data-turnstile="1">
     <label class="strip-label" for="{eid}">{E(label)}</label>
-    <div class="signup-step" data-step="1">
-      <p class="signup-step-kicker">Step 1</p>
       <fieldset class="strip-trackers"><legend>What would you like to watch?</legend>{boxes}<p class="strip-item-hint">{E(watch_hint)}</p></fieldset>
       <div class="draft-scope" hidden>
         <p class="draft-scope-copy">A saved watchlist draft is on this device. Choose whether this form submits that draft or this page's tracker alerts.</p>
@@ -1359,28 +1374,26 @@ def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None,
       </div>
       <input type="hidden" name="item" value="">
       <div class="item-watch-fields" hidden></div>
-    </div>
-    <div class="signup-step" data-step="2">
-      <p class="signup-step-kicker">Step 2</p>
       {cadence}
-    </div>
-    <div class="signup-step" data-step="3">
-      <p class="signup-step-kicker">Step 3</p>
-      <p class="signup-step-legend">Where should we send alerts?</p>
+      <div class="signup-email-row">
       <input id="{eid}" type="email" name="email_address" aria-label="{E(label)}" placeholder="you@example.com" required autocomplete="email">
-      <p class="signup-summary" aria-live="polite">We'll email the trackers and cadence you picked above.</p>
-      <p class="signup-confirm-note">We'll email you a confirmation link. You aren't on the list until you click it.</p>
-      <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="compact"></div>
       <button type="submit">Notify me</button>
+      </div>
+      <p class="signup-summary" aria-live="polite">We'll email the trackers and cadence you picked above.</p>
+      <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-appearance="interaction-only" data-theme="light" data-size="flexible"></div>
       <p class="signup-status" role="status" aria-live="polite" hidden></p>
-    </div>
   </form>
   <div class="strip-fine">
-  <p class="strip-note">{E(note)} Emails are sent via <a href="https://kit.com" target="_blank" rel="noopener">Kit</a>.</p>
+  <p class="signup-confirm-note strip-manage">We'll email you a confirmation link. You aren't on the list until you click it. <a href="/api/email-prefs">Manage existing alerts</a></p>
   <p class="strip-agree">By signing up, you agree to our <a href="terms/">Terms</a> (personal use only, no reselling or bots) and <a href="privacy/">Privacy notice</a>.</p>
-  <p class="strip-manage"><a href="/api/email-prefs">Manage existing alerts</a></p>
+  <details class="signup-legal">
+    <summary>About these emails</summary>
+    <p class="strip-note">{E(note)} Emails are sent via <a href="https://kit.com" target="_blank" rel="noopener">Kit</a>.</p>
+  </details>
   </div>
+    </div>
+  </details>
 </section>{tip}"""
 
 def item_alert_button(cid, label=None, text="Add to watchlist"):
