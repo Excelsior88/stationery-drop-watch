@@ -458,6 +458,18 @@ def group_toggle_html():
             '<button type="button" class="group-toggle" data-group-toggle hidden>Expand all</button>'
             '</div>')
 
+def filter_compact_open():
+    """Mobile/short-viewport sticky bar. Hidden until JS marks the document; the full controls stay usable without JS."""
+    return ('<div class="filter-bar-compact">'
+            '<button type="button" class="filter-panel-toggle" aria-expanded="false" aria-controls="filter-panel">Filters</button>'
+            '<p class="filter-match" data-filter-match></p>'
+            '<button type="button" class="filter-clear-compact" hidden>Clear</button>'
+            '</div>'
+            '<div class="filter-panel" id="filter-panel">')
+
+def filter_compact_close():
+    return "</div>"
+
 def names_and(n):
     return ", ".join(n[:-1]) + " and " + n[-1] if len(n) > 1 else "".join(n)
 
@@ -1963,6 +1975,7 @@ def tracker_block(prods, rows, search_hint, other_opt="", extra="", prefix=""):
     return f"""<section class="card" id="tracker">
       <div class="section-head"><h2>Every listing we track</h2><p class="muted small"><span id="count"></span> · {checked_line(prods)}</p></div>
       <form class="filters" id="filters" role="search" aria-label="Filters" onsubmit="return false">
+        {filter_compact_open()}
         <label class="grow">Search<input id="f-q" type="search" placeholder="Search design or shop…" aria-label="Search design or shop, for example {E(search_hint.rstrip("…"))}" autocomplete="off"></label>
         <label class="filter-instock"><input type="checkbox" id="f-instock" value="1"> In stock only</label>
         <label class="filter-sort">Sort<select id="f-sort" aria-label="Sort listings">
@@ -1987,6 +2000,7 @@ def tracker_block(prods, rows, search_hint, other_opt="", extra="", prefix=""):
         <div class="filter-chips" id="filter-chips" hidden></div>
         <button type="button" class="filter-reset" id="f-reset">Clear all</button>
         {group_toggle_html()}
+        {filter_compact_close()}
       </form>
       {lang_note}
       {prefix}
@@ -2594,7 +2608,7 @@ def scan_warning(prods):
 
 def how_we_check(prods):
     """Coverage detail sits behind a disclosure so the homepage intro stays short."""
-    return f'''<details class="how-check" id="how-we-check">
+    return f'''<details class="how-check" id="how-we-check" open>
   <summary>How we check stock</summary>
   <p>We read each shop's public product data {CHECK_FREQ}. A listing we could not check stays marked unresolved instead of guessed as in stock or sold out. <span class="time-zone-note">Times are labeled Eastern Time.</span></p>
   {trust_strip(prods)}
@@ -4468,6 +4482,7 @@ def list_filter(ls, hint, require_two_languages=False, language=True):
             lang_note = '<p class="muted small filter-note">Language is taken from the shop\'s own title. Listings that don\'t name one stay under All languages.</p>'
     country_label = country_filter_label((sid for sid, _ in seen), 'data-filter="country"')
     return f"""<form class="filters page-filter card-filter" id="filters" role="search" aria-label="Filters" onsubmit="return false">
+      {filter_compact_open()}
       <label class="grow">Search<input data-filter="q" type="search" placeholder="Search design or shop…" aria-label="Search design or shop, for example {E(hint.rstrip("…"))}" autocomplete="off"></label>
       <label class="filter-instock"><input type="checkbox" data-filter="instock" value="1"> In stock only</label>
       <label class="filter-sort">Sort<select data-filter="sort" aria-label="Sort listings">
@@ -4490,6 +4505,7 @@ def list_filter(ls, hint, require_two_languages=False, language=True):
       <div class="filter-chips" data-filter="chips" hidden></div>
       <button type="button" class="filter-reset" data-filter="reset">Clear all</button>
       {group_toggle_html()}
+      {filter_compact_close()}
     </form>
     {lang_note}"""
 

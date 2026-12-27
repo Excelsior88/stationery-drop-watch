@@ -101,7 +101,7 @@ class TrackerAccentAndFilterTests(unittest.TestCase):
         self.assertIn("In stock only", block)
         self.assertIn("Recently restocked", block)
         self.assertIn('<details class="filter-more" open>', block)
-        self.assertIn('matchMedia("(max-width: 640px)")', APP)
+        self.assertIn('matchMedia("(max-width: 900px), (max-height: 520px)")', APP)
 
 
 class GuidePolishTests(unittest.TestCase):
