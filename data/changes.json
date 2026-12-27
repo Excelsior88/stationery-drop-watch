@@ -18433,5 +18433,32 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-27T16:46:53+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-27T16:46:53+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Cousin Avec A5 books, 2-book set (Japanese)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_avec/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-27T16:47:03+00:00",
+  "store_id": "baum",
+  "store": "Baum-kuchen",
+  "label": "Weeks · Colors: Sea Glass",
+  "url": "https://www.baum-kuchen.net/products/hobonichi-2027-weeks-colors-english?variant=43545928269891",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
