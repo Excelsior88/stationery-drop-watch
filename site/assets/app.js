@@ -1,27 +1,104 @@
 // Stationery Drop Watch: client-side table filtering. The check time is shown once per table (build_site.py).
 (function () {
+  if (document.documentElement && document.documentElement.classList) {
+    document.documentElement.classList.add("has-js");
+  }
   if (window.DropWatchTime) window.DropWatchTime.showLocalTimes(document);
   const mast = document.querySelector(".masthead");
   const filterBar = document.querySelector("#filters");
-  if (mast || filterBar) {
-    const pinMast = () => {
-      if (mast) document.documentElement.style.setProperty("--mast", Math.ceil(mast.getBoundingClientRect().height) + "px");
-      if (filterBar) document.documentElement.style.setProperty("--filter-h", Math.ceil(filterBar.getBoundingClientRect().height) + "px");
+  const compactMq = window.matchMedia ? window.matchMedia("(max-width: 900px), (max-height: 520px)") : null;
+  const isCompactFilters = () => !!(compactMq && compactMq.matches);
+  const pinMast = () => {
+    if (mast) document.documentElement.style.setProperty("--mast", Math.ceil(mast.getBoundingClientRect().height) + "px");
+    if (filterBar) {
+      document.documentElement.style.setProperty("--filter-h", Math.ceil(filterBar.getBoundingClientRect().height) + "px");
+    }
+  };
+  window.DropWatchPinChrome = pinMast;
+  window.DropWatchStickyOffset = () => {
+    pinMast();
+    const mastH = mast ? mast.getBoundingClientRect().height : 0;
+    const filterH = filterBar ? filterBar.getBoundingClientRect().height : 0;
+    return Math.ceil(mastH + filterH + 16);
+  };
+  window.DropWatchRevealHash = (el) => {
+    if (!el) return;
+    const fold = el.closest("details.group-fold");
+    const heading = (fold && (fold.querySelector("summary h2, summary .fam-name") || fold.querySelector("summary")))
+      || el.querySelector(".compare-head h2, .compare-head h3, h2, h3")
+      || el;
+    const go = () => {
+      const offset = window.DropWatchStickyOffset();
+      const top = heading.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo(0, Math.max(0, Math.round(top)));
     };
+    go();
+    requestAnimationFrame(go);
+    setTimeout(go, 50);
+    setTimeout(go, 250);
+  };
+  if (mast || filterBar) {
     pinMast();
     window.addEventListener("resize", pinMast);
-    if (filterBar && typeof ResizeObserver !== "undefined") new ResizeObserver(pinMast).observe(filterBar);
+    if (typeof ResizeObserver !== "undefined") {
+      if (mast) new ResizeObserver(pinMast).observe(mast);
+      if (filterBar) new ResizeObserver(pinMast).observe(filterBar);
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(pinMast).catch(() => {});
   }
-  // Desktop CSS hides the Filters summary, so <details class="filter-more"> must stay open above 640px.
-  // Collapse it only on narrow phones; reopen if the viewport grows past 640px.
+  // Compact CSS hides the Filters summary on phones and short viewports, so <details class="filter-more">
+  // stays open there and the panel itself is the collapse. Desktop keeps the summary hidden and the details open.
   (function () {
     const details = document.querySelectorAll("details.filter-more");
     if (!details.length || !window.matchMedia) return;
-    const mq = window.matchMedia("(max-width: 640px)");
-    const sync = () => { details.forEach(el => { el.open = !mq.matches; }); };
+    const mq = window.matchMedia("(max-width: 900px), (max-height: 520px)");
+    const sync = () => { details.forEach(el => { el.open = true; }); };
     sync();
     if (mq.addEventListener) mq.addEventListener("change", sync);
     else if (mq.addListener) mq.addListener(sync);
+  })();
+  (function () {
+    const form = document.querySelector("#filters");
+    if (!form) return;
+    const toggle = form.querySelector(".filter-panel-toggle");
+    const panel = form.querySelector(".filter-panel");
+    const clearBtn = form.querySelector(".filter-clear-compact");
+    const matchEl = form.querySelector("[data-filter-match]");
+    if (!toggle || !panel) return;
+    const setOpen = (open) => {
+      const y = window.scrollY;
+      form.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      pinMast();
+      window.scrollTo(0, y);
+      requestAnimationFrame(() => window.scrollTo(0, y));
+    };
+    toggle.addEventListener("click", () => setOpen(!form.classList.contains("is-open")));
+    if (clearBtn) clearBtn.addEventListener("click", () => {
+      const reset = form.querySelector("#f-reset, [data-filter=reset]");
+      if (reset) reset.click();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && form.classList.contains("is-open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    const syncCompact = () => {
+      if (!isCompactFilters()) setOpen(false);
+      pinMast();
+    };
+    if (compactMq) {
+      if (compactMq.addEventListener) compactMq.addEventListener("change", syncCompact);
+      else if (compactMq.addListener) compactMq.addListener(syncCompact);
+    }
+    window.DropWatchSyncFilterChrome = (info) => {
+      const n = info && info.activeCount ? info.activeCount : 0;
+      toggle.textContent = n ? ("Filters (" + n + ")") : "Filters";
+      if (matchEl) matchEl.textContent = (info && info.matchText) || "";
+      if (clearBtn) clearBtn.hidden = false;
+    };
+    window.DropWatchSyncFilterChrome({ activeCount: 0, matchText: "" });
   })();
   // The Hobonichi tracker moved from the homepage to its own page. Old links such as /#listings, /#tracker or
   // /?product=x#tracker can't be redirected by the server (the part after # never reaches it), so forward them here.
@@ -525,6 +602,19 @@
       renderChips();
       const countEl = $("count");
       if (countEl) countEl.textContent = `Showing ${n} of ${out.length} matching listings in ${groups.length} ${groups.length === 1 ? "product" : "products"} (${rows.filter(r => r.st !== "link_only").length} tracked${rows.some(r => r.st === "link_only") ? ", " + rows.filter(r => r.st === "link_only").length + " link only" : ""})`;
+      if (window.DropWatchSyncFilterChrome) {
+        let activeCount = 0;
+        Object.keys(f).forEach(k => {
+          if (k === "sort") { if (f[k].value && f[k].value !== "status") activeCount++; return; }
+          if (k === "status" && instockEl && instockEl.checked) return;
+          if (f[k] && (f[k].value || "").trim()) activeCount++;
+        });
+        if (instockEl && instockEl.checked) activeCount++;
+        window.DropWatchSyncFilterChrome({
+          activeCount,
+          matchText: groups.length + (groups.length === 1 ? " product" : " products"),
+        });
+      }
       const toggleBtn = document.querySelector("#tracker [data-group-toggle]") || document.querySelector("[data-group-toggle]");
       bindGroupToggle(toggleBtn, box.closest("#tracker") || document);
     }
@@ -893,6 +983,21 @@
       if (skipHash) skipHash = false;
       else { openGroupHash(!hashScrolled); hashScrolled = true; }
       renderPageChips();
+      if (window.DropWatchSyncFilterChrome) {
+        let activeCount = 0;
+        if (qEl && qEl.value.trim()) activeCount++;
+        if (storeEl && storeEl.value) activeCount++;
+        if (statusEl && statusEl.value && !(instockEl && instockEl.checked && statusEl.value === "in_stock")) activeCount++;
+        if (sizeEl && sizeEl.value) activeCount++;
+        if (langEl && langEl.value) activeCount++;
+        if (countryEl && countryEl.value) activeCount++;
+        if (sortEl && sortEl.value && sortEl.value !== "status") activeCount++;
+        if (instockEl && instockEl.checked) activeCount++;
+        window.DropWatchSyncFilterChrome({
+          activeCount,
+          matchText: shown + " of " + cards.length,
+        });
+      }
       const toggleBtn = form.parentElement && form.parentElement.querySelector("[data-group-toggle]");
       bindGroupToggle(toggleBtn, wrap);
     };
@@ -944,18 +1049,18 @@
       schedule(true, 0);
     });
     window.addEventListener("hashchange", () => {
-      if (shopHash()) { filter(); const first = wrap.querySelector("details.group-fold:not([hidden])"); if (first) first.scrollIntoView({ block: "start" }); return; }
+      if (shopHash()) { filter(); const first = wrap.querySelector("details.group-fold:not([hidden])"); if (first) revealHash(first); return; }
       openGroupHash(true);
     });
     window.addEventListener("popstate", () => { read(); shopHash(); filter(); });
     filter();
     if (fromShop) {
       const first = wrap.querySelector("details.group-fold:not([hidden])");
-      if (first) first.scrollIntoView({ block: "start" });
+      if (first) revealHash(first);
     }
     const pid = new URLSearchParams(location.search).get("product");
     const target = pid && document.getElementById(pid);
-    if (target) target.scrollIntoView();
+    if (target) revealHash(target);
   }
   // A #anchor inside a closed group (a guide section, a family, a product) opens that group.
   const openLinkedDetails = (scroll) => {
@@ -973,13 +1078,18 @@
     if (scroll) revealHash(el);
   };
   function revealHash(el) {
-    const box = el.closest("details") || el;
-    const go = () => box.scrollIntoView({ block: "start" });
-    go();
-    requestAnimationFrame(go);
+    if (window.DropWatchRevealHash) window.DropWatchRevealHash(el);
+    else {
+      const box = el.closest("details") || el;
+      const go = () => box.scrollIntoView({ block: "start" });
+      go();
+      requestAnimationFrame(go);
+    }
   }
   window.addEventListener("hashchange", () => openLinkedDetails(true));
   openLinkedDetails(true);
+  window.addEventListener("load", () => openLinkedDetails(true));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => openLinkedDetails(true)).catch(() => {});
   // Horizontal scrollers cannot use viewport sticky, so pin only tables near the viewport.
   // IntersectionObserver keeps the nearby set; scroll only measures those tables.
   let pinQueued = 0;
@@ -1609,6 +1719,32 @@
 // (focus goes back to the summary). Both still open and close without JavaScript.
 (function () {
   const sel = "details.nav-dropdown, details.nav-menu";
+  const menu = document.querySelector("details.nav-menu");
+  const rootEl = document.documentElement;
+  const lockNav = () => {
+    if (!menu || !menu.open || !rootEl || !rootEl.classList || rootEl.classList.contains("nav-locked")) return;
+    rootEl.classList.add("nav-locked");
+  };
+  const unlockNav = () => {
+    if (rootEl && rootEl.classList) rootEl.classList.remove("nav-locked");
+  };
+  const blockBackgroundScroll = (e) => {
+    if (!rootEl || !rootEl.classList || !rootEl.classList.contains("nav-locked")) return;
+    const panel = menu && menu.querySelector(".site-nav-panel");
+    if (panel && panel.contains(e.target)) return;
+    e.preventDefault();
+  };
+  document.addEventListener("wheel", blockBackgroundScroll, { passive: false });
+  document.addEventListener("touchmove", blockBackgroundScroll, { passive: false });
+  const syncNavLock = () => {
+    if (menu && menu.open && window.matchMedia && window.matchMedia("(max-width: 900px)").matches) lockNav();
+    else unlockNav();
+  };
+  if (menu) menu.addEventListener("toggle", syncNavLock);
+  window.addEventListener("resize", () => {
+    if (menu && window.matchMedia && !window.matchMedia("(max-width: 900px)").matches && menu.open) menu.open = false;
+    syncNavLock();
+  });
   document.addEventListener("pointerdown", e => {
     document.querySelectorAll(sel + "[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; });
   });
@@ -1619,6 +1755,7 @@
       d.open = false;
       if (had) { const s = d.querySelector("summary"); if (s) s.focus(); }
     });
+    unlockNav();
   });
 })();
 
