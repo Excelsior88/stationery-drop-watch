@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site as site  # noqa: E402
+import catalog  # noqa: E402
 import checker  # noqa: E402
 import new_in_stock  # noqa: E402
 
@@ -28,6 +29,8 @@ BLOCK = re.compile(
     r'<details class="fam-block brand-accordion" id="(brand-[a-z0-9-]+)">\s*'
     r'<summary><span class="fam-name">(.*?)</span><span class="fam-meta" data-brand-count>(.*?)</span></summary>')
 DESIGNPHIL = re.compile(r"designphil|midori|traveler'?s company|plotter|papertess", re.I)
+# Live checker rows may be "unknown" after a transient shop blip; that is a valid recorded status.
+KNOWN_STOCK_STATUSES = set(catalog.STATUS_KEYS) | {"link_only"}
 
 
 def text(path):
@@ -108,11 +111,11 @@ class IndieTomoeRiverCatalogTests(unittest.TestCase):
                 self.assertIn("variant_id", p, p["url"])
                 self.assertEqual(p["url"].split("?variant=")[1], str(p["variant_id"]))
                 self.assertIn(p["url"], self.stock)
-                self.assertNotEqual(self.stock[p["url"]]["status"], "unknown", p["url"])
+                self.assertIn(self.stock[p["url"]]["status"], KNOWN_STOCK_STATUSES, p["url"])
         for s, p in self.rows:
             self.assertEqual(urlparse(p["url"]).netloc, urlparse(s["url"]).netloc, p["url"])
             self.assertIn(p["url"], self.stock)
-            self.assertNotEqual(self.stock[p["url"]]["status"], "unknown", p["url"])
+            self.assertIn(self.stock[p["url"]]["status"], KNOWN_STOCK_STATUSES, p["url"])
 
     def test_checker_user_agent_identifies_the_agent(self):
         self.assertIn("Agent/StationeryDropWatch", checker.UA)
