@@ -21,8 +21,25 @@ let sequenceStatus = 200;
 let failAddAfter = 0;
 let addCount = 0;
 let failRemove = false;
+let kitWritesNoop = false;
 const ITEM_IDS = {};
 let nextItemId = 92001;
+const TAG_NAMES = {
+  26280763: "hobonichi",
+  26280764: "dot-grid",
+  26280765: "inks",
+  27283429: "everyday-notebooks",
+  27299974: "field-notes",
+  27864106: "tomoe-river-planners",
+  27596425: "instant-alerts",
+  27596334: "daily-roundup",
+  91001: "instant:hobonichi",
+  91002: "instant:dot-grid",
+  91003: "instant:inks",
+  91004: "instant:everyday-notebooks",
+  91005: "instant:field-notes",
+  91006: "instant:tomoe-river-planners",
+};
 const MIRROR_IDS = {
   "instant:hobonichi": 91001,
   "instant:dot-grid": 91002,
@@ -64,15 +81,26 @@ globalThis.fetch = async (url, init = {}) => {
       id = ITEM_IDS[name];
     }
     if (!id) return json({ errors: ["unknown tag"] }, 422);
+    TAG_NAMES[id] = name;
     return json({ tag: { id, name } }, 200);
   }
   if (init.method === "POST" && /\/v4\/tags\/\d+\/subscribers\/7$/.test(url)) {
     addCount += 1;
     if (failAddAfter && addCount > failAddAfter) return json({ errors: ["unavailable"] }, 503);
+    if (!kitWritesNoop) {
+      const id = Number(url.match(/tags\/(\d+)/)[1]);
+      if (!subscriberTags.some((tag) => Number(tag.id) === id)) {
+        subscriberTags.push({ id, name: TAG_NAMES[id] || "" });
+      }
+    }
     return json({ subscriber: { id: 7 } }, 201);
   }
   if (init.method === "DELETE" && /\/v4\/tags\/\d+\/subscribers\/7$/.test(url)) {
     if (failRemove) return json({ errors: ["unavailable"] }, 503);
+    if (!kitWritesNoop) {
+      const id = String(url.match(/tags\/(\d+)/)[1]);
+      subscriberTags = subscriberTags.filter((tag) => String(tag.id) !== id);
+    }
     return new Response(null, { status: 204 });
   }
   if (init.method === "PUT" && /\/v4\/subscribers\/7$/.test(url)) return json({ subscriber: { id: 7 } }, 200);
@@ -98,6 +126,7 @@ const reset = () => {
   failAddAfter = 0;
   addCount = 0;
   failRemove = false;
+  kitWritesNoop = false;
   logs.length = 0;
 };
 const loadedFrom = (html) => {
@@ -456,8 +485,9 @@ assert.match(t, /id="prefs-cadence-daily"[^>]*disabled/);
 assert.match(t, /Item alerts need Instant delivery/);
 assert.match(t, /tracker checkboxes are paused/);
 assert.match(t, /Weeks · Colors: Midnight Blue/);
-assert.match(t, /While any watched item is checked, alerts stay Instant for those items only/);
-assert.match(t, /Uncheck all watched items to switch to whole-tracker or Daily alerts/);
+assert.match(t, /Item alerts need Instant delivery/);
+assert.match(t, /tracker checkboxes are paused/);
+assert.doesNotMatch(t, /While any watched item is checked, alerts stay Instant for those items only/);
 assert.match(t, /Find an eligible item to add/);
 assert.ok(kitCalls().every((c) => c.init.method === "GET"));
 
@@ -665,8 +695,9 @@ r = await post([
   ["cf-turnstile-response", "tok"],
 ]);
 t = await r.text();
-assert.equal(r.status, 400);
-assert.match(t, /expired or was already used/);
+assert.equal(r.status, 409);
+assert.match(t, /saved alerts changed or could not be confirmed/);
+assert.doesNotMatch(t, /Preference saved/);
 
 // SDW-08: human-readable held names, ineligible explanation, search/add, reject unknown ids.
 reset();
@@ -872,22 +903,33 @@ await assertManageReadFails(() => {
 });
 
 // Public email-request stays neutral when Kit reads are malformed.
-reset();
-lookupRaw = "{bad";
-r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
-t = await r.text();
-assert.equal(r.status, 502);
-assert.match(t, /couldn(?:'|&#39;)t update that preference|try again/i);
-assert.doesNotMatch(t, /a@b.co/);
-assert.doesNotMatch(t, /subscribed|not on (the|our) list|unknown address/i);
+async function requestReply(setup, email = "a@b.co") {
+  reset();
+  setup();
+  const res = await post([["action", "request"], ["email", email], ["cf-turnstile-response", "tok"]]);
+  return { status: res.status, text: await res.text(), sent: kitCalls().some((c) => /\/sequences\//.test(c.url)) };
+}
+const unknownReply = await requestReply(() => { lookup = { subscribers: [] }; }, "nobody@example.com");
+assert.equal(unknownReply.status, 200);
+assert.match(unknownReply.text, /If that address is subscribed and mail delivery is available, a management link is on its way/);
+assert.equal(unknownReply.sent, false);
 
-reset();
-lookup = { subscribers: [{ state: "active", email_address: "a@b.co" }] };
-r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
-t = await r.text();
-assert.equal(r.status, 502);
-assert.doesNotMatch(t, /a@b.co/);
-assert.ok(!kitCalls().some((c) => /\/sequences\//.test(c.url)));
+for (const setup of [
+  () => { lookupRaw = "{bad"; },
+  () => { lookup = { pagination: { has_next_page: false } }; },
+  () => { lookup = { subscribers: { id: 7 } }; },
+  () => { lookup = { subscribers: [{ state: "active", email_address: "a@b.co" }] }; },
+  () => { lookup = { subscribers: [{ id: 7, state: "active", email_address: "a@b.co" }], pagination: { has_next_page: true } }; },
+  () => { lookupStatus = 500; },
+]) {
+  const reply = await requestReply(setup);
+  assert.equal(reply.status, unknownReply.status);
+  assert.equal(reply.text, unknownReply.text);
+  assert.equal(reply.sent, false);
+  assert.doesNotMatch(reply.text, /a@b.co/);
+  assert.doesNotMatch(reply.text, /couldn(?:'|&#39;)t update that preference/);
+  assert.ok(logs.some((line) => /manage_email_send_failed/.test(line) && /lookup_failed/.test(line)));
+}
 
 // POST save shows success only after the Kit update is confirmed.
 reset();
@@ -912,6 +954,48 @@ t = await r.text();
 assert.equal(r.status, 502);
 assert.match(t, /Request a new management link/);
 assert.doesNotMatch(t, /Preference saved/);
+
+// Kit write acknowledgements without applying tags must not look like a successful save.
+reset();
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 27596425, name: "instant-alerts" },
+];
+kitWritesNoop = true;
+const noopSaveTok = await mint({ email: "a@b.co", purpose: "manage" });
+r = await get("?token=" + encodeURIComponent(noopSaveTok));
+t = await r.text();
+const loadedNoop = loadedFrom(t);
+r = await post([
+  ["token", noopSaveTok],
+  ["action", "manage"],
+  ["loaded", loadedNoop],
+  ["tags[]", "26280765"],
+  ["mode", "daily"],
+  ["cf-turnstile-response", "tok"],
+]);
+t = await r.text();
+assert.equal(r.status, 502);
+assert.match(t, /Request a new management link/);
+assert.doesNotMatch(t, /Preference saved/);
+assert.ok(subscriberTags.some((tag) => tag.id === 26280763));
+assert.ok(!subscriberTags.some((tag) => tag.id === 26280765));
+
+reset();
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 27596425, name: "instant-alerts" },
+  { id: 91001, name: "instant:hobonichi" },
+];
+kitWritesNoop = true;
+const noopCadenceTok = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
+r = await post([["token", noopCadenceTok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+t = await r.text();
+assert.equal(r.status, 502);
+assert.match(t, /Request a new management link/);
+assert.doesNotMatch(t, /Preference saved/);
+assert.ok(subscriberTags.some((tag) => tag.id === 27596425));
+assert.ok(!subscriberTags.some((tag) => tag.id === 27596334));
 
 console.error = origError;
 console.log("email-prefs function: all checks passed");

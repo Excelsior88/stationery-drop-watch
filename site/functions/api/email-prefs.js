@@ -319,7 +319,6 @@ ${overLimit}
   <fieldset><legend>Selected items</legend>
     <div class="selected-list" id="selected-item-list">${itemBoxes || `<p class="muted" id="selected-empty">No currently monitored individual items are selected.</p>`}</div>
     ${retired ? `<div class="note"><p>Some previously watched items are no longer monitored for individual alerts:</p><ul>${retired}</ul></div>` : ""}
-    <p>While any watched item is checked, alerts stay Instant for those items only. Uncheck all watched items to switch to whole-tracker or Daily alerts.</p>
     <p class="note item-limit-note" id="item-limit-note" hidden>You can watch up to 10 items at once. Uncheck extras, then save.</p>
   </fieldset>
   <fieldset><legend>Add eligible items</legend>
@@ -401,7 +400,7 @@ async function cadenceSwap(env, subId, mode) {
       if (removed.status !== 204 && removed.status !== 404 && !((removed.status === 200) && removed.jsonOk)) return false;
     }
     const confirmed = await listSubscriberTags(env, subId);
-    return !!confirmed;
+    return cadenceConfirmed(confirmed, "daily");
   }
   const held = new Set(tags.map((t) => String(t.id)));
   for (const [tid, slug] of Object.entries(TAG_SLUGS)) {
@@ -414,7 +413,28 @@ async function cadenceSwap(env, subId, mode) {
     if (!((mirrored.status === 200 || mirrored.status === 201) && mirrored.jsonOk)) return false;
   }
   const confirmed = await listSubscriberTags(env, subId);
-  return !!confirmed;
+  return cadenceConfirmed(confirmed, "instant");
+}
+
+function sameIdSet(left, right) {
+  const a = [...new Set((left || []).map(String))].sort();
+  const b = [...new Set((right || []).map(String))].sort();
+  return a.length === b.length && a.every((value, index) => value === b[index]);
+}
+
+function cadenceConfirmed(tags, mode) {
+  if (!tags) return false;
+  return selectionFromTags(tags).cadence === mode;
+}
+
+function manageConfirmed(tags, { tags: wantedTags = [], items = [], cadence = "instant" } = {}) {
+  if (!tags) return false;
+  const got = selectionFromTags(tags);
+  if (items.length) {
+    return sameIdSet(got.items, items) && got.cadence === "instant" && !got.trackers.length;
+  }
+  const wantedCadence = cadence === "daily" ? "daily" : "instant";
+  return !got.items.length && sameIdSet(got.trackers, wantedTags) && got.cadence === wantedCadence;
 }
 
 function saveFailedResponse() {
@@ -507,7 +527,10 @@ export async function onRequest(context) {
     if (!email) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
     try {
       const found = await findSubscriberByEmail(env, email);
-      if (found.error) return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
+      if (found.error) {
+        logManageSend("lookup_failed");
+        return page(200, "Check your email", `<h1>Check your email</h1><p>${esc(MSG.sent)}</p>`);
+      }
       const sub = found.sub;
       if (sub && sub.state === "active" && sub.id) {
         const minted = await mintPrefsToken(env, { email, purpose: "manage" });
@@ -606,7 +629,7 @@ export async function onRequest(context) {
           return saveFailedResponse();
         }
         const confirmed = await listSubscriberTags(env, sub.id);
-        if (!confirmed) {
+        if (!manageConfirmed(confirmed, { tags, items, cadence })) {
           console.error(JSON.stringify({ event: "prefs_save_failed", reason: "unconfirmed" }));
           return saveFailedResponse();
         }
