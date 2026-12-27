@@ -23,8 +23,12 @@
   };
   window.DropWatchRevealHash = (el) => {
     if (!el) return;
+    const brand = (el.matches && (el.matches("details.brand-accordion") || (el.id && el.id.indexOf("brand-") === 0 && el.tagName === "DETAILS")))
+      ? el
+      : null;
     const fold = el.closest("details.group-fold");
-    const heading = (fold && (fold.querySelector("summary h2, summary .fam-name") || fold.querySelector("summary")))
+    const heading = (brand && (brand.querySelector(":scope > summary") || brand))
+      || (fold && (fold.querySelector("summary h2, summary .fam-name") || fold.querySelector("summary")))
       || el.querySelector(".compare-head h2, .compare-head h3, h2, h3")
       || el;
     const go = () => {
@@ -96,7 +100,7 @@
       const n = info && info.activeCount ? info.activeCount : 0;
       toggle.textContent = n ? ("Filters (" + n + ")") : "Filters";
       if (matchEl) matchEl.textContent = (info && info.matchText) || "";
-      if (clearBtn) clearBtn.hidden = false;
+      if (clearBtn) clearBtn.hidden = !n;
     };
     window.DropWatchSyncFilterChrome({ activeCount: 0, matchText: "" });
   })();
@@ -1737,8 +1741,11 @@
   document.addEventListener("wheel", blockBackgroundScroll, { passive: false });
   document.addEventListener("touchmove", blockBackgroundScroll, { passive: false });
   const syncNavLock = () => {
-    if (menu && menu.open && window.matchMedia && window.matchMedia("(max-width: 900px)").matches) lockNav();
-    else unlockNav();
+    if (menu && menu.open && window.matchMedia && window.matchMedia("(max-width: 900px)").matches) {
+      const panel = menu.querySelector(".site-nav-panel");
+      if (panel) panel.scrollTop = 0;
+      lockNav();
+    } else unlockNav();
   };
   if (menu) menu.addEventListener("toggle", syncNavLock);
   window.addEventListener("resize", () => {

@@ -463,7 +463,7 @@ def filter_compact_open():
     return ('<div class="filter-bar-compact">'
             '<button type="button" class="filter-panel-toggle" aria-expanded="false" aria-controls="filter-panel">Filters</button>'
             '<p class="filter-match" data-filter-match></p>'
-            '<button type="button" class="filter-clear-compact">Clear</button>'
+            '<button type="button" class="filter-clear-compact" hidden>Clear</button>'
             '</div>'
             '<div class="filter-panel" id="filter-panel">')
 

@@ -33,7 +33,7 @@ class VisualAuditPrATests(unittest.TestCase):
             self.assertIn('class="filter-bar-compact"', doc)
             self.assertIn('class="filter-panel-toggle"', doc)
             self.assertIn('data-filter-match', doc)
-            self.assertIn('class="filter-clear-compact"', doc)
+            self.assertIn('class="filter-clear-compact" hidden', doc)
             self.assertIn('id="filter-panel"', doc)
             self.assertIn('<details class="filter-more" open>', doc)
 
@@ -47,11 +47,13 @@ class VisualAuditPrATests(unittest.TestCase):
 
     def test_mobile_menu_is_viewport_constrained(self):
         self.assertIn("max-height:calc(100dvh - var(--mast, 4.5rem) - 12px)", CSS)
-        self.assertIn("flex-wrap:nowrap;align-items:stretch", CSS)
+        self.assertIn("flex-wrap:nowrap;justify-content:flex-start;align-items:stretch", CSS)
+        self.assertIn(".nav-menu .nav-trackers,.nav-menu .nav-rest{display:flex;flex-direction:column;justify-content:flex-start;", CSS)
         self.assertIn("overflow-y:auto;overscroll-behavior:contain", CSS)
         self.assertIn("html.nav-locked{overscroll-behavior:none}", CSS)
         self.assertIn("position:fixed;right:14px;top:calc(var(--mast, 4.5rem) + 4px)", CSS)
         self.assertIn('rootEl.classList.add("nav-locked")', APP)
+        self.assertIn("panel.scrollTop = 0", APP)
         self.assertIn("unlockNav", APP)
 
     def test_hash_landing_accounts_for_sticky_chrome(self):
@@ -62,6 +64,10 @@ class VisualAuditPrATests(unittest.TestCase):
         self.assertIn("window.DropWatchRevealHash", APP)
         self.assertIn("window.DropWatchStickyOffset", APP)
         self.assertIn('fold.querySelector("summary h2, summary .fam-name")', APP)
+        self.assertIn('el.matches("details.brand-accordion")', APP)
+        self.assertIn('brand.querySelector(":scope > summary")', APP)
+        self.assertIn('id="brand-rhodia"', (ROOT / "site" / "dot-grid-journal-restock-tracker" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('id="brand-rhodia"', EVERYDAY)
 
     def test_tomoe_and_filters_can_shrink_at_320(self):
         self.assertIn(".filters select,.filters input[type=search],.filter-sort,.filter-sort select{min-width:0;max-width:100%}", CSS)
@@ -69,6 +75,11 @@ class VisualAuditPrATests(unittest.TestCase):
         self.assertIn("a.brand-pill{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-height:44px;min-width:0;max-width:100%", CSS)
         self.assertIn("brand-pill", TOMOE)
         self.assertIn('data-filter="sort"', TOMOE)
+
+    def test_compact_clear_hides_until_filters_are_active(self):
+        self.assertIn('if (clearBtn) clearBtn.hidden = !n;', APP)
+        self.assertIn("html.has-js .filter-clear-compact[hidden]{display:none}", CSS)
+        self.assertIn('class="filter-clear-compact" hidden', EVERYDAY)
 
     def test_homepage_title_unchanged(self):
         self.assertIn("<title>Hobonichi, dot grid and ink restock tracker · Drop Watch</title>", HOME)
