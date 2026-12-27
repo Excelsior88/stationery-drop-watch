@@ -26,7 +26,10 @@ globalThis.fetch = async (url, init = {}) => {
   if (init.method === "GET" && /\/v4\/subscribers\/7\/tags/.test(url)) {
     return json({ tags: subscriberTags, pagination: { has_next_page: false, per_page: 1000 } });
   }
-  if (url.includes("api.kit.com") || url.includes("siteverify")) return json({}, 404);
+  try {
+    const host = new URL(url).hostname;
+    if (host === "api.kit.com" || host === "challenges.cloudflare.com") return json({}, 404);
+  } catch (_) {}
   return realFetch(url, init);
 };
 
@@ -132,8 +135,7 @@ async function goto(url) {
 }
 
 async function evaluate(expression) {
-  const wrapped = `(() => eval(${JSON.stringify(String(expression))}))()`;
-  const result = await send("Runtime.evaluate", { expression: wrapped, returnByValue: true, awaitPromise: true }, sessionId);
+  const result = await send("Runtime.evaluate", { expression: String(expression), returnByValue: true, awaitPromise: true }, sessionId);
   if (result.exceptionDetails) {
     const detail = result.exceptionDetails.exception && result.exceptionDetails.exception.description;
     throw new Error(detail || result.exceptionDetails.text || "evaluate failed");
@@ -180,10 +182,10 @@ async function overflowAt(width, height, pathName) {
   assert.doesNotMatch(initial.href, /[?&]q=/);
   assert.doesNotMatch(initial.href, /items/);
 
-  await evaluate(`
+  await evaluate(`(() => {
     document.getElementById("item-search-q").value = "midnight blue";
     document.getElementById("item-search").dispatchEvent(new Event("submit", { cancelable: true }));
-  `);
+  })()`);
   const firstSearch = await evaluate(`({
     href: location.href,
     ids: [...document.querySelectorAll("#add-item-list [data-add-item]")].map((el) => el.getAttribute("data-add-item")),
@@ -193,11 +195,11 @@ async function overflowAt(width, height, pathName) {
   assert.equal(firstSearch.daily, true);
   assert.doesNotMatch(firstSearch.href, /midnight/);
 
-  await evaluate(`
+  await evaluate(`(() => {
     const box = document.querySelector('#add-item-list input[value="weeks-midnight-blue"]');
     box.checked = true;
     box.dispatchEvent(new Event("change", { bubbles: true }));
-  `);
+  })()`);
   const afterFirst = await evaluate(`({
     selected: [...document.querySelectorAll('#selected-item-list input[name="items[]"]:checked')].map((el) => el.value),
     instant: document.querySelector('input[name="mode"][value="instant"]').checked,
@@ -220,10 +222,10 @@ async function overflowAt(width, height, pathName) {
   assert.match(afterFirst.summary, /Instant alerts/);
   assert.doesNotMatch(afterFirst.href, /weeks-midnight-blue/);
 
-  await evaluate(`
+  await evaluate(`(() => {
     document.getElementById("item-search-q").value = "original a6";
     document.getElementById("item-search").dispatchEvent(new Event("submit", { cancelable: true }));
-  `);
+  })()`);
   const secondSearch = await evaluate(`({
     selected: [...document.querySelectorAll('#selected-item-list input[name="items[]"]:checked')].map((el) => el.value),
     ids: [...document.querySelectorAll("#add-item-list [data-add-item]")].map((el) => el.getAttribute("data-add-item")),
@@ -239,11 +241,11 @@ async function overflowAt(width, height, pathName) {
   assert.match(secondSearch.summary, /Midnight Blue/);
   assert.doesNotMatch(secondSearch.href, /original/);
 
-  await evaluate(`
+  await evaluate(`(() => {
     const box = document.querySelector('#add-item-list input[value="original-a6-en"]');
     box.checked = true;
     box.dispatchEvent(new Event("change", { bubbles: true }));
-  `);
+  })()`);
   const twoItems = await evaluate(`[...document.querySelectorAll('#selected-item-list input[name="items[]"]:checked')].map((el) => el.value).sort()`);
   assert.deepEqual(twoItems, ["original-a6-en", "weeks-midnight-blue"]);
 
@@ -258,17 +260,17 @@ async function overflowAt(width, height, pathName) {
   assert.ok(cleared.addCount > 0);
   assert.ok(cleared.addCount <= 25);
 
-  await evaluate(`
+  await evaluate(`(() => {
     document.querySelector('#selected-item-list input[value="original-a6-en"]').checked = false;
     document.querySelector('#selected-item-list input[value="original-a6-en"]').dispatchEvent(new Event("change", { bubbles: true }));
-  `);
+  })()`);
   const afterRemove = await evaluate(`[...document.querySelectorAll('#selected-item-list input[name="items[]"]:checked')].map((el) => el.value)`);
   assert.deepEqual(afterRemove, ["weeks-midnight-blue"]);
 
-  await evaluate(`
+  await evaluate(`(() => {
     document.querySelector('#selected-item-list input[value="weeks-midnight-blue"]').checked = false;
     document.querySelector('#selected-item-list input[value="weeks-midnight-blue"]').dispatchEvent(new Event("change", { bubbles: true }));
-  `);
+  })()`);
   const restored = await evaluate(`({
     selected: [...document.querySelectorAll('#selected-item-list input[name="items[]"]:checked')].map((el) => el.value),
     daily: document.getElementById("prefs-cadence-daily").checked,
@@ -285,7 +287,7 @@ async function overflowAt(width, height, pathName) {
   assert.match(restored.summary, /Hobonichi/);
   assert.match(restored.summary, /Daily roundup/);
 
-  await evaluate(`
+  await evaluate(`(() => {
     const daily = document.getElementById("prefs-cadence-daily");
     daily.checked = false;
     document.querySelector('input[name="mode"][value="instant"]').checked = true;
@@ -294,7 +296,7 @@ async function overflowAt(width, height, pathName) {
     document.querySelector('input[name="tags[]"][value="26280764"]').dispatchEvent(new Event("change", { bubbles: true }));
     document.getElementById("item-search-q").value = "midnight blue";
     document.getElementById("item-search").dispatchEvent(new Event("submit", { cancelable: true }));
-  `);
+  })()`);
   const unsavedCadence = await evaluate(`({
     instant: document.querySelector('input[name="mode"][value="instant"]').checked,
     dotgrid: document.querySelector('input[name="tags[]"][value="26280764"]').checked,
@@ -304,10 +306,10 @@ async function overflowAt(width, height, pathName) {
   assert.equal(unsavedCadence.dotgrid, true);
   assert.doesNotMatch(unsavedCadence.href, /midnight/);
 
-  await evaluate(`
+  await evaluate(`(() => {
     document.querySelector('#draft-import-list input[data-draft-item="original-a6-en"]').checked = true;
     document.getElementById("draft-import-apply").click();
-  `);
+  })()`);
   const imported = await evaluate(`({
     selected: [...document.querySelectorAll('#selected-item-list input[name="items[]"]:checked')].map((el) => el.value),
     instant: document.querySelector('input[name="mode"][value="instant"]').checked,
@@ -320,14 +322,14 @@ async function overflowAt(width, height, pathName) {
   assert.match(imported.summary, /Original A6|original-a6-en/);
   assert.match(imported.summary, /Instant alerts/);
 
-  await evaluate(`
+  await evaluate(`(() => {
     document.querySelector('#selected-item-list input[value="original-a6-en"]').checked = false;
     document.querySelector('#selected-item-list input[value="original-a6-en"]').dispatchEvent(new Event("change", { bubbles: true }));
-  `);
+  })()`);
 
   const capIds = await evaluate(`[...document.querySelectorAll("#eligible-catalog li[data-id]")].map((el) => el.getAttribute("data-id")).slice(0, 11)`);
   assert.equal(capIds.length, 11);
-  await evaluate(`
+  await evaluate(`(() => {
     const ids = ${JSON.stringify(capIds)};
     ids.forEach((id) => {
       document.getElementById("item-search-q").value = id;
@@ -338,7 +340,7 @@ async function overflowAt(width, height, pathName) {
         box.dispatchEvent(new Event("change", { bubbles: true }));
       }
     });
-  `);
+  })()`);
   const capped = await evaluate(`({
     count: document.querySelectorAll('#selected-item-list input[name="items[]"]:checked').length,
     limitHidden: document.getElementById("item-limit-note").hidden
