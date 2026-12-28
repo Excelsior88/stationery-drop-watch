@@ -1016,6 +1016,20 @@ def note_transition(old, rec, changes, link_only=None):
         rec["status_since"] = old.get("status_since") or rec["checked_at"]  # same status back after a gap
     if rec.get("status") != "unknown":
         rec.pop("status_held", None)
+    # Remember the status before a single, unconfirmed gone run, separately from status_held:
+    # recovering from gone still logs no new change, but an unsent alert for that same status
+    # needs its original status_since to pass the live-data check (SDW-23).
+    rec.pop("status_before_gone", None)
+    before_gone = old.get("status_before_gone") if old else None
+    if rec.get("status") == "unknown":
+        if not (rec.get("gone") and rec.get("gone_confirmed")):
+            if rec.get("gone") and prior:
+                rec["status_before_gone"] = prior
+            elif before_gone in REAL_STATUSES:
+                rec["status_before_gone"] = before_gone
+                rec["status_since"] = old.get("status_since")
+    elif before_gone in ("in_stock", "preorder") and rec.get("status") == before_gone:
+        rec["status_since"] = old.get("status_since") or rec["checked_at"]
     return changes
 
 

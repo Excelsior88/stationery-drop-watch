@@ -182,7 +182,8 @@ def _recorded_row(row, change):
     """The checker wrote this row: status matches the change's `to`, and status_since is the change time."""
     return (row.get("store_id") == change.get("store_id") and row.get("url") == change.get("url")
             and row.get("label") == change.get("label") and row.get("status") == change.get("to")
-            and row.get("status_since") == change.get("at"))
+            and row.get("status_since") == change.get("at")
+            and not row.get("gone") and not row.get("gone_confirmed"))
 
 
 def missing_on_live(changes, change_rows, stock_rows):
@@ -423,10 +424,30 @@ def pending_recheck(change):
         return "unverified", "missing_observation"
     row = observation_row(change, rows)
     if not row:
-        return "obsolete", "removed"
-    if row.get("status") not in ("in_stock", "preorder"):
+        # The listing is still in the catalog (checked above), so an absent row is a temporary gap,
+        # not a removal. Keep the event pending without sending it (SDW-23).
+        return "unverified", "missing_observation"
+    status = row.get("status")
+    if row.get("gone") or row.get("gone_confirmed"):
+        # The checker confirms a gone page (404/410) only on the second consecutive run.
+        # A single gone run may be transient: keep the event pending and do not send it.
+        if row.get("gone_confirmed"):
+            return "obsolete", "removed"
+        if row.get("status_before_gone") in ("sold_out", "coming_soon"):
+            return "obsolete", "sold_out"
+        return "unverified", "unconfirmed_gone"
+    if status in ("in_stock", "preorder"):
+        return "ready", "ready"
+    if status == "unknown":
+        # A failed check is not proof the listing is unavailable (SDW-23).
+        # Judge only by the last status a check actually read.
+        held_status = row.get("status_held") or row.get("status_before_gone")
+        if held_status in ("sold_out", "coming_soon"):
+            return "obsolete", "sold_out"
+        return "unverified", "unknown_observation"
+    if status in ("sold_out", "coming_soon"):
         return "obsolete", "sold_out"
-    return "ready", "ready"
+    return "unverified", "unrecognized_observation"
 
 
 def retire_pending_events(pending_path, changes, reason):
