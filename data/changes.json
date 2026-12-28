@@ -19060,5 +19060,15 @@
   "url": "https://shop.archsupplies.com/products/hobonichi-techo-cover-2027-a5-colors-chamomile-mint",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T16:01:08+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Original Kraft · Ruled",
+  "url": "https://hunterpaperco.com/products/field-notes-original-kraft-notebooks-3-pack?variant=56620703285634",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
