@@ -59,8 +59,8 @@ class MonthlyRestockReportTests(unittest.TestCase):
         body = self.issue.split('<main id="content"', 1)[1].split("</main>", 1)[0]
         self.assertEqual(body.count('href="/follow/"'), 1)
         self.assertNotIn("data/stock.json", self.issue)
-        self.assertIn("https://stationerydropwatch.com/data/changes.json", self.issue)
-        self.assertNotIn("/data/changes.json\"", body)
+        self.assertNotIn("changes.json", self.issue)
+        self.assertNotIn("stock.json", self.issue)
 
     def test_issue_copy_rules(self):
         body = self.issue.split('<main id="content"', 1)[1].split("</main>", 1)[0]
@@ -114,12 +114,18 @@ class MonthlyRestockReportTests(unittest.TestCase):
             "name": "Stationery Drop Watch LLC",
             "url": "https://stationerydropwatch.com/",
         })
-        self.assertEqual(dataset["isBasedOn"], "https://stationerydropwatch.com/data/changes.json")
+        self.assertNotIn("isBasedOn", dataset)
+        dumped = json.dumps(dataset)
+        self.assertNotIn("changes.json", dumped)
+        self.assertNotIn("stock.json", dumped)
         self.assertEqual(dataset["keywords"], [
             "stationery restocks", "Hobonichi restock speed", "dot grid journals",
             "retail scarcity", "e-commerce inventory data"])
-        self.assertEqual(dataset["sameAs"],
-                         "https://github.com/Excelsior88/stationery-drop-watch-datasets/tree/main/2026-11")
+        self.assertIsInstance(dataset["sameAs"], list)
+        self.assertIn("https://github.com/Excelsior88/stationery-drop-watch-datasets/tree/main/2026-11",
+                      dataset["sameAs"])
+        self.assertIn("https://www.kaggle.com/datasets/stationerydropwatch/stationery-restock-sellout-speed-nov-2026",
+                      dataset["sameAs"])
         self.assertEqual(dataset["distribution"], [
             {"@type": "DataDownload",
              "name": "November 2026 restock summary (CSV)",
@@ -163,6 +169,10 @@ class MonthlyRestockReportTests(unittest.TestCase):
             r'<script type="application/ld\+json">(.*?)</script>', self.hub, re.S)]
         dataset = next(block for block in blocks if block.get("@type") == "Dataset")
         self.assertEqual(dataset["sameAs"], "https://github.com/Excelsior88/stationery-drop-watch-datasets")
+        self.assertNotIn("isBasedOn", dataset)
+        dumped = json.dumps(dataset)
+        self.assertNotIn("changes.json", dumped)
+        self.assertNotIn("stock.json", dumped)
         self.assertNotIn("distribution", dataset)
         self.assertEqual(dataset["license"], "https://creativecommons.org/licenses/by/4.0/")
         notice = self.hub.split("Creative Commons Attribution 4.0 International (CC BY 4.0)", 1)[1]

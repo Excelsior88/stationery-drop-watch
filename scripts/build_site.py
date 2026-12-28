@@ -8731,6 +8731,7 @@ REPORT_HUB_DESC = "Monthly restock speed and availability reports from our publi
 CC_BY_40 = "https://creativecommons.org/licenses/by/4.0/"
 REPORT_DATASETS_REPO = "https://github.com/Excelsior88/stationery-drop-watch-datasets"
 REPORT_NOV_DATASETS_FOLDER = REPORT_DATASETS_REPO + "/tree/main/2026-11"
+REPORT_NOV_KAGGLE = "https://www.kaggle.com/datasets/stationerydropwatch/stationery-restock-sellout-speed-nov-2026"
 REPORT_NOV_RAW_BASE = "https://raw.githubusercontent.com/Excelsior88/stationery-drop-watch-datasets/main/2026-11"
 REPORT_NOV_CITE = ("Source: Stationery Drop Watch LLC, Monthly Restock Report — November 2026 "
                    "(https://stationerydropwatch.com/reports/2026-11/). "
@@ -8776,7 +8777,6 @@ def report_dataset_ld(*, same_as, distribution=None):
             "temporalCoverage": "2026-11-01/2026-11-30",
             "creator": {"@type": "Organization", "name": "Stationery Drop Watch LLC",
                         "url": "https://stationerydropwatch.com/"},
-            "isBasedOn": "https://stationerydropwatch.com/data/changes.json",
             "keywords": ["stationery restocks", "Hobonichi restock speed", "dot grid journals",
                          "retail scarcity", "e-commerce inventory data"],
             "sameAs": same_as}
@@ -8913,7 +8913,8 @@ def build_report_november():
                              "logo": {"@type": "ImageObject", "url": BASE + "assets/brand/icon-512.png"}}}
     return fname, page(fname, REPORT_NOV_TITLE, REPORT_NOV_DESC, body,
                        ld=(crumbs_ld((REPORTS_SLUG + "/", "Reports"), (fname, "November 2026")), article,
-                           report_dataset_ld(same_as=REPORT_NOV_DATASETS_FOLDER, distribution=REPORT_NOV_DISTRIBUTION)),
+                           report_dataset_ld(same_as=[REPORT_NOV_DATASETS_FOLDER, REPORT_NOV_KAGGLE],
+                                             distribution=REPORT_NOV_DISTRIBUTION)),
                        og_type="article")
 
 
