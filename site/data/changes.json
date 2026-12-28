@@ -19267,5 +19267,24 @@
   "section": "everyday",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-28T21:15:36+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · Leo Lionni: Frederick (Poet)",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-leo-lionni-frederick-poet-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T21:25:27+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Spring Leaf",
+  "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-spring-leaf?variant=49716147519728",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
