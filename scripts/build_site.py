@@ -2147,6 +2147,80 @@ def right_now_sentence(ls):
         sentence += f". {len(unk)} {word} couldn't be checked this run"
     return sentence + "."
 
+def stock_item_key(listing):
+    """Product key for a tracked item. Inks group by ink_id; other rows group by canonical."""
+    return listing.get("ink_id") or listing.get("canonical") or listing.get("url") or ""
+
+
+def stock_answer_counts(ls):
+    """Count tracked items from the listings a page already renders.
+    An item is in stock when any shop reports in_stock. Preorder is separate.
+    If no shop has it in stock or on preorder and any listing is unknown or gone,
+    the item is couldn't-check, never sold out."""
+    groups = {}
+    for listing in ls or []:
+        key = stock_item_key(listing)
+        if not key:
+            continue
+        groups.setdefault(key, []).append(listing)
+    in_stock = preorder = unchecked = 0
+    for rows in groups.values():
+        statuses = {row.get("status") for row in rows}
+        if "in_stock" in statuses:
+            in_stock += 1
+        elif "preorder" in statuses:
+            preorder += 1
+        elif "unknown" in statuses or any(listing_gone(row) for row in rows):
+            unchecked += 1
+    return {"items": len(groups), "in_stock": in_stock, "preorder": preorder, "unchecked": unchecked}
+
+
+def last_checked_iso(ls, fallback=None):
+    """Latest checked_at on these listings, or the run stamp when no row has one."""
+    times = [listing.get("checked_at") for listing in (ls or []) if listing.get("checked_at")]
+    if times:
+        return max(times)
+    return fallback or None
+
+
+def stock_answer_html(ls, run_finished=None):
+    """One or two sentences under a tracker H1. Omit the block when listings or a timestamp are missing."""
+    if not ls:
+        return ""
+    iso = last_checked_iso(ls, run_finished)
+    if not iso:
+        return ""
+    try:
+        stamp = time_tag(iso)
+    except (TypeError, ValueError):
+        return ""
+    counts = stock_answer_counts(ls)
+    total = counts["items"]
+    if not total:
+        return ""
+    item_word = "item" if total == 1 else "items"
+    if counts["unchecked"] == total:
+        text = f"As of {stamp}, we couldn't check any of the {total} tracked {item_word}."
+        return f'<p class="stock-answer">{text}</p>'
+    n = counts["in_stock"]
+    verb = "is" if n == 1 else "are"
+    first = (f"As of {stamp}, {n} of {total} tracked {item_word} {verb} in stock "
+             f"at at least one shop.")
+    extras = []
+    if counts["preorder"]:
+        p = counts["preorder"]
+        extras.append(f"{p} {'is' if p == 1 else 'are'} on preorder")
+    if counts["unchecked"]:
+        extras.append(f"{counts['unchecked']} couldn't be checked")
+    if not extras:
+        return f'<p class="stock-answer">{first}</p>'
+    if len(extras) == 1:
+        second = extras[0][0].upper() + extras[0][1:] + "."
+    else:
+        second = extras[0][0].upper() + extras[0][1:] + ", and " + extras[1] + "."
+    return f'<p class="stock-answer">{first} {second}</p>'
+
+
 def count_line(ls, unit="listings"):
     """'X of N in stock or on preorder', counting only listings we actually checked this run.
     Failed checks are reported as their own number; we never fold them into "not in stock"."""
@@ -2485,6 +2559,7 @@ def build_hobo_tracker():
 <section class="hero">
   {eyebrow("Hobonichi Techo 2027", f"{len({p['store_id'] for p in prods})} Hobonichi shops", f"{N_STORES} across all trackers", f"checked {CHECK_FREQ}")}
   <h1>Hobonichi 2027 restock tracker</h1>
+  {stock_answer_html(prods, stock.get("run_finished"))}
   <p class="lede">We check the official Hobonichi store and independent shops for sold-out Hobonichi planners and covers, and tell you when they come back.</p>
   {christmas_order_line()}
   {signup_for(section="hobonichi", compact=True)}
@@ -4857,6 +4932,7 @@ def build_group(g, oe=None):
 <section class="hero{' hero-compact' if not ext or g.get('parent') else ''}">
   {eyebrow(g.get('eyebrow', 'Hobonichi Techo 2027'), nshops(shops), f"{N_STORES} across all trackers", f"checked {CHECK_FREQ}") if ext and not g.get("parent") else eyebrow(g.get('eyebrow', 'Hobonichi Techo 2027'), nshops(shops), f"checked {CHECK_FREQ}")}
   <h1>{E(g['h1'])}</h1>
+  {stock_answer_html(ls, stock.get("run_finished"))}
   <p class="lede">{E(g['intro'])}</p>
   {g["after_lede"]() if g.get("after_lede") else ""}
   {xmas}
@@ -5026,6 +5102,7 @@ def build_everyday_brand(brand):
 <section class="hero hero-compact">
   {eyebrow("Everyday notebooks", nshops(len({l['store_id'] for l in ls})), f"checked {CHECK_FREQ}")}
   <h1>{E(name)} everyday notebooks</h1>
+  {stock_answer_html(ls, stock.get("run_finished"))}
   <p class="lede">{lede_html}</p>
   {signup_for(section="everyday", compact=True)}
   <p class="small"><a href="/{EVERYDAY_SLUG}/">Back to everyday notebooks</a></p>
@@ -10693,6 +10770,7 @@ def build_inks():
 <section class="hero">
   {eyebrow("Limited-edition fountain pen ink", nshops(len(shops)), f"{N_STORES} across all trackers", f"checked {CHECK_FREQ}")}
   <h1>Limited-edition fountain pen ink tracker</h1>
+  {stock_answer_html(ls, INK_STOCK.get("run_finished"))}
   <p class="lede">{E(INK_INTRO)}</p>
   {ink_hero_facts(ls)}
   {also_tracked(fname)}
@@ -10765,6 +10843,7 @@ def build_ink_brand(brand):
 <section class="hero hero-compact">
   {eyebrow("Limited-edition fountain pen ink", nshops(len({r['store_id'] for r in rows})), f"checked {CHECK_FREQ}")}
   <h1>{E(name)} limited-edition fountain pen inks</h1>
+  {stock_answer_html(rows, INK_STOCK.get("run_finished"))}
   <p class="lede">{E(ink_brand_lede(brand, rows, inks))}</p>
   {signup_for(section="inks", compact=True)}
   <p class="small"><a href="/{INK_SLUG}/">Back to limited-edition fountain pen inks</a></p>
