@@ -423,10 +423,24 @@ def pending_recheck(change):
         return "unverified", "missing_observation"
     row = observation_row(change, rows)
     if not row:
-        return "obsolete", "removed"
-    if row.get("status") not in ("in_stock", "preorder"):
+        # The listing is still in the catalog (checked above), so an absent row is a temporary gap,
+        # not a removal. Keep the event pending without sending it (SDW-23).
+        return "unverified", "missing_observation"
+    status = row.get("status")
+    if status in ("in_stock", "preorder"):
+        return "ready", "ready"
+    if status == "unknown":
+        # A failed check is not proof the listing is unavailable (SDW-23). A gone row (page 404/410)
+        # is a removal. Otherwise judge by the last status a check actually read.
+        if row.get("gone"):
+            return "obsolete", "removed"
+        held_status = row.get("status_held")
+        if held_status in ("sold_out", "coming_soon"):
+            return "obsolete", "sold_out"
+        return "unverified", "unknown_observation"
+    if status in ("sold_out", "coming_soon"):
         return "obsolete", "sold_out"
-    return "ready", "ready"
+    return "unverified", "unrecognized_observation"
 
 
 def retire_pending_events(pending_path, changes, reason):
