@@ -18986,5 +18986,24 @@
   "section": "tomoe",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-28T13:50:51+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Candy Dream (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T14:02:47+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Sakae Iroful · A5 grid notebook",
+  "url": "https://hunterpaperco.com/products/iroful-a5-notebook-5mm-grid",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
