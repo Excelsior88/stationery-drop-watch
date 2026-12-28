@@ -19108,5 +19108,53 @@
   "section": "tomoe",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T17:20:54+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Candy Dream (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-28T17:27:20+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Original A6 book (English)",
+  "url": "https://www.dromgooles.com/products/hobonichi-20267-a6-techo-original-book-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T17:33:12+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Hobonichi · Tomitaro Makino graph notebook A6",
+  "url": "https://hunterpaperco.com/products/hobonichi-tomitaro-makino-yamazakura-grid-a6-notebook",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T17:32:12+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Forest Green",
+  "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-medium-a5-forest-green?variant=49927079067891",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T17:33:25+00:00",
+  "store_id": "auraestelle",
+  "store": "Aura Estelle (official)",
+  "label": "Aura Estelle · 2027 Magnet Daily A5 · A5 / Dark Green",
+  "url": "https://www.auraestelle.com/products/2027-a5-daily-magnet-planner?variant=48703315116264",
+  "section": "tomoe",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
