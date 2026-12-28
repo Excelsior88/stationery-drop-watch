@@ -19156,5 +19156,52 @@
   "section": "tomoe",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-28T17:50:48+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Candy Dream (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T17:51:32+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-akiko-miyakoshi-once-in-spring-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T18:02:16+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Homespun · A5 128-page dot grid",
+  "url": "https://www.archerandolive.com/products/homespun-notebook?variant=48548116267163",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T18:03:33+00:00",
+  "store_id": "auraestelle",
+  "store": "Aura Estelle (official)",
+  "label": "Aura Estelle · 2027 Magnet Daily A5 · A5 / Brown",
+  "url": "https://www.auraestelle.com/products/2027-a5-daily-magnet-planner?variant=48703315050728",
+  "section": "tomoe",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-28T18:03:33+00:00",
+  "store_id": "auraestelle",
+  "store": "Aura Estelle (official)",
+  "label": "Aura Estelle · 2027 Magnet Daily A5 · A5 / Dark Green",
+  "url": "https://www.auraestelle.com/products/2027-a5-daily-magnet-planner?variant=48703315116264",
+  "section": "tomoe",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
