@@ -2972,7 +2972,7 @@ def terms_jump_menu():
     return ('<details class="terms-jump"><summary>Jump to a section</summary>'
             f'<ol>{items}</ol></details>')
 
-TERMS_UPDATED_ISO = "2026-12-01"
+TERMS_UPDATED_ISO = "2026-12-28"
 TERMS_UPDATED = updated_on(TERMS_UPDATED_ISO).removeprefix("updated ")
 
 def build_terms():
@@ -3013,6 +3013,9 @@ def build_terms():
 <ul>
 <li>Scrape, crawl, or otherwise access the Service with automated tools, other than standard search engine indexing and ordinary web browsers used by a person.</li>
 <li>Copy, republish, redistribute, mirror, or build a product or service on our stock data, alerts, or content without our prior written permission.</li>
+</ul>
+<p>Exception: Stationery Drop Watch's published monthly restock summary datasets and original data charts under <a href="/reports/">/reports/</a>, and their accompanying open dataset releases, are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share and adapt those materials if you attribute Stationery Drop Watch LLC and link to the report page. This exception is narrow: it does not cover general site content or live stock feeds, which still require our prior written permission.</p>
+<ul>
 <li>Interfere with or disrupt the Service, including by overloading it, probing or bypassing its security or anti-spam protections, or introducing malicious code.</li>
 <li>Abuse the email alerts, including signing up addresses you do not own or control, using fake or disposable addresses at scale, or attempting to automate signups.</li>
 <li>Use the Service in any way that is unlawful, misleading, or harmful to us, the shops we track, or other readers.</li>
@@ -3024,6 +3027,7 @@ def build_terms():
 <p>Alerts are a convenience. Delivery depends on our checker, our email provider, and your own email service, and alerts can be delayed, filtered as spam, or missed. How we handle your email address is explained on our <a href="privacy/">Privacy</a> page.</p>
 {terms_heading(9)}
 <p>The site's text, guides, design, graphics, mascot, compiled stock data, and other original material are owned by Stationery Drop Watch LLC or used with permission, and are protected by copyright and other laws. You may view and share links to our pages for your own personal, non-commercial use. Any other use, including copying or republishing our content or data, requires our prior written permission.</p>
+<p>Exception: Stationery Drop Watch's published monthly restock summary datasets and original data charts under <a href="/reports/">/reports/</a>, and their accompanying open dataset releases, are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0, <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>). Attribution must name Stationery Drop Watch LLC and include a link to the report page. General site content and live stock feeds remain under the prior-written-permission rule above.</p>
 {terms_heading(10)}
 <p>We welcome questions, corrections, and suggestions for shops to track. If you send us feedback or ideas, you agree that we may use them to improve the Service without any obligation or payment to you. Please do not send anything confidential.</p>
 {terms_heading(11)}
@@ -6485,6 +6489,18 @@ def build_january_april():
 <p class="muted small">Need printable inserts in matching sizes? Make <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">custom planner pages</a> at The Print Drop.</p>
 {spring_signup()}
 
+<h2>January-start vs April-start at a glance</h2>
+<p class="muted small">April-start editions are Japanese-only. The Spring 2027 official Hobonichi Store launch is February 1, 2027 at 11:00 AM Japan time (January 31, 2027 at 9:00 PM ET). Other shops start at their own opening hours.</p>
+{report_table(
+    ("Detail", "January-start", "April-start (Spring)"),
+    (("Books",
+      "Original (A6), Cousin (A5), Weeks, English editions, Planner, Avec, HON, Day-Free, Weeks Mega, and 5-Year Techo",
+      "Original (A6), Cousin (A5), and Weeks"),
+     ("Language", "English and Japanese editions", "Japanese only"),
+     ("Official Hobonichi Store launch",
+      "September 1, 2026 at 11:00 AM Japan time (August 31, 2026 at 10:00 PM ET)",
+      "February 1, 2027 at 11:00 AM Japan time (January 31, 2027 at 9:00 PM ET)")))}
+
 <h2>Should you get a January-start or April-start Hobonichi?</h2>
 <ul>
   <li><strong>Choose January-start</strong> if you want an English edition, the Planner, Avec, HON, Day-Free, Weeks Mega or a 5-Year Techo. None of these comes in an April-start edition.</li>
@@ -6892,6 +6908,18 @@ def build_dotgrid_guide():
         return f'{E(t)} <span class="small">{"".join(n(k) for k in keys.split())}</span>'
     rows_html = "".join(f'<tr><th scope="row">{E(r[0])}</th>' + "".join(f"<td>{cell(*c)}</td>" for c in r[1:]) + "</tr>" for r in rows)
     rows_html += '<tr><th scope="row">In stock now</th>' + "".join(f"<td>{avail(sid, cs)}</td>" for _, sid, cs in DG_COLS) + "</tr>"
+    # GSM values already sourced in the comparison table above; no new specs.
+    gsm_rows = (
+        ("Archer and Olive", "160gsm (Storybook also comes in kraft dot grid, 150gsm)", "ao ao2"),
+        ("Leuchtturm1917 Hardcover Medium (A5)", "80 g/m²", "lt"),
+        ("Leuchtturm1917 120G edition", "120 gsm", "lt120"),
+        ("Scribbles That Matter A5 and B5", "160gsm or 120gsm, your choice", "stm"),
+        ("Scribbles That Matter B6", "120gsm only", "stm"),
+        ("Notebook Therapy Tsuki", "160 GSM", "nt"),
+    )
+    gsm_html = "".join(
+        f'<tr><td>{E(name)}</td><td>{cell(weight, keys)}</td></tr>'
+        for name, weight, keys in gsm_rows)
     faq = [
         ("What paper weight (gsm) is best for a dot grid journal?",
          "Heavier paper is thicker. Archer and Olive, Notebook Therapy's Tsuki and the 160gsm Scribbles That Matter journals use 160gsm paper. "
@@ -6933,6 +6961,12 @@ def build_dotgrid_guide():
 </ul>
 
 {print_drop_compact()}
+<h2>Dot Grid Paper Weight (GSM) Quick Reference</h2>
+<p class="muted small">Paper weights already listed in the comparison below, from each maker's product page. Cite these figures with the numbered sources.</p>
+<div class="table-wrap"><table class="stock">
+<thead><tr><th scope="col">Journal</th><th scope="col">Paper weight</th></tr></thead>
+<tbody>{gsm_html}</tbody></table></div>
+
 <h2>How do the four dot grid journals compare?</h2>
 <p class="muted small">A5 dot grid versions (the Tsuki comes in one size), from each maker's US product page as of {specs_asof}. Numbers in brackets point to the sources below. Where a page doesn't list something, we say so instead of guessing. We don't show prices, because they change and differ by edition.</p>
 <div class="table-wrap"><table class="stock compare">
@@ -8694,6 +8728,36 @@ REPORT_NOV_TITLE = "November 2026 Restock Report: Sellout Speed"
 REPORT_NOV_DESC = "November 2026: 110 restocks across tracked stationery shops. The median restock sold out in 2.75 hours, and 35% were gone within an hour."
 REPORT_HUB_TITLE = "Monthly Restock Report"
 REPORT_HUB_DESC = "Monthly restock speed and availability reports from our public tracker log. Official brand stores and independent shops as a group."
+CC_BY_40 = "https://creativecommons.org/licenses/by/4.0/"
+REPORT_NOV_CITE = ("Source: Stationery Drop Watch LLC, Monthly Restock Report — November 2026 "
+                   "(https://stationerydropwatch.com/reports/2026-11/). "
+                   "Summary dataset and charts licensed under CC BY 4.0.")
+# Published November 2026 figures already on /reports/2026-11/. The page does not state a November shop count.
+REPORT_NOV_DATASET_DESC = ("November 2026 restock summary from Stationery Drop Watch: 350 status changes, "
+                           "110 restocks, 94 completed restock-to-sellout cycles, and a median time in stock of 2.75 hours.")
+
+
+def report_license_note():
+    """Concise CC BY 4.0 note for the reports hub and each issue page."""
+    return (f'<p class="muted small">Stationery Drop Watch\'s published monthly restock summary datasets and original data charts under '
+            f'<a href="/reports/">/reports/</a>, and their accompanying open dataset releases, are licensed under '
+            f'<a href="{CC_BY_40}">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. '
+            f'Attribute Stationery Drop Watch LLC and link to the report page.</p>')
+
+
+def report_dataset_ld():
+    """Dataset JSON-LD for the November 2026 monthly restock summary. No GitHub distribution URL yet."""
+    return {"@context": "https://schema.org", "@type": "Dataset",
+            "name": "Stationery Drop Watch Monthly Restock Report Dataset — November 2026",
+            "description": REPORT_NOV_DATASET_DESC,
+            "url": "https://stationerydropwatch.com/reports/2026-11/",
+            "license": CC_BY_40,
+            "temporalCoverage": "2026-11-01/2026-11-30",
+            "creator": {"@type": "Organization", "name": "Stationery Drop Watch LLC",
+                        "url": "https://stationerydropwatch.com/"},
+            "isBasedOn": "https://stationerydropwatch.com/data/changes.json",
+            "keywords": ["stationery restocks", "Hobonichi restock speed", "dot grid journals",
+                         "retail scarcity", "e-commerce inventory data"]}
 
 
 def report_table(headers, rows):
@@ -8807,6 +8871,11 @@ def build_report_november():
   <p><strong>Coverage note:</strong> Early November checks were less frequent, and most November events were recorded from Nov 10–30 (338 of 350). Until Nov 3 our checker ran hourly, and many of those runs were missed. Also, 72 historical November events were later removed from the public log when certain product lines were taken down, delisted items were retired, or shops became link-only. Figures come from the live public log as fetched on Dec 23, 2026; older copies may show different counts.</p>
   <p>Official brand stores and independent shops are reported separately or as groups; individual independent shops are not ranked. Stationery Drop Watch is independent and not affiliated with any brand or shop mentioned.</p>
 </section>
+{report_license_note()}
+<section class="card" id="cite-this-data">
+  <h2>Cite this data</h2>
+  <p>{E(REPORT_NOV_CITE)}</p>
+</section>
 <p class="muted"><em>Data as of Dec 23, 2026. Next issue: December 2026.</em></p>
 </article>"""
     article = {"@context": "https://schema.org", "@type": "Article",
@@ -8817,7 +8886,7 @@ def build_report_november():
                "publisher": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE,
                              "logo": {"@type": "ImageObject", "url": BASE + "assets/brand/icon-512.png"}}}
     return fname, page(fname, REPORT_NOV_TITLE, REPORT_NOV_DESC, body,
-                       ld=(crumbs_ld((REPORTS_SLUG + "/", "Reports"), (fname, "November 2026")), article),
+                       ld=(crumbs_ld((REPORTS_SLUG + "/", "Reports"), (fname, "November 2026")), article, report_dataset_ld()),
                        og_type="article")
 
 
@@ -8834,12 +8903,13 @@ def build_reports_index():
   <span class="muted">110 restocks, 2.75 h median time in stock, 35% gone within 1 hour.</span></a></li>
 </ul>
 <p class="muted">Issue #2 (December 2026) will follow in early January.</p>
+{report_license_note()}
 </article>"""
     collection = tracker_page_ld("Monthly Restock Report", fname, REPORT_NOV_PUBLISHED)
     collection["description"] = ("Monthly restock speed and availability reports from the Stationery Drop Watch public tracker log, "
                                  "with official brand stores and independent shops combined.")
     return fname, page(fname, REPORT_HUB_TITLE, REPORT_HUB_DESC, body,
-                       ld=(crumbs_ld((fname, "Reports")), collection))
+                       ld=(crumbs_ld((fname, "Reports")), collection, report_dataset_ld()))
 
 
 GUIDE_CATEGORIES = {
