@@ -143,6 +143,8 @@ nav a[aria-current]{background:var(--ink);color:var(--paper)}
 
 .hero{padding:44px 0 26px;max-width:760px}
 .lede{font-size:1.15rem;color:var(--ink-2);margin:0 0 1.2em}
+.hero .stock-answer{font-size:1.12rem;line-height:1.45;color:var(--ink);font-weight:600;margin:0 0 .7em}
+.hero .stock-answer time{font-weight:600}
 .suggest{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.12rem;line-height:1.45;color:var(--ink);margin:-.45em 0 1.15em}
 .takedown-notice .notice-stand{max-width:44rem;margin:1.45em 0 1.6em;padding:22px 26px 20px;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:var(--r);box-shadow:0 2px 0 var(--line),0 12px 30px -24px rgba(60,40,20,.35)}
 .takedown-notice .notice-stand h2{margin:0 0 14px;font-family:var(--serif);font-weight:600;font-size:1.85rem;line-height:1.15;color:var(--ink)}
@@ -556,7 +558,7 @@ div.site-nav{display:flex;flex-wrap:wrap;gap:4px}
 /* nav row spans the column; the -12px offsets the pill padding so the first and last link text sit on the content edges */
 /* Desktop (owner t3027u, Dec 12, 2026): logo and the five header items share one row; the -12px lines the last link text up with the content edge. */
 @media (min-width:901px){div.site-nav{flex:0 1 auto;justify-content:flex-end;margin:0 -12px 0 0}nav.site-nav-bar{flex-wrap:nowrap;justify-content:flex-end;margin:0}.masthead .wrap{flex-wrap:nowrap}}
-/* Hero runs the full content column: eyebrow, H1, intro and the signup card all span it (one column, signup below the intro) */
+/* Hero runs the full content column: eyebrow, H1, stock answer, intro and the signup card all span it (one column, signup below the intro) */
 .hero{max-width:none}
 .hero h1{font-size:clamp(2rem,3.55vw,3.25rem);max-width:none}
 .hero .lede,.hero .eyebrow{max-width:none}
@@ -858,6 +860,7 @@ html.nav-locked body{overscroll-behavior:none}
   .hero .eyebrow{display:none}
   .hero .suggest{display:block;margin:.1em 0 .85em}
   .hero .lede{font-size:1rem;line-height:1.45;margin:0 0 .85em}
+  .hero .stock-answer{font-size:1rem;margin:0 0 .65em}
   .hero{padding-top:8px;padding-bottom:8px}
   .trust-with-clip{align-items:center;gap:12px}
   .clip{width:84px}
