@@ -7,21 +7,23 @@
 # commits (stock/ink snapshots) may land after that SHA. Untested code is not checked out
 # and is not published (exit 2).
 set -euo pipefail
-git fetch --no-tags origin main
 tested="${TESTED_SHA:-}"
-if [ -n "$tested" ]; then
-  set +e
-  python3 scripts/require_tested_code.py check "$tested" origin/main
-  tested_code=$?
-  set -e
-  if [ "$tested_code" -eq 2 ]; then
-    echo "Main has code that did not pass this run's regression tests. Not catching up and not publishing that revision."
-    exit 2
-  fi
-  if [ "$tested_code" -ne 0 ]; then
-    echo "Could not confirm that main still matches the tested code revision."
-    exit "$tested_code"
-  fi
+if ! [[ "$tested" =~ ^[0-9a-f]{40}$ ]]; then
+  echo "TESTED_SHA is missing or not a 40-character commit sha. Not catching up."
+  exit 1
+fi
+git fetch --no-tags origin main
+set +e
+python3 scripts/require_tested_code.py check "$tested" origin/main
+tested_code=$?
+set -e
+if [ "$tested_code" -eq 2 ]; then
+  echo "Main has code that did not pass this run's regression tests. Not catching up and not publishing that revision."
+  exit 2
+fi
+if [ "$tested_code" -ne 0 ]; then
+  echo "Could not confirm that main still matches the tested code revision."
+  exit "$tested_code"
 fi
 if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
   echo "Already on the latest main ($(git rev-parse --short HEAD))."

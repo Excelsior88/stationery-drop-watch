@@ -13,6 +13,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import require_tested_code as tested  # noqa: E402
+import require_fresh_pages_artifact as pages  # noqa: E402
 
 CHECKER = (ROOT / ".github/workflows/check-and-deploy.yml").read_text()
 PAGES = (ROOT / ".github/workflows/cloudflare-pages.yml").read_text()
@@ -96,6 +97,77 @@ class TestedRevisionRepoTests(unittest.TestCase):
         refused = self.run_check()
         self.assertEqual(refused.returncode, 2, refused.stderr)
 
+    def test_bot_data_commit_touching_code_is_rejected_by_both_guards(self):
+        git(self.tmp, "config", "user.name", "drop-watch-bot")
+        (self.tmp / "data" / "stock.json").write_text('{"bot": true}\n')
+        (self.tmp / "scripts" / "build_site.py").write_text("print('bot touched code')\n")
+        git(self.tmp, "add", "data/stock.json", "scripts/build_site.py")
+        git(self.tmp, "commit", "-m", "data: stock update 2026-12-28T05:30Z")
+        mixed = git(self.tmp, "rev-parse", "HEAD")
+        refused = self.run_check(mixed)
+        self.assertEqual(refused.returncode, 2, refused.stderr)
+        self.assertFalse(tested.is_data_commit(mixed, cwd=self.tmp))
+        commit = {"sha": mixed, "commit": {"message": "data: stock update 2026-12-28T05:30Z",
+                                           "author": {"name": "drop-watch-bot"}}}
+        self.assertFalse(pages.is_data_commit(commit, ["data/stock.json", "scripts/build_site.py"]))
+        newer = pages.newer_code_commits(
+            {"status": "ahead", "total_commits": 1, "commits": [commit]},
+            lambda sha: ["data/stock.json", "scripts/build_site.py"])
+        self.assertEqual(len(newer), 1)
+
+        git(self.tmp, "config", "user.name", "drop-watch-bot")
+        functions = self.tmp / "site" / "functions" / "api"
+        functions.mkdir(parents=True)
+        (functions / "subscribe.js").write_text("export {}\n")
+        git(self.tmp, "add", "site/functions/api/subscribe.js")
+        git(self.tmp, "commit", "-m", "data: stock update 2026-12-28T05:31Z")
+        fn_sha = git(self.tmp, "rev-parse", "HEAD")
+        refused = self.run_check(fn_sha)
+        self.assertEqual(refused.returncode, 2, refused.stderr)
+        self.assertFalse(tested.is_data_commit(fn_sha, cwd=self.tmp))
+        self.assertFalse(pages.is_data_commit(commit, ["site/functions/api/subscribe.js"]))
+
+    def test_generated_site_html_in_a_bot_commit_is_still_data(self):
+        git(self.tmp, "config", "user.name", "drop-watch-bot")
+        (self.tmp / "data" / "stock.json").write_text('{"generated": true}\n')
+        (self.tmp / "site").mkdir(exist_ok=True)
+        (self.tmp / "site" / "index.html").write_text("<html>stock</html>\n")
+        git(self.tmp, "add", "data/stock.json", "site/index.html")
+        git(self.tmp, "commit", "-m", "data: stock update 2026-12-28T05:32Z")
+        data_sha = git(self.tmp, "rev-parse", "HEAD")
+        allowed = self.run_check(data_sha)
+        self.assertEqual(allowed.returncode, 0, allowed.stderr)
+        self.assertTrue(tested.is_data_commit(data_sha, cwd=self.tmp))
+
+    def test_rename_of_a_code_file_is_not_data(self):
+        git(self.tmp, "mv", "scripts/build_site.py", "data/build_site.py")
+        git(self.tmp, "commit", "-m", "data: stock update 2026-12-28T05:34Z")
+        renamed = git(self.tmp, "rev-parse", "HEAD")
+        refused = self.run_check(renamed)
+        self.assertEqual(refused.returncode, 2, refused.stderr)
+        self.assertFalse(tested.is_data_commit(renamed, cwd=self.tmp))
+        self.assertIn("scripts/build_site.py", tested._commit_files(renamed, cwd=self.tmp))
+
+    def test_diverged_shas_are_rejected(self):
+        git(self.tmp, "checkout", "-b", "side")
+        (self.tmp / "scripts" / "build_site.py").write_text("print('side')\n")
+        git(self.tmp, "add", "scripts/build_site.py")
+        git(self.tmp, "commit", "-m", "Side branch code")
+        side = git(self.tmp, "rev-parse", "HEAD")
+        git(self.tmp, "checkout", "main")
+        (self.tmp / "data" / "stock.json").write_text('{"main": true}\n')
+        git(self.tmp, "add", "data/stock.json")
+        git(self.tmp, "commit", "-m", "Main moved separately")
+        refused = subprocess.run(
+            [sys.executable, str(SCRIPT), "check", side, "HEAD"],
+            cwd=self.tmp, capture_output=True, text=True)
+        self.assertNotEqual(refused.returncode, 0, refused.stderr)
+        self.assertIn("not an ancestor", refused.stderr)
+        with self.assertRaises(tested.TestedCodeError):
+            tested.check(side, "HEAD", cwd=self.tmp)
+        with self.assertRaises(pages.DeployRefused):
+            pages.newer_code_commits({"status": "diverged", "commits": []}, lambda sha: [])
+
     def test_catch_up_refuses_untested_main_and_allows_data_only_main(self):
         origin = self.tmp / "origin.git"
         subprocess.run(["git", "clone", "--bare", str(self.tmp), str(origin)], check=True,
@@ -143,6 +215,39 @@ class TestedRevisionRepoTests(unittest.TestCase):
         self.assertEqual(refused.returncode, 2, refused.stderr + refused.stdout)
         self.assertIn("did not pass this run's regression tests", refused.stdout)
         self.assertEqual(git(work, "rev-parse", "HEAD"), before)
+
+    def test_catch_up_fails_closed_when_tested_sha_is_missing_or_invalid(self):
+        origin = self.tmp / "origin.git"
+        subprocess.run(["git", "clone", "--bare", str(self.tmp), str(origin)], check=True,
+                       capture_output=True, text=True)
+        work = self.tmp / "work"
+        subprocess.run(["git", "clone", str(origin), str(work)], check=True,
+                       capture_output=True, text=True)
+        (work / "scripts").mkdir(exist_ok=True)
+        shutil.copy(ROOT / "scripts" / "require_tested_code.py", work / "scripts" / "require_tested_code.py")
+        shutil.copy(CATCH_UP, work / "catch_up_to_main.sh")
+        before = git(work, "rev-parse", "HEAD")
+        data_clone = self.tmp / "data-push"
+        subprocess.run(["git", "clone", str(origin), str(data_clone)], check=True,
+                       capture_output=True, text=True)
+        git(data_clone, "config", "user.name", "drop-watch-bot")
+        git(data_clone, "config", "user.email", "bot@example.com")
+        (data_clone / "data" / "stock.json").write_text('{"later": true}\n')
+        git(data_clone, "add", "data/stock.json")
+        git(data_clone, "commit", "-m", "data: stock update 2026-12-28T05:33Z")
+        git(data_clone, "push", "origin", "main")
+
+        for value in ("", "not-a-sha", "ABC" + "a" * 37, self.tested_sha.upper()):
+            env = os.environ.copy()
+            if value:
+                env["TESTED_SHA"] = value
+            else:
+                env.pop("TESTED_SHA", None)
+            refused = subprocess.run(["bash", "catch_up_to_main.sh"], cwd=work, env=env,
+                                     capture_output=True, text=True)
+            self.assertNotEqual(refused.returncode, 0, value)
+            self.assertIn("TESTED_SHA is missing or not a 40-character commit sha", refused.stdout)
+            self.assertEqual(git(work, "rev-parse", "HEAD"), before, value)
 
     def test_artifact_records_and_checks_the_tested_sha(self):
         out = self.tmp / "site"

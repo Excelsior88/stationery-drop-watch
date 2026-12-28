@@ -24,9 +24,11 @@ release. An older code build must not overwrite fresher stock or ink data.
 import json, os, re, shutil, sys, tarfile, urllib.request, datetime as dt
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import require_tested_code as tested_code  # noqa: E402
+
 SKEW = dt.timedelta(minutes=5)
 BUILD_SOURCE = Path("data") / "build-source.json"  # written by check-and-deploy.yml before the upload
-BOT_NAME = "drop-watch-bot"
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 
 
@@ -199,22 +201,33 @@ def _subject(commit):
     return (((commit.get("commit") or {}).get("message") or "").splitlines() or [""])[0]
 
 
-def _is_bot_data_commit(commit):
-    """The stock or ink bot's "data: ..." commit (data/ plus the site/ pages built from it)."""
-    author = (((commit.get("commit") or {}).get("author") or {}).get("name")) or ""
-    return author == BOT_NAME and _subject(commit).startswith("data: ")
+def _commit_paths(sha):
+    """Filenames from the GitHub commit API, including previous_filename on renames."""
+    paths = []
+    for item in (_github(f"commits/{sha}").get("files") or []):
+        name = item.get("filename") or ""
+        previous = item.get("previous_filename") or ""
+        if name:
+            paths.append(name)
+        if previous:
+            paths.append(previous)
+    return paths
 
 
 def is_data_commit(commit, files):
-    """A bot data commit, or any commit that only touches data/."""
-    return _is_bot_data_commit(commit) or all(name.startswith("data/") for name in files)
+    """True only when the commit lists paths and every path is data or generated site output.
+
+    Author and subject are ignored: a drop-watch-bot "data: ..." commit that touches
+    code is still a code commit. An empty file list is not data-only.
+    """
+    return tested_code.paths_are_data_only(files)
 
 
 def newer_code_commits(compare, files_for):
     """Commits on main after the artifact's source that change code. [] means safe to deploy.
 
-    compare is GitHub's compare response for source...main. files_for(sha) lists the files a
-    commit changed and is only called for commits that are not bot data commits.
+    compare is GitHub's compare response for source...main. files_for(sha) lists every
+    path the commit changed, including previous_filename on a rename.
     """
     status = compare.get("status")
     if status == "identical":
@@ -226,8 +239,6 @@ def newer_code_commits(compare, files_for):
         raise DeployRefused("refusing deploy: main is too many commits ahead of the artifact source to check")
     newer = []
     for commit in commits:
-        if _is_bot_data_commit(commit):
-            continue  # no file lookup needed
         sha = commit.get("sha") or ""
         if not is_data_commit(commit, files_for(sha)):
             newer.append(f"{sha[:7]} {_subject(commit)}")
@@ -330,7 +341,7 @@ def untested_artifact_code(out_dir, head_sha, files_fn=None, range_compare_fn=No
     tested = _tested_sha(out_dir)
     if source == tested:
         return tested, source, []
-    files_fn = files_fn or (lambda sha: [f.get("filename", "") for f in (_github(f"commits/{sha}").get("files") or [])])
+    files_fn = files_fn or _commit_paths
     range_compare_fn = range_compare_fn or (
         lambda base, tip: _github(f"compare/{base}...{tip}?per_page=250"))
     return tested, source, newer_code_commits(range_compare_fn(tested, source), files_fn)
@@ -340,7 +351,7 @@ def current(out_dir, head_sha, compare_fn=None, files_fn=None):
     """Return (source_sha, newer code commits on main). Non-empty means the artifact is superseded."""
     source = _source_sha(out_dir, head_sha)
     compare_fn = compare_fn or (lambda sha: _github(f"compare/{sha}...main?per_page=250"))
-    files_fn = files_fn or (lambda sha: [f.get("filename", "") for f in (_github(f"commits/{sha}").get("files") or [])])
+    files_fn = files_fn or _commit_paths
     return source, newer_code_commits(compare_fn(source), files_fn)
 
 

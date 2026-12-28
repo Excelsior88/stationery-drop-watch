@@ -267,18 +267,40 @@ class FreshArtifactTests(unittest.TestCase):
         ink = self._commit("b" * 40, "data: ink discovery 2026-12-17T03:00Z", author="drop-watch-bot")
         data_only = self._commit("c" * 40, "Fix a stock row by hand")
 
-        def files_for(sha):
-            if sha != "c" * 40:
-                raise AssertionError("bot data commits need no file lookup")
-            return ["data/stock.json"]
+        generated = {
+            stock["sha"]: ["data/stock.json", "site/index.html", "site/data/stock.json", "site/sitemap.xml"],
+            ink["sha"]: ["data/inks/discovery.json", "data/inks/new_finds.json"],
+            data_only["sha"]: ["data/stock.json"],
+        }
 
-        self.assertEqual(guard.newer_code_commits(self._compare(stock, ink, data_only), files_for), [])
-        self.assertEqual(guard.newer_code_commits(self._compare(status="identical"), files_for), [])
+        self.assertEqual(guard.newer_code_commits(self._compare(stock, ink, data_only), generated.__getitem__), [])
+        self.assertEqual(guard.newer_code_commits(self._compare(status="identical"), generated.__getitem__), [])
 
     def test_bot_identity_alone_is_not_a_data_commit(self):
         merge = self._commit("d" * 40, "Merge main; keep the new template", author="drop-watch-bot")
         newer = guard.newer_code_commits(self._compare(merge), lambda sha: ["scripts/build_site.py"])
         self.assertEqual(len(newer), 1)
+        disguised = self._commit("e" * 40, "data: stock update 2026-12-28T05:20Z", author="drop-watch-bot")
+        newer = guard.newer_code_commits(
+            self._compare(disguised), lambda sha: ["data/stock.json", "scripts/build_site.py"])
+        self.assertEqual(len(newer), 1)
+        functions = self._commit("f" * 40, "data: stock update 2026-12-28T05:21Z", author="drop-watch-bot")
+        newer = guard.newer_code_commits(
+            self._compare(functions), lambda sha: ["data/stock.json", "site/functions/api/subscribe.js"])
+        self.assertEqual(len(newer), 1)
+
+    def test_empty_files_and_renamed_code_are_not_data_commits(self):
+        empty = self._commit("1" * 40, "data: stock update 2026-12-28T05:22Z", author="drop-watch-bot")
+        newer = guard.newer_code_commits(self._compare(empty), lambda sha: [])
+        self.assertEqual(len(newer), 1)
+        self.assertFalse(guard.is_data_commit(empty, []))
+        renamed = self._commit("2" * 40, "Rename a helper", author="Excelsior88")
+        # GitHub reports the new name in filename and the old code path in previous_filename.
+        newer = guard.newer_code_commits(
+            self._compare(renamed),
+            lambda sha: ["data/stock.json", "scripts/build_site.py"])
+        self.assertEqual(len(newer), 1)
+        self.assertFalse(guard.is_data_commit(renamed, ["site/index.html", "site/functions/_middleware.js"]))
 
     def test_source_not_on_main_or_unchecked_history_is_refused(self):
         for compare in (self._compare(status="diverged"), self._compare(status="behind"),
@@ -322,7 +344,7 @@ class FreshArtifactTests(unittest.TestCase):
         data = self._commit("c" * 40, "data: stock update 2026-12-28T05:00Z", author="drop-watch-bot")
         (out / "data" / "build-source.json").write_text(json.dumps({"sha": data["sha"], "tested_sha": tested}))
         _, _, newer = guard.untested_artifact_code(
-            out, HEAD, files_fn=lambda sha: (_ for _ in ()).throw(AssertionError("bot data commits need no file lookup")),
+            out, HEAD, files_fn=lambda sha: ["data/stock.json", "site/index.html"],
             range_compare_fn=lambda base, tip: self._compare(data))
         self.assertEqual(newer, [])
         (out / "data" / "build-source.json").write_text(json.dumps({"sha": built}))
