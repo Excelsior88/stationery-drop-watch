@@ -18908,5 +18908,25 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T17:00:33+00:00",
+  "store_id": "greenstar",
+  "store": "Greenstar Paperie",
+  "label": "Hometown Edition · Chicago",
+  "url": "https://www.greenstarpaperie.com/products/home-town-series-chicago-3-packs",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T17:05:05+00:00",
+  "store_id": "sterlingink",
+  "store": "Sterling Ink (official)",
+  "label": "Sterling Ink · 2027 Common Planner · B6 Horizontal Compact Full Year · Mulberry / White",
+  "url": "https://sterling-ink.com/products/b6-horizontal-compact-full-year-2027-common-planner?variant=45128771764247",
+  "section": "tomoe",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
