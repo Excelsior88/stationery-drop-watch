@@ -1,15 +1,17 @@
 // POST /api/subscribe: restock-alert signup.
 // Flow: body ceiling -> honeypot -> same-origin check -> email + tag/item validation -> Cloudflare Turnstile siteverify -> Kit API v4.
-// Kit: create the subscriber as "inactive", add it to the double opt-in form (this is the call that makes Kit send its
-// confirmation email), then reconcile the chosen tracker tag ids, item tags, cadence tag, and instant:<tracker> mirrors
-// against the latest intended selection. Repeated pending signups replace stale SDW tags instead of stacking them.
-// Active, cancelled, bounced and complained addresses are left unchanged. Public replies stay neutral.
+// Kit: create the subscriber as "inactive", reconcile and verify the chosen tracker tag ids, item tags, cadence tag,
+// and instant:<tracker> mirrors, then add it to the double opt-in form (this is the call that makes Kit send its
+// confirmation email). Tags can be applied to an inactive Kit subscriber before form enrollment, so a mid-tagging
+// failure never starts confirmation with an incomplete alert selection. Repeated pending signups replace stale SDW
+// tags instead of stacking them. Active, cancelled, bounced and complained addresses are left unchanged. Public
+// replies stay neutral.
 // Valid `items[]` (or a single `item`, for older clients) are canonical ids from the build allowlist, deduped, and capped at 10.
 // Secrets (Pages environment secrets, never committed): KIT_API_KEY, TURNSTILE_SECRET.
 import { tooManyRequests, RATE_LIMIT } from "../_rate-limit.js";
 import { parseLimitedBody, MAX_BODY_BYTES } from "../_read-body.js";
 import { CANONICAL_ITEMS } from "./_canonical-items.js";
-import { kitRequest, reconcileManagedTags, reconcileSucceeded } from "./_sdw-tags.js";
+import { kitRequest, reconcileManagedTags, reconcileSucceeded, verifyManagedTags } from "./_sdw-tags.js";
 
 // Public tracker tag id -> label. Keep in this file so the allowlist tests can read it.
 const TAGS = { "26280763": "Hobonichi", "26280764": "Dot grid journals", "26280765": "Limited-edition inks", "27283429": "Everyday notebooks", "27299974": "Field Notes", "27864106": "Tomoe River planners" };
@@ -171,8 +173,6 @@ export async function onRequest(context) {
     // Already confirmed, unsubscribed ("cancelled"), bounced or complained: leave their tags and state alone (anyone could
     // type this address) and give the same reply as a new signup. MSG.ok carries the rejoin path for unsubscribed readers.
     if (sub.state !== "inactive") return reply(request, 200, true, MSG.ok);
-    const added = await kitRequest(env, "POST", `/forms/${KIT_FORM_ID}/subscribers/${sub.id}`, { referrer: "https://stationerydropwatch.com/" });
-    if (added.status !== 200 && added.status !== 201) return reply(request, 502, false, MSG.upstream);
     // Item watchers always get instant-alerts, even if the request asked for daily-roundup.
     const cadence = items.length ? "instant" : cadenceOf(body.cadence);
     // Item watches apply `item:${item}`. Instant tracker signups also apply `instant:${slug}` mirrors.
@@ -180,9 +180,17 @@ export async function onRequest(context) {
       void TAG_SLUGS;
       void CADENCE_TAGS;
     }
-    if (!reconcileSucceeded(await reconcileManagedTags(env, sub.id, { tags, items, cadence }))) {
+    const intent = { tags, items, cadence };
+    // Stage and verify the full intended tag set while the subscriber is still inactive. Kit v4 tags an existing
+    // subscriber by id; form enrollment is what sends the confirmation email, so it waits until tags check out.
+    if (!reconcileSucceeded(await reconcileManagedTags(env, sub.id, intent))) {
       return reply(request, 502, false, MSG.upstream);
     }
+    if (!(await verifyManagedTags(env, sub.id, intent))) {
+      return reply(request, 502, false, MSG.upstream);
+    }
+    const added = await kitRequest(env, "POST", `/forms/${KIT_FORM_ID}/subscribers/${sub.id}`, { referrer: "https://stationerydropwatch.com/" });
+    if (added.status !== 200 && added.status !== 201) return reply(request, 502, false, MSG.upstream);
   } catch (_) {
     return reply(request, 502, false, MSG.upstream);
   }

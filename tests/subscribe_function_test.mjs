@@ -11,6 +11,11 @@ let turnstileHostname = "stationerydropwatch.com";
 let tagCreateStatus = 201;
 let tagCreateOk = true;
 let heldTags = [];
+let failTagAfter = 0;
+let tagAddCount = 0;
+let tagsGetCount = 0;
+let verifyTagsIncomplete = false;
+let formEnrollCount = 0;
 const MIRROR_IDS = {
   "instant:hobonichi": 91001,
   "instant:dot-grid": 91002,
@@ -49,9 +54,15 @@ globalThis.fetch = async (url, init = {}) => {
   if (url.endsWith("/v4/subscribers") && (!init.method || init.method === "POST")) {
     return json({ subscriber: { id: 7, state, email_address: "a@b.co" } }, 201);
   }
-  if (url.includes("/v4/forms/10225471/subscribers/7")) return json({ subscriber: { id: 7 } }, 201);
+  if (url.includes("/v4/forms/10225471/subscribers/7")) {
+    formEnrollCount += 1;
+    return json({ subscriber: { id: 7 } }, 201);
+  }
   if (init.method === "GET" && /\/v4\/subscribers\/7\/tags/.test(url)) {
-    return json({ tags: heldTags, pagination: { has_next_page: false, per_page: 1000 } });
+    tagsGetCount += 1;
+    // After writes succeed, a later read can still come back incomplete. Signup must not confirm then.
+    const tags = verifyTagsIncomplete && tagsGetCount > 1 ? heldTags.slice(0, Math.max(0, heldTags.length - 1)) : heldTags;
+    return json({ tags, pagination: { has_next_page: false, per_page: 1000 } });
   }
   if (url.endsWith("/v4/tags") && init && init.method === "POST") {
     if (!tagCreateOk) return json({ errors: ["nope"] }, 500);
@@ -67,6 +78,8 @@ globalThis.fetch = async (url, init = {}) => {
   }
   const tagged = url.match(/\/v4\/tags\/(\d+)\/subscribers\/7/);
   if (tagged && init.method === "POST") {
+    tagAddCount += 1;
+    if (failTagAfter && tagAddCount > failTagAfter) return json({ errors: ["unavailable"] }, 500);
     rememberTag(tagged[1], TAG_NAMES[tagged[1]]);
     return json({ subscriber: { id: 7 } }, 201);
   }
@@ -91,11 +104,20 @@ const reset = () => {
   tagCreateStatus = 201;
   tagCreateOk = true;
   heldTags = [];
+  failTagAfter = 0;
+  tagAddCount = 0;
+  tagsGetCount = 0;
+  verifyTagsIncomplete = false;
+  formEnrollCount = 0;
 };
 const appliedTagIds = () => calls.filter(c => c.init && c.init.method === "POST" && /\/v4\/tags\/\d+\/subscribers\/7/.test(c.url)).map(c => c.url.match(/tags\/(\d+)/)[1]);
 const deletedTagIds = () => calls.filter(c => c.init && c.init.method === "DELETE").map(c => c.url.match(/tags\/(\d+)/)[1]);
 const createdMirrorNames = () => calls.filter(c => c.url.endsWith("/v4/tags") && c.init && c.init.method === "POST").map(c => JSON.parse(c.init.body).name);
 const kitCalls = () => calls.filter(c => c.url.includes("/v4/"));
+const formCalls = () => calls.filter(c => c.url.includes("/forms/10225471/subscribers/"));
+const firstTagIndex = () => calls.findIndex(c => c.init && c.init.method === "POST" && /\/v4\/tags\/\d+\/subscribers\/7/.test(c.url));
+const formIndex = () => calls.findIndex(c => c.url.includes("/forms/10225471/subscribers/7"));
+const tagListIndexes = () => calls.map((c, i) => (c.init && c.init.method === "GET" && /\/v4\/subscribers\/7\/tags/.test(c.url) ? i : -1)).filter(i => i >= 0);
 
 reset();
 let r = await post(base); let j = await r.json();
@@ -103,10 +125,13 @@ assert.equal(r.status, 200); assert.equal(j.ok, true);
 assert.ok(calls[0].url.includes("siteverify"));
 assert.equal(JSON.parse(calls[1].init.body).state, "inactive");
 assert.equal(JSON.parse(calls[1].init.body).email_address, "a@b.co");
-assert.ok(calls[2].url.endsWith("/forms/10225471/subscribers/7"));
+assert.ok(firstTagIndex() > 1, "tags must be applied before confirmation");
+assert.ok(formIndex() > firstTagIndex(), "confirmation form must wait until tags are applied");
+assert.ok(tagListIndexes().some(i => i > firstTagIndex() && i < formIndex()), "tags must be verified before confirmation");
 assert.deepEqual(appliedTagIds(), ["26280763", "26280765", "91001", "91003", "27596425"]);
 assert.deepEqual(createdMirrorNames(), ["instant:hobonichi", "instant:inks"]);
 assert.equal(calls[1].init.headers["X-Kit-Api-Key"], "k");
+assert.equal(formEnrollCount, 1);
 
 reset(); r = await post([...base, ["cadence", "daily"]]); assert.equal(r.status, 200);
 assert.deepEqual(appliedTagIds(), ["26280763", "26280765", "27596334"]);
@@ -167,6 +192,8 @@ reset(); turnstileHostname = "stationery-drop-watch.pages.dev"; r = await post(b
 reset(); state = "active"; r = await post([...base, ["cadence", "daily"]]); assert.equal(r.status, 200); assert.equal(calls.length, 2);
 reset(); state = "active"; r = await post(base); assert.equal(r.status, 200); assert.equal(calls.length, 2);
 assert.deepEqual(createdMirrorNames(), []);
+assert.equal(formEnrollCount, 0);
+assert.deepEqual(appliedTagIds(), []);
 
 reset(); r = await post(base); const okNew = await r.json();
 reset(); state = "active"; r = await post(base); const okActive = await r.json();
@@ -201,6 +228,8 @@ globalThis.fetch = real;
 
 reset(); tagCreateOk = false; r = await post(base); j = await r.json();
 assert.equal(r.status, 502); assert.equal(j.ok, false);
+assert.equal(formEnrollCount, 0);
+assert.equal(formCalls().length, 0);
 
 reset();
 r = await post([["email_address", "a@b.co"], ["item", "weeks-midnight-blue"], ["cf-turnstile-response", "t"]]);
@@ -415,4 +444,81 @@ assert.equal(r.status, 200);
 
 r = await fn.onRequest({ env, request: new Request("https://stationerydropwatch.com/api/subscribe") });
 assert.equal(r.status, 303);
+
+// SDW-04: a Kit failure midway through tagging must not start double-opt-in confirmation.
+// A later retry of the still-inactive subscriber must finish the full intended tag set, then confirm.
+reset();
+failTagAfter = 2;
+r = await post(base); j = await r.json();
+assert.equal(r.status, 502);
+assert.equal(j.ok, false);
+assert.equal(formEnrollCount, 0);
+assert.equal(formCalls().length, 0);
+assert.ok(appliedTagIds().length >= 2);
+assert.ok(heldTags.length < 5, "mid-tagging failure must leave an incomplete tag set");
+assert.ok(!heldTags.some((t) => String(t.id) === "27596425") || heldTags.length < 5);
+
+failTagAfter = 0;
+tagAddCount = 0;
+tagsGetCount = 0;
+calls = [];
+r = await post(base); j = await r.json();
+assert.equal(r.status, 200);
+assert.equal(j.ok, true);
+assert.equal(formEnrollCount, 1);
+assert.ok(formIndex() > firstTagIndex());
+assert.ok(heldTags.some((t) => String(t.id) === "26280763"));
+assert.ok(heldTags.some((t) => String(t.id) === "26280765"));
+assert.ok(heldTags.some((t) => String(t.id) === "91001"));
+assert.ok(heldTags.some((t) => String(t.id) === "91003"));
+assert.ok(heldTags.some((t) => String(t.id) === "27596425"));
+assert.equal(heldTags.filter((t) => ["26280763", "26280765", "91001", "91003", "27596425"].includes(String(t.id))).length, 5);
+
+// SDW-04: if tag writes succeed but the verification read is incomplete, confirmation still must not start.
+reset();
+verifyTagsIncomplete = true;
+r = await post(base); j = await r.json();
+assert.equal(r.status, 502);
+assert.equal(j.ok, false);
+assert.equal(formEnrollCount, 0);
+assert.equal(formCalls().length, 0);
+
+verifyTagsIncomplete = false;
+tagsGetCount = 0;
+tagAddCount = 0;
+calls = [];
+r = await post(base); j = await r.json();
+assert.equal(r.status, 200);
+assert.equal(formEnrollCount, 1);
+assert.ok(heldTags.some((t) => String(t.id) === "26280763"));
+assert.ok(heldTags.some((t) => String(t.id) === "26280765"));
+assert.ok(heldTags.some((t) => String(t.id) === "27596425"));
+
+// SDW-04: existing active subscribers keep their tags; signup must not leak list membership or rewrite alerts.
+reset();
+state = "active";
+heldTags = [
+  { id: 26280764, name: "dot-grid" },
+  { id: 27596334, name: "daily-roundup" },
+  { id: 99999, name: "some-other-tag" },
+];
+r = await post([...base, ["cadence", "instant"]]); j = await r.json();
+assert.equal(r.status, 200);
+assert.equal(j.ok, true);
+assert.equal(j.message, "Almost done! New here? Check your inbox for a confirmation email and click the link in it (check spam if it doesn't show up).");
+assert.equal(calls.length, 2);
+assert.equal(formEnrollCount, 0);
+assert.deepEqual(appliedTagIds(), []);
+assert.deepEqual(deletedTagIds(), []);
+assert.deepEqual(heldTags.map((t) => String(t.id)).sort(), ["26280764", "27596334", "99999"]);
+
+reset();
+state = "active";
+heldTags = [{ id: 26280763, name: "hobonichi" }, { id: 27596425, name: "instant-alerts" }];
+r = await post(base); const activeOk = await r.json();
+reset();
+r = await post(base); const inactiveOk = await r.json();
+assert.deepEqual(activeOk, inactiveOk);
+assert.equal(activeOk.ok, true);
+
 console.log("subscribe function: all checks passed");
