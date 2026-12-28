@@ -14,6 +14,10 @@ older main (PR #261 incident, Dec 16, 2026) is refused when main has gained a co
 since the commit the artifact records in data/build-source.json. Data commits by the stock
 bot do not count, so they still deploy.
 
+The artifact must also name the commit SHA whose regression tests passed (tested_sha).
+Publishing is refused when the built code is not that tested revision. Data-only commits
+after the tested SHA are allowed.
+
 Immediately before promotion, stock and ink observation times are compared with the live
 release. An older code build must not overwrite fresher stock or ink data.
 """
@@ -306,6 +310,32 @@ def older_than_live(out_dir, live_stock=None, live_ink=None, fetch=None):
     return artifact_stock_finished
 
 
+def _tested_sha(out_dir):
+    """The commit whose regression tests passed for this artifact."""
+    path = Path(out_dir) / BUILD_SOURCE
+    if not path.is_file():
+        raise DeployRefused("refusing deploy: artifact has no build-source.json")
+    try:
+        tested = json.loads(path.read_text()).get("tested_sha")
+    except (OSError, json.JSONDecodeError, AttributeError):
+        raise DeployRefused("refusing deploy: artifact build-source.json is corrupt") from None
+    if not isinstance(tested, str) or not SHA_RE.match(tested):
+        raise DeployRefused("refusing deploy: artifact build-source.json has no tested commit sha")
+    return tested
+
+
+def untested_artifact_code(out_dir, head_sha, files_fn=None, range_compare_fn=None):
+    """Code commits on the artifact source that this run did not test. Empty means safe."""
+    source = _source_sha(out_dir, head_sha)
+    tested = _tested_sha(out_dir)
+    if source == tested:
+        return tested, source, []
+    files_fn = files_fn or (lambda sha: [f.get("filename", "") for f in (_github(f"commits/{sha}").get("files") or [])])
+    range_compare_fn = range_compare_fn or (
+        lambda base, tip: _github(f"compare/{base}...{tip}?per_page=250"))
+    return tested, source, newer_code_commits(range_compare_fn(tested, source), files_fn)
+
+
 def current(out_dir, head_sha, compare_fn=None, files_fn=None):
     """Return (source_sha, newer code commits on main). Non-empty means the artifact is superseded."""
     source = _source_sha(out_dir, head_sha)
@@ -343,6 +373,12 @@ def main(argv):
                 raise DeployRefused("refusing deploy: current needs the output directory")
             env = _from_env()
             preflight(*env)
+            tested, source, untested = untested_artifact_code(argv[2], env[4])
+            if untested:
+                raise DeployRefused(
+                    "refusing deploy: artifact code "
+                    f"{source[:7]} did not pass regression tests for {tested[:7]} "
+                    f"({'; '.join(untested[:5])})")
             source, newer = current(argv[2], env[4])
             superseded = bool(newer)
             if not superseded:
@@ -355,7 +391,8 @@ def main(argv):
                 print(f"::warning::Not deploying: this artifact was built from {source[:7]}, and main has "
                       f"newer code ({'; '.join(newer[:5])}). That code's own run deploys it.")
             elif not superseded:
-                print(f"Artifact source {source[:7]} has main's current code and is not older than the live stock or ink.")
+                print(f"Artifact source {source[:7]} matches tested {tested[:7]}, has main's current code, "
+                      "and is not older than the live stock or ink.")
             out = os.environ.get("GITHUB_OUTPUT")
             if out:
                 with open(out, "a", encoding="utf-8") as fh:

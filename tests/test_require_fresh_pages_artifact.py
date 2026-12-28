@@ -291,7 +291,7 @@ class FreshArtifactTests(unittest.TestCase):
         out = self.tmp / "out"
         (out / "data").mkdir(parents=True)
         built = "e" * 40
-        (out / "data" / "build-source.json").write_text(json.dumps({"sha": built}))
+        (out / "data" / "build-source.json").write_text(json.dumps({"sha": built, "tested_sha": built}))
         seen = []
         source, newer = guard.current(out, HEAD, compare_fn=lambda sha: seen.append(sha) or self._compare(status="identical"),
                                       files_fn=lambda sha: [])
@@ -305,6 +305,30 @@ class FreshArtifactTests(unittest.TestCase):
             guard.current(out, HEAD, compare_fn=lambda sha: self._compare(status="identical"), files_fn=list)
         with self.assertRaises(guard.DeployRefused):
             guard.current(bare, "", compare_fn=lambda sha: self._compare(status="identical"), files_fn=list)
+
+    def test_untested_code_on_the_artifact_is_refused(self):
+        out = self.tmp / "out"
+        (out / "data").mkdir(parents=True)
+        tested = "a" * 40
+        built = "b" * 40
+        (out / "data" / "build-source.json").write_text(json.dumps({"sha": built, "tested_sha": tested}))
+        code = self._commit(built, "Ship a template that this run never tested")
+        files = {built: ["scripts/build_site.py"]}
+        tested_sha, source, newer = guard.untested_artifact_code(
+            out, HEAD, files_fn=files.__getitem__,
+            range_compare_fn=lambda base, tip: self._compare(code))
+        self.assertEqual((tested_sha, source), (tested, built))
+        self.assertEqual(len(newer), 1)
+        data = self._commit("c" * 40, "data: stock update 2026-12-28T05:00Z", author="drop-watch-bot")
+        (out / "data" / "build-source.json").write_text(json.dumps({"sha": data["sha"], "tested_sha": tested}))
+        _, _, newer = guard.untested_artifact_code(
+            out, HEAD, files_fn=lambda sha: (_ for _ in ()).throw(AssertionError("bot data commits need no file lookup")),
+            range_compare_fn=lambda base, tip: self._compare(data))
+        self.assertEqual(newer, [])
+        (out / "data" / "build-source.json").write_text(json.dumps({"sha": built}))
+        with self.assertRaises(guard.DeployRefused) as caught:
+            guard.untested_artifact_code(out, HEAD, range_compare_fn=lambda base, tip: self._compare(status="identical"))
+        self.assertIn("tested commit sha", str(caught.exception))
 
     def test_cli_current_refuses_manual_dispatch(self):
         script = ROOT / "scripts" / "require_fresh_pages_artifact.py"
@@ -323,10 +347,12 @@ class FreshArtifactTests(unittest.TestCase):
                         workflow.index("pages deploy out"))
         self.assertEqual(workflow.count("steps.current.outputs.superseded == 'false'"), 2)
         self.assertIn("site/data/build-source.json", checker)
+        self.assertIn("tested_sha", checker)
         self.assertLess(checker.index("site/data/build-source.json"), checker.index("upload-pages-artifact"))
         # Both mid-run restock publishes build on the latest main code first.
         self.assertEqual(checker.count("bash scripts/catch_up_to_main.sh"), 2)
         self.assertEqual(checker.count("pages deploy out"), 2)
+        self.assertIn("require_tested_code.py check", checker)
 
     def _bytes_tar(self, payload):
         path = self.tmp / "corrupt.tar"

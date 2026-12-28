@@ -44,6 +44,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      tested_sha: ${{ steps.tested.outputs.tested_sha }}
     env:
       SDW_DMCA_AGENT_NAME: ${{ secrets.SDW_DMCA_AGENT_NAME }}
       SDW_DMCA_PHONE: ${{ secrets.SDW_DMCA_PHONE }}
@@ -75,6 +77,11 @@ jobs:
           node tests/email_prefs_function_test.mjs
           node tests/email_prefs_client_test.mjs
           node tests/signup_bar_browser_test.mjs
+      # Recorded only after the suite above succeeds, so a later publish can name
+      # the exact revision those tests passed.
+      - name: Record the tested revision
+        id: tested
+        run: echo "tested_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   check:
     needs: test
@@ -86,14 +93,31 @@ jobs:
       SDW_DMCA_AGENT_NAME: ${{ secrets.SDW_DMCA_AGENT_NAME }}
       SDW_DMCA_PHONE: ${{ secrets.SDW_DMCA_PHONE }}
       SDW_DMCA_EMAIL: ${{ secrets.SDW_DMCA_EMAIL }}
+      TESTED_SHA: ${{ needs.test.outputs.tested_sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # The checked-out SHA is the one from when this run was queued. Start from
-      # the newest main so the checker compares against the latest stock data.
+      # the newest main so the checker compares against the latest stock data,
+      # but only when that main is still the code revision this run tested.
+      # Data-only commits (stock/ink snapshots) may land after the tested SHA.
+      # A newer code commit stays unpublished: this run never tested it.
       - name: Start from the latest main
+        id: sync
         run: |
-          git fetch --no-tags --depth=1 origin main
+          git fetch --no-tags origin main
+          set +e
+          python3 scripts/require_tested_code.py check "$TESTED_SHA" origin/main
+          tested_code=$?
+          set -e
+          if [ "$tested_code" -eq 2 ]; then
+            echo "skip_publish=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::main has code that did not pass this run's regression tests ($(git rev-parse --short origin/main)). Checking stock on the tested revision $(git rev-parse --short HEAD) and not publishing."
+            exit 0
+          fi
+          if [ "$tested_code" -ne 0 ]; then
+            exit "$tested_code"
+          fi
           git reset --hard origin/main
           echo "Starting from $(git rev-parse --short HEAD)"
 
@@ -129,7 +153,7 @@ jobs:
       # not stop the ink checker or the final stock deploy.
       - name: Ping stock restocks
         id: stockping
-        if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.stockblock.outputs.blocked != 'true'
+        if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.stockblock.outputs.blocked != 'true' && steps.sync.outputs.skip_publish != 'true'
         continue-on-error: true
         env:
           DROP_WEBHOOK_URL: ${{ secrets.DROP_WEBHOOK_URL }}
@@ -153,8 +177,18 @@ jobs:
             echo "::warning::Cloudflare secrets not set. Not pinging stock restocks before they are on the live site."
             exit 0
           fi
-          # Publish on the latest main code, not the code this run started on.
+          # Publish on the latest main only when that code is the revision this run tested.
+          set +e
           bash scripts/catch_up_to_main.sh
+          catch=$?
+          set -e
+          if [ "$catch" -eq 2 ]; then
+            echo "::warning::Not publishing stock restocks: main has untested code."
+            exit 0
+          fi
+          if [ "$catch" -ne 0 ]; then
+            exit "$catch"
+          fi
           set +e
           python scripts/dmca_publish_guard.py
           code=$?
@@ -246,7 +280,7 @@ jobs:
       # this list. A failed publish does not mark the ink restocks sent.
       - name: Ping ink restocks
         id: inkping
-        if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.massblock.outputs.blocked != 'true' && steps.ink.outcome == 'success'
+        if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.massblock.outputs.blocked != 'true' && steps.ink.outcome == 'success' && steps.sync.outputs.skip_publish != 'true'
         continue-on-error: true
         env:
           DROP_WEBHOOK_URL: ${{ secrets.DROP_WEBHOOK_URL }}
@@ -270,8 +304,18 @@ jobs:
             echo "::warning::Cloudflare secrets not set. Not pinging ink restocks before they are on the live site."
             exit 0
           fi
-          # Publish on the latest main code, not the code this run started on.
+          # Publish on the latest main only when that code is the revision this run tested.
+          set +e
           bash scripts/catch_up_to_main.sh
+          catch=$?
+          set -e
+          if [ "$catch" -eq 2 ]; then
+            echo "::warning::Not publishing ink restocks: main has untested code."
+            exit 0
+          fi
+          if [ "$catch" -ne 0 ]; then
+            exit "$catch"
+          fi
           set +e
           python scripts/dmca_publish_guard.py
           code=$?
@@ -584,10 +628,22 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}  # for dmca_publish_guard.py's previous-run check
         run: |
-          git fetch --no-tags --depth=1 origin main
+          git fetch --no-tags origin main
           if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
             echo "Still on the latest main."
             exit 0
+          fi
+          set +e
+          python3 scripts/require_tested_code.py check "$TESTED_SHA" origin/main
+          tested_code=$?
+          set -e
+          if [ "$tested_code" -eq 2 ]; then
+            echo "skip_publish=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::Not rebuilding or publishing: main moved to untested code $(git rev-parse --short origin/main)."
+            exit 0
+          fi
+          if [ "$tested_code" -ne 0 ]; then
+            exit "$tested_code"
           fi
           echo "Rebuilding on $(git rev-parse --short origin/main) without committing."
           results=$(mktemp -d)
@@ -626,18 +682,33 @@ jobs:
       # That step did not build this artifact, and neither this workflow nor cloudflare-pages.yml
       # reads a GitHub Pages deployment. configure-pages stays because the artifact upload expects
       # it, and Cloudflare deploys this artifact.
-      # The commit site/ was built from. cloudflare-pages.yml refuses this artifact if main gained
-      # code after it (require_fresh_pages_artifact.py current). Not committed (.gitignore).
+      # The commit site/ was built from, and the revision whose regression tests
+      # passed. cloudflare-pages.yml refuses this artifact if main gained code
+      # after it, or if the built code is not that tested revision
+      # (require_fresh_pages_artifact.py current). Not committed (.gitignore).
       - name: Record the commit this site was built from
-        if: success() && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true' && steps.rebuild.outputs.skip_publish != 'true'
+        id: built
+        if: success() && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true' && steps.rebuild.outputs.skip_publish != 'true' && steps.sync.outputs.skip_publish != 'true'
         run: |
+          set +e
+          python3 scripts/require_tested_code.py check "$TESTED_SHA" HEAD
+          tested_code=$?
+          set -e
+          if [ "$tested_code" -eq 2 ]; then
+            echo "skip_publish=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::Not publishing: this checkout is untested code $(git rev-parse --short HEAD)."
+            exit 0
+          fi
+          if [ "$tested_code" -ne 0 ]; then
+            exit "$tested_code"
+          fi
           mkdir -p site/data
-          printf '{"sha": "%s"}\n' "$(git rev-parse HEAD)" > site/data/build-source.json
+          printf '{"sha": "%s", "tested_sha": "%s"}\n' "$(git rev-parse HEAD)" "$TESTED_SHA" > site/data/build-source.json
           cat site/data/build-source.json
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-        if: success() && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true' && steps.rebuild.outputs.skip_publish != 'true'
+        if: success() && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true' && steps.rebuild.outputs.skip_publish != 'true' && steps.sync.outputs.skip_publish != 'true' && steps.built.outputs.skip_publish != 'true'
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        if: success() && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true' && steps.rebuild.outputs.skip_publish != 'true'
+        if: success() && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true' && steps.rebuild.outputs.skip_publish != 'true' && steps.sync.outputs.skip_publish != 'true' && steps.built.outputs.skip_publish != 'true'
         with:
           path: site

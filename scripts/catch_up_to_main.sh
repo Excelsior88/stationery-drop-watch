@@ -3,8 +3,26 @@
 # Used before a mid-run site publish (stock and ink restock pings): a run that started on an
 # older main must not deploy old templates over a newer code deploy (Dec 16, 2026, PR #261).
 # Only the checker's own output files are carried over. Nothing is committed.
+# SDW-03: catch up only when main's code is still the revision this run tested. Data-only
+# commits (stock/ink snapshots) may land after that SHA. Untested code is not checked out
+# and is not published (exit 2).
 set -euo pipefail
-git fetch --no-tags --depth=1 origin main
+git fetch --no-tags origin main
+tested="${TESTED_SHA:-}"
+if [ -n "$tested" ]; then
+  set +e
+  python3 scripts/require_tested_code.py check "$tested" origin/main
+  tested_code=$?
+  set -e
+  if [ "$tested_code" -eq 2 ]; then
+    echo "Main has code that did not pass this run's regression tests. Not catching up and not publishing that revision."
+    exit 2
+  fi
+  if [ "$tested_code" -ne 0 ]; then
+    echo "Could not confirm that main still matches the tested code revision."
+    exit "$tested_code"
+  fi
+fi
 if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
   echo "Already on the latest main ($(git rev-parse --short HEAD))."
   exit 0
