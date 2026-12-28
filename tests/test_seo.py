@@ -91,7 +91,8 @@ class SeoHeadTests(unittest.TestCase):
 
     def test_faq_answers_still_name_the_thirty_minute_check(self):
         doc = dict(self.docs)["hobonichi-weeks-2027/midnight-blue/"]
-        self.assertIn("Every shop is checked about every 30 minutes.", doc)
+        self.assertIn("checked about every 30 minutes", doc)
+        self.assertNotIn("How often do you check?", doc)
         meta = html.unescape(DESC_RE.search(doc).group(1))
         self.assertNotIn("30 minutes", meta)
         self.assertIn("Hobonichi Weeks 2027 Midnight Blue restock tracker", doc)

@@ -5551,6 +5551,16 @@ def design_related_html(d):
         parts.append(f'<h3>More {E(ser)} designs we track</h3><ul class="link-list">{"".join(li(x) for x in same)}</ul>')
     return f'<section class="card" id="related"><h2>Related designs</h2>{"".join(parts)}<p class="muted small">Counts are from the same check as this page.</p></section>' if parts else ""
 
+def design_versions_answer(ls, shops):
+    """Short FAQ answer: listing count, then where the shop titles live. Titles stay in the table."""
+    if not ls:
+        return "None right now."
+    n = len(ls)
+    listing = "listing" if n == 1 else "listings"
+    if shops == 1:
+        return f"We track {n} {listing}. The table on this page lists the shop and the shop's own product title."
+    return f"We track {n} {listing}. The table on this page lists each shop and that shop's own product title."
+
 def design_extra_qa(d, ls):
     """Two FAQ answers from the change log. The second only when at least 2 restock/sell-out pairs exist."""
     evs = design_events(ls)
@@ -5697,14 +5707,11 @@ def build_design(d, oe=None):
         who = lo[0] if one else ", ".join(lo[:-1]) + " and " + lo[-1]
         a2 += (f" We also link to {who} (link only, so check stock on the shop's page)." if one else
                f" We also link to {who} (links only, so check stock on each shop's page).")
-    vers = sorted({(l.get("title") or l["label"]) for l in ls})
-    a_v = (f"We track {len(ls)} {'listing' if len(ls) == 1 else 'listings'}. In {"the shop's" if shops == 1 else "each shop's"} own words: " + "; ".join(vers) + "." if ls else "None right now.")
+    a_v = design_versions_answer(ls, shops)
     qa = [(f'Is {d["full"]} in stock?', a1),
           (f'Which sizes and versions of {d["full"]} do you track?', a_v),
           (f'Where can I buy {d["full"]}?', a2),
           *(design_extra_qa(d, ls) if ls else []),
-          ("How often do you check?",
-           f"Every shop is checked {CHECK_FREQ}. Each status is exactly what the shop's public product data said at that time. \"Not yet on sale\" means the shop has a preview page up but isn't taking orders yet, and \"Couldn't check\" means our check failed, so we don't guess."),
           ("Can I get restock alerts?",
            f"Yes, sign up above. We'll email you a confirmation link; you aren't on the list until you click it. Once you confirm, you'll get free restock emails for the trackers you pick (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes, Tomoe River planners), plus an occasional update when we add a tracker or release something new, not just {d['full']}. You can unsubscribe anytime.")]
     when_html = time_tag(run)
@@ -5810,7 +5817,7 @@ FAQ = [
      "Restock times and last-check times are written as Eastern Time. A browser that can read them shows your local time zone instead and names that zone. "
      "If it cannot, the Eastern Time label stays. Guide dates and the 2027 calendar dates stay as written."),
     ("Which shops do you check?",
-     "{n} shops across all trackers, in separate sections per brand family. Hobonichi: {nh} shops, the official Hobonichi Online Store and independent stationery shops. {secs}. Each listing in the tracker links to the shop's own page. {unchecked}"),
+     "We check {n} shops across all trackers. Hobonichi: {nh} shops, the official Hobonichi Online Store and independent stationery shops. {secs}. Each listing links to the shop's own page. {unchecked}"),
     ("What do you track?",
      "Hobonichi Techo 2027: the Original A6 and Cousin A5 books, the English Planner A6 book, HON, Weeks and Weeks Mega, and @@COVERS@@. {tracks} @@PENS@@"),
     ('What do "Not yet on sale" and "Couldn\'t check" mean?',
@@ -5832,10 +5839,10 @@ FAQ = [
 ]
 
 FAQ_TRACKS = {  # one sentence per live section for "What do you track?"
-    "dotgrid": "On a separate dot grid journals page, we track a focused set of flagship dot grid notebooks from {dg}, size by size and color by color, plus Archer and Olive's dot grid refills.{dg_lo}",
-    "everyday": "On a separate everyday notebooks page, we track Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Maruman Mnemosyne, Tomoe River, Sterling Ink, Aura Estelle, Wonderland 222, Nakabayashi Yu-Sari, Sakae Iroful and LIFE everyday notebooks: ruled, squared, lined, graph and blank pages, plus Leuchtturm1917 2027 daily and weekly planners.",
-    "fieldnotes": "On a separate Field Notes page, we track Field Notes memo books, notebooks and planners pack by pack: Quarterly and limited editions, special series and the core line.",
-    "tomoe": "On a separate indie Tomoe River planners page, we track 2027 planners from Sterling Ink, TAKE A NOTE, Aura Estelle and Wonderland 222, plus authorized stockists.",
+    "dotgrid": "Dot grid journals: {dg}, plus Archer and Olive's dot grid refills.{dg_lo}",
+    "everyday": "Everyday notebooks: Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Maruman Mnemosyne, Tomoe River, Sterling Ink, Aura Estelle, Wonderland 222, Nakabayashi Yu-Sari, Sakae Iroful and LIFE, plus Leuchtturm1917 2027 planners.",
+    "fieldnotes": "On a separate Field Notes page, we track memo books, notebooks and planners.",
+    "tomoe": "Indie Tomoe River planners: Sterling Ink, TAKE A NOTE, Aura Estelle and Wonderland 222.",
 }
 
 HOBO_NOTE_Q = "Where are launch dates and how restocks usually go?"
@@ -5903,9 +5910,9 @@ def faq_block(only=None, sid="faq"):
     n = len({p["store_id"] for p in stock["products"]} | ({r["store_id"] for r in LINK_ROWS} if COUNT_LINK_ONLY_IN_SHOP_TOTALS else set()))
     # {shop} is a link in the page and the plain URL in the FAQ structured data
     # rstrip the coverage sentence so the ". " join does not add a second period after "shops."
-    secs = ". ".join(f'{SECTIONS[k]["foot"]}: {N_SEC[k]} shops, {shop_names(k).rstrip(".")}' + ((". " + dotgrid_where_checked().rstrip(".")) if k == "dotgrid" else "") for k in LIVE)
+    secs = ". ".join(f'{SECTIONS[k]["foot"]}: {N_SEC[k]} shops' + ((". " + dotgrid_where_checked().rstrip(".")) if k == "dotgrid" else "") for k in LIVE)
     if INK_LIVE:
-        secs += f". Limited-edition inks: {N_INK} shops, {ink_shop_names()}, each on the brand's own dealer list"
+        secs += f". Limited-edition inks: {N_INK} shops, each on the brand's own dealer list"
     secs += ". Some shops sell more than one brand, so they're counted once in the total"
     tracks = " ".join(FAQ_TRACKS[k] for k in LIVE) + ((" " + INK_FAQ_TRACK) if INK_LIVE else "")
     _cn = [p.get("canonical", "") for p in stock["products"]]
@@ -5915,10 +5922,8 @@ def faq_block(only=None, sid="faq"):
     _nw = sum(c.startswith("weeks-cover-") for c in _cv)
     covers_txt = f"{_n6} A6 covers, {_n5} A5 covers and {_nw} Weeks covers"
     # The Sailor x Pentel advent box (ink tracker) includes "limited edition writing instruments" (Yoseka's listing).
-    pens_txt = ("We don't track pens on their own, though the Sailor x Pentel advent box on the ink tracker includes writing instruments."
+    pens_txt = ("We don't track pens on their own; the Sailor x Pentel advent box includes writing instruments."
                 if INK_LIVE and any(r.get("ink_id") == "sailor-advent-2026" for r in INK_ROWS) else "We don't track pens.")
-    if LAMY_LIVE:
-        pens_txt += " Our Lamy release calendar lists Lamy's special and limited edition pens and the authorized shops that sell them, without stock checks."
     answers = []
     for q, a in FAQ:
         a = a.replace("@@COVERS@@", covers_txt).replace("@@PENS@@", pens_txt)
@@ -10490,8 +10495,8 @@ def check_none_claim(fname, doc):
 # Rows come from data/inks/stock.json (scripts/ink_tracker.py), filtered to owner-approved inks in inks.json.
 # Only shop + brand pairs on each brand's own dealer list are tracked. Ink restock emails go to the Kit 'inks' tag.
 INK_HUB_LINE = "Diamine Inkvent, Sailor Manyo, Wearingeul Christmas editions, Ferris Wheel Press collaborations and more, at shops on each brand's own dealer list."  # owner t2232s9959: don't imply Diamine 160th is limited
-INK_FAQ_TRACK = ("On a separate limited inks page, we track limited-edition and anniversary fountain pen inks from Diamine, Sailor, Robert Oster, Wearingeul and Ferris Wheel Press, "
-                 "only at shops on each brand's own dealer list. Ink restocks show on that page, and you can get them by email.")
+INK_FAQ_TRACK = ("Limited-edition inks: Diamine, Sailor, Robert Oster, Wearingeul and Ferris Wheel Press, "
+                 "at shops on each brand's own dealer list.")
 INK_DEALER_LABEL = {"diamine": "Diamine's retailer list", "sailor": "Sailor's dealer list", "robert-oster": "Robert Oster's where-to-buy page",
                     "herbin": "Exaclair's Jacques Herbin retailer list", "wearingeul": "Wearingeul's locations page",
                     "ferris-wheel-press": "Ferris Wheel Press's find-us-in-store page"}

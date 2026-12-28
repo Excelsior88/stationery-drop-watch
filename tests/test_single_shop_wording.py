@@ -63,12 +63,13 @@ class SingleShopWording(unittest.TestCase):
             _, doc = site.build_design(d)
         a = faq_answers(doc)
         self.assertTrue(a[0].startswith("Yes, in stock at Archer and Olive (official) at the last check ("), a[0])
-        self.assertIn("In the shop's own words:", a[1])
+        self.assertIn("The table on this page lists the shop and the shop's own product title.", a[1])
         self.assertNotIn("1 of 1 shop", doc)
         self.assertNotIn("each shop's own words", doc)
         self.assertNotIn("each shop&#x27;s own words", doc)
+        self.assertIn("The table on this page lists the shop and the shop&#x27;s own product title.", doc)
         self.assertIn("1 shop checked", hero_line(doc))
-        self.assertIn("In the shop&#x27;s own words:", doc)  # the visible FAQ matches the JSON-LD
+        self.assertIn("The table on this page lists the shop and the shop&#x27;s own product title.", doc)
 
     def test_single_shop_preorder_only(self):
         d, ls = self.single()
@@ -108,7 +109,7 @@ class SingleShopWording(unittest.TestCase):
             _, doc = site.build_design(d)
         a = faq_answers(doc)
         self.assertRegex(a[0], r"^Yes, at \d+ of \d+ shops at the last check \(")
-        self.assertIn("In each shop's own words:", a[1])
+        self.assertIn("The table on this page lists each shop and that shop's own product title.", a[1])
         self.assertIn(f"of {n} shops checked", hero_line(doc))
 
     def test_phrase_helper(self):
