@@ -82,6 +82,9 @@ class MonthlyRestockReportTests(unittest.TestCase):
         self.assertEqual(self.hub.count("kit-signup-form"), 0)
         self.assertIn("Creative Commons Attribution 4.0 International (CC BY 4.0)", self.hub)
         self.assertIn("https://creativecommons.org/licenses/by/4.0/", self.hub)
+        self.assertIn('href="https://github.com/Excelsior88/stationery-drop-watch-datasets"', self.hub)
+        self.assertNotIn("data/stock.json", self.hub)
+        self.assertNotIn("changes.json", self.hub.split('<main id="content"', 1)[1].split("</main>", 1)[0])
 
     def test_footer_links_reports_and_top_nav_does_not(self):
         foot = re.search(r'<nav class="foot-nav"[^>]*>(.*?)</nav>', self.home, re.S).group(1)
@@ -115,8 +118,26 @@ class MonthlyRestockReportTests(unittest.TestCase):
         self.assertEqual(dataset["keywords"], [
             "stationery restocks", "Hobonichi restock speed", "dot grid journals",
             "retail scarcity", "e-commerce inventory data"])
-        self.assertNotIn("distribution", dataset)
-        self.assertNotIn("sameAs", dataset)
+        self.assertEqual(dataset["sameAs"],
+                         "https://github.com/Excelsior88/stationery-drop-watch-datasets/tree/main/2026-11")
+        self.assertEqual(dataset["distribution"], [
+            {"@type": "DataDownload",
+             "name": "November 2026 restock summary (CSV)",
+             "encodingFormat": "text/csv",
+             "contentUrl": "https://raw.githubusercontent.com/Excelsior88/stationery-drop-watch-datasets/main/2026-11/sdw-restock-summary-2026-11.csv"},
+            {"@type": "DataDownload",
+             "name": "November 2026 restock summary (JSON)",
+             "encodingFormat": "application/json",
+             "contentUrl": "https://raw.githubusercontent.com/Excelsior88/stationery-drop-watch-datasets/main/2026-11/sdw-restock-summary-2026-11.json"},
+            {"@type": "DataDownload",
+             "name": "November 2026 anonymized restock events (CSV)",
+             "encodingFormat": "text/csv",
+             "contentUrl": "https://raw.githubusercontent.com/Excelsior88/stationery-drop-watch-datasets/main/2026-11/sdw-restock-events-2026-11.csv"},
+        ])
+        for item in dataset["distribution"]:
+            self.assertEqual(set(item), {"@type", "name", "encodingFormat", "contentUrl"})
+            self.assertNotIn("changes.json", item["contentUrl"])
+            self.assertNotIn("stock.json", item["contentUrl"])
         for needle in ("350 status changes", "110 restocks", "94 completed restock-to-sellout cycles",
                        "2.75 hours"):
             self.assertIn(needle, dataset["description"])
@@ -131,6 +152,22 @@ class MonthlyRestockReportTests(unittest.TestCase):
         self.assertIn(cite, html.unescape(self.issue))
         self.assertIn("Cite this data", self.issue)
         self.assertIn("Creative Commons Attribution 4.0 International (CC BY 4.0)", self.issue)
+        cite_block = re.search(r'<section class="card" id="cite-this-data">(.*?)</section>', self.issue, re.S).group(1)
+        self.assertIn('href="https://github.com/Excelsior88/stationery-drop-watch-datasets/tree/main/2026-11"', cite_block)
+        self.assertIn("Download the anonymized November 2026 CSV and JSON dataset on", html.unescape(cite_block))
+        self.assertNotIn("changes.json", cite_block)
+        self.assertNotIn("stock.json", cite_block)
+
+    def test_hub_dataset_json_ld_same_as_github_repo(self):
+        blocks = [json.loads(block) for block in re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>', self.hub, re.S)]
+        dataset = next(block for block in blocks if block.get("@type") == "Dataset")
+        self.assertEqual(dataset["sameAs"], "https://github.com/Excelsior88/stationery-drop-watch-datasets")
+        self.assertNotIn("distribution", dataset)
+        self.assertEqual(dataset["license"], "https://creativecommons.org/licenses/by/4.0/")
+        notice = self.hub.split("Creative Commons Attribution 4.0 International (CC BY 4.0)", 1)[1]
+        self.assertIn('href="https://github.com/Excelsior88/stationery-drop-watch-datasets"', notice)
+        self.assertIn("The open dataset is published on", html.unescape(self.hub))
 
 
 if __name__ == "__main__":

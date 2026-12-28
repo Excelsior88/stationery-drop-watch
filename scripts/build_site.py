@@ -8729,25 +8729,46 @@ REPORT_NOV_DESC = "November 2026: 110 restocks across tracked stationery shops. 
 REPORT_HUB_TITLE = "Monthly Restock Report"
 REPORT_HUB_DESC = "Monthly restock speed and availability reports from our public tracker log. Official brand stores and independent shops as a group."
 CC_BY_40 = "https://creativecommons.org/licenses/by/4.0/"
+REPORT_DATASETS_REPO = "https://github.com/Excelsior88/stationery-drop-watch-datasets"
+REPORT_NOV_DATASETS_FOLDER = REPORT_DATASETS_REPO + "/tree/main/2026-11"
+REPORT_NOV_RAW_BASE = "https://raw.githubusercontent.com/Excelsior88/stationery-drop-watch-datasets/main/2026-11"
 REPORT_NOV_CITE = ("Source: Stationery Drop Watch LLC, Monthly Restock Report — November 2026 "
                    "(https://stationerydropwatch.com/reports/2026-11/). "
                    "Summary dataset and charts licensed under CC BY 4.0.")
 # Published November 2026 figures already on /reports/2026-11/. The page does not state a November shop count.
 REPORT_NOV_DATASET_DESC = ("November 2026 restock summary from Stationery Drop Watch: 350 status changes, "
                            "110 restocks, 94 completed restock-to-sellout cycles, and a median time in stock of 2.75 hours.")
+REPORT_NOV_DISTRIBUTION = [
+    {"@type": "DataDownload",
+     "name": "November 2026 restock summary (CSV)",
+     "encodingFormat": "text/csv",
+     "contentUrl": REPORT_NOV_RAW_BASE + "/sdw-restock-summary-2026-11.csv"},
+    {"@type": "DataDownload",
+     "name": "November 2026 restock summary (JSON)",
+     "encodingFormat": "application/json",
+     "contentUrl": REPORT_NOV_RAW_BASE + "/sdw-restock-summary-2026-11.json"},
+    {"@type": "DataDownload",
+     "name": "November 2026 anonymized restock events (CSV)",
+     "encodingFormat": "text/csv",
+     "contentUrl": REPORT_NOV_RAW_BASE + "/sdw-restock-events-2026-11.csv"},
+]
 
 
-def report_license_note():
+def report_license_note(*, github_repo=False):
     """Concise CC BY 4.0 note for the reports hub and each issue page."""
+    github = ""
+    if github_repo:
+        github = (f' The open dataset is published on '
+                  f'<a href="{REPORT_DATASETS_REPO}">GitHub</a>.')
     return (f'<p class="muted small">Stationery Drop Watch\'s published monthly restock summary datasets and original data charts under '
             f'<a href="/reports/">/reports/</a>, and their accompanying open dataset releases, are licensed under '
             f'<a href="{CC_BY_40}">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. '
-            f'Attribute Stationery Drop Watch LLC and link to the report page.</p>')
+            f'Attribute Stationery Drop Watch LLC and link to the report page.{github}</p>')
 
 
-def report_dataset_ld():
-    """Dataset JSON-LD for the November 2026 monthly restock summary. No GitHub distribution URL yet."""
-    return {"@context": "https://schema.org", "@type": "Dataset",
+def report_dataset_ld(*, same_as, distribution=None):
+    """Dataset JSON-LD for the November 2026 monthly restock summary."""
+    data = {"@context": "https://schema.org", "@type": "Dataset",
             "name": "Stationery Drop Watch Monthly Restock Report Dataset — November 2026",
             "description": REPORT_NOV_DATASET_DESC,
             "url": "https://stationerydropwatch.com/reports/2026-11/",
@@ -8757,7 +8778,11 @@ def report_dataset_ld():
                         "url": "https://stationerydropwatch.com/"},
             "isBasedOn": "https://stationerydropwatch.com/data/changes.json",
             "keywords": ["stationery restocks", "Hobonichi restock speed", "dot grid journals",
-                         "retail scarcity", "e-commerce inventory data"]}
+                         "retail scarcity", "e-commerce inventory data"],
+            "sameAs": same_as}
+    if distribution:
+        data["distribution"] = distribution
+    return data
 
 
 def report_table(headers, rows):
@@ -8875,6 +8900,7 @@ def build_report_november():
 <section class="card" id="cite-this-data">
   <h2>Cite this data</h2>
   <p>{E(REPORT_NOV_CITE)}</p>
+  <p>Download the anonymized November 2026 CSV and JSON dataset on <a href="{REPORT_NOV_DATASETS_FOLDER}">GitHub</a>.</p>
 </section>
 <p class="muted"><em>Data as of Dec 23, 2026. Next issue: December 2026.</em></p>
 </article>"""
@@ -8886,7 +8912,8 @@ def build_report_november():
                "publisher": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE,
                              "logo": {"@type": "ImageObject", "url": BASE + "assets/brand/icon-512.png"}}}
     return fname, page(fname, REPORT_NOV_TITLE, REPORT_NOV_DESC, body,
-                       ld=(crumbs_ld((REPORTS_SLUG + "/", "Reports"), (fname, "November 2026")), article, report_dataset_ld()),
+                       ld=(crumbs_ld((REPORTS_SLUG + "/", "Reports"), (fname, "November 2026")), article,
+                           report_dataset_ld(same_as=REPORT_NOV_DATASETS_FOLDER, distribution=REPORT_NOV_DISTRIBUTION)),
                        og_type="article")
 
 
@@ -8903,13 +8930,14 @@ def build_reports_index():
   <span class="muted">110 restocks, 2.75 h median time in stock, 35% gone within 1 hour.</span></a></li>
 </ul>
 <p class="muted">Issue #2 (December 2026) will follow in early January.</p>
-{report_license_note()}
+{report_license_note(github_repo=True)}
 </article>"""
     collection = tracker_page_ld("Monthly Restock Report", fname, REPORT_NOV_PUBLISHED)
     collection["description"] = ("Monthly restock speed and availability reports from the Stationery Drop Watch public tracker log, "
                                  "with official brand stores and independent shops combined.")
     return fname, page(fname, REPORT_HUB_TITLE, REPORT_HUB_DESC, body,
-                       ld=(crumbs_ld((fname, "Reports")), collection, report_dataset_ld()))
+                       ld=(crumbs_ld((fname, "Reports")), collection,
+                           report_dataset_ld(same_as=REPORT_DATASETS_REPO)))
 
 
 GUIDE_CATEGORIES = {
