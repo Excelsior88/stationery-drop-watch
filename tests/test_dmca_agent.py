@@ -80,7 +80,7 @@ class DmcaAgentTests(unittest.TestCase):
         self.assertIn('href="#copyright-and-dmca">Copyright and DMCA</a>', body)
         self.assertIn("17 U.S.C. 512(c)(3)", body)
         self.assertIn("under penalty of perjury", body)
-        self.assertIn("updated Dec 1, 2026", body)
+        self.assertIn("updated Dec 28, 2026", body)
         self.assertNotIn("style=", site.dmca_agent_block())
         self.assertNotIn("<script", site.dmca_agent_block().lower())
 
@@ -113,7 +113,7 @@ class DmcaAgentTests(unittest.TestCase):
         self.assertIn('data-dmca") === "phone" ? "tel:" : "mailto:"', js)
         self.assertNotIn(PHONE, js)
         self.assertNotIn(EMAIL, js)
-        self.assertEqual(site.STATIC_LASTMOD["terms/"], "2026-12-01")
+        self.assertEqual(site.STATIC_LASTMOD["terms/"], "2026-12-28")
         css = (ROOT / "site/assets/style.css").read_text()
         self.assertIn("button.dmca-reveal{display:inline;margin:0;padding:0;border:0;border-radius:0;background:none;", css)
         self.assertIn("button.dmca-reveal:focus-visible,a.dmca-revealed:focus-visible{outline:2px solid var(--ink);outline-offset:2px}", css)

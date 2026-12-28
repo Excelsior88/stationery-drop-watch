@@ -54,12 +54,13 @@ class MonthlyRestockReportTests(unittest.TestCase):
         self.assertNotIn("chart.js", self.issue.lower())
 
     def test_issue_json_ld_and_one_signup_link(self):
-        self.assertEqual(ld_types(self.issue), ["BreadcrumbList", "Article"])
+        self.assertEqual(ld_types(self.issue), ["BreadcrumbList", "Article", "Dataset"])
         self.assertEqual(self.issue.count("kit-signup-form"), 0)
         body = self.issue.split('<main id="content"', 1)[1].split("</main>", 1)[0]
         self.assertEqual(body.count('href="/follow/"'), 1)
         self.assertNotIn("data/stock.json", self.issue)
-        self.assertNotIn("changes.json", self.issue)
+        self.assertIn("https://stationerydropwatch.com/data/changes.json", self.issue)
+        self.assertNotIn("/data/changes.json\"", body)
 
     def test_issue_copy_rules(self):
         body = self.issue.split('<main id="content"', 1)[1].split("</main>", 1)[0]
@@ -77,8 +78,10 @@ class MonthlyRestockReportTests(unittest.TestCase):
         self.assertRegex(self.hub, r'<a href="/reports/2026-11/"><strong>Issue #1')
         self.assertIn("110 restocks, 2.75 h median time in stock, 35% gone within 1 hour", self.hub)
         self.assertIn("Issue #2 (December 2026) will follow in early January.", self.hub)
-        self.assertEqual(ld_types(self.hub), ["BreadcrumbList", "CollectionPage"])
+        self.assertEqual(ld_types(self.hub), ["BreadcrumbList", "CollectionPage", "Dataset"])
         self.assertEqual(self.hub.count("kit-signup-form"), 0)
+        self.assertIn("Creative Commons Attribution 4.0 International (CC BY 4.0)", self.hub)
+        self.assertIn("https://creativecommons.org/licenses/by/4.0/", self.hub)
 
     def test_footer_links_reports_and_top_nav_does_not(self):
         foot = re.search(r'<nav class="foot-nav"[^>]*>(.*?)</nav>', self.home, re.S).group(1)
@@ -94,6 +97,40 @@ class MonthlyRestockReportTests(unittest.TestCase):
         sitemap = site.build_sitemap()
         self.assertIn("https://stationerydropwatch.com/reports/</loc>", sitemap)
         self.assertIn("https://stationerydropwatch.com/reports/2026-11/</loc>", sitemap)
+
+    def test_issue_dataset_json_ld_matches_published_figures_and_cite_block(self):
+        blocks = [json.loads(block) for block in re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>', self.issue, re.S)]
+        dataset = next(block for block in blocks if block.get("@type") == "Dataset")
+        self.assertEqual(dataset["name"], "Stationery Drop Watch Monthly Restock Report Dataset — November 2026")
+        self.assertEqual(dataset["url"], "https://stationerydropwatch.com/reports/2026-11/")
+        self.assertEqual(dataset["license"], "https://creativecommons.org/licenses/by/4.0/")
+        self.assertEqual(dataset["temporalCoverage"], "2026-11-01/2026-11-30")
+        self.assertEqual(dataset["creator"], {
+            "@type": "Organization",
+            "name": "Stationery Drop Watch LLC",
+            "url": "https://stationerydropwatch.com/",
+        })
+        self.assertEqual(dataset["isBasedOn"], "https://stationerydropwatch.com/data/changes.json")
+        self.assertEqual(dataset["keywords"], [
+            "stationery restocks", "Hobonichi restock speed", "dot grid journals",
+            "retail scarcity", "e-commerce inventory data"])
+        self.assertNotIn("distribution", dataset)
+        self.assertNotIn("sameAs", dataset)
+        for needle in ("350 status changes", "110 restocks", "94 completed restock-to-sellout cycles",
+                       "2.75 hours"):
+            self.assertIn(needle, dataset["description"])
+            self.assertIn(needle.split()[0], html.unescape(self.issue))
+        self.assertIn("350 status changes", html.unescape(self.issue))
+        self.assertIn("110 of them restocks", html.unescape(self.issue))
+        self.assertIn("94", html.unescape(self.issue))
+        self.assertIn("2.75 h", html.unescape(self.issue))
+        cite = ("Source: Stationery Drop Watch LLC, Monthly Restock Report — November 2026 "
+                "(https://stationerydropwatch.com/reports/2026-11/). "
+                "Summary dataset and charts licensed under CC BY 4.0.")
+        self.assertIn(cite, html.unescape(self.issue))
+        self.assertIn("Cite this data", self.issue)
+        self.assertIn("Creative Commons Attribution 4.0 International (CC BY 4.0)", self.issue)
 
 
 if __name__ == "__main__":

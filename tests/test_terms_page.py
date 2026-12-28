@@ -16,7 +16,7 @@ class TermsPageTests(unittest.TestCase):
         return html.unescape(re.sub(r"<[^>]+>", "", self.doc))
 
     def test_terms_page_uses_the_privacy_template(self):
-        self.assertIn('<p class="eyebrow">Terms · updated Dec 1, 2026</p>', self.doc)
+        self.assertIn('<p class="eyebrow">Terms · updated Dec 28, 2026</p>', self.doc)
         self.assertIn("<h1>Terms of Use</h1>", self.doc)
         self.assertIn('<article class="prose">', self.doc)
         self.assertIn('class="foot"', self.doc)
@@ -34,6 +34,12 @@ class TermsPageTests(unittest.TestCase):
         self.assertIn("or to switch to link only, by emailing admin@stationerydropwatch.com. We will honor every such request as promptly as possible.", t)
         self.assertNotIn("Brands and shops can also ask", t)
         self.assertNotIn("bullet journal", t.lower())
+        self.assertIn("without our prior written permission", t)
+        self.assertIn("Creative Commons Attribution 4.0 International (CC BY 4.0)", t)
+        self.assertIn("https://creativecommons.org/licenses/by/4.0/", t)
+        self.assertIn("published monthly restock summary datasets and original data charts under /reports/", t)
+        self.assertIn("Stationery Drop Watch LLC", t)
+        self.assertIn("does not cover general site content or live stock feeds", t)
 
     def test_terms_is_linked_from_footer_signup_privacy_faq_and_sitemap(self):
         foot = site.build_privacy()
