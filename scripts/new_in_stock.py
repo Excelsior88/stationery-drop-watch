@@ -15,10 +15,12 @@ observation. Obsolete pending events are retired with a log line and are not re-
 stock|ink FRESH exits 0 only when the live site already shows each change: the change is in
 the live changes file, and the stock row matches the change's `to` status with status_since
 equal to the change time. --live-split FRESH --pending FILE keeps only events whose
-observation is already on the live Pages files; unready events stay pending. The checker
-workflow deploys that section, waits for this check, and only then pings. The end-of-run
-catch-up ping uses --live-split so it never accepts or clears an event before the live
-files agree.
+observation is already on the live Pages files. Every event in the batch stays pending
+until delivery is acknowledged; a split never removes one. --persist-unsent FRESH
+--pending FILE writes every collected event into the pending queue before the stock
+observation is committed. The checker workflow deploys that section, waits for this
+check, and only then pings. The end-of-run catch-up ping uses --live-split so it never
+accepts or clears an event before the live files agree.
 """
 import datetime
 import json
@@ -265,24 +267,63 @@ def split_live_ready(changes, fetch=None, origin=LIVE_ORIGIN):
     return ready, unready
 
 
+def _pending_doc(pending_path):
+    """Load pending events, refusing to treat a corrupt queue as empty."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import deliver_webhook
+    try:
+        return deliver_webhook, deliver_webhook.load_pending(pending_path, strict=True)
+    except ValueError as exc:
+        raise SystemExit(f"pending queue was not updated: {exc}") from exc
+
+
+def persist_unsent_file(fresh_path, pending_path):
+    """Write every collected catch-up event into the pending queue.
+
+    Call this before committing the new stock observation. A later split or
+    failed send must not be the first time an event is stored.
+    """
+    try:
+        with open(fresh_path) as fh:
+            changes = json.load(fh)
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f"{fresh_path} could not be read: {exc}") from exc
+    if not isinstance(changes, list):
+        raise SystemExit(f"{fresh_path} is not a list of changes")
+    deliver_webhook, doc = _pending_doc(pending_path)
+    deliver_webhook.hold_unsent(doc, changes)
+    try:
+        deliver_webhook.save_pending(doc, pending_path)
+    except OSError as exc:
+        raise SystemExit(f"pending queue was not updated: {exc}") from exc
+    print(f"persisted {len(changes)} unsent catch-up event(s)", file=sys.stderr)
+    return 0
+
+
 def live_split_file(fresh_path, pending_path, fetch=None, origin=LIVE_ORIGIN):
-    """Keep live-ready events in fresh_path; hold the rest pending. Prints the ready count."""
+    """Keep live-ready events in fresh_path; leave every unsent event pending.
+
+    A split never removes an event from the pending queue. Ready events stay
+    queued until the webhook receiver acknowledges delivery.
+    """
     with open(fresh_path) as fh:
         changes = json.load(fh)
     if not isinstance(changes, list):
         raise SystemExit(f"{fresh_path} is not a list of changes")
+    deliver_webhook, doc = _pending_doc(pending_path)
     ready, unready = split_live_ready(changes, fetch=fetch, origin=origin)
+    deliver_webhook.hold_unsent(doc, changes)
     if unready:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import deliver_webhook
-        doc = deliver_webhook.load_pending(pending_path)
         deliver_webhook.hold_unready(doc, unready)
-        deliver_webhook.save_pending(doc, pending_path)
         labels = [change.get("url") or change.get("label") or "?" for change in unready]
         print(
             "held " + str(len(unready)) + " catch-up event(s) until live Pages files match: " + ", ".join(labels),
             file=sys.stderr,
         )
+    try:
+        deliver_webhook.save_pending(doc, pending_path)
+    except OSError as exc:
+        raise SystemExit(f"pending queue was not updated: {exc}") from exc
     with open(fresh_path, "w") as fh:
         json.dump(ready, fh, indent=1)
     print(len(ready))
@@ -394,7 +435,10 @@ def retire_pending_events(pending_path, changes, reason):
         return 0
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import deliver_webhook
-    doc = deliver_webhook.load_pending(pending_path)
+    try:
+        doc = deliver_webhook.load_pending(pending_path, strict=True)
+    except ValueError as exc:
+        raise SystemExit(f"pending queue was not updated: {exc}") from exc
     gone = {event_id(change) for change in changes}
     kept = []
     retired = 0
@@ -485,7 +529,10 @@ def fresh_changes(only=None, pending_path=None):
     if pending_path and os.path.exists(pending_path):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import deliver_webhook
-        pending = recheck_pending(deliver_webhook.pending_changes(pending_path, only=only), pending_path)
+        try:
+            pending = recheck_pending(deliver_webhook.pending_changes(pending_path, only=only), pending_path)
+        except ValueError as exc:
+            raise SystemExit(f"pending queue was not updated: {exc}") from exc
         fresh = merge_pending(fresh, pending, only=only)
     return fresh
 
@@ -496,6 +543,7 @@ def main(argv=None):
     exclude = None
     pending = "data/pending-webhooks.json"
     live_split = None
+    persist_unsent = None
     args = []
     i = 0
     while i < len(argv):
@@ -530,6 +578,11 @@ def main(argv=None):
                 raise SystemExit("--live-split needs the fresh file")
             live_split = argv[i + 1]
             i += 2
+        elif argv[i] == "--persist-unsent":
+            if i + 1 >= len(argv):
+                raise SystemExit("--persist-unsent needs the fresh file")
+            persist_unsent = argv[i + 1]
+            i += 2
         elif argv[i] == "--test-ping":
             if i + 1 >= len(argv):
                 raise SystemExit("--test-ping needs an output file")
@@ -541,6 +594,8 @@ def main(argv=None):
         else:
             args.append(argv[i])
             i += 1
+    if persist_unsent:
+        return persist_unsent_file(persist_unsent, pending or "data/pending-webhooks.json")
     if live_split:
         return live_split_file(live_split, pending or "data/pending-webhooks.json")
     if args and args[0] == "--webhook":
