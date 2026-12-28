@@ -310,8 +310,8 @@ def live_split_file(fresh_path, pending_path, fetch=None, origin=LIVE_ORIGIN):
         changes = json.load(fh)
     if not isinstance(changes, list):
         raise SystemExit(f"{fresh_path} is not a list of changes")
-    ready, unready = split_live_ready(changes, fetch=fetch, origin=origin)
     deliver_webhook, doc = _pending_doc(pending_path)
+    ready, unready = split_live_ready(changes, fetch=fetch, origin=origin)
     deliver_webhook.hold_unsent(doc, changes)
     if unready:
         deliver_webhook.hold_unready(doc, unready)
@@ -435,7 +435,10 @@ def retire_pending_events(pending_path, changes, reason):
         return 0
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import deliver_webhook
-    doc = deliver_webhook.load_pending(pending_path)
+    try:
+        doc = deliver_webhook.load_pending(pending_path, strict=True)
+    except ValueError as exc:
+        raise SystemExit(f"pending queue was not updated: {exc}") from exc
     gone = {event_id(change) for change in changes}
     kept = []
     retired = 0
@@ -526,7 +529,10 @@ def fresh_changes(only=None, pending_path=None):
     if pending_path and os.path.exists(pending_path):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import deliver_webhook
-        pending = recheck_pending(deliver_webhook.pending_changes(pending_path, only=only), pending_path)
+        try:
+            pending = recheck_pending(deliver_webhook.pending_changes(pending_path, only=only), pending_path)
+        except ValueError as exc:
+            raise SystemExit(f"pending queue was not updated: {exc}") from exc
         fresh = merge_pending(fresh, pending, only=only)
     return fresh
 

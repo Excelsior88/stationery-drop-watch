@@ -46,6 +46,10 @@ def load_pending(path=PENDING_PATH, strict=False):
         if strict:
             raise ValueError(f"{path} is not a pending-events document")
         return {"events": []}
+    if strict:
+        if any(not isinstance(row, dict) for row in events):
+            raise ValueError(f"{path} has a non-object pending event")
+        return {"events": list(events)}
     return {"events": [row for row in events if isinstance(row, dict)]}
 
 
@@ -77,7 +81,7 @@ def event_exhausted(row):
 
 def exhausted_events(path=PENDING_PATH):
     """Pending rows that have hit the retry limit or a permanent rejection."""
-    return [row for row in load_pending(path)["events"] if event_exhausted(row)]
+    return [row for row in load_pending(path, strict=True)["events"] if event_exhausted(row)]
 
 
 def report_exhausted(path=PENDING_PATH):
@@ -97,7 +101,7 @@ def pending_changes(path=PENDING_PATH, only=None):
     """
     report_exhausted(path)
     out = []
-    for row in load_pending(path)["events"]:
+    for row in load_pending(path, strict=True)["events"]:
         if event_exhausted(row):
             continue
         change = row.get("change") if isinstance(row.get("change"), dict) else row
@@ -248,6 +252,13 @@ def deliver(payload, url, key, pending_path=PENDING_PATH, opener=None, sleeper=N
     if not isinstance(changes, list):
         changes = []
     test = bool(test or is_test_payload(payload) or os.environ.get("TEST_PING") == "true")
+    doc = None
+    if not test:
+        try:
+            doc = load_pending(pending_path, strict=True)
+        except ValueError as exc:
+            print(f"::error::pending queue was not updated: {exc}")
+            raise
     status, retry_after, error = post_webhook(url, key, payload, timeout=timeout, opener=opener)
     kind = classify_status(status, error)
     if kind == "transient" and status == 429:
@@ -263,7 +274,6 @@ def deliver(payload, url, key, pending_path=PENDING_PATH, opener=None, sleeper=N
         detail = error or f"HTTP {status}"
         print(f"::warning::Test webhook delivery failed ({detail}); live pending state was not changed")
         return False, status, detail
-    doc = load_pending(pending_path)
     if kind == "success":
         drop_pending(doc, changes)
         save_pending(doc, pending_path)
@@ -304,7 +314,11 @@ def main(argv=None):
         return 0
     payload = json.loads(Path(args.payload).read_text())
     test = bool(args.test or is_test_payload(payload) or os.environ.get("TEST_PING") == "true")
-    ok, status, error = deliver(payload, url, key, pending_path=args.pending, timeout=args.timeout, test=test)
+    try:
+        ok, status, error = deliver(payload, url, key, pending_path=args.pending, timeout=args.timeout, test=test)
+    except ValueError as exc:
+        print(f"::error::pending queue was not updated: {exc}")
+        return 1
     if not ok:
         print(f"Webhook was not accepted ({error or status}); events were not marked sent.")
         return 1

@@ -258,6 +258,89 @@ class CatchupDropReproductionTests(unittest.TestCase):
             nis.persist_unsent_file(str(self.fresh), str(self.pending))
         self.assertEqual(self.pending.read_text(), "{not json")
 
+    def test_deliver_refuses_corrupt_pending_without_overwriting(self):
+        corrupt = "{not json"
+        self.pending.write_text(corrupt)
+        posted = []
+
+        def opener(req, timeout=10):
+            posted.append(req.full_url)
+            raise AssertionError("deliver() must not send when the pending queue is corrupt")
+
+        with self.assertRaises(ValueError):
+            deliver_webhook.deliver(
+                {"changes": [self.weeks]},
+                "https://hooks.example/drop",
+                "key",
+                pending_path=self.pending,
+                opener=opener,
+            )
+        self.assertEqual(posted, [])
+        self.assertEqual(self.pending.read_text(), corrupt)
+
+        payload = self.tmp / "ping.json"
+        payload.write_text(json.dumps({"changes": [self.weeks]}) + "\n")
+        env = os.environ.copy()
+        env["DROP_WEBHOOK_URL"] = "https://hooks.example/drop"
+        env["DROP_WEBHOOK_KEY"] = "key"
+        run = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/deliver_webhook.py"),
+             "--payload", str(payload), "--pending", str(self.pending)],
+            cwd=self.tmp, env=env, capture_output=True, text=True, timeout=30,
+        )
+        self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(self.pending.read_text(), corrupt)
+
+    def test_live_split_refuses_corrupt_pending_without_overwriting(self):
+        corrupt = "{not json"
+        self.fresh.write_text(json.dumps([self.weeks, self.cousin]) + "\n")
+        self.pending.write_text(corrupt)
+        both_live = self._live_fetch(
+            [self.weeks, self.cousin],
+            [recorded_row(self.weeks), recorded_row(self.cousin)],
+        )
+        with self.assertRaises(SystemExit):
+            nis.live_split_file(str(self.fresh), str(self.pending), fetch=both_live)
+        self.assertEqual(self.pending.read_text(), corrupt)
+        self.assertEqual(
+            {row["url"] for row in json.loads(self.fresh.read_text())},
+            {self.weeks["url"], self.cousin["url"]},
+        )
+
+        run = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/new_in_stock.py"),
+             "--pending", str(self.pending), "--live-split", str(self.fresh)],
+            cwd=self.tmp, capture_output=True, text=True, timeout=30,
+        )
+        self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual(self.pending.read_text(), corrupt)
+
+    def test_strict_load_rejects_non_dict_pending_events(self):
+        raw = json.dumps({"events": [1, 2, 3]}) + "\n"
+        self.pending.write_text(raw)
+        with self.assertRaises(ValueError):
+            deliver_webhook.load_pending(self.pending, strict=True)
+        with self.assertRaises(ValueError):
+            deliver_webhook.pending_changes(self.pending)
+        with self.assertRaises(ValueError):
+            deliver_webhook.deliver(
+                {"changes": [self.weeks]},
+                "https://hooks.example/drop",
+                "key",
+                pending_path=self.pending,
+                opener=lambda req, timeout=10: (_ for _ in ()).throw(AssertionError("must not send")),
+            )
+        self.assertEqual(self.pending.read_text(), raw)
+
+        self.fresh.write_text(json.dumps([self.weeks]) + "\n")
+        with self.assertRaises(SystemExit):
+            nis.persist_unsent_file(str(self.fresh), str(self.pending))
+        self.assertEqual(self.pending.read_text(), raw)
+
+        with self.assertRaises(SystemExit):
+            nis.retire_pending_events(self.pending, [self.weeks], "sold_out")
+        self.assertEqual(self.pending.read_text(), raw)
+
 
 if __name__ == "__main__":
     unittest.main()
