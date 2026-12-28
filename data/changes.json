@@ -19258,5 +19258,43 @@
   "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027-english-cousin-book-a5-size-daily-jan-start-mon-start",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T19:19:00+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Candy Dream (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T19:24:22+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Rhodiarama hardcover A5 · lined · Iris",
+  "url": "https://www.atlasstationers.com/products/rhodia-rhodiarama-a5-hard-cover-notebook-ruled?variant=42872021745825",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T19:29:39+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks Mega · Sneaker: Mandarin Orange",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-mega-sneaker-mandarin-orange",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-28T19:31:46+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weekly Planner & Notebook Composition (B5) 2027 · Forest Green",
+  "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b5-composition-hardcover-weekly-planner-notebook-forest-green?variant=49715919749360",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
