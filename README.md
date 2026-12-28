@@ -78,3 +78,5 @@ Custom domain: `stationerydropwatch.com` (Cloudflare Pages). No `site/CNAME` fil
 The trigger Worker reads `GITHUB_TOKEN` from a secret binding (`secret_text`). The value is not in the repo. From `infra/checker-trigger/`:
 
     npx wrangler secret put GITHUB_TOKEN
+
+Email-preference links (`/api/email-prefs?token=`) carry a random 32-byte hex reference. The subscriber email, purpose, cadence, expiry, and nonce live in Cloudflare KV under `prefs:<token>` with a TTL of 1 day (manage) or 7 days (cadence). After a confirmed change, the same KV binding stores `nonce:<nonce>` for the remaining TTL and deletes `prefs:<token>`. Bind that namespace to the Pages project as `PREFS_TOKENS` (or reuse `PREFS_NONCES`). Pages Functions fail closed if the binding or `PREFS_TOKEN_SECRET` is missing, or if a KV read or write throws. The off-edge restock sender mints tokens with `scripts/mint_prefs_token.py`, which writes the same KV record over the Cloudflare API, reads it back, and exits non-zero if `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, or `PREFS_KV_NAMESPACE_ID` is unset or the write/read-back fails. Do not put a subscriber email in a management or cadence URL.

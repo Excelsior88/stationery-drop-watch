@@ -1,14 +1,15 @@
 // GET/POST /api/email-prefs: verified management for a confirmed Kit subscriber.
 // GET never mutates Kit tags (email security scanners pre-fetch links). It only renders a confirmation or request form.
 // Unsigned ?email= / ?mode= links are rejected. Restock emails and the Manage existing alerts flow use an opaque
-// HMAC-signed token (?token=) minted with PREFS_TOKEN_SECRET. POST requires that token (or a Turnstile-backed
+// random token (?token=) whose subscriber record lives in KV. POST requires that token (or a Turnstile-backed
 // request for a new management email), checks same-origin, and consumes the token nonce before any Kit change.
 // Unknown, unconfirmed and unsubscribed addresses get the same public reply, so the page never says who is on the list.
-// Secrets: KIT_API_KEY, TURNSTILE_SECRET, PREFS_TOKEN_SECRET. Optional: PREFS_NONCES (KV), KIT_MANAGE_SEQUENCE_ID,
-// MANAGE_EMAIL_WEBHOOK. Never log a token, email address, signed management link, or secret.
+// Secrets: KIT_API_KEY, TURNSTILE_SECRET, PREFS_TOKEN_SECRET. Required store: PREFS_TOKENS (or PREFS_NONCES) KV.
+// Optional: KIT_MANAGE_SEQUENCE_ID, MANAGE_EMAIL_WEBHOOK.
+// Never log a token, email address, management link, query string, or secret.
 import { tooManyRequests, RATE_LIMIT } from "../_rate-limit.js";
 import { parseLimitedBody, MAX_BODY_BYTES } from "../_read-body.js";
-import { mintPrefsToken, verifyPrefsToken, consumeNonce, nonceConsumed, prefsSecret, manageUrl } from "../_prefs-token.js";
+import { mintPrefsToken, verifyPrefsToken, consumeNonce, nonceConsumed, prefsSecret, prefsStore, manageUrl } from "../_prefs-token.js";
 import { CANONICAL_ITEMS, CANONICAL_ITEM_LABELS } from "./_canonical-items.js";
 import {
   TRACKER_TAGS, INSTANT_TAG, DAILY_TAG, MAX_WATCH_ITEMS,
@@ -454,13 +455,20 @@ export async function onRequest(context) {
       if (request.method === "HEAD") return new Response(null, { status: res.status, headers: res.headers });
       return res;
     }
-    if (!prefsSecret(env)) return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
+    if (!prefsSecret(env) || !prefsStore(env)) return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
     const verified = await verifyPrefsToken(env, token);
     if (!verified.ok) {
+      if (verified.reason === "unconfigured" || verified.reason === "unavailable") {
+        return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
+      }
       const msg = verified.reason === "expired" ? MSG.expired : MSG.missing;
       return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(msg)}</p>`);
     }
-    if (await nonceConsumed(env, verified.nonce)) {
+    const nonceState = await nonceConsumed(env, verified.nonce);
+    if (nonceState.reason === "unconfigured" || nonceState.reason === "unavailable") {
+      return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
+    }
+    if (nonceState.consumed) {
       return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.expired)}</p>`);
     }
     let body;
@@ -512,7 +520,7 @@ export async function onRequest(context) {
   if (parsed.error) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.body)}</p>`);
   const body = bodyFromParsed(parsed);
 
-  if (!prefsSecret(env)) return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
+  if (!prefsSecret(env) || !prefsStore(env)) return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
   if (!env.KIT_API_KEY || !env.TURNSTILE_SECRET) return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
 
   const checked = await verifyTurnstile(request, env, body.turnstile);
@@ -533,11 +541,18 @@ export async function onRequest(context) {
       }
       const sub = found.sub;
       if (sub && sub.state === "active" && sub.id) {
-        const minted = await mintPrefsToken(env, { email, purpose: "manage" });
-        if (!minted) {
-          logManageSend("token_unconfigured");
-        } else {
+        let minted = "";
+        let storeFailed = false;
+        try {
+          minted = await mintPrefsToken(env, { email, purpose: "manage" });
+        } catch (_) {
+          storeFailed = true;
+          logManageSend("token_store_failed");
+        }
+        if (minted) {
           await sendManageEmail(env, sub, manageUrl(minted));
+        } else if (!storeFailed) {
+          logManageSend("token_unconfigured");
         }
       }
     } catch (_) {
@@ -549,6 +564,9 @@ export async function onRequest(context) {
 
   const verified = await verifyPrefsToken(env, body.token);
   if (!verified.ok) {
+    if (verified.reason === "unconfigured" || verified.reason === "unavailable") {
+      return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
+    }
     const msg = verified.reason === "expired" ? MSG.expired : MSG.missing;
     return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(msg)}</p>`);
   }
@@ -599,7 +617,11 @@ export async function onRequest(context) {
     }
   }
 
-  if (!(await consumeNonce(env, verified.nonce, verified.exp))) {
+  const consumed = await consumeNonce(env, verified.nonce, verified.exp, body.token);
+  if (!consumed.ok) {
+    if (consumed.reason === "unconfigured" || consumed.reason === "unavailable") {
+      return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
+    }
     return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.expired)}</p>`);
   }
 

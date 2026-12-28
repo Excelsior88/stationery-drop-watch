@@ -52,4 +52,5 @@ jobs:
           node tests/rate_limit_function_test.mjs
           node tests/email_prefs_function_test.mjs
           node tests/email_prefs_client_test.mjs
+          node tests/prefs_opaque_token_test.mjs
           node tests/signup_bar_browser_test.mjs

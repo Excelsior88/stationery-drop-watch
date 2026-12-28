@@ -1,37 +1,22 @@
-// HMAC-signed, expiring, single-use management tokens for /api/email-prefs.
-// The query string carries only the opaque token. Email addresses stay out of URLs.
-// Secret: PREFS_TOKEN_SECRET (Pages env). Callers must fail closed when it is unset.
-// Never log a token, a payload, or the secret.
+// Opaque, expiring, single-use management tokens for /api/email-prefs.
+// The query string carries only a random reference. The subscriber email lives in
+// the server-side KV record, never in the URL, the token, or logs.
+// Bind PREFS_TOKENS (preferred) or PREFS_NONCES. Callers must fail closed when the
+// store or PREFS_TOKEN_SECRET is unset, and when a store read/write fails.
+// Nonces are stored in the same KV binding under nonce:<id>. Never fall back to
+// Cache API or isolate memory for nonce enforcement.
+// Never log a token, a payload, an email address, or the secret.
 
 const TOKEN_TTL_SEC = { manage: 24 * 3600, cadence: 7 * 24 * 3600 };
-const te = new TextEncoder();
+const TOKEN_RE = /^[0-9a-f]{64}$/;
+const KEY_PREFIX = "prefs:";
+const NONCE_PREFIX = "nonce:";
+const READ_RETRY_DELAYS_MS = [40, 80, 120];
 
-function b64url(bytes) {
-  let bin = "";
-  const arr = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
-  for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
-  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-}
-
-function b64urlToBytes(text) {
-  const pad = text.length % 4 === 0 ? "" : "=".repeat(4 - (text.length % 4));
-  const b64 = String(text || "").replace(/-/g, "+").replace(/_/g, "/") + pad;
-  const bin = atob(b64);
-  const out = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-  return out;
-}
-
-function timingSafeEqual(a, b) {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
-  return diff === 0;
-}
-
-async function hmacBytes(secret, message) {
-  const key = await crypto.subtle.importKey("raw", te.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  return new Uint8Array(await crypto.subtle.sign("HMAC", key, te.encode(message)));
+function randomToken() {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 function randomNonce() {
@@ -40,49 +25,110 @@ function randomNonce() {
   return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 export function prefsSecret(env) {
   const secret = env && env.PREFS_TOKEN_SECRET;
   return typeof secret === "string" && secret.trim() ? secret : "";
 }
 
+export function prefsStore(env) {
+  if (env && env.PREFS_TOKENS && typeof env.PREFS_TOKENS.get === "function" && typeof env.PREFS_TOKENS.put === "function") {
+    return env.PREFS_TOKENS;
+  }
+  if (env && env.PREFS_NONCES && typeof env.PREFS_NONCES.get === "function" && typeof env.PREFS_NONCES.put === "function") {
+    return env.PREFS_NONCES;
+  }
+  return null;
+}
+
+function storeKey(token) {
+  return KEY_PREFIX + token;
+}
+
+function nonceKey(nonce) {
+  return NONCE_PREFIX + nonce;
+}
+
+function kvTtl(ttlSec) {
+  const ttl = Number(ttlSec);
+  if (!Number.isFinite(ttl)) return 60;
+  return Math.max(60, Math.floor(ttl));
+}
+
+function nonceTtl(exp) {
+  return Math.max(60, exp - Math.floor(Date.now() / 1000) + 60);
+}
+
+async function readWithRetry(store, key) {
+  let stored = await store.get(key);
+  if (stored) return stored;
+  for (const delay of READ_RETRY_DELAYS_MS) {
+    await sleep(delay);
+    stored = await store.get(key);
+    if (stored) return stored;
+  }
+  return stored;
+}
+
 export async function mintPrefsToken(env, { email, purpose = "manage", mode = "", ttlSec } = {}) {
   const secret = prefsSecret(env);
   if (!secret) return "";
+  const store = prefsStore(env);
+  if (!store) {
+    throw new Error("PREFS token store is not configured");
+  }
   const kind = purpose === "cadence" ? "cadence" : "manage";
   const ttl = Number.isFinite(ttlSec) ? ttlSec : TOKEN_TTL_SEC[kind];
-  const payload = {
+  const normalized = String(email || "").trim().toLowerCase();
+  if (!normalized) {
+    throw new Error("PREFS token mint requires an email address");
+  }
+  if (kind === "cadence" && mode !== "daily" && mode !== "instant") {
+    throw new Error("cadence tokens need mode daily or instant");
+  }
+  const token = randomToken();
+  const record = {
     v: 1,
-    e: String(email || "").trim().toLowerCase(),
+    e: normalized,
     p: kind,
     exp: Math.floor(Date.now() / 1000) + ttl,
     n: randomNonce(),
   };
-  if (kind === "cadence" && (mode === "daily" || mode === "instant")) payload.m = mode;
-  const body = b64url(te.encode(JSON.stringify(payload)));
-  const sig = b64url(await hmacBytes(secret, body));
-  return `${body}.${sig}`;
+  if (kind === "cadence") record.m = mode;
+  const payload = JSON.stringify(record);
+  try {
+    await store.put(storeKey(token), payload, { expirationTtl: kvTtl(ttl) });
+    const readBack = await readWithRetry(store, storeKey(token));
+    if (readBack !== payload) {
+      throw new Error("PREFS token store read-back failed");
+    }
+  } catch (err) {
+    if (err && /read-back failed/.test(String(err.message || err))) throw err;
+    throw new Error("PREFS token store write failed");
+  }
+  return token;
 }
 
 export async function verifyPrefsToken(env, token) {
   const secret = prefsSecret(env);
   if (!secret) return { ok: false, reason: "unconfigured" };
-  const raw = String(token || "").trim();
-  const dot = raw.lastIndexOf(".");
-  if (dot < 8 || dot === raw.length - 1) return { ok: false, reason: "invalid" };
-  const body = raw.slice(0, dot);
-  const sig = raw.slice(dot + 1);
-  let expected;
-  let given;
+  const store = prefsStore(env);
+  if (!store) return { ok: false, reason: "unconfigured" };
+  const raw = String(token || "").trim().toLowerCase();
+  if (!TOKEN_RE.test(raw)) return { ok: false, reason: "invalid" };
+  let stored;
   try {
-    expected = await hmacBytes(secret, body);
-    given = b64urlToBytes(sig);
+    stored = await readWithRetry(store, storeKey(raw));
   } catch (_) {
-    return { ok: false, reason: "invalid" };
+    return { ok: false, reason: "unavailable" };
   }
-  if (!timingSafeEqual(expected, given)) return { ok: false, reason: "invalid" };
+  if (!stored) return { ok: false, reason: "invalid" };
   let payload;
   try {
-    payload = JSON.parse(new TextDecoder().decode(b64urlToBytes(body)));
+    payload = JSON.parse(stored);
   } catch (_) {
     return { ok: false, reason: "invalid" };
   }
@@ -103,74 +149,44 @@ export async function verifyPrefsToken(env, token) {
   };
 }
 
-const memoryNonces = new Map();
-const MAX_MEMORY_NONCES = 2048;
-
-function evictMemoryNonces(now) {
-  for (const [key, exp] of memoryNonces) {
-    if (exp <= now) memoryNonces.delete(key);
-  }
-  while (memoryNonces.size > MAX_MEMORY_NONCES) {
-    const first = memoryNonces.keys().next().value;
-    memoryNonces.delete(first);
-  }
-}
-
-function nonceTtl(exp) {
-  return Math.max(60, exp - Math.floor(Date.now() / 1000) + 60);
-}
-
 // GET must not call this. Consume only on a confirmed POST, before any Kit mutation.
-export async function consumeNonce(env, nonce, exp) {
+export async function consumeNonce(env, nonce, exp, token) {
   const id = String(nonce || "");
-  if (!id) return false;
-  const now = Math.floor(Date.now() / 1000);
+  if (!id) return { ok: false, reason: "invalid" };
+  const store = prefsStore(env);
+  if (!store) return { ok: false, reason: "unconfigured" };
   const ttl = nonceTtl(exp);
-  if (env && env.PREFS_NONCES && typeof env.PREFS_NONCES.get === "function") {
-    try {
-      const seen = await env.PREFS_NONCES.get(id);
-      if (seen) return false;
-      await env.PREFS_NONCES.put(id, "1", { expirationTtl: ttl });
-      return true;
-    } catch (_) { /* fall through to Cache / memory */ }
-  }
   try {
-    if (typeof caches !== "undefined" && caches.default) {
-      const cacheKey = new Request(`https://stationerydropwatch.com/.well-known/prefs-nonce/${encodeURIComponent(id)}`);
-      const hit = await caches.default.match(cacheKey);
-      if (hit) return false;
-      await caches.default.put(cacheKey, new Response("1", { headers: { "Cache-Control": `max-age=${ttl}` } }));
-      return true;
-    }
-  } catch (_) { /* isolate map */ }
-  evictMemoryNonces(now);
-  if (memoryNonces.has(id) && memoryNonces.get(id) > now) return false;
-  memoryNonces.set(id, now + ttl);
-  evictMemoryNonces(now);
-  return true;
+    const seen = await store.get(nonceKey(id));
+    if (seen) return { ok: false, reason: "used" };
+    await store.put(nonceKey(id), "1", { expirationTtl: ttl });
+  } catch (_) {
+    return { ok: false, reason: "unavailable" };
+  }
+  const raw = String(token || "").trim().toLowerCase();
+  if (TOKEN_RE.test(raw) && typeof store.delete === "function") {
+    try {
+      await store.delete(storeKey(raw));
+    } catch (_) { /* nonce marker still blocks reuse */ }
+  }
+  return { ok: true };
 }
 
 export async function nonceConsumed(env, nonce) {
   const id = String(nonce || "");
-  if (!id) return true;
-  const now = Math.floor(Date.now() / 1000);
-  if (env && env.PREFS_NONCES && typeof env.PREFS_NONCES.get === "function") {
-    try {
-      if (await env.PREFS_NONCES.get(id)) return true;
-    } catch (_) { /* fall through */ }
-  }
+  if (!id) return { consumed: true, reason: "invalid" };
+  const store = prefsStore(env);
+  if (!store) return { consumed: true, reason: "unconfigured" };
   try {
-    if (typeof caches !== "undefined" && caches.default) {
-      const cacheKey = new Request(`https://stationerydropwatch.com/.well-known/prefs-nonce/${encodeURIComponent(id)}`);
-      if (await caches.default.match(cacheKey)) return true;
-    }
-  } catch (_) { /* isolate map */ }
-  evictMemoryNonces(now);
-  return memoryNonces.has(id) && memoryNonces.get(id) > now;
+    if (await store.get(nonceKey(id))) return { consumed: true };
+  } catch (_) {
+    return { consumed: true, reason: "unavailable" };
+  }
+  return { consumed: false };
 }
 
 export function manageUrl(token) {
   return `https://stationerydropwatch.com/api/email-prefs?token=${encodeURIComponent(token)}`;
 }
 
-export const PREFS_TOKEN = { TOKEN_TTL_SEC, MAX_MEMORY_NONCES };
+export const PREFS_TOKEN = { TOKEN_TTL_SEC, KEY_PREFIX, NONCE_PREFIX, TOKEN_RE, READ_RETRY_DELAYS_MS };
