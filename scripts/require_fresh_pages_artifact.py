@@ -14,15 +14,21 @@ older main (PR #261 incident, Dec 16, 2026) is refused when main has gained a co
 since the commit the artifact records in data/build-source.json. Data commits by the stock
 bot do not count, so they still deploy.
 
+The artifact must also name the commit SHA whose regression tests passed (tested_sha).
+Publishing is refused when the built code is not that tested revision. Data-only commits
+after the tested SHA are allowed.
+
 Immediately before promotion, stock and ink observation times are compared with the live
 release. An older code build must not overwrite fresher stock or ink data.
 """
 import json, os, re, shutil, sys, tarfile, urllib.request, datetime as dt
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import require_tested_code as tested_code  # noqa: E402
+
 SKEW = dt.timedelta(minutes=5)
 BUILD_SOURCE = Path("data") / "build-source.json"  # written by check-and-deploy.yml before the upload
-BOT_NAME = "drop-watch-bot"
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 
 
@@ -195,22 +201,33 @@ def _subject(commit):
     return (((commit.get("commit") or {}).get("message") or "").splitlines() or [""])[0]
 
 
-def _is_bot_data_commit(commit):
-    """The stock or ink bot's "data: ..." commit (data/ plus the site/ pages built from it)."""
-    author = (((commit.get("commit") or {}).get("author") or {}).get("name")) or ""
-    return author == BOT_NAME and _subject(commit).startswith("data: ")
+def _commit_paths(sha):
+    """Filenames from the GitHub commit API, including previous_filename on renames."""
+    paths = []
+    for item in (_github(f"commits/{sha}").get("files") or []):
+        name = item.get("filename") or ""
+        previous = item.get("previous_filename") or ""
+        if name:
+            paths.append(name)
+        if previous:
+            paths.append(previous)
+    return paths
 
 
 def is_data_commit(commit, files):
-    """A bot data commit, or any commit that only touches data/."""
-    return _is_bot_data_commit(commit) or all(name.startswith("data/") for name in files)
+    """True only when the commit lists paths and every path is data or generated site output.
+
+    Author and subject are ignored: a drop-watch-bot "data: ..." commit that touches
+    code is still a code commit. An empty file list is not data-only.
+    """
+    return tested_code.paths_are_data_only(files)
 
 
 def newer_code_commits(compare, files_for):
     """Commits on main after the artifact's source that change code. [] means safe to deploy.
 
-    compare is GitHub's compare response for source...main. files_for(sha) lists the files a
-    commit changed and is only called for commits that are not bot data commits.
+    compare is GitHub's compare response for source...main. files_for(sha) lists every
+    path the commit changed, including previous_filename on a rename.
     """
     status = compare.get("status")
     if status == "identical":
@@ -222,8 +239,6 @@ def newer_code_commits(compare, files_for):
         raise DeployRefused("refusing deploy: main is too many commits ahead of the artifact source to check")
     newer = []
     for commit in commits:
-        if _is_bot_data_commit(commit):
-            continue  # no file lookup needed
         sha = commit.get("sha") or ""
         if not is_data_commit(commit, files_for(sha)):
             newer.append(f"{sha[:7]} {_subject(commit)}")
@@ -306,11 +321,37 @@ def older_than_live(out_dir, live_stock=None, live_ink=None, fetch=None):
     return artifact_stock_finished
 
 
+def _tested_sha(out_dir):
+    """The commit whose regression tests passed for this artifact."""
+    path = Path(out_dir) / BUILD_SOURCE
+    if not path.is_file():
+        raise DeployRefused("refusing deploy: artifact has no build-source.json")
+    try:
+        tested = json.loads(path.read_text()).get("tested_sha")
+    except (OSError, json.JSONDecodeError, AttributeError):
+        raise DeployRefused("refusing deploy: artifact build-source.json is corrupt") from None
+    if not isinstance(tested, str) or not SHA_RE.match(tested):
+        raise DeployRefused("refusing deploy: artifact build-source.json has no tested commit sha")
+    return tested
+
+
+def untested_artifact_code(out_dir, head_sha, files_fn=None, range_compare_fn=None):
+    """Code commits on the artifact source that this run did not test. Empty means safe."""
+    source = _source_sha(out_dir, head_sha)
+    tested = _tested_sha(out_dir)
+    if source == tested:
+        return tested, source, []
+    files_fn = files_fn or _commit_paths
+    range_compare_fn = range_compare_fn or (
+        lambda base, tip: _github(f"compare/{base}...{tip}?per_page=250"))
+    return tested, source, newer_code_commits(range_compare_fn(tested, source), files_fn)
+
+
 def current(out_dir, head_sha, compare_fn=None, files_fn=None):
     """Return (source_sha, newer code commits on main). Non-empty means the artifact is superseded."""
     source = _source_sha(out_dir, head_sha)
     compare_fn = compare_fn or (lambda sha: _github(f"compare/{sha}...main?per_page=250"))
-    files_fn = files_fn or (lambda sha: [f.get("filename", "") for f in (_github(f"commits/{sha}").get("files") or [])])
+    files_fn = files_fn or _commit_paths
     return source, newer_code_commits(compare_fn(source), files_fn)
 
 
@@ -343,6 +384,12 @@ def main(argv):
                 raise DeployRefused("refusing deploy: current needs the output directory")
             env = _from_env()
             preflight(*env)
+            tested, source, untested = untested_artifact_code(argv[2], env[4])
+            if untested:
+                raise DeployRefused(
+                    "refusing deploy: artifact code "
+                    f"{source[:7]} did not pass regression tests for {tested[:7]} "
+                    f"({'; '.join(untested[:5])})")
             source, newer = current(argv[2], env[4])
             superseded = bool(newer)
             if not superseded:
@@ -355,7 +402,8 @@ def main(argv):
                 print(f"::warning::Not deploying: this artifact was built from {source[:7]}, and main has "
                       f"newer code ({'; '.join(newer[:5])}). That code's own run deploys it.")
             elif not superseded:
-                print(f"Artifact source {source[:7]} has main's current code and is not older than the live stock or ink.")
+                print(f"Artifact source {source[:7]} matches tested {tested[:7]}, has main's current code, "
+                      "and is not older than the live stock or ink.")
             out = os.environ.get("GITHUB_OUTPUT")
             if out:
                 with open(out, "a", encoding="utf-8") as fh:
