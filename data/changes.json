@@ -19389,5 +19389,63 @@
   "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-bow-tie-candy-dream",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T20:44:36+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Candy Dream (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T20:45:12+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Indigo",
+  "url": "https://laywines.com/products/leuchtturm1917-weekly-planner-notebook-medium-a5-2027?variant=55508165722411",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T20:51:08+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Dusty Rose",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-dusty-rose-hardcover-dotted?variant=44083478462563",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T20:55:13+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks Mega · Sneaker: Mandarin Orange",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-mega-sneaker-mandarin-orange",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T20:56:27+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Weekly Planner & Notebook Composition (B5) 2027 · Black",
+  "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-composition-b5-black?variant=49926461423859",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T20:57:43+00:00",
+  "store_id": "auraestelle",
+  "store": "Aura Estelle (official)",
+  "label": "Aura Estelle · Simple Grid Companion Plus Notebook A5",
+  "url": "https://www.auraestelle.com/products/companion-plus-planner-a5",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
