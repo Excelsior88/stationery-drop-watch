@@ -31,16 +31,20 @@ def event_id(change):
     return new_in_stock.event_id(change)
 
 
-def load_pending(path=PENDING_PATH):
+def load_pending(path=PENDING_PATH, strict=False):
     path = Path(path)
     if not path.exists():
         return {"events": []}
     try:
         doc = json.loads(path.read_text())
-    except (OSError, json.JSONDecodeError):
+    except (OSError, json.JSONDecodeError) as exc:
+        if strict:
+            raise ValueError(f"{path} is unreadable: {exc}") from exc
         return {"events": []}
     events = doc.get("events") if isinstance(doc, dict) else doc
     if not isinstance(events, list):
+        if strict:
+            raise ValueError(f"{path} is not a pending-events document")
         return {"events": []}
     return {"events": [row for row in events if isinstance(row, dict)]}
 
@@ -48,7 +52,15 @@ def load_pending(path=PENDING_PATH):
 def save_pending(doc, path=PENDING_PATH):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    payload = json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
+    tmp = path.with_name(path.name + ".tmp")
+    try:
+        tmp.write_text(payload)
+        tmp.replace(path)
+    except OSError:
+        if tmp.exists():
+            tmp.unlink()
+        raise
 
 
 def event_exhausted(row):
@@ -180,15 +192,17 @@ def drop_pending(doc, changes):
     return doc
 
 
-def hold_unready(doc, changes):
-    """Keep events pending without counting a delivery attempt.
+def hold_unsent(doc, changes, reason="awaiting acknowledged delivery", kind="unsent"):
+    """Keep unsent events pending without counting a delivery attempt.
 
-    Used when catch-up cannot send yet because the live Pages files do not
-    show the observation. Existing attempt counts stay unchanged.
+    Existing rows, including attempt counts, stay unchanged. Events leave the
+    queue only after a later acknowledged delivery.
     """
     events = doc.setdefault("events", [])
     known = {row.get("id"): row for row in events if isinstance(row, dict)}
     for change in changes:
+        if not isinstance(change, dict):
+            continue
         eid = event_id(change)
         if eid in known:
             continue
@@ -197,13 +211,27 @@ def hold_unready(doc, changes):
             "change": change,
             "attempts": 0,
             "last_status": None,
-            "last_error": "live files do not show this observation yet",
-            "kind": "unready",
+            "last_error": reason,
+            "kind": kind,
             "exhausted": False,
             "permanent": False,
         })
         known[eid] = events[-1]
     return doc
+
+
+def hold_unready(doc, changes):
+    """Keep events pending without counting a delivery attempt.
+
+    Used when catch-up cannot send yet because the live Pages files do not
+    show the observation. Existing attempt counts stay unchanged.
+    """
+    return hold_unsent(
+        doc,
+        changes,
+        reason="live files do not show this observation yet",
+        kind="unready",
+    )
 
 
 def is_test_payload(payload):
