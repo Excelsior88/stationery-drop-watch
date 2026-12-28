@@ -133,6 +133,27 @@ class FaqAeoDec28Tests(unittest.TestCase):
         for q, a in schema_faq(built):
             self.assertLessEqual(len(a), FAQ_ANSWER_LIMIT, q)
 
+    def test_what_do_you_track_keeps_the_lamy_pointer_when_lamy_is_live(self):
+        self.assertTrue(site.LAMY_LIVE)
+        pointer = "Our Lamy release calendar lists special and limited edition pens, without stock checks."
+        built = site.build_index()
+        home = dict(self.pages)["index.html"]
+        for doc in (built, home):
+            answer = next(a for q, a in schema_faq(doc) if q == "What do you track?")
+            self.assertIn(pointer, answer)
+            self.assertLessEqual(len(answer), FAQ_ANSWER_LIMIT, answer)
+            visible = next(a for q, a in visible_faq(doc) if q == "What do you track?")
+            self.assertIn(pointer, visible)
+            self.assertLessEqual(len(visible), FAQ_ANSWER_LIMIT, visible)
+        for brand in (
+            "Archer and Olive", "Leuchtturm1917", "Scribbles That Matter", "Rhodia",
+            "Notebook Therapy", "Hobonichi", "Stalogy", "Maruman Mnemosyne", "Tomoe River",
+            "Sterling Ink", "Aura Estelle", "Wonderland 222", "Nakabayashi Yu-Sari",
+            "Sakae Iroful", "LIFE", "TAKE A NOTE", "Diamine", "Sailor", "Robert Oster",
+            "Wearingeul", "Ferris Wheel Press", "Field Notes",
+        ):
+            self.assertIn(brand, answer, brand)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -5839,9 +5839,9 @@ FAQ = [
 ]
 
 FAQ_TRACKS = {  # one sentence per live section for "What do you track?"
-    "dotgrid": "Dot grid journals: {dg}, plus Archer and Olive's dot grid refills.{dg_lo}",
-    "everyday": "Everyday notebooks: Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Maruman Mnemosyne, Tomoe River, Sterling Ink, Aura Estelle, Wonderland 222, Nakabayashi Yu-Sari, Sakae Iroful and LIFE, plus Leuchtturm1917 2027 planners.",
-    "fieldnotes": "On a separate Field Notes page, we track memo books, notebooks and planners.",
+    "dotgrid": "Dot grid journals: {dg}, and Archer and Olive refills.{dg_lo}",
+    "everyday": "Everyday notebooks: Leuchtturm1917, Rhodia, Archer and Olive, Hobonichi, Stalogy, Maruman Mnemosyne, Tomoe River, Sterling Ink, Aura Estelle, Wonderland 222, Nakabayashi Yu-Sari, Sakae Iroful and LIFE, and 2027 planners.",
+    "fieldnotes": "On a separate Field Notes page: memo books, notebooks and planners.",
     "tomoe": "Indie Tomoe River planners: Sterling Ink, TAKE A NOTE, Aura Estelle and Wonderland 222.",
 }
 
@@ -5924,6 +5924,8 @@ def faq_block(only=None, sid="faq"):
     # The Sailor x Pentel advent box (ink tracker) includes "limited edition writing instruments" (Yoseka's listing).
     pens_txt = ("We don't track pens on their own; the Sailor x Pentel advent box includes writing instruments."
                 if INK_LIVE and any(r.get("ink_id") == "sailor-advent-2026" for r in INK_ROWS) else "We don't track pens.")
+    if LAMY_LIVE:
+        pens_txt += " Our Lamy release calendar lists special and limited edition pens, without stock checks."
     answers = []
     for q, a in FAQ:
         a = a.replace("@@COVERS@@", covers_txt).replace("@@PENS@@", pens_txt)
@@ -5939,8 +5941,13 @@ def faq_block(only=None, sid="faq"):
         by_q = dict(answers)
         pairs = [(q, by_q[q]) for q in only]
     unchecked = link_only_clause()
-    qa = [(q, a.format(n=n, nh=N_HOBO, secs=secs, tracks=tracks.format(dg=dotgrid_checked_brand_names(), dg_lo=(" " + dotgrid_link_only_clause() if dotgrid_link_only_clause() else "")), shop=url_for("shop/"), unchecked=unchecked, terms="Terms of Use (" + url_for("terms/") + "#prohibited-uses)"),
-           E(a).format(n=n, nh=N_HOBO, secs=E(secs), tracks=E(tracks.format(dg=dotgrid_checked_brand_names(), dg_lo=(" " + dotgrid_link_only_clause() if dotgrid_link_only_clause() else ""))), shop=f'<a href="shop/">{E(SHOP_NAME.lower())}</a>', unchecked=E(unchecked), terms='<a href="terms/#prohibited-uses">Terms of Use</a>')) for q, a in pairs]
+    # Keep the homepage FAQ under 1,000 characters: name the link-only maker, and leave the longer stock caveat to the shops answer.
+    dg_lo = ""
+    if dotgrid_link_only_clause():
+        lo = [bare_shop_name(s["name"]) for s in DOTGRID_SHOPS if s.get("link_only")]
+        dg_lo = f" {names_and(lo)} {'is' if len(lo) == 1 else 'are'} link only."
+    qa = [(q, a.format(n=n, nh=N_HOBO, secs=secs, tracks=tracks.format(dg=dotgrid_checked_brand_names(), dg_lo=dg_lo), shop=url_for("shop/"), unchecked=unchecked, terms="Terms of Use (" + url_for("terms/") + "#prohibited-uses)"),
+           E(a).format(n=n, nh=N_HOBO, secs=E(secs), tracks=E(tracks.format(dg=dotgrid_checked_brand_names(), dg_lo=dg_lo)), shop=f'<a href="shop/">{E(SHOP_NAME.lower())}</a>', unchecked=E(unchecked), terms='<a href="terms/#prohibited-uses">Terms of Use</a>')) for q, a in pairs]
     html_ = "".join(f"<details class=\"faq-item\"><summary>{E(q)}</summary><p>{h}</p></details>" for q, a, h in qa)
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, h in qa]}
@@ -10496,7 +10503,7 @@ def check_none_claim(fname, doc):
 # Only shop + brand pairs on each brand's own dealer list are tracked. Ink restock emails go to the Kit 'inks' tag.
 INK_HUB_LINE = "Diamine Inkvent, Sailor Manyo, Wearingeul Christmas editions, Ferris Wheel Press collaborations and more, at shops on each brand's own dealer list."  # owner t2232s9959: don't imply Diamine 160th is limited
 INK_FAQ_TRACK = ("Limited-edition inks: Diamine, Sailor, Robert Oster, Wearingeul and Ferris Wheel Press, "
-                 "at shops on each brand's own dealer list.")
+                 "at each brand's dealer shops.")
 INK_DEALER_LABEL = {"diamine": "Diamine's retailer list", "sailor": "Sailor's dealer list", "robert-oster": "Robert Oster's where-to-buy page",
                     "herbin": "Exaclair's Jacques Herbin retailer list", "wearingeul": "Wearingeul's locations page",
                     "ferris-wheel-press": "Ferris Wheel Press's find-us-in-store page"}
