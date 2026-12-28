@@ -19333,5 +19333,24 @@
   "url": "https://www.archerandolive.com/products/ice-castle-notebook?variant=49699328524443",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T22:10:31+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Weeks Mega · Bow & Tie: Candy Dream",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-weeks-mega-bow-tie-candy-dream",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T22:15:29+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "Aura Estelle · 2027 Magnet Daily B6 · Brown",
+  "url": "https://yosekastationery.com/products/aura-estelle-magnet-planner-2027-daily-b6?variant=54482513133781",
+  "section": "tomoe",
+  "from": "in_stock",
+  "to": "coming_soon"
  }
 ]
