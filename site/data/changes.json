@@ -18622,5 +18622,23 @@
   "url": "https://www.atlasstationers.com/products/hobonichi-techo-weeks-bow-tie-candy-dream",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T02:20:44+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Akiko Miyakoshi: Once, in Spring (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T02:31:42+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "Weeks · MOTHER: Mr. Saturn Pattern",
+  "url": "https://minimaru.com/products/hobonichi-techo-2027-weeks-eng-mother-mr-saturn-pattern-4580812709866",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
