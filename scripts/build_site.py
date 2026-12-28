@@ -2205,7 +2205,7 @@ def stock_answer_html(ls, run_finished=None):
     n = counts["in_stock"]
     verb = "is" if n == 1 else "are"
     first = (f"As of {stamp}, {n} of {total} tracked {item_word} {verb} in stock "
-             f"at at least one shop.")
+             f"at one or more shops.")
     extras = []
     if counts["preorder"]:
         p = counts["preorder"]

@@ -70,7 +70,8 @@ class StockAnswerCountsTests(unittest.TestCase):
         self.assertEqual(counts["unchecked"], 2)
         html_out = site.stock_answer_html(rows)
         text = html.unescape(re.sub(r"<[^>]+>", "", html_out))
-        self.assertIn("2 of 5 tracked items are in stock at at least one shop.", text)
+        self.assertIn("2 of 5 tracked items are in stock at one or more shops.", text)
+        self.assertNotIn("at at least one shop", text)
         self.assertIn("2 couldn't be checked", text)
         self.assertNotIn("0 of", text)
         self.assertNotRegex(text.lower(), r"failed-item|sold out")
@@ -140,6 +141,10 @@ class BuiltTrackerAnswerTests(unittest.TestCase):
             self.assertIn("ET", html.unescape(stamp.group(2)), rel)
             self.assertEqual(doc.count("kit-signup-form"), 1, rel)
             self.assertNotIn("$", answer.group(0), rel)
+            answer_text = html.unescape(re.sub(r"<[^>]+>", "", answer.group(1)))
+            if "couldn't check any of" not in answer_text:
+                self.assertIn("in stock at one or more shops", answer_text, rel)
+            self.assertNotIn("at at least one shop", answer_text, rel)
         self.assertEqual(missing, [], "tracker pages missing the stock answer")
         self.assertEqual(misplaced, [], "stock answer is not between the H1 and the signup")
 
