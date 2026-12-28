@@ -19041,5 +19041,42 @@
   "url": "https://www.baum-kuchen.net/products/hobonichi-2027-weeks-mega-english?variant=43546097483843",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-28T18:51:17+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Candy Dream (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-28T18:56:41+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Nakabayashi Yu-Sari · A5 lined notebook",
+  "url": "https://www.thepapermouse.com/products/yu-sari-8mm-lined-notebook?variant=43381002698981",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T18:54:32+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Weeks · Leo Lionni: Frederick (Poet)",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-weeks-leo-lionni-frederick-poet",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T19:03:32+00:00",
+  "store_id": "arch",
+  "store": "ARCH Art Supplies",
+  "label": "Cousin A5 book (English)",
+  "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027-english-cousin-book-a5-size-daily-jan-start-mon-start",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
