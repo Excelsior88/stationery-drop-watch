@@ -19286,5 +19286,52 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T21:47:08+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Daily Planner Medium (A5) 2027 · Sage",
+  "url": "https://www.atlasstationers.com/products/daily-planner-2027-12-months-english?variant=54224295919980",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T21:47:40+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Forest Green",
+  "url": "https://www.buchanst.com/products/leuchtturm1917-2027-weekly-planner-notebook-a5-dotted-forest-green?variant=53548635914519",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T21:51:17+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "HON A6 · V&A Series: Vine",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-a6-techo-hon-v-a-series-vine",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T21:51:08+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · Yoshie Watanabe: Petit Bloom",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-yoshie-watanabe-petit-bloom",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-28T21:50:49+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Ice Castle · B5 dot grid · ships now",
+  "url": "https://www.archerandolive.com/products/ice-castle-notebook?variant=49699328524443",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
