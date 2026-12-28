@@ -1,6 +1,4 @@
 """26 Dec 2026 PR 4: email auth, 3-step signup, privacy-safe rate limits."""
-import hashlib
-import hmac
 import json
 import re
 import sys
@@ -68,9 +66,12 @@ class PrivacyAndAuthSourceTests(unittest.TestCase):
         token = (ROOT / "site/functions/_prefs-token.js").read_text(encoding="utf-8")
         self.assertIn("PREFS_TOKEN_SECRET", src)
         self.assertIn("PREFS_TOKEN_SECRET", token)
+        self.assertIn("PREFS_TOKENS", token)
         self.assertIn("verifyPrefsToken", src)
         self.assertIn("consumeNonce", src)
         self.assertIn("unconfigured", src)
+        self.assertIn("prefs:", token)
+        self.assertNotIn("b64url", token)
         self.assertNotIn('url.searchParams.get("email")', src.split("if (url.searchParams.get(\"email\")")[0] + "ok")
         self.assertIn('searchParams.get("email")', src)
         self.assertIn("GET never mutates", src)
@@ -91,18 +92,23 @@ class PrivacyAndAuthSourceTests(unittest.TestCase):
             self.assertIn("parseLimitedBody", src, rel)
             self.assertIn("413", src, rel)
 
-    def test_python_mint_matches_hmac_shape(self):
-        token = mint_prefs_token.mint("A@B.co", "prefs-test-secret", "cadence", "daily", 60)
-        body, sig = token.split(".")
-        expect = mint_prefs_token.b64url(hmac.new(b"prefs-test-secret", body.encode("ascii"), hashlib.sha256).digest())
-        self.assertEqual(sig, expect)
-        pad = "=" * ((4 - len(body) % 4) % 4)
-        payload = json.loads(__import__("base64").urlsafe_b64decode(body + pad))
+    def test_python_mint_stores_an_opaque_kv_reference(self):
+        rows = {}
+
+        def store(key, value, ttl):
+            rows[key] = value
+            self.stored_ttl = ttl
+
+        token = mint_prefs_token.mint("A@B.co", "prefs-test-secret", "cadence", "daily", 60, store=store)
+        self.assertRegex(token, r"^[0-9a-f]{64}$")
+        self.assertNotIn("A@B.co", token)
+        self.assertNotIn("a@b.co", token)
+        payload = json.loads(rows[mint_prefs_token.KEY_PREFIX + token])
         self.assertEqual(payload["e"], "a@b.co")
         self.assertEqual(payload["p"], "cadence")
         self.assertEqual(payload["m"], "daily")
         self.assertGreater(payload["exp"], int(time.time()))
-        self.assertNotIn("A@B.co", token)
+        self.assertEqual(self.stored_ttl, 60)
 
 
 class FunctionSuites(unittest.TestCase):
@@ -114,6 +120,7 @@ class FunctionSuites(unittest.TestCase):
         for name in (
             "subscribe_function_test.mjs",
             "email_prefs_function_test.mjs",
+            "prefs_opaque_token_test.mjs",
             "rate_limit_function_test.mjs",
         ):
             r = subprocess.run(["node", str(ROOT / "tests" / name)], capture_output=True, text=True, timeout=60)

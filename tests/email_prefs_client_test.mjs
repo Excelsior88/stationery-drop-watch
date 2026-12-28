@@ -11,9 +11,10 @@ import path from "node:path";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const fn = await import(pathToFileURL(path.join(ROOT, "site/functions/api/email-prefs.js")).href);
 const tokens = await import(pathToFileURL(path.join(ROOT, "site/functions/_prefs-token.js")).href);
+const { memoryPrefsKv, assertNoEmailInUrl } = await import(pathToFileURL(path.join(ROOT, "tests/memory_prefs_kv.mjs")).href);
 const clientJs = await readFile(path.join(ROOT, "site/assets/email-prefs.js"));
 
-const env = { KIT_API_KEY: "k", TURNSTILE_SECRET: "s", PREFS_TOKEN_SECRET: "prefs-test-secret", KIT_MANAGE_SEQUENCE_ID: "55" };
+const env = { KIT_API_KEY: "k", TURNSTILE_SECRET: "s", PREFS_TOKEN_SECRET: "prefs-test-secret", KIT_MANAGE_SEQUENCE_ID: "55", PREFS_TOKENS: memoryPrefsKv() };
 let subscriberTags = [
   { id: 26280763, name: "hobonichi" },
   { id: 27596334, name: "daily-roundup" },
@@ -35,6 +36,8 @@ globalThis.fetch = async (url, init = {}) => {
 };
 
 const token = await tokens.mintPrefsToken(env, { email: "a@b.co", purpose: "manage" });
+assertNoEmailInUrl(assert, token, "a@b.co");
+assertNoEmailInUrl(assert, tokens.manageUrl(token), "a@b.co");
 const manageRes = await fn.onRequest({
   env,
   request: new Request("https://stationerydropwatch.com/api/email-prefs?token=" + encodeURIComponent(token)),
