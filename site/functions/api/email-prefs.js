@@ -5,7 +5,7 @@
 // request for a new management email), checks same-origin, and consumes the token nonce before any Kit change.
 // Unknown, unconfirmed and unsubscribed addresses get the same public reply, so the page never says who is on the list.
 // Secrets: KIT_API_KEY, TURNSTILE_SECRET, PREFS_TOKEN_SECRET. Required store: PREFS_TOKENS (or PREFS_NONCES) KV.
-// Optional: PREFS_NONCES (KV nonce consume), KIT_MANAGE_SEQUENCE_ID, MANAGE_EMAIL_WEBHOOK.
+// Optional: KIT_MANAGE_SEQUENCE_ID, MANAGE_EMAIL_WEBHOOK.
 // Never log a token, email address, management link, query string, or secret.
 import { tooManyRequests, RATE_LIMIT } from "../_rate-limit.js";
 import { parseLimitedBody, MAX_BODY_BYTES } from "../_read-body.js";
@@ -464,7 +464,11 @@ export async function onRequest(context) {
       const msg = verified.reason === "expired" ? MSG.expired : MSG.missing;
       return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(msg)}</p>`);
     }
-    if (await nonceConsumed(env, verified.nonce)) {
+    const nonceState = await nonceConsumed(env, verified.nonce);
+    if (nonceState.reason === "unconfigured" || nonceState.reason === "unavailable") {
+      return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
+    }
+    if (nonceState.consumed) {
       return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.expired)}</p>`);
     }
     let body;
@@ -613,7 +617,11 @@ export async function onRequest(context) {
     }
   }
 
-  if (!(await consumeNonce(env, verified.nonce, verified.exp))) {
+  const consumed = await consumeNonce(env, verified.nonce, verified.exp, body.token);
+  if (!consumed.ok) {
+    if (consumed.reason === "unconfigured" || consumed.reason === "unavailable") {
+      return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
+    }
     return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.expired)}</p>`);
   }
 

@@ -95,6 +95,37 @@ class MintPrefsTokenTests(unittest.TestCase):
                 mint_prefs_token.put_kv("prefs:abc", "{}", 60, cfg)
         self.assertIn("HTTP 500", str(raised.exception))
 
+    def test_put_kv_success_encodes_key_and_ttl(self):
+        cfg = {"token": "secret-token", "account": "acct/id", "namespace": "ns id"}
+        captured = {}
+
+        class FakeResponse:
+            status = 200
+
+            def read(self):
+                return b'{"success":true}'
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        def fake_urlopen(request, timeout=0):
+            captured["url"] = request.full_url
+            captured["method"] = request.get_method()
+            captured["body"] = request.data
+            captured["timeout"] = timeout
+            return FakeResponse()
+
+        with mock.patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            mint_prefs_token.put_kv("prefs:abc", '{"v":1}', 90, cfg)
+        self.assertEqual(captured["method"], "PUT")
+        self.assertEqual(captured["body"], b'{"v":1}')
+        self.assertIn("/accounts/acct%2Fid/storage/kv/namespaces/ns%20id/values/prefs%3Aabc?", captured["url"])
+        self.assertIn("expiration_ttl=90", captured["url"])
+        self.assertNotIn("prefs:abc", captured["url"].split("?", 1)[0])
+
     def test_cli_missing_secret_exits_nonzero(self):
         with mock.patch.dict(os.environ, {"PREFS_TOKEN_SECRET": ""}, clear=False):
             with mock.patch("sys.argv", ["mint_prefs_token.py", "--email", EMAIL]):

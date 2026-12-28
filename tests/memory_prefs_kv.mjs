@@ -1,17 +1,33 @@
 // In-memory KV stand-in for preference-token tests. Production code never uses this.
 export function memoryPrefsKv() {
   const rows = new Map();
+  const writes = [];
   return {
     rows,
+    writes,
     failGet: false,
     failPut: false,
+    failGetPrefix: "",
+    failPutPrefix: "",
+    missOnce: new Set(),
     async get(key) {
-      if (this.failGet) throw new Error("kv get failed");
-      return rows.has(key) ? rows.get(key) : null;
+      const id = String(key);
+      if (this.failGet || (this.failGetPrefix && id.startsWith(this.failGetPrefix))) {
+        throw new Error("kv get failed");
+      }
+      if (this.missOnce.has(id)) {
+        this.missOnce.delete(id);
+        return null;
+      }
+      return rows.has(id) ? rows.get(id) : null;
     },
-    async put(key, value) {
-      if (this.failPut) throw new Error("kv put failed");
-      rows.set(String(key), String(value));
+    async put(key, value, opts = {}) {
+      const id = String(key);
+      if (this.failPut || (this.failPutPrefix && id.startsWith(this.failPutPrefix))) {
+        throw new Error("kv put failed");
+      }
+      writes.push({ key: id, value: String(value), expirationTtl: opts && opts.expirationTtl });
+      rows.set(id, String(value));
     },
     async delete(key) {
       rows.delete(String(key));

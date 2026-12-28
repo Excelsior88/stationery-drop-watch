@@ -60,6 +60,8 @@ class PrivacyAndAuthSourceTests(unittest.TestCase):
             self.assertNotIn("with your address filled in", doc)
             self.assertIn("short-lived token", doc)
             self.assertIn("/api/email-prefs", doc)
+            self.assertIn("Cloudflare KV", doc)
+            self.assertIn("random, short-lived token rather than your email address", doc)
 
     def test_prefs_endpoint_requires_signed_tokens_and_fails_closed(self):
         src = (ROOT / "site/functions/api/email-prefs.js").read_text(encoding="utf-8")

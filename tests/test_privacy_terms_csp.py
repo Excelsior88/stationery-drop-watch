@@ -69,7 +69,7 @@ class PrivacyCopyTests(unittest.TestCase):
         self.text = visible(self.doc)
 
     def test_hosting_analytics_and_required_disclosures(self):
-        self.assertIn("updated Dec 26, 2026", self.text)
+        self.assertIn("updated Dec 28, 2026", self.text)
         self.assertIn("If you pick specific items (up to 10) instead of a full tracker, we store those items' tags in Kit so we only email you when those items restock.", self.text)
         self.assertIn("Instant alerts", self.text)
         self.assertIn("Daily roundup", self.text)

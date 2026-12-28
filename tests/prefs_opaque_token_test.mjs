@@ -45,6 +45,12 @@ assert.equal(verifiedCadence.mode, "daily");
 const stored = [...store.rows.values()].join("\n");
 assert.match(stored, /reader\.name\+alerts@example\.com/);
 assert.equal(stored.includes(manageLink), false);
+const manageWrite = store.writes.find((row) => row.key === "prefs:" + manage);
+assert.ok(manageWrite);
+assert.equal(manageWrite.expirationTtl, 24 * 3600);
+const cadenceWrite = store.writes.find((row) => row.key === "prefs:" + cadence);
+assert.ok(cadenceWrite);
+assert.equal(cadenceWrite.expirationTtl, 7 * 24 * 3600);
 
 const unknown = await tokens.verifyPrefsToken(env, "ab".repeat(32));
 assert.equal(unknown.ok, false);
@@ -106,6 +112,21 @@ assert.match(html, /expired or was already used/);
 res = await get("?token=" + tampered);
 assert.equal(res.status, 400);
 
+const legacy = "eyJ2IjoxLCJlIjoicmVhZGVyLm5hbWUrYWxlcnRzQGV4YW1wbGUuY29tIn0.dGVzdHNpZw";
+res = await get("?token=" + encodeURIComponent(legacy));
+assert.equal(res.status, 400);
+html = await res.text();
+assert.match(html, /incomplete or invalid/);
+assert.doesNotMatch(html, /reader\.name/i);
+
+const retryStore = memoryPrefsKv();
+const retryEnv = { ...env, PREFS_TOKENS: retryStore };
+const retryTok = await tokens.mintPrefsToken(retryEnv, { email: EMAIL, purpose: "manage" });
+retryStore.missOnce.add("prefs:" + retryTok);
+const retryVerified = await tokens.verifyPrefsToken(retryEnv, retryTok);
+assert.equal(retryVerified.ok, true);
+assert.equal(retryVerified.email, EMAIL.trim().toLowerCase());
+
 store.failGet = true;
 res = await get("?token=" + manage);
 assert.equal(res.status, 503);
@@ -138,5 +159,52 @@ assert.match(html, /If that address is subscribed and mail delivery is available
 assert.ok(logs.some((line) => /token_store_failed/.test(line)));
 assert.ok(logs.every((line) => !line.toLowerCase().includes("reader.name") && !/token=/i.test(line)));
 console.error = origError;
+
+const post = (fields, useEnv = env) => {
+  const form = new FormData();
+  for (const [k, v] of fields) form.append(k, v);
+  return fn.onRequest({
+    env: useEnv,
+    request: new Request("https://stationerydropwatch.com/api/email-prefs", {
+      method: "POST",
+      body: form,
+      headers: { origin: "https://stationerydropwatch.com" },
+    }),
+  });
+};
+
+const isolateStore = memoryPrefsKv();
+const isolateEnv = { ...env, PREFS_TOKENS: isolateStore };
+assert.equal(isolateEnv.PREFS_NONCES, undefined);
+const isolateTok = await tokens.mintPrefsToken(isolateEnv, { email: EMAIL, purpose: "cadence", mode: "daily" });
+const isolateVerified = await tokens.verifyPrefsToken(isolateEnv, isolateTok);
+await isolateStore.put("nonce:" + isolateVerified.nonce, "1", { expirationTtl: 60 });
+res = await post([["token", isolateTok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]], isolateEnv);
+html = await res.text();
+assert.equal(res.status, 400);
+assert.match(html, /expired or was already used/);
+
+const nonceGetFail = memoryPrefsKv();
+const nonceGetEnv = { ...env, PREFS_TOKENS: nonceGetFail };
+const nonceGetTok = await tokens.mintPrefsToken(nonceGetEnv, { email: EMAIL, purpose: "cadence", mode: "daily" });
+nonceGetFail.failGetPrefix = "nonce:";
+res = await get("?token=" + nonceGetTok, nonceGetEnv);
+assert.equal(res.status, 503);
+nonceGetFail.failGetPrefix = "";
+nonceGetFail.failPutPrefix = "nonce:";
+res = await post([["token", nonceGetTok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]], nonceGetEnv);
+assert.equal(res.status, 503);
+
+const consumeStore = memoryPrefsKv();
+const consumeEnv = { ...env, PREFS_TOKENS: consumeStore };
+const consumeTok = await tokens.mintPrefsToken(consumeEnv, { email: EMAIL, purpose: "cadence", mode: "instant" });
+const consumeVerified = await tokens.verifyPrefsToken(consumeEnv, consumeTok);
+const consumed = await tokens.consumeNonce(consumeEnv, consumeVerified.nonce, consumeVerified.exp, consumeTok);
+assert.equal(consumed.ok, true);
+assert.equal(consumeStore.rows.has("prefs:" + consumeTok), false);
+assert.equal(consumeStore.rows.get("nonce:" + consumeVerified.nonce), "1");
+const nonceWrite = consumeStore.writes.find((row) => row.key === "nonce:" + consumeVerified.nonce);
+assert.ok(nonceWrite);
+assert.ok(nonceWrite.expirationTtl >= 60);
 
 console.log("opaque prefs tokens: all checks passed");

@@ -3,11 +3,15 @@
 // the server-side KV record, never in the URL, the token, or logs.
 // Bind PREFS_TOKENS (preferred) or PREFS_NONCES. Callers must fail closed when the
 // store or PREFS_TOKEN_SECRET is unset, and when a store read/write fails.
+// Nonces are stored in the same KV binding under nonce:<id>. Never fall back to
+// Cache API or isolate memory for nonce enforcement.
 // Never log a token, a payload, an email address, or the secret.
 
 const TOKEN_TTL_SEC = { manage: 24 * 3600, cadence: 7 * 24 * 3600 };
 const TOKEN_RE = /^[0-9a-f]{64}$/;
 const KEY_PREFIX = "prefs:";
+const NONCE_PREFIX = "nonce:";
+const READ_RETRY_DELAYS_MS = [40, 80, 120];
 
 function randomToken() {
   const bytes = new Uint8Array(32);
@@ -19,6 +23,10 @@ function randomNonce() {
   const bytes = new Uint8Array(16);
   crypto.getRandomValues(bytes);
   return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 export function prefsSecret(env) {
@@ -40,10 +48,29 @@ function storeKey(token) {
   return KEY_PREFIX + token;
 }
 
+function nonceKey(nonce) {
+  return NONCE_PREFIX + nonce;
+}
+
 function kvTtl(ttlSec) {
   const ttl = Number(ttlSec);
   if (!Number.isFinite(ttl)) return 60;
   return Math.max(60, Math.floor(ttl));
+}
+
+function nonceTtl(exp) {
+  return Math.max(60, exp - Math.floor(Date.now() / 1000) + 60);
+}
+
+async function readWithRetry(store, key) {
+  let stored = await store.get(key);
+  if (stored) return stored;
+  for (const delay of READ_RETRY_DELAYS_MS) {
+    await sleep(delay);
+    stored = await store.get(key);
+    if (stored) return stored;
+  }
+  return stored;
 }
 
 export async function mintPrefsToken(env, { email, purpose = "manage", mode = "", ttlSec } = {}) {
@@ -71,9 +98,15 @@ export async function mintPrefsToken(env, { email, purpose = "manage", mode = ""
     n: randomNonce(),
   };
   if (kind === "cadence") record.m = mode;
+  const payload = JSON.stringify(record);
   try {
-    await store.put(storeKey(token), JSON.stringify(record), { expirationTtl: kvTtl(ttl) });
-  } catch (_) {
+    await store.put(storeKey(token), payload, { expirationTtl: kvTtl(ttl) });
+    const readBack = await readWithRetry(store, storeKey(token));
+    if (readBack !== payload) {
+      throw new Error("PREFS token store read-back failed");
+    }
+  } catch (err) {
+    if (err && /read-back failed/.test(String(err.message || err))) throw err;
     throw new Error("PREFS token store write failed");
   }
   return token;
@@ -88,7 +121,7 @@ export async function verifyPrefsToken(env, token) {
   if (!TOKEN_RE.test(raw)) return { ok: false, reason: "invalid" };
   let stored;
   try {
-    stored = await store.get(storeKey(raw));
+    stored = await readWithRetry(store, storeKey(raw));
   } catch (_) {
     return { ok: false, reason: "unavailable" };
   }
@@ -116,74 +149,44 @@ export async function verifyPrefsToken(env, token) {
   };
 }
 
-const memoryNonces = new Map();
-const MAX_MEMORY_NONCES = 2048;
-
-function evictMemoryNonces(now) {
-  for (const [key, exp] of memoryNonces) {
-    if (exp <= now) memoryNonces.delete(key);
-  }
-  while (memoryNonces.size > MAX_MEMORY_NONCES) {
-    const first = memoryNonces.keys().next().value;
-    memoryNonces.delete(first);
-  }
-}
-
-function nonceTtl(exp) {
-  return Math.max(60, exp - Math.floor(Date.now() / 1000) + 60);
-}
-
 // GET must not call this. Consume only on a confirmed POST, before any Kit mutation.
-export async function consumeNonce(env, nonce, exp) {
+export async function consumeNonce(env, nonce, exp, token) {
   const id = String(nonce || "");
-  if (!id) return false;
-  const now = Math.floor(Date.now() / 1000);
+  if (!id) return { ok: false, reason: "invalid" };
+  const store = prefsStore(env);
+  if (!store) return { ok: false, reason: "unconfigured" };
   const ttl = nonceTtl(exp);
-  if (env && env.PREFS_NONCES && typeof env.PREFS_NONCES.get === "function") {
-    try {
-      const seen = await env.PREFS_NONCES.get(id);
-      if (seen) return false;
-      await env.PREFS_NONCES.put(id, "1", { expirationTtl: ttl });
-      return true;
-    } catch (_) { /* fall through to Cache / memory */ }
-  }
   try {
-    if (typeof caches !== "undefined" && caches.default) {
-      const cacheKey = new Request(`https://stationerydropwatch.com/.well-known/prefs-nonce/${encodeURIComponent(id)}`);
-      const hit = await caches.default.match(cacheKey);
-      if (hit) return false;
-      await caches.default.put(cacheKey, new Response("1", { headers: { "Cache-Control": `max-age=${ttl}` } }));
-      return true;
-    }
-  } catch (_) { /* isolate map */ }
-  evictMemoryNonces(now);
-  if (memoryNonces.has(id) && memoryNonces.get(id) > now) return false;
-  memoryNonces.set(id, now + ttl);
-  evictMemoryNonces(now);
-  return true;
+    const seen = await store.get(nonceKey(id));
+    if (seen) return { ok: false, reason: "used" };
+    await store.put(nonceKey(id), "1", { expirationTtl: ttl });
+  } catch (_) {
+    return { ok: false, reason: "unavailable" };
+  }
+  const raw = String(token || "").trim().toLowerCase();
+  if (TOKEN_RE.test(raw) && typeof store.delete === "function") {
+    try {
+      await store.delete(storeKey(raw));
+    } catch (_) { /* nonce marker still blocks reuse */ }
+  }
+  return { ok: true };
 }
 
 export async function nonceConsumed(env, nonce) {
   const id = String(nonce || "");
-  if (!id) return true;
-  const now = Math.floor(Date.now() / 1000);
-  if (env && env.PREFS_NONCES && typeof env.PREFS_NONCES.get === "function") {
-    try {
-      if (await env.PREFS_NONCES.get(id)) return true;
-    } catch (_) { /* fall through */ }
-  }
+  if (!id) return { consumed: true, reason: "invalid" };
+  const store = prefsStore(env);
+  if (!store) return { consumed: true, reason: "unconfigured" };
   try {
-    if (typeof caches !== "undefined" && caches.default) {
-      const cacheKey = new Request(`https://stationerydropwatch.com/.well-known/prefs-nonce/${encodeURIComponent(id)}`);
-      if (await caches.default.match(cacheKey)) return true;
-    }
-  } catch (_) { /* isolate map */ }
-  evictMemoryNonces(now);
-  return memoryNonces.has(id) && memoryNonces.get(id) > now;
+    if (await store.get(nonceKey(id))) return { consumed: true };
+  } catch (_) {
+    return { consumed: true, reason: "unavailable" };
+  }
+  return { consumed: false };
 }
 
 export function manageUrl(token) {
   return `https://stationerydropwatch.com/api/email-prefs?token=${encodeURIComponent(token)}`;
 }
 
-export const PREFS_TOKEN = { TOKEN_TTL_SEC, MAX_MEMORY_NONCES, KEY_PREFIX, TOKEN_RE };
+export const PREFS_TOKEN = { TOKEN_TTL_SEC, KEY_PREFIX, NONCE_PREFIX, TOKEN_RE, READ_RETRY_DELAYS_MS };

@@ -223,6 +223,14 @@ assert.equal(r.status, 400);
 assert.equal(kitCalls().length, 0);
 
 reset();
+r = await get("?token=" + encodeURIComponent("eyJ2IjoxLCJlIjoiYUBiLmNvIn0.abc123"));
+t = await r.text();
+assert.equal(r.status, 400);
+assert.match(t, /incomplete or invalid/);
+assert.equal(kitCalls().length, 0);
+assert.doesNotMatch(t, /a@b.co/);
+
+reset();
 const expired = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily", ttlSec: -10 });
 r = await get("?token=" + encodeURIComponent(expired));
 t = await r.text();
@@ -271,7 +279,15 @@ reset();
 r = await post([["token", dailyTok2], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
 t = await r.text();
 assert.equal(r.status, 400);
-assert.match(t, /expired or was already used/);
+assert.match(t, /incomplete or invalid|expired or was already used/);
+assert.equal(env.PREFS_NONCES, undefined);
+assert.ok([...prefsKv.rows.keys()].some((key) => key.startsWith("nonce:")));
+assert.equal(prefsKv.rows.has("prefs:" + dailyTok2), false);
+{
+  const nonceWrite = prefsKv.writes.find((row) => String(row.key).startsWith("nonce:"));
+  assert.ok(nonceWrite);
+  assert.ok(nonceWrite.expirationTtl >= 60);
+}
 assert.equal(kitCalls().length, 0);
 
 reset();
@@ -709,8 +725,8 @@ r = await post([
   ["cf-turnstile-response", "tok"],
 ]);
 t = await r.text();
-assert.equal(r.status, 409);
-assert.match(t, /saved alerts changed or could not be confirmed/);
+assert.equal(r.status, 400);
+assert.match(t, /incomplete or invalid|expired or was already used/);
 assert.doesNotMatch(t, /Preference saved/);
 
 // SDW-08: human-readable held names, ineligible explanation, search/add, reject unknown ids.
@@ -1010,6 +1026,40 @@ assert.match(t, /Request a new management link/);
 assert.doesNotMatch(t, /Preference saved/);
 assert.ok(subscriberTags.some((tag) => tag.id === 27596425));
 assert.ok(!subscriberTags.some((tag) => tag.id === 27596334));
+
+reset();
+{
+  const isolateTok = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
+  const verified = await tokens.verifyPrefsToken(env, isolateTok);
+  await prefsKv.put("nonce:" + verified.nonce, "1", { expirationTtl: 90 });
+  r = await post([["token", isolateTok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+  t = await r.text();
+  assert.equal(r.status, 400);
+  assert.match(t, /expired or was already used/);
+  assert.equal(kitCalls().filter((c) => c.init.method === "POST" || c.init.method === "DELETE").length, 0);
+}
+
+reset();
+{
+  const failGetTok = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
+  prefsKv.failGetPrefix = "nonce:";
+  r = await get("?token=" + encodeURIComponent(failGetTok));
+  assert.equal(r.status, 503);
+  assert.equal(kitCalls().length, 0);
+  prefsKv.failGetPrefix = "";
+}
+
+reset();
+{
+  const failPutTok = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
+  prefsKv.failPutPrefix = "nonce:";
+  r = await post([["token", failPutTok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+  t = await r.text();
+  assert.equal(r.status, 503);
+  assert.match(t, /unavailable just now/);
+  assert.equal(kitCalls().length, 0);
+  prefsKv.failPutPrefix = "";
+}
 
 console.error = origError;
 console.log("email-prefs function: all checks passed");

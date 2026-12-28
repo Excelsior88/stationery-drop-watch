@@ -95,6 +95,49 @@ def put_kv(key: str, value: str, ttl: int, config: dict[str, str] | None = None)
             raise PrefsMintError("PREFS KV store write failed: Cloudflare rejected the write")
 
 
+def get_kv(key: str, config: dict[str, str] | None = None) -> str | None:
+    cfg = config or store_config()
+    url = KV_API.format(
+        account=urllib.parse.quote(cfg["account"], safe=""),
+        namespace=urllib.parse.quote(cfg["namespace"], safe=""),
+        key=urllib.parse.quote(key, safe=""),
+    )
+    request = urllib.request.Request(
+        url,
+        method="GET",
+        headers={"Authorization": "Bearer " + cfg["token"]},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            raw = response.read()
+            status = getattr(response, "status", 200)
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return None
+        raise PrefsMintError(f"PREFS KV store read failed: HTTP {exc.code}") from exc
+    except urllib.error.URLError as exc:
+        raise PrefsMintError("PREFS KV store read failed: network error") from exc
+    except TimeoutError as exc:
+        raise PrefsMintError("PREFS KV store read failed: timeout") from exc
+    if status == 404:
+        return None
+    if status < 200 or status >= 300:
+        raise PrefsMintError(f"PREFS KV store read failed: HTTP {status}")
+    return raw.decode("utf-8")
+
+
+def read_back_kv(key: str, expected: str, config: dict[str, str] | None = None) -> None:
+    delays = (0.04, 0.08, 0.12)
+    last = None
+    for delay in (0.0,) + delays:
+        if delay:
+            time.sleep(delay)
+        last = get_kv(key, config)
+        if last == expected:
+            return
+    raise PrefsMintError("PREFS KV store read-back failed")
+
+
 def mint(
     email: str,
     secret: str,
@@ -123,8 +166,12 @@ def mint(
     if kind == "cadence":
         record["m"] = mode
     writer = store or put_kv
+    payload = json.dumps(record, separators=(",", ":"))
+    key = KEY_PREFIX + token
     try:
-        writer(KEY_PREFIX + token, json.dumps(record, separators=(",", ":")), int(lifetime))
+        writer(key, payload, int(lifetime))
+        if store is None:
+            read_back_kv(key, payload)
     except PrefsMintError:
         raise
     except Exception as exc:
