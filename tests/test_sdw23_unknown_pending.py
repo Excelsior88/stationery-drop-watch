@@ -2,7 +2,7 @@
 
 An unsent restock stays pending (and is not sent) while its observation is unknown or
 temporarily missing. It is retired only on confirmed unavailability (sold_out / coming_soon,
-including the status held through a failed check), removal (catalog removal or a gone page),
+including the status held through a failed check), removal (catalog removal or a confirmed gone page),
 or the existing delivery-attempt exhaustion.
 """
 import json
@@ -13,9 +13,11 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import checker  # noqa: E402
 import deliver_webhook  # noqa: E402
 import new_in_stock as nis  # noqa: E402
 
@@ -36,7 +38,7 @@ def stock_change(**extra):
     return row
 
 
-def observed(change, status, held=None, gone=False):
+def observed(change, status, held=None, gone=False, gone_confirmed=False):
     row = {
         "store_id": change["store_id"],
         "url": change["url"],
@@ -48,12 +50,31 @@ def observed(change, status, held=None, gone=False):
         row["status_held"] = held
     if gone:
         row["gone"] = True
+        row["gone_confirmed"] = gone_confirmed
     return row
+
+
+class FakeResponse:
+    def __init__(self, code, body=None):
+        self.status_code = code
+        self.body = body
+        self.ok = code < 400
+        self.headers = {"content-type": "application/json" if body is not None else "text/html"}
+        self.text = json.dumps(body) if body is not None else ""
+
+    def json(self):
+        return self.body
 
 
 def git(cwd, *args):
     subprocess.run(["git", "-c", "user.email=test@example.test", "-c", "user.name=test", *args],
                    cwd=cwd, check=True, capture_output=True)
+
+
+IN_STOCK = FakeResponse(200, {"title": "Weeks", "available": True,
+                              "variants": [{"id": 1, "available": True, "title": "Default Title"}]})
+PREORDER = FakeResponse(200, {"title": "Weeks preorder", "available": True,
+                              "variants": [{"id": 1, "available": True, "title": "Default Title"}]})
 
 
 class PendingUnknownObservationTests(unittest.TestCase):
@@ -198,13 +219,191 @@ class PendingUnknownObservationTests(unittest.TestCase):
         self.assertEqual(self._collect(), [])
         self.assertEqual(self._pending_ids(), {nis.event_id(self.change)})
 
-    def test_gone_page_is_retired_as_removed(self):
+    def _checker_run(self, response):
+        """Run the real Shopify checker against a fake response and commit its observation."""
+        path = self.tmp / "data" / "stock.json"
+        old = json.loads(path.read_text())["products"][0]
+        self._tick = getattr(self, "_tick", 0) + 1
+        checked_at = f"2026-12-28T{15 + self._tick:02d}:00:00+00:00"
+
+        class FakeHost:
+            def __init__(self, base):
+                pass
+
+            def get(self, url, check_robots=True):
+                if isinstance(response, BaseException):
+                    raise response
+                return response
+
+        store = {
+            "id": self.change["store_id"],
+            "name": self.change["store"],
+            "url": "https://shop.example/",
+            "platform": "shopify",
+            "products": [{"url": self.change["url"], "label": self.change["label"], "type": "Weeks"}],
+        }
+        with patch.object(checker, "Host", FakeHost), patch.object(checker, "shop_currency", lambda *_: "USD"), \
+                patch.object(checker, "now", lambda: checked_at):
+            rows = checker.check_shopify_store(store)
+        changes_path = self.tmp / "data" / "changes.json"
+        changes = json.loads(changes_path.read_text())
+        for row in rows:
+            checker.note_gone(old, row)
+            checker.note_transition(old, row, changes, link_only=set())
+        self._observe(rows, changes)
+        return rows[0]
+
+    def _send_live(self, deliveries):
+        """Collect, apply the live-data gate, and deliver through the webhook queue."""
+        self._collect()
+        live_changes = json.loads((self.tmp / "data" / "changes.json").read_text())
+        live_rows = json.loads((self.tmp / "data" / "stock.json").read_text())["products"]
+
+        def fetch(url):
+            if url.endswith("/data/changes.json"):
+                return live_changes
+            if url.endswith("/data/stock.json"):
+                return {"products": live_rows}
+            if url.endswith("/data/inks/changes.json"):
+                return []
+            if url.endswith("/data/inks/stock.json"):
+                return {"products": []}
+            raise AssertionError(url)
+
+        with patch.object(nis, "fetch_json", fetch):
+            nis.live_split_file(str(self.fresh), str(self.pending), fetch=fetch)
+        ready = json.loads(self.fresh.read_text())
+        if ready:
+            class Ack:
+                status = 200
+
+                def getcode(self):
+                    return 200
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *args):
+                    return False
+
+                def read(self):
+                    return b""
+
+                def close(self):
+                    pass
+
+            def opener(req, timeout=10):
+                deliveries.extend(nis.event_id(c) for c in json.loads(req.data)["changes"])
+                return Ack()
+
+            ok, status, error = deliver_webhook.deliver(
+                nis.webhook_body(ready, "2026-12-28T23:00:00+00:00"),
+                "https://hooks.example/drop", "key",
+                pending_path=self.pending, opener=opener)
+            self.assertTrue(ok, error)
+        return ready
+
+    def test_gone_page_is_retired_as_removed_only_when_confirmed(self):
         self._queue_unsent_restock()
-        self._observe([observed(self.change, "unknown", gone=True)])
+        first = self._checker_run(FakeResponse(404))
+        self.assertEqual((first["status"], first["gone"], first["gone_confirmed"]), ("unknown", True, False))
+        self.assertEqual(self._collect(), [])
+        self.assertEqual(self._pending_ids(), {nis.event_id(self.change)})
+
+        second = self._checker_run(FakeResponse(410))
+        self.assertEqual((second["status"], second["gone"], second["gone_confirmed"]), ("unknown", True, True))
         run = self._run(str(self.fresh))
         self.assertEqual(json.loads(self.fresh.read_text()), [])
         self.assertEqual(self._pending_ids(), set())
         self.assertIn("(removed)", run.stderr)
+
+        self._checker_run(IN_STOCK)
+        self.assertEqual(self._collect(), [])
+
+    def _assert_unconfirmed_gone_recovers(self, intervening=None):
+        self._queue_unsent_restock()
+        eid = nis.event_id(self.change)
+        deliveries = []
+        gone = self._checker_run(FakeResponse(404))
+        self.assertFalse(gone["gone_confirmed"])
+        self.assertEqual(self._send_live(deliveries), [])
+        self.assertEqual(self._pending_ids(), {eid})
+
+        if intervening is not None:
+            failed = self._checker_run(intervening)
+            self.assertEqual(failed["status"], "unknown")
+            self.assertEqual(self._send_live(deliveries), [])
+            self.assertEqual(self._pending_ids(), {eid})
+
+        recovered = self._checker_run(PREORDER if self.change["to"] == "preorder" else IN_STOCK)
+        self.assertEqual(recovered["status"], self.change["to"])
+        self.assertNotIn("gone", recovered)
+        self.assertNotIn("status_before_gone", recovered)
+        self.assertEqual(recovered["status_since"], self.change["at"])
+        self.assertEqual(json.loads((self.tmp / "data" / "changes.json").read_text()), [self.change])
+        self.assertEqual([nis.event_id(c) for c in self._send_live(deliveries)], [eid])
+        self.assertEqual(deliveries, [eid])
+        self.assertEqual(self._pending_ids(), set())
+
+        self._checker_run(PREORDER if self.change["to"] == "preorder" else IN_STOCK)
+        self.assertEqual(self._send_live(deliveries), [])
+        self.assertEqual(deliveries, [eid])
+
+    def test_unconfirmed_gone_stays_pending_and_recovers_to_one_delivery(self):
+        self._assert_unconfirmed_gone_recovers()
+
+    def test_unconfirmed_gone_preorder_recovers_to_one_delivery(self):
+        self.change = stock_change(**{"from": "coming_soon", "to": "preorder"})
+        self._assert_unconfirmed_gone_recovers()
+
+    def test_unconfirmed_gone_then_timeout_recovers_to_one_delivery(self):
+        self._assert_unconfirmed_gone_recovers(intervening=TimeoutError("timed out"))
+
+    def test_unconfirmed_gone_then_sold_out_is_retired(self):
+        self._queue_unsent_restock()
+        self._checker_run(FakeResponse(404))
+        self.assertEqual(self._collect(), [])
+        self.assertEqual(self._pending_ids(), {nis.event_id(self.change)})
+        self._checker_run(FakeResponse(200, {"title": "Weeks", "available": False,
+                                             "variants": [{"id": 1, "available": False, "title": "Default Title"}]}))
+        self.assertEqual(self._collect(), [])
+        self.assertEqual(self._pending_ids(), set())
+
+    def test_gone_flags_take_precedence_over_available_status(self):
+        for status in ("in_stock", "preorder"):
+            for confirmed in (False, True):
+                with self.subTest(status=status, confirmed=confirmed):
+                    self.change = stock_change(to=status)
+                    row = observed(self.change, status, gone=True, gone_confirmed=confirmed)
+                    self._write_stock([row])
+                    expected = ("obsolete", "removed") if confirmed else ("unverified", "unconfirmed_gone")
+                    self.assertEqual(nis.pending_recheck(self.change), expected)
+                    self.assertEqual(nis.missing_on_live([self.change], [self.change], [row]), [self.change["url"]])
+
+    def test_timeout_403_429_and_5xx_stay_pending_unsent(self):
+        self._queue_unsent_restock()
+        eid = nis.event_id(self.change)
+        failures = [
+            ("timeout", TimeoutError("timed out")),
+            ("403", FakeResponse(403)),
+            ("429", FakeResponse(429)),
+            ("500", FakeResponse(500)),
+            ("502", FakeResponse(502)),
+            ("503", FakeResponse(503)),
+        ]
+        deliveries = []
+        for name, response in failures:
+            with self.subTest(failure=name):
+                row = self._checker_run(response)
+                self.assertEqual(row["status"], "unknown")
+                self.assertNotIn("gone", row)
+                self.assertEqual(self._send_live(deliveries), [])
+                self.assertEqual(self._pending_ids(), {eid})
+                self.assertEqual(deliveries, [])
+        self._checker_run(IN_STOCK)
+        self.assertEqual([nis.event_id(c) for c in self._send_live(deliveries)], [eid])
+        self.assertEqual(self._send_live(deliveries), [])
+        self.assertEqual(deliveries, [eid])
 
     def test_catalog_removal_is_retired_even_while_unknown(self):
         self._queue_unsent_restock()

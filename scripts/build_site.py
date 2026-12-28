@@ -11022,9 +11022,9 @@ def build_takedown_notice(slug, noindex=False):
 # Kept: everything the drop-alert routine reads from the LIVE file (status, status_since, checked_at, url,
 # label, type, store_id, store, canonical, title, first_seen, price fields, official_note, and "method",
 # which the alert gate uses to spot a variant row whose URL lost its ?variant= id). Dropped: the checker's
-# per-row error text, its variant counts, and status_held (the pre-gap status, only while a row is unknown).
+# per-row error text, its variant counts, and status_held and status_before_gone (the pre-gap status, only while a row is unknown).
 # The full file stays in data/ for the build, tests and checker.
-PUBLIC_STOCK_DROP = ("error", "available_variants", "total_variants", "status_held")
+PUBLIC_STOCK_DROP = ("error", "available_variants", "total_variants", "status_held", "status_before_gone")
 
 def public_stock(raw, stores_cfg=None):
     stores_cfg = stores_cfg or stores
