@@ -18796,5 +18796,15 @@
   "section": "fieldnotes",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T13:34:53+00:00",
+  "store_id": "sterlingink",
+  "store": "Sterling Ink (official)",
+  "label": "Sterling Ink · 2027 Common Planner · B6 Horizontal Compact Full Year · Mulberry / White",
+  "url": "https://sterling-ink.com/products/b6-horizontal-compact-full-year-2027-common-planner?variant=45128771764247",
+  "section": "tomoe",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
