@@ -19296,5 +19296,52 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T19:47:36+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks Mega · Sneaker: Lime Green (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakerlgreen/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-28T19:55:10+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Day-Free A6 book (Japanese)",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-2027-japanese-day-free-book-a6-size-monthly-jan-start-mon-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T19:57:24+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "A5 cover · Colors: Chiffon Greige",
+  "url": "https://www.dromgooles.com/products/hobonichi-a5-cousin-cover-only-colors-chiffon-greige",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T20:00:28+00:00",
+  "store_id": "sterlingink",
+  "store": "Sterling Ink (official)",
+  "label": "Sterling Ink · 2027 Daily Planner · A5 Daily Full Year · FairyFloss / White",
+  "url": "https://sterling-ink.com/products/a5-daily-full-year-2027-daily-planner?variant=45185153171479",
+  "section": "tomoe",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T20:00:40+00:00",
+  "store_id": "auraestelle",
+  "store": "Aura Estelle (official)",
+  "label": "Aura Estelle · Simple Grid Companion Notebook B6",
+  "url": "https://www.auraestelle.com/products/simple-grid-companion-planner-b6",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
