@@ -18957,5 +18957,14 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T11:25:46+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "A5 cover · Colors: Chiffon Greige",
+  "url": "https://www.thejournalshop.com/products/hobonichi-2027-a5-cousin-cover-colors-chiffon-greige",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
