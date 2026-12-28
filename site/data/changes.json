@@ -18576,5 +18576,24 @@
   "section": "tomoe",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T00:54:39+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Cousin Avec A5 books, 2-book set (Japanese)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_avec/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-28T00:56:53+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Forest Green",
+  "url": "https://www.gouletpens.com/products/leuchtturm1917-medium-a5-2027-weekly-planner-notebook-forest-green-lined?variant=43109130895403",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
