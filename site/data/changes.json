@@ -19352,5 +19352,25 @@
   "section": "tomoe",
   "from": "in_stock",
   "to": "coming_soon"
+ },
+ {
+  "at": "2026-12-28T22:49:50+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weekly Planner & Notebook Composition (B5) 2027 · Cherry",
+  "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b5-composition-hardcover-weekly-planner-notebook-cherry?variant=49715900252400",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T22:48:31+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Weekly Planner & Notebook Composition (B5) 2027 · Forest Green",
+  "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-composition-b5-forest-green?variant=49927078412531",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
