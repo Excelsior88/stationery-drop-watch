@@ -19163,5 +19163,51 @@
   "section": "everyday",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-28T20:16:26+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Candy Dream (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-28T20:21:19+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Forest Green",
+  "url": "https://www.thepapermouse.com/products/2027-weekly-planner-and-notebook-forest-green?variant=52882484265189",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T20:22:46+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "A5 5-year cover · Hiroko Kubota: The Sea's Dream at Dawn",
+  "url": "https://www.atlasstationers.com/products/hobonchi-a5-5-year-techo-set-hiroko-kubota-the-sea-s-dream-at-dawn",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T20:23:47+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "A6 cover · Moomin: My Yard (Pale Mint)",
+  "url": "https://www.dromgooles.com/products/hobonichi-a6-techo-cover-only-moomin-my-yard-pale-mint",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T20:27:13+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Bow & Tie: Candy Dream",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-bow-tie-candy-dream",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
