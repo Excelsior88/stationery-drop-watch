@@ -2147,77 +2147,126 @@ def right_now_sentence(ls):
         sentence += f". {len(unk)} {word} couldn't be checked this run"
     return sentence + "."
 
+def _dict_listings(ls):
+    """Stock rows only. Non-dict entries are skipped so a bad row cannot crash the build."""
+    return [listing for listing in (ls or []) if isinstance(listing, dict)]
+
+
 def stock_item_key(listing):
-    """Product key for a tracked item. Inks group by ink_id; other rows group by canonical."""
+    """Product key for a tracked product. Inks group by ink_id; other rows group by canonical."""
+    if not isinstance(listing, dict):
+        return ""
     return listing.get("ink_id") or listing.get("canonical") or listing.get("url") or ""
 
 
 def stock_answer_counts(ls):
-    """Count tracked items from the listings a page already renders.
-    An item is in stock when any shop reports in_stock. Preorder is separate.
-    If no shop has it in stock or on preorder and any listing is unknown or gone,
-    the item is couldn't-check, never sold out."""
+    """Count tracked products from the listings a page already renders.
+    A product is in stock when any shop reports in_stock. Preorder and coming_soon
+    each have their own bucket. If no shop has it in stock, on preorder, or coming
+    soon, and any listing is unknown or gone, the product is couldn't-check."""
     groups = {}
-    for listing in ls or []:
+    for listing in _dict_listings(ls):
         key = stock_item_key(listing)
         if not key:
             continue
         groups.setdefault(key, []).append(listing)
-    in_stock = preorder = unchecked = 0
+    in_stock = preorder = coming_soon = unchecked = 0
     for rows in groups.values():
         statuses = {row.get("status") for row in rows}
         if "in_stock" in statuses:
             in_stock += 1
         elif "preorder" in statuses:
             preorder += 1
+        elif "coming_soon" in statuses:
+            coming_soon += 1
         elif "unknown" in statuses or any(listing_gone(row) for row in rows):
             unchecked += 1
-    return {"items": len(groups), "in_stock": in_stock, "preorder": preorder, "unchecked": unchecked}
+    return {"items": len(groups), "in_stock": in_stock, "preorder": preorder,
+            "coming_soon": coming_soon, "unchecked": unchecked}
+
+
+def _parse_instant(iso):
+    """Aware datetime for one stored timestamp, or None when it cannot be parsed."""
+    if not isinstance(iso, str) or not iso:
+        return None
+    try:
+        parsed = dt.datetime.fromisoformat(iso)
+    except (TypeError, ValueError):
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=dt.timezone.utc)
+    return parsed
 
 
 def last_checked_iso(ls, fallback=None):
-    """Latest checked_at on these listings, or the run stamp when no row has one."""
-    times = [listing.get("checked_at") for listing in (ls or []) if listing.get("checked_at")]
-    if times:
-        return max(times)
-    return fallback or None
+    """Newest checked_at on these listings, compared as instants so mixed offsets sort correctly.
+    Falls back to the run stamp when no row has a parseable checked_at."""
+    newest = None
+    newest_iso = None
+    for listing in _dict_listings(ls):
+        raw = listing.get("checked_at")
+        parsed = _parse_instant(raw)
+        if parsed is None:
+            continue
+        if newest is None or parsed > newest:
+            newest = parsed
+            newest_iso = raw
+    if newest_iso:
+        return newest_iso
+    return fallback if _parse_instant(fallback) else None
+
+
+def _join_extras(extras):
+    if not extras:
+        return ""
+    if len(extras) == 1:
+        body = extras[0]
+    elif len(extras) == 2:
+        body = extras[0] + ", and " + extras[1]
+    else:
+        body = ", ".join(extras[:-1]) + ", and " + extras[-1]
+    return body[0].upper() + body[1:] + "."
 
 
 def stock_answer_html(ls, run_finished=None):
     """One or two sentences under a tracker H1. Omit the block when listings or a timestamp are missing."""
-    if not ls:
+    rows = _dict_listings(ls)
+    if not rows:
         return ""
-    iso = last_checked_iso(ls, run_finished)
+    iso = last_checked_iso(rows, run_finished)
     if not iso:
         return ""
     try:
         stamp = time_tag(iso)
     except (TypeError, ValueError):
         return ""
-    counts = stock_answer_counts(ls)
+    counts = stock_answer_counts(rows)
     total = counts["items"]
     if not total:
         return ""
-    item_word = "item" if total == 1 else "items"
+    product_word = "product" if total == 1 else "products"
     if counts["unchecked"] == total:
-        text = f"As of {stamp}, we couldn't check any of the {total} tracked {item_word}."
+        if total == 1:
+            text = f"Last checked {stamp}, we couldn't check the 1 tracked product."
+        else:
+            text = f"Last checked {stamp}, we couldn't check any of the {total} tracked products."
         return f'<p class="stock-answer">{text}</p>'
     n = counts["in_stock"]
-    verb = "is" if n == 1 else "are"
-    first = (f"As of {stamp}, {n} of {total} tracked {item_word} {verb} in stock "
+    verb = "is" if n == 1 or total == 1 else "are"
+    first = (f"Last checked {stamp}, {n} of {total} tracked {product_word} {verb} in stock "
              f"at one or more shops.")
     extras = []
     if counts["preorder"]:
         p = counts["preorder"]
         extras.append(f"{p} {'is' if p == 1 else 'are'} on preorder")
+    if counts["coming_soon"]:
+        c = counts["coming_soon"]
+        extras.append(f"{c} {'is' if c == 1 else 'are'} not yet on sale")
     if counts["unchecked"]:
         extras.append(f"{counts['unchecked']} couldn't be checked")
-    if not extras:
+    second = _join_extras(extras)
+    if not second:
         return f'<p class="stock-answer">{first}</p>'
-    if len(extras) == 1:
-        second = extras[0][0].upper() + extras[0][1:] + "."
-    else:
-        second = extras[0][0].upper() + extras[0][1:] + ", and " + extras[1] + "."
     return f'<p class="stock-answer">{first} {second}</p>'
 
 
