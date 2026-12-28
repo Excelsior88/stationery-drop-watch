@@ -18758,5 +18758,24 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-28T10:07:26+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Candy Dream (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiecandy/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-28T10:11:52+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "Hardcover Medium (A5) · ruled · Navy",
+  "url": "https://www.thejournalshop.com/products/leuchtturm1917-classic-hardcover-notebook-a5?variant=42957432094954",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
