@@ -199,6 +199,91 @@ export function reconcileSucceeded(result) {
   return result === true || !!(result && result.ok);
 }
 
+function uniqueWantedItems(items) {
+  const wantedItems = [];
+  const seenItems = new Set();
+  for (const item of items || []) {
+    const id = String(item || "").trim();
+    if (!id || seenItems.has(id)) continue;
+    seenItems.add(id);
+    wantedItems.push(id);
+  }
+  return wantedItems;
+}
+
+function uniqueWantedTrackers(tags) {
+  const wanted = [];
+  const seen = new Set();
+  for (const tid of tags || []) {
+    const id = String(tid);
+    if (!TRACKER_IDS.has(id) || seen.has(id)) continue;
+    seen.add(id);
+    wanted.push(id);
+  }
+  return wanted;
+}
+
+// Read back the subscriber's Kit tags and confirm the intended SDW selection is
+// fully present (and stale managed tags are gone) before a confirmation email
+// is allowed to go out. Unrelated Kit tags are ignored.
+export async function verifyManagedTags(env, subId, { tags = [], items = [], cadence = "instant" } = {}) {
+  const current = await listSubscriberTags(env, subId);
+  if (!current) return false;
+  const wantedItems = uniqueWantedItems(items);
+  if (wantedItems.length > MAX_WATCH_ITEMS) return false;
+  const itemMode = wantedItems.length > 0;
+  const wantedCadence = itemMode ? "instant" : (cadence === "daily" ? "daily" : "instant");
+  const heldIds = new Set(current.map((tag) => String(tag.id)));
+  const heldNames = new Set(current.map((tag) => String(tag.name || "")));
+
+  if (itemMode) {
+    for (const item of wantedItems) {
+      if (!heldNames.has(`item:${item}`)) return false;
+    }
+    for (const tag of current) {
+      const name = String(tag.name || "");
+      if (name.startsWith("item:") && !wantedItems.includes(name.slice(5))) return false;
+    }
+    if (!heldIds.has(INSTANT_TAG) || heldIds.has(DAILY_TAG)) return false;
+    for (const tid of TRACKER_IDS) {
+      if (heldIds.has(tid)) return false;
+    }
+    for (const name of MIRROR_NAMES) {
+      if (heldNames.has(name)) return false;
+    }
+    return true;
+  }
+
+  const wantedTrackers = uniqueWantedTrackers(tags);
+  if (!wantedTrackers.length) return false;
+  for (const tid of wantedTrackers) {
+    if (!heldIds.has(tid)) return false;
+  }
+  for (const tid of TRACKER_IDS) {
+    if (!wantedTrackers.includes(tid) && heldIds.has(tid)) return false;
+  }
+  if (!heldIds.has(CADENCE_TAGS[wantedCadence])) return false;
+  const otherCadence = wantedCadence === "daily" ? INSTANT_TAG : DAILY_TAG;
+  if (heldIds.has(otherCadence)) return false;
+  if (wantedCadence === "instant") {
+    for (const tid of wantedTrackers) {
+      const slug = TAG_SLUGS[tid];
+      if (!slug || !heldNames.has(`instant:${slug}`)) return false;
+    }
+    for (const [tid, slug] of Object.entries(TAG_SLUGS)) {
+      if (!wantedTrackers.includes(tid) && heldNames.has(`instant:${slug}`)) return false;
+    }
+  } else {
+    for (const name of MIRROR_NAMES) {
+      if (heldNames.has(name)) return false;
+    }
+  }
+  for (const tag of current) {
+    if (String(tag.name || "").startsWith("item:")) return false;
+  }
+  return true;
+}
+
 export async function findSubscriberByEmail(env, email) {
   let after = "";
   let match = null;
