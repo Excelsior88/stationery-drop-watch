@@ -1197,5 +1197,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-160th-anniversary"
+ },
+ {
+  "at": "2026-12-28T00:21:58+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Golden Wish",
+  "url": "https://www.atlasstationers.com/products/robert-oster-golden-wish-50ml-bottled-ink-atlas-exclusive",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "robert-oster-atlas-exclusives"
  }
 ]
