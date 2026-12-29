@@ -54,3 +54,4 @@ jobs:
           node tests/email_prefs_client_test.mjs
           node tests/prefs_opaque_token_test.mjs
           node tests/signup_bar_browser_test.mjs
+          node tests/style_consistency_browser.mjs
