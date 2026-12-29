@@ -1331,7 +1331,7 @@ def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None,
         f'<label class="strip-check"><input type="checkbox" name="tags[]" value="{tid}" id="{sid}-tag-{slug}"'
         f'{" checked" if (preselect is None or preselect == slug) else ""}> {E(name)}</label>'
         for slug, tid, name in KIT_TAGS)
-    # Instant is the default. Descriptions stay one line so the expanded bar stays compact.
+    # Instant is the default. Cadence descriptions wrap when the hint is longer than one line.
     cadence = (
         f'<fieldset class="strip-cadence"><legend>How often should we email you?</legend>'
         f'<div class="strip-cadence-options">'
@@ -1340,7 +1340,7 @@ def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None,
         f'<span class="strip-radio-desc">Every restock, right away</span></span></label>'
         f'<label class="strip-radio strip-radio-daily"><input type="radio" name="cadence" value="daily" id="{sid}-cadence-daily">'
         f'<span class="strip-radio-copy"><span class="strip-radio-label">Daily roundup (8:30 PM ET)</span>'
-        f'<span class="strip-radio-desc">One evening email</span></span></label>'
+        f'<span class="strip-radio-desc">One evening email on days your trackers have restocks</span></span></label>'
         f'</div>'
         f'<p class="item-cadence-note" hidden>Item alerts need Instant delivery, so they go out right away when those items restock. Your previous Daily or Instant choice returns when the draft list is empty.</p>'
         f'</fieldset>')

@@ -202,7 +202,7 @@ try {
     })()`);
   }
 
-  const views = [[1280, 800], [414, 896], [390, 844], [340, 568], [320, 568]];
+  const views = [[1280, 800], [520, 800], [414, 896], [390, 844], [375, 812], [340, 568], [320, 568]];
   const pages = ["/", "/everyday-notebooks/"];
 
   await setViewport(1280, 800);
@@ -320,6 +320,35 @@ try {
       assert.ok(view.stripRight <= width, `${pagePath} expanded strip right ${view.stripRight} > ${width}`);
       assert.ok(view.childRights.every((right) => right <= width + 0.5), `${pagePath} expanded child right overflow at ${width}: ${Math.max(...view.childRights)}`);
       assert.equal(view.termsVisible, true, `${pagePath} Terms/Privacy stay visible when expanded`);
+      if (width <= 520) {
+        const notes = await evaluate(`(() => {
+          const options = document.querySelector(".strip-cadence-options");
+          const or = options.getBoundingClientRect();
+          return [...document.querySelectorAll(".signup-strip .strip-radio-desc")].map((el) => {
+            const cs = getComputedStyle(el);
+            const r = el.getBoundingClientRect();
+            const radio = el.closest(".strip-radio").getBoundingClientRect();
+            return {
+              text: el.textContent,
+              display: cs.display,
+              visible: cs.display !== "none" && r.width > 0 && r.height > 0,
+              overflowX: el.scrollWidth > el.clientWidth + 1,
+              clipped: r.right > radio.right + 0.5 || r.left < radio.left - 0.5 || r.bottom > radio.bottom + 0.5 || r.right > or.right + 0.5 || r.left < or.left - 0.5,
+            };
+          });
+        })()`);
+        assert.equal(notes.length, 2, `${pagePath} shows both cadence notes at ${width}`);
+        assert.deepEqual(notes.map((n) => n.text), [
+          "Every restock, right away",
+          "One evening email on days your trackers have restocks",
+        ]);
+        for (const note of notes) {
+          assert.equal(note.display === "none", false, `${pagePath} cadence note hidden at ${width}: ${note.text}`);
+          assert.equal(note.visible, true, `${pagePath} cadence note not visible at ${width}: ${note.text}`);
+          assert.equal(note.overflowX, false, `${pagePath} cadence note overflow at ${width}: ${note.text}`);
+          assert.equal(note.clipped, false, `${pagePath} cadence note clipped at ${width}: ${note.text}`);
+        }
+      }
       if (width >= 361 && width <= 420) {
         const fit = await evaluate(`(() => {
           const input = document.querySelector(".signup-email-row input[type=email]");
