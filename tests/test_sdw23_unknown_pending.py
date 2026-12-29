@@ -188,12 +188,152 @@ class PendingUnknownObservationTests(unittest.TestCase):
         self._deliver(self._collect())
         self.assertEqual(self._collect(), [])
 
-    def test_preorder_replaced_by_in_stock_is_no_longer_retryable(self):
+    def _retry_across_switches(self, initial, responses):
+        self.change = stock_change(to=initial)
+        self._queue_unsent_restock()
+        original_id = nis.event_id(self.change)
+        with patch.object(deliver_webhook, "post_webhook", return_value=(503, None, None)):
+            ok, _, _ = deliver_webhook.deliver(
+                nis.webhook_body([self.change], self.change["at"]), "https://example.test/hook",
+                "test", pending_path=self.pending)
+        self.assertFalse(ok)
+        for response in responses:
+            self._checker_run(response)
+        history = json.loads((self.tmp / "data" / "changes.json").read_text())
+        self.assertEqual(nis.fresh_in_stock([self.change], history), [])
+        self.assertEqual(self._collect(), [dict(self.change, id=original_id)])
+        self.assertEqual(self._pending_ids(), {original_id})
+        self.assertEqual(json.loads(self.pending.read_text())["events"][0]["attempts"], 1)
+        deliveries = []
+        self.assertEqual([nis.event_id(c) for c in self._send_live(deliveries)], [original_id])
+        self.assertEqual(self._pending_ids(), set())
+        self.assertEqual(self._send_live(deliveries), [])
+        self.assertEqual(deliveries, [original_id])
+
+    def test_failed_preorder_delivers_once_after_becoming_in_stock(self):
+        self._retry_across_switches("preorder", [IN_STOCK])
+
+    def test_failed_in_stock_delivers_once_after_becoming_preorder(self):
+        self._retry_across_switches("in_stock", [PREORDER])
+
+    def test_multiple_buyable_switches_remain_one_restock(self):
+        self._retry_across_switches("preorder", [IN_STOCK, PREORDER])
+
+    def test_switch_without_history_is_held_until_verified(self):
         self.change = stock_change(to="preorder")
         self._queue_unsent_restock()
         self._write_stock([dict(observed(self.change, "in_stock"), status_since="2026-12-28T10:01:00-05:00")])
         self.assertEqual(self._collect(), [])
-        self.assertEqual(self._pending_ids(), set())
+        self.assertEqual(self._pending_ids(), {nis.event_id(self.change)})
+
+    def test_live_retry_waits_for_the_switch_and_its_history(self):
+        self._queue_unsent_restock()
+        switched = self._checker_run(PREORDER)
+        original_row = observed(self.change, "in_stock")
+        changes = json.loads((self.tmp / "data" / "changes.json").read_text())
+        event, switch = changes
+        other_variant = dict(switch, url=switch["url"] + "?variant=2")
+        self.assertEqual(self._collect(), [event])
+        for history, row in (([event], original_row), ([event], switched), ([switch], switched),
+                             ([event, other_variant], switched), (changes, original_row),
+                             (changes, dict(switched, gone=True)), (changes, dict(switched, status="unknown"))):
+            with self.subTest(history=history, row=row):
+                def fetch(url):
+                    return history if url.endswith("changes.json") else {"products": [row]}
+
+                self.assertEqual(nis.split_live_ready([event], fetch=fetch), ([], [event]))
+                self.assertEqual(self._pending_ids(), {nis.event_id(event)})
+        self.assertEqual(self._send_live([]), [event])
+
+    def _assert_live_ready_waits_for_local_switch(self, kind, change, original_row, switched_row, history):
+        stale_changes = [history[0]]
+        current_changes = history
+
+        def fetch(live_changes, live_row):
+            def _fetch(url):
+                stock_changes = "/data/changes.json" if kind == "stock" else "/data/inks/changes.json"
+                stock_rows = "/data/stock.json" if kind == "stock" else "/data/inks/stock.json"
+                if url.endswith(stock_changes):
+                    return live_changes
+                if url.endswith(stock_rows):
+                    return {"products": [live_row]}
+                if url.endswith("/data/changes.json") or url.endswith("/data/inks/changes.json"):
+                    return []
+                if url.endswith("/data/stock.json") or url.endswith("/data/inks/stock.json"):
+                    return {"products": []}
+                raise AssertionError(url)
+            return _fetch
+
+        self.assertEqual(
+            nis.wait_until_live(kind, [change], timeout_s=0, fetch=fetch(stale_changes, original_row),
+                                sleep=lambda _s: None),
+            [change["url"]],
+        )
+        self.assertEqual(
+            nis.wait_until_live(kind, [change], timeout_s=0, fetch=fetch(current_changes, switched_row),
+                                sleep=lambda _s: None),
+            [],
+        )
+
+    def test_stock_live_ready_waits_until_live_matches_preorder_to_in_stock(self):
+        self.change = stock_change(to="preorder")
+        self._queue_unsent_restock()
+        original_row = observed(self.change, "preorder")
+        switched = self._checker_run(IN_STOCK)
+        history = json.loads((self.tmp / "data" / "changes.json").read_text())
+        self._assert_live_ready_waits_for_local_switch(
+            "stock", history[0], original_row, switched, history)
+
+    def test_stock_live_ready_waits_until_live_matches_in_stock_to_preorder(self):
+        self.change = stock_change(to="in_stock")
+        self._queue_unsent_restock()
+        original_row = observed(self.change, "in_stock")
+        switched = self._checker_run(PREORDER)
+        history = json.loads((self.tmp / "data" / "changes.json").read_text())
+        self._assert_live_ready_waits_for_local_switch(
+            "stock", history[0], original_row, switched, history)
+
+    def test_ink_live_ready_waits_until_live_matches_the_switch(self):
+        ink = dict(self.change, tracker="inks", section="inks")
+        switch = dict(ink, at="2026-12-28T16:00:00+00:00", to="preorder")
+        switch["from"] = "in_stock"
+        original_row = observed(ink, "in_stock")
+        switched_row = observed(switch, "preorder")
+        data = self.tmp / "data"
+        (data / "inks" / "changes.json").write_text(json.dumps([ink, switch]))
+        (data / "inks" / "stock.json").write_text(json.dumps({"products": [switched_row]}))
+        self._assert_live_ready_waits_for_local_switch(
+            "ink", ink, original_row, switched_row, [ink, switch])
+
+    def test_ink_retry_checks_full_chain_in_ink_history_only(self):
+        ink = dict(self.change, tracker="inks", section="inks")
+        switch = dict(ink, at="2026-12-28T10:01:00-05:00", to="preorder")
+        switch["from"] = "in_stock"
+        row = observed(switch, "preorder")
+        data = self.tmp / "data"
+        (data / "inks" / "stock.json").write_text(json.dumps({"products": [row]}))
+        (data / "changes.json").write_text(json.dumps([ink, switch]))
+        self.assertEqual(nis.pending_recheck(ink)[0], "unverified")
+        (data / "inks" / "changes.json").write_text(json.dumps([ink, switch]))
+        self.assertEqual(nis.pending_recheck(ink)[0], "ready")
+        self.assertEqual(nis.missing_on_live([ink], [switch, ink], [row]), [])
+        for broken in ({"from": "unknown"}, {"at": "bad"}, {"label": "different"},
+                       {"at": "2026-12-28T15:01:00"}, {"to": "in_stock"}):
+            self.assertEqual(nis.missing_on_live([ink], [ink, dict(switch, **broken)], [row]), [ink["url"]])
+
+    def test_break_in_availability_blocks_old_alert_even_if_buyable_again(self):
+        self._queue_unsent_restock()
+        for reason in ("sold_out", "coming_soon"):
+            with self.subTest(reason=reason):
+                end = stock_change(at="2026-12-28T15:01:00+00:00", to=reason, **{"from": "in_stock"})
+                new = stock_change(at="2026-12-28T15:02:00+00:00", to="preorder", **{"from": reason})
+                row = observed(new, "preorder")
+                history = [self.change, end, new]
+                self._write_stock([row])
+                (self.tmp / "data" / "changes.json").write_text(json.dumps(history))
+                self.assertEqual(nis.pending_recheck(self.change), ("obsolete", "superseded"))
+                self.assertEqual(nis.missing_on_live([self.change], history, [row]), [self.change["url"]])
+                self.assertEqual(nis.missing_on_live([new], history, [row]), [])
 
     def test_uncertain_available_observation_does_not_send_or_retire(self):
         self._queue_unsent_restock()
@@ -208,7 +348,7 @@ class PendingUnknownObservationTests(unittest.TestCase):
     def test_ink_recheck_uses_its_own_observation_and_needs_a_timestamp(self):
         ink = dict(self.change, tracker="inks", section="inks")
         path = self.tmp / "data" / "inks" / "stock.json"
-        for since, expected in ((ink["at"], "ready"), ("2026-12-28T15:00:01Z", "obsolete"),
+        for since, expected in ((ink["at"], "ready"), ("2026-12-28T15:00:01Z", "unverified"),
                                 (None, "unverified")):
             with self.subTest(since=since):
                 row = dict(observed(ink, "in_stock"), status_since=since)

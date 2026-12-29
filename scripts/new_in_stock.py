@@ -13,8 +13,8 @@ previous run after rechecking current catalog membership, exclusions, and stock/
 observation. Obsolete pending events are retired with a log line and are not re-alerted.
 --mark-pinged FRESH PINGED records them after a ping succeeds. --live-ready
 stock|ink FRESH exits 0 only when the live site already shows each change: the change is in
-the live changes file, and the stock row matches the change's `to` status with status_since
-equal to the change time. --live-split FRESH --pending FILE keeps only events whose
+the live changes file and the current row matches it directly or through documented
+buyable-to-buyable changes. --live-split FRESH --pending FILE keeps only events whose
 observation is already on the live Pages files. Every event in the batch stays pending
 until delivery is acknowledged; a split never removes one. --persist-unsent FRESH
 --pending FILE writes every collected event into the pending queue before the stock
@@ -33,7 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import catalog  # noqa: E402
-from restock_rule import is_restock_event  # noqa: E402  # SDW-11 shared with build_site
+from restock_rule import BUYABLE, is_restock_event, restock_window  # noqa: E402  # SDW-11 shared with build_site
 
 
 def event_id(change):
@@ -170,10 +170,6 @@ LIVE_FILES = {
 }
 
 
-def _same_change(row, change):
-    return all(row.get(k) == change.get(k) for k in ("at", "store_id", "label", "url", "to"))
-
-
 def _recorded_row(row, change):
     """The checker wrote this row: status matches the change's `to`, and status_since is the change time."""
     return (row.get("store_id") == change.get("store_id") and row.get("url") == change.get("url")
@@ -183,19 +179,34 @@ def _recorded_row(row, change):
 
 
 def missing_on_live(changes, change_rows, stock_rows):
-    """URLs whose change is not in the live changes file, or whose stock row is not the checker's record.
+    """URLs whose restock is not yet current on the live change log and stock row.
 
     An empty list means every change is recorded. Both files have to agree; one is not enough.
+    A later buyable switch stays current when the live history is a complete chain.
     """
     change_rows = change_rows if isinstance(change_rows, list) else []
     stock_rows = stock_rows if isinstance(stock_rows, list) else []
     missing = []
     for change in changes:
-        on_file = any(_same_change(row, change) for row in change_rows if isinstance(row, dict))
-        on_row = any(_recorded_row(row, change) for row in stock_rows if isinstance(row, dict))
-        if not (on_file and on_row):
+        if not any(restock_window(change, row, change_rows) == "current"
+                   for row in stock_rows if isinstance(row, dict)):
             missing.append(change.get("url") or change.get("label") or "?")
     return missing
+
+
+def live_observation_ready(change, change_rows, stock_rows, local_rows=None):
+    """True when the live files show this restock and agree with the checker's current row.
+
+    The live site may still show the original event while a buyable switch is waiting
+    to publish. Delivery waits until the published status and status_since match.
+    """
+    published = observation_row(change, stock_rows)
+    expected = observation_row(change, local_rows)
+    if (not published or (expected and any(expected.get(k) != published.get(k)
+                                          for k in ("status", "status_since")))
+            or missing_on_live([change], change_rows, stock_rows)):
+        return False
+    return True
 
 
 def fetch_json(url, opener=None):
@@ -226,9 +237,13 @@ def wait_until_live(kind, changes, timeout_s=90, interval_s=10, fetch=None, slee
     """Poll the live files until every change is recorded, or the timeout. Returns the URLs still missing."""
     sleep = time.sleep if sleep is None else sleep
     started = time.monotonic()
+    local_rows = load_local_stock_rows(kind)
     while True:
         try:
-            missing = missing_on_live(changes, *live_documents(kind, fetch=fetch, origin=origin))
+            change_rows, stock_rows = live_documents(kind, fetch=fetch, origin=origin)
+            missing = [change.get("url") or change.get("label") or "?"
+                       for change in changes
+                       if not live_observation_ready(change, change_rows, stock_rows, local_rows)]
         except Exception as exc:
             print(f"live check: {type(exc).__name__}: {exc}", file=sys.stderr)
             missing = [change.get("url") or "?" for change in changes] or ["live check failed"]
@@ -245,9 +260,11 @@ def split_live_ready(changes, fetch=None, origin=LIVE_ORIGIN):
     for change in changes:
         groups["ink" if is_ink_change(change) else "stock"].append(change)
     live = {}
+    local = {}
     for kind, group in groups.items():
         if not group:
             continue
+        local[kind] = load_local_stock_rows(kind)
         try:
             live[kind] = live_documents(kind, fetch=fetch, origin=origin)
         except Exception as exc:
@@ -257,7 +274,7 @@ def split_live_ready(changes, fetch=None, origin=LIVE_ORIGIN):
     for change in changes:
         kind = "ink" if is_ink_change(change) else "stock"
         docs = live.get(kind)
-        if not docs or missing_on_live([change], *docs):
+        if not docs or not live_observation_ready(change, docs[0], docs[1], local[kind]):
             unready.append(change)
         else:
             ready.append(change)
@@ -397,14 +414,13 @@ def observation_row(change, rows):
     return None
 
 
-def _newer_status(row, change):
-    """Only a strictly later, unambiguous observation can supersede a queued restock."""
+def _local_history(ink):
+    path = Path("data/inks/changes.json" if ink else "data/changes.json")
     try:
-        since = datetime.datetime.fromisoformat(row.get("status_since"))
-        at = datetime.datetime.fromisoformat(change.get("at"))
-    except (TypeError, ValueError):
-        return False
-    return since.tzinfo is not None and at.tzinfo is not None and since > at
+        history = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return []
+    return history if isinstance(history, list) else []
 
 
 def pending_recheck(change):
@@ -442,12 +458,13 @@ def pending_recheck(change):
         if row.get("status_before_gone") in ("sold_out", "coming_soon"):
             return "obsolete", "sold_out"
         return "unverified", "unconfirmed_gone"
-    if status in ("in_stock", "preorder"):
+    if status in BUYABLE:
         if change.get("at") and _recorded_row(row, change):
             return "ready", "ready"
-        # The live gate requires the exact status and start time. A later
-        # availability window can never satisfy this event's live check.
-        if _newer_status(row, change):
+        window = restock_window(change, row, _local_history(ink))
+        if window == "current":
+            return "ready", "ready"
+        if window == "superseded":
             return "obsolete", "superseded"
         return "unverified", "observation_mismatch"
     if status == "unknown":

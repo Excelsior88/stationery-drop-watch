@@ -146,7 +146,7 @@ jobs:
         run: python scripts/mass_block_guard.py --stock-only
 
       # Deploy this check first. The webhook is only sent after the live data files show each
-      # restock (change row, and the stock row in_stock with status_since equal to that time).
+      # restock: the original change, a current buyable row, and the same status the checker wrote.
       # A failed deploy or a live file that does not show them yet does not mark them sent, so
       # the end-of-run catch-up can still send them. continue-on-error: a publish problem must
       # not stop the ink checker or the final stock deploy.
@@ -278,7 +278,8 @@ jobs:
           fi
           python scripts/mass_block_guard.py
 
-      # Same as the stock ping: the ink check has to be on the live site before the webhook.
+      # Same as the stock ping: the ink check has to be on the live site before the webhook,
+      # including a retry whose listing later switched between preorder and in stock.
       # A failed ink checker does not reach this step. Stock changes already pinged are not in
       # this list. A failed publish does not mark the ink restocks sent.
       - name: Ping ink restocks
