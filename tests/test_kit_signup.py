@@ -45,7 +45,7 @@ class KitSignup(unittest.TestCase):
         self.assertIn("Every restock, right away", doc)
         self.assertIn("Daily roundup", doc)
         self.assertIn("8:30 PM ET", doc)
-        self.assertIn("One evening email", doc)
+        self.assertIn("One evening email on days your trackers have restocks", doc)
         self.assertEqual(len(re.findall(r'name="cadence"', doc)), 2)
         self.assertIn('class="strip-cadence-options"', doc)
         self.assertIn('class="strip-fine"', doc)
