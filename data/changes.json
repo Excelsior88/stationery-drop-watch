@@ -19850,5 +19850,23 @@
   "section": "tomoe",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T14:56:44+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Weeks · Leo Lionni: Frederick (Poet)",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-weeks-leo-lionni-frederick-poet",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-29T15:00:46+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Planner A6 book (English)",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-a6-techo-planner-book-english",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
