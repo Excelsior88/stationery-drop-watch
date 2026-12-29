@@ -5633,6 +5633,18 @@ def design_restock_log_html(d, ls):
             f'so the real restock was at or a little before that time. Only changes our checks recorded are listed.</p>'
             f'<ul class="link-list">{rows}</ul></details>')
 
+def recent_restock_table_html(still_rows, names):
+    """After-Christmas recent Hobonichi restocks. Empty input is a sentence, not a table."""
+    if not still_rows:
+        return "<p>No Hobonichi restock from the last 7 days is still in stock right now.</p>"
+    rows = "".join(
+        f'<tr><td>{E(p["label"])}</td>'
+        f'<td data-label="Shop">{E(names.get(c["store_id"], c["store"]))}</td>'
+        f'<td data-label="Back in stock">{time_tag(c["at"])}</td></tr>'
+        for c, p in still_rows)
+    return ('<div class="table-wrap"><table class="stock restock-recent"><thead><tr><th>Hobonichi item</th><th>Shop</th><th>Back in stock</th></tr></thead><tbody>'
+            + rows + "</tbody></table></div>")
+
 def design_where_html(ls, lsl):
     by = {}
     for l in ls:
@@ -5653,10 +5665,19 @@ def design_where_html(ls, lsl):
         else:
             cur = E(count_line(xs).capitalize())
         country = REGION_NAME.get(REGION.get(sid, ""), "")
-        rows.append(f'<tr><td>{E(xs[0]["store"])}</td><td>{E(country)}</td><td>{time_tag(since) if since else ""}</td><td>{cur}</td></tr>')
+        country_html = E(country)
+        since_html = time_tag(since) if since else ""
+        country_label = ' data-label="Country"' if country_html else ""
+        since_label = ' data-label="Tracking since"' if since_html else ""
+        rows.append(
+            f'<tr><td>{E(xs[0]["store"])}</td>'
+            f'<td{country_label}>{country_html}</td>'
+            f'<td{since_label}>{since_html}</td>'
+            f'<td data-label="Status">{cur}</td></tr>'
+        )
     lo = names_by_shop(lsl)
     lo_html = f'<p class="muted small">Also linked, stock not checked: {E(names_and(lo))}.</p>' if lo else ""
-    return (f'<section class="card" id="where"><h2>Where we track it</h2><div class="table-wrap"><table class="stock">'
+    return (f'<section class="card" id="where"><h2>Where we track it</h2><div class="table-wrap"><table class="stock where-tracked">'
             f'<thead><tr><th>Shop</th><th>Country</th><th>Tracking since</th><th>Status</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>{lo_html}</section>')
 
 def design_formats_html(ls):
@@ -8641,10 +8662,7 @@ def build_after_christmas_watch():
         if p and p["status"] == "in_stock" and (c["store_id"], c["url"]) not in still:
             still[(c["store_id"], c["url"])] = (c, p)
     still_rows = list(still.values())[:15]
-    recent_table = ('<div class="table-wrap"><table class="stock"><thead><tr><th>Hobonichi item</th><th>Shop</th><th>Back in stock</th></tr></thead><tbody>'
-                    + "".join(f'<tr><td>{E(p["label"])}</td><td>{E(names.get(c["store_id"], c["store"]))}</td><td>{time_tag(c["at"])}</td></tr>'
-                              for c, p in still_rows)
-                    + "</tbody></table></div>") if still_rows else "<p>No Hobonichi restock from the last 7 days is still in stock right now.</p>"
+    recent_table = recent_restock_table_html(still_rows, names)
 
     flips = collections.Counter()
     since14 = now - dt.timedelta(days=14)
