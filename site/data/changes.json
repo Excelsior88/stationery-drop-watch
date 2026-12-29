@@ -19688,5 +19688,24 @@
   "url": "https://www.dromgooles.com/products/hobonichi-2027-a6-techo-planner-book-english",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T15:35:12+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Original Avec A6 books, 2-book set (Japanese)",
+  "url": "https://hunterpaperco.com/products/hobonichi-techo-2027-japanese-a6-original-avec-books-january-start",
+  "from": "preorder",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T15:35:09+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Indigo",
+  "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-medium-a5-indigo?variant=49927079133427",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]

@@ -1,22 +1,3 @@
 {
- "events": [
-  {
-   "id": "2026-12-29T14:56:44+00:00|atlas|https://www.atlasstationers.com/products/hobonichi-techo-weeks-leo-lionni-frederick-poet|Weeks · Leo Lionni: Frederick (Poet)|in_stock",
-   "change": {
-    "at": "2026-12-29T14:56:44+00:00",
-    "store_id": "atlas",
-    "store": "Atlas Stationers",
-    "label": "Weeks · Leo Lionni: Frederick (Poet)",
-    "url": "https://www.atlasstationers.com/products/hobonichi-techo-weeks-leo-lionni-frederick-poet",
-    "from": "sold_out",
-    "to": "in_stock"
-   },
-   "attempts": 0,
-   "last_status": null,
-   "last_error": "awaiting acknowledged delivery",
-   "kind": "unsent",
-   "exhausted": false,
-   "permanent": false
-  }
- ]
+ "events": []
 }
