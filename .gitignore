@@ -12,6 +12,7 @@ alerts/out/
 
 # local-only working folders
 alerts/*
+!alerts/send_roundup_email.py
 analytics/
 assets-incoming/
 audit/
