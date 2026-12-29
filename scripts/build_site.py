@@ -5645,10 +5645,15 @@ def design_where_html(ls, lsl):
         else:
             cur = E(count_line(xs).capitalize())
         country = REGION_NAME.get(REGION.get(sid, ""), "")
-        rows.append(f'<tr><td>{E(xs[0]["store"])}</td><td>{E(country)}</td><td>{time_tag(since) if since else ""}</td><td>{cur}</td></tr>')
+        rows.append(
+            f'<tr><td>{E(xs[0]["store"])}</td>'
+            f'<td data-label="Country">{E(country)}</td>'
+            f'<td data-label="Tracking since">{time_tag(since) if since else ""}</td>'
+            f'<td data-label="Status">{cur}</td></tr>'
+        )
     lo = names_by_shop(lsl)
     lo_html = f'<p class="muted small">Also linked, stock not checked: {E(names_and(lo))}.</p>' if lo else ""
-    return (f'<section class="card" id="where"><h2>Where we track it</h2><div class="table-wrap"><table class="stock">'
+    return (f'<section class="card" id="where"><h2>Where we track it</h2><div class="table-wrap"><table class="stock where-tracked">'
             f'<thead><tr><th>Shop</th><th>Country</th><th>Tracking since</th><th>Status</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>{lo_html}</section>')
 
 def design_formats_html(ls):
@@ -8633,9 +8638,12 @@ def build_after_christmas_watch():
         if p and p["status"] == "in_stock" and (c["store_id"], c["url"]) not in still:
             still[(c["store_id"], c["url"])] = (c, p)
     still_rows = list(still.values())[:15]
-    recent_table = ('<div class="table-wrap"><table class="stock"><thead><tr><th>Hobonichi item</th><th>Shop</th><th>Back in stock</th></tr></thead><tbody>'
-                    + "".join(f'<tr><td>{E(p["label"])}</td><td>{E(names.get(c["store_id"], c["store"]))}</td><td>{time_tag(c["at"])}</td></tr>'
-                              for c, p in still_rows)
+    recent_table = ('<div class="table-wrap"><table class="stock restock-recent"><thead><tr><th>Hobonichi item</th><th>Shop</th><th>Back in stock</th></tr></thead><tbody>'
+                    + "".join(
+                        f'<tr><td>{E(p["label"])}</td>'
+                        f'<td data-label="Shop">{E(names.get(c["store_id"], c["store"]))}</td>'
+                        f'<td data-label="Back in stock">{time_tag(c["at"])}</td></tr>'
+                        for c, p in still_rows)
                     + "</tbody></table></div>") if still_rows else "<p>No Hobonichi restock from the last 7 days is still in stock right now.</p>"
 
     flips = collections.Counter()
