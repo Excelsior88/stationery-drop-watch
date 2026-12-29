@@ -19637,5 +19637,14 @@
   "section": "tomoe",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T08:02:11+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weeks · Yoshie Watanabe: Petit Bloom",
+  "url": "https://hunterpaperco.com/products/hobonichi-weeks-2027-yoshie-watanabe-petit-bloom-january-start",
+  "from": "preorder",
+  "to": "sold_out"
  }
 ]
