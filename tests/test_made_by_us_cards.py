@@ -1,7 +1,7 @@
-"""Made-by-us cards on the Weeks and Hobonichi trackers.
+"""Made-by-us cards on the Weeks tracker, plus the Holiday Planner Pages shop listing.
 
-Facts come from the existing /shop Etsy items. The holiday card is seasonal
-and drops off after Dec 31, 2026. Neither card carries a price or sale line.
+Facts come from the existing /shop Etsy items. The Hobonichi tracker no longer
+shows The Holiday Planner Pages card. Neither remaining card carries a price or sale line.
 """
 import datetime as dt
 import re
@@ -74,26 +74,14 @@ class MadeByUsCardTests(unittest.TestCase):
         for banned in BANNED:
             self.assertNotIn(banned, html)
 
-    def test_holiday_card_sits_below_stock_with_shop_facts(self):
-        html = after_stock(self, self.hobo_doc, "holiday-planner")
-        self.assertIn("Made by us", html)
-        self.assertIn(self.holiday["title"], html)
-        self.assertIn("/assets/shop/holiday-planner-pages-600.webp", html)
-        self.assertIn(self.holiday["alt"], html)
-        self.assertIn("Printable holiday tip-ins in three sizes: Narrow Weekly 85 × 175 mm, "
-                      "Pocket A6 95 × 138 mm, and Standard A5 138 × 198 mm.", html)
-        self.assertIn("Ten undated pages.", html)
-        self.assertIn("A digital download for personal use.", html)
-        self.assertIn("Not a physical planner, and not affiliated with any planner brand.", html)
-        self.assertIn("View on Etsy", html)
-        assert_plain_etsy(self, html, self.holiday["url"])
-        for banned in BANNED:
-            self.assertNotIn(banned, html)
-        # These pages are for A6, A5, and Weeks sizes we already make. No other formats.
-        self.assertNotIn("8.5", html)
-        self.assertNotIn("Letter", html)
-        self.assertNotIn("TN", html)
-        self.assertNotIn("Regular", html)
+    def test_holiday_card_is_off_the_hobonichi_tracker(self):
+        self.assertNotIn('id="made-by-us-holiday-planner"', self.hobo_doc)
+        self.assertNotIn(self.holiday["title"], self.hobo_doc)
+        self.assertNotIn(self.holiday["url"], self.hobo_doc)
+        shop = site.build_shop()[1]
+        self.assertIn(self.holiday["title"], shop)
+        self.assertIn(self.holiday["url"], shop)
+        self.assertIn("/assets/shop/holiday-planner-pages-600.webp", shop)
 
     def test_cards_stay_off_other_pages(self):
         mega = site.build_group(self.mega)[1]
@@ -104,18 +92,15 @@ class MadeByUsCardTests(unittest.TestCase):
             self.assertNotIn(self.lines["url"], doc, name)
             self.assertNotIn(self.holiday["url"], doc, name)
 
-    def test_holiday_card_renders_through_dec_31_and_stops_after(self):
+    def test_holiday_card_stays_off_the_tracker_before_and_after_jan_1(self):
         orig = site.site_today
         try:
-            site.site_today = lambda: dt.date(2026, 12, 31)
-            on = site.build_hobo_tracker()
-            self.assertIn('id="made-by-us-holiday-planner"', on)
-            self.assertIn(self.holiday["title"], on)
-            site.site_today = lambda: dt.date(2027, 1, 1)
-            off = site.build_hobo_tracker()
-            self.assertNotIn('id="made-by-us-holiday-planner"', off)
-            self.assertNotIn(self.holiday["title"], off)
-            self.assertNotIn(self.holiday["url"], off)
+            for day in (dt.date(2026, 12, 31), dt.date(2027, 1, 1)):
+                site.site_today = lambda d=day: d
+                doc = site.build_hobo_tracker()
+                self.assertNotIn('id="made-by-us-holiday-planner"', doc)
+                self.assertNotIn(self.holiday["title"], doc)
+                self.assertNotIn(self.holiday["url"], doc)
         finally:
             site.site_today = orig
         # The Weeks card is not seasonal.
