@@ -19656,5 +19656,33 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T10:03:00+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "A5 5-year cover · Hiroko Kubota: The Sea's Dream at Dawn",
+  "url": "https://www.thepapermouse.com/products/hobonichi-5-year-a5-techo-book-cover-hiroko-kubota-the-sea-s-dream-at-dawn",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-29T10:03:38+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Hobonichi · Hiroko Kubota graph notebook A5",
+  "url": "https://www.thepapermouse.com/products/hobonichi-graph-notebook-hiroko-kubota-another-night-of-falling-star-sparklers?variant=47581549822181",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-29T10:09:16+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "Weeks · Yoshie Watanabe: Petit Bloom",
+  "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-yoshie-watanabe-petit-bloom",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
