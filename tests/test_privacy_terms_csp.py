@@ -69,7 +69,14 @@ class PrivacyCopyTests(unittest.TestCase):
         self.text = visible(self.doc)
 
     def test_hosting_analytics_and_required_disclosures(self):
-        self.assertIn("updated Dec 28, 2026", self.text)
+        self.assertIn("updated Dec 29, 2026", self.text)
+        self.assertIn("Both open a form at stationerydropwatch.com/api/email-prefs.", self.text)
+        self.assertIn("The link in our current restock emails is the same for everyone and doesn't contain your email address or a personal code.", self.text)
+        self.assertIn("we email it a management link through Cloudflare Email Sending.", self.text)
+        self.assertIn("our server doesn't use or save the address.", self.text)
+        self.assertIn("we keep an HMAC of the email address in Cloudflare KV for 1 hour.", self.text)
+        self.assertNotIn("cadence link in a restock email", self.text)
+        self.assertNotIn("7 days for a cadence", self.text)
         self.assertIn("If you pick specific items (up to 10) instead of a full tracker, we store those items' tags in Kit so we only email you when those items restock.", self.text)
         self.assertIn("Instant alerts", self.text)
         self.assertIn("Daily roundup", self.text)
