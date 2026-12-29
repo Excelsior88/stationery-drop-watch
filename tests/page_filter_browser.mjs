@@ -169,7 +169,7 @@ async function run() {
     await page.select("#f-status", "in_stock");
     await page.waitForFunction(() => location.search.includes("status=in_stock") || location.search.includes("instock=1"));
     const count = await page.$eval("#count", el => el.textContent);
-    check("tracker status filter counts the in-stock row", count.includes("1 of 1"), count);
+    check("tracker status filter counts the in-stock row", count === "1 matching listing in 1 product", count);
     await page.focus("#f-q");
     await page.keyboard.type("no-such-notebook");
     await page.waitForFunction(() => document.querySelector(".empty-row"));
@@ -181,7 +181,7 @@ async function run() {
     await page.select("#f-country", "CA");
     await page.waitForFunction(() => location.search.includes("country=CA"));
     const caCount = await page.$eval("#count", el => el.textContent);
-    check("tracker country filter counts the Canadian row", caCount.includes("1 of 1"), caCount);
+    check("tracker country filter counts the Canadian row", caCount === "1 matching listing in 1 product", caCount);
     await page.click("#f-reset");
     await page.waitForFunction(() => !location.search);
 

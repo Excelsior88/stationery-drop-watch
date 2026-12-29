@@ -619,13 +619,21 @@ class PageFilterMarkupTests(unittest.TestCase):
 
 
 class PageFilterBrowserTests(unittest.TestCase):
-    def test_chrome_filters_search_reset_and_back(self):
+    def setUp(self):
         chrome = page_filter_browser_chrome()
         modules = page_filter_browser_modules()
         if not page_filter_browser_ready(chrome, modules):
             if page_filter_browser_required():
                 self.fail(PAGE_FILTER_BROWSER_MISSING + " (required for the shop filter browser test)")
             self.skipTest(PAGE_FILTER_BROWSER_MISSING)
+        self.browser_env = dict(os.environ, CHROME=chrome, NODE_PATH=modules)
+
+    def test_homepage_search_and_tracker_navigation(self):
+        run = subprocess.run(["node", str(ROOT / "tests/search_navigation_browser.mjs")],
+                             cwd=ROOT, env=self.browser_env, capture_output=True, text=True, timeout=90)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    def test_chrome_filters_search_reset_and_back(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         out = Path(tmp.name)
@@ -690,9 +698,7 @@ class PageFilterBrowserTests(unittest.TestCase):
 <script id="stock-data" type="application/json">[{"g":"a6-en","p":"English","gn":"English book","c":"original-a6-en","t":"Book","s":"Atlas","sid":"atlas","rg":"US","st":"in_stock","u":"https://example.test/a","title":"","az":"","azl":"","fam":"original-a6","famn":"Original A6","fo":0},{"g":"weeks","p":"Weeks","gn":"Weeks book","c":"weeks-en","t":"Book","s":"Yoseka","sid":"yoseka","rg":"CA","st":"sold_out","u":"https://example.test/w","title":"","az":"","azl":"","fam":"weeks","famn":"Weeks","fo":1}]</script>
 <script src="/assets/local-time.js"></script><script src="/assets/app.js"></script>
 </body></html>""")
-        env = os.environ.copy()
-        env["CHROME"] = chrome
-        env["NODE_PATH"] = modules
+        env = self.browser_env.copy()
         env["FIXTURE_ORIGIN"] = "http://127.0.0.1:8794"
         server = subprocess.Popen([sys.executable, "-m", "http.server", "8794", "--bind", "127.0.0.1"],
                                   cwd=out, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

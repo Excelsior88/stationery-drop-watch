@@ -145,18 +145,35 @@
     return searchMatch(hay, tokens);
   };
   const SEARCH_RANK = { h: 0, d: 1, i: 2, p: 3, g: 4 };
-  const itemHay = (idx, item) => foldSearch([item.n, item.q || "", (item.sh || []).map(i => idx.shops[i].n).join(" "), idx.trackers[item.t].l].join(" "));
+  // The compact "Dot grid" tag stands for the full navigation label.
+  const categoryText = label => label === "Dot grid" ? "Dot grid journals" : label;
+  const itemHay = (idx, item) => foldSearch([item.n, item.q || "", (item.sh || []).map(i => idx.shops[i].n).join(" "), categoryText(idx.trackers[item.t].l)].join(" "));
+  const categoryWords = tracker => {
+    const words = searchTokens(categoryText(tracker.l));
+    return new Set(words.flatMap(word => word.endsWith("s") ? [word, word.slice(0, -1)] : [word]));
+  };
+  const categoryMatch = (idx, tokens) => Object.keys(idx.trackers).find(key => {
+    if (key === "g" || key === "p") return false;
+    const words = categoryWords(idx.trackers[key]);
+    return tokens.every(t => words.has(t));
+  });
   const destinationFromIndex = (idx, raw) => {
     if (!idx) return "";
     const tokens = searchTokens(raw);
     const query = foldSearch(raw).replace(/\s+/g, " ").trim();
     if (query.length < 2 || !tokens.length) return "";
+    // A category can also be part of a shop name (ink, notebooks, Hobonichi).
+    // Keep broad searches across shops. A picked shop link still filters by store.
+    const category = categoryMatch(idx, tokens);
+    if (category) return safeHref(idx.trackers[category].u + "?q=" + encodeURIComponent(tokens.join(" ")) + "#tracker");
     const shopOnly = idx.shops.filter(shop => tokens.every(t => foldSearch(shop.n).includes(t)));
-    if (shopOnly.length === 1 && shopOnly[0].p.length && tokens.every(t => searchTokens(shopOnly[0].n).includes(t) || foldSearch(shopOnly[0].n).includes(t))) {
+    if (shopOnly.length === 1 && shopOnly[0].p.length) {
       const pages = shopOnly[0].p.slice().sort((a, b) => (b.c - a.c) || ((SEARCH_RANK[a.t] ?? 9) - (SEARCH_RANK[b.t] ?? 9)));
-      return safeHref(pages[0].u);
+      return safeHref(pages[0].u + "#tracker");
     }
-    const named = idx.shops.filter(shop => tokens.some(t => searchTokens(shop.n).includes(t)));
+    const labels = Object.values(idx.trackers).map(categoryWords);
+    const shopTerms = tokens.filter(t => !labels.some(words => words.has(t)));
+    const named = idx.shops.filter(shop => shopTerms.some(t => searchTokens(shop.n).includes(t)));
     const store = named.length === 1 ? named[0] : null;
     const rest = store ? tokens.filter(t => searchTokens(store.n).indexOf(t) < 0) : tokens;
     const storeAt = store ? idx.shops.indexOf(store) : -1;
@@ -164,19 +181,29 @@
       if (store && (item.sh || []).indexOf(storeAt) < 0) return false;
       return rest.every(t => itemHay(idx, item).includes(t));
     });
-    if (hits.length === 1) return safeHref(hits[0].u);
-    if (!hits.length && !store) return "";
-    const pool = hits.length ? hits : idx.items.filter(item => rest.every(t => itemHay(idx, item).includes(t)));
+    if (hits.length === 1 && !store) return safeHref(hits[0].u);
+    if (!hits.length) return "";
     const counts = {};
-    pool.forEach(item => { counts[item.t] = (counts[item.t] || 0) + 1; });
-    const best = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || (SEARCH_RANK[a] ?? 9) - (SEARCH_RANK[b] ?? 9))[0] || (store && store.p[0] && store.p[0].t) || "h";
-    if (best === "g" && !store && pool.some(item => item.t === "g")) return safeHref(pool.find(item => item.t === "g").u);
+    hits.forEach(item => { counts[item.t] = (counts[item.t] || 0) + 1; });
+    const best = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || (SEARCH_RANK[a] ?? 9) - (SEARCH_RANK[b] ?? 9))[0];
+    if (best === "g") return safeHref(hits.find(item => item.t === "g").u);
     const q = (rest.length ? rest : tokens).join(" ");
     let url = safeHref((idx.trackers[best] || idx.trackers.h).u) + "?q=" + encodeURIComponent(q);
     if (store) url += "&store=" + encodeURIComponent(store.i);
-    return url;
+    return url + (best === "p" ? "#lamy-filters" : "#tracker");
   };
   window.DropWatchSearch = { fold: foldSearch, tokens: searchTokens, hay: searchHay, match: searchMatch, queryHits: queryHits, destination: destinationFromIndex };
+
+  // The compact filter panel hides its inputs. Keep the search visible above it.
+  const listingsTitle = document.getElementById("listings-title");
+  const categoryLabel = listingsTitle ? categoryText(listingsTitle.dataset.category) : "";
+  const defaultTitle = listingsTitle && listingsTitle.textContent;
+  function updateListingsTitle(query, store) {
+    if (!listingsTitle) return;
+    const shop = store && store.value && store.selectedOptions[0].textContent;
+    const title = query.trim() ? "Results for \u201c" + query.trim() + "\u201d" : (shop ? "Listings" : defaultTitle);
+    listingsTitle.textContent = shop ? title + " at " + shop : title;
+  }
 
   const groupSel = "details.fam-block, details.group-fold";
   function bindGroupToggle(btn, root) {
@@ -232,9 +259,10 @@
     if (filters.size && (listing.z || "") !== filters.size) return false;
     if (filters.lang && (listing.l || "") !== filters.lang) return false;
     if (filters.country && (listing.c || "") !== filters.country) return false;
+    const hay = (listing.q || "") + " " + (listing.n || "") + " " + categoryLabel;
     if (filters.qRaw != null) {
-      if (!queryHits((listing.q || "") + " " + (listing.n || ""), filters.qRaw)) return false;
-    } else if (filters.qTokens && filters.qTokens.length && !searchMatch((listing.q || "") + " " + (listing.n || ""), filters.qTokens)) return false;
+      if (!queryHits(hay, filters.qRaw)) return false;
+    } else if (filters.qTokens && filters.qTokens.length && !searchMatch(hay, filters.qTokens)) return false;
     return true;
   };
   const matchingListings = (listings, filters) => (listings || []).filter(l => listingMatches(l, filters));
@@ -581,6 +609,15 @@
         return (el.value || "").trim() !== "";
       }) || stockFilterOn();
     }
+    const linkOnly = rows.filter(r => r.st === "link_only").length;
+    function resultCount(shown, total, products) {
+      const filtered = contentFiltersOn();
+      const partial = shown < total ? `Showing ${shown} of ` : "";
+      const unit = pluralWord(total, "listing", "listings");
+      const productUnit = pluralWord(products, "product", "products");
+      const breakdown = !filtered && linkOnly ? ` (${rows.length - linkOnly} tracked, ${linkOnly} link only)` : "";
+      return `${partial}${total} ${filtered ? "matching " : ""}${unit} in ${products} ${productUnit}${breakdown}`;
+    }
     function filteredTallyParts(shown, full) {
       const listings = listingView(full);
       const matched = listingView(shown);
@@ -651,6 +688,7 @@
       const box = $("rows");
       if (!box) return;
       const qRaw = f.q ? f.q.value : "";
+      updateListingsTitle(qRaw, f.store);
       const qTokens = searchTokens(qRaw);
       const statusWant = stockFilterOn() ? "in_stock" : (f.status && f.status.value);
       const out = rows.filter(r =>
@@ -661,7 +699,7 @@
         (!f.size || !f.size.value || (r.sz || "") === f.size.value) &&
         (!f.lang || !f.lang.value || (r.lg || "") === f.lang.value) &&
         (!f.country || !f.country.value || (r.rg || "") === f.country.value) &&
-        queryHits((r.p || "") + " " + (r.gn || "") + " " + (r.title || "") + " " + (r.s || ""), qRaw));
+        queryHits((r.p || "") + " " + (r.gn || "") + " " + (r.title || "") + " " + (r.s || "") + " " + categoryLabel, qRaw));
       const groups = groupRows(out);
       const fullByGroup = new Map();
       for (const r of rows) {
@@ -730,7 +768,7 @@
       if (honorHash) openHashTarget(false);
       renderChips();
       const countEl = $("count");
-      if (countEl) countEl.textContent = `Showing ${n} of ${out.length} matching listings in ${groups.length} ${groups.length === 1 ? "product" : "products"} (${rows.filter(r => r.st !== "link_only").length} tracked${rows.some(r => r.st === "link_only") ? ", " + rows.filter(r => r.st === "link_only").length + " link only" : ""})`;
+      if (countEl) countEl.textContent = resultCount(n, out.length, groups.length);
       if (window.DropWatchSyncFilterChrome) {
         let activeCount = 0;
         Object.keys(f).forEach(k => {
@@ -991,6 +1029,7 @@
     const filter = () => {
       const stockOn = !!((instockEl && instockEl.checked) || (statusEl && statusEl.value === "in_stock"));
       const qRaw = (qEl && qEl.value) || "";
+      updateListingsTitle(qRaw, storeEl);
       const qTokens = searchTokens(qRaw);
       const store = storeEl ? storeEl.value : "";
       const status = stockOn ? "in_stock" : (statusEl ? statusEl.value : "");
@@ -1067,6 +1106,7 @@
       }
       // Brand accordions (dot grid tracker): open the brands that have matching rows, hide the rest, keep the counts live.
       if (brands.length) {
+        wrap.classList.toggle("filtered-brands", filtersOn);
         if (filtersOn && !preFilter) preFilter = brands.map(b => b.open);
         brands.forEach((b, i) => {
           const filtersNow = { qTokens, store, status, size, lang, country };
@@ -1251,6 +1291,16 @@
     if (scroll) revealHash(el.id === "signup" ? (document.getElementById("alerts") || el) : el);
   };
   function revealHash(el) {
+    // These destinations precede the sticky filters. Product anchors below them
+    // still need the full masthead + filter offset in DropWatchRevealHash.
+    const target = el.id === "tracker" ? listingsTitle
+      : el.id === "trackers" ? document.getElementById("trackers-h")
+      : el.id === "lamy-filters" ? el : null;
+    if (target) {
+      target.focus({ preventScroll: true });
+      el.scrollIntoView({ block: "start" });
+      return;
+    }
     if (window.DropWatchRevealHash) window.DropWatchRevealHash(el);
     else {
       const box = el.closest("details") || el;
@@ -1262,6 +1312,13 @@
   window.addEventListener("hashchange", () => openLinkedDetails(true));
   openLinkedDetails(true);
   window.addEventListener("load", () => openLinkedDetails(true));
+  // Shared search links from before #tracker was added still lead to results.
+  if (listingsTitle && !location.hash) {
+    const params = new URLSearchParams(location.search);
+    if ((params.get("q") || params.get("store")) && !params.get("product")) {
+      revealHash(document.getElementById("tracker"));
+    }
+  }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => openLinkedDetails(true)).catch(() => {});
   // Horizontal scrollers cannot use viewport sticky, so pin only tables near the viewport.
   // IntersectionObserver keeps the nearby set; scroll only measures those tables.
@@ -1695,6 +1752,8 @@
     const findForm = document.getElementById("find-form");
     const findList = document.getElementById("find-list");
     const findCount = document.getElementById("find-count");
+    const findActions = document.getElementById("find-actions");
+    const findClear = document.getElementById("find-clear");
     let findData = null;
     let findIndexP = null;
     let active = -1;
@@ -1704,7 +1763,13 @@
         findIndexP = fetch("/data/search-index.json").then(r => {
           if (!r.ok) throw new Error("search index");
           return r.json();
-        }).then(data => { findData = data; return data; }).catch(err => {
+        }).then(data => {
+          if (!data || !Array.isArray(data.shops) || !Array.isArray(data.items) || !data.trackers) {
+            throw new Error("Invalid search index");
+          }
+          findData = data;
+          return data;
+        }).catch(err => {
           findIndexP = null;
           findData = null;
           throw err;
@@ -1712,16 +1777,33 @@
       }
       return findIndexP;
     };
-    const say = msg => { if (findCount.textContent !== msg) findCount.textContent = msg; };
-    const fail = () => { say("Search is temporarily unavailable. Try again in a moment. You can still open a tracker from the list below."); };
+    const say = (msg, showActions = false) => {
+      if (findCount.textContent !== msg) findCount.textContent = msg;
+      if (findActions) findActions.hidden = !showActions;
+    };
     const options = () => [...findList.querySelectorAll('[role="option"]')];
     const closeList = () => {
+      if (!findList.hidden) say("");
       findList.hidden = true;
       findInput.setAttribute("aria-expanded", "false");
       findInput.removeAttribute("aria-activedescendant");
       active = -1;
       options().forEach(el => el.setAttribute("aria-selected", "false"));
     };
+    const noResults = () => {
+      closeList();
+      say("No matches. Try a different product or shop name.", true);
+    };
+    const fail = () => {
+      closeList();
+      say("Search is temporarily unavailable. Press Search to try again.", true);
+    };
+    if (findClear) findClear.addEventListener("click", () => {
+      findInput.value = "";
+      closeList();
+      say("");
+      findInput.focus();
+    });
     const setActive = i => {
       const opts = options();
       if (!opts.length) return;
@@ -1751,17 +1833,19 @@
       active = -1;
       findInput.removeAttribute("aria-activedescendant");
       if (!raw) { closeList(); say(""); return; }
-      if (!tokens.length) { closeList(); say("No matches. Try searching in English, or clear the search."); return; }
+      if (!tokens.length) { noResults(); return; }
       if (query.length < 2) { closeList(); say(""); return; }
+      const category = categoryMatch(findData, tokens);
       const shopRows = [];
-      findData.shops.forEach(shop => {
+      if (!category) findData.shops.forEach(shop => {
         const name = fold(shop.n);
         if (!tokens.every(t => name.includes(t))) return;
-        shop.p.forEach(page => shopRows.push({ n: shop.n, t: page.t, s: page.s, u: page.u }));
+        shop.p.forEach(page => shopRows.push({ n: shop.n, t: page.t, s: page.s, u: page.u + "#tracker" }));
       });
       shopRows.sort((a, b) => (fold(a.n).startsWith(query) ? 0 : 1) - (fold(b.n).startsWith(query) ? 0 : 1)
         || fold(a.n).localeCompare(fold(b.n)) || ((TYPE_RANK[a.t] ?? 9) - (TYPE_RANK[b.t] ?? 9)));
       const itemRows = findData.items.map(item => {
+        if (category && item.t !== category) return null;
         const name = fold(item.n);
         const hay = hayOf(item);
         if (!tokens.every(t => hay.includes(t))) return null;
@@ -1772,7 +1856,7 @@
         return { n: item.n, t: item.t, s: item.s, u: item.u, score };
       }).filter(Boolean).sort((a, b) => b.score - a.score || ((TYPE_RANK[a.t] ?? 9) - (TYPE_RANK[b.t] ?? 9)) || a.n.localeCompare(b.n));
       const rows = shopRows.slice(0, 3).concat(itemRows.slice(0, Math.max(0, 8 - Math.min(shopRows.length, 3))));
-      if (!rows.length) { closeList(); say("No matches. Try searching in English, or clear the search."); return; }
+      if (!rows.length) { noResults(); return; }
       rows.forEach((row, i) => {
         const link = document.createElement("a");
         link.href = safeHref(row.u);
@@ -1793,7 +1877,7 @@
       });
       findList.hidden = false;
       findInput.setAttribute("aria-expanded", "true");
-      say(rows.length === 1 ? "1 match" : rows.length + " matches");
+      say("Showing " + rows.length + (rows.length === 1 ? " suggestion" : " suggestions"));
     };
     findInput.addEventListener("focus", () => { loadFindIndex().then(render).catch(fail); });
     findInput.addEventListener("input", () => { loadFindIndex().then(render).catch(fail); });
@@ -1810,24 +1894,22 @@
         location.href = activeLink();
       }
     });
-    findList.addEventListener("pointerover", e => {
-      const opt = e.target.closest && e.target.closest('[role="option"]');
-      if (!opt || !findList.contains(opt)) return;
-      const n = Number(opt.id.slice("find-opt-".length));
-      if (!Number.isNaN(n)) setActive(n);
-    });
+    // Clicking an option follows its link. Only keyboard selection overrides
+    // Enter, so moving the pointer over the menu never changes a submission.
     findForm.addEventListener("submit", e => {
-      const picked = activeLink();
-      if (picked) { e.preventDefault(); location.href = picked; return; }
       e.preventDefault();
-      const raw = findInput.value;
-      const fallback = findForm.action + (raw.trim() ? "?q=" + encodeURIComponent(searchTokens(raw).join(" ") || raw.trim()) : "");
+      const raw = findInput.value.trim();
+      if (raw.length < 2) {
+        closeList();
+        say("Enter at least two characters to search.", !!raw);
+        return;
+      }
       loadFindIndex().then(() => {
-        location.href = generalUrl(raw) || fallback;
-      }).catch(() => {
-        fail();
-        location.href = fallback;
-      });
+        if (findInput.value.trim() !== raw) return;
+        const destination = generalUrl(raw);
+        if (destination) location.href = destination;
+        else noResults();
+      }).catch(fail);
     });
     document.addEventListener("pointerdown", e => { if (!findForm.contains(e.target)) closeList(); });
     document.addEventListener("keydown", e => {
