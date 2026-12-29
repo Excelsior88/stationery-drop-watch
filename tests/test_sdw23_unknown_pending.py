@@ -77,6 +77,30 @@ PREORDER = FakeResponse(200, {"title": "Weeks preorder", "available": True,
                               "variants": [{"id": 1, "available": True, "title": "Default Title"}]})
 
 
+class RestockIdentityTests(unittest.TestCase):
+    def test_five_same_label_variants_can_be_acknowledged_independently(self):
+        variants = [stock_change(label="Goalbook", url=f"https://shop.example/book?variant={i}")
+                    for i in range(5)]
+        for collect in (nis.fresh_in_stock, nis.fresh_ink_in_stock):
+            with self.subTest(collect=collect.__name__):
+                batch = collect([], variants + [variants[0]])
+                self.assertEqual([c["url"] for c in batch], [v["url"] for v in variants])
+                if collect == nis.fresh_ink_in_stock:
+                    self.assertTrue(all(c["tracker"] == c["section"] == "inks" for c in batch))
+                self.assertEqual(collect(variants[:1], variants), batch[1:])
+                self.assertEqual(collect(variants, variants), [])
+                self.assertEqual(nis.without_pinged(batch, batch[:1]), batch[1:])
+                self.assertEqual(nis.merge_pending(batch[:1], batch), batch)
+                queue = {"events": []}
+                deliver_webhook.hold_unsent(queue, batch)
+                deliver_webhook.drop_pending(queue, batch[:1])
+                self.assertEqual([row["change"] for row in queue["events"]], batch[1:])
+                ids = [c["id"] for c in nis.webhook_body(batch, "now")["changes"]]
+                self.assertEqual(len(set(ids)), 5)
+                self.assertEqual(ids[0], "2026-12-28T15:00:00+00:00|atlas|"
+                                 "https://shop.example/book?variant=0|Goalbook|in_stock")
+
+
 class PendingUnknownObservationTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
@@ -149,6 +173,48 @@ class PendingUnknownObservationTests(unittest.TestCase):
         sent = {nis.event_id(c) for c in events}
         doc["events"] = [row for row in doc["events"] if row.get("id") not in sent]
         self.pending.write_text(json.dumps(doc))
+
+    def test_later_restock_replaces_unsent_event_for_same_listing(self):
+        self._queue_unsent_restock()
+        newer = dict(self.change, at="2026-12-28T15:02:00+00:00")
+        sold = stock_change(at="2026-12-28T15:01:00+00:00", to="sold_out", **{"from": "in_stock"})
+        (self.tmp / "data" / "changes.json").write_text(json.dumps([newer, sold, self.change]))
+        self._write_stock([observed(newer, "in_stock")])
+        self.assertEqual(self._collect(), [newer])
+        self.assertEqual(self._pending_ids(), set())
+        self._persist()
+        self._commit()
+        self.assertEqual(self._pending_ids(), {nis.event_id(newer)})
+        self._deliver(self._collect())
+        self.assertEqual(self._collect(), [])
+
+    def test_preorder_replaced_by_in_stock_is_no_longer_retryable(self):
+        self.change = stock_change(to="preorder")
+        self._queue_unsent_restock()
+        self._write_stock([dict(observed(self.change, "in_stock"), status_since="2026-12-28T10:01:00-05:00")])
+        self.assertEqual(self._collect(), [])
+        self.assertEqual(self._pending_ids(), set())
+
+    def test_uncertain_available_observation_does_not_send_or_retire(self):
+        self._queue_unsent_restock()
+        for fields in ({"status_since": None}, {"status_since": "invalid"},
+                       {"status_since": "2026-12-28T16:00:00+02:00"},
+                       {"status": "preorder"}, {"label": "renamed"}):
+            with self.subTest(fields=fields):
+                self._write_stock([dict(observed(self.change, "in_stock"), **fields)])
+                self.assertEqual(self._collect(), [])
+                self.assertEqual(self._pending_ids(), {nis.event_id(self.change)})
+
+    def test_ink_recheck_uses_its_own_observation_and_needs_a_timestamp(self):
+        ink = dict(self.change, tracker="inks", section="inks")
+        path = self.tmp / "data" / "inks" / "stock.json"
+        for since, expected in ((ink["at"], "ready"), ("2026-12-28T15:00:01Z", "obsolete"),
+                                (None, "unverified")):
+            with self.subTest(since=since):
+                row = dict(observed(ink, "in_stock"), status_since=since)
+                path.write_text(json.dumps({"products": [row]}))
+                event = ink if since else dict(ink, at=None)
+                self.assertEqual(nis.pending_recheck(event)[0], expected)
 
     def test_unsent_restock_survives_unknown_check_and_is_delivered_once(self):
         self._queue_unsent_restock()

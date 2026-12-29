@@ -29,6 +29,15 @@ if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
   echo "Already on the latest main ($(git rev-parse --short HEAD))."
   exit 0
 fi
+# With no local work, adopt the newer data outright. Otherwise the fresh
+# events already collected against HEAD must still describe the same inputs.
+local_data=$(git status --porcelain --untracked-files=all -- data/)
+if [ -z "$local_data" ]; then
+  git reset --hard origin/main
+  git clean -fd -- site
+  exit 0
+fi
+python3 scripts/require_tested_code.py observations HEAD origin/main
 results=$(mktemp -d)
 for f in data/stock.json data/changes.json data/robots-blocks.json data/dead-links.json \
          data/pending-webhooks.json data/robots-cache.json \

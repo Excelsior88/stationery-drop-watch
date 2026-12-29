@@ -8,7 +8,7 @@ There is no product, cover, or Weeks filter, and no cooldown: two restocks are t
 The webhook body is that list plus the run clock.
 
 --only stock|ink limits the list to that checker. --exclude FILE drops changes already pinged
-this run (same at/store/label/to key). --pending FILE adds unresolved webhook events from a
+this run (same at/store/url/label/to ID). --pending FILE adds unresolved webhook events from a
 previous run after rechecking current catalog membership, exclusions, and stock/ink
 observation. Obsolete pending events are retired with a log line and are not re-alerted.
 --mark-pinged FRESH PINGED records them after a ping succeeds. --live-ready
@@ -34,10 +34,6 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import catalog  # noqa: E402
 from restock_rule import is_restock_event  # noqa: E402  # SDW-11 shared with build_site
-
-
-def key(change):
-    return "|".join(str(change.get(k, "")) for k in ("at", "store_id", "label", "to"))
 
 
 def event_id(change):
@@ -112,10 +108,9 @@ def catalog_allows_ink(change):
 
 def fresh_in_stock(old, new):
     """New restocks not already in HEAD's copy (shared rule with the site counter)."""
-    seen = {key(change) for change in old}
-    return [change for change in new
-            if is_restock_event(change) and key(change) not in seen
-            and not taken_down(change) and not held(change)]
+    eligible = (change for change in new
+                if is_restock_event(change) and not taken_down(change) and not held(change))
+    return without_pinged(eligible, old)
 
 
 def fresh_ink_in_stock(old, new):
@@ -124,14 +119,9 @@ def fresh_ink_in_stock(old, new):
     Same rule as fresh_in_stock (restock_rule.is_restock_event). ink_tracker.check only writes a change
     when a listing it already had a status for flips, so a newly tracked ink never produces an event. Hidden rows
     (ink_tracker marks them hidden) never alert."""
-    seen = {key(change) for change in old}
-    out = []
-    for change in new:
-        if (not is_restock_event(change) or change.get("hidden") or key(change) in seen
-                or taken_down(change)):
-            continue
-        out.append(dict(change, tracker="inks", section="inks"))
-    return out
+    eligible = (dict(change, tracker="inks", section="inks") for change in new
+                if is_restock_event(change) and not change.get("hidden") and not taken_down(change))
+    return without_pinged(eligible, old)
 
 
 def synthetic_test_change(run_at):
@@ -161,9 +151,15 @@ def webhook_body(changes, run_at, test=False):
 
 
 def without_pinged(changes, pinged):
-    """Drop changes already sent this run. The key is the event itself (at, store, label, to), not a time bucket."""
-    seen = {key(change) for change in pinged if isinstance(change, dict)}
-    return [change for change in changes if key(change) not in seen]
+    """Keep each unseen webhook ID once. Same-label variants have distinct URLs."""
+    seen = {event_id(change) for change in pinged if isinstance(change, dict)}
+    out = []
+    for change in changes:
+        eid = event_id(change)
+        if eid not in seen:
+            seen.add(eid)
+            out.append(change)
+    return out
 
 
 # The drop-alert ingest reads these live files and ignores a webhook item that is not in them yet.
@@ -401,6 +397,16 @@ def observation_row(change, rows):
     return None
 
 
+def _newer_status(row, change):
+    """Only a strictly later, unambiguous observation can supersede a queued restock."""
+    try:
+        since = datetime.datetime.fromisoformat(row.get("status_since"))
+        at = datetime.datetime.fromisoformat(change.get("at"))
+    except (TypeError, ValueError):
+        return False
+    return since.tzinfo is not None and at.tzinfo is not None and since > at
+
+
 def pending_recheck(change):
     """Classify a pending event against the current catalog and stock observation.
 
@@ -437,7 +443,13 @@ def pending_recheck(change):
             return "obsolete", "sold_out"
         return "unverified", "unconfirmed_gone"
     if status in ("in_stock", "preorder"):
-        return "ready", "ready"
+        if change.get("at") and _recorded_row(row, change):
+            return "ready", "ready"
+        # The live gate requires the exact status and start time. A later
+        # availability window can never satisfy this event's live check.
+        if _newer_status(row, change):
+            return "obsolete", "superseded"
+        return "unverified", "observation_mismatch"
     if status == "unknown":
         # A failed check is not proof the listing is unavailable (SDW-23).
         # Judge only by the last status a check actually read.

@@ -97,6 +97,45 @@ class TestedRevisionRepoTests(unittest.TestCase):
         refused = self.run_check()
         self.assertEqual(refused.returncode, 2, refused.stderr)
 
+    def test_rejected_push_cannot_retime_an_already_recorded_restock(self):
+        # Two runs saw sold_out at checkout. The first recorded a restock, then
+        # a code merge landed before the second run could save its later time.
+        def record(at):
+            change = {"label": "Cousin Avec A5", "at": at, "from": "sold_out", "to": "in_stock"}
+            (self.tmp / "data" / "changes.json").write_text(json.dumps([change]))
+            git(self.tmp, "add", "data")
+            git(self.tmp, "commit", "-m", "data: stock update")
+
+        record("2026-12-29T16:24:42+00:00")
+        latest = self.commit_code()
+        git(self.tmp, "checkout", "--detach", self.tested_sha)
+        record("2026-12-29T16:54:07+00:00")
+        run = subprocess.run([sys.executable, str(SCRIPT), "observations", self.tested_sha, latest],
+                             cwd=self.tmp, capture_output=True, text=True)
+        self.assertEqual(run.returncode, 1)
+        self.assertIn("data/changes.json", run.stderr)
+
+    def test_observation_guard_allows_unrelated_edits_and_protects_queue_and_ink(self):
+        base = self.commit_data()
+        self.commit_code()
+
+        def check():
+            return subprocess.run([sys.executable, str(SCRIPT), "observations", base, "HEAD"],
+                                  cwd=self.tmp, capture_output=True, text=True)
+
+        self.assertEqual(check().returncode, 0)
+        for path in ("data/inks/changes.json", "data/inks/stock.json", "data/pending-webhooks.json"):
+            with self.subTest(path=path):
+                dest = self.tmp / path
+                dest.parent.mkdir(exist_ok=True)
+                dest.write_text("[]")
+                git(self.tmp, "add", path)
+                git(self.tmp, "commit", "-m", "data: update")
+                refused = check()
+                self.assertEqual(refused.returncode, 1)
+                self.assertIn(path, refused.stderr)
+                base = git(self.tmp, "rev-parse", "HEAD")
+
     def test_bot_data_commit_touching_code_is_rejected_by_both_guards(self):
         git(self.tmp, "config", "user.name", "drop-watch-bot")
         (self.tmp / "data" / "stock.json").write_text('{"bot": true}\n')
@@ -194,10 +233,19 @@ class TestedRevisionRepoTests(unittest.TestCase):
         shutil.copy(ROOT / "scripts" / "require_tested_code.py", work / "scripts" / "require_tested_code.py")
         (work / "scripts" / "keep_unseen_catalog_stock.py").write_text("print('stub')\n")
         shutil.copy(CATCH_UP, work / "catch_up_to_main.sh")
+        # A dirty checker cannot overlay its in-flight results on another snapshot.
+        (work / "data" / "stock.json").write_text('{"checked": "stale"}\n')
+        conflict = subprocess.run(["bash", "catch_up_to_main.sh"], cwd=work, env=env,
+                                  capture_output=True, text=True)
+        self.assertEqual(conflict.returncode, 1)
+        self.assertIn("data/stock.json", conflict.stderr)
+        self.assertEqual(git(work, "rev-parse", "HEAD"), self.tested_sha)
+        git(work, "restore", "data/stock.json")
         allowed = subprocess.run(["bash", "catch_up_to_main.sh"], cwd=work, env=env,
                                  capture_output=True, text=True)
         self.assertEqual(allowed.returncode, 0, allowed.stderr + allowed.stdout)
         self.assertEqual(git(work, "rev-parse", "HEAD"), git(data_clone, "rev-parse", "HEAD"))
+        self.assertEqual(json.loads((work / "data" / "stock.json").read_text()), {"checked": True})
 
         # Newer untested code on origin/main: catch-up must not check it out.
         before = git(work, "rev-parse", "HEAD")
@@ -284,6 +332,26 @@ class TestedRevisionWorkflowTests(unittest.TestCase):
         self.assertIn("tested SHA", PAGES)
         self.assertIn("did not pass regression tests",
                       (ROOT / "scripts" / "require_fresh_pages_artifact.py").read_text())
+
+    def test_stale_start_skips_checkers_queue_and_commits(self):
+        steps = yaml.safe_load(CHECKER)["jobs"]["check"]["steps"]
+        for step in steps:
+            name = step.get("name")
+            if name and name not in ("Start from the latest main", "Send diagnostic test ping"):
+                self.assertIn("steps.sync.outputs.skip_publish != 'true'", step.get("if", ""), name)
+
+    def test_each_retry_guards_the_original_inputs_before_copying_results(self):
+        steps = yaml.safe_load(CHECKER)["jobs"]["check"]["steps"]
+        retries = [step["run"] for step in steps if "git push origin HEAD:main" in step.get("run", "")]
+        self.assertEqual(len(retries), 3)
+        for run in retries:
+            self.assertLess(run.index("observation_base=$(git rev-parse HEAD)"), run.index("git commit"))
+            guard = run.index('require_tested_code.py observations "$observation_base" origin/main')
+            self.assertLess(run.index("git fetch"), guard)
+            self.assertLess(guard, run.index("git reset --hard origin/main"))
+        rebuild = next(step["run"] for step in steps if step.get("id") == "rebuild")
+        self.assertLess(rebuild.index("require_tested_code.py observations HEAD origin/main"),
+                        rebuild.index("git reset --hard origin/main"))
 
     def test_publish_steps_skip_when_main_has_untested_code(self):
         wf = yaml.safe_load(CHECKER)
