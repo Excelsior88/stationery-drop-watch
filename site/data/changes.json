@@ -19984,5 +19984,14 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T21:58:11+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "Day-Free A6 book (Japanese)",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-day-free-2027-original-a6",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
