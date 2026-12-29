@@ -20,7 +20,7 @@ const env = {
   PREFS_TOKEN_SECRET: "prefs-test-secret",
   CF_EMAIL_API_TOKEN: "cf-email-token",
   CF_ACCOUNT_ID: "acct-test",
-  MANAGE_EMAIL_FROM: "Stationery Drop Watch <admin@stationerydropwatch.com>",
+  MANAGE_EMAIL_FROM: "admin@stationerydropwatch.com",
   PREFS_TOKENS: memoryPrefsKv(),
 };
 let subscriberTags = [

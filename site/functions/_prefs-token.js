@@ -1,4 +1,5 @@
 // Opaque, expiring, single-use management tokens for /api/email-prefs.
+// Cadence-purpose tokens are no longer minted or accepted.
 // The query string carries only a random reference. The subscriber email lives in
 // the server-side KV record, never in the URL, the token, or logs.
 // Bind PREFS_TOKENS (preferred) or PREFS_NONCES. Callers must fail closed when the
@@ -7,7 +8,7 @@
 // Cache API or isolate memory for nonce enforcement.
 // Never log a token, a payload, an email address, or the secret.
 
-const TOKEN_TTL_SEC = { manage: 24 * 3600, cadence: 7 * 24 * 3600 };
+const TOKEN_TTL_SEC = { manage: 24 * 3600 };
 const TOKEN_RE = /^[0-9a-f]{64}$/;
 const KEY_PREFIX = "prefs:";
 const NONCE_PREFIX = "nonce:";
@@ -73,31 +74,29 @@ async function readWithRetry(store, key) {
   return stored;
 }
 
-export async function mintPrefsToken(env, { email, purpose = "manage", mode = "", ttlSec } = {}) {
+export async function mintPrefsToken(env, { email, purpose = "manage", ttlSec } = {}) {
   const secret = prefsSecret(env);
   if (!secret) return "";
   const store = prefsStore(env);
   if (!store) {
     throw new Error("PREFS token store is not configured");
   }
-  const kind = purpose === "cadence" ? "cadence" : "manage";
-  const ttl = Number.isFinite(ttlSec) ? ttlSec : TOKEN_TTL_SEC[kind];
+  if (purpose && purpose !== "manage") {
+    throw new Error("PREFS token mint only supports manage links");
+  }
+  const ttl = Number.isFinite(ttlSec) ? ttlSec : TOKEN_TTL_SEC.manage;
   const normalized = String(email || "").trim().toLowerCase();
   if (!normalized) {
     throw new Error("PREFS token mint requires an email address");
-  }
-  if (kind === "cadence" && mode !== "daily" && mode !== "instant") {
-    throw new Error("cadence tokens need mode daily or instant");
   }
   const token = randomToken();
   const record = {
     v: 1,
     e: normalized,
-    p: kind,
+    p: "manage",
     exp: Math.floor(Date.now() / 1000) + ttl,
     n: randomNonce(),
   };
-  if (kind === "cadence") record.m = mode;
   const payload = JSON.stringify(record);
   try {
     await store.put(storeKey(token), payload, { expirationTtl: kvTtl(ttl) });
@@ -135,15 +134,13 @@ export async function verifyPrefsToken(env, token) {
   if (!payload || payload.v !== 1 || typeof payload.e !== "string" || typeof payload.n !== "string") {
     return { ok: false, reason: "invalid" };
   }
-  if (payload.p !== "manage" && payload.p !== "cadence") return { ok: false, reason: "invalid" };
-  if (payload.p === "cadence" && payload.m !== "daily" && payload.m !== "instant") return { ok: false, reason: "invalid" };
+  if (payload.p !== "manage") return { ok: false, reason: "invalid" };
   const exp = Number(payload.exp);
   if (!Number.isFinite(exp) || exp <= Math.floor(Date.now() / 1000)) return { ok: false, reason: "expired" };
   return {
     ok: true,
     email: payload.e,
-    purpose: payload.p,
-    mode: payload.m || "",
+    purpose: "manage",
     nonce: payload.n,
     exp,
   };

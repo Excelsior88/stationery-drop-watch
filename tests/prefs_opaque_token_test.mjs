@@ -15,22 +15,20 @@ const env = {
   PREFS_TOKEN_SECRET: "prefs-test-secret",
   CF_EMAIL_API_TOKEN: "cf-email-token",
   CF_ACCOUNT_ID: "acct-test",
-  MANAGE_EMAIL_FROM: "Stationery Drop Watch <admin@stationerydropwatch.com>",
+  MANAGE_EMAIL_FROM: "admin@stationerydropwatch.com",
   PREFS_TOKENS: store,
 };
 
 const manage = await tokens.mintPrefsToken(env, { email: EMAIL, purpose: "manage" });
-const cadence = await tokens.mintPrefsToken(env, { email: EMAIL, purpose: "cadence", mode: "daily" });
 assert.match(manage, /^[0-9a-f]{64}$/);
-assert.match(cadence, /^[0-9a-f]{64}$/);
-assert.notEqual(manage, cadence);
+await assert.rejects(
+  () => tokens.mintPrefsToken(env, { email: EMAIL, purpose: "cadence" }),
+  /only supports manage links/,
+);
 
 const manageLink = tokens.manageUrl(manage);
-const cadenceLink = tokens.manageUrl(cadence);
 assertNoEmailInUrl(assert, manageLink, EMAIL);
-assertNoEmailInUrl(assert, cadenceLink, EMAIL);
 assertNoEmailInUrl(assert, manage, EMAIL);
-assertNoEmailInUrl(assert, cadence, EMAIL);
 assert.equal(manageLink.includes("?token=" + manage), true);
 assert.match(manageLink, /\?token=[0-9a-f]{64}$/);
 
@@ -39,10 +37,18 @@ assert.equal(verifiedManage.ok, true);
 assert.equal(verifiedManage.email, EMAIL.trim().toLowerCase());
 assert.equal(verifiedManage.purpose, "manage");
 
-const verifiedCadence = await tokens.verifyPrefsToken(env, cadence);
-assert.equal(verifiedCadence.ok, true);
-assert.equal(verifiedCadence.purpose, "cadence");
-assert.equal(verifiedCadence.mode, "daily");
+const cadenceToken = "cd".repeat(32);
+await store.put("prefs:" + cadenceToken, JSON.stringify({
+  v: 1,
+  e: EMAIL.trim().toLowerCase(),
+  p: "cadence",
+  m: "daily",
+  exp: Math.floor(Date.now() / 1000) + 3600,
+  n: "ab".repeat(16),
+}), { expirationTtl: 3600 });
+const verifiedCadence = await tokens.verifyPrefsToken(env, cadenceToken);
+assert.equal(verifiedCadence.ok, false);
+assert.equal(verifiedCadence.reason, "invalid");
 
 const stored = [...store.rows.values()].join("\n");
 assert.match(stored, /reader\.name\+alerts@example\.com/);
@@ -50,9 +56,6 @@ assert.equal(stored.includes(manageLink), false);
 const manageWrite = store.writes.find((row) => row.key === "prefs:" + manage);
 assert.ok(manageWrite);
 assert.equal(manageWrite.expirationTtl, 24 * 3600);
-const cadenceWrite = store.writes.find((row) => row.key === "prefs:" + cadence);
-assert.ok(cadenceWrite);
-assert.equal(cadenceWrite.expirationTtl, 7 * 24 * 3600);
 
 const unknown = await tokens.verifyPrefsToken(env, "ab".repeat(32));
 assert.equal(unknown.ok, false);
@@ -76,7 +79,7 @@ await assert.rejects(
 const failing = memoryPrefsKv();
 failing.failPut = true;
 await assert.rejects(
-  () => tokens.mintPrefsToken({ ...env, PREFS_TOKENS: failing }, { email: EMAIL, purpose: "cadence", mode: "instant" }),
+  () => tokens.mintPrefsToken({ ...env, PREFS_TOKENS: failing }, { email: EMAIL, purpose: "manage" }),
   /PREFS token store write failed/,
 );
 
@@ -91,11 +94,13 @@ globalThis.fetch = async (url) => {
   const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
   if (url.includes("siteverify")) return json({ success: true, hostname: "stationerydropwatch.com" });
   if (url.includes("/v4/subscribers?")) return json({ subscribers: [{ id: 7, state: "active", email_address: EMAIL.toLowerCase() }] });
-  if (url.includes("/tags")) return json({ tags: [], pagination: { has_next_page: false } });
+  if (url.includes("/tags")) return json({ tags: [{ id: 26280763, name: "hobonichi" }, { id: 27596425, name: "instant-alerts" }], pagination: { has_next_page: false } });
   if (url.includes("/email/sending/send")) {
     return json({
       success: true,
-      result: { delivered: [EMAIL.toLowerCase()], queued: [], permanent_bounces: [], suppressed_recipients: [] },
+      errors: [],
+      messages: [],
+      result: { message_id: "<test@example.com>", delivered: [], queued: [EMAIL.toLowerCase()], permanent_bounces: [], suppressed_recipients: [] },
     });
   }
   return json({}, 404);
@@ -111,6 +116,12 @@ assert.equal(res.status, 200);
 let html = await res.text();
 assert.doesNotMatch(html, /reader\.name\+alerts@example\.com/i);
 assertNoEmailInUrl(assert, html, EMAIL);
+assert.match(html, />Save</);
+
+res = await get("?token=" + cadenceToken);
+assert.equal(res.status, 400);
+html = await res.text();
+assert.match(html, /incomplete or invalid/);
 
 res = await get("?token=" + expired);
 assert.equal(res.status, 400);
@@ -184,28 +195,48 @@ const post = (fields, useEnv = env) => {
 const isolateStore = memoryPrefsKv();
 const isolateEnv = { ...env, PREFS_TOKENS: isolateStore };
 assert.equal(isolateEnv.PREFS_NONCES, undefined);
-const isolateTok = await tokens.mintPrefsToken(isolateEnv, { email: EMAIL, purpose: "cadence", mode: "daily" });
+const isolateTok = await tokens.mintPrefsToken(isolateEnv, { email: EMAIL, purpose: "manage" });
 const isolateVerified = await tokens.verifyPrefsToken(isolateEnv, isolateTok);
+res = await get("?token=" + isolateTok, isolateEnv);
+html = await res.text();
+const isolateLoaded = (html.match(/name="loaded" value="([^"]*)"/) || [])[1] || "";
 await isolateStore.put("nonce:" + isolateVerified.nonce, "1", { expirationTtl: 60 });
-res = await post([["token", isolateTok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]], isolateEnv);
+res = await post([
+  ["token", isolateTok],
+  ["action", "manage"],
+  ["loaded", isolateLoaded],
+  ["tags[]", "26280763"],
+  ["mode", "instant"],
+  ["cf-turnstile-response", "tok"],
+], isolateEnv);
 html = await res.text();
 assert.equal(res.status, 400);
 assert.match(html, /expired or was already used/);
 
 const nonceGetFail = memoryPrefsKv();
 const nonceGetEnv = { ...env, PREFS_TOKENS: nonceGetFail };
-const nonceGetTok = await tokens.mintPrefsToken(nonceGetEnv, { email: EMAIL, purpose: "cadence", mode: "daily" });
+const nonceGetTok = await tokens.mintPrefsToken(nonceGetEnv, { email: EMAIL, purpose: "manage" });
 nonceGetFail.failGetPrefix = "nonce:";
 res = await get("?token=" + nonceGetTok, nonceGetEnv);
 assert.equal(res.status, 503);
 nonceGetFail.failGetPrefix = "";
 nonceGetFail.failPutPrefix = "nonce:";
-res = await post([["token", nonceGetTok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]], nonceGetEnv);
+res = await get("?token=" + nonceGetTok, nonceGetEnv);
+html = await res.text();
+const nonceLoaded = (html.match(/name="loaded" value="([^"]*)"/) || [])[1] || "";
+res = await post([
+  ["token", nonceGetTok],
+  ["action", "manage"],
+  ["loaded", nonceLoaded],
+  ["tags[]", "26280763"],
+  ["mode", "instant"],
+  ["cf-turnstile-response", "tok"],
+], nonceGetEnv);
 assert.equal(res.status, 503);
 
 const consumeStore = memoryPrefsKv();
 const consumeEnv = { ...env, PREFS_TOKENS: consumeStore };
-const consumeTok = await tokens.mintPrefsToken(consumeEnv, { email: EMAIL, purpose: "cadence", mode: "instant" });
+const consumeTok = await tokens.mintPrefsToken(consumeEnv, { email: EMAIL, purpose: "manage" });
 const consumeVerified = await tokens.verifyPrefsToken(consumeEnv, consumeTok);
 const consumed = await tokens.consumeNonce(consumeEnv, consumeVerified.nonce, consumeVerified.exp, consumeTok);
 assert.equal(consumed.ok, true);

@@ -5,7 +5,6 @@ import path from "node:path";
 import { memoryPrefsKv, assertNoEmailInUrl } from "./memory_prefs_kv.mjs";
 const fn = await import(pathToFileURL(path.resolve(import.meta.dirname, "../site/functions/api/email-prefs.js")).href);
 const tokens = await import(pathToFileURL(path.resolve(import.meta.dirname, "../site/functions/_prefs-token.js")).href);
-const rateLimit = await import(pathToFileURL(path.resolve(import.meta.dirname, "../site/functions/_rate-limit.js")).href);
 
 let calls = [];
 let lookup = { subscribers: [{ id: 7, state: "active", email_address: "a@b.co" }] };
@@ -129,9 +128,9 @@ globalThis.fetch = async (url, init = {}) => {
       messages: [],
       result: {
         message_id: "<test@example.com>",
-        delivered: ["a@b.co"],
+        delivered: [],
         permanent_bounces: [],
-        queued: [],
+        queued: ["a@b.co"],
         suppressed_recipients: [],
       },
     };
@@ -146,7 +145,7 @@ const env = {
   PREFS_TOKEN_SECRET: "prefs-test-secret",
   CF_EMAIL_API_TOKEN: "cf-email-token",
   CF_ACCOUNT_ID: "acct-test",
-  MANAGE_EMAIL_FROM: "Stationery Drop Watch <admin@stationerydropwatch.com>",
+  MANAGE_EMAIL_FROM: "admin@stationerydropwatch.com",
   PREFS_TOKENS: prefsKv,
 };
 const SENT = "If that address is subscribed, a management link is on its way";
@@ -173,7 +172,9 @@ const reset = () => {
   failRemove = false;
   kitWritesNoop = false;
   logs.length = 0;
-  rateLimit.resetRateLimitMemory();
+  for (const key of [...prefsKv.rows.keys()]) {
+    if (String(key).startsWith("manage-limit:")) prefsKv.rows.delete(key);
+  }
 };
 const cfCalls = () => calls.filter((c) => c.url.includes("/email/sending/send"));
 const failRecords = () => prefsKv.writes.filter((row) => String(row.key).startsWith("manage-fail:"));
@@ -204,11 +205,16 @@ const deletedTagIds = () => kitCalls().filter((c) => c.init.method === "DELETE")
 const postedTagIds = () => kitCalls().filter((c) => c.init.method === "POST" && /\/tags\/\d+\/subscribers\/7$/.test(c.url)).map((c) => c.url.match(/tags\/(\d+)/)[1]);
 const createdMirrorNames = () => kitCalls().filter((c) => c.init.method === "POST" && c.url.endsWith("/v4/tags")).map((c) => JSON.parse(c.init.body).name);
 const mint = async (opts) => {
-  const token = await tokens.mintPrefsToken(env, opts);
+  const token = await tokens.mintPrefsToken(env, { email: opts.email, purpose: "manage", ttlSec: opts.ttlSec });
   assertNoEmailInUrl(assert, token, opts.email);
   assertNoEmailInUrl(assert, tokens.manageUrl(token), opts.email);
   return token;
 };
+async function managePost(tok, fields = []) {
+  const html = await (await get("?token=" + encodeURIComponent(tok))).text();
+  const loaded = loadedFrom(html);
+  return post([["token", tok], ["action", "manage"], ["loaded", loaded], ...fields, ["cf-turnstile-response", "tok"]]);
+}
 
 reset();
 let r = await get("");
@@ -257,18 +263,22 @@ assert.match(t, /incomplete or invalid/);
 assert.doesNotMatch(t, /a@b.co/i);
 
 reset();
-const dailyTok = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 27596425, name: "instant-alerts" },
+];
+const dailyTok = await mint({ email: "a@b.co" });
 r = await get("?token=" + encodeURIComponent(dailyTok));
 t = await r.text();
 assert.equal(r.status, 200);
-assert.equal(kitCalls().length, 0);
-assert.match(t, /Switch to once-a-day evening roundup \(8:30 PM ET\)/);
-assert.match(t, /<form method="POST" action="\/api\/email-prefs">/);
+assert.ok(kitCalls().every((c) => c.init.method === "GET"));
+assert.match(t, /Manage existing alerts/);
+assert.match(t, /<form method="POST" action="\/api\/email-prefs"/);
 assert.match(t, /name="token"/);
 assert.doesNotMatch(t, /name="email"/);
 assert.doesNotMatch(t, /a@b.co/);
-assert.match(t, /name="mode" value="daily"/);
-assert.match(t, /Confirm/);
+assert.match(t, />Save</);
+assert.doesNotMatch(t, /Switch to once-a-day evening roundup/);
 assert.match(t, /class="cf-turnstile"/);
 assert.match(t, /data-size="flexible"/);
 assert.doesNotMatch(t, /data-size="compact"/);
@@ -280,12 +290,21 @@ assert.equal(r.headers.get("set-cookie"), null);
 assertStrictOrigin(r);
 
 reset();
-const instantTok = await mint({ email: "a@b.co", purpose: "cadence", mode: "instant" });
-r = await get("?token=" + encodeURIComponent(instantTok));
-t = await r.text();
-assert.equal(r.status, 200);
-assert.equal(kitCalls().length, 0);
-assert.match(t, /Switch back to instant restock alerts/);
+{
+  const cadenceTok = "cd".repeat(32);
+  await prefsKv.put("prefs:" + cadenceTok, JSON.stringify({
+    v: 1, e: "a@b.co", p: "cadence", m: "daily",
+    exp: Math.floor(Date.now() / 1000) + 3600, n: "ab".repeat(16),
+  }), { expirationTtl: 3600 });
+  r = await get("?token=" + cadenceTok);
+  t = await r.text();
+  assert.equal(r.status, 400);
+  assert.match(t, /incomplete or invalid/);
+  assert.doesNotMatch(t, /Switch to once-a-day|Confirm/);
+  r = await post([["token", cadenceTok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+  assert.equal(r.status, 400);
+  assert.equal(kitCalls().filter((c) => c.init.method !== "GET").length, 0);
+}
 
 reset();
 r = await get("?token=not-a-valid-token");
@@ -301,7 +320,7 @@ assert.equal(kitCalls().length, 0);
 assert.doesNotMatch(t, /a@b.co/);
 
 reset();
-const expired = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily", ttlSec: -10 });
+const expired = await mint({ email: "a@b.co", ttlSec: -10 });
 r = await get("?token=" + encodeURIComponent(expired));
 t = await r.text();
 assert.equal(r.status, 400);
@@ -322,31 +341,39 @@ assert.equal(verifyCalls().length, 0);
 
 reset();
 turnstileOk = false;
-r = await post([["token", dailyTok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+r = await managePost(dailyTok, [["tags[]", "26280763"], ["mode", "instant"]]);
 assert.equal(r.status, 400);
-assert.equal(kitCalls().length, 0);
+assert.equal(kitCalls().filter((c) => c.init.method !== "GET").length, 0);
 
 reset();
 turnstileHostname = "stationery-drop-watch.pages.dev";
-r = await post([["token", dailyTok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 27596425, name: "instant-alerts" },
+];
+r = await managePost(dailyTok, [["tags[]", "26280763"], ["mode", "instant"]]);
 assert.equal(r.status, 400);
-assert.equal(kitCalls().length, 0);
+assert.equal(kitCalls().filter((c) => c.init.method !== "GET").length, 0);
 
 reset();
-const dailyTok2 = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
-r = await post([["token", dailyTok2], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 27596425, name: "instant-alerts" },
+];
+const dailyTok2 = await mint({ email: "a@b.co" });
+r = await managePost(dailyTok2, [["tags[]", "26280763"], ["mode", "daily"]]);
 t = await r.text();
 assert.equal(r.status, 200);
 assert.match(t, /Preference saved/);
 assert.equal(verifyCalls().length, 1);
-assert.match(kitCalls()[0].url, /\/v4\/subscribers\?email_address=a%40b.co/);
+assert.ok(kitCalls().some((c) => c.url.includes("/v4/subscribers?email_address=a%40b.co")));
 assert.ok(kitCalls().some((c) => c.url.endsWith("/tags/27596334/subscribers/7") && c.init.method === "POST"));
 assert.ok(kitCalls().some((c) => c.url.endsWith("/tags/27596425/subscribers/7") && c.init.method === "DELETE"));
 assert.doesNotMatch(t, /KIT_API_KEY|X-Kit-Api-Key|TURNSTILE_SECRET|prefs-test-secret/);
 assert.doesNotMatch(t, /a@b.co/);
 
 reset();
-r = await post([["token", dailyTok2], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+r = await post([["token", dailyTok2], ["action", "manage"], ["loaded", "x"], ["tags[]", "26280763"], ["mode", "daily"], ["cf-turnstile-response", "tok"]]);
 t = await r.text();
 assert.equal(r.status, 400);
 assert.match(t, /incomplete or invalid|expired or was already used/);
@@ -358,92 +385,33 @@ assert.equal(prefsKv.rows.has("prefs:" + dailyTok2), false);
   assert.ok(nonceWrite);
   assert.ok(nonceWrite.expirationTtl >= 60);
 }
-assert.equal(kitCalls().length, 0);
 
 reset();
-const instantTok2 = await mint({ email: "a@b.co", purpose: "cadence", mode: "instant" });
-r = await post([["token", instantTok2], ["mode", "instant"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 27596334, name: "daily-roundup" },
+];
+const instantTok2 = await mint({ email: "a@b.co" });
+r = await managePost(instantTok2, [["tags[]", "26280763"], ["mode", "instant"]]);
 assert.equal(r.status, 200);
 assert.ok(postedTagIds().includes("27596425"));
 assert.ok(deletedTagIds().includes("27596334"));
 
-// A cadence token signed for daily cannot switch to instant or invoke manage.
 reset();
 subscriberTags = [
   { id: 26280763, name: "hobonichi" },
   { id: 27596425, name: "instant-alerts" },
 ];
-const dailyOnly = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
-r = await post([["token", dailyOnly], ["mode", "instant"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
-t = await r.text();
-assert.equal(r.status, 400);
-assert.match(t, /incomplete or invalid/);
-assert.equal(kitCalls().length, 0);
-assert.deepEqual(postedTagIds(), []);
-assert.deepEqual(deletedTagIds(), []);
-r = await post([["token", dailyOnly], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
-assert.equal(r.status, 200);
-assert.ok(postedTagIds().includes("27596334"));
-
-reset();
-const dailyManage = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
-r = await post([
-  ["token", dailyManage],
-  ["action", "manage"],
-  ["tags[]", "26280765"],
-  ["mode", "daily"],
-  ["cf-turnstile-response", "tok"],
-]);
-assert.equal(r.status, 400);
-assert.equal(kitCalls().length, 0);
-
-reset();
-subscriberTags = [
-  { id: 26280763, name: "hobonichi" },
-  { id: 26280765, name: "inks" },
-  { id: 27596334, name: "daily-roundup" },
-  { id: 91001, name: "instant:hobonichi" },
-  { id: 91003, name: "instant:inks" },
-  { id: 99999, name: "some-other-tag" },
-];
-const dailyTok3 = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
-r = await post([["token", dailyTok3], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
-assert.equal(r.status, 200);
-assert.deepEqual(deletedTagIds(), ["27596425", "91001", "91003"]);
-assert.ok(!deletedTagIds().includes("26280763"));
-assert.ok(!deletedTagIds().includes("99999"));
-
-reset();
-subscriberTags = [
-  { id: 92001, name: "item:weeks-midnight-blue" },
-  { id: 27596425, name: "instant-alerts" },
-];
-const dailyTok4 = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
-r = await post([["token", dailyTok4], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
-assert.equal(r.status, 200);
-assert.deepEqual(deletedTagIds(), ["27596425"]);
-assert.ok(!deletedTagIds().includes("92001"));
-
-reset();
-subscriberTags = [
-  { id: 26280763, name: "hobonichi" },
-  { id: 27283429, name: "everyday-notebooks" },
-  { id: 27596425, name: "instant-alerts" },
-];
-const instantTok3 = await mint({ email: "a@b.co", purpose: "cadence", mode: "instant" });
-r = await post([["token", instantTok3], ["mode", "instant"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
-assert.equal(r.status, 200);
-assert.deepEqual(createdMirrorNames(), ["instant:hobonichi", "instant:everyday-notebooks"]);
-assert.ok(postedTagIds().includes("91001"));
-assert.ok(postedTagIds().includes("91004"));
-
-reset();
 {
-  const tok = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
+  const tok = await mint({ email: "a@b.co" });
+  const html = await (await get("?token=" + encodeURIComponent(tok))).text();
+  const loaded = loadedFrom(html);
   const f = new FormData();
   f.append("token", tok);
+  f.append("action", "manage");
+  f.append("loaded", loaded);
+  f.append("tags[]", "26280763");
   f.append("mode", "daily");
-  f.append("action", "cadence");
   f.append("cf-turnstile-response", "tok");
   r = await fn.onRequest({
     env,
@@ -457,11 +425,11 @@ reset();
 assert.equal(r.status, 200);
 
 reset();
-r = await post([["token", dailyTok], ["mode", "daily"], ["cf-turnstile-response", "tok"]], { origin: "https://evil.example" });
+r = await post([["token", dailyTok], ["action", "manage"], ["cf-turnstile-response", "tok"]], { origin: "https://evil.example" });
 assert.equal(r.status, 403);
 assert.equal(calls.length, 0);
 reset();
-r = await post([["token", dailyTok], ["mode", "daily"], ["cf-turnstile-response", "tok"]], { origin: "null" });
+r = await post([["token", dailyTok], ["action", "manage"], ["cf-turnstile-response", "tok"]], { origin: "null" });
 assert.equal(r.status, 403);
 assert.equal(calls.length, 0);
 reset();
@@ -469,7 +437,7 @@ r = await fn.onRequest({
   env,
   request: new Request("https://stationerydropwatch.com/api/email-prefs", {
     method: "POST",
-    body: (() => { const f = new FormData(); f.append("token", dailyTok); f.append("mode", "daily"); f.append("cf-turnstile-response", "tok"); return f; })(),
+    body: (() => { const f = new FormData(); f.append("token", dailyTok); f.append("action", "manage"); f.append("cf-turnstile-response", "tok"); return f; })(),
   }),
 });
 assert.equal(r.status, 403);
@@ -477,8 +445,9 @@ assert.equal(calls.length, 0);
 
 reset();
 lookup = { subscribers: [] };
-const unknownTok = await mint({ email: "nobody@example.com", purpose: "cadence", mode: "daily" });
-r = await post([["token", unknownTok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+subscriberTags = [];
+const unknownTok = await mint({ email: "nobody@example.com" });
+r = await managePost(unknownTok, [["tags[]", "26280763"], ["mode", "instant"]]);
 t = await r.text();
 assert.equal(r.status, 200);
 assert.match(t, /Preference saved/);
@@ -489,8 +458,8 @@ assert.doesNotMatch(t, /not subscribed|no subscriber|unknown/i);
 for (const state of ["cancelled", "inactive", "bounced", "complained"]) {
   reset();
   lookup = { subscribers: [{ id: 7, state, email_address: "a@b.co" }] };
-  const tok = await mint({ email: "a@b.co", purpose: "cadence", mode: "instant" });
-  r = await post([["token", tok], ["mode", "instant"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+  const tok = await mint({ email: "a@b.co" });
+  r = await managePost(tok, [["tags[]", "26280763"], ["mode", "instant"]]);
   t = await r.text();
   assert.equal(r.status, 200, state);
   assert.equal(kitCalls().filter((c) => c.init.method === "POST" || c.init.method === "DELETE").length, 0, state);
@@ -498,19 +467,25 @@ for (const state of ["cancelled", "inactive", "bounced", "complained"]) {
 }
 
 reset();
-r = await post([["token", "bogus"], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+r = await post([["token", "bogus"], ["action", "manage"], ["cf-turnstile-response", "tok"]]);
 assert.equal(r.status, 400);
 assert.equal(kitCalls().length, 0);
 
 reset();
-lookupStatus = 500;
-const failTok = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
-r = await post([["token", failTok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 27596425, name: "instant-alerts" },
+];
+const failTok = await mint({ email: "a@b.co" });
+{
+  const html = await (await get("?token=" + encodeURIComponent(failTok))).text();
+  const loaded = loadedFrom(html);
+  lookupStatus = 500;
+  r = await post([["token", failTok], ["action", "manage"], ["loaded", loaded], ["tags[]", "26280763"], ["mode", "daily"], ["cf-turnstile-response", "tok"]]);
+}
 t = await r.text();
 assert.equal(r.status, 502);
-assert.match(t, /Request a new management link/);
-assert.match(t, /already been used/);
-assert.doesNotMatch(t, /try again in a few minutes/i);
+assert.match(t, /couldn(?:'|&#39;)t update that preference/);
 assert.doesNotMatch(t, /KIT_API_KEY|X-Kit-Api-Key|TURNSTILE_SECRET/);
 
 // Unsigned email+mode POST must not change Kit tags.
@@ -764,6 +739,11 @@ assert.ok(logs.every((line) => !/a@b\.co/i.test(line) && !/token=/i.test(line) &
   assert.doesNotMatch(recorded.key, /last$/);
   assert.doesNotMatch(recorded.value, /a@b\.co/i);
   assert.equal(prefsKv.rows.has("manage-fail:last"), false);
+  const parsed = JSON.parse(recorded.value);
+  assert.equal(parsed.reason, "cf_email_rejected");
+  assert.equal(parsed.status, 500);
+  assert.ok(parsed.at);
+  assert.equal("email" in parsed, false);
 }
 
 reset();
@@ -1137,8 +1117,8 @@ subscriberTags = [
   { id: 91001, name: "instant:hobonichi" },
 ];
 kitWritesNoop = true;
-const noopCadenceTok = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
-r = await post([["token", noopCadenceTok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+const noopCadenceTok = await mint({ email: "a@b.co" });
+r = await managePost(noopCadenceTok, [["tags[]", "26280763"], ["mode", "daily"]]);
 t = await r.text();
 assert.equal(r.status, 502);
 assert.match(t, /Request a new management link/);
@@ -1148,10 +1128,11 @@ assert.ok(!subscriberTags.some((tag) => tag.id === 27596334));
 
 reset();
 {
-  const isolateTok = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
+  const isolateTok = await mint({ email: "a@b.co" });
   const verified = await tokens.verifyPrefsToken(env, isolateTok);
+  const isolateLoaded = loadedFrom(await (await get("?token=" + encodeURIComponent(isolateTok))).text());
   await prefsKv.put("nonce:" + verified.nonce, "1", { expirationTtl: 90 });
-  r = await post([["token", isolateTok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+  r = await post([["token", isolateTok], ["action", "manage"], ["loaded", isolateLoaded], ["tags[]", "26280763"], ["mode", "daily"], ["cf-turnstile-response", "tok"]]);
   t = await r.text();
   assert.equal(r.status, 400);
   assert.match(t, /expired or was already used/);
@@ -1160,7 +1141,7 @@ reset();
 
 reset();
 {
-  const failGetTok = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
+  const failGetTok = await mint({ email: "a@b.co" });
   prefsKv.failGetPrefix = "nonce:";
   r = await get("?token=" + encodeURIComponent(failGetTok));
   assert.equal(r.status, 503);
@@ -1170,32 +1151,24 @@ reset();
 
 reset();
 {
-  const failPutTok = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
+  const failPutTok = await mint({ email: "a@b.co" });
+  const loadedFailPut = loadedFrom(await (await get("?token=" + encodeURIComponent(failPutTok))).text());
   prefsKv.failPutPrefix = "nonce:";
-  r = await post([["token", failPutTok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]]);
+  r = await post([["token", failPutTok], ["action", "manage"], ["loaded", loadedFailPut], ["tags[]", "26280763"], ["mode", "instant"], ["cf-turnstile-response", "tok"]]);
   t = await r.text();
   assert.equal(r.status, 503);
   assert.match(t, /unavailable just now/);
-  assert.equal(kitCalls().length, 0);
+  assert.equal(kitCalls().filter((c) => c.init.method === "POST" || c.init.method === "DELETE").length, 0);
   prefsKv.failPutPrefix = "";
 }
 
-// Origin header from a same-origin form POST is accepted for request, cadence, and manage.
+// Origin header from a same-origin form POST is accepted for request and manage.
 reset();
 r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]], {
   origin: "https://stationerydropwatch.com",
 });
 assert.equal(r.status, 200);
 assert.match(await r.text(), /Check your email/);
-
-reset();
-{
-  const tok = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
-  r = await post([["token", tok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]], {
-    origin: "https://stationerydropwatch.com",
-  });
-  assert.equal(r.status, 200);
-}
 
 reset();
 subscriberTags = [
@@ -1323,7 +1296,7 @@ reset();
 reset();
 {
   const beforeSend = cfCalls().length;
-  for (let i = 0; i < rateLimit.RECIPIENT_RATE_LIMIT.LIMIT; i++) {
+  for (let i = 0; i < 3; i++) {
     r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
     t = await r.text();
     assert.equal(r.status, 200);
@@ -1336,17 +1309,43 @@ reset();
   assert.match(t, /If that address is subscribed, a management link is on its way/);
   assert.equal(cfCalls().length, sentAfterLimit);
   assert.ok(sentAfterLimit > beforeSend);
+  const limitKeys = [...prefsKv.rows.keys()].filter((key) => String(key).startsWith("manage-limit:"));
+  assert.equal(limitKeys.length, 1);
+  assert.doesNotMatch(limitKeys[0], /a@b\.co/i);
+  assert.match(limitKeys[0], /^manage-limit:[0-9a-f]{64}$/);
+  const limitWrite = prefsKv.writes.filter((row) => String(row.key).startsWith("manage-limit:")).at(-1);
+  assert.equal(limitWrite.expirationTtl, 3600);
   r = await post([["action", "request"], ["email", "other@example.com"], ["cf-turnstile-response", "tok"]]);
   assert.equal(r.status, 200);
 }
 
 reset();
+cfSendStatus = 400;
+cfSendPayload = {
+  success: false,
+  errors: [{ code: 10205, message: "email.sending.error.email.recipient_suppressed" }],
+  messages: [],
+  result: null,
+};
+r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
+assert.equal(r.status, 200);
+assert.ok(logs.some((line) => /cf_email_suppressed/.test(line)));
+{
+  const recorded = JSON.parse(failRecords().at(-1).value);
+  assert.equal(recorded.reason, "cf_email_suppressed");
+  assert.equal(recorded.status, 400);
+  assert.equal(recorded.code, 10205);
+  assert.ok(recorded.at);
+  assert.deepEqual(Object.keys(recorded).sort(), ["at", "code", "reason", "status"]);
+}
+
+reset();
 r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]], {}, {
   ...env,
-  MANAGE_EMAIL_FROM: "admin@stationerydropwatch.com",
+  MANAGE_EMAIL_FROM: "Stationery Drop Watch <admin@stationerydropwatch.com>",
 });
-assert.equal(r.status, 200);
-assert.equal(JSON.parse(cfCalls()[0].init.body).from, "admin@stationerydropwatch.com");
+assert.equal(r.status, 503);
+assert.equal(cfCalls().length, 0);
 
 reset();
 r = await fn.onRequest({

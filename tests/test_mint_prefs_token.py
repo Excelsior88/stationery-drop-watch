@@ -54,20 +54,17 @@ class MintPrefsTokenTests(unittest.TestCase):
     def test_token_and_urls_never_contain_the_email(self):
         store = MemoryStore()
         manage = mint_prefs_token.mint(EMAIL, "prefs-test-secret", "manage", store=store)
-        cadence = mint_prefs_token.mint(EMAIL, "prefs-test-secret", "cadence", "daily", 60, store=store)
         self.assertRegex(manage, r"^[0-9a-f]{64}$")
-        self.assertRegex(cadence, r"^[0-9a-f]{64}$")
         manage_url = f"https://stationerydropwatch.com/api/email-prefs?token={manage}"
-        cadence_url = f"https://stationerydropwatch.com/api/email-prefs?token={cadence}"
-        for token, url in ((manage, manage_url), (cadence, cadence_url)):
-            for needle in email_needles(EMAIL):
-                self.assertNotIn(needle, token)
-                self.assertNotIn(needle, url)
+        for needle in email_needles(EMAIL):
+            self.assertNotIn(needle, manage)
+            self.assertNotIn(needle, manage_url)
         record = json.loads(store.rows[mint_prefs_token.KEY_PREFIX + manage])
         self.assertEqual(record["e"], EMAIL.lower())
         self.assertEqual(record["p"], "manage")
-        cadence_record = json.loads(store.rows[mint_prefs_token.KEY_PREFIX + cadence])
-        self.assertEqual(cadence_record["m"], "daily")
+        self.assertNotIn("m", record)
+        with self.assertRaises(mint_prefs_token.PrefsMintError):
+            mint_prefs_token.mint(EMAIL, "prefs-test-secret", "cadence", store=store)
 
     def test_store_write_failure_does_not_return_a_token(self):
         store = MemoryStore()

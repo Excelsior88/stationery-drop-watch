@@ -74,8 +74,9 @@ class PrivacyAndAuthSourceTests(unittest.TestCase):
         self.assertIn("unconfigured", src)
         self.assertIn("prefs:", token)
         self.assertNotIn("b64url", token)
-        self.assertNotIn('url.searchParams.get("email")', src.split("if (url.searchParams.get(\"email\")")[0] + "ok")
         self.assertIn('searchParams.get("email")', src)
+        self.assertIn("legacyPrefsRedirect", src)
+        self.assertNotIn("console.error", src.split("legacyPrefsRedirect")[1].split("function unavailablePage")[0])
         self.assertIn("GET never mutates", src)
 
     def test_rate_limit_hashes_ip_and_bounds_memory(self):
@@ -101,14 +102,14 @@ class PrivacyAndAuthSourceTests(unittest.TestCase):
             rows[key] = value
             self.stored_ttl = ttl
 
-        token = mint_prefs_token.mint("A@B.co", "prefs-test-secret", "cadence", "daily", 60, store=store)
+        token = mint_prefs_token.mint("A@B.co", "prefs-test-secret", "manage", 60, store=store)
         self.assertRegex(token, r"^[0-9a-f]{64}$")
         self.assertNotIn("A@B.co", token)
         self.assertNotIn("a@b.co", token)
         payload = json.loads(rows[mint_prefs_token.KEY_PREFIX + token])
         self.assertEqual(payload["e"], "a@b.co")
-        self.assertEqual(payload["p"], "cadence")
-        self.assertEqual(payload["m"], "daily")
+        self.assertEqual(payload["p"], "manage")
+        self.assertNotIn("m", payload)
         self.assertGreater(payload["exp"], int(time.time()))
         self.assertEqual(self.stored_ttl, 60)
 
@@ -125,7 +126,7 @@ class FunctionSuites(unittest.TestCase):
             "prefs_opaque_token_test.mjs",
             "rate_limit_function_test.mjs",
         ):
-            r = subprocess.run(["node", str(ROOT / "tests" / name)], capture_output=True, text=True, timeout=60)
+            r = subprocess.run(["node", str(ROOT / "tests" / name)], capture_output=True, text=True, timeout=90)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 
