@@ -1,9 +1,19 @@
 /** Drive the real shop-list and tracker filters in Chrome. The fixture is synthetic. */
+import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 const puppeteer = createRequire(import.meta.url)("puppeteer-core");
 
-const chrome = process.env.CHROME || "/usr/local/bin/google-chrome";
+const chrome = [
+  process.env.CHROME,
+  "/usr/local/bin/google-chrome",
+  "/usr/bin/google-chrome",
+  "/usr/bin/google-chrome-stable",
+  "/usr/bin/chromium",
+  "/usr/bin/chromium-browser",
+].filter(Boolean).find((candidate) => existsSync(candidate))
+  || process.env.CHROME
+  || "/usr/local/bin/google-chrome";
 const base = process.env.FIXTURE_ORIGIN;
 const failures = [];
 

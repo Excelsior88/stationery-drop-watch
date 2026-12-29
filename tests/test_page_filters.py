@@ -21,6 +21,41 @@ from unittest import mock
 import scripts.build_site as site
 
 ROOT = Path(__file__).resolve().parents[1]
+PAGE_FILTER_BROWSER_REQUIRED = "SDW_REQUIRE_PAGE_FILTER_BROWSER"
+PAGE_FILTER_BROWSER_MISSING = "Chrome or puppeteer-core is not available"
+PAGE_FILTER_CHROME_CANDIDATES = (
+    "/usr/local/bin/google-chrome",
+    "/usr/bin/google-chrome",
+    "/usr/bin/google-chrome-stable",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+)
+
+
+def page_filter_browser_chrome():
+    configured = os.environ.get("CHROME")
+    if configured:
+        return configured
+    for candidate in PAGE_FILTER_CHROME_CANDIDATES:
+        if Path(candidate).exists():
+            return candidate
+    return PAGE_FILTER_CHROME_CANDIDATES[0]
+
+
+def page_filter_browser_modules():
+    return os.environ.get("NODE_PATH", "/tmp/qa-browser/node_modules")
+
+
+def page_filter_browser_ready(chrome=None, modules=None):
+    chrome = page_filter_browser_chrome() if chrome is None else chrome
+    modules = page_filter_browser_modules() if modules is None else modules
+    chrome_ok = Path(chrome).exists()
+    puppeteer_ok = any((Path(part) / "puppeteer-core").exists() for part in modules.split(os.pathsep) if part)
+    return chrome_ok and puppeteer_ok
+
+
+def page_filter_browser_required():
+    return os.environ.get(PAGE_FILTER_BROWSER_REQUIRED) == "1"
 
 
 class PageFilterMarkupTests(unittest.TestCase):
@@ -585,10 +620,12 @@ class PageFilterMarkupTests(unittest.TestCase):
 
 class PageFilterBrowserTests(unittest.TestCase):
     def test_chrome_filters_search_reset_and_back(self):
-        chrome = os.environ.get("CHROME", "/usr/local/bin/google-chrome")
-        modules = os.environ.get("NODE_PATH", "/tmp/qa-browser/node_modules")
-        if not Path(chrome).exists() or not any((Path(p) / "puppeteer-core").exists() for p in modules.split(os.pathsep)):
-            self.skipTest("Chrome or puppeteer-core is not available")
+        chrome = page_filter_browser_chrome()
+        modules = page_filter_browser_modules()
+        if not page_filter_browser_ready(chrome, modules):
+            if page_filter_browser_required():
+                self.fail(PAGE_FILTER_BROWSER_MISSING + " (required for the shop filter browser test)")
+            self.skipTest(PAGE_FILTER_BROWSER_MISSING)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         out = Path(tmp.name)
@@ -673,3 +710,52 @@ class PageFilterBrowserTests(unittest.TestCase):
             server.wait(timeout=5)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertIn("browser page filters ok", run.stdout)
+        sys.stdout.write(run.stdout)
+        if run.stderr:
+            sys.stdout.write(run.stderr)
+        sys.stdout.flush()
+
+
+class PageFilterBrowserDependencyTests(unittest.TestCase):
+    missing_env = {
+        "CHROME": "/no/such/sdw-page-filter-chrome",
+        "NODE_PATH": "/no/such/sdw-page-filter-modules",
+    }
+
+    def _run_browser_test(self, extra_env):
+        env = dict(self.missing_env)
+        env.update(extra_env)
+        with mock.patch.dict(os.environ, env, clear=False):
+            if PAGE_FILTER_BROWSER_REQUIRED not in extra_env:
+                os.environ.pop(PAGE_FILTER_BROWSER_REQUIRED, None)
+            case = PageFilterBrowserTests("test_chrome_filters_search_reset_and_back")
+            result = unittest.TestResult()
+            case.run(result)
+        return result
+
+    def test_missing_browser_deps_skip_when_not_required(self):
+        result = self._run_browser_test({})
+        self.assertEqual(len(result.skipped), 1)
+        self.assertEqual(result.failures, [])
+        self.assertEqual(result.errors, [])
+        self.assertIn(PAGE_FILTER_BROWSER_MISSING, result.skipped[0][1])
+
+    def test_missing_browser_deps_fail_when_required(self):
+        result = self._run_browser_test({PAGE_FILTER_BROWSER_REQUIRED: "1"})
+        self.assertEqual(result.skipped, [])
+        self.assertEqual(result.errors, [])
+        self.assertEqual(len(result.failures), 1)
+        self.assertIn(PAGE_FILTER_BROWSER_MISSING, result.failures[0][1])
+        self.assertIn("required for the shop filter browser test", result.failures[0][1])
+
+    def test_regression_workflow_requires_the_shop_filter_browser(self):
+        tests = (ROOT / ".github/workflows/tests.yml").read_text()
+        checker = (ROOT / ".github/workflows/check-and-deploy.yml").read_text()
+        self.assertIn('SDW_REQUIRE_PAGE_FILTER_BROWSER: "1"', tests)
+        self.assertIn("puppeteer-core@26.3.0", tests)
+        self.assertIn("python -m pytest tests -q", tests)
+        self.assertIn("Shop filter browser regression", tests)
+        self.assertIn("--capture=no", tests)
+        self.assertNotIn("SDW_REQUIRE_PAGE_FILTER_BROWSER", checker)
+        self.assertNotIn("puppeteer-core", checker)
+        self.assertNotIn("qa-browser", checker)
