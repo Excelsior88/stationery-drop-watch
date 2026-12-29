@@ -149,7 +149,7 @@ def mint(
         raise PrefsMintError("PREFS_TOKEN_SECRET is unset")
     if purpose and purpose != "manage":
         raise PrefsMintError("only manage tokens can be minted")
-    lifetime = ttl if ttl is not None else TOKEN_TTL_SEC["manage"]
+    lifetime = min(ttl, TOKEN_TTL_SEC["manage"]) if ttl is not None else TOKEN_TTL_SEC["manage"]
     normalized = email.strip().lower()
     if not normalized:
         raise PrefsMintError("email is required")
@@ -179,7 +179,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--email", required=True)
     parser.add_argument("--purpose", choices=("manage",), default="manage")
-    parser.add_argument("--ttl", type=int, default=None)
+    parser.add_argument("--ttl", type=int, default=None, help="Lifetime in seconds, capped at 86400 (1 day)")
     args = parser.parse_args()
     secret = os.environ.get("PREFS_TOKEN_SECRET", "")
     if not secret.strip():

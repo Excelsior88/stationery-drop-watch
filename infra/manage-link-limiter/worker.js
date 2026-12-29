@@ -3,16 +3,23 @@
 const WINDOW_MS = 60 * 60 * 1000;
 const LIMIT = 3;
 
+// A bare 204 from the old reservation-only Worker cannot confirm a claim.
+function acknowledge(result) {
+  return new Response(null, { status: 204, headers: { "X-SDW-Link-Result": result } });
+}
+
 export class ManageLinkLimiter {
   constructor(ctx) {
     this.storage = ctx.storage;
   }
 
   async fetch(request) {
-    const path = new URL(request.url).pathname;
+    const url = new URL(request.url);
+    const path = url.pathname;
     if (path === "/consume") {
-      if (request.method !== "POST") return new Response(null, { status: 405 });
-      return this.consume(new URL(request.url).searchParams.get("exp"));
+      // Keep POST for older Pages deployments while the Worker rolls out first.
+      if (request.method !== "PUT" && request.method !== "POST") return new Response(null, { status: 405 });
+      return this.consume(url.searchParams.get("exp"));
     }
     if (path === "/used") {
       if (request.method !== "GET" && request.method !== "POST") {
@@ -20,9 +27,10 @@ export class ManageLinkLimiter {
       }
       return this.used();
     }
+    if (path !== "/reserve") return new Response(null, { status: 404 });
     if (request.method !== "POST") return new Response(null, { status: 405 });
     const allowed = await this.update(true);
-    return new Response(null, { status: allowed ? 204 : 429 });
+    return allowed ? acknowledge("reserved") : new Response(null, { status: 429 });
   }
 
   async alarm() {
@@ -36,20 +44,21 @@ export class ManageLinkLimiter {
   async consume(expRaw) {
     const exp = Number(expRaw);
     const now = Math.floor(Date.now() / 1000);
-    if (!Number.isFinite(exp) || exp <= now) return new Response(null, { status: 400 });
+    if (!expRaw || !Number.isFinite(exp)) return new Response(null, { status: 400 });
+    if (exp <= now) return new Response(null, { status: 410 });
     // SQLite-backed storage.kv is synchronous. Claim the marker before any await
     // so a second request on this object cannot also observe it as unused.
     if (this.markerActive(now)) return new Response(null, { status: 409 });
     this.storage.kv.put("used", exp);
     await this.storage.setAlarm(exp * 1000);
-    return new Response(null, { status: 204 });
+    return acknowledge("consumed");
   }
 
   async used() {
     const now = Math.floor(Date.now() / 1000);
     if (!this.markerActive(now)) {
       if (this.storage.kv.get("used") != null) await this.storage.deleteAll();
-      return new Response(null, { status: 204 });
+      return acknowledge("unused");
     }
     return new Response(null, { status: 409 });
   }

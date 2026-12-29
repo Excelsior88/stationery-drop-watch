@@ -66,6 +66,15 @@ class MintPrefsTokenTests(unittest.TestCase):
         with self.assertRaises(mint_prefs_token.PrefsMintError):
             mint_prefs_token.mint(EMAIL, "prefs-test-secret", "cadence", store=store)
 
+    def test_custom_lifetime_caps_both_expiry_and_kv_storage_at_one_day(self):
+        for requested, expected in ((90, 90), (86400, 86400), (172800, 86400)):
+            with self.subTest(ttl=requested), mock.patch.object(mint_prefs_token.time, "time", return_value=1000):
+                store = MemoryStore()
+                token = mint_prefs_token.mint(EMAIL, "prefs-test-secret", ttl=requested, store=store)
+                record = json.loads(store.rows[mint_prefs_token.KEY_PREFIX + token])
+                self.assertEqual(record["exp"], 1000 + expected)
+                self.assertEqual(store.ttl, expected)
+
     def test_store_write_failure_does_not_return_a_token(self):
         store = MemoryStore()
         store.fail = True

@@ -54,6 +54,10 @@ export function manageLimiter(env) {
   return limiter;
 }
 
+export function limiterAcknowledged(response, result) {
+  return response.status === 204 && response.headers.get("X-SDW-Link-Result") === result;
+}
+
 function storeKey(token) {
   return KEY_PREFIX + token;
 }
@@ -118,7 +122,7 @@ export async function mintPrefsToken(env, { email, purpose = "manage", ttlSec } 
   if (purpose && purpose !== "manage") {
     throw new Error("PREFS token mint only supports manage links");
   }
-  const ttl = Number.isFinite(ttlSec) ? ttlSec : TOKEN_TTL_SEC.manage;
+  const ttl = Number.isFinite(ttlSec) ? Math.min(ttlSec, TOKEN_TTL_SEC.manage) : TOKEN_TTL_SEC.manage;
   const normalized = String(email || "").trim().toLowerCase();
   if (!normalized) {
     throw new Error("PREFS token mint requires an email address");
@@ -206,10 +210,12 @@ export async function consumeNonce(env, nonce, exp, token) {
       env,
       usedObjectName(id),
       "/consume?exp=" + encodeURIComponent(String(exp)),
-      { method: "POST" },
+      // Pre-acknowledgement Workers reject PUT before writing a marker.
+      { method: "PUT" },
     );
     if (response.status === 409) return { ok: false, reason: "used" };
-    if (response.status !== 204) return { ok: false, reason: "unavailable" };
+    if (response.status === 410) return { ok: false, reason: "expired" };
+    if (!limiterAcknowledged(response, "consumed")) return { ok: false, reason: "unavailable" };
   } catch (err) {
     if (err && err.reason === "unconfigured") return { ok: false, reason: "unconfigured" };
     return { ok: false, reason: "unavailable" };
@@ -233,7 +239,7 @@ export async function nonceConsumed(env, nonce) {
   try {
     const response = await limiterFetch(env, usedObjectName(id), "/used", { method: "GET" });
     if (response.status === 409) return { consumed: true };
-    if (response.status !== 204) return { consumed: true, reason: "unavailable" };
+    if (!limiterAcknowledged(response, "unused")) return { consumed: true, reason: "unavailable" };
   } catch (err) {
     if (err && err.reason === "unconfigured") return { consumed: true, reason: "unconfigured" };
     return { consumed: true, reason: "unavailable" };

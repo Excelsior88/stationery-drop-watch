@@ -1340,6 +1340,7 @@ reset();
   reset();
   for (const override of [{ TURNSTILE_SECRET: undefined }, { TURNSTILE_SECRET: "  " }, { MANAGE_LINK_LIMITER: undefined }]) {
     const config = { ...env, ...override };
+    const before = failRecords().length;
     const form = await get("", config);
     assert.equal(form.status, 503);
     assert.doesNotMatch(await form.text(), /<form/);
@@ -1347,6 +1348,15 @@ reset();
     assert.equal(head.status, 503);
     assert.equal(head.body, null);
     assert.equal((await requestLink("a@b.co", config)).status, 503);
+    if (!config.MANAGE_LINK_LIMITER) {
+      const failures = failRecords().slice(before);
+      assert.equal(failures.length, 3); // GET, HEAD, POST
+      for (const row of failures) {
+        assert.equal(JSON.parse(row.value).reason, "limiter_unavailable");
+        assert.equal(row.expirationTtl, 30 * 86400);
+        assert.doesNotMatch(row.value, /a@b\.co/i);
+      }
+    }
   }
   for (const fetch of [async () => { throw new Error("storage failed"); }, async () => new Response(null, { status: 500 })]) {
     const broken = { idFromName: key => key, get: () => ({ fetch }) };
@@ -1365,9 +1375,83 @@ reset();
 {
   const token = await mint({ email: "a@b.co" });
   const config = { ...env, MANAGE_LINK_LIMITER: undefined, CF_EMAIL_API_TOKEN: undefined };
+  const before = failRecords().length;
   assert.equal((await get("?token=" + token, config)).status, 503);
+  assert.equal((await post([["action", "manage"], ["token", token], ["cf-turnstile-response", "tok"]], {}, config)).status, 503);
+  const failures = failRecords().slice(before);
+  assert.equal(failures.length, 2);
+  for (const row of failures) {
+    assert.equal(JSON.parse(row.value).reason, "consume_unavailable");
+    assert.equal(row.value.includes(token), false);
+  }
+  assert.equal(kitCalls().length, 0);
   assert.equal((await get("?token=" + token, { ...env, CF_EMAIL_API_TOKEN: undefined })).status, 200);
   assert.equal((await get("?token=" + token, { ...config, TURNSTILE_SECRET: "" })).status, 503);
+}
+
+// Older Workers may acknowledge any POST as a reservation. A bare 204 or the
+// wrong operation must never authorize a save, delete a token, or send a link.
+reset();
+{
+  const token = await mint({ email: "a@b.co" });
+  const loaded = loadedFrom(await (await get("?token=" + token)).text());
+  const save = [["action", "manage"], ["token", token], ["loaded", loaded],
+    ["tags[]", "26280763"], ["cf-turnstile-response", "tok"]];
+  for (const result of [null, "reserved"]) {
+    const operations = [];
+    const limiter = {
+      idFromName: key => key,
+      get: () => ({ fetch: async (url, init) => {
+        operations.push([new URL(url).pathname, init.method]);
+        return new Response(null, {
+          status: 204, headers: result ? { "X-SDW-Link-Result": result } : {},
+        });
+      } }),
+    };
+    const config = { ...env, MANAGE_LINK_LIMITER: limiter };
+    if (!result) {
+      const request = [["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]];
+      assert.equal((await post(request, {}, config)).status, 503);
+      assert.equal(cfCalls().length, 0);
+    }
+    assert.equal((await get("?token=" + token, config)).status, 503);
+    const before = failRecords().length;
+    assert.equal((await post(save, {}, config)).status, 503);
+    assert.deepEqual(operations.at(-1), ["/consume", "PUT"]);
+    assert.equal(failRecords().length, before + 1);
+    assert.equal(JSON.parse(failRecords().at(-1).value).reason, "consume_unavailable");
+    assert.equal(prefsKv.rows.has("prefs:" + token), true);
+  }
+  assert.ok(kitCalls().every(c => c.init.method === "GET"));
+}
+
+// Expire the token between Pages verification and the Durable Object claim.
+reset();
+{
+  const token = await mint({ email: "a@b.co" });
+  const loaded = loadedFrom(await (await get("?token=" + token)).text());
+  const limiter = memoryManageLimiter();
+  const advanceOnClaim = {
+    idFromName: limiter.idFromName,
+    get: id => ({ fetch: async (url, init) => {
+      const originalNow = Date.now;
+      try {
+        const exp = Number(new URL(url).searchParams.get("exp"));
+        Date.now = () => exp * 1000;
+        return await limiter.get(id).fetch(url, init);
+      } finally {
+        Date.now = originalNow;
+      }
+    } }),
+  };
+  const before = failRecords().length;
+  const response = await post([["action", "manage"], ["token", token], ["loaded", loaded],
+    ["tags[]", "26280763"], ["cf-turnstile-response", "tok"]], {}, { ...env, MANAGE_LINK_LIMITER: advanceOnClaim });
+  assert.equal(response.status, 400);
+  assert.match(await response.text(), /expired or was already used/);
+  assert.equal(failRecords().length, before);
+  assert.ok(kitCalls().every(c => c.init.method === "GET"));
+  assert.equal([...limiter.objects.values()][0].storage.kv.get("used"), undefined);
 }
 
 // Each accepted request expires independently. Alarms clean up idle objects.
@@ -1507,10 +1591,11 @@ reset();
   const stub = limiter.get("used:" + nonce);
   const object = limiter.objects.get("used:" + nonce);
   const exp = Math.floor(Date.now() / 1000) + 120;
-  const consume = async () => (await stub.fetch("https://limiter.internal/consume?exp=" + exp, { method: "POST" })).status;
+  const consume = async (method) => (await stub.fetch("https://limiter.internal/consume?exp=" + exp, { method })).status;
   const used = async () => (await stub.fetch("https://limiter.internal/used", { method: "GET" })).status;
   assert.equal(await used(), 204);
-  const raced = await Promise.all(Array.from({ length: 8 }, consume));
+  // Old and new Pages deployments must compete for the same marker.
+  const raced = await Promise.all(Array.from({ length: 8 }, (_, i) => consume(i % 2 ? "PUT" : "POST")));
   assert.equal(raced.filter((status) => status === 204).length, 1);
   assert.equal(raced.filter((status) => status === 409).length, 7);
   assert.equal(await used(), 409);

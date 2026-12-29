@@ -59,6 +59,16 @@ const manageWrite = store.writes.find((row) => row.key === "prefs:" + manage);
 assert.ok(manageWrite);
 assert.equal(manageWrite.expirationTtl, 24 * 3600);
 
+for (const [ttlSec, expected] of [[90, 90], [86400, 86400], [172800, 86400]]) {
+  const start = Math.floor(Date.now() / 1000);
+  const token = await tokens.mintPrefsToken(env, { email: EMAIL, ttlSec });
+  const write = store.writes.at(-1);
+  assert.equal(write.key, "prefs:" + token);
+  assert.equal(write.expirationTtl, expected);
+  const { exp } = JSON.parse(write.value);
+  assert.ok(exp >= start + expected && exp <= Math.floor(Date.now() / 1000) + expected);
+}
+
 const unknown = await tokens.verifyPrefsToken(env, "ab".repeat(32));
 assert.equal(unknown.ok, false);
 assert.equal(unknown.reason, "invalid");
