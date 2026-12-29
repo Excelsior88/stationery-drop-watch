@@ -102,7 +102,8 @@ class PrivacyCopyTests(unittest.TestCase):
         self.assertIn("email delivery stats", self.text)
         self.assertIn("sets no cookies and runs no ad trackers", self.text)
         self.assertNotIn("Buttondown", self.text)  # Dec 8: move to Kit finished, old list deleted
-        self.assertIn("Clicking unsubscribe stops future alerts by placing your address on a suppression list so we don't re-email you, whereas emailing admin@stationerydropwatch.com permanently deletes your record.", self.text)
+        self.assertIn("Clicking unsubscribe stops future alerts by placing your address on a suppression list so we don't re-email you, whereas emailing admin@stationerydropwatch.com permanently deletes your record from Kit.", self.text)
+        self.assertIn("If you email admin@stationerydropwatch.com , we delete your record from Kit completely. The short-lived management-link and delivery records described below expire on their own schedules, and we'll remove a Cloudflare suppression entry for your address if you ask.", self.text)
         self.assertIn("We never sell, rent, or share subscriber emails.", self.text)
         self.assertIn("Alerts run on your consent", self.text)
         self.assertIn("request access, export, or permanent deletion", self.text)
