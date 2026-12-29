@@ -61,6 +61,8 @@ const manageRes = await fn.onRequest({
 });
 assert.equal(manageRes.status, 200);
 const manageHtml = await manageRes.text();
+const prefsScript = manageHtml.match(/<script src="(\/assets\/email-prefs\.js\?v=[a-f0-9]+)"/)?.[1];
+assert.ok(prefsScript, "the management page must load a versioned preferences script");
 const publicRes = await fn.onRequest({ env, request: new Request("https://stationerydropwatch.com/api/email-prefs") });
 const publicHtml = await publicRes.text();
 
@@ -68,12 +70,19 @@ const server = createServer(async (req, res) => {
   const url = new URL(req.url, "http://127.0.0.1");
   if (url.pathname === "/assets/email-prefs.js") {
     res.writeHead(200, { "content-type": "text/javascript; charset=utf-8" });
-    res.end(clientJs);
+    // Simulate the previous cached script which cannot process a confirmed save.
+    res.end(req.url === prefsScript ? clientJs : "/* previous client */");
     return;
   }
   if (url.pathname === "/public") {
     res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
     res.end(publicHtml);
+    return;
+  }
+  if (url.pathname === "/saved") {
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    res.end(`<p id="confirmed-watch-items" data-items='["original-a6-en"]' hidden></p>
+      <script src="${prefsScript}" defer></script>`);
     return;
   }
   res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
@@ -188,6 +197,8 @@ const { targetId } = await send("Target.createTarget", { url: "about:blank" });
 const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
 await send("Page.enable", {}, sessionId);
 await send("Runtime.enable", {}, sessionId);
+await send("Network.enable", {}, sessionId);
+await send("Network.setBlockedURLs", { urls: ["https://*"] }, sessionId);
 
 async function goto(url) {
   await send("Page.navigate", { url }, sessionId);
@@ -385,6 +396,8 @@ async function overflowAt(width, height, pathName) {
   assert.equal(imported.dailyDisabled, true);
   assert.match(imported.summary, /Original A6|original-a6-en/);
   assert.match(imported.summary, /Instant alerts/);
+  assert.equal(await evaluate('JSON.parse(localStorage.getItem("sdw-draft-watchlist"))[0].id'), "original-a6-en",
+    "import alone does not retire the draft");
 
   await evaluate(`(() => {
     document.querySelector('#selected-item-list input[value="original-a6-en"]').checked = false;
@@ -411,6 +424,25 @@ async function overflowAt(width, height, pathName) {
   })`);
   assert.equal(capped.count, 10);
   assert.equal(capped.limitHidden, false);
+
+  const draftState = () => evaluate(`({
+    draft: JSON.parse(localStorage.getItem("sdw-draft-watchlist")),
+    cadence: localStorage.getItem("sdw-draft-cadence"),
+    notice: !document.getElementById("confirmed-watch-items").hidden
+  })`);
+  await evaluate(`localStorage.setItem("sdw-draft-cadence", "daily");
+    localStorage.setItem("sdw-draft-watchlist", JSON.stringify([
+      {id:"original-a6-en"}, {id:"weeks-midnight-blue", label:"Added later"}
+    ]))`);
+  await goto(origin + "/saved");
+  assert.deepEqual(await draftState(), {
+    draft: [{id:"weeks-midnight-blue", label:"Added later"}], cadence: "daily", notice: true
+  });
+  await goto(origin + "/saved");
+  assert.equal((await draftState()).notice, false, "no matching item means no cleanup notice");
+  await evaluate(`localStorage.setItem("sdw-draft-watchlist", JSON.stringify([{id:"original-a6-en"}]))`);
+  await goto(origin + "/saved");
+  assert.deepEqual(await draftState(), { draft: null, cadence: null, notice: true });
 
   for (const [w, h] of [[1280, 800], [390, 844], [320, 568]]) {
     const manageView = await overflowAt(w, h, "/manage");

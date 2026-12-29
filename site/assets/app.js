@@ -388,13 +388,17 @@
     try {
       const raw = JSON.parse(localStorage.getItem(WATCH_KEY) || "[]");
       if (!Array.isArray(raw)) return;
+      watchedItems.length = 0;
       raw.slice(0, ITEM_WATCH_LIMIT).forEach(it => {
         if (it && it.id && !watchedItems.some(x => x.id === it.id)) watchedItems.push({ id: String(it.id), label: String(it.label || it.id) });
       });
     } catch (e) {}
   }
   function saveDraftWatch() {
-    try { localStorage.setItem(WATCH_KEY, JSON.stringify(watchedItems.map(it => ({ id: it.id, label: it.label })))); }
+    try {
+      if (watchedItems.length) localStorage.setItem(WATCH_KEY, JSON.stringify(watchedItems));
+      else localStorage.removeItem(WATCH_KEY);
+    }
     catch (e) {}
   }
   loadDraftWatch();
@@ -1391,27 +1395,30 @@
   window.addEventListener("resize", queuePin);
   queuePin();
   window.DropWatchPin = { nearbyCount: () => nearbyWraps.size, pinTableHeads };
-  // Restock-alert signup: Cloudflare Turnstile (anti-spam) + our own /api/subscribe. Without JavaScript the form still
-  // posts to /api/subscribe and gets a plain result page (which says the anti-spam check needs JavaScript).
+  // Keep the hosted signup visible until the local form is ready to handle verification.
   const signupForms = document.querySelectorAll("form[data-turnstile]");
   if (signupForms.length) {
-    const ts = document.createElement("script");
-    ts.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-    ts.async = true; ts.defer = true;
-    document.head.appendChild(ts);
+    let verificationScript;
+    const loadVerification = () => {
+      if (verificationScript || window.turnstile) return;
+      const ts = document.createElement("script");
+      ts.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+      ts.async = true; ts.defer = true;
+      ts.onerror = () => { ts.remove(); verificationScript = null; };
+      verificationScript = ts;
+      document.head.appendChild(ts);
+    };
+    loadVerification();
     signupForms.forEach(form => {
       const status = form.querySelector(".signup-status");
       const btn = form.querySelector("button[type=submit]");
-      const expandSignup = (opts) => {
-        const box = document.getElementById("alerts");
-        const disclosure = box && box.querySelector("details.signup-disclosure");
+      const say = (msg, ok) => {
+        status.textContent = msg;
+        status.hidden = false;
+        status.dataset.state = ok ? "ok" : "error";
+        const disclosure = form.closest("details.signup-disclosure");
         if (disclosure) disclosure.open = true;
-        if (opts && opts.scroll && box) {
-          if (window.DropWatchRevealHash) window.DropWatchRevealHash(box);
-          else box.scrollIntoView({ block: "start" });
-        }
       };
-      const say = (msg, ok) => { status.textContent = msg; status.hidden = false; status.dataset.state = ok ? "ok" : "error"; expandSignup(); };
       // Kit only lets people who unsubscribed rejoin through its own form. The link is built here from this fixed URL,
       // never from the server reply; the reply only says whether to show it (rejoin: true on every success).
       const KIT_REJOIN = "https://stationery-drop-watch.kit.com/ada05fa216";
@@ -1421,33 +1428,79 @@
         status.append(" Unsubscribed before? ", a, ".");
       };
       const tokenOf = () => (form.querySelector("[name=cf-turnstile-response]") || {}).value || "";
+      const choices = payload => {
+        const fields = [...payload].filter(([key]) => key !== "cf-turnstile-response");
+        return JSON.stringify([draftScope, fields]);
+      };
+      form.addEventListener("input", () => { if (!btn.disabled) status.hidden = true; });
       form.addEventListener("submit", async e => {
         e.preventDefault();
         if (btn.disabled) return;
         const watchingItem = draftScope === "draft" && watchedItems.length > 0;
-        if (draftScope === "ask" && watchedItems.length) { say("Choose the saved watchlist draft or this tracker before you subscribe.", false); return; }
+        if (draftScope === "ask" && watchedItems.length) {
+          say("Choose your saved watchlist or trackers before you subscribe.", false);
+          form.querySelector(".draft-scope-use").focus();
+          return;
+        }
         if (!watchingItem && ![...form.querySelectorAll("input[name='tags[]']")].some(c => c.checked)) { say("Pick at least one tracker so we know what to email you about.", false); return; }
-        btn.disabled = true; status.hidden = true;
-        for (let i = 0; i < 40 && !tokenOf(); i++) await new Promise(r => setTimeout(r, 250));
+        // Take one snapshot. The widget may add its hidden input after submission starts.
+        const payload = new FormData(form);
+        const submitted = choices(payload);
+        const changed = () => choices(new FormData(form)) !== submitted;
+        if (watchingItem) payload.delete("tags[]");
+        else { payload.delete("item"); payload.delete("items[]"); }
+        payload.set("cadence", watchingItem ? "instant" : (payload.get("cadence") === "daily" ? "daily" : "instant"));
+        btn.disabled = true;
+        status.hidden = true;
         try {
-          const payload = new FormData(form);
-          const picked = form.querySelector("input[name=cadence]:checked");
-          payload.set("cadence", watchingItem ? "instant" : (picked && picked.value === "daily" ? "daily" : "instant"));
+          if (!tokenOf()) {
+            loadVerification();
+            say("Waiting for verification...", true);
+            for (let i = 0; i < 40 && !tokenOf() && !changed(); i++) await new Promise(r => setTimeout(r, 250));
+          }
+          if (changed()) {
+            say("Your choices changed during verification. Nothing was sent. Review your choices and try again.", false);
+            return;
+          }
+          const token = tokenOf();
+          if (!token) {
+            say("Verification didn't finish. Your choices are still here. Select Notify me to retry or ", false);
+            const link = document.createElement("a");
+            link.href = KIT_REJOIN; link.target = "_blank"; link.rel = "noopener";
+            link.textContent = "sign up on Kit";
+            status.append(link, " using the options there. Tracker, watchlist and delivery choices here won't transfer.");
+            return;
+          }
+          payload.set("cf-turnstile-response", token);
+          say("Sending your request...", true);
           const res = await fetch(form.action, { method: "POST", body: payload, headers: { Accept: "application/json" } });
           const data = await res.json().catch(() => ({}));
           say(data.message || "Something went wrong. Please try again.", !!data.ok);
-          if (data.ok && data.rejoin === true) addRejoin();
           if (data.ok) {
-            form.querySelector("input[type=email]").value = "";
-            watchedItems.splice(0, watchedItems.length);
-            draftScope = "";
-            try { localStorage.removeItem(WATCH_KEY); localStorage.removeItem(CADENCE_KEY); } catch (e) {}
-            if (typeof renderWatch === "function") renderWatch();
+            // Existing addresses get the same response even when nothing was applied.
+            const manage = document.createElement("a");
+            manage.href = "/api/email-prefs";
+            manage.textContent = "Manage existing alerts";
+            status.append(" Already subscribed? ", manage, " to update your choices.");
+            if (data.rejoin === true) addRejoin();
+            if (watchedItems.length) status.append(" Your watchlist draft is still here.");
+            if (changed()) {
+              status.append(" Your later edits weren't sent.");
+            } else {
+              form.querySelector("input[type=email]").value = "";
+              if (watchedItems.length) { draftScope = "ask"; renderWatch(); }
+            }
           }
-        } catch (_) { say("We couldn't reach the server. Please try again.", false); }
-        if (window.turnstile) { try { window.turnstile.reset(); } catch (_) {} }
-        btn.disabled = false;
+        } catch (_) {
+          say("We couldn't reach the server. Please try again.", false);
+        } finally {
+          if (window.turnstile) { try { window.turnstile.reset(); } catch (_) {} }
+          btn.disabled = false;
+          const bounds = form.getBoundingClientRect();
+          if (bounds.top < innerHeight && bounds.bottom > 0) status.scrollIntoView({ block: "nearest" });
+        }
       });
+      form.closest(".signup-strip").classList.add("signup-ready");
     });
     const signupForm = document.querySelector("form.kit-signup-form");
     const writeItemFields = () => {
@@ -1469,6 +1522,7 @@
     };
     const renderWatch = (opts) => {
       if (!signupForm) return;
+      if (!signupForm.querySelector("button[type=submit]").disabled) signupForm.querySelector(".signup-status").hidden = true;
       const watch = signupForm.querySelector(".item-watch");
       const count = signupForm.querySelector(".item-watch-count");
       const chips = signupForm.querySelector(".item-watch-chips");
@@ -1481,12 +1535,16 @@
       const watching = n > 0 && draftScope === "draft";
       const scopeBox = signupForm.querySelector(".draft-scope");
       if (scopeBox) {
-        scopeBox.hidden = !asking;
+        scopeBox.hidden = !n;
+        scopeBox.querySelector(".draft-scope-use").setAttribute("aria-pressed", String(watching));
+        scopeBox.querySelector(".draft-scope-tracker").setAttribute("aria-pressed", String(draftScope === "tracker"));
+        scopeBox.querySelector(".draft-scope-discard").hidden = watching;
         const detail = scopeBox.querySelector(".draft-scope-detail");
         if (detail) {
+          detail.hidden = !asking;
           const names = watchedItems.map(it => it.label).join(", ");
           detail.textContent = asking
-            ? ("Saved draft: " + n + " item" + (n === 1 ? "" : "s") + (names ? " (" + names + ")" : "") + ". Using the draft submits instant alerts for those items only. Using this tracker submits the tracker boxes below.")
+            ? ("Choose instant alerts for your saved watchlist (" + names + ") or alerts for the trackers below.")
             : "";
         }
       }
@@ -1530,11 +1588,10 @@
           const prev = localStorage.getItem(CADENCE_KEY);
           if (prev === "daily" && daily) { daily.checked = true; if (instant) instant.checked = false; }
           if (prev === "instant" && instant) { instant.checked = true; if (daily) daily.checked = false; }
-          localStorage.removeItem(CADENCE_KEY);
+          if (!n) localStorage.removeItem(CADENCE_KEY);
         } catch (e) {}
       }
       writeItemFields();
-      saveDraftWatch();
       syncAlertButtons();
       syncDraftBar();
       updateSignupSummary();
@@ -1563,7 +1620,7 @@
         return;
       }
       if (draftScope === "ask" && watchedItems.length) {
-        summary.textContent = "Choose the saved watchlist draft or this tracker before you subscribe.";
+        summary.textContent = "Choose your saved watchlist or trackers before you subscribe.";
         return;
       }
       const names = [...signupForm.querySelectorAll("input[name='tags[]']:checked")].map(box => (box.parentElement && box.parentElement.textContent || "").trim()).filter(Boolean);
@@ -1598,6 +1655,7 @@
         return;
       }
       watchedItems.push({ id: item, label: label || item });
+      saveDraftWatch();
       draftScope = "draft";
       renderWatch();
       confirmNear(btn, "Added to draft watchlist.");
@@ -1609,6 +1667,7 @@
       const idx = watchedItems.findIndex(it => it.id === item);
       if (idx < 0) return;
       watchedItems.splice(idx, 1);
+      saveDraftWatch();
       document.querySelectorAll("[data-alert-item]").forEach(btn => {
         if ((btn.getAttribute("data-alert-item") || "") !== item) return;
         const note = btn.parentElement && btn.parentElement.querySelector(".watch-confirm");
@@ -1622,6 +1681,7 @@
     };
     const clearWatchedItems = () => {
       watchedItems.splice(0, watchedItems.length);
+      saveDraftWatch();
       draftScope = "";
       document.querySelectorAll(".watch-confirm").forEach(note => note.remove());
       renderWatch();
@@ -1639,35 +1699,16 @@
         removeWatchedItem(remove.getAttribute("data-remove-item") || "", remove);
         return;
       }
-      const review = ev.target.closest && ev.target.closest(".item-watch-review");
-      if (review) {
-        ev.preventDefault();
-        const box = document.getElementById("alerts") || signupForm;
-        const disclosure = box && box.querySelector && box.querySelector("details.signup-disclosure");
-        if (disclosure) disclosure.open = true;
-        if (box) {
-          if (window.DropWatchRevealHash) window.DropWatchRevealHash(box);
-          else box.scrollIntoView({ block: "start" });
-        }
-        return;
-      }
       const clear = ev.target.closest && ev.target.closest(".item-watch-clear");
       if (clear) {
         ev.preventDefault();
         clearWatchedItems();
         return;
       }
-      const useDraft = ev.target.closest && ev.target.closest(".draft-scope-use");
-      if (useDraft) {
+      const choice = ev.target.closest && ev.target.closest(".draft-scope-use, .draft-scope-tracker");
+      if (choice) {
         ev.preventDefault();
-        draftScope = "draft";
-        renderWatch();
-        return;
-      }
-      const useTracker = ev.target.closest && ev.target.closest(".draft-scope-tracker");
-      if (useTracker) {
-        ev.preventDefault();
-        draftScope = "tracker";
+        draftScope = choice.classList.contains("draft-scope-use") ? "draft" : "tracker";
         renderWatch();
         return;
       }
@@ -1680,6 +1721,9 @@
     if (signupForm) {
       signupForm.addEventListener("change", ev => {
         const t = ev.target;
+        if (t && t.name === "cadence" && watchedItems.length && draftScope !== "draft") {
+          try { localStorage.setItem(CADENCE_KEY, t.value); } catch (_) {}
+        }
         if (t && (t.name === "cadence" || t.name === "tags[]")) updateSignupSummary();
       });
     }
@@ -1694,8 +1738,13 @@
       const box = document.getElementById("alerts");
       if (!box) return;
       ev.preventDefault();
+      const menu = link.closest("details.nav-menu");
+      if (menu) menu.open = false;
       const disclosure = box.querySelector("details.signup-disclosure");
-      if (disclosure) disclosure.open = true;
+      if (disclosure) {
+        disclosure.open = true;
+        disclosure.querySelector("summary").focus({ preventScroll: true });
+      }
       if (location.hash !== "#alerts") history.pushState(null, "", location.pathname + location.search + "#alerts");
       if (window.DropWatchRevealHash) window.DropWatchRevealHash(box);
       else box.scrollIntoView({ block: "start" });
@@ -1706,6 +1755,17 @@
       if (disclosure) disclosure.open = true;
       if (box && window.DropWatchRevealHash) window.DropWatchRevealHash(box);
     }
+    // A verified save in another tab or while this page was cached can remove draft items.
+    const refreshDraft = () => {
+      const before = JSON.stringify(watchedItems);
+      loadDraftWatch();
+      if (JSON.stringify(watchedItems) === before) return;
+      draftScope = "";
+      document.querySelectorAll(".watch-confirm").forEach(note => note.remove());
+      renderWatch();
+    };
+    window.addEventListener("storage", e => { if (e.key === WATCH_KEY || e.key === null) refreshDraft(); });
+    window.addEventListener("pageshow", e => { if (e.persisted) refreshDraft(); });
     renderWatch();
   }
   // Homepage Just restocked: All shows the first 3 rows; In stock now shows up to 3 matching

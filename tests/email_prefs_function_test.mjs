@@ -1,11 +1,21 @@
 // Runs site/functions/api/email-prefs.js against a mocked fetch (no network). Exit code 1 on any failed check.
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { memoryManageLimiter } from "./memory_manage_limiter.mjs";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 import { memoryPrefsKv, assertNoEmailInUrl } from "./memory_prefs_kv.mjs";
 const fn = await import(pathToFileURL(path.resolve(import.meta.dirname, "../site/functions/api/email-prefs.js")).href);
 const tokens = await import(pathToFileURL(path.resolve(import.meta.dirname, "../site/functions/_prefs-token.js")).href);
+
+const prefsClient = await readFile(new URL("../site/assets/email-prefs.js", import.meta.url));
+const prefsVersion = createHash("sha256").update(prefsClient).digest("hex").slice(0, 12);
+function assertCurrentPrefsScript(html) {
+  const urls = [...html.matchAll(/<script src="(\/assets\/email-prefs\.js[^"]*)"/g)].map(match => match[1]);
+  assert.deepEqual(urls, [`/assets/email-prefs.js?v=${prefsVersion}`],
+    `Update PREFS_SCRIPT to match the browser client (?v=${prefsVersion})`);
+}
 
 let calls = [];
 let lookup = { subscribers: [{ id: 7, state: "active", email_address: "a@b.co" }] };
@@ -467,6 +477,13 @@ assert.match(t, /Preference saved/);
 assert.match(t, /If this address is on our restock list/);
 assert.equal(kitCalls().filter((c) => c.init.method !== "GET").length, 0);
 assert.doesNotMatch(t, /not subscribed|no subscriber|unknown/i);
+assert.doesNotMatch(t, /confirmed-watch-items/);
+
+const missingItemsTok = await mint({ email: "nobody@example.com", purpose: "manage" });
+r = await managePost(missingItemsTok, [["items[]", "original-a6-en"], ["mode", "instant"]]);
+t = await r.text();
+assert.equal(r.status, 200);
+assert.doesNotMatch(t, /confirmed-watch-items/, "a neutral reply cannot erase an unverified draft");
 
 for (const state of ["cancelled", "inactive", "bounced", "complained"]) {
   reset();
@@ -570,6 +587,7 @@ const manageTok = await mint({ email: "a@b.co", purpose: "manage" });
 r = await get("?token=" + encodeURIComponent(manageTok));
 t = await r.text();
 assert.equal(r.status, 200);
+assertCurrentPrefsScript(t);
 assert.ok(kitCalls().every((c) => c.init.method === "GET"));
 assert.match(t, /Manage existing alerts/);
 assert.match(t, /name="tags\[\]" value="26280763" checked/);
@@ -620,6 +638,7 @@ r = await post([
 assert.equal(r.status, 200);
 assert.ok(postedTagIds().includes("26280765"));
 assert.ok(postedTagIds().includes("27596334"));
+assert.doesNotMatch(await r.text(), /confirmed-watch-items/, "tracker-only save leaves saved items alone");
 
 // R8: a failed Kit lookup must not render an editable Save form, and a follow-up POST cannot wipe unseen tags.
 reset();
@@ -802,6 +821,7 @@ const failSaveTok = await mint({ email: "a@b.co", purpose: "manage" });
 r = await get("?token=" + encodeURIComponent(failSaveTok));
 t = await r.text();
 const loadedFailSave = loadedFrom(t);
+assert.doesNotMatch(t, /confirmed-watch-items/);
 failAddAfter = 1;
 r = await post([
   ["token", failSaveTok],
@@ -816,6 +836,7 @@ t = await r.text();
 assert.equal(r.status, 502);
 assert.match(t, /We couldn(?:'|&#39;)t finish updating those preferences/);
 assert.match(t, /Some changes may already have been applied/);
+assert.doesNotMatch(t, /confirmed-watch-items/);
 assert.match(t, /Request a new management link/);
 assert.match(t, /already been used/);
 assert.equal((t.match(/already been used/g) || []).length, 1);
@@ -941,6 +962,12 @@ r = await post([
 ]);
 assert.equal(r.status, 200);
 assert.ok(createdMirrorNames().includes("item:original-a6-en"));
+t = await r.text();
+assert.match(t, /id="confirmed-watch-items"/);
+assertCurrentPrefsScript(t);
+assert.deepEqual(JSON.parse(t.match(/data-items="([^"]+)"/)[1].replaceAll("&quot;", '"')).sort(),
+  ["original-a6-en", "weeks-midnight-blue"]);
+assert.ok(!t.includes(namedTok) && !t.includes("a@b.co"));
 
 reset();
 subscriberTags = [
@@ -961,6 +988,7 @@ r = await post([
 t = await r.text();
 assert.equal(r.status, 400);
 assert.match(t, /isn(?:'|&#39;)t one we currently monitor/);
+assert.doesNotMatch(t, /confirmed-watch-items/);
 assert.equal(kitCalls().filter((c) => c.init.method === "POST" || c.init.method === "DELETE").length, 0);
 
 // SDW-09: more than 10 held items are all shown and are not deleted on a refused save.

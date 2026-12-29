@@ -22,6 +22,8 @@ const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const TURNSTILE_SITEKEY = "0x4AAAAAAGM1G3F90gZdAcnK";
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 const HOME = "https://stationerydropwatch.com/";
+// First 12 hex digits of the client file's SHA-256. The function test checks both pages.
+const PREFS_SCRIPT = '<script src="/assets/email-prefs.js?v=1a4d7899dfad" defer></script>';
 const ITEM_RE = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
 const ADD_MATCH_LIMIT = 25;
 const CF_EMAIL_SEND_TIMEOUT_MS = 8000;
@@ -337,7 +339,7 @@ ${overLimit}
   <p class="prefs-summary" id="prefs-summary" aria-live="polite">${esc(effectiveSummary(selection))}</p>
   <button class="btn" type="submit">Save</button>
 </form>
-<script src="/assets/email-prefs.js" defer></script>`;
+${PREFS_SCRIPT}`;
 }
 
 function logManageSend(reason, status) {
@@ -770,6 +772,7 @@ export async function onRequest(context) {
     return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.expired)}</p>`);
   }
 
+  let receipt = "";
   try {
     const found = await findSubscriberByEmail(env, verified.email);
     if (found.error) return saveFailedResponse();
@@ -795,10 +798,15 @@ export async function onRequest(context) {
         console.error(JSON.stringify({ event: "prefs_save_failed", reason: "unconfirmed" }));
         return saveFailedResponse();
       }
+      // Only a verified save with a matching read-back can retire local draft items.
+      if (items.length) {
+        receipt = `<p id="confirmed-watch-items" data-items="${esc(JSON.stringify(items))}" hidden></p>
+${PREFS_SCRIPT}`;
+      }
     }
   } catch (_) {
     console.error(JSON.stringify({ event: "prefs_save_failed", reason: "exception" }));
     return saveFailedResponse();
   }
-  return page(200, "Preference saved", `<h1>Preference saved</h1><p>${esc(MSG.saved)}</p>`);
+  return page(200, "Preference saved", `<h1>Preference saved</h1><p>${esc(MSG.saved)}</p>${receipt}`);
 }
