@@ -839,7 +839,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:47:02+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -855,7 +855,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:47:07+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -871,7 +871,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:50:24+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -925,7 +925,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:50:34+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -979,7 +979,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:50:40+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1030,7 +1030,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:50:53+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1082,7 +1082,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:14+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1134,7 +1134,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:19+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1190,7 +1190,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:30+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1246,7 +1246,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:38+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1298,7 +1298,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:43+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1354,7 +1354,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:56+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1412,7 +1412,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:01+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1470,7 +1470,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:07+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1524,7 +1524,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:12+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1571,7 +1571,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:17+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1625,7 +1625,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:23+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1681,7 +1681,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:28+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1735,7 +1735,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:33+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1788,7 +1788,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:39+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1846,7 +1846,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:44+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1898,7 +1898,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:49+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1950,7 +1950,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:55+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2004,7 +2004,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:32+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2056,7 +2056,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:37+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2110,7 +2110,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:42+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2164,7 +2164,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:48+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2217,7 +2217,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:53+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2273,7 +2273,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:58+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2325,7 +2325,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:03+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2377,7 +2377,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:09+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2433,7 +2433,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:14+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [],
@@ -2449,7 +2449,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:19+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2501,7 +2501,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:25+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2555,7 +2555,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:30+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2609,7 +2609,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:35+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2667,7 +2667,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:41+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2725,7 +2725,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:46+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2777,7 +2777,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:51+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [],
@@ -2793,7 +2793,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:56+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2844,7 +2844,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:02+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2896,7 +2896,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:07+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [],
@@ -2912,7 +2912,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:12+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [],
@@ -2928,7 +2928,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:18+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2975,7 +2975,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:23+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3031,7 +3031,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:36+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3083,7 +3083,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:41+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3141,7 +3141,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:47+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3193,7 +3193,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:52+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [],
@@ -3209,7 +3209,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:57+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3263,7 +3263,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T18:14:48+00:00",
    "confirmed_at": "2026-12-27T23:24:40+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [
@@ -3321,7 +3321,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-28T04:33:10+00:00",
    "confirmed_at": "2026-12-28T05:09:40+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3337,7 +3337,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-28T19:00:24+00:00",
    "confirmed_at": "2026-12-28T19:38:31+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [
@@ -3389,7 +3389,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-28T19:00:32+00:00",
    "confirmed_at": "2026-12-28T19:38:31+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3405,7 +3405,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-28T19:00:37+00:00",
    "confirmed_at": "2026-12-28T19:38:31+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3421,7 +3421,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-28T19:31:13+00:00",
    "confirmed_at": "2026-12-28T20:07:22+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3437,7 +3437,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T00:11:23+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [
@@ -3461,7 +3461,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T00:12:47+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3477,7 +3477,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T00:13:10+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3493,7 +3493,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T00:13:20+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3509,7 +3509,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T00:14:15+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [
@@ -3533,7 +3533,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T08:33:58+00:00",
    "confirmed_at": "2026-12-29T09:11:18+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3566,7 +3566,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T08:34:31+00:00",
    "confirmed_at": "2026-12-29T09:11:18+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3601,7 +3601,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T08:34:42+00:00",
    "confirmed_at": "2026-12-29T09:11:18+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3653,7 +3653,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T08:35:13+00:00",
    "confirmed_at": "2026-12-29T09:11:18+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3715,7 +3715,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T08:35:37+00:00",
    "confirmed_at": "2026-12-29T09:11:18+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3775,7 +3775,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T08:35:42+00:00",
    "confirmed_at": "2026-12-29T09:11:18+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3837,7 +3837,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T08:35:50+00:00",
    "confirmed_at": "2026-12-29T09:11:18+00:00",
-   "last_seen_gone": "2026-12-29T10:18:10+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3880,6 +3880,43 @@
     }
    ],
    "candidates_checked_at": "2026-12-29T09:11:18+00:00"
+  },
+  "https://minimaru.com/products/hobonichi-techo-weeks-cover-alettone-sweets-4580812710138": {
+   "url": "https://minimaru.com/products/hobonichi-techo-weeks-cover-alettone-sweets-4580812710138",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "canonical": "weeks-cover-alettone-sweets",
+   "label": "Weeks cover · Alettone: Sweets",
+   "source_title": "Hobonichi Techo Weeks Cover - Alettone: Sweets",
+   "status": "gone",
+   "first_seen_gone": "2026-12-29T10:09:27+00:00",
+   "confirmed_at": "2026-12-29T11:13:51+00:00",
+   "last_seen_gone": "2026-12-29T11:13:51+00:00",
+   "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-alettone-sweets-4580812709200",
+     "title": "Hobonichi Techo A5 Cousins Planner Cover - Alettone: Sweets",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs",
+      "product type differs"
+     ]
+    },
+    {
+     "url": "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-alettone-sweets-4580812708920",
+     "title": "Hobonichi Techo A6 Original Planner Cover - Alettone: Sweets",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs",
+      "product type differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-29T11:13:51+00:00"
   }
  },
  "events": [
@@ -5798,6 +5835,20 @@
     "https://cultpens.com/products/leuchtturm1917-softcover-notebook-b6-dusty-rose",
     "https://cultpens.com/products/leuchtturm1917-master-classic-dusty-rose",
     "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-411-medium-a5-dusty-rose"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-29T11:13:51+00:00",
+   "kind": "gone",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "label": "Weeks cover · Alettone: Sweets",
+   "url": "https://minimaru.com/products/hobonichi-techo-weeks-cover-alettone-sweets-4580812710138",
+   "first_seen_gone": "2026-12-29T10:09:27+00:00",
+   "candidates": [
+    "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-alettone-sweets-4580812709200",
+    "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-alettone-sweets-4580812708920"
    ],
    "review": "pending"
   }

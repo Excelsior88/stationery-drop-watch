@@ -19684,5 +19684,78 @@
   "url": "https://takenotestore.ca/products/hobonichi-2027-planner-weeks-eng-yoshie-watanabe-petit-bloom",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T10:54:20+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T10:54:38+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-yumi-kitagishi-white-cat-wallpaper-english",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-29T10:55:45+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks Mega · Bow & Tie: Candy Dream",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-mega-planner-bow-tie-candy-dream-english",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-29T10:56:36+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "A6 cover · Colors: Blue Parasol",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-a6-original-cover-colors-blue-parasol",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-29T10:56:44+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "A5 cover · Yumi Kitagishi: White Cat Village",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-a5-cousin-cover-yumi-kitagishi-white-cat-village",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-29T10:56:57+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "A5 cover · Colors: Mango Latte",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-a5-cousin-cover-colors-mango-latte",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-29T10:57:10+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks cover · minä perhonen: felice (Blue)",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-weeks-cover-mina-perhonen-felice-blue",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-29T11:05:02+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weekly Planner & Notebook Dotted Medium (A5) 2027 · Indigo",
+  "url": "https://hunterpaperco.com/products/leuchtturm-2027-a5-hardcover-diary-weekly-planner-notebook-dotted?variant=56914978505090",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
