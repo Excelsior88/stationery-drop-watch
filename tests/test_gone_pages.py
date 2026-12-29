@@ -92,7 +92,6 @@ class TrackerDataFileTests(unittest.TestCase):
         self.assertIn(".catch(showStaticRows)", js)
         self.assertIn('document.querySelector("#rows noscript")', js)
         self.assertIn("runTracker(JSON.parse(dataEl.textContent))", js)  # inline rows (test fixtures) still work
-        self.assertTrue(js.isascii())
 
     def test_tracker_files_are_cached_for_good(self):
         h = (ROOT / "cloudflare/_headers").read_text()

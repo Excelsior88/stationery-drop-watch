@@ -1,4 +1,5 @@
 /** PR 3: per-listing filter matching, draft watchlist storage, and Just restocked preview. */
+const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
@@ -15,11 +16,12 @@ function ok(name) {
   console.log("ok  " + name);
 }
 
-function loadApp() {
+function loadApp(justFeed) {
+  const events = new EventTarget();
   const store = {};
   const document = {
     getElementById: () => null,
-    querySelector: () => null,
+    querySelector: selector => selector === ".just-restocks" ? justFeed : null,
     querySelectorAll: () => [],
     addEventListener() {},
     documentElement: { style: { setProperty() {} } },
@@ -35,7 +37,8 @@ function loadApp() {
     console,
     setTimeout,
     clearTimeout,
-    addEventListener() {},
+    addEventListener: events.addEventListener.bind(events),
+    dispatchEvent: events.dispatchEvent.bind(events),
     matchMedia() { return { matches: false }; },
     localStorage: {
       getItem: (k) => (k in store ? store[k] : null),
@@ -51,7 +54,32 @@ function loadApp() {
   return context;
 }
 
-const ctx = loadApp();
+// Supply the feed before app.js runs so it registers its real change and hash handlers.
+function classList() {
+  const names = new Set();
+  return {
+    add: name => names.add(name),
+    remove: name => names.delete(name),
+    contains: name => names.has(name),
+    toggle: (name, on) => on ? names.add(name) : names.delete(name),
+  };
+}
+const inStock = new EventTarget();
+inStock.checked = false;
+const items = ["sold_out", "sold_out", "unknown", "in_stock"].map(status => ({
+  getAttribute: name => name === "data-now" ? status : null,
+  classList: classList(),
+}));
+const feed = {
+  classList: classList(),
+  querySelector: selector => selector === ".restock-in" ? inStock : null,
+  querySelectorAll(selector) {
+    if (selector === ".feed-item") return items;
+    if (selector === "input[name='hub-restocks-view']") return [inStock];
+    return [];
+  },
+};
+const ctx = loadApp(feed);
 const F = ctx.DropWatchFilters;
 if (!F) {
   fail("exports DropWatchFilters");
@@ -96,22 +124,26 @@ if (!APP.includes("sdw-draft-watchlist") || APP.includes("localStorage.setItem(\
   ok("draft watchlist stays off email storage");
 }
 
-if (!APP.includes("applyJustPreview") || !APP.includes('data-now") === "in_stock"')) {
-  fail("just restocked preview uses matching in-stock rows");
-} else {
-  ok("just restocked preview uses matching in-stock rows");
+function visibleRows() {
+  return items.flatMap((item, i) => item.classList.contains("just-over") ? [] : [i + 1]);
 }
+assert.ok(feed.classList.contains("just-ready"), "preview initialized");
+assert.deepEqual(visibleRows(), [1, 2, 3], "All previews the first three rows");
+inStock.checked = true;
+inStock.dispatchEvent(new Event("change"));
+assert.deepEqual(visibleRows(), [4], "In stock now finds matches below the first three rows");
+inStock.checked = false;
+inStock.dispatchEvent(new Event("change"));
+assert.deepEqual(visibleRows(), [1, 2, 3], "All restores the preview");
+ctx.location.hash = "#restocked-all";
+ctx.dispatchEvent(new Event("hashchange"));
+assert.deepEqual(visibleRows(), [1, 2, 3, 4], "See all reveals every row");
+ok("just restocked preview filters before limiting and expands on demand");
 
-const items = [...HOME.matchAll(/<li class="feed-item just-item"[^>]*data-now="([^"]+)"/g)].map(m => m[1]);
-if (items.length < 4) fail("homepage has more than 3 just-restocked rows", String(items.length));
-else ok("homepage has more than 3 just-restocked rows");
-const firstThree = items.slice(0, 3);
-const laterInStock = items.slice(3).includes("in_stock");
-if (firstThree.every(st => st !== "in_stock") && laterInStock) {
-  ok("fixture covers sold-out lead rows with later in-stock rows");
-} else {
-  ok("homepage just-restocked order recorded: " + items.slice(0, 6).join(","));
-}
+const liveItems = [...HOME.matchAll(/<li class="feed-item just-item"[^>]*data-now="([^"]+)"/g)].map(m => m[1]);
+if (!HOME.includes("Just restocked")) fail("homepage keeps the Just restocked section");
+else if (liveItems.length === 0 && !/Nothing new/.test(HOME)) fail("empty homepage restock feed names the empty state");
+else ok("homepage just-restocked order recorded: " + liveItems.slice(0, 6).join(","));
 
 if (!APP.includes("Alerts still need setup") || !APP.includes("Add to watchlist")) {
   fail("watchlist copy");

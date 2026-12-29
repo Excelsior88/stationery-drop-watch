@@ -1,14 +1,45 @@
 """Christmas 2026 last-order guide (built Nov 29, 2026; owner yes t2169u; go-live recheck Dec 1, 2026)."""
+import datetime as dt
 import html as htmllib
 import json
 import re
 import sys
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site as site
+
+# Frozen clocks so cutoff copy does not depend on the day the suite runs.
+CUTOFF_STILL_AHEAD = dt.datetime(2026, 12, 24, 8, 0, tzinfo=site.DETROIT)
+CUTOFF_ALL_PASSED = dt.datetime(2026, 12, 29, 12, 0, tzinfo=site.DETROIT)
+EXPIRED_AHEAD = "The shop order-by dates we read have passed. The table still has each shop's wording."
+
+
+@contextmanager
+def frozen_christmas(when):
+    """Pin archive and ahead-sentence clocks used by the Christmas guide build."""
+    today = when.astimezone(site.DETROIT).date()
+    archived = site.christmas_archived
+    ahead = site.christmas_ahead_sentence
+    notice = site.christmas_archive_notice
+
+    def archived_at(today_arg=None):
+        return archived(today if today_arg is None else today_arg)
+
+    def ahead_at(now=None):
+        return ahead(when if now is None else now)
+
+    def notice_at(today_arg=None):
+        return notice(today if today_arg is None else today_arg)
+
+    with mock.patch.object(site, "christmas_archived", archived_at), \
+            mock.patch.object(site, "christmas_ahead_sentence", ahead_at), \
+            mock.patch.object(site, "christmas_archive_notice", notice_at):
+        yield
 
 SLUG = "last-day-to-order-for-christmas-delivery-2026"
 BANNED = re.compile(r"designphil|midori|traveler|pen heaven|appelboom|oblation|pen chalet|amazon\.|amzn\.|[?&]tag=", re.I)
@@ -103,7 +134,8 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         self.assertEqual(art["headline"], "Last day to order stationery for Christmas delivery, shop by shop (2026)")
 
     def test_posted_shops_and_sources(self):
-        html = doc()
+        with frozen_christmas(CUTOFF_ALL_PASSED):
+            html = doc()
         text = visible(html)
         for name in POSTED:
             self.assertIn(name, text)
@@ -130,7 +162,8 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         self.assertIn("The FedEx Priority cutoff, Friday, December 11, has passed", text)  # Goulet intl, passed Dec 12
         self.assertIn("the Standard Shipping cutoff there, Friday, December 11, has passed", text)  # Milligram NT/WA, passed Dec 12
         self.assertNotIn("Still open:", text)
-        self.assertIn(site.christmas_ahead_sentence(), text)
+        self.assertIn(EXPIRED_AHEAD, text)
+        self.assertEqual(site.christmas_ahead_sentence(CUTOFF_ALL_PASSED), EXPIRED_AHEAD)
         self.assertIn("The Monday, Dec 14 cutoffs have passed too", text)  # passed Dec 15
         self.assertIn("The Tuesday, Dec 15 cutoffs have passed too", text)  # passed Dec 16
         self.assertIn("The Standard cutoff, Tuesday, December 15, has passed.", text)  # Goulet US, passed Dec 16
@@ -177,7 +210,12 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
         self.assertIn("The 1-day date, Wednesday, Dec. 23, has passed.", text)
         self.assertIn("The 1Day Freight date, Wednesday, Dec. 23, has passed.", text)
         self.assertIn("The International Next Flight, First and Priority date, Wednesday, Dec. 23, has passed.", text)
-        self.assertIn("Jenni Bick's in-store pickup", text)
+        self.assertNotIn("Jenni Bick's in-store pickup", text)
+        with frozen_christmas(CUTOFF_STILL_AHEAD):
+            ahead_html = doc()
+        ahead_text = visible(ahead_html)
+        self.assertIn("Jenni Bick's in-store pickup", ahead_text)
+        self.assertIn("Jenni Bick's in-store pickup", site.christmas_ahead_sentence(CUTOFF_STILL_AHEAD))
         self.assertIn("Goldspot Pens showed a holiday office-closure banner on December 24", text)
         self.assertIn("Zakka Joy's Holiday Shipping Guidelines page lists USPS carrier deadlines", text)
         self.assertIn("Our office/warehouse will be closed on December 24 &amp; 25.", html)
@@ -284,9 +322,10 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
 
     def test_eyebrow_renders_the_checked_time_tag(self):
         html = doc()
+        checked = site.fmt_et("2026-12-24T07:19:00-05:00")
         self.assertIn(
             '<p class="eyebrow">Guide · Christmas delivery 2026 · checked '
-            '<time class="time-instant" datetime="2026-12-24T07:19:00-05:00" title="Dec 24, 7:19 AM ET">Dec 24, 7:19 AM ET</time>'
+            f'<time class="time-instant" datetime="2026-12-24T07:19:00-05:00" title="{checked}">{checked}</time>'
             ', 17 shops have posted a cutoff</p>',
             html,
         )

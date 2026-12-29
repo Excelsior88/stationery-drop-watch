@@ -1,4 +1,5 @@
 """Fixes from the Nov 16 2026 site audit: breadcrumbs, About copy, homepage restock switch, checker push."""
+import datetime as dt
 import html
 import json
 import re
@@ -63,7 +64,19 @@ class AboutTests(unittest.TestCase):
 
 class HomeRestockSwitchTests(unittest.TestCase):
     def test_all_lists_sold_out_restocks_in_time_order_like_the_hub(self):
-        home = site.build_index()
+        now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+        product = {"url": "https://example.test/hub-restock", "status": "sold_out", "section": "hobonichi",
+                   "store_id": "fixture", "store": "Fixture", "label": "Hub Restock", "type": "Book"}
+        event = {"url": product["url"], "to": "in_stock", "from": "sold_out", "at": now,
+                 "label": product["label"], "store": product["store"]}
+        orig_products, orig_changes = site.stock["products"], site.changes
+        try:
+            site.stock["products"] = list(orig_products) + [product]
+            site.changes = list(orig_changes) + [event]
+            home = site.build_index()
+        finally:
+            site.stock["products"] = orig_products
+            site.changes = orig_changes
         self.assertNotIn("feed-fold", home)
         self.assertNotIn("Show earlier restocks", home)
         self.assertIn('class="restock-all" checked', home)

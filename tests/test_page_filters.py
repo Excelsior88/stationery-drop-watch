@@ -13,7 +13,9 @@ import subprocess
 import sys
 import time
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
+from unittest import mock
 
 import scripts.build_site as site
 
@@ -275,41 +277,74 @@ class PageFilterMarkupTests(unittest.TestCase):
         self.assertEqual(len(sequences), 1 + len(site.GROUPS))
 
     def test_sold_out_note_is_inside_the_product_group(self):
-        oe = None
+        # Fixtures check exact ownership. Live snapshots can legitimately have no sold-out products.
+        note_re = re.compile(
+            r"Sold out at every shop we track \(\d+ shops\)\.|Sold out at the only shop we track\.")
 
-        def sentence(n):
-            if n > 1:
-                return f"Sold out at every shop we track ({n} shops)."
-            return "Sold out at the only shop we track."
+        class NoteContainmentParser(HTMLParser):
+            def __init__(self):
+                super().__init__(convert_charrefs=True)
+                self.stack = []
+                self.groups = []
+                self.note_groups = []
+
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                classes = (attrs.get("class") or "").split()
+                group = None
+                if tag in ("section", "article") and ("group-sec" in classes or "compare" in classes):
+                    group = attrs.get("id") or ""
+                    self.groups.append(group)
+                self.stack.append((tag, group))
+
+            def handle_endtag(self, tag):
+                for index in range(len(self.stack) - 1, -1, -1):
+                    if self.stack[index][0] == tag:
+                        del self.stack[index:]
+                        break
+
+            def handle_data(self, data):
+                for _ in note_re.finditer(data):
+                    group = next((gid for _, gid in reversed(self.stack) if gid is not None), None)
+                    self.note_groups.append(group)
+
+        def notes_sit_in_product_groups(doc, slug):
+            parser = NoteContainmentParser()
+            parser.feed(doc)
+            parser.close()
+            self.assertNotIn(None, parser.note_groups, slug)
+            return parser
+
+        # Exercise both page builders with the same two products. Only the
+        # English book is sold out, regardless of the current stock snapshot.
+        def book(language, status):
+            cid = "original-a6-" + language
+            return {"canonical": cid, "label": cid, "status": status, "type": "Book",
+                    "store_id": "fixture", "store": "Fixture", "section": "hobonichi",
+                    "url": "https://example.test/" + cid, "checked_at": "2026-12-01T12:00:00+00:00"}
+
+        books = [book("en", "sold_out"), book("jp", "in_stock")]
+        group = next(g for g in site.GROUPS if g["slug"] == "hobonichi-techo-2027-original-a6")
+        with mock.patch.dict(site.stock, products=books), mock.patch.object(site, "LINK_ROWS", []):
+            _, group_page = site.build_group(group)
+            tracker_page = site.build_hobo_tracker()
+        for name, page in (("group", group_page), ("tracker", tracker_page)):
+            with self.subTest(page=name):
+                parsed = notes_sit_in_product_groups(page, name)
+                self.assertIn("original-a6-en", parsed.groups)
+                self.assertIn("original-a6-jp", parsed.groups)
+                self.assertEqual(parsed.note_groups, ["original-a6-en"])
+
+        with self.assertRaises(AssertionError):
+            notes_sit_in_product_groups(
+                group_page + '<p>Sold out at the only shop we track.</p>', "note-outside")
 
         for g in site.GROUPS:
-            _name, doc = site.build_group(g, oe)
-            buckets = {}
-            for listing in site.group_listings(g):
-                buckets.setdefault(site.listing_group_id(listing), []).append(listing)
-            expected = {}
-            for sl in buckets.values():
-                if {l["status"] for l in sl} != {"sold_out"}:
-                    continue
-                text = sentence(len({l["store_id"] for l in sl}))
-                expected[text] = expected.get(text, 0) + 1
-            for text, count in expected.items():
-                self.assertEqual(doc.count(text), count, (g["slug"], text))
+            _name, built = site.build_group(g, None)
+            notes_sit_in_product_groups(built, g["slug"])
 
-        prods = site.hobo_products()
-        rows = site.tracker_rows(prods, None, links=[r for r in site.LINK_ROWS if site.section_of(r) == "hobonichi"])
-        groups = {}
-        for row in rows:
-            groups.setdefault(row["g"], []).append(row)
         hobo = site.build_hobo_tracker()
-        expected = {}
-        for ls in groups.values():
-            if {r["st"] for r in ls} != {"sold_out"}:
-                continue
-            text = sentence(len({r["sid"] for r in ls}))
-            expected[text] = expected.get(text, 0) + 1
-        for text, count in expected.items():
-            self.assertEqual(hobo.count(text), count, text)
+        notes_sit_in_product_groups(hobo, "hobonichi-restock-tracker/")
         self.assertEqual(
             site.sold_everywhere_html([
                 {"status": "sold_out", "store_id": "a"},

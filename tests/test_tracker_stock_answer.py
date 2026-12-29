@@ -15,7 +15,11 @@ ANSWER_RE = re.compile(r'<p class="stock-answer">(.*?)</p>', re.S)
 TIME_RE = re.compile(r'<time class="time-instant" datetime="([^"]+)"[^>]*>(.*?)</time>')
 H1_RE = re.compile(r"<h1>.*?</h1>", re.S)
 CHECKED = "2026-12-28T22:00:06+00:00"
-CHECKED_ET = "Dec 28, 5:00 PM ET"
+
+
+def checked_et(iso=CHECKED):
+    """fmt_et() label for iso, including the year once the clock is past that year."""
+    return site.fmt_et(iso)
 
 
 def listing(**kwargs):
@@ -78,7 +82,7 @@ class StockAnswerCountsTests(unittest.TestCase):
         text = answer_text(rows)
         self.assertEqual(
             text,
-            f"Last checked {CHECKED_ET}, 2 of 5 tracked products are in stock at one or more shops. "
+            f"Last checked {checked_et()}, 2 of 5 tracked products are in stock at one or more shops. "
             "2 couldn't be checked.",
         )
         self.assertNotIn("at at least one shop", text)
@@ -92,7 +96,7 @@ class StockAnswerCountsTests(unittest.TestCase):
         self.assertEqual(counts["in_stock"], 0)
         self.assertEqual(
             answer_text(rows),
-            f"Last checked {CHECKED_ET}, we couldn't check the 1 tracked product.",
+            f"Last checked {checked_et()}, we couldn't check the 1 tracked product.",
         )
 
     def test_empty_or_missing_data_omits_the_block(self):
@@ -109,7 +113,7 @@ class StockAnswerCountsTests(unittest.TestCase):
         self.assertIsNotNone(match)
         self.assertEqual(match.group(1), iso)
         visible = html.unescape(match.group(2))
-        self.assertEqual(visible, CHECKED_ET)
+        self.assertEqual(visible, checked_et())
         self.assertIn("ET", visible)
         self.assertNotIn("UTC", visible)
         self.assertNotIn("GMT", visible)
@@ -117,7 +121,7 @@ class StockAnswerCountsTests(unittest.TestCase):
         noon_utc = "2026-07-04T16:00:00+00:00"
         summer = html.unescape(TIME_RE.search(site.stock_answer_html(
             [listing(status="in_stock", checked_at=noon_utc)])).group(2))
-        self.assertEqual(summer, "Jul 4, 12:00 PM ET")
+        self.assertEqual(summer, checked_et(noon_utc))
         self.assertIn("12:00 PM ET", summer)
 
     def test_run_finished_is_used_when_rows_have_no_checked_at(self):
@@ -126,19 +130,19 @@ class StockAnswerCountsTests(unittest.TestCase):
         self.assertIn(f'datetime="{iso}"', html_out)
         self.assertEqual(
             answer_text([listing(checked_at=None, status="in_stock")], run_finished=iso),
-            "Last checked Nov 8, 3:14 AM ET, 1 of 1 tracked product is in stock at one or more shops.",
+            f"Last checked {checked_et(iso)}, 1 of 1 tracked product is in stock at one or more shops.",
         )
 
     def test_zero_of_one_sold_out_product_uses_singular_agreement(self):
         self.assertEqual(
             answer_text([listing(canonical="only-one", status="sold_out")]),
-            f"Last checked {CHECKED_ET}, 0 of 1 tracked product is in stock at one or more shops.",
+            f"Last checked {checked_et()}, 0 of 1 tracked product is in stock at one or more shops.",
         )
 
     def test_one_of_one_in_stock_product_uses_singular_agreement(self):
         self.assertEqual(
             answer_text([listing(canonical="only-one", status="in_stock")]),
-            f"Last checked {CHECKED_ET}, 1 of 1 tracked product is in stock at one or more shops.",
+            f"Last checked {checked_et()}, 1 of 1 tracked product is in stock at one or more shops.",
         )
 
     def test_one_of_five_products_uses_singular_verb_and_plural_noun(self):
@@ -151,7 +155,7 @@ class StockAnswerCountsTests(unittest.TestCase):
         ]
         self.assertEqual(
             answer_text(rows),
-            f"Last checked {CHECKED_ET}, 1 of 5 tracked products is in stock at one or more shops.",
+            f"Last checked {checked_et()}, 1 of 5 tracked products is in stock at one or more shops.",
         )
 
     def test_preorder_products_are_named_in_the_second_sentence(self):
@@ -164,7 +168,7 @@ class StockAnswerCountsTests(unittest.TestCase):
         self.assertEqual(counts["preorder"], 1)
         self.assertEqual(
             answer_text(rows),
-            f"Last checked {CHECKED_ET}, 1 of 3 tracked products is in stock at one or more shops. "
+            f"Last checked {checked_et()}, 1 of 3 tracked products is in stock at one or more shops. "
             "1 is on preorder.",
         )
 
@@ -179,7 +183,7 @@ class StockAnswerCountsTests(unittest.TestCase):
         self.assertEqual(counts["in_stock"], 1)
         self.assertEqual(
             answer_text(rows),
-            f"Last checked {CHECKED_ET}, 1 of 3 tracked products is in stock at one or more shops. "
+            f"Last checked {checked_et()}, 1 of 3 tracked products is in stock at one or more shops. "
             "1 is not yet on sale.",
         )
 
@@ -194,14 +198,14 @@ class StockAnswerCountsTests(unittest.TestCase):
         self.assertIn('datetime="2026-12-28T18:00:00-05:00"', html_out)
         self.assertEqual(
             answer_text(rows),
-            "Last checked Dec 28, 6:00 PM ET, 1 of 2 tracked products is in stock at one or more shops.",
+            f"Last checked {checked_et('2026-12-28T18:00:00-05:00')}, 1 of 2 tracked products is in stock at one or more shops.",
         )
 
     def test_non_dict_listings_are_skipped(self):
         rows = [listing(canonical="kept", status="in_stock"), "bad", None, 3, ["nope"]]
         self.assertEqual(
             answer_text(rows),
-            f"Last checked {CHECKED_ET}, 1 of 1 tracked product is in stock at one or more shops.",
+            f"Last checked {checked_et()}, 1 of 1 tracked product is in stock at one or more shops.",
         )
         self.assertEqual(site.stock_answer_counts(rows)["items"], 1)
 

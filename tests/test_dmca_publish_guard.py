@@ -204,9 +204,10 @@ class RepeatSkipTests(unittest.TestCase):
 
     def test_workflow_gives_the_guard_a_read_token_and_fails_on_exit_3(self):
         wf = yaml.safe_load(WF.read_text())
-        self.assertEqual(wf["permissions"].get("actions"), "read")
-        self.assertEqual(wf["permissions"].get("checks"), "read")
-        self.assertEqual(wf["permissions"].get("contents"), "write")
+        check = wf["jobs"]["check"]["permissions"]
+        self.assertEqual(check.get("actions"), "read")
+        self.assertEqual(check.get("checks"), "read")
+        self.assertEqual(check.get("contents"), "write")
         steps = {step.get("id"): step for step in wf["jobs"]["check"]["steps"] if step.get("id")}
         for sid in ("build", "commit", "rebuild"):
             self.assertEqual(steps[sid]["env"]["GITHUB_TOKEN"], "${{ github.token }}", sid)

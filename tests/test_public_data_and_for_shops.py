@@ -60,7 +60,19 @@ class TrackerTextTests(unittest.TestCase):
         self.assertNotIn('</span><span class="sub">since', dot)
 
     def test_empty_note_is_hidden_but_still_shown_by_css(self):
-        home = (ROOT / "site/index.html").read_text()
+        now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+        product = {"url": "https://example.test/feed-empty", "status": "sold_out", "section": "hobonichi",
+                   "store_id": "fixture", "store": "Fixture", "label": "Feed Empty", "type": "Book"}
+        event = {"url": product["url"], "to": "in_stock", "from": "sold_out", "at": now,
+                 "label": product["label"], "store": product["store"]}
+        orig_products, orig_changes = site.stock["products"], site.changes
+        try:
+            site.stock["products"] = list(orig_products) + [product]
+            site.changes = list(orig_changes) + [event]
+            home = site.build_index()
+        finally:
+            site.stock["products"] = orig_products
+            site.changes = orig_changes
         self.assertIn('<p class="feed-empty muted small" hidden>None of these are in stock now.</p>', home)
         css = (ROOT / "site/assets/style.css").read_text()
         self.assertIn('.feed-empty{display:block}', css)  # author display beats the UA [hidden] rule
