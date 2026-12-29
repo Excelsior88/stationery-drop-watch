@@ -1314,6 +1314,8 @@ nav a{white-space:nowrap}
   table.stock.restock-recent td:first-child{font-weight:600;margin-bottom:6px}
   table.stock.where-tracked td:not(:first-child),
   table.stock.restock-recent td:not(:first-child){padding-top:8px}
+  table.stock.where-tracked td:empty,
+  table.stock.restock-recent td:empty{display:none;padding:0}
   table.stock.where-tracked td[data-label]::before,
   table.stock.restock-recent td[data-label]::before{
     content:attr(data-label);display:block;margin-bottom:2px;

@@ -1,6 +1,7 @@
 /** Phone layout for the stacked product and after-Christmas tables.
- * Covers 320px, 360px, and 390px, plus a long shop name on the Midnight Blue page.
- * Desktop 1440px must keep the ordinary table columns.
+ * Serves fixed fixture pages, not live stock. Covers 320px, 360px, 390px,
+ * a long shop name, empty country/tracking-since cells, the empty restock case,
+ * and the ordinary desktop table at 1440px.
  */
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
@@ -22,6 +23,44 @@ const TYPES = {
   ".ico": "image/x-icon",
 };
 
+const WHERE = `<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/style.css">
+</head><body class="trk-hobonichi"><main class="wrap"><div class="product-page">
+<section class="card" id="where"><h2>Where we track it</h2>
+<div class="table-wrap"><table class="stock where-tracked">
+<thead><tr><th>Shop</th><th>Country</th><th>Tracking since</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Buchan's Kerrisdale Stationery Fixture Shop With A Very Long Name</td><td data-label="Country">Canada</td><td data-label="Tracking since"><time class="time-instant" datetime="2026-11-10T01:26:51+00:00">Nov 9, 8:26 PM ET</time></td><td data-label="Status">Sold out at every check since <time class="time-instant" datetime="2026-12-01T21:17:44+00:00">Dec 1, 4:17 PM ET</time></td></tr>
+<tr><td>Unlisted Region Shop</td><td></td><td></td><td data-label="Status">Sold out</td></tr>
+</tbody></table></div></section></div></main></body></html>`;
+
+const RECENT = `<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/style.css">
+</head><body><main class="wrap"><article class="prose guide">
+<h3>Recently restocked Hobonichi</h3>
+<div class="table-wrap"><table class="stock restock-recent">
+<thead><tr><th>Hobonichi item</th><th>Shop</th><th>Back in stock</th></tr></thead>
+<tbody>
+<tr><td>Weeks · Fixture Bloom With A Long Item Name</td><td data-label="Shop">Hobonichi Online Store (official)</td><td data-label="Back in stock"><time class="time-instant" datetime="2026-12-28T21:51:08+00:00">Dec 28, 4:51 PM ET</time></td></tr>
+</tbody></table></div>
+</article></main></body></html>`;
+
+const EMPTY = `<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/style.css">
+</head><body><main class="wrap"><article class="prose guide">
+<h3>Recently restocked Hobonichi</h3>
+<p>No Hobonichi restock from the last 7 days is still in stock right now.</p>
+</article></main></body></html>`;
+
+const FIXTURES = {
+  "/where.html": WHERE,
+  "/recent.html": RECENT,
+  "/empty.html": EMPTY,
+};
+
 function resolve(urlPath) {
   const clean = decodeURIComponent((urlPath || "/").split("?")[0]);
   const p = path.join(SITE, clean);
@@ -33,6 +72,12 @@ function resolve(urlPath) {
 }
 
 const server = createServer((req, res) => {
+  const clean = decodeURIComponent((req.url || "/").split("?")[0]);
+  if (FIXTURES[clean]) {
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    res.end(FIXTURES[clean]);
+    return;
+  }
   const file = resolve(req.url) || path.join(SITE, "404.html");
   res.writeHead(existsSync(file) ? 200 : 404, {
     "content-type": TYPES[path.extname(file)] || "application/octet-stream",
@@ -184,79 +229,85 @@ try {
   }
 
   const MEASURE = `(() => {
-    const where = document.querySelector("#where table");
-    const recentHeading = [...document.querySelectorAll("h3")].find((h) => h.textContent.includes("Recently restocked Hobonichi"));
-    const recent = recentHeading ? recentHeading.nextElementSibling.nextElementSibling.querySelector("table") : null;
-    function inspect(table) {
-      if (!table) return null;
-      const wrap = table.closest(".table-wrap");
-      const wr = wrap.getBoundingClientRect();
-      const rows = [...table.querySelectorAll("tbody tr")];
-      const times = [...table.querySelectorAll("time")];
-      const overflowingTimes = times.filter((t) => {
-        const r = t.getBoundingClientRect();
-        const cell = t.closest("td,th");
-        if (r.width < 1) return false;
-        if (r.right > wr.right + 1) return true;
-        if (cell && r.right > cell.getBoundingClientRect().right + 1) return true;
-        return false;
-      }).length;
-      const overflowingCells = [...table.querySelectorAll("tbody td")].filter((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.width < 1 || r.height < 1) return false;
-        return el.scrollWidth > el.clientWidth + 1 || r.right > wr.right + 1;
-      }).length;
-      const stacked = getComputedStyle(rows[0] || table).display === "block";
-      const headerHidden = getComputedStyle(table.querySelector("thead")).position === "absolute";
-      const firstRowCells = rows[0] ? [...rows[0].children].map((td) => td.getBoundingClientRect()) : [];
-      const sideBySide = firstRowCells.length >= 2 && Math.abs(firstRowCells[0].top - firstRowCells[1].top) < 4;
-      return {
-        className: table.className,
-        wrapClient: wrap.clientWidth,
-        wrapScroll: wrap.scrollWidth,
-        tableScroll: table.scrollWidth,
-        overflowingTimes,
-        overflowingCells,
-        stacked,
-        headerHidden,
-        sideBySide,
-        longShop: [...table.querySelectorAll("td")].some((td) => /Kerrisdale Stationery|Hobonichi Online Store/.test(td.textContent)),
-      };
-    }
-    return { where: inspect(where), recent: inspect(recent) };
+    const table = document.querySelector("table.where-tracked, table.restock-recent");
+    if (!table) return { table: null, emptyNote: document.body.textContent.includes("No Hobonichi restock from the last 7 days") };
+    const wrap = table.closest(".table-wrap");
+    const wr = wrap.getBoundingClientRect();
+    const rows = [...table.querySelectorAll("tbody tr")];
+    const times = [...table.querySelectorAll("time")];
+    const overflowingTimes = times.filter((t) => {
+      const r = t.getBoundingClientRect();
+      const cell = t.closest("td,th");
+      if (r.width < 1) return false;
+      if (r.right > wr.right + 1) return true;
+      if (cell && r.right > cell.getBoundingClientRect().right + 1) return true;
+      return false;
+    }).length;
+    const overflowingCells = [...table.querySelectorAll("tbody td")].filter((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1) return false;
+      return el.scrollWidth > el.clientWidth + 1 || r.right > wr.right + 1;
+    }).length;
+    const stacked = getComputedStyle(rows[0] || table).display === "block";
+    const headerHidden = getComputedStyle(table.querySelector("thead")).position === "absolute";
+    const firstRowCells = rows[0] ? [...rows[0].children].map((td) => td.getBoundingClientRect()) : [];
+    const sideBySide = firstRowCells.length >= 2 && Math.abs(firstRowCells[0].top - firstRowCells[1].top) < 4;
+    const emptyLabeled = [...table.querySelectorAll("tbody td[data-label]")].filter((td) => !td.textContent.trim()).length;
+    const emptyVisible = [...table.querySelectorAll("tbody td")].filter((td) => !td.textContent.trim() && getComputedStyle(td).display !== "none").length;
+    const orphanLabels = [...table.querySelectorAll("tbody td")].filter((td) => {
+      if (td.textContent.trim()) return false;
+      const before = getComputedStyle(td, "::before").content;
+      return before && before !== "none" && before !== '""';
+    }).length;
+    return {
+      className: table.className,
+      wrapClient: wrap.clientWidth,
+      wrapScroll: wrap.scrollWidth,
+      overflowingTimes,
+      overflowingCells,
+      stacked,
+      headerHidden,
+      sideBySide,
+      emptyLabeled,
+      emptyVisible,
+      orphanLabels,
+      longShop: [...table.querySelectorAll("td")].some((td) => /Very Long Name/.test(td.textContent)),
+    };
   })()`;
 
   const pages = [
-    { path: "/hobonichi-weeks-2027/midnight-blue/", key: "where", longShop: true },
-    { path: "/dot-grid-journal-restock-tracker/leuchtturm1917-hardcover-a5-dotted/", key: "where", longShop: false },
-    { path: "/after-christmas-stationery-restock-watch/", key: "recent", longShop: false },
+    { path: "/where.html", longShop: true },
+    { path: "/recent.html", longShop: false },
   ];
 
   for (const width of [320, 360, 390]) {
     await setViewport(width, 800);
     for (const page of pages) {
       await goto(origin + page.path);
-      const data = await evaluate(MEASURE);
-      const table = data[page.key];
+      const table = await evaluate(MEASURE);
       const label = `${page.path} @ ${width}px`;
-      check(label + " table present", !!table, JSON.stringify(data));
-      if (!table) continue;
+      check(label + " table present", !!table.className, JSON.stringify(table));
+      if (!table.className) continue;
       check(label + " stacked", table.stacked && table.headerHidden, JSON.stringify(table));
       check(label + " no wrap overflow", table.wrapScroll <= table.wrapClient + 1, JSON.stringify(table));
       check(label + " no clipped times", table.overflowingTimes === 0, JSON.stringify(table));
       check(label + " no overflowing cells", table.overflowingCells === 0, JSON.stringify(table));
+      check(label + " no empty labeled cells", table.emptyLabeled === 0 && table.orphanLabels === 0, JSON.stringify(table));
+      check(label + " empty cells hidden", table.emptyVisible === 0, JSON.stringify(table));
       if (page.longShop) check(label + " long shop names present", table.longShop, JSON.stringify(table));
     }
+    await goto(origin + "/empty.html");
+    const empty = await evaluate(MEASURE);
+    check(`/empty.html @ ${width}px stays a sentence`, empty.table === null && empty.emptyNote, JSON.stringify(empty));
   }
 
   await setViewport(1440, 900);
   for (const page of pages) {
     await goto(origin + page.path);
-    const data = await evaluate(MEASURE);
-    const table = data[page.key];
+    const table = await evaluate(MEASURE);
     const label = `${page.path} @ 1440px`;
-    check(label + " table present", !!table, JSON.stringify(data));
-    if (!table) continue;
+    check(label + " table present", !!table.className, JSON.stringify(table));
+    if (!table.className) continue;
     check(label + " stays a row table", table.sideBySide && !table.stacked, JSON.stringify(table));
     check(label + " no clipped times", table.overflowingTimes === 0, JSON.stringify(table));
   }
