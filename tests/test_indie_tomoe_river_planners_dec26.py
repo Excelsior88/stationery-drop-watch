@@ -203,7 +203,9 @@ class IndieTomoeRiverKitTagTests(unittest.TestCase):
         self.assertIn(f'"{self.TAG_ID}": "Tomoe River planners"', js)
         self.assertIn(f'"{self.TAG_ID}": "tomoe-river-planners"', js)
         prefs = (ROOT / "site/functions/api/email-prefs.js").read_text()
-        self.assertIn(f'"{self.TAG_ID}": "tomoe-river-planners"', prefs)
+        tags = (ROOT / "site/functions/api/_sdw-tags.js").read_text()
+        self.assertIn("TRACKER_TAGS", prefs)
+        self.assertIn(f'"{self.TAG_ID}": "tomoe-river-planners"', tags)
 
     def test_alert_hold_is_lifted(self):
         self.assertNotIn("tomoe", new_in_stock.ALERT_HOLD_SECTIONS)
