@@ -80,3 +80,11 @@ The trigger Worker reads `GITHUB_TOKEN` from a secret binding (`secret_text`). T
     npx wrangler secret put GITHUB_TOKEN
 
 Email-preference management links (`/api/email-prefs?token=`) carry a random 32-byte hex reference. The subscriber email, expiry, and nonce live in Cloudflare KV under `prefs:<token>` with a TTL of 1 day. After a confirmed change, the same KV binding stores `nonce:<nonce>` for the remaining TTL and deletes `prefs:<token>`. Bind that namespace to the Pages project as `PREFS_TOKENS` (or reuse `PREFS_NONCES`). Pages Functions fail closed if the binding or `PREFS_TOKEN_SECRET` is missing, or if a KV read or write throws. `scripts/mint_prefs_token.py` can still write the same manage-token KV record over the Cloudflare API, reads it back, and exits non-zero if `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, or `PREFS_KV_NAMESPACE_ID` is unset or the write/read-back fails. Do not put a subscriber email in a management URL. Cadence-purpose tokens are no longer minted or accepted.
+
+### Management-link requests on Cloudflare Pages
+
+Before enabling the request form, deploy the private limiter Worker to the same account as Pages. From `infra/manage-link-limiter/`, run `npx wrangler deploy`. The migration creates the SQLite-backed `ManageLinkLimiter` Durable Object class. This Worker needs no public route or secrets. The Pages workflow does not deploy it.
+
+In the Pages project, add a Durable Object binding named `MANAGE_LINK_LIMITER` pointing to `ManageLinkLimiter` in `sdw-manage-link-limiter`. Configure `KIT_API_KEY`, `TURNSTILE_SECRET`, `PREFS_TOKEN_SECRET`, the token KV binding above, `CF_EMAIL_API_TOKEN` (Email Sending only), `CF_ACCOUNT_ID` (or `CLOUDFLARE_ACCOUNT_ID`), and `MANAGE_EMAIL_FROM` (bare address on the onboarded sending domain). Redeploy Pages after binding changes. Use separate resources and credentials for preview testing.
+
+The function selects an object by HMAC of the normalized address and reserves a slot before looking up the subscriber. At most three requests per address are admitted in a rolling hour. Over-limit requests receive the normal generic reply. A missing or unavailable limiter prevents new sends with HTTP 503. Previously issued management links remain usable without the limiter. Verify delivery to an owner-controlled inbox after setup.

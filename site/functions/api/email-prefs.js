@@ -1,11 +1,12 @@
 // GET/POST /api/email-prefs: verified management for a confirmed Kit subscriber.
 // GET never mutates Kit tags (email security scanners pre-fetch links). It only renders a confirmation or request form.
-// Legacy unsigned ?email= / ?mode= links redirect to the request form and drop the query. Cadence and manage
+// Legacy unsigned ?email= / ?mode= links redirect to the request form and drop the query. Management
 // tokens (?token=) stay opaque: the subscriber record lives in KV. POST requires that token (or a Turnstile-backed
 // request for a new management email), checks same-origin, and consumes the token nonce before any Kit change.
 // Unknown, unconfirmed and unsubscribed addresses get the same public reply, so the page never says who is on the list.
 // Secrets: KIT_API_KEY, TURNSTILE_SECRET, PREFS_TOKEN_SECRET, CF_EMAIL_API_TOKEN.
 // Required store: PREFS_TOKENS (or PREFS_NONCES) KV. Required vars: MANAGE_EMAIL_FROM, CF_ACCOUNT_ID.
+// Requesting a new link also requires the MANAGE_LINK_LIMITER Durable Object binding.
 // Never log a token, email address, management link, query string, or secret.
 import { tooManyRequests, RATE_LIMIT } from "../_rate-limit.js";
 import { parseLimitedBody, MAX_BODY_BYTES } from "../_read-body.js";
@@ -25,8 +26,6 @@ const ITEM_RE = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
 const ADD_MATCH_LIMIT = 25;
 const CF_EMAIL_SEND_TIMEOUT_MS = 8000;
 const MANAGE_FAIL_TTL_SEC = 30 * 24 * 3600;
-const MANAGE_LIMIT_TTL_SEC = 3600;
-const MANAGE_LIMIT = 3;
 const MANAGE_FROM_NAME = "Stationery Drop Watch";
 const CONTACT_EMAIL = "admin@stationerydropwatch.com";
 const MANAGE_FAIL_REASONS = new Set([
@@ -365,8 +364,14 @@ function deliveryReady(env) {
   return !!(cfEmailToken(env) && cfAccountId(env) && manageEmailFrom(env));
 }
 
+function turnstileReady(env) {
+  return typeof env.TURNSTILE_SECRET === "string" && !!env.TURNSTILE_SECRET.trim();
+}
+
 function requestFormReady(env) {
-  return !!(deliveryReady(env) && prefsSecret(env) && prefsStore(env) && env.KIT_API_KEY);
+  const limiter = env.MANAGE_LINK_LIMITER;
+  return !!(deliveryReady(env) && prefsSecret(env) && prefsStore(env) && env.KIT_API_KEY
+    && turnstileReady(env) && limiter && typeof limiter.idFromName === "function" && typeof limiter.get === "function");
 }
 
 function listedRecipient(list, email) {
@@ -395,16 +400,6 @@ function manageEmailBodies(url) {
 <p>If you didn't ask for this, you can ignore this email.</p>
 <p>Stationery Drop Watch<br><a href="https://stationerydropwatch.com/">https://stationerydropwatch.com/</a></p>`;
   return { text, html };
-}
-
-async function fetchWithTimeout(url, init, timeoutMs) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    return await fetch(url, { ...init, signal: controller.signal });
-  } finally {
-    clearTimeout(timer);
-  }
 }
 
 function randomFailSuffix() {
@@ -448,20 +443,14 @@ async function hmacEmail(secret, email) {
   return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function tooManyManageRequests(env, email) {
-  const secret = prefsSecret(env);
-  const store = prefsStore(env);
-  if (!secret || !store) return true;
-  try {
-    const key = "manage-limit:" + await hmacEmail(secret, email);
-    const raw = await store.get(key);
-    const count = raw ? parseInt(raw, 10) || 0 : 0;
-    if (count >= MANAGE_LIMIT) return true;
-    await store.put(key, String(count + 1), { expirationTtl: MANAGE_LIMIT_TTL_SEC });
-    return false;
-  } catch (_) {
-    return false;
-  }
+async function reserveManageRequest(env, email) {
+  const limiter = env.MANAGE_LINK_LIMITER;
+  const key = await hmacEmail(prefsSecret(env), email);
+  const stub = limiter.get(limiter.idFromName(key));
+  const response = await stub.fetch("https://limiter.internal/reserve", { method: "POST" });
+  if (response.status === 429) return false;
+  if (response.status !== 204) throw new Error("Management link limiter unavailable");
+  return true;
 }
 
 async function sendManageEmail(env, sub, url) {
@@ -474,12 +463,16 @@ async function sendManageEmail(env, sub, url) {
   }
   const recipient = String(sub && sub.email_address || "").trim().toLowerCase();
   const bodies = manageEmailBodies(url);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CF_EMAIL_SEND_TIMEOUT_MS);
   let response;
+  let payload;
   try {
-    response = await fetchWithTimeout(
+    response = await fetch(
       `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/email/sending/send`,
       {
         method: "POST",
+        signal: controller.signal,
         headers: {
           authorization: `Bearer ${token}`,
           "content-type": "application/json",
@@ -492,14 +485,17 @@ async function sendManageEmail(env, sub, url) {
           html: bodies.html,
         }),
       },
-      CF_EMAIL_SEND_TIMEOUT_MS,
     );
+    // fetch resolves at the headers. Keep the deadline active while reading the body.
+    payload = await response.json();
   } catch (_) {
-    logManageSend("cf_email_unavailable");
-    return { ok: false, reason: "cf_email_unavailable", status: null };
+    const reason = response && !controller.signal.aborted ? "cf_email_rejected" : "cf_email_unavailable";
+    const status = response ? response.status : null;
+    logManageSend(reason, status);
+    return { ok: false, reason, status };
+  } finally {
+    clearTimeout(timer);
   }
-  let payload = null;
-  try { payload = await response.json(); } catch (_) { payload = null; }
   const result = payload && payload.result && typeof payload.result === "object" ? payload.result : {};
   const errorCode = payload && Array.isArray(payload.errors) && payload.errors[0] && Number.isFinite(payload.errors[0].code)
     ? payload.errors[0].code
@@ -569,12 +565,12 @@ export async function onRequest(context) {
     if (url.searchParams.get("email") || url.searchParams.get("mode")) {
       return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
     }
+    if (token ? !turnstileReady(env) : !requestFormReady(env)) {
+      const res = unavailablePage();
+      if (request.method === "HEAD") return new Response(null, { status: res.status, headers: res.headers });
+      return res;
+    }
     if (!token) {
-      if (!requestFormReady(env)) {
-        const res = unavailablePage();
-        if (request.method === "HEAD") return new Response(null, { status: res.status, headers: res.headers });
-        return res;
-      }
       const res = page(200, "Manage existing alerts", requestForm());
       if (request.method === "HEAD") return new Response(null, { status: res.status, headers: res.headers });
       return res;
@@ -640,7 +636,8 @@ export async function onRequest(context) {
   const body = bodyFromParsed(parsed);
 
   if (!prefsSecret(env) || !prefsStore(env)) return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
-  if (!env.KIT_API_KEY || !env.TURNSTILE_SECRET) return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
+  if (!turnstileReady(env)) return unavailablePage();
+  if (!env.KIT_API_KEY) return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
 
   const checked = await verifyTurnstile(request, env, body.turnstile);
   if (!checked.ok) {
@@ -652,12 +649,17 @@ export async function onRequest(context) {
   if (action === "request") {
     const email = parseEmail(body.email);
     if (!email) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
-    if (!deliveryReady(env)) {
+    if (!requestFormReady(env)) {
       console.error(JSON.stringify({ event: "manage_email_unconfigured" }));
       return unavailablePage();
     }
-    if (await tooManyManageRequests(env, email)) {
-      return page(200, "Check your email", `<h1>Check your email</h1><p>${esc(MSG.sent)}</p>`);
+    try {
+      if (!await reserveManageRequest(env, email)) {
+        return page(200, "Check your email", `<h1>Check your email</h1><p>${esc(MSG.sent)}</p>`);
+      }
+    } catch (_) {
+      console.error(JSON.stringify({ event: "manage_limiter_unavailable" }));
+      return unavailablePage();
     }
     try {
       const found = await findSubscriberByEmail(env, email);

@@ -1,5 +1,6 @@
 // Browser checks for /api/email-prefs client search, cadence sync, and draft import.
 import assert from "node:assert/strict";
+import { memoryManageLimiter } from "./memory_manage_limiter.mjs";
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { existsSync } from "node:fs";
@@ -21,6 +22,7 @@ const env = {
   CF_EMAIL_API_TOKEN: "cf-email-token",
   CF_ACCOUNT_ID: "acct-test",
   MANAGE_EMAIL_FROM: "admin@stationerydropwatch.com",
+  MANAGE_LINK_LIMITER: memoryManageLimiter(),
   PREFS_TOKENS: memoryPrefsKv(),
 };
 let subscriberTags = [
@@ -470,9 +472,9 @@ async function overflowAt(width, height, pathName) {
           return;
         }
         await writeFetchResponse(res, response);
-      } catch (err) {
+      } catch {
         res.writeHead(500, { "content-type": "text/plain; charset=utf-8" });
-        res.end(String(err && err.stack || err));
+        res.end("Test server error");
       }
     });
     await new Promise((resolve) => originServer.listen(0, "127.0.0.1", resolve));

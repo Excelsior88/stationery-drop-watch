@@ -1,5 +1,6 @@
 // Opaque preference tokens: URLs never carry the subscriber email, and store failures fail closed.
 import assert from "node:assert/strict";
+import { memoryManageLimiter } from "./memory_manage_limiter.mjs";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 import { memoryPrefsKv, assertNoEmailInUrl } from "./memory_prefs_kv.mjs";
@@ -16,6 +17,7 @@ const env = {
   CF_EMAIL_API_TOKEN: "cf-email-token",
   CF_ACCOUNT_ID: "acct-test",
   MANAGE_EMAIL_FROM: "admin@stationerydropwatch.com",
+  MANAGE_LINK_LIMITER: memoryManageLimiter(),
   PREFS_TOKENS: store,
 };
 

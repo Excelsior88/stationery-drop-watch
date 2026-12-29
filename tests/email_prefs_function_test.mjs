@@ -1,5 +1,6 @@
 // Runs site/functions/api/email-prefs.js against a mocked fetch (no network). Exit code 1 on any failed check.
 import assert from "node:assert/strict";
+import { memoryManageLimiter } from "./memory_manage_limiter.mjs";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 import { memoryPrefsKv, assertNoEmailInUrl } from "./memory_prefs_kv.mjs";
@@ -113,6 +114,14 @@ globalThis.fetch = async (url, init = {}) => {
   if (init.method === "POST" && url.endsWith("/v4/subscribers")) return json({ subscriber: { id: 7 } }, 200);
   if (url.includes("/email/sending/send")) {
     if (cfSendThrow) throw new Error("cf email network");
+    if (cfSendHang === "body") {
+      return new Response(new ReadableStream({
+        start(controller) {
+          controller.enqueue(new TextEncoder().encode('{"success":'));
+          init.signal.addEventListener("abort", () => controller.error(init.signal.reason));
+        },
+      }));
+    }
     if (cfSendHang) {
       await new Promise((_, reject) => {
         const signal = init.signal;
@@ -146,6 +155,7 @@ const env = {
   CF_EMAIL_API_TOKEN: "cf-email-token",
   CF_ACCOUNT_ID: "acct-test",
   MANAGE_EMAIL_FROM: "admin@stationerydropwatch.com",
+  MANAGE_LINK_LIMITER: memoryManageLimiter(),
   PREFS_TOKENS: prefsKv,
 };
 const SENT = "If that address is subscribed, a management link is on its way";
@@ -172,9 +182,7 @@ const reset = () => {
   failRemove = false;
   kitWritesNoop = false;
   logs.length = 0;
-  for (const key of [...prefsKv.rows.keys()]) {
-    if (String(key).startsWith("manage-limit:")) prefsKv.rows.delete(key);
-  }
+  env.MANAGE_LINK_LIMITER.objects.clear();
 };
 const cfCalls = () => calls.filter((c) => c.url.includes("/email/sending/send"));
 const failRecords = () => prefsKv.writes.filter((row) => String(row.key).startsWith("manage-fail:"));
@@ -199,7 +207,7 @@ const post = (fields, headers = {}, useEnv = env) => {
     }),
   });
 };
-const kitCalls = () => calls.filter((c) => c.url.includes("/v4/"));
+const kitCalls = () => calls.filter((c) => c.url.startsWith("https://api.kit.com/v4/"));
 const verifyCalls = () => calls.filter((c) => c.url.includes("siteverify"));
 const deletedTagIds = () => kitCalls().filter((c) => c.init.method === "DELETE").map((c) => c.url.match(/tags\/(\d+)/)[1]);
 const postedTagIds = () => kitCalls().filter((c) => c.init.method === "POST" && /\/tags\/\d+\/subscribers\/7$/.test(c.url)).map((c) => c.url.match(/tags\/(\d+)/)[1]);
@@ -1242,9 +1250,10 @@ assert.equal(r.status, 200);
 assert.ok(logs.some((line) => /cf_email_unavailable/.test(line)));
 assert.ok(logs.every((line) => !/a@b\.co/i.test(line)));
 
-reset();
-cfSendHang = true;
-{
+for (const phase of ["headers", "body"]) {
+  reset();
+  cfSendHang = phase;
+  const before = failRecords().length;
   const started = Date.now();
   r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
   const elapsed = Date.now() - started;
@@ -1254,7 +1263,11 @@ cfSendHang = true;
   assert.ok(elapsed >= 7500, `timeout elapsed ${elapsed}`);
   assert.ok(elapsed < 15000, `timeout elapsed ${elapsed}`);
   assert.ok(logs.some((line) => /cf_email_unavailable/.test(line)));
-  assert.ok(failRecords().some((row) => /cf_email_unavailable/.test(row.value)));
+  assert.equal(failRecords().length, before + 1);
+  const failure = JSON.parse(failRecords().at(-1).value);
+  assert.equal(failure.reason, "cf_email_unavailable");
+  assert.equal(failure.status, phase === "body" ? 200 : null);
+  assert.equal(cfCalls()[0].init.signal.aborted, true);
 }
 
 reset();
@@ -1295,28 +1308,81 @@ reset();
 
 reset();
 {
-  const beforeSend = cfCalls().length;
-  for (let i = 0; i < 3; i++) {
-    r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
-    t = await r.text();
-    assert.equal(r.status, 200);
-    assert.match(t, /If that address is subscribed, a management link is on its way/);
+  const requestLink = (email, useEnv = env) => post([
+    ["action", "request"], ["email", email], ["cf-turnstile-response", "tok"],
+  ], {}, useEnv);
+  const replies = await Promise.all(["a@b.co", "A@B.co", "a@b.co", "a@b.co"].map(email => requestLink(email)));
+  for (const reply of replies) assert.equal(reply.status, 200);
+  const messages = await Promise.all(replies.map(reply => reply.text()));
+  assert.ok(messages.every(message => message.includes(SENT)));
+  assert.equal(new Set(messages).size, 1);
+  assert.equal(cfCalls().length, 3);
+  assert.equal(kitCalls().length, 3);
+  const objects = env.MANAGE_LINK_LIMITER.objects;
+  assert.equal(objects.size, 1);
+  assert.match([...objects.keys()][0], /^[0-9a-f]{64}$/);
+  await requestLink("other@example.com");
+  assert.equal(objects.size, 2);
+  assert.equal(kitCalls().length, 4);
+
+  reset();
+  for (const override of [{ TURNSTILE_SECRET: undefined }, { TURNSTILE_SECRET: "  " }, { MANAGE_LINK_LIMITER: undefined }]) {
+    const config = { ...env, ...override };
+    const form = await get("", config);
+    assert.equal(form.status, 503);
+    assert.doesNotMatch(await form.text(), /<form/);
+    const head = await fn.onRequest({ env: config, request: new Request("https://stationerydropwatch.com/api/email-prefs", { method: "HEAD" }) });
+    assert.equal(head.status, 503);
+    assert.equal(head.body, null);
+    assert.equal((await requestLink("a@b.co", config)).status, 503);
   }
-  const sentAfterLimit = cfCalls().length;
-  r = await post([["action", "request"], ["email", "A@B.co"], ["cf-turnstile-response", "tok"]]);
-  t = await r.text();
-  assert.equal(r.status, 200);
-  assert.match(t, /If that address is subscribed, a management link is on its way/);
-  assert.equal(cfCalls().length, sentAfterLimit);
-  assert.ok(sentAfterLimit > beforeSend);
-  const limitKeys = [...prefsKv.rows.keys()].filter((key) => String(key).startsWith("manage-limit:"));
-  assert.equal(limitKeys.length, 1);
-  assert.doesNotMatch(limitKeys[0], /a@b\.co/i);
-  assert.match(limitKeys[0], /^manage-limit:[0-9a-f]{64}$/);
-  const limitWrite = prefsKv.writes.filter((row) => String(row.key).startsWith("manage-limit:")).at(-1);
-  assert.equal(limitWrite.expirationTtl, 3600);
-  r = await post([["action", "request"], ["email", "other@example.com"], ["cf-turnstile-response", "tok"]]);
-  assert.equal(r.status, 200);
+  for (const fetch of [async () => { throw new Error("storage failed"); }, async () => new Response(null, { status: 500 })]) {
+    const broken = { idFromName: key => key, get: () => ({ fetch }) };
+    assert.equal((await requestLink("a@b.co", { ...env, MANAGE_LINK_LIMITER: broken })).status, 503);
+  }
+  assert.equal(kitCalls().length, 0);
+  assert.equal(cfCalls().length, 0);
+  assert.ok(logs.every(line => !/a@b\.co/i.test(line)));
+}
+
+// Saving an existing link only needs Turnstile and the original token/Kit bindings.
+reset();
+{
+  const token = await mint({ email: "a@b.co" });
+  const config = { ...env, MANAGE_LINK_LIMITER: undefined, CF_EMAIL_API_TOKEN: undefined };
+  assert.equal((await get("?token=" + token, config)).status, 200);
+  assert.equal((await get("?token=" + token, { ...config, TURNSTILE_SECRET: "" })).status, 503);
+}
+
+// Each accepted request expires independently. Alarms clean up idle objects.
+{
+  const limiter = memoryManageLimiter();
+  const stub = limiter.get("test");
+  const object = limiter.objects.get("test");
+  const reserve = async () => (await stub.fetch("https://limiter.internal/reserve", { method: "POST" })).status;
+  const originalNow = Date.now;
+  let now = 0;
+  try {
+    Date.now = () => now;
+    assert.equal(await reserve(), 204);
+    now = 1000;
+    assert.equal(await reserve(), 204);
+    assert.equal(await reserve(), 204);
+    now = 3599999;
+    assert.equal(await reserve(), 429);
+    assert.equal(object.storage.nextAlarm, 3600000);
+    now++;
+    assert.equal(await reserve(), 204); // Expiry also works before a delayed alarm fires.
+    await object.alarm();
+    assert.equal(object.storage.nextAlarm, 3601000);
+    assert.equal(await reserve(), 429);
+    now = 7200000;
+    await object.alarm();
+    assert.equal(object.storage.kv.get("expires"), undefined);
+    assert.equal(object.storage.nextAlarm, null);
+  } finally {
+    Date.now = originalNow;
+  }
 }
 
 reset();
