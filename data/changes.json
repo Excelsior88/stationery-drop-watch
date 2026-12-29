@@ -20136,5 +20136,33 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T21:25:10+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "A5 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-a5-cousin-cover-yoshie-watanabe-petit-bloom",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T21:33:34+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Smooth: Café au Lait",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-smooth-cafe-au-lait",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-29T21:35:34+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weekly Planner & Notebook Master (A4+) 2027 · Black",
+  "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-master-a4-weekly-planner-notebook-black?variant=49715875381488",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
