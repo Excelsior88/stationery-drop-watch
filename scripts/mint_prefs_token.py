@@ -26,7 +26,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-TOKEN_TTL_SEC = {"manage": 24 * 3600, "cadence": 7 * 24 * 3600}
+TOKEN_TTL_SEC = {"manage": 24 * 3600}
 KEY_PREFIX = "prefs:"
 KV_API = "https://api.cloudflare.com/client/v4/accounts/{account}/storage/kv/namespaces/{namespace}/values/{key}"
 
@@ -142,29 +142,25 @@ def mint(
     email: str,
     secret: str,
     purpose: str = "manage",
-    mode: str = "",
     ttl: int | None = None,
     store=None,
 ) -> str:
     if not str(secret or "").strip():
         raise PrefsMintError("PREFS_TOKEN_SECRET is unset")
-    kind = "cadence" if purpose == "cadence" else "manage"
-    lifetime = ttl if ttl is not None else TOKEN_TTL_SEC[kind]
+    if purpose and purpose != "manage":
+        raise PrefsMintError("only manage tokens can be minted")
+    lifetime = min(ttl, TOKEN_TTL_SEC["manage"]) if ttl is not None else TOKEN_TTL_SEC["manage"]
     normalized = email.strip().lower()
     if not normalized:
         raise PrefsMintError("email is required")
-    if kind == "cadence" and mode not in ("daily", "instant"):
-        raise PrefsMintError("cadence tokens need --mode daily or --mode instant")
     token = secrets.token_hex(32)
     record = {
         "v": 1,
         "e": normalized,
-        "p": kind,
+        "p": "manage",
         "exp": int(time.time()) + int(lifetime),
         "n": secrets.token_hex(16),
     }
-    if kind == "cadence":
-        record["m"] = mode
     writer = store or put_kv
     payload = json.dumps(record, separators=(",", ":"))
     key = KEY_PREFIX + token
@@ -182,16 +178,15 @@ def mint(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--email", required=True)
-    parser.add_argument("--purpose", choices=("manage", "cadence"), default="manage")
-    parser.add_argument("--mode", choices=("daily", "instant"), default="")
-    parser.add_argument("--ttl", type=int, default=None)
+    parser.add_argument("--purpose", choices=("manage",), default="manage")
+    parser.add_argument("--ttl", type=int, default=None, help="Lifetime in seconds, capped at 86400 (1 day)")
     args = parser.parse_args()
     secret = os.environ.get("PREFS_TOKEN_SECRET", "")
     if not secret.strip():
         print("PREFS_TOKEN_SECRET is unset", file=sys.stderr)
         return 2
     try:
-        print(mint(args.email, secret, args.purpose, args.mode, args.ttl))
+        print(mint(args.email, secret, args.purpose, args.ttl))
     except PrefsMintError as exc:
         print(str(exc), file=sys.stderr)
         return 2

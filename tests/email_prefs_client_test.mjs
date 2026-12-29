@@ -1,5 +1,6 @@
 // Browser checks for /api/email-prefs client search, cadence sync, and draft import.
 import assert from "node:assert/strict";
+import { memoryManageLimiter } from "./memory_manage_limiter.mjs";
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { existsSync } from "node:fs";
@@ -14,7 +15,16 @@ const tokens = await import(pathToFileURL(path.join(ROOT, "site/functions/_prefs
 const { memoryPrefsKv, assertNoEmailInUrl } = await import(pathToFileURL(path.join(ROOT, "tests/memory_prefs_kv.mjs")).href);
 const clientJs = await readFile(path.join(ROOT, "site/assets/email-prefs.js"));
 
-const env = { KIT_API_KEY: "k", TURNSTILE_SECRET: "s", PREFS_TOKEN_SECRET: "prefs-test-secret", KIT_MANAGE_SEQUENCE_ID: "55", PREFS_TOKENS: memoryPrefsKv() };
+const env = {
+  KIT_API_KEY: "k",
+  TURNSTILE_SECRET: "s",
+  PREFS_TOKEN_SECRET: "prefs-test-secret",
+  CF_EMAIL_API_TOKEN: "cf-email-token",
+  CF_ACCOUNT_ID: "acct-test",
+  MANAGE_EMAIL_FROM: "admin@stationerydropwatch.com",
+  MANAGE_LINK_LIMITER: memoryManageLimiter(),
+  PREFS_TOKENS: memoryPrefsKv(),
+};
 let subscriberTags = [
   { id: 26280763, name: "hobonichi" },
   { id: 27596334, name: "daily-roundup" },
@@ -24,6 +34,13 @@ const realFetch = globalThis.fetch.bind(globalThis);
 globalThis.fetch = async (url, init = {}) => {
   url = String(url);
   const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
+  if (url.includes("siteverify")) return json({ success: true, hostname: "stationerydropwatch.com" });
+  if (url.includes("/email/sending/send")) {
+    return json({
+      success: true,
+      result: { delivered: ["a@b.co"], queued: [], permanent_bounces: [], suppressed_recipients: [] },
+    });
+  }
   if (url.includes("/v4/subscribers?")) return json({ subscribers: [{ id: 7, state: "active", email_address: "a@b.co" }] });
   if (init.method === "GET" && /\/v4\/subscribers\/7\/tags/.test(url)) {
     return json({ tags: subscriberTags, pagination: { has_next_page: false, per_page: 1000 } });
@@ -406,6 +423,114 @@ async function overflowAt(width, height, pathName) {
     assert.equal(publicView.back, true);
     assert.equal(publicView.turnstile, true);
   }
+
+  async function readNodeBody(req) {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    return Buffer.concat(chunks);
+  }
+
+  async function handlerRequest(req, base) {
+    const headers = new Headers();
+    for (const [key, value] of Object.entries(req.headers)) {
+      if (value == null) continue;
+      headers.set(key, Array.isArray(value) ? value.join(", ") : String(value));
+    }
+    const init = { method: req.method, headers };
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      init.body = await readNodeBody(req);
+      init.duplex = "half";
+    }
+    return new Request(base + req.url, init);
+  }
+
+  async function writeFetchResponse(res, response) {
+    const headers = {};
+    response.headers.forEach((value, key) => { headers[key] = value; });
+    res.writeHead(response.status, headers);
+    res.end(Buffer.from(await response.arrayBuffer()));
+  }
+
+  async function submitRenderedForm(referrerPolicy) {
+    const seen = [];
+    const originServer = createServer(async (req, res) => {
+      try {
+        const address = originServer.address();
+        const base = `http://127.0.0.1:${address.port}`;
+        if (req.method === "POST") {
+          seen.push({
+            origin: req.headers.origin || "",
+            referer: req.headers.referer || "",
+          });
+        }
+        const request = await handlerRequest(req, base);
+        const response = await fn.onRequest({ env, request });
+        if (referrerPolicy && (req.method === "GET" || req.method === "HEAD")) {
+          const headers = new Headers(response.headers);
+          headers.set("referrer-policy", referrerPolicy);
+          await writeFetchResponse(res, new Response(response.body, { status: response.status, headers }));
+          return;
+        }
+        await writeFetchResponse(res, response);
+      } catch {
+        res.writeHead(500, { "content-type": "text/plain; charset=utf-8" });
+        res.end("Test server error");
+      }
+    });
+    await new Promise((resolve) => originServer.listen(0, "127.0.0.1", resolve));
+    const base = `http://127.0.0.1:${originServer.address().port}`;
+    try {
+      await goto(base + "/api/email-prefs");
+      const policy = await evaluate("document.querySelector('form') && document.querySelector('form').getAttribute('action')");
+      assert.equal(policy, "/api/email-prefs");
+      await evaluate(`(() => {
+        const form = document.querySelector('form[method="POST"]');
+        form.querySelector('input[name="email"]').value = "a@b.co";
+        let token = form.querySelector('input[name="cf-turnstile-response"]');
+        if (!token) {
+          token = document.createElement("input");
+          token.type = "hidden";
+          token.name = "cf-turnstile-response";
+          form.appendChild(token);
+        }
+        token.value = "tok";
+        form.submit();
+        return true;
+      })()`);
+      const posted = await waitFor(async () => {
+        if (!seen.length) throw new Error("form POST not received");
+        return seen[0];
+      }, 10000);
+      await waitFor(async () => {
+        const ready = await evaluate("document.readyState");
+        if (ready !== "complete") throw new Error("loading");
+        return true;
+      });
+      const pageText = await evaluate("document.body && document.body.innerText || ''");
+      const status = await evaluate("document.title");
+      return { posted, pageText, status, base };
+    } finally {
+      await new Promise((resolve) => originServer.close(resolve));
+    }
+  }
+
+  const fixed = await submitRenderedForm("");
+  assert.equal(fixed.posted.origin, fixed.base);
+  assert.notEqual(fixed.posted.origin, "null");
+  assert.doesNotMatch(fixed.pageText, /didn't come from our site/);
+  assert.match(fixed.pageText, /Check your email|anti-spam check|unavailable just now/);
+
+  const blocked = await submitRenderedForm("no-referrer");
+  assert.equal(blocked.posted.origin, "null");
+  assert.match(blocked.pageText, /didn't come from our site/);
+  let noReferrerFailed = false;
+  try {
+    assert.equal(blocked.posted.origin, blocked.base);
+    assert.doesNotMatch(blocked.pageText, /didn't come from our site/);
+  } catch (_) {
+    noReferrerFailed = true;
+  }
+  assert.equal(noReferrerFailed, true, "the origin success assertions must fail under no-referrer");
 
   console.log("email-prefs client: all checks passed");
 } catch (err) {

@@ -1,0 +1,13 @@
+name = "sdw-manage-link-limiter"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+workers_dev = false
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "MANAGE_LINK_LIMITER"
+class_name = "ManageLinkLimiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ManageLinkLimiter"]

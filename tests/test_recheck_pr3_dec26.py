@@ -52,7 +52,7 @@ class SourceGuardTests(unittest.TestCase):
         self.assertEqual(home.count("kit-signup-form"), 1)
 
     def test_management_copy_and_retry_docs(self):
-        self.assertIn("mail delivery is available", PREFS)
+        self.assertIn("If that address is subscribed, a management link is on its way", PREFS)
         self.assertIn("Request a new management link", PREFS)
         self.assertIn('saveFailed: "We couldn\'t finish updating those preferences. Some changes may already have been applied."', PREFS)
         self.assertIn('stale: "Your saved alerts changed or could not be confirmed, so nothing was changed."', PREFS)
