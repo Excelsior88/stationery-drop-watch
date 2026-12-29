@@ -19935,5 +19935,54 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T17:26:03+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Weeks · Leo Lionni: Frederick (Poet)",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-weeks-leo-lionni-frederick-poet",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T17:23:46+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Weekly Planner & Notebook Composition (B5) 2027 · Sunflower",
+  "url": "https://laywines.com/products/leuchtturm1917-weekly-planner-notebook-composition-b5-2027?variant=55508165329195",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T17:25:03+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Forest Green",
+  "url": "https://www.gouletpens.com/products/leuchtturm1917-medium-a5-2027-weekly-planner-notebook-forest-green-lined?variant=43109130895403",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-29T17:36:10+00:00",
+  "store_id": "sterlingink",
+  "store": "Sterling Ink (official)",
+  "label": "Sterling Ink · 2027 Common Planner · A5 Vertical Full Year · Mulberry / White",
+  "url": "https://sterling-ink.com/products/a5-vertical-full-year-2027-common-planner?variant=45172647264279",
+  "section": "tomoe",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-29T17:38:16+00:00",
+  "store_id": "sterlingink",
+  "store": "Sterling Ink (official)",
+  "label": "Sterling Ink · 2027 Common Planner Complete · A6 Complete Vertical Full Year · Softcover · Onyx / White / First Quality",
+  "url": "https://sterling-ink.com/products/softcover-a6-complete-vertical-full-year-2027-common-planner?variant=45293458522135",
+  "section": "tomoe",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
