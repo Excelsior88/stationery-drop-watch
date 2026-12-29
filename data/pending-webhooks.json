@@ -1,3 +1,22 @@
 {
- "events": []
+ "events": [
+  {
+   "id": "2026-12-29T16:54:07+00:00|1101|https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_avec/|Cousin Avec A5 books, 2-book set (Japanese)|in_stock",
+   "change": {
+    "at": "2026-12-29T16:54:07+00:00",
+    "store_id": "1101",
+    "store": "Hobonichi Online Store (official)",
+    "label": "Cousin Avec A5 books, 2-book set (Japanese)",
+    "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_avec/",
+    "from": "sold_out",
+    "to": "in_stock"
+   },
+   "attempts": 0,
+   "last_status": null,
+   "last_error": "awaiting acknowledged delivery",
+   "kind": "unsent",
+   "exhausted": false,
+   "permanent": false
+  }
+ ]
 }
