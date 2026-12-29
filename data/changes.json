@@ -20108,5 +20108,23 @@
   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-bow-tie-candy-dream",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T20:24:51+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks Mega · Bow & Tie: Candy Dream",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-mega-planner-bow-tie-candy-dream-english",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T20:33:13+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Hardcover Medium (A5) · dotted · Forest Green",
+  "url": "https://goldspot.com/products/leuchtturm-1917-hardcover-dot-grid-notebook-in-forest-green-a5",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
