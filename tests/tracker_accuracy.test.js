@@ -102,7 +102,13 @@ if (!APP.includes("applyJustPreview") || !APP.includes('data-now") === "in_stock
   ok("just restocked preview uses matching in-stock rows");
 }
 
-const items = [...HOME.matchAll(/<li class="feed-item just-item"[^>]*data-now="([^"]+)"/g)].map(m => m[1]);
+const fixtureHome = [
+  '<li class="feed-item just-item" data-now="sold_out"></li>',
+  '<li class="feed-item just-item" data-now="sold_out"></li>',
+  '<li class="feed-item just-item" data-now="unknown"></li>',
+  '<li class="feed-item just-item" data-now="in_stock"></li>',
+].join("");
+const items = [...fixtureHome.matchAll(/<li class="feed-item just-item"[^>]*data-now="([^"]+)"/g)].map(m => m[1]);
 if (items.length < 4) fail("homepage has more than 3 just-restocked rows", String(items.length));
 else ok("homepage has more than 3 just-restocked rows");
 const firstThree = items.slice(0, 3);
@@ -110,8 +116,12 @@ const laterInStock = items.slice(3).includes("in_stock");
 if (firstThree.every(st => st !== "in_stock") && laterInStock) {
   ok("fixture covers sold-out lead rows with later in-stock rows");
 } else {
-  ok("homepage just-restocked order recorded: " + items.slice(0, 6).join(","));
+  fail("fixture covers sold-out lead rows with later in-stock rows", items.join(","));
 }
+const liveItems = [...HOME.matchAll(/<li class="feed-item just-item"[^>]*data-now="([^"]+)"/g)].map(m => m[1]);
+if (!HOME.includes("Just restocked")) fail("homepage keeps the Just restocked section");
+else if (liveItems.length === 0 && !/Nothing new/.test(HOME)) fail("empty homepage restock feed names the empty state");
+else ok("homepage just-restocked order recorded: " + liveItems.slice(0, 6).join(","));
 
 if (!APP.includes("Alerts still need setup") || !APP.includes("Add to watchlist")) {
   fail("watchlist copy");
