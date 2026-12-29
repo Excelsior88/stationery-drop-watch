@@ -10,7 +10,7 @@
 // Never log a token, email address, management link, query string, or secret.
 import { tooManyRequests, RATE_LIMIT } from "../_rate-limit.js";
 import { parseLimitedBody, MAX_BODY_BYTES } from "../_read-body.js";
-import { mintPrefsToken, verifyPrefsToken, consumeNonce, nonceConsumed, prefsSecret, prefsStore, manageUrl, manageLimiter, PREFS_TOKEN } from "../_prefs-token.js";
+import { mintPrefsToken, verifyPrefsToken, consumeNonce, nonceConsumed, prefsSecret, prefsStore, manageUrl, manageLimiter, limiterAcknowledged, PREFS_TOKEN } from "../_prefs-token.js";
 import { CANONICAL_ITEMS, CANONICAL_ITEM_LABELS } from "./_canonical-items.js";
 import {
   TRACKER_TAGS, MAX_WATCH_ITEMS,
@@ -468,7 +468,7 @@ async function reserveManageRequest(env, email) {
     PREFS_TOKEN.DO_TIMEOUT_MS,
   );
   if (response.status === 429) return false;
-  if (response.status !== 204) throw new Error("Management link limiter unavailable");
+  if (!limiterAcknowledged(response, "reserved")) throw new Error("Management link limiter unavailable");
   return true;
 }
 
@@ -585,6 +585,9 @@ export async function onRequest(context) {
       return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
     }
     if (token ? (!turnstileReady(env) || !manageLimiter(env)) : !requestFormReady(env)) {
+      if (!manageLimiter(env)) {
+        await recordManageFail(env, token ? "consume_unavailable" : "limiter_unavailable", null);
+      }
       const res = unavailablePage();
       if (request.method === "HEAD") return new Response(null, { status: res.status, headers: res.headers });
       return res;
@@ -671,6 +674,7 @@ export async function onRequest(context) {
     if (!email) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
     if (!requestFormReady(env)) {
       console.error(JSON.stringify({ event: "manage_email_unconfigured" }));
+      await recordManageFail(env, manageLimiter(env) ? "missing_delivery_config" : "limiter_unavailable", null);
       return unavailablePage();
     }
     try {
@@ -716,6 +720,10 @@ export async function onRequest(context) {
     return page(200, "Check your email", `<h1>Check your email</h1><p>${esc(MSG.sent)}</p>`);
   }
 
+  if (action === "manage" && !manageLimiter(env)) {
+    await recordManageFail(env, "consume_unavailable", null);
+    return unavailablePage();
+  }
   const verified = await verifyPrefsToken(env, body.token);
   if (!verified.ok) {
     if (verified.reason === "unconfigured" || verified.reason === "unavailable") {
