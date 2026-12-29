@@ -19707,5 +19707,34 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T16:01:19+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Weekly Planner & Notebook Composition (B5) 2027 · Indigo",
+  "url": "https://www.atlasstationers.com/products/weekly-planner-notebook-2027-12-months-ruled-english?variant=54224292086124",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T16:05:34+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Indigo",
+  "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-medium-a5-indigo?variant=49927079133427",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-29T16:07:09+00:00",
+  "store_id": "arch",
+  "store": "ARCH Art Supplies",
+  "label": "A6 cover · Colors: Black x Clear Blue",
+  "url": "https://shop.archsupplies.com/products/hobonichi-techo-hon-2027-a6-colors-black-x-clear-blue-cover",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
