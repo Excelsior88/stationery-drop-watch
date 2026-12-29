@@ -446,7 +446,7 @@ p.muted.tip-line{font-size:1rem}
 .guide-list li{margin:0 0 1rem}
 @media (max-width:420px){nav{justify-content:center;gap:2px}nav a{padding:5px 7px;font-size:.82rem}}
 .shop-list{list-style:none;padding:0;display:grid;gap:22px}
-.shop-card{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:stretch;height:100%;padding:16px;border:1px solid #e6dccb;border-radius:12px;background:#fff}
+.shop-card{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:stretch;height:100%;padding:16px;border:1px solid #e6dccb;border-radius:12px;background:var(--card)}
 .shop-card h3{margin:0 0 2px}.shop-card ul{padding-left:18px}
 .shop-img{display:block;align-self:start;width:100%;background:#f6efe3;border-radius:8px;overflow:hidden;box-shadow:0 6px 14px -8px rgba(60,40,20,.45)}
 /* Each cover shows in full at its natural aspect ratio. The image column stays the grid
@@ -579,6 +579,8 @@ h1{text-wrap:wrap}h2{text-wrap:balance}
 .follow-card h2.h3{font-size:1.17em;margin:0}
 nav a:focus-visible,button:focus-visible,.btn:focus-visible,.btn-ghost:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (min-width:1200px){.prose p,.prose li,.faq p,.faq-item p,.faq dd{font-size:1.125rem}}
+/* Keep eyebrows at the shared label size. A :not() on the prose rule would raise its specificity and enlarge other paragraphs such as the tip line. */
+.prose p.eyebrow,.prose .eyebrow{font-size:.74rem}
 @media (min-width:901px){.nav-menu{display:none}}
 @media (max-width:900px){
   .masthead .wrap{flex-wrap:nowrap;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:0;padding-top:8px;padding-bottom:8px}
@@ -1092,7 +1094,7 @@ html.nav-locked body{overscroll-behavior:none}
 .lamy-chk input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
 .lamy-count{margin:8px 2px 0}
 .lamy-sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:.4em}
-.lamy-entry{border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0;overflow:hidden;display:grid;grid-template-columns:92px 1fr}
+.lamy-entry{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0;overflow:hidden;display:grid;grid-template-columns:92px 1fr}
 .lamy-entry[hidden]{display:none}
 .lamy-when{background:var(--paper-2);border-right:1px solid var(--line);padding:8px 10px;display:flex;flex-direction:column;justify-content:center}
 .lamy-when .lbl{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);line-height:1.2}

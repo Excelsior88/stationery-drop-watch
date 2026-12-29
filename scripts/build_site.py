@@ -1118,8 +1118,16 @@ TRACKER_ACCENT = {
 
 
 def tracker_accent_class(fname):
-    """Body class for per-tracker accents on the hero, headings, buttons, dividers, cards, and nav."""
+    """Body class for per-tracker accents on the hero, headings, buttons, dividers, cards, and nav.
+
+    Guide pages keep the shared guide chrome. PR #323/#324 applied accents to tracker,
+    child, brand, and product pages. Two guide slugs share a tracker prefix
+    (hobonichi-techo-vs-cousin-vs-weeks/, field-notes-quarterly-editions/) and must
+    not pick up tracker pills or nav accents.
+    """
     key = fname.rstrip("/")
+    if any(key == href.rstrip("/") for href, _ in GUIDES):
+        return ""
     if key in TRACKER_ACCENT:
         return f"trk-{TRACKER_ACCENT[key]}"
     for prefix, accent in (
