@@ -578,7 +578,9 @@ div.site-nav{display:flex;flex-wrap:wrap;gap:4px}
 h1{text-wrap:wrap}h2{text-wrap:balance}
 .follow-card h2.h3{font-size:1.17em;margin:0}
 nav a:focus-visible,button:focus-visible,.btn:focus-visible,.btn-ghost:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-@media (min-width:1200px){.prose p:not(.eyebrow),.prose li,.faq p,.faq-item p,.faq dd{font-size:1.125rem}}
+@media (min-width:1200px){.prose p,.prose li,.faq p,.faq-item p,.faq dd{font-size:1.125rem}}
+/* Keep eyebrows at the shared label size. A :not() on the prose rule would raise its specificity and enlarge other paragraphs such as the tip line. */
+.prose p.eyebrow,.prose .eyebrow{font-size:.74rem}
 @media (min-width:901px){.nav-menu{display:none}}
 @media (max-width:900px){
   .masthead .wrap{flex-wrap:nowrap;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:0;padding-top:8px;padding-bottom:8px}

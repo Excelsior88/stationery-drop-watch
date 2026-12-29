@@ -159,12 +159,24 @@ try {
       return {
         eyebrow: getComputedStyle(eyebrow).fontSize,
         para: getComputedStyle(para).fontSize,
-        paraText: para.textContent.slice(0, 40),
       };
     })()`);
     assert.equal(privacy.eyebrow, "11.84px");
     assert.equal(privacy.para, "18px");
-    assert.match(privacy.paraText, /If you sign up for restock alerts/);
+
+    await goto(sessionId, origin + "/field-notes-quarterly-editions/");
+    const tip = await styles(sessionId, `(() => {
+      const tip = document.querySelector("p.tip-line");
+      const small = document.querySelector("p.muted.small");
+      const eyebrow = document.querySelector("p.eyebrow");
+      return {
+        tip: tip && getComputedStyle(tip).fontSize,
+        small: small && getComputedStyle(small).fontSize,
+        eyebrow: getComputedStyle(eyebrow).fontSize,
+      };
+    })()`);
+    assert.equal(tip.eyebrow, "11.84px");
+    assert.equal(tip.tip, "16px");
 
     await goto(sessionId, origin + "/shop/");
     const shop = await styles(sessionId, `(() => {
@@ -215,6 +227,25 @@ try {
     await goto(sessionId, origin + "/lamy-special-edition-release-calendar/");
     const lamy = await styles(sessionId, `getComputedStyle(document.querySelector(".lamy-entry")).backgroundColor`);
     assert.equal(lamy, "rgb(255, 253, 248)");
+
+    const prosePages = [
+      "/privacy/", "/terms/", "/about/", "/shop/", "/guides/",
+      "/field-notes-quarterly-editions/", "/hobonichi-techo-vs-cousin-vs-weeks/",
+      "/where-to-buy-hobonichi-2027/", "/for-shops/", "/contact/",
+    ];
+    for (const pathName of prosePages) {
+      await goto(sessionId, origin + pathName);
+      const sizes = await styles(sessionId, `(() => {
+        const eyebrows = [...document.querySelectorAll(".prose .eyebrow")].map((el) => getComputedStyle(el).fontSize);
+        const tips = [...document.querySelectorAll(".prose p.tip-line")].map((el) => getComputedStyle(el).fontSize);
+        const plains = [...document.querySelectorAll(".prose p")].filter((p) => !p.className).map((el) => getComputedStyle(el).fontSize);
+        return { eyebrows, tips, plains };
+      })()`);
+      assert.ok(sizes.eyebrows.length > 0, pathName + " has an eyebrow");
+      for (const size of sizes.eyebrows) assert.equal(size, "11.84px", pathName + " eyebrow");
+      for (const size of sizes.tips) assert.equal(size, "16px", pathName + " tip line");
+      for (const size of sizes.plains) assert.equal(size, "18px", pathName + " plain paragraph");
+    }
   });
 
   await withPage(390, 844, async (sessionId) => {
@@ -226,6 +257,10 @@ try {
     })()`);
     assert.equal(mobile.eyebrow, "11.84px");
     assert.equal(mobile.para, "16px");
+
+    await goto(sessionId, origin + "/field-notes-quarterly-editions/");
+    const mobileTip = await styles(sessionId, `getComputedStyle(document.querySelector("p.tip-line")).fontSize`);
+    assert.equal(mobileTip, "16px");
   });
 
   console.log("style consistency browser checks passed");
