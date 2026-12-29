@@ -1208,5 +1208,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "robert-oster-atlas-exclusives"
+ },
+ {
+  "at": "2026-12-29T19:16:23+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Ferris Wheel Press x Demon Slayer Masque Fountain Pen and 10ml Ink Set - Nezuko Kamado (Limited Edition)",
+  "url": "https://www.penboutique.com/products/ferris-wheel-press-x-demon-slayer-masque-fountain-pen-and-10ml-ink-set-nezuko-kamado-limited-edition",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "fwp-demon-slayer-sets"
  }
 ]
