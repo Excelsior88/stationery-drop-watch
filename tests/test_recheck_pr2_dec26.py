@@ -77,7 +77,12 @@ class WatchlistAndPrivacyTests(unittest.TestCase):
         self.assertIn("sdw-draft-watchlist", privacy)
         self.assertIn("local storage", privacy)
         self.assertIn("session storage", privacy)
-        self.assertIn("successful signup", privacy)
+        self.assertIn("Even after a successful signup, the draft stays on this device.", privacy)
+        retention = privacy.split('<h2 id="how-long-we-keep-it">', 1)[1].split("</ul>", 1)[0]
+        self.assertIn("kept in local storage, even after signup", retention)
+        self.assertIn("on this browser is confirmed, the saved items are removed from the draft", retention)
+        self.assertIn("Only the items you submit are sent to us.", retention)
+        self.assertNotIn("complete a successful signup", privacy)
         self.assertIn("draftScope", APP)
         self.assertIn("Choose your saved watchlist or trackers", APP)
 

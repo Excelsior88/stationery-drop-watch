@@ -61,6 +61,8 @@ const manageRes = await fn.onRequest({
 });
 assert.equal(manageRes.status, 200);
 const manageHtml = await manageRes.text();
+const prefsScript = manageHtml.match(/<script src="(\/assets\/email-prefs\.js\?v=[a-f0-9]+)"/)?.[1];
+assert.ok(prefsScript, "the management page must load a versioned preferences script");
 const publicRes = await fn.onRequest({ env, request: new Request("https://stationerydropwatch.com/api/email-prefs") });
 const publicHtml = await publicRes.text();
 
@@ -68,7 +70,8 @@ const server = createServer(async (req, res) => {
   const url = new URL(req.url, "http://127.0.0.1");
   if (url.pathname === "/assets/email-prefs.js") {
     res.writeHead(200, { "content-type": "text/javascript; charset=utf-8" });
-    res.end(clientJs);
+    // Simulate the previous cached script which cannot process a confirmed save.
+    res.end(req.url === prefsScript ? clientJs : "/* previous client */");
     return;
   }
   if (url.pathname === "/public") {
@@ -79,7 +82,7 @@ const server = createServer(async (req, res) => {
   if (url.pathname === "/saved") {
     res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
     res.end(`<p id="confirmed-watch-items" data-items='["original-a6-en"]' hidden></p>
-      <script src="/assets/email-prefs.js" defer></script>`);
+      <script src="${prefsScript}" defer></script>`);
     return;
   }
   res.writeHead(200, { "content-type": "text/html; charset=utf-8" });

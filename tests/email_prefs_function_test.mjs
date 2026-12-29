@@ -1,11 +1,21 @@
 // Runs site/functions/api/email-prefs.js against a mocked fetch (no network). Exit code 1 on any failed check.
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { memoryManageLimiter } from "./memory_manage_limiter.mjs";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 import { memoryPrefsKv, assertNoEmailInUrl } from "./memory_prefs_kv.mjs";
 const fn = await import(pathToFileURL(path.resolve(import.meta.dirname, "../site/functions/api/email-prefs.js")).href);
 const tokens = await import(pathToFileURL(path.resolve(import.meta.dirname, "../site/functions/_prefs-token.js")).href);
+
+const prefsClient = await readFile(new URL("../site/assets/email-prefs.js", import.meta.url));
+const prefsVersion = createHash("sha256").update(prefsClient).digest("hex").slice(0, 12);
+function assertCurrentPrefsScript(html) {
+  const urls = [...html.matchAll(/<script src="(\/assets\/email-prefs\.js[^"]*)"/g)].map(match => match[1]);
+  assert.deepEqual(urls, [`/assets/email-prefs.js?v=${prefsVersion}`],
+    `Update PREFS_SCRIPT to match the browser client (?v=${prefsVersion})`);
+}
 
 let calls = [];
 let lookup = { subscribers: [{ id: 7, state: "active", email_address: "a@b.co" }] };
@@ -577,6 +587,7 @@ const manageTok = await mint({ email: "a@b.co", purpose: "manage" });
 r = await get("?token=" + encodeURIComponent(manageTok));
 t = await r.text();
 assert.equal(r.status, 200);
+assertCurrentPrefsScript(t);
 assert.ok(kitCalls().every((c) => c.init.method === "GET"));
 assert.match(t, /Manage existing alerts/);
 assert.match(t, /name="tags\[\]" value="26280763" checked/);
@@ -953,7 +964,7 @@ assert.equal(r.status, 200);
 assert.ok(createdMirrorNames().includes("item:original-a6-en"));
 t = await r.text();
 assert.match(t, /id="confirmed-watch-items"/);
-assert.match(t, /src="\/assets\/email-prefs\.js"/);
+assertCurrentPrefsScript(t);
 assert.deepEqual(JSON.parse(t.match(/data-items="([^"]+)"/)[1].replaceAll("&quot;", '"')).sort(),
   ["original-a6-en", "weeks-midnight-blue"]);
 assert.ok(!t.includes(namedTok) && !t.includes("a@b.co"));
