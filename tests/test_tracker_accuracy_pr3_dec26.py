@@ -192,7 +192,7 @@ class BuyingDecisionTests(unittest.TestCase):
         self.assertIn("Where to buy", doc)
         self.assertIn("buy-decision", doc)
         self.assertLess(doc.index("buy-decision"), doc.index("Latest status"))
-        self.assertIn("<th>Shop</th><th>Latest status</th><th>Action</th>", doc)
+        self.assertIn('<th scope="col">Shop</th><th scope="col">Latest status</th><th scope="col">Action</th>', doc)
         self.assertIn("Show ", doc)
         self.assertIn("sold-out listings", doc)
         self.assertIn('class="sub variant"', doc)

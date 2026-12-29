@@ -1,5 +1,6 @@
 /** Drive the real shop-list and tracker filters in Chrome. The fixture is synthetic. */
 import { createRequire } from "node:module";
+import assert from "node:assert/strict";
 const puppeteer = createRequire(import.meta.url)("puppeteer-core");
 
 const chrome = process.env.CHROME || "/usr/local/bin/google-chrome";
@@ -18,6 +19,85 @@ async function rows(page, sel) {
     status: tr.getAttribute("data-status"),
     text: tr.textContent.replace(/\s+/g, " ").trim(),
   })), sel);
+}
+
+async function checkAvailability(page, path, status, shortcut, reset) {
+  await page.goto(base + path);
+  const expect = async (value, query) => {
+    await page.waitForFunction(q => location.search === q, {}, query);
+    assert.equal(await page.$eval(status, el => el.value), value, path);
+    assert.equal(await page.$eval(shortcut, el => el.checked), value === "in_stock", path);
+    assert.equal((await page.$$(".filter-chip")).length, value ? 1 : 0, path);
+  };
+  await page.select(status, "sold_out");
+  await expect("sold_out", "?status=sold_out");
+  await page.click(shortcut);
+  await expect("in_stock", "?instock=1");
+  await page.goBack();
+  await expect("sold_out", "?status=sold_out");
+  await page.goForward();
+  await expect("in_stock", "?instock=1");
+  await page.select(status, "sold_out");
+  await expect("sold_out", "?status=sold_out");
+  await page.select(status, "in_stock");
+  await expect("in_stock", "?instock=1");
+  await page.select(status, "");
+  await expect("", "");
+  await page.click(shortcut);
+  await expect("in_stock", "?instock=1");
+  await page.click(shortcut);
+  await expect("", "");
+  await page.goto(base + path + "?status=sold_out&instock=1");
+  await expect("in_stock", "?instock=1");
+  await page.reload();
+  await expect("in_stock", "?instock=1");
+  await page.click(".filter-chip button");
+  await expect("", "");
+  await page.goto(base + path + "?status=in_stock");
+  await expect("in_stock", "?instock=1");
+  await page.click(reset);
+  await expect("", "");
+}
+
+async function checkShopFolds(page, width) {
+  await page.setViewport({ width, height: 844 });
+  await page.goto(base + "/folds.html");
+  assert.equal(await page.$("[data-filter=sort]"), null);
+  const store = "[data-filter=store]";
+  const openPanel = async () => {
+    if (width < 900) await page.click(".filter-panel-toggle");
+  };
+  await openPanel();
+  for (const [id, label] of [
+    ["atlas", "1 sold-out listing"],
+    ["shop6", "1 shop with stock"],
+    ["paper", "1 shop you can check directly"],
+  ]) {
+    await page.select(store, id);
+    await page.waitForFunction(id => location.search === "?store=" + id, {}, id);
+    const state = await page.evaluate(() => ({
+      rows: [...document.querySelectorAll("tbody tr")].filter(tr => tr.getClientRects().length).map(tr => tr.dataset.store),
+      tables: document.querySelectorAll("[data-shop-table]:not([hidden])").length,
+      labels: [...document.querySelectorAll(".row-fold:not([hidden]) summary")].map(el => el.textContent),
+      count: [...document.querySelectorAll("[data-filter-match], .page-match")].filter(el => el.getClientRects().length).map(el => el.textContent),
+    }));
+    assert.deepEqual(state, { rows: [id], tables: 1, labels: [label], count: ["1 of 10 listings"] });
+  }
+  await page.click("[data-filter=instock]");
+  await page.waitForSelector(".card-empty", { visible: true });
+  assert.equal((await page.$$("[data-shop-table]:not([hidden]), .row-fold:not([hidden])")).length, 0);
+  await page.click("[data-filter=reset]");
+  await page.waitForFunction(() => !location.search);
+  assert.equal((await page.$$(".row-fold:not([hidden])")).length, 3);
+  assert.equal((await page.$$(".row-fold[open]")).length, 0);
+  assert.equal(await page.$eval('[data-rows="sold"] summary', el => el.textContent), "Show 2 sold-out listings");
+  assert.equal(await page.$eval("[data-filter-match]", el => el.textContent), "10 of 10 listings");
+  await page.$eval('[data-rows="direct"]', fold => { fold.open = true; });
+  await page.select(store, "atlas");
+  await page.waitForFunction(() => location.search === "?store=atlas");
+  await page.click(".filter-chip button");
+  await page.waitForFunction(() => !location.search);
+  assert.equal(await page.$eval('[data-rows="direct"]', fold => fold.open), true);
 }
 
 async function run() {
@@ -118,6 +198,10 @@ async function run() {
     await page.goto(base + "/fam.html#original-a6-en", { waitUntil: "networkidle0" });
     const linked = await page.$eval("#original-a6", (d) => d.open && d.contains(document.getElementById("original-a6-en")));
     check("a link inside a family opens that family", linked, "");
+    await checkAvailability(page, "/folds.html", "[data-filter=status]", "[data-filter=instock]", "[data-filter=reset]");
+    await checkAvailability(page, "/tracker.html", "#f-status", "#f-instock", "#f-reset");
+    await checkShopFolds(page, 1280);
+    await checkShopFolds(page, 390);
   } finally {
     await browser.close();
   }

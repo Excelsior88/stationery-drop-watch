@@ -249,7 +249,7 @@
   };
   const listingTallyCopy = (listings, statusFilter) => {
     const rows = checkedListings(listings);
-    return buyableCount(rows, statusFilter) + " of " + rows.length + " listings " + availabilityPhrase(statusFilter);
+    return buyableCount(rows, statusFilter) + " of " + rows.length + " " + pluralWord(rows.length, "listing", "listings") + " " + availabilityPhrase(statusFilter);
   };
   const shopNameOf = (listings, storeId) => {
     const hit = (listings || []).find(l => l && l.s === storeId && l.n);
@@ -297,6 +297,12 @@
   const filteredCardParts = (listings, matched, filters) => {
     const secondary = allShopsLine(listings);
     const status = filters && filters.status;
+    if (matched.length && matched.every(l => l.st === "link_only")) {
+      const n = new Set(matched.map(l => l.s)).size;
+      const primary = filters && filters.store ? shopNameOf(listings, filters.store) + " \u00b7 Link only"
+        : n + " " + pluralWord(n, "shop", "shops") + " to check directly";
+      return { primary, secondary: checkedListings(listings).length ? secondary : "" };
+    }
     if (filters && filters.store) {
       const shopRows = checkedListings(listings).filter(l => l.s === filters.store);
       const primary = shopNameOf(listings, filters.store) + " \u00b7 " + (status ? conditionLead(shopRows, status) : listingTallyCopy(shopRows, ""));
@@ -324,7 +330,7 @@
     return parts.secondary ? parts.primary + " \u00b7 " + parts.secondary : parts.primary;
   };
   const filteredBrandCopy = (brandListings, matched, filters, fullTally) => {
-    const listingN = checkedListings(matched).length;
+    const listingN = matched.length;
     const storeName = filters && filters.store ? shopNameOf(brandListings, filters.store) : "";
     let lead;
     if (filters && filters.status === "sold_out") {
@@ -391,6 +397,26 @@
     const bar = document.getElementById("draft-watch-bar");
     if (bar) bar.hidden = true;
   }
+  // Both filter bars expose the same choice twice. The last user action wins.
+  // Accept old status=in_stock links, but write only instock=1 for that choice.
+  function availabilityControls(status, shortcut) {
+    const set = value => {
+      if (status) status.value = value;
+      if (shortcut) shortcut.checked = value === "in_stock";
+    };
+    if (status) status.addEventListener("input", () => set(status.value));
+    if (shortcut) shortcut.addEventListener("change", () => set(shortcut.checked ? "in_stock" : ""));
+    const read = params => {
+      const stockOn = params.get("instock") === "1" || params.get("status") === "in_stock";
+      set(stockOn ? "in_stock" : params.get("status") || "");
+      if (stockOn && shortcut && params.has("status")) {
+        params.delete("status");
+        params.set("instock", "1");
+        history.replaceState(history.state, "", location.pathname + "?" + params + location.hash);
+      }
+    };
+    return { read, clear: () => set("") };
+  }
   const dataEl = document.getElementById("stock-data");
   // The tracker's rows are a separate, content-hashed file (data-src); older pages carry them inline.
   // If the file can't be loaded, the server-rendered table from <noscript> is shown instead.
@@ -427,13 +453,12 @@
       if (el) f[k] = el;
     });
     const instockEl = $("f-instock");
+    const availability = availabilityControls(f.status, instockEl);
     const chipsEl = $("filter-chips");
     const readParams = () => {
       const params = new URLSearchParams(location.search);
       for (const k in f) f[k].value = params.get(k) || (k === "sort" ? "status" : "");
-      const stockOn = params.get("instock") === "1" || params.get("status") === "in_stock";
-      if (instockEl) instockEl.checked = stockOn;
-      if (stockOn && instockEl && f.status && f.status.value === "in_stock") f.status.value = "";
+      availability.read(params);
     };
     readParams();
     const PAGE = 15; let limit = PAGE;
@@ -478,10 +503,8 @@
         btn.setAttribute("aria-label", "Remove " + text);
         btn.textContent = "\u00d7";
         btn.addEventListener("click", () => {
-          if (key === "instock") {
-            if (instockEl) instockEl.checked = false;
-            if (f.status && f.status.value === "in_stock") f.status.value = "";
-          } else if (key === "sort" && f.sort) f.sort.value = "status";
+          if (key === "instock" || key === "status") availability.clear();
+          else if (key === "sort" && f.sort) f.sort.value = "status";
           else if (f[key]) f[key].value = "";
           render(); syncUrl(true);
           const nextChip = chipsEl.querySelector("button");
@@ -627,10 +650,6 @@
     function render() {
       const box = $("rows");
       if (!box) return;
-      if (stockFilterOn() && instockEl) {
-        instockEl.checked = true;
-        if (f.status && f.status.value === "in_stock") f.status.value = "";
-      }
       const qRaw = f.q ? f.q.value : "";
       const qTokens = searchTokens(qRaw);
       const statusWant = stockFilterOn() ? "in_stock" : (f.status && f.status.value);
@@ -661,8 +680,8 @@
       if (!shownGroups.length) {
         const bits = [];
         if (f.q && f.q.value.trim()) bits.push('search "' + f.q.value.trim() + '"');
-        ["product", "type", "store", "status", "size", "lang", "country"].forEach(k => { if (f[k] && f[k].value) bits.push(k + " " + f[k].value); });
-        if (stockFilterOn()) bits.push("in stock only");
+        ["product", "type", "store", "size", "lang", "country"].forEach(k => { if (f[k] && f[k].value) bits.push(k + " " + f[k].value); });
+        if (statusWant) bits.push(statusWant === "in_stock" ? "in stock only" : LABEL[statusWant]);
         const qMiss = !!(f.q && f.q.value.trim() && !qTokens.length);
         const msg = bits.length
           ? (qMiss
@@ -731,25 +750,22 @@
     const reset = document.getElementById("f-reset");
     const onFilter = (push) => { limit = PAGE; render(); syncUrl(push); };
     Object.values(f).forEach(el => el.addEventListener("input", () => {
-      if (el === f.status && instockEl) {
-        if (el.value === "in_stock") { instockEl.checked = true; el.value = ""; }
-        else if (el.value) instockEl.checked = false;
-      }
       clearTimeout(filterTimer);
-      filterTimer = setTimeout(() => onFilter(el === f.q), el === f.q ? 250 : 0);
+      filterTimer = setTimeout(() => onFilter(el === f.q || el === f.status), el === f.q ? 250 : 0);
     }));
     if (instockEl) instockEl.addEventListener("change", () => {
-      if (f.status && f.status.value === "in_stock") f.status.value = "";
+      clearTimeout(filterTimer);
       onFilter(true);
     });
     if (reset) reset.addEventListener("click", () => {
       for (const k in f) f[k].value = k === "sort" ? "status" : "";
-      if (instockEl) instockEl.checked = false;
+      clearTimeout(filterTimer);
+      availability.clear();
       honorHash = false;
       onFilter(true);
       honorHash = true;
     });
-    window.addEventListener("popstate", () => { readParams(); limit = PAGE; render(); });
+    window.addEventListener("popstate", () => { clearTimeout(filterTimer); readParams(); limit = PAGE; render(); });
     render();
   };
   if (dataEl) {
@@ -763,10 +779,48 @@
     }
   }
   // Shop lists on family pages and design pages: search, store, and status, in place.
+  function shopTableFilter(wrap) {
+    // Cache the table structure once. A product may have only folded rows.
+    const tables = [...wrap.querySelectorAll("[data-shop-table]")].map(table => {
+      const fold = table.closest("details.row-fold");
+      const summary = fold && fold.querySelector("summary");
+      return { table, fold, summary, original: summary?.textContent, rows: [...table.querySelectorAll("tbody tr")] };
+    });
+    return filtersOn => {
+      for (const group of tables) {
+        const { table, fold, summary, rows } = group;
+        const visible = rows.filter(row => !row.hidden);
+        table.hidden = !visible.length;
+        if (!fold) continue;
+        fold.hidden = table.hidden;
+        if (!filtersOn) {
+          if (group.wasOpen !== undefined) {
+            fold.open = group.wasOpen;
+            delete group.wasOpen;
+            summary.textContent = group.original;
+          }
+          continue;
+        }
+        if (group.wasOpen === undefined) group.wasOpen = fold.open;
+        fold.open = !fold.hidden;
+        if (fold.hidden) continue;
+        if (fold.dataset.rows === "sold") {
+          summary.textContent = visible.length + " sold-out " + pluralWord(visible.length, "listing", "listings");
+        } else {
+          const n = new Set(visible.map(row => row.dataset.store)).size;
+          summary.textContent = n + " " + pluralWord(n, "shop", "shops")
+            + (fold.dataset.rows === "direct" ? " you can check directly" : " with stock");
+        }
+      }
+    };
+  }
   const form = document.querySelector("form.page-filter");
   if (form) {
     const wrap = form.closest("#tracker") || form.closest("#stock") || form.parentElement;
     const cards = wrap.classList.contains("group-sec") ? [wrap] : [...wrap.querySelectorAll(".group-sec")];
+    const syncShopTables = shopTableFilter(wrap);
+    const pageMatch = wrap.querySelector(".page-match");
+    const productTally = c => c.querySelector(".compare-tally") || c.closest("details.group-fold")?.querySelector("summary .fam-meta");
     const heads = [...wrap.querySelectorAll(".shop-head")];
     const empty = wrap.querySelector(".card-empty");
     const brands = [...wrap.querySelectorAll("details.brand-accordion")];
@@ -780,7 +834,7 @@
       return line;
     };
     cards.forEach(c => {
-      const tally = c.querySelector(".compare-tally");
+      const tally = productTally(c);
       if (tally) tally.dataset.fullHtml = tally.innerHTML;
       const shopLine = cardShopLine(c);
       if (shopLine) shopLine.dataset.fullHtml = shopLine.innerHTML;
@@ -794,20 +848,18 @@
     const countryEl = form.querySelector("[data-filter=country]");
     const sortEl = form.querySelector("[data-filter=sort]");
     const instockEl = form.querySelector("[data-filter=instock]");
+    const availability = availabilityControls(statusEl, instockEl);
     const chipsEl = form.querySelector("[data-filter=chips]");
     const reset = form.querySelector("[data-filter=reset]");
     const read = () => {
       const params = new URLSearchParams(location.search);
       if (qEl) qEl.value = params.get("q") || "";
       if (storeEl) storeEl.value = params.get("store") || "";
-      if (statusEl) statusEl.value = params.get("status") || "";
       if (sizeEl) sizeEl.value = params.get("size") || "";
       if (langEl) langEl.value = params.get("lang") || "";
       if (countryEl) countryEl.value = params.get("country") || "";
       if (sortEl) sortEl.value = params.get("sort") || "status";
-      const stockOn = params.get("instock") === "1" || params.get("status") === "in_stock";
-      if (instockEl) instockEl.checked = stockOn;
-      if (stockOn && instockEl && statusEl && statusEl.value === "in_stock") statusEl.value = "";
+      availability.read(params);
     };
     const write = (push) => {
       const p = new URLSearchParams(location.search);
@@ -853,13 +905,10 @@
         btn.setAttribute("aria-label", "Remove " + text);
         btn.textContent = "\u00d7";
         btn.addEventListener("click", () => {
-          if (key === "instock") {
-            if (instockEl) instockEl.checked = false;
-            if (statusEl && statusEl.value === "in_stock") statusEl.value = "";
-          } else if (key === "sort" && sortEl) sortEl.value = "status";
+          if (key === "instock" || key === "status") availability.clear();
+          else if (key === "sort" && sortEl) sortEl.value = "status";
           else if (key === "q" && qEl) qEl.value = "";
           else if (key === "store" && storeEl) storeEl.value = "";
-          else if (key === "status" && statusEl) statusEl.value = "";
           else if (key === "size" && sizeEl) sizeEl.value = "";
           else if (key === "lang" && langEl) langEl.value = "";
           else if (key === "country" && countryEl) countryEl.value = "";
@@ -906,7 +955,6 @@
     const cardName = (c) => c.getAttribute("data-sort-name") || ((c.querySelector("h2,h3") || {}).textContent || "").trim();
     const cardNum = (c, key) => Number(c.getAttribute(key) || 0) || 0;
     const cardStamp = (c, key) => c.getAttribute(key) || "";
-    const sortHost = (card) => card.closest("details.group-fold") || card;
     const sortParents = () => {
       const parents = [...wrap.querySelectorAll(".fam-products")];
       if (!parents.length) parents.push(wrap);
@@ -942,10 +990,6 @@
     };
     const filter = () => {
       const stockOn = !!((instockEl && instockEl.checked) || (statusEl && statusEl.value === "in_stock"));
-      if (stockOn && instockEl) {
-        instockEl.checked = true;
-        if (statusEl && statusEl.value === "in_stock") statusEl.value = "";
-      }
       const qRaw = (qEl && qEl.value) || "";
       const qTokens = searchTokens(qRaw);
       const store = storeEl ? storeEl.value : "";
@@ -955,24 +999,32 @@
       const country = countryEl ? countryEl.value : "";
       const filters = { qTokens, store, status, size, lang, country, qRaw };
       const filtersOn = !!(qRaw.trim() || store || status || size || lang || country);
-      const sortOn = !!(sortEl && sortEl.value && sortEl.value !== "status");
-      const active = filtersOn || sortOn;
-      applyCardSort();
+      if (sortEl) applyCardSort();
       let shown = 0;
+      let matchText = "";
       for (const c of cards) {
         const listings = cardListings(c);
         const matched = matchingListings(listings, filters);
         const rows = [...c.querySelectorAll("tbody tr")];
-        const head = c.closest("details.group-fold")?.querySelector("summary")?.textContent || c.querySelector("h2,h3")?.textContent || "";
+        const head = c.closest("details.group-fold")?.querySelector(".fam-name")?.textContent || c.querySelector("h2,h3")?.textContent || "";
         for (const tr of rows) {
           const facets = parseFacets(tr.getAttribute("data-listing-facets"));
           const hit = facets.length ? cardMatches(facets, filters) : listingMatches(rowListing(tr, head), filters);
           tr.hidden = filtersOn && !hit;
         }
-        const any = !filtersOn || (rows.length ? rows.some(tr => !tr.hidden) : matched.length > 0);
+        const visibleRows = rows.filter(tr => !tr.hidden);
+        const any = !filtersOn || (rows.length ? visibleRows.length > 0 : matched.length > 0);
+        // The note counts all direct shops. Filtered direct rows already explain how to check.
+        const directNote = c.querySelector(".link-only-note");
+        if (directNote) directNote.hidden = filtersOn;
+        const hint = c.querySelector(".shop-hint");
+        if (hint) hint.hidden = !any;
+        if (cards.length === 1 && rows.length) {
+          matchText = visibleRows.length + " of " + rows.length + " " + pluralWord(rows.length, "listing", "listings");
+        }
         const names = c.querySelector("[data-shop-names]");
         const shopLine = cardShopLine(c);
-        const tally = c.querySelector(".compare-tally");
+        const tally = productTally(c);
         if (filtersOn) {
           const parts = filteredCardParts(listings, matched, filters);
           writeFilteredTally(tally, parts);
@@ -1006,6 +1058,12 @@
           else if (!filtersOn) fold.open = false;
         }
         if (any) shown++;
+      }
+      syncShopTables(filtersOn);
+      if (!matchText) matchText = shown + " of " + cards.length + " " + pluralWord(cards.length, "product", "products");
+      if (pageMatch) {
+        pageMatch.hidden = !filtersOn;
+        pageMatch.textContent = filtersOn ? matchText : "";
       }
       // Brand accordions (dot grid tracker): open the brands that have matching rows, hide the rest, keep the counts live.
       if (brands.length) {
@@ -1115,7 +1173,7 @@
         if (instockEl && instockEl.checked) activeCount++;
         window.DropWatchSyncFilterChrome({
           activeCount,
-          matchText: shown + " of " + cards.length,
+          matchText,
         });
       }
       const toggleBtn = form.parentElement && form.parentElement.querySelector("[data-group-toggle]");
@@ -1138,30 +1196,20 @@
     const fromShop = shopHash();
     if (qEl) qEl.addEventListener("input", () => schedule(true, 250));
     if (storeEl) storeEl.addEventListener("input", () => schedule(true, 0));
-    if (statusEl) statusEl.addEventListener("input", () => {
-      if (instockEl) {
-        if (statusEl.value === "in_stock") { instockEl.checked = true; statusEl.value = ""; }
-        else if (statusEl.value) instockEl.checked = false;
-      }
-      schedule(true, 0);
-    });
+    if (statusEl) statusEl.addEventListener("input", () => schedule(true, 0));
     if (sizeEl) sizeEl.addEventListener("input", () => schedule(true, 0));
     if (langEl) langEl.addEventListener("input", () => schedule(true, 0));
     if (countryEl) countryEl.addEventListener("input", () => schedule(true, 0));
     if (sortEl) sortEl.addEventListener("input", () => schedule(true, 0));
-    if (instockEl) instockEl.addEventListener("change", () => {
-      if (statusEl && statusEl.value === "in_stock") statusEl.value = "";
-      schedule(true, 0);
-    });
+    if (instockEl) instockEl.addEventListener("change", () => schedule(true, 0));
     if (reset) reset.addEventListener("click", () => {
       if (qEl) qEl.value = "";
       if (storeEl) storeEl.value = "";
-      if (statusEl) statusEl.value = "";
+      availability.clear();
       if (sizeEl) sizeEl.value = "";
       if (langEl) langEl.value = "";
       if (countryEl) countryEl.value = "";
       if (sortEl) sortEl.value = "status";
-      if (instockEl) instockEl.checked = false;
       document.querySelectorAll("details.group-fold").forEach(d => { d.open = false; });
       brands.forEach(b => { b.open = false; });
       preFilter = null;
@@ -1172,7 +1220,7 @@
       if (shopHash()) { filter(); const first = wrap.querySelector("details.group-fold:not([hidden])"); if (first) revealHash(first); return; }
       openGroupHash(true);
     });
-    window.addEventListener("popstate", () => { read(); shopHash(); filter(); });
+    window.addEventListener("popstate", () => { clearTimeout(timer); read(); shopHash(); filter(); });
     filter();
     if (fromShop) {
       const first = wrap.querySelector("details.group-fold:not([hidden])");
