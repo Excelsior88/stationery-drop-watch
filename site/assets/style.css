@@ -949,6 +949,12 @@ html.nav-locked body{overscroll-behavior:none}
   .print-drop-card .print-drop-thumb img{width:96px;height:96px;border-radius:21px}
   .print-drop-card .btn{display:block;text-align:center}
 }
+/* Pip on the Hobonichi tracker card: show the approved sticker uncropped. */
+.print-drop-card.print-drop-pip{scroll-margin-top:calc(var(--mast, 0px) + 12px)}
+.print-drop-card.print-drop-pip .print-drop-thumb img{border-radius:0;object-fit:contain;background:transparent}
+@media(max-width:600px){
+  .print-drop-card.print-drop-pip .print-drop-thumb img{border-radius:0}
+}
 /* Bookish Sticker Co family banner on /shop, between the Amazon and Etsy listings. Same layout as The Print Drop card. */
 .bookish-card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center;margin:28px 0 8px}
 .bookish-card .bookish-thumb{display:block;line-height:0;max-width:100%}

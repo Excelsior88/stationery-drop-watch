@@ -29,6 +29,7 @@
     const fold = el.closest("details.group-fold");
     const heading = (brand && (brand.querySelector(":scope > summary") || brand))
       || (fold && (fold.querySelector("summary h2, summary .fam-name") || fold.querySelector("summary")))
+      || (el.classList && el.classList.contains("print-drop-pip") ? el : null)
       || el.querySelector(".compare-head h2, .compare-head h3, h2, h3")
       || el;
     const go = () => {

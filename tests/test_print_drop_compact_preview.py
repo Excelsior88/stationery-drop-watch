@@ -8,7 +8,6 @@ PAGES = {
     "archer-and-olive-dot-grid-journal/": lambda: next(site.build_group(g, None)[1] for g in site.GROUPS if g["slug"] == "archer-and-olive-dot-grid-journal"),
     "best-dot-grid-journals/": lambda: site.build_dotgrid_guide()[1],
     "limited-edition-fountain-pen-ink/": lambda: site.build_inks()[1],
-    "hobonichi-restock-tracker/": site.build_hobo_tracker,
     "hobonichi-weeks-2027/": lambda: next(site.build_group(g, None)[1] for g in site.GROUPS if g["slug"] == "hobonichi-weeks-2027"),
 }
 
@@ -39,10 +38,13 @@ class PrintDropCompactTests(unittest.TestCase):
                 self.assertNotIn(bad, low, name)
 
     def test_design_links_follow_the_filter_bar(self):
-        for name in ("archer-and-olive-dot-grid-journal/", "hobonichi-restock-tracker/", "hobonichi-weeks-2027/"):
+        for name in ("archer-and-olive-dot-grid-journal/", "hobonichi-weeks-2027/"):
             doc = PAGES[name]()
             self.assertIn("design-fold", doc, name)
             self.assertLess(doc.index('class="filters'), doc.index("design-fold"), name)
+        hobo = site.build_hobo_tracker()
+        self.assertIn("design-fold", hobo)
+        self.assertLess(hobo.index('class="filters'), hobo.index("design-fold"))
 
 
 if __name__ == "__main__":

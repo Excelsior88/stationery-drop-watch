@@ -2622,7 +2622,7 @@ def build_hobo_tracker():
       <h2>Recent restocks</h2>
       {feed_html}
     </section>
-    {print_drop_compact()}{tracker_html}{holiday_planner_card()}
+    {tracker_html}{print_drop_tracker_card()}
     {faq_html}
     <section class="card"><p class="eyebrow">More restock pages</p><ul class="link-list">{more}</ul></section>
     {guides_block()}
@@ -9840,6 +9840,36 @@ def print_drop_compact(extra=""):
     <img src="{PRINT_DROP_ICON}" alt="{E(c['thumb_alt'])}" width="56" height="56" loading="lazy" decoding="async">
   </a>
   <p class="print-drop-line"><span class="eyebrow">Made by us</span> <strong>The Print Drop</strong>: a free beta tool for making custom planner pages you print at home. <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">{E(c['strip_link'])}</a>{more}</p>
+</aside>"""
+
+# Hobonichi tracker full card. Copy lives in this one dict so a later owner-approved
+# swap can replace the free-tool pitch without touching other Print Drop blocks.
+# No date-only auto switch: Pro copy stays out until Pro is live and its facts are confirmed.
+PRINT_DROP_PIP = "/assets/brand/pip-drop-planner.webp"
+PRINT_DROP_TRACKER_COPY = {
+    "eyebrow": PRINT_DROP_COPY["eyebrow"],
+    "title": PRINT_DROP_COPY["title"],
+    "body": PRINT_DROP_COPY["body"],
+    "note": PRINT_DROP_COPY["note"],
+    "button": PRINT_DROP_COPY["button"],
+    "thumb_alt": "Pip, The Print Drop mascot, a free tool for making custom planner pages",
+}
+
+def print_drop_tracker_card(heading="h2"):
+    """Full Print Drop card for the Hobonichi tracker slot below the listings.
+    Same landing-page link as the compact strip. Pip art is the approved mascot file."""
+    c = PRINT_DROP_TRACKER_COPY
+    return f"""<aside class="card print-drop-card print-drop-pip" id="the-print-drop" aria-labelledby="print-drop-h">
+  <a class="print-drop-thumb" href="{PRINT_DROP_URL}" rel="noopener" target="_blank" tabindex="-1" aria-hidden="true">
+    <img src="{PRINT_DROP_PIP}" alt="{E(c['thumb_alt'])}" width="120" height="120" loading="lazy" decoding="async">
+  </a>
+  <div class="print-drop-body">
+    <p class="eyebrow">{E(c['eyebrow'])}</p>
+    <{heading} id="print-drop-h">{E(c['title'])}</{heading}>
+    <p>{E(c['body'])}</p>
+    <p class="muted small">{E(c['note'])}</p>
+    <a class="btn" href="{PRINT_DROP_URL}" rel="noopener" target="_blank">{E(c['button'])}</a>
+  </div>
 </aside>"""
 
 # The Bookish Sticker Co: the founder's partner's sticker and printable shop.
