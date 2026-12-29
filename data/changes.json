@@ -20229,5 +20229,42 @@
   "section": "tomoe",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T23:22:37+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Cousin Avec A5 books, 2-book set (Japanese)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_avec/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-29T23:29:17+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Daily Planner Medium (A5) 2027 · Cherry",
+  "url": "https://www.atlasstationers.com/products/daily-planner-2027-12-months-english?variant=54224295854444",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T23:22:50+00:00",
+  "store_id": "baum",
+  "store": "Baum-kuchen",
+  "label": "Weeks Mega · Colors: Canaria Yellow",
+  "url": "https://www.baum-kuchen.net/products/hobonichi-2027-weeks-mega-english?variant=43546097385539",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T23:29:12+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "HON A6 · Slash (Navy)",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-a6-techo-hon-slash-navy",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
