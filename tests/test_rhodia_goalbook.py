@@ -52,7 +52,7 @@ class RhodiaGoalbookTests(unittest.TestCase):
         self.assertTrue(names.endswith("and Rhodia (at independent shops)"), names)
         self.assertNotIn("Rhodia (official)", names)
         self.assertEqual(names.count("(official)"), 3)  # Archer and Olive, Leuchtturm1917, Scribbles That Matter
-        self.assertEqual(site.shop_names("dotgrid"), names)  # feeds the About list and the homepage FAQ line
+        self.assertEqual(site.shop_names("dotgrid"), names)  # feeds the About list
 
     def test_only_verified_rhodia_retailers(self):
         self.assertEqual({sid for sid, _ in self.rows()}, {"atlas", "goldspot"})  # Dromgoole's not on Exaclair's list
