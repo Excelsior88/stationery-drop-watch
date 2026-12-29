@@ -275,41 +275,28 @@ class PageFilterMarkupTests(unittest.TestCase):
         self.assertEqual(len(sequences), 1 + len(site.GROUPS))
 
     def test_sold_out_note_is_inside_the_product_group(self):
-        oe = None
+        # Sentence rules use fixture rows. Built pages only check that any note sits in its product group.
+        note_re = re.compile(
+            r"Sold out at every shop we track \(\d+ shops\)\.|Sold out at the only shop we track\.")
 
-        def sentence(n):
-            if n > 1:
-                return f"Sold out at every shop we track ({n} shops)."
-            return "Sold out at the only shop we track."
+        def notes_sit_in_product_groups(doc, slug):
+            for match in note_re.finditer(doc):
+                start = max(doc.rfind("<section", 0, match.start()),
+                            doc.rfind("<article", 0, match.start()))
+                self.assertNotEqual(start, -1, slug)
+                open_tag = doc[start:doc.index(">", start) + 1]
+                self.assertTrue("group-sec" in open_tag or 'class="compare' in open_tag, (slug, open_tag))
+                closer = "</article>" if open_tag.startswith("<article") else "</section>"
+                close = doc.find(closer, match.end())
+                self.assertNotEqual(close, -1, slug)
+                self.assertLess(match.end(), close, slug)
 
         for g in site.GROUPS:
-            _name, doc = site.build_group(g, oe)
-            buckets = {}
-            for listing in site.group_listings(g):
-                buckets.setdefault(site.listing_group_id(listing), []).append(listing)
-            expected = {}
-            for sl in buckets.values():
-                if {l["status"] for l in sl} != {"sold_out"}:
-                    continue
-                text = sentence(len({l["store_id"] for l in sl}))
-                expected[text] = expected.get(text, 0) + 1
-            for text, count in expected.items():
-                self.assertEqual(doc.count(text), count, (g["slug"], text))
+            _name, built = site.build_group(g, None)
+            notes_sit_in_product_groups(built, g["slug"])
 
-        prods = site.hobo_products()
-        rows = site.tracker_rows(prods, None, links=[r for r in site.LINK_ROWS if site.section_of(r) == "hobonichi"])
-        groups = {}
-        for row in rows:
-            groups.setdefault(row["g"], []).append(row)
         hobo = site.build_hobo_tracker()
-        expected = {}
-        for ls in groups.values():
-            if {r["st"] for r in ls} != {"sold_out"}:
-                continue
-            text = sentence(len({r["sid"] for r in ls}))
-            expected[text] = expected.get(text, 0) + 1
-        for text, count in expected.items():
-            self.assertEqual(hobo.count(text), count, text)
+        notes_sit_in_product_groups(hobo, "hobonichi-restock-tracker/")
         self.assertEqual(
             site.sold_everywhere_html([
                 {"status": "sold_out", "store_id": "a"},

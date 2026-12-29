@@ -33,16 +33,7 @@ jobs:
       - name: Build the gitignored terms page for link checks
         run: python scripts/build_site.py
       - name: Run pytest
-        run: |
-          # These assertions already fail on current main (app.js non-ASCII glyphs,
-          # Christmas-guide copy, and sold-out note counts). They are outside this
-          # checker/webhook/deploy scope. Live "unknown" stock rows are a valid
-          # checker result and are no longer deselected.
-          python -m pytest tests -q \
-            --deselect tests/test_christmas_cutoff_guide.py::ChristmasCutoffGuideTests::test_posted_shops_and_sources \
-            --deselect tests/test_gone_pages.py::TrackerDataFileTests::test_app_js_fetches_the_file_and_falls_back_to_the_static_rows \
-            --deselect tests/test_page_filters.py::PageFilterMarkupTests::test_sold_out_note_is_inside_the_product_group \
-            --deselect tests/test_site_hardening_nov25.py::AppGuardsAndEncoding::test_app_js_is_ascii
+        run: python -m pytest tests -q
       - name: Run Node fixture tests
         run: |
           node tests/local-time.test.js

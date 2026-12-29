@@ -119,7 +119,7 @@
     if (h === "faq" && !filt) location.replace("/#good-to-know" + location.search);
     else if (moved[h] || filt) location.replace("/hobonichi-restock-tracker/" + location.search + (moved[h] ? "#" + moved[h] : (h ? "#" + h : "#tracker")));
   }
-  const LABEL = { in_stock: "In stock", preorder: "Preorder", coming_soon: "Not yet on sale", sold_out: "Sold out", unknown: "Couldn't check", link_only: "Link only", gone_confirmed: "Listing unavailable · under review" };
+  const LABEL = { in_stock: "In stock", preorder: "Preorder", coming_soon: "Not yet on sale", sold_out: "Sold out", unknown: "Couldn't check", link_only: "Link only", gone_confirmed: "Listing unavailable \u00b7 under review" };
   const displayStatus = r => (r && (r.gc || r.st === "gone_confirmed")) ? "gone_confirmed" : (r && r.st) || "";
   const statusBadge = (st, gc) => {
     const key = gc || st === "gone_confirmed" ? "gone_confirmed" : st;
@@ -476,7 +476,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.setAttribute("aria-label", "Remove " + text);
-        btn.textContent = "×";
+        btn.textContent = "\u00d7";
         btn.addEventListener("click", () => {
           if (key === "instock") {
             if (instockEl) instockEl.checked = false;
@@ -851,7 +851,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.setAttribute("aria-label", "Remove " + text);
-        btn.textContent = "×";
+        btn.textContent = "\u00d7";
         btn.addEventListener("click", () => {
           if (key === "instock") {
             if (instockEl) instockEl.checked = false;
@@ -1401,7 +1401,7 @@
         remove.className = "item-watch-remove";
         remove.setAttribute("data-remove-item", it.id);
         remove.setAttribute("aria-label", "Remove " + it.label);
-        remove.textContent = "×";
+        remove.textContent = "\u00d7";
         li.append(label, remove);
         chips.appendChild(li);
       });

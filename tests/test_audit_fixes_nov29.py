@@ -107,7 +107,9 @@ class WorkflowHygiene(unittest.TestCase):
         import yaml
         check = yaml.safe_load((ROOT / ".github/workflows/check-and-deploy.yml").read_text())
         self.assertNotIn("id-token", check["permissions"])
-        self.assertEqual(check["permissions"]["contents"], "write")
+        self.assertNotIn("id-token", check["jobs"]["check"]["permissions"])
+        self.assertEqual(check["jobs"]["check"]["permissions"]["contents"], "write")
+        self.assertEqual(check["jobs"]["test"]["permissions"]["contents"], "read")
         cf_src = (ROOT / ".github/workflows/cloudflare-pages.yml").read_text()
         cf = yaml.safe_load(cf_src)
         self.assertRegex(cf["env"]["WRANGLER_VERSION"], r"^4\.\d+\.\d+$")

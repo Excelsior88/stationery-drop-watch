@@ -22,11 +22,9 @@ on:
     paths-ignore: ["data/**"]
 
 permissions:
-  contents: write    # commit data/ changes
-  pages: write       # configure-pages reads the Pages settings before the artifact upload
-  actions: read      # dmca_publish_guard.py finds the previous run of this workflow on main
-  checks: read       # ...and reads its annotations to see whether it also skipped publishing
-  # No id-token: write. Only the removed GitHub Pages deploy step needed an OIDC token (audit Nov 29, 2026).
+  contents: read
+  # Write scopes live only on the production job. No id-token: write. Only the removed
+  # GitHub Pages deploy step needed an OIDC token (audit Nov 29, 2026).
 
 # Production publication is serialized: scrape runs, push rebuilds, and the
 # Cloudflare Pages deploy share sdw-production-publish. A queued run is not
@@ -44,12 +42,15 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
     outputs:
       tested_sha: ${{ steps.tested.outputs.tested_sha }}
     env:
-      SDW_DMCA_AGENT_NAME: ${{ secrets.SDW_DMCA_AGENT_NAME }}
-      SDW_DMCA_PHONE: ${{ secrets.SDW_DMCA_PHONE }}
-      SDW_DMCA_EMAIL: ${{ secrets.SDW_DMCA_EMAIL }}
+      # Dummy values only so the gitignored /terms/ page can be built for link checks.
+      SDW_DMCA_AGENT_NAME: Test Agent
+      SDW_DMCA_PHONE: "000-000-0000"
+      SDW_DMCA_EMAIL: test@example.com
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -64,11 +65,7 @@ jobs:
         run: python scripts/build_site.py
       - name: Run deterministic regression tests
         run: |
-          python -m pytest tests -q \
-            --deselect tests/test_christmas_cutoff_guide.py::ChristmasCutoffGuideTests::test_posted_shops_and_sources \
-            --deselect tests/test_gone_pages.py::TrackerDataFileTests::test_app_js_fetches_the_file_and_falls_back_to_the_static_rows \
-            --deselect tests/test_page_filters.py::PageFilterMarkupTests::test_sold_out_note_is_inside_the_product_group \
-            --deselect tests/test_site_hardening_nov25.py::AppGuardsAndEncoding::test_app_js_is_ascii
+          python -m pytest tests -q
           node tests/local-time.test.js
           node tests/search_parity.test.js
           node tests/tracker_accuracy.test.js
@@ -88,12 +85,12 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # The DMCA agent's name, phone and email are kept out of the public repo. build_site.py reads them from these
-    # secrets for the /terms/ page, and refuses to build in Actions without them.
+    permissions:
+      contents: write    # commit data/ changes
+      pages: write       # configure-pages reads the Pages settings before the artifact upload
+      actions: read      # dmca_publish_guard.py finds the previous run of this workflow on main
+      checks: read       # ...and reads its annotations to see whether it also skipped publishing
     env:
-      SDW_DMCA_AGENT_NAME: ${{ secrets.SDW_DMCA_AGENT_NAME }}
-      SDW_DMCA_PHONE: ${{ secrets.SDW_DMCA_PHONE }}
-      SDW_DMCA_EMAIL: ${{ secrets.SDW_DMCA_EMAIL }}
       TESTED_SHA: ${{ needs.test.outputs.tested_sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -164,6 +161,9 @@ jobs:
           CF_PROJECT: stationery-drop-watch
           WRANGLER_VERSION: "4.169.0"
           GITHUB_TOKEN: ${{ github.token }}
+          SDW_DMCA_AGENT_NAME: ${{ secrets.SDW_DMCA_AGENT_NAME }}
+          SDW_DMCA_PHONE: ${{ secrets.SDW_DMCA_PHONE }}
+          SDW_DMCA_EMAIL: ${{ secrets.SDW_DMCA_EMAIL }}
         run: |
           count=$(python scripts/new_in_stock.py --only stock /tmp/stock_fresh.json)
           echo "stock restocks: $count"
@@ -291,6 +291,9 @@ jobs:
           CF_PROJECT: stationery-drop-watch
           WRANGLER_VERSION: "4.169.0"
           GITHUB_TOKEN: ${{ github.token }}
+          SDW_DMCA_AGENT_NAME: ${{ secrets.SDW_DMCA_AGENT_NAME }}
+          SDW_DMCA_PHONE: ${{ secrets.SDW_DMCA_PHONE }}
+          SDW_DMCA_EMAIL: ${{ secrets.SDW_DMCA_EMAIL }}
         run: |
           count=$(python scripts/new_in_stock.py --only ink /tmp/ink_fresh.json)
           echo "ink restocks: $count"
@@ -433,8 +436,13 @@ jobs:
         id: build
         if: success() && steps.massblock.outputs.blocked != 'true'
         # The guard reads the previous run through the API: a second skip in a row exits 3 (red).
+        # The DMCA agent's name, phone and email stay out of the public repo. build_site.py reads
+        # them from these secrets for the /terms/ page, and refuses to build in Actions without them.
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          SDW_DMCA_AGENT_NAME: ${{ secrets.SDW_DMCA_AGENT_NAME }}
+          SDW_DMCA_PHONE: ${{ secrets.SDW_DMCA_PHONE }}
+          SDW_DMCA_EMAIL: ${{ secrets.SDW_DMCA_EMAIL }}
         run: |
           set +e
           python scripts/dmca_publish_guard.py
@@ -471,6 +479,9 @@ jobs:
         if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}  # for dmca_publish_guard.py's previous-run check
+          SDW_DMCA_AGENT_NAME: ${{ secrets.SDW_DMCA_AGENT_NAME }}
+          SDW_DMCA_PHONE: ${{ secrets.SDW_DMCA_PHONE }}
+          SDW_DMCA_EMAIL: ${{ secrets.SDW_DMCA_EMAIL }}
         run: |
           if python scripts/status_changed.py; then
             git config user.name  "drop-watch-bot"
@@ -625,6 +636,10 @@ jobs:
       - name: IndexNow page fingerprints
         if: success() && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true'
         continue-on-error: true
+        env:
+          SDW_DMCA_AGENT_NAME: ${{ secrets.SDW_DMCA_AGENT_NAME }}
+          SDW_DMCA_PHONE: ${{ secrets.SDW_DMCA_PHONE }}
+          SDW_DMCA_EMAIL: ${{ secrets.SDW_DMCA_EMAIL }}
         run: python scripts/indexnow.py fingerprint
 
       # A code push can land while this scrape runs, and that push publishes the new
@@ -639,6 +654,9 @@ jobs:
         if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}  # for dmca_publish_guard.py's previous-run check
+          SDW_DMCA_AGENT_NAME: ${{ secrets.SDW_DMCA_AGENT_NAME }}
+          SDW_DMCA_PHONE: ${{ secrets.SDW_DMCA_PHONE }}
+          SDW_DMCA_EMAIL: ${{ secrets.SDW_DMCA_EMAIL }}
         run: |
           git fetch --no-tags origin main
           if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
