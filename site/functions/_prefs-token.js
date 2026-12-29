@@ -4,15 +4,18 @@
 // the server-side KV record, never in the URL, the token, or logs.
 // Bind PREFS_TOKENS (preferred) or PREFS_NONCES. Callers must fail closed when the
 // store or PREFS_TOKEN_SECRET is unset, and when a store read/write fails.
-// Nonces are stored in the same KV binding under nonce:<id>. Never fall back to
-// Cache API or isolate memory for nonce enforcement.
-// Never log a token, a payload, an email address, or the secret.
+// Used-link markers live in the MANAGE_LINK_LIMITER Durable Object, keyed by the
+// random nonce. Never fall back to Cache API, isolate memory, or a KV read-then-write
+// for single-use enforcement.
+// Never log a token, a payload, an email address, a nonce, or the secret.
 
 const TOKEN_TTL_SEC = { manage: 24 * 3600 };
 const TOKEN_RE = /^[0-9a-f]{64}$/;
 const KEY_PREFIX = "prefs:";
 const NONCE_PREFIX = "nonce:";
+const USED_PREFIX = "used:";
 const READ_RETRY_DELAYS_MS = [40, 80, 120];
+const DO_TIMEOUT_MS = 3000;
 
 function randomToken() {
   const bytes = new Uint8Array(32);
@@ -45,6 +48,12 @@ export function prefsStore(env) {
   return null;
 }
 
+export function manageLimiter(env) {
+  const limiter = env && env.MANAGE_LINK_LIMITER;
+  if (!limiter || typeof limiter.idFromName !== "function" || typeof limiter.get !== "function") return null;
+  return limiter;
+}
+
 function storeKey(token) {
   return KEY_PREFIX + token;
 }
@@ -53,14 +62,14 @@ function nonceKey(nonce) {
   return NONCE_PREFIX + nonce;
 }
 
+function usedObjectName(nonce) {
+  return USED_PREFIX + nonce;
+}
+
 function kvTtl(ttlSec) {
   const ttl = Number(ttlSec);
   if (!Number.isFinite(ttl)) return 60;
   return Math.max(60, Math.floor(ttl));
-}
-
-function nonceTtl(exp) {
-  return Math.max(60, exp - Math.floor(Date.now() / 1000) + 60);
 }
 
 async function readWithRetry(store, key) {
@@ -72,6 +81,31 @@ async function readWithRetry(store, key) {
     if (stored) return stored;
   }
   return stored;
+}
+
+async function withTimeout(promise, ms) {
+  let timer;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error("timeout")), ms);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function limiterFetch(env, name, path, init) {
+  const limiter = manageLimiter(env);
+  if (!limiter) {
+    const err = new Error("unconfigured");
+    err.reason = "unconfigured";
+    throw err;
+  }
+  const stub = limiter.get(limiter.idFromName(name));
+  return withTimeout(stub.fetch("https://limiter.internal" + path, init), DO_TIMEOUT_MS);
 }
 
 export async function mintPrefsToken(env, { email, purpose = "manage", ttlSec } = {}) {
@@ -146,25 +180,45 @@ export async function verifyPrefsToken(env, token) {
   };
 }
 
+async function legacyNonceSeen(env, nonce) {
+  const store = prefsStore(env);
+  if (!store) return { seen: false, reason: "unconfigured" };
+  try {
+    if (await store.get(nonceKey(nonce))) return { seen: true };
+  } catch (_) {
+    return { seen: false, reason: "unavailable" };
+  }
+  return { seen: false };
+}
+
 // GET must not call this. Consume only on a confirmed POST, before any Kit mutation.
 export async function consumeNonce(env, nonce, exp, token) {
   const id = String(nonce || "");
   if (!id) return { ok: false, reason: "invalid" };
   const store = prefsStore(env);
   if (!store) return { ok: false, reason: "unconfigured" };
-  const ttl = nonceTtl(exp);
+  if (!manageLimiter(env)) return { ok: false, reason: "unconfigured" };
+  const legacy = await legacyNonceSeen(env, id);
+  if (legacy.reason === "unavailable") return { ok: false, reason: "unavailable" };
+  if (legacy.seen) return { ok: false, reason: "used" };
   try {
-    const seen = await store.get(nonceKey(id));
-    if (seen) return { ok: false, reason: "used" };
-    await store.put(nonceKey(id), "1", { expirationTtl: ttl });
-  } catch (_) {
+    const response = await limiterFetch(
+      env,
+      usedObjectName(id),
+      "/consume?exp=" + encodeURIComponent(String(exp)),
+      { method: "POST" },
+    );
+    if (response.status === 409) return { ok: false, reason: "used" };
+    if (response.status !== 204) return { ok: false, reason: "unavailable" };
+  } catch (err) {
+    if (err && err.reason === "unconfigured") return { ok: false, reason: "unconfigured" };
     return { ok: false, reason: "unavailable" };
   }
   const raw = String(token || "").trim().toLowerCase();
   if (TOKEN_RE.test(raw) && typeof store.delete === "function") {
     try {
       await store.delete(storeKey(raw));
-    } catch (_) { /* nonce marker still blocks reuse */ }
+    } catch (_) { /* used-link marker still blocks reuse */ }
   }
   return { ok: true };
 }
@@ -172,11 +226,16 @@ export async function consumeNonce(env, nonce, exp, token) {
 export async function nonceConsumed(env, nonce) {
   const id = String(nonce || "");
   if (!id) return { consumed: true, reason: "invalid" };
-  const store = prefsStore(env);
-  if (!store) return { consumed: true, reason: "unconfigured" };
+  if (!prefsStore(env) || !manageLimiter(env)) return { consumed: true, reason: "unconfigured" };
+  const legacy = await legacyNonceSeen(env, id);
+  if (legacy.reason === "unavailable") return { consumed: true, reason: "unavailable" };
+  if (legacy.seen) return { consumed: true };
   try {
-    if (await store.get(nonceKey(id))) return { consumed: true };
-  } catch (_) {
+    const response = await limiterFetch(env, usedObjectName(id), "/used", { method: "GET" });
+    if (response.status === 409) return { consumed: true };
+    if (response.status !== 204) return { consumed: true, reason: "unavailable" };
+  } catch (err) {
+    if (err && err.reason === "unconfigured") return { consumed: true, reason: "unconfigured" };
     return { consumed: true, reason: "unavailable" };
   }
   return { consumed: false };
@@ -186,4 +245,6 @@ export function manageUrl(token) {
   return `https://stationerydropwatch.com/api/email-prefs?token=${encodeURIComponent(token)}`;
 }
 
-export const PREFS_TOKEN = { TOKEN_TTL_SEC, KEY_PREFIX, NONCE_PREFIX, TOKEN_RE, READ_RETRY_DELAYS_MS };
+export const PREFS_TOKEN = {
+  TOKEN_TTL_SEC, KEY_PREFIX, NONCE_PREFIX, USED_PREFIX, TOKEN_RE, READ_RETRY_DELAYS_MS, DO_TIMEOUT_MS,
+};

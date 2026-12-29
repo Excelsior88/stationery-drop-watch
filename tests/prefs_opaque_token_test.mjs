@@ -222,7 +222,8 @@ nonceGetFail.failGetPrefix = "nonce:";
 res = await get("?token=" + nonceGetTok, nonceGetEnv);
 assert.equal(res.status, 503);
 nonceGetFail.failGetPrefix = "";
-nonceGetFail.failPutPrefix = "nonce:";
+res = await get("?token=" + nonceGetTok, { ...nonceGetEnv, MANAGE_LINK_LIMITER: undefined });
+assert.equal(res.status, 503);
 res = await get("?token=" + nonceGetTok, nonceGetEnv);
 html = await res.text();
 const nonceLoaded = (html.match(/name="loaded" value="([^"]*)"/) || [])[1] || "";
@@ -233,19 +234,61 @@ res = await post([
   ["tags[]", "26280763"],
   ["mode", "instant"],
   ["cf-turnstile-response", "tok"],
-], nonceGetEnv);
+], {
+  ...nonceGetEnv,
+  MANAGE_LINK_LIMITER: {
+    idFromName: (key) => key,
+    get: () => ({ fetch: async () => { throw new Error("storage failed"); } }),
+  },
+});
 assert.equal(res.status, 503);
 
 const consumeStore = memoryPrefsKv();
-const consumeEnv = { ...env, PREFS_TOKENS: consumeStore };
+const consumeLimiter = memoryManageLimiter();
+const consumeEnv = { ...env, PREFS_TOKENS: consumeStore, MANAGE_LINK_LIMITER: consumeLimiter };
 const consumeTok = await tokens.mintPrefsToken(consumeEnv, { email: EMAIL, purpose: "manage" });
 const consumeVerified = await tokens.verifyPrefsToken(consumeEnv, consumeTok);
 const consumed = await tokens.consumeNonce(consumeEnv, consumeVerified.nonce, consumeVerified.exp, consumeTok);
 assert.equal(consumed.ok, true);
 assert.equal(consumeStore.rows.has("prefs:" + consumeTok), false);
-assert.equal(consumeStore.rows.get("nonce:" + consumeVerified.nonce), "1");
-const nonceWrite = consumeStore.writes.find((row) => row.key === "nonce:" + consumeVerified.nonce);
-assert.ok(nonceWrite);
-assert.ok(nonceWrite.expirationTtl >= 60);
+assert.equal(consumeStore.rows.has("nonce:" + consumeVerified.nonce), false);
+{
+  const marker = consumeLimiter.objects.get("used:" + consumeVerified.nonce);
+  assert.ok(marker);
+  assert.equal(Number(marker.storage.kv.get("used")), consumeVerified.exp);
+  assert.equal(marker.storage.nextAlarm, consumeVerified.exp * 1000);
+  const replay = await tokens.consumeNonce(consumeEnv, consumeVerified.nonce, consumeVerified.exp, consumeTok);
+  assert.equal(replay.ok, false);
+  assert.equal(replay.reason, "used");
+}
+
+{
+  const raceStore = memoryPrefsKv();
+  const raceLimiter = memoryManageLimiter();
+  const raceEnv = { ...env, PREFS_TOKENS: raceStore, MANAGE_LINK_LIMITER: raceLimiter };
+  const raceTok = await tokens.mintPrefsToken(raceEnv, { email: EMAIL, purpose: "manage" });
+  const raceVerified = await tokens.verifyPrefsToken(raceEnv, raceTok);
+  const results = await Promise.all(Array.from({ length: 12 }, () => (
+    tokens.consumeNonce(raceEnv, raceVerified.nonce, raceVerified.exp, raceTok)
+  )));
+  assert.equal(results.filter((row) => row.ok).length, 1);
+  assert.equal(results.filter((row) => row.reason === "used").length, 11);
+}
+
+{
+  const hangEnv = {
+    ...env,
+    PREFS_TOKENS: memoryPrefsKv(),
+    MANAGE_LINK_LIMITER: {
+      idFromName: (key) => key,
+      get: () => ({ fetch: () => new Promise(() => {}) }),
+    },
+  };
+  const hangTok = await tokens.mintPrefsToken(hangEnv, { email: EMAIL, purpose: "manage" });
+  const hangVerified = await tokens.verifyPrefsToken(hangEnv, hangTok);
+  const hung = await tokens.consumeNonce(hangEnv, hangVerified.nonce, hangVerified.exp, hangTok);
+  assert.equal(hung.ok, false);
+  assert.equal(hung.reason, "unavailable");
+}
 
 console.log("opaque prefs tokens: all checks passed");

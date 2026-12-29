@@ -6,11 +6,11 @@
 // Unknown, unconfirmed and unsubscribed addresses get the same public reply, so the page never says who is on the list.
 // Secrets: KIT_API_KEY, TURNSTILE_SECRET, PREFS_TOKEN_SECRET, CF_EMAIL_API_TOKEN.
 // Required store: PREFS_TOKENS (or PREFS_NONCES) KV. Required vars: MANAGE_EMAIL_FROM, CF_ACCOUNT_ID.
-// Requesting a new link also requires the MANAGE_LINK_LIMITER Durable Object binding.
+// Requesting a new link and using a management link both require the MANAGE_LINK_LIMITER Durable Object binding.
 // Never log a token, email address, management link, query string, or secret.
 import { tooManyRequests, RATE_LIMIT } from "../_rate-limit.js";
 import { parseLimitedBody, MAX_BODY_BYTES } from "../_read-body.js";
-import { mintPrefsToken, verifyPrefsToken, consumeNonce, nonceConsumed, prefsSecret, prefsStore, manageUrl } from "../_prefs-token.js";
+import { mintPrefsToken, verifyPrefsToken, consumeNonce, nonceConsumed, prefsSecret, prefsStore, manageUrl, manageLimiter, PREFS_TOKEN } from "../_prefs-token.js";
 import { CANONICAL_ITEMS, CANONICAL_ITEM_LABELS } from "./_canonical-items.js";
 import {
   TRACKER_TAGS, MAX_WATCH_ITEMS,
@@ -39,6 +39,8 @@ const MANAGE_FAIL_REASONS = new Set([
   "cf_email_suppressed",
   "cf_email_unconfirmed",
   "missing_delivery_config",
+  "limiter_unavailable",
+  "consume_unavailable",
 ]);
 
 const MSG = {
@@ -369,9 +371,8 @@ function turnstileReady(env) {
 }
 
 function requestFormReady(env) {
-  const limiter = env.MANAGE_LINK_LIMITER;
   return !!(deliveryReady(env) && prefsSecret(env) && prefsStore(env) && env.KIT_API_KEY
-    && turnstileReady(env) && limiter && typeof limiter.idFromName === "function" && typeof limiter.get === "function");
+    && turnstileReady(env) && manageLimiter(env));
 }
 
 function listedRecipient(list, email) {
@@ -443,11 +444,29 @@ async function hmacEmail(secret, email) {
   return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+async function withTimeout(promise, ms) {
+  let timer;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error("timeout")), ms);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function reserveManageRequest(env, email) {
-  const limiter = env.MANAGE_LINK_LIMITER;
+  const limiter = manageLimiter(env);
+  if (!limiter) throw new Error("Management link limiter unavailable");
   const key = await hmacEmail(prefsSecret(env), email);
   const stub = limiter.get(limiter.idFromName(key));
-  const response = await stub.fetch("https://limiter.internal/reserve", { method: "POST" });
+  const response = await withTimeout(
+    stub.fetch("https://limiter.internal/reserve", { method: "POST" }),
+    PREFS_TOKEN.DO_TIMEOUT_MS,
+  );
   if (response.status === 429) return false;
   if (response.status !== 204) throw new Error("Management link limiter unavailable");
   return true;
@@ -565,7 +584,7 @@ export async function onRequest(context) {
     if (url.searchParams.get("email") || url.searchParams.get("mode")) {
       return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
     }
-    if (token ? !turnstileReady(env) : !requestFormReady(env)) {
+    if (token ? (!turnstileReady(env) || !manageLimiter(env)) : !requestFormReady(env)) {
       const res = unavailablePage();
       if (request.method === "HEAD") return new Response(null, { status: res.status, headers: res.headers });
       return res;
@@ -586,6 +605,7 @@ export async function onRequest(context) {
     }
     const nonceState = await nonceConsumed(env, verified.nonce);
     if (nonceState.reason === "unconfigured" || nonceState.reason === "unavailable") {
+      await recordManageFail(env, "consume_unavailable", null);
       return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
     }
     if (nonceState.consumed) {
@@ -659,6 +679,7 @@ export async function onRequest(context) {
       }
     } catch (_) {
       console.error(JSON.stringify({ event: "manage_limiter_unavailable" }));
+      await recordManageFail(env, "limiter_unavailable", null);
       return unavailablePage();
     }
     try {
@@ -735,6 +756,7 @@ export async function onRequest(context) {
   const consumed = await consumeNonce(env, verified.nonce, verified.exp, body.token);
   if (!consumed.ok) {
     if (consumed.reason === "unconfigured" || consumed.reason === "unavailable") {
+      await recordManageFail(env, "consume_unavailable", null);
       return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
     }
     return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.expired)}</p>`);

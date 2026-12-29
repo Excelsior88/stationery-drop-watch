@@ -379,20 +379,25 @@ assert.ok(kitCalls().some((c) => c.url.endsWith("/tags/27596334/subscribers/7") 
 assert.ok(kitCalls().some((c) => c.url.endsWith("/tags/27596425/subscribers/7") && c.init.method === "DELETE"));
 assert.doesNotMatch(t, /KIT_API_KEY|X-Kit-Api-Key|TURNSTILE_SECRET|prefs-test-secret/);
 assert.doesNotMatch(t, /a@b.co/);
+assert.equal(env.PREFS_NONCES, undefined);
+assert.equal([...prefsKv.rows.keys()].some((key) => key.startsWith("nonce:")), false);
+assert.equal(prefsKv.rows.has("prefs:" + dailyTok2), false);
+{
+  const usedNames = [...env.MANAGE_LINK_LIMITER.objects.keys()].filter((name) => String(name).startsWith("used:"));
+  assert.equal(usedNames.length, 1);
+  const marker = env.MANAGE_LINK_LIMITER.objects.get(usedNames[0]);
+  assert.ok(Number(marker.storage.kv.get("used")) > Math.floor(Date.now() / 1000));
+  assert.equal(marker.storage.kv.get("expires"), undefined);
+  const stored = JSON.stringify([marker.storage.kv.get("used")]);
+  assert.doesNotMatch(stored, /a@b\.co/);
+  assert.equal(stored.includes(dailyTok2), false);
+}
 
 reset();
 r = await post([["token", dailyTok2], ["action", "manage"], ["loaded", "x"], ["tags[]", "26280763"], ["mode", "daily"], ["cf-turnstile-response", "tok"]]);
 t = await r.text();
 assert.equal(r.status, 400);
 assert.match(t, /incomplete or invalid|expired or was already used/);
-assert.equal(env.PREFS_NONCES, undefined);
-assert.ok([...prefsKv.rows.keys()].some((key) => key.startsWith("nonce:")));
-assert.equal(prefsKv.rows.has("prefs:" + dailyTok2), false);
-{
-  const nonceWrite = prefsKv.writes.find((row) => String(row.key).startsWith("nonce:"));
-  assert.ok(nonceWrite);
-  assert.ok(nonceWrite.expirationTtl >= 60);
-}
 
 reset();
 subscriberTags = [
@@ -1161,13 +1166,20 @@ reset();
 {
   const failPutTok = await mint({ email: "a@b.co" });
   const loadedFailPut = loadedFrom(await (await get("?token=" + encodeURIComponent(failPutTok))).text());
-  prefsKv.failPutPrefix = "nonce:";
-  r = await post([["token", failPutTok], ["action", "manage"], ["loaded", loadedFailPut], ["tags[]", "26280763"], ["mode", "instant"], ["cf-turnstile-response", "tok"]]);
+  const broken = {
+    idFromName: (key) => key,
+    get: () => ({ fetch: async () => { throw new Error("storage failed"); } }),
+  };
+  r = await post([["token", failPutTok], ["action", "manage"], ["loaded", loadedFailPut], ["tags[]", "26280763"], ["mode", "instant"], ["cf-turnstile-response", "tok"]], {}, {
+    ...env,
+    MANAGE_LINK_LIMITER: broken,
+  });
   t = await r.text();
   assert.equal(r.status, 503);
   assert.match(t, /unavailable just now/);
   assert.equal(kitCalls().filter((c) => c.init.method === "POST" || c.init.method === "DELETE").length, 0);
-  prefsKv.failPutPrefix = "";
+  assert.equal(prefsKv.rows.has("prefs:" + failPutTok), true);
+  assert.match(failRecords().at(-1).value, /consume_unavailable/);
 }
 
 // Origin header from a same-origin form POST is accepted for request and manage.
@@ -1338,19 +1350,23 @@ reset();
   }
   for (const fetch of [async () => { throw new Error("storage failed"); }, async () => new Response(null, { status: 500 })]) {
     const broken = { idFromName: key => key, get: () => ({ fetch }) };
+    const before = failRecords().length;
     assert.equal((await requestLink("a@b.co", { ...env, MANAGE_LINK_LIMITER: broken })).status, 503);
+    assert.equal(failRecords().length, before + 1);
+    assert.match(failRecords().at(-1).value, /limiter_unavailable/);
   }
   assert.equal(kitCalls().length, 0);
   assert.equal(cfCalls().length, 0);
   assert.ok(logs.every(line => !/a@b\.co/i.test(line)));
 }
 
-// Saving an existing link only needs Turnstile and the original token/Kit bindings.
+// Opening or saving a management link needs the same Durable Object binding.
 reset();
 {
   const token = await mint({ email: "a@b.co" });
   const config = { ...env, MANAGE_LINK_LIMITER: undefined, CF_EMAIL_API_TOKEN: undefined };
-  assert.equal((await get("?token=" + token, config)).status, 200);
+  assert.equal((await get("?token=" + token, config)).status, 503);
+  assert.equal((await get("?token=" + token, { ...env, CF_EMAIL_API_TOKEN: undefined })).status, 200);
   assert.equal((await get("?token=" + token, { ...config, TURNSTILE_SECRET: "" })).status, 503);
 }
 
@@ -1420,6 +1436,99 @@ r = await fn.onRequest({
 });
 assert.equal(r.status, 503);
 assertStrictOrigin(r);
+
+// Concurrent saves with one token: exactly one reaches Kit. Replay stays blocked
+// even if KV later serves a stale copy of the deleted token record.
+reset();
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 27596425, name: "instant-alerts" },
+];
+{
+  const tok = await mint({ email: "a@b.co" });
+  const verified = await tokens.verifyPrefsToken(env, tok);
+  const htmlOpen = await (await get("?token=" + encodeURIComponent(tok))).text();
+  const loaded = loadedFrom(htmlOpen);
+  r = await get("?token=" + encodeURIComponent(tok));
+  assert.equal(r.status, 200);
+  assert.equal(prefsKv.rows.has("prefs:" + tok), true);
+  r = await post([["token", tok], ["action", "manage"], ["loaded", loaded], ["mode", "instant"], ["cf-turnstile-response", "tok"]]);
+  assert.equal(r.status, 400);
+  assert.equal(prefsKv.rows.has("prefs:" + tok), true);
+  const replies = await Promise.all([
+    post([["token", tok], ["action", "manage"], ["loaded", loaded], ["tags[]", "26280763"], ["mode", "instant"], ["cf-turnstile-response", "tok"]]),
+    post([["token", tok], ["action", "manage"], ["loaded", loaded], ["tags[]", "26280763"], ["mode", "instant"], ["cf-turnstile-response", "tok"]]),
+  ]);
+  const bodies = await Promise.all(replies.map((reply) => reply.text()));
+  const statuses = replies.map((reply) => reply.status).sort();
+  assert.deepEqual(statuses, [200, 400]);
+  assert.equal(bodies.filter((body) => /Preference saved/.test(body)).length, 1);
+  assert.equal(bodies.filter((body) => /expired or was already used/.test(body)).length, 1);
+  const kitWrites = kitCalls().filter((c) => c.init.method === "POST" || c.init.method === "DELETE");
+  assert.ok(kitWrites.length >= 1);
+  const writesAfterWinner = kitWrites.length;
+  await prefsKv.put("prefs:" + tok, JSON.stringify({
+    v: 1, e: "a@b.co", p: "manage", exp: verified.exp, n: verified.nonce,
+  }), { expirationTtl: 3600 });
+  r = await get("?token=" + encodeURIComponent(tok));
+  t = await r.text();
+  assert.equal(r.status, 400);
+  assert.match(t, /expired or was already used/);
+  r = await post([["token", tok], ["action", "manage"], ["loaded", loaded], ["tags[]", "26280763"], ["mode", "daily"], ["cf-turnstile-response", "tok"]]);
+  t = await r.text();
+  assert.notEqual(r.status, 200);
+  assert.doesNotMatch(t, /Preference saved/);
+  assert.equal(kitCalls().filter((c) => c.init.method === "POST" || c.init.method === "DELETE").length, writesAfterWinner);
+}
+
+reset();
+{
+  const tok = await mint({ email: "a@b.co" });
+  const loaded = loadedFrom(await (await get("?token=" + encodeURIComponent(tok))).text());
+  const hanging = {
+    idFromName: (key) => key,
+    get: () => ({ fetch: () => new Promise(() => {}) }),
+  };
+  const before = failRecords().length;
+  r = await post([["token", tok], ["action", "manage"], ["loaded", loaded], ["tags[]", "26280763"], ["mode", "instant"], ["cf-turnstile-response", "tok"]], {}, {
+    ...env,
+    MANAGE_LINK_LIMITER: hanging,
+  });
+  assert.equal(r.status, 503);
+  assert.equal(kitCalls().filter((c) => c.init.method === "POST" || c.init.method === "DELETE").length, 0);
+  assert.equal(prefsKv.rows.has("prefs:" + tok), true);
+  assert.equal(failRecords().length, before + 1);
+  assert.match(failRecords().at(-1).value, /consume_unavailable/);
+}
+
+{
+  const limiter = memoryManageLimiter();
+  const nonce = "ab".repeat(16);
+  const stub = limiter.get("used:" + nonce);
+  const object = limiter.objects.get("used:" + nonce);
+  const exp = Math.floor(Date.now() / 1000) + 120;
+  const consume = async () => (await stub.fetch("https://limiter.internal/consume?exp=" + exp, { method: "POST" })).status;
+  const used = async () => (await stub.fetch("https://limiter.internal/used", { method: "GET" })).status;
+  assert.equal(await used(), 204);
+  const raced = await Promise.all(Array.from({ length: 8 }, consume));
+  assert.equal(raced.filter((status) => status === 204).length, 1);
+  assert.equal(raced.filter((status) => status === 409).length, 7);
+  assert.equal(await used(), 409);
+  assert.equal(object.storage.kv.get("expires"), undefined);
+  assert.equal(Number(object.storage.kv.get("used")), exp);
+  const originalNow = Date.now;
+  try {
+    Date.now = () => (exp + 1) * 1000;
+    await object.alarm();
+    assert.equal(object.storage.kv.get("used"), undefined);
+    assert.equal(object.storage.nextAlarm, null);
+  } finally {
+    Date.now = originalNow;
+  }
+  const reserveStub = limiter.get("cd".repeat(32));
+  assert.equal((await reserveStub.fetch("https://limiter.internal/reserve", { method: "POST" })).status, 204);
+  assert.equal(limiter.objects.get("cd".repeat(32)).storage.kv.get("used"), undefined);
+}
 
 console.error = origError;
 console.log("email-prefs function: all checks passed");
