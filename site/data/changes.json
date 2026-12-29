@@ -19642,5 +19642,33 @@
   "section": "tomoe",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T14:23:11+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T14:25:49+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Cousin Avec A5 books, 2-book set (Japanese)",
+  "url": "https://www.penboutique.com/products/hobonichi-techo-2027-japanese-cousin-avec-refill-books-a5-daily-6-month-x-2-book-set-january-start-monday-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T14:36:29+00:00",
+  "store_id": "wonderland222",
+  "store": "Wonderland 222 (official)",
+  "label": "Wonderland 222 · 2027 B6 Weekly Planner · Core · Horizontal · Glacial Veil",
+  "url": "https://wonderland222.com/products/2027-b6-weekly-planner-core-horizontal?variant=45049118097523",
+  "section": "tomoe",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
