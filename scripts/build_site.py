@@ -1952,6 +1952,16 @@ def tracker_static(rows):
 </details>''')
     return "".join(parts)
 
+LISTINGS_JUMP = '<a class="btn listings-jump" href="#tracker">See listings<span aria-hidden="true">↓</span></a>'
+
+
+def listings_heading(key, metadata=""):
+    # The homepage index also searches each item's tracker label.
+    label = next(label for code, label, _ in _SEARCH_TRACKERS if code == key)
+    return (f'<div class="section-head"><h2 id="listings-title" tabindex="-1" data-category="{E(label)}">'
+            f'Every listing we track</h2>{metadata}</div>')
+
+
 def tracker_block(prods, rows, search_hint, other_opt="", extra="", prefix=""):
     """Filterable list of every listing in `prods` (driven by assets/app.js).
     Without JavaScript the same groups are in the page, inside noscript."""
@@ -1993,8 +2003,9 @@ def tracker_block(prods, rows, search_hint, other_opt="", extra="", prefix=""):
     product_label = (f'<label>Product<select id="f-product"><option value="">All products</option>{prod_opts}{other_opt}</select></label>'
                      if prod_opts or other_opt else "")
     noscript_rows = tracker_static(rows)
+    metadata = f'<p class="muted small"><span id="count" role="status"></span> · {checked_line(prods)}</p>'
     return f"""<section class="card" id="tracker">
-      <div class="section-head"><h2>Every listing we track</h2><p class="muted small"><span id="count"></span> · {checked_line(prods)}</p></div>
+      {listings_heading("h", metadata)}
       <form class="filters" id="filters" role="search" aria-label="Filters" onsubmit="return false">
         {filter_compact_open()}
         <label class="grow">Search<input id="f-q" type="search" placeholder="Search design or shop…" aria-label="Search design or shop, for example {E(search_hint.rstrip("…"))}" autocomplete="off"></label>
@@ -2617,6 +2628,7 @@ def build_hobo_tracker():
   {eyebrow("Hobonichi Techo 2027", f"{len({p['store_id'] for p in prods})} Hobonichi shops", f"{N_STORES} across all trackers", f"checked {CHECK_FREQ}")}
   <h1>Hobonichi 2027 restock tracker</h1>
   {stock_answer_html(prods, stock.get("run_finished"))}
+  {LISTINGS_JUMP}
   <p class="lede">We check the official Hobonichi store and independent shops for sold-out Hobonichi planners and covers, and tell you when they come back.</p>
   {christmas_order_line()}
   {signup_for(section="hobonichi", compact=True)}
@@ -2771,6 +2783,10 @@ def find_bar():
       <button type="submit">Search</button>
     </div>
     <p id="find-count" class="find-count" role="status" aria-live="polite"></p>
+    <div id="find-actions" hidden>
+      <button type="button" id="find-clear" class="filter-reset">Clear search</button>
+      <a href="#trackers">Browse trackers</a>
+    </div>
     <ul id="find-list" class="find-list" role="listbox" aria-label="Matching items" hidden></ul>
   </form>
 </div>"""
@@ -2888,7 +2904,7 @@ def build_index():
 </section>
 
 <section class="hub-trackers" id="trackers" aria-labelledby="trackers-h">
-  <h2 id="trackers-h">Pick a tracker</h2>
+  <h2 id="trackers-h" tabindex="-1">Pick a tracker</h2>
   <ul class="hub-grid{' five' if len(cards) == 5 else ''}">{"".join(cards)}</ul>
 </section>
 
@@ -4880,6 +4896,7 @@ def build_group(g, oe=None):
     extra = [k for k in present if k not in known and k != ""]
     order = known + extra + ([""] if "" in present else [])
     ext = g_sec(g) != "hobonichi"  # non-Hobonichi sections carry their own tracker table on the page
+    tracker_hub = ext and not g.get("parent")
     per_shop = g.get("per_shop")  # dot grid: every product sits in one maker's store, so the page goes shop by shop
     if g["slug"] == EVERYDAY_SLUG:
         order.sort(key=lambda cid: brand_group_key(cid, EVERYDAY_BRAND_ORDER))
@@ -5010,6 +5027,7 @@ def build_group(g, oe=None):
   {eyebrow(g.get('eyebrow', 'Hobonichi Techo 2027'), nshops(shops), f"{N_STORES} across all trackers", f"checked {CHECK_FREQ}") if ext and not g.get("parent") else eyebrow(g.get('eyebrow', 'Hobonichi Techo 2027'), nshops(shops), f"checked {CHECK_FREQ}")}
   <h1>{E(g['h1'])}</h1>
   {stock_answer_html(ls, stock.get("run_finished"))}
+  {LISTINGS_JUMP if tracker_hub else ''}
   <p class="lede">{E(g['intro'])}</p>
   {g["after_lede"]() if g.get("after_lede") else ""}
   {xmas}
@@ -5022,6 +5040,7 @@ def build_group(g, oe=None):
     <section class="card"><h2>Recent restocks</h2>{restock_html}</section>
     {print_drop_compact(print_drop_weekly_line() if g["slug"] == "hobonichi-weeks-2027" else "")}
     <div id="tracker"{' class="card-filtered"' if ext else ''}>
+    {listings_heading(_SEARCH_SECTION_KEY[g_sec(g)]) if tracker_hub else ''}
     {shop_nav}{card_filter or group_toggle_html()}{design_nav}{folds_html}{''.join(parts)}
     <p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p>
     </div>
@@ -10911,6 +10930,7 @@ def build_inks():
   {eyebrow("Limited-edition fountain pen ink", nshops(len(shops)), f"{N_STORES} across all trackers", f"checked {CHECK_FREQ}")}
   <h1>Limited-edition fountain pen ink tracker</h1>
   {stock_answer_html(ls, INK_STOCK.get("run_finished"))}
+  {LISTINGS_JUMP}
   <p class="lede">{E(INK_INTRO)}</p>
   {ink_hero_facts(ls)}
   {also_tracked(fname)}
@@ -10923,6 +10943,7 @@ def build_inks():
     {print_drop_compact()}
     {soon_html}
     <div id="tracker" class="card-filtered">
+    {listings_heading("i")}
     <p id="ink-store-note" class="muted small" hidden></p>
     {list_filter(ls, "Ink or shop", language=False, sort_products=sort_products) or group_toggle_html()}{''.join(parts)}
     <p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p>
@@ -11142,7 +11163,7 @@ def build_lamy(today=None):
   {also_tracked(fname)}
 </section>
 
-<section class="card lamy-panel lamy-filter-panel" id="lamy-filters" aria-label="Search and filter" hidden>
+<section class="card lamy-panel lamy-filter-panel" id="lamy-filters" tabindex="-1" aria-label="Search and filter" hidden>
   <form class="lamy-filters" role="search" onsubmit="return false">
     <label class="f-q">Search pens<input id="lamy-q" type="search" placeholder="Try pine, safari, bog oak or Goulet" autocomplete="off" spellcheck="false"></label>
     <label>Line<select id="lamy-line"><option value="">All lines</option>{line_opts}</select></label>

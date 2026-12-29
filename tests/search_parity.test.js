@@ -74,6 +74,20 @@ const cousinHay = "Cousin A5 books Yoseka Stationery Hobonichi";
 const moominHay = "Weeks · Moomin: At the Table Hobonichi Online Store";
 const accentHay = "A5 cover · minä perhonen: felice (Blue)";
 
+for (const [query, expected] of [
+  ["weeks", INDEX.trackers.h.u + "?q=weeks#tracker"],
+  ["hobonichi weeks", INDEX.trackers.h.u + "?q=hobonichi%20weeks#tracker"],
+  ["starlight atlas", INDEX.trackers.h.u + "?q=starlight&store=atlas#tracker"],
+  ["lamy safari", INDEX.trackers.p.u + "?q=lamy%20safari#lamy-filters"],
+  ["zebra mildliner", ""],
+  ["zebra mildliner yoseka", ""],
+  ["!!!", ""],
+]) {
+  const destination = S.destination(INDEX, query);
+  if (destination === expected) ok("search destination for " + query);
+  else fail("search destination for " + query, JSON.stringify({ destination, expected }));
+}
+
 if (S.match(cousinHay, S.tokens("cousin yoseka"))) ok("cousin yoseka token match");
 else fail("cousin yoseka token match");
 
