@@ -1,6 +1,25 @@
 /* Management-page helpers for /api/email-prefs. Search stays on the page so unsaved choices survive. */
 (function () {
   const WATCH_KEY = "sdw-draft-watchlist";
+  const receipt = document.getElementById("confirmed-watch-items");
+  if (receipt) {
+    try {
+      const confirmed = new Set(JSON.parse(receipt.dataset.items));
+      const draft = JSON.parse(localStorage.getItem(WATCH_KEY) || "[]");
+      if (!Array.isArray(draft)) return;
+      const remaining = draft.filter(row => !row || !confirmed.has(row.id));
+      if (remaining.length === draft.length) return;
+      if (remaining.length) {
+        localStorage.setItem(WATCH_KEY, JSON.stringify(remaining));
+      } else {
+        localStorage.removeItem(WATCH_KEY);
+        localStorage.removeItem("sdw-draft-cadence");
+      }
+      receipt.textContent = "Saved items were removed from the watchlist draft on this device.";
+      receipt.hidden = false;
+    } catch (_) { /* Storage may be unavailable. The verified save still succeeded. */ }
+    return;
+  }
   const form = document.getElementById("prefs-manage");
   if (!form) return;
 

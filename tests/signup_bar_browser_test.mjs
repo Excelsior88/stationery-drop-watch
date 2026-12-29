@@ -146,6 +146,8 @@ try {
   const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
   await send("Page.enable", {}, sessionId);
   await send("Runtime.enable", {}, sessionId);
+  await send("Network.enable", {}, sessionId);
+  await send("Network.setBlockedURLs", { urls: ["https://*"] }, sessionId);
 
   async function evaluate(expression) {
     const result = await send("Runtime.evaluate", {
@@ -232,6 +234,60 @@ try {
   state = await signupState();
   assert.equal(state.open, true, "Alerts nav click expands the signup bar");
 
+  const trackers = [
+    ["/hobonichi-restock-tracker/", "hobonichi"], ["/dot-grid-journal-restock-tracker/", "dot-grid"],
+    ["/everyday-notebooks/", "everyday-notebooks"], ["/field-notes-restock-tracker/", "field-notes"],
+    ["/limited-edition-fountain-pen-ink/", "inks"], ["/tomoe-river-planners/", "tomoe-river-planners"],
+  ];
+  for (const width of [1280, 390]) {
+    await setViewport(width, 844);
+    for (const [path, tag] of trackers) {
+      await goto(origin + path + "?source=test");
+      const nav = await evaluate(`(async () => {
+        const menu = document.querySelector(".nav-menu");
+        const mobile = innerWidth < 900;
+        const picked = () => [...document.querySelectorAll(".strip-check input:checked")].map(el => el.id);
+        const initial = picked();
+        document.querySelector(".strip-check input:not(:checked)").click();
+        document.querySelector("#alerts-cadence-daily").click();
+        const before = picked();
+        if (mobile) menu.querySelector("summary").click();
+        await new Promise(r => setTimeout(r, 50));
+        document.querySelector((mobile ? ".site-nav-panel" : ".site-nav-bar") + ' a[href="#alerts"]').click();
+        await new Promise(r => setTimeout(r, 300));
+        const summary = document.querySelector(".signup-disclosure-summary");
+        return { initial, before, after: picked(), path: location.pathname + location.search + location.hash,
+          daily: document.querySelector("#alerts-cadence-daily").checked,
+          open: document.querySelector(".signup-disclosure").open,
+          menuOpen: menu.open || document.documentElement.classList.contains("nav-locked"),
+          focused: document.activeElement === summary,
+          visible: summary.getBoundingClientRect().top >= document.querySelector(".masthead").getBoundingClientRect().bottom - 1
+            && summary.getBoundingClientRect().bottom < innerHeight };
+      })()`);
+      assert.deepEqual(nav.initial, ["alerts-tag-" + tag], path);
+      assert.deepEqual(nav.after, nav.before);
+      assert.equal(nav.path, path + "?source=test#alerts");
+      assert.ok(nav.daily && nav.open && !nav.menuOpen && nav.focused && nav.visible, JSON.stringify(nav));
+    }
+  }
+  await send("Emulation.setScriptExecutionDisabled", { value: true }, sessionId);
+  await send("Page.navigate", { url: origin + "/everyday-notebooks/?scripts=off" }, sessionId);
+  await waitFor(async () => {
+    if (await evaluate("document.readyState") !== "complete") throw new Error("loading");
+    return true;
+  });
+  await send("Emulation.setScriptExecutionDisabled", { value: false }, sessionId);
+  const fallback = await evaluate(`(() => {
+    document.querySelector(".signup-disclosure").open = true;
+    return {
+      link: document.querySelector(".signup-fallback a").href,
+      visible: !!document.querySelector(".signup-fallback").offsetHeight,
+      formHidden: !document.querySelector(".kit-signup-form").offsetHeight,
+      buttonsHidden: getComputedStyle(document.querySelector(".alert-item-btn")).display === "none"
+    };
+  })()`);
+  assert.deepEqual(fallback, { link: "https://stationery-drop-watch.kit.com/ada05fa216", visible: true, formHidden: true, buttonsHidden: true });
+  await setViewport(1280, 800);
   await goto(origin + "/everyday-notebooks/");
   state = await signupState();
   assert.equal(state.open, false, "tracker signup loads collapsed");
@@ -263,17 +319,35 @@ try {
   assert.equal(cadenceLock.restoredDailyDisabled, false);
 
   await goto(origin + "/");
+  await setViewport(320, 568);
   await evaluate(`localStorage.setItem("sdw-draft-watchlist", JSON.stringify([{id:"weeks-midnight-blue", label:"Weeks Midnight Blue"}]))`);
   await goto(origin + "/");
   state = await signupState();
   assert.equal(state.open, true, "saved draft that needs a scope choice expands the bar");
   assert.match(state.badge, /1 item in draft/);
+  assert.equal(await evaluate("document.documentElement.scrollWidth"), 320, "draft fits at 320px");
+  const switchBack = await evaluate(`(() => {
+    const draft = document.querySelector(".draft-scope-use");
+    const trackers = document.querySelector(".draft-scope-tracker");
+    trackers.click();
+    document.querySelector("#alerts-cadence-daily").click();
+    draft.click();
+    const itemMode = draft.ariaPressed === "true" && document.querySelector("#alerts-cadence-instant").checked
+      && !document.querySelector(".draft-scope-discard").offsetHeight;
+    trackers.click();
+    return itemMode && trackers.ariaPressed === "true" && document.querySelector("#alerts-cadence-daily").checked;
+  })()`);
+  assert.ok(switchBack, "scope can change without losing tracker cadence");
 
   const payload = await evaluate(`(async () => {
     const form = document.querySelector("form.kit-signup-form");
     form.querySelector(".draft-scope-tracker").click();
-    document.querySelector('input[name=cadence][value=daily]').checked = true;
-    document.querySelector('input[name=cadence][value=instant]').checked = false;
+    document.querySelector('input[name=cadence][value=daily]').click();
+    const token = document.createElement("input");
+    token.name = "cf-turnstile-response";
+    token.type = "hidden";
+    token.value = "mock-token";
+    form.append(token);
     form.querySelector("#email-top").value = "reader@example.com";
     let captured = null;
     const original = window.fetch;
@@ -293,7 +367,7 @@ try {
       });
     };
     form.requestSubmit();
-    for (let i = 0; i < 50 && !captured; i++) await new Promise((r) => setTimeout(r, 250));
+    for (let i = 0; i < 100 && form.querySelector("button[type=submit]").disabled; i++) await new Promise(r => setTimeout(r, 20));
     window.fetch = original;
     return captured;
   })()`);
@@ -302,6 +376,93 @@ try {
   assert.match(payload.body, /email_address=reader@example.com/);
   assert.match(payload.body, /cadence=daily/);
   assert.match(payload.body, /tags\[\]=/);
+  assert.doesNotMatch(payload.body, /item(?:s\[\])?=/);
+  assert.match(payload.body, /cf-turnstile-response=mock-token/);
+  const retained = () => evaluate(`({
+    ids: JSON.parse(localStorage.getItem("sdw-draft-watchlist")).map(row => row.id),
+    cadence: localStorage.getItem("sdw-draft-cadence"),
+    manage: !!document.querySelector('.signup-status a[href="/api/email-prefs"]')
+  })`);
+  const saved = { ids: ["weeks-midnight-blue"], cadence: "daily", manage: true };
+  assert.deepEqual(await retained(), saved, "tracker-only signup preserves draft and cadence");
+
+  const result = await evaluate(`(async () => {
+    const form = document.querySelector(".kit-signup-form");
+    const token = form.querySelector("[name=cf-turnstile-response]");
+    const email = form.querySelector("#email-top");
+    const status = form.querySelector(".signup-status");
+    const sent = [];
+    const original = window.fetch;
+    let finish;
+    window.fetch = (url, init) => {
+      sent.push([...init.body.entries()]);
+      return new Promise(resolve => {
+        finish = () => resolve(Response.json({ok:true, rejoin:true, message:"Check your inbox."}));
+      });
+    };
+    const wait = async (ready = () => !form.querySelector("button[type=submit]").disabled) => {
+      const deadline = Date.now() + 15000;
+      while (!ready()) {
+        if (Date.now() > deadline) throw new Error("Timed out waiting for signup: " + status.textContent);
+        await new Promise(r => setTimeout(r, 20));
+      }
+    };
+    form.querySelector(".draft-scope-use").click();
+    email.value = "reader@example.com";
+    token.value = "";
+    form.requestSubmit();
+    email.value = "updated@example.com";
+    token.value = "late-token";
+    await wait();
+    const cancelled = { count:sent.length, message:status.textContent, email:email.value };
+    token.value = "";
+    form.requestSubmit();
+    await wait();
+    const timeout = { count:sent.length, message:status.textContent, email:email.value, link:status.querySelector("a").href };
+    form.requestSubmit();
+    token.value = "fresh-token";
+    await wait(() => finish);
+    finish();
+    await wait();
+    const success = { email:email.value, draft:localStorage.getItem("sdw-draft-watchlist"),
+      manage: !!status.querySelector('a[href="/api/email-prefs"]'),
+      rejoin: !!status.querySelector('a[href="https://stationery-drop-watch.kit.com/ada05fa216"]') };
+    form.querySelector(".draft-scope-use").click();
+    email.value = "first@example.com";
+    token.value = "second-token";
+    form.requestSubmit();
+    email.value = "later@example.com";
+    document.querySelector('[data-alert-item]:not([data-alert-item="weeks-midnight-blue"])').click();
+    finish();
+    await wait();
+    window.fetch = original;
+    return { cancelled, timeout, success, sent, editedEmail:email.value, message:status.textContent };
+  })()`);
+  assert.equal(result.cancelled.count, 0);
+  assert.match(result.cancelled.message, /Nothing was sent/);
+  assert.equal(result.cancelled.email, "updated@example.com");
+  assert.equal(result.timeout.count, 0);
+  assert.match(result.timeout.message, /retry/);
+  assert.equal(result.timeout.email, "updated@example.com");
+  assert.equal(result.timeout.link, "https://stationery-drop-watch.kit.com/ada05fa216");
+  assert.equal(result.sent.length, 2);
+  for (const fields of result.sent) {
+    assert.deepEqual(fields.filter(([key]) => key === "items[]"), [["items[]", "weeks-midnight-blue"]]);
+    assert.equal(Object.fromEntries(fields).cadence, "instant");
+    assert.equal(Object.fromEntries(fields)["tags[]"], undefined);
+  }
+  assert.equal(Object.fromEntries(result.sent[0])["cf-turnstile-response"], "fresh-token");
+  assert.equal(Object.fromEntries(result.sent[1]).email_address, "first@example.com");
+  assert.deepEqual(JSON.parse(result.success.draft).map(row => row.id), saved.ids);
+  assert.ok(result.success.manage && result.success.rejoin && !result.success.email);
+  assert.equal(result.editedEmail, "later@example.com");
+  assert.match(result.message, /later edits/);
+  const edited = await retained();
+  assert.equal(edited.ids.length, 2);
+  assert.equal(edited.cadence, "daily");
+  await evaluate(`localStorage.removeItem("sdw-draft-watchlist");
+    window.dispatchEvent(new StorageEvent("storage", { key:"sdw-draft-watchlist" }))`);
+  assert.equal(await evaluate('document.querySelector(".signup-draft-badge").hidden'), true);
 
   for (const pagePath of pages) {
     for (const [width, height] of views) {

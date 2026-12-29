@@ -69,8 +69,8 @@ class WatchlistAndPrivacyTests(unittest.TestCase):
     def test_draft_scope_choice_and_privacy_storage_note(self):
         html = (SITE / "everyday-notebooks/index.html").read_text(encoding="utf-8")
         self.assertIn('class="draft-scope"', html)
-        self.assertIn("Subscribe to saved watchlist draft", html)
-        self.assertIn("Subscribe to this tracker", html)
+        self.assertIn("Use saved watchlist", html)
+        self.assertIn("Use trackers", html)
         self.assertIn("Discard saved draft", html)
         self.assertEqual(html.count("kit-signup-form"), 1)
         privacy = site.build_privacy()
@@ -79,7 +79,7 @@ class WatchlistAndPrivacyTests(unittest.TestCase):
         self.assertIn("session storage", privacy)
         self.assertIn("successful signup", privacy)
         self.assertIn("draftScope", APP)
-        self.assertIn("Choose the saved watchlist draft or this tracker", APP)
+        self.assertIn("Choose your saved watchlist or trackers", APP)
 
 
 class StickyHeaderSourceTests(unittest.TestCase):

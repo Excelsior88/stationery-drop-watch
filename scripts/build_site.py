@@ -1164,7 +1164,19 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
     def cur(h):  # this page, or the page it sits under (product pages under the tracker, design pages under their section)
         return (h == fname or (hobo_page and h == HOBO_TRACKER) or (guide_page and h == "guides/")
                 or (h in [x for x, _ in NAV_TRACKERS] and h.endswith("/") and fname.startswith(h)))
+    has_signup = 'id="alerts"' in body
+    if has_signup and 'data-alert-item="' not in body:
+        # Guides and brand pages can share a tracker signup without listing watchable products.
+        body = body.replace(ITEM_BAR_LINE, TRACKER_BAR_LINE).replace(ITEM_HINT, TRACKER_HINT)
+        destination = item_tracker_link(fname, body)
+        if destination:
+            body = body.replace('<div class="strip-fine">', '<div class="strip-fine">' + destination, 1)
     def nav_a(h, t, cls=""):
+        if h == "/#alerts":
+            if not has_signup:
+                t = "All alerts"
+            elif fname != "index.html":
+                h = "#alerts"
         attrs = f' class="{cls}"' if cls else ""
         if cur(h):
             attrs += " aria-current=page"
@@ -1299,6 +1311,24 @@ SIGNUP_LABELS = {
     "tomoe": "Get an email when Tomoe River planners restock",
 }
 
+ITEM_BAR_LINE = "Instant alerts or 8:30 PM ET daily roundup · up to 10 items with instant alerts"
+TRACKER_BAR_LINE = "Whole trackers only · Instant alerts or 8:30 PM ET daily roundup"
+ITEM_HINT = "Pick whole trackers, or click Add to watchlist on up to 10 products to get instant alerts for just those items."
+TRACKER_HINT = "Pick whole trackers for restock emails. This page uses whole-tracker alerts."
+
+def item_tracker_link(fname, body):
+    """Point readers to the matching item controls where the subject is unambiguous."""
+    checked = re.findall(r'id="alerts-tag-([^"]+)" checked', body)
+    if checked == ["hobonichi"] or fname in ("where-to-buy-hobonichi-2027/", "hobonichi-techo-vs-cousin-vs-weeks/", JP_SLUG + "/"):
+        href, label = HOBO_TRACKER, "Hobonichi"
+    elif checked == ["dot-grid"] or fname == "best-dot-grid-journals/":
+        href, label = SECTIONS["dotgrid"]["slug"] + "/", "dot grid journal"
+    elif checked == ["everyday-notebooks"]:
+        href, label = SECTIONS["everyday"]["slug"] + "/", "everyday notebook"
+    else:
+        return ""
+    return f'<p>For individual items, visit the <a class="item-tracker-link" href="{href}">{label} tracker</a>.</p>'
+
 def signup_for(subject=None, back=None, section=None, compact=False, item_watch=None):
     """Signup box for a product, design, or tracker page. Label is brand-level, never a single item.
     subject and back stay on the signature so older callers still work; section picks the label.
@@ -1311,8 +1341,8 @@ def signup_for(subject=None, back=None, section=None, compact=False, item_watch=
     return signup(label=label, note=LIST_LINE, kicker=TAGLINE, preselect=pre, compact=compact, item_watch=item_watch)
 
 def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None, compact=False, item_watch=True):
-    """Kit's HTML form (form 10225471): a plain POST to /api/subscribe with email_address, one
-    tags[] checkbox per tracker, and cadence (instant or daily), so it works without JavaScript. Kit's form is double opt-in. The box is always
+    """Turnstile requires JavaScript for /api/subscribe. Link to Kit if it is unavailable.
+    Kit's form is double opt-in. The box is always
     id="alerts", so "#alerts" links work on every page. Every page has at most one signup form.
     Every box carries the TAGLINE kicker except the home hero, whose h1 already says it.
     preselect is a tag slug to tick by default on a tracker page; otherwise every tracker is ticked.
@@ -1344,10 +1374,9 @@ def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None,
         f'</div>'
         f'<p class="item-cadence-note" hidden>Item alerts need Instant delivery, so they go out right away when those items restock. Your previous Daily or Instant choice returns when the draft list is empty.</p>'
         f'</fieldset>')
-    watch_hint = ("Pick whole trackers, or click Add to watchlist on up to 10 products to get instant alerts for just those items."
-                  if item_watch else "Pick whole trackers for restock emails. This page uses whole-tracker alerts.")
-    bar_heading = "Get restock emails"
-    bar_line = "Instant alerts or 8:30 PM ET daily roundup · whole trackers or up to 10 items"
+    watch_hint = ITEM_HINT if item_watch else TRACKER_HINT
+    bar_heading = {"field-notes": "Get Field Notes restock emails", "inks": "Get ink restock emails"}.get(preselect, "Get restock emails")
+    bar_line = ITEM_BAR_LINE if item_watch else TRACKER_BAR_LINE
     return f"""<section class="signup-strip{extra}" id="{sid}" aria-label="{E(label)}">
   <details class="signup-disclosure">
     <summary class="signup-disclosure-summary">
@@ -1362,22 +1391,21 @@ def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None,
       </span>
     </summary>
     <div class="signup-disclosure-body">
+    <p class="signup-fallback">This form needs JavaScript for verification. You can <a href="https://stationery-drop-watch.kit.com/ada05fa216" rel="noopener" target="_blank">sign up on Kit</a> using the options there. Tracker, watchlist and delivery choices here won’t transfer.</p>
     {kicker_html}<form class="signup-form kit-signup-form" action="{SIGNUP_ACTION}" method="post" data-turnstile="1">
     <label class="strip-label" for="{eid}">{E(label)}</label>
-      <fieldset class="strip-trackers"><legend>What would you like to watch?</legend>{boxes}<p class="strip-item-hint">{E(watch_hint)}</p></fieldset>
       <div class="draft-scope" hidden>
-        <p class="draft-scope-copy">A saved watchlist draft is on this device. Choose whether this form submits that draft or this page's tracker alerts.</p>
         <p class="draft-scope-detail"></p>
-        <button type="button" class="draft-scope-use">Subscribe to saved watchlist draft</button>
-        <button type="button" class="draft-scope-tracker">Subscribe to this tracker</button>
+        <button type="button" class="draft-scope-use" aria-pressed="false">Use saved watchlist</button>
+        <button type="button" class="draft-scope-tracker" aria-pressed="false">Use trackers</button>
         <button type="button" class="draft-scope-discard">Discard saved draft</button>
       </div>
+      <fieldset class="strip-trackers"><legend>What would you like to watch?</legend>{boxes}<p class="strip-item-hint">{E(watch_hint)}</p></fieldset>
       <div class="item-watch" hidden>
         <p class="item-watch-count" aria-live="polite">0 of 10 selected · Alerts still need setup</p>
         <ul class="item-watch-chips" aria-label="Draft watchlist"></ul>
         <p class="item-watch-limit" hidden>You can watch up to 10 items at once. Remove one to add another.</p>
-        <p class="item-watch-draft-note">This is a draft on this device. Alerts start only after you enter your email and confirm.</p>
-        <button type="button" class="item-watch-review">Review list</button>
+        <p class="item-watch-draft-note">New subscribers must confirm by email. Already subscribed? <a href="/api/email-prefs">Manage existing alerts</a> to save your draft.</p>
         <button type="button" class="item-watch-clear">Clear list</button>
       </div>
       <input type="hidden" name="item" value="">
@@ -3050,7 +3078,7 @@ def build_privacy():
 <p>The site uses <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a>, a cookie-free analytics service from our host, Cloudflare. It loads a small script (beacon.min.js from static.cloudflareinsights.com) that counts page views and measures how pages perform, and sends those counts to this site at /cdn-cgi/rum. The statistics we can see include pages visited, referrer, browser and device type, country, and load times. Cloudflare says Web Analytics collects the minimum information needed to show how a site performs and does not track individual end users across its customers' Internet properties.</p>
 <p>This site doesn't set its own cookies and doesn't run ad trackers.</p>
 <h2 id="browser-storage">Browser storage on this device</h2>
-<p>If you click Add to watchlist, this site keeps a draft list in your browser's local storage under the name <code>sdw-draft-watchlist</code>. The draft holds the product ids and labels you picked, not your email address. A second local-storage name, <code>sdw-draft-cadence</code>, remembers whether you had Instant or Daily selected before the draft switched the form to Instant. That draft stays on this device until you discard it, clear the list, finish a successful signup, or clear this site's stored data in your browser. It is not sent to us until you submit the signup form. Closing the tab does not erase it. We do not use session storage for the draft.</p>
+<p>If you click Add to watchlist, this site keeps a draft list in your browser's local storage under the name <code>sdw-draft-watchlist</code>. The draft holds the product ids and labels you picked, not your email address. A second local-storage name, <code>sdw-draft-cadence</code>, remembers whether you had Instant or Daily selected before the draft switched the form to Instant. Even after a successful signup, the draft stays on this device. When you use Manage existing alerts on this browser, a verified save removes only the items confirmed on your watchlist. You can also discard the draft, clear the list or clear this site's stored data in your browser. We receive your item choices when you submit them through signup or Manage existing alerts. Closing the tab does not erase the draft. We do not use session storage for the draft.</p>
 <h2 id="how-long-we-keep-it">How long we keep it</h2>
 <ul>
 <li><strong>Alert signups (Kit):</strong> until you unsubscribe. After you unsubscribe, Kit keeps your address marked as unsubscribed so we don't re-email you. If you email {mailto_email()}, we delete your record from Kit completely. The short-lived management-link and delivery records described below expire on their own schedules, and we'll remove a Cloudflare suppression entry for your address if you ask.</li>

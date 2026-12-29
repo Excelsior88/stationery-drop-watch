@@ -149,7 +149,7 @@ async function run() {
       await page.click(".draft-scope-tracker");
       const trackerMode = await page.$eval("form.kit-signup-form", (el) => el.classList.contains("item-mode"));
       check("choosing this tracker leaves tracker choices visible", !trackerMode, String(trackerMode));
-      await page.click(".draft-scope-use").catch(() => {});
+      await page.click(".draft-scope-use");
       await page.goto(base + "/field-notes-restock-tracker/", { waitUntil: "networkidle0" });
       await page.click(".draft-scope-discard");
       const stored = await page.evaluate(() => localStorage.getItem("sdw-draft-watchlist"));
@@ -182,7 +182,7 @@ async function run() {
         } else req.continue();
       };
       page.on("request", onReq);
-      await page.click(".draft-scope-use").catch(() => {});
+      await page.click(".draft-scope-use");
       await page.evaluate(() => {
         const form = document.querySelector("form.kit-signup-form");
         let token = form.querySelector("[name=cf-turnstile-response]");
@@ -196,14 +196,11 @@ async function run() {
       });
       await page.type("#email-top", "reader@example.com");
       await page.click("form.kit-signup-form button[type=submit]");
-      await page.waitForFunction(() => {
-        const raw = localStorage.getItem("sdw-draft-watchlist");
-        return !raw || raw === "[]";
-      }, { timeout: 15000 }).catch(() => {});
+      await page.waitForSelector('.signup-status a[href="/api/email-prefs"]', { timeout: 15000 });
       const afterSubmit = await page.evaluate(() => localStorage.getItem("sdw-draft-watchlist"));
       const setupCopy = await page.$eval(".item-watch-count", (el) => el.textContent).catch(() => "");
       const watchHidden = await page.$eval(".item-watch", (el) => el.hidden).catch(() => true);
-      check("successful subscribe clears the saved draft", !afterSubmit || afterSubmit === "[]", String(afterSubmit));
+      check("neutral signup preserves the saved draft", afterSubmit === persisted, String(afterSubmit));
       check("successful subscribe hides lingering setup copy", watchHidden || !/Alerts still need setup/.test(setupCopy), setupCopy);
       page.off("request", onReq);
       await page.setRequestInterception(false);

@@ -770,6 +770,7 @@ export async function onRequest(context) {
     return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.expired)}</p>`);
   }
 
+  let receipt = "";
   try {
     const found = await findSubscriberByEmail(env, verified.email);
     if (found.error) return saveFailedResponse();
@@ -795,10 +796,15 @@ export async function onRequest(context) {
         console.error(JSON.stringify({ event: "prefs_save_failed", reason: "unconfirmed" }));
         return saveFailedResponse();
       }
+      // Only a verified save with a matching read-back can retire local draft items.
+      if (items.length) {
+        receipt = `<p id="confirmed-watch-items" data-items="${esc(JSON.stringify(items))}" hidden></p>
+<script src="/assets/email-prefs.js" defer></script>`;
+      }
     }
   } catch (_) {
     console.error(JSON.stringify({ event: "prefs_save_failed", reason: "exception" }));
     return saveFailedResponse();
   }
-  return page(200, "Preference saved", `<h1>Preference saved</h1><p>${esc(MSG.saved)}</p>`);
+  return page(200, "Preference saved", `<h1>Preference saved</h1><p>${esc(MSG.saved)}</p>${receipt}`);
 }

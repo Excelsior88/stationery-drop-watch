@@ -76,6 +76,12 @@ const server = createServer(async (req, res) => {
     res.end(publicHtml);
     return;
   }
+  if (url.pathname === "/saved") {
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    res.end(`<p id="confirmed-watch-items" data-items='["original-a6-en"]' hidden></p>
+      <script src="/assets/email-prefs.js" defer></script>`);
+    return;
+  }
   res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
   res.end(manageHtml);
 });
@@ -188,6 +194,8 @@ const { targetId } = await send("Target.createTarget", { url: "about:blank" });
 const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
 await send("Page.enable", {}, sessionId);
 await send("Runtime.enable", {}, sessionId);
+await send("Network.enable", {}, sessionId);
+await send("Network.setBlockedURLs", { urls: ["https://*"] }, sessionId);
 
 async function goto(url) {
   await send("Page.navigate", { url }, sessionId);
@@ -385,6 +393,8 @@ async function overflowAt(width, height, pathName) {
   assert.equal(imported.dailyDisabled, true);
   assert.match(imported.summary, /Original A6|original-a6-en/);
   assert.match(imported.summary, /Instant alerts/);
+  assert.equal(await evaluate('JSON.parse(localStorage.getItem("sdw-draft-watchlist"))[0].id'), "original-a6-en",
+    "import alone does not retire the draft");
 
   await evaluate(`(() => {
     document.querySelector('#selected-item-list input[value="original-a6-en"]').checked = false;
@@ -411,6 +421,25 @@ async function overflowAt(width, height, pathName) {
   })`);
   assert.equal(capped.count, 10);
   assert.equal(capped.limitHidden, false);
+
+  const draftState = () => evaluate(`({
+    draft: JSON.parse(localStorage.getItem("sdw-draft-watchlist")),
+    cadence: localStorage.getItem("sdw-draft-cadence"),
+    notice: !document.getElementById("confirmed-watch-items").hidden
+  })`);
+  await evaluate(`localStorage.setItem("sdw-draft-cadence", "daily");
+    localStorage.setItem("sdw-draft-watchlist", JSON.stringify([
+      {id:"original-a6-en"}, {id:"weeks-midnight-blue", label:"Added later"}
+    ]))`);
+  await goto(origin + "/saved");
+  assert.deepEqual(await draftState(), {
+    draft: [{id:"weeks-midnight-blue", label:"Added later"}], cadence: "daily", notice: true
+  });
+  await goto(origin + "/saved");
+  assert.equal((await draftState()).notice, false, "no matching item means no cleanup notice");
+  await evaluate(`localStorage.setItem("sdw-draft-watchlist", JSON.stringify([{id:"original-a6-en"}]))`);
+  await goto(origin + "/saved");
+  assert.deepEqual(await draftState(), { draft: null, cadence: null, notice: true });
 
   for (const [w, h] of [[1280, 800], [390, 844], [320, 568]]) {
     const manageView = await overflowAt(w, h, "/manage");

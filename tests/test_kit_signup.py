@@ -10,6 +10,26 @@ import build_site as site  # noqa: E402
 
 
 class KitSignup(unittest.TestCase):
+    def test_header_alert_scope_and_local_item_controls(self):
+        for path in (ROOT / "site").rglob("index.html"):
+            doc = path.read_text(encoding="utf-8")
+            if 'class="site-nav site-nav-bar"' not in doc:
+                continue
+            with self.subTest(page=path.parent.name):
+                if 'id="alerts"' not in doc:
+                    self.assertEqual(doc.count('href="/#alerts">All alerts</a>'), 2)
+                    continue
+                href = "/#alerts" if path.parent == ROOT / "site" else "#alerts"
+                self.assertEqual(doc.count(f'href="{href}">Alerts</a>'), 2)
+                has_items = 'data-alert-item="' in doc
+                self.assertEqual(site.ITEM_BAR_LINE in doc, has_items)
+                self.assertEqual(site.ITEM_HINT in doc, has_items)
+                self.assertEqual(site.TRACKER_BAR_LINE in doc, not has_items)
+                self.assertEqual(site.TRACKER_HINT in doc, not has_items)
+                for url in re.findall(r'class="item-tracker-link" href="(/[^"]+/)"', doc):
+                    target = ROOT / "site" / url.strip("/") / "index.html"
+                    self.assertIn('data-alert-item="', target.read_text(encoding="utf-8"))
+
     def test_action_and_tags(self):
         self.assertEqual(site.KIT_SIGNUP_ACTION, "/api/subscribe")
         self.assertEqual([(s, i) for s, i, _ in site.KIT_TAGS],
