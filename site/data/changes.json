@@ -19910,5 +19910,23 @@
   "section": "tomoe",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-29T19:52:49+00:00",
+  "store_id": "bobo",
+  "store": "Bobo Design Studio",
+  "label": "HON A6 · Hiroko Kubota: String Telephone Until the Moon is Full",
+  "url": "https://bobodesignstudio.com/products/hobonichi-techo-2027-hon-a6-hiroko-kubota-string-telephone-until-the-moon-is-full",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T20:06:50+00:00",
+  "store_id": "arch",
+  "store": "ARCH Art Supplies",
+  "label": "Weeks Mega · Bow & Tie: Candy Dream",
+  "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-bow-tie-candy-dream",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
