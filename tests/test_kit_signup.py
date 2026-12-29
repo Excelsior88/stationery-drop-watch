@@ -52,6 +52,7 @@ class KitSignup(unittest.TestCase):
         css = (ROOT / "site/assets/style.css").read_text()
         self.assertIn(".signup-strip .strip-cadence-options{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr))", css)
         self.assertIn("@media (max-width:420px){\n  .signup-strip .strip-cadence-options{grid-template-columns:1fr", css)
+        self.assertNotIn(".signup-strip .strip-radio-desc{display:none}", css)
         js = (ROOT / "site/assets/app.js").read_text()
         self.assertIn('payload.set("cadence"', js)
         src = (ROOT / "site/functions/api/subscribe.js").read_text()

@@ -334,7 +334,6 @@ p.muted.tip-line{font-size:1rem}
   .signup-disclosure-summary{align-items:center;flex-wrap:nowrap}
   .signup-bar-line{flex:1 1 100%}
   .signup-disclosure-toggle{margin-left:auto}
-  .signup-strip .strip-radio-desc{display:none}
   .signup-strip .strip-cadence{margin:0}
 }
 @media (max-width:420px){
