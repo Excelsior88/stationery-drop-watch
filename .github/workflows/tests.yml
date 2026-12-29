@@ -20,6 +20,8 @@ jobs:
       SDW_DMCA_AGENT_NAME: Test Agent
       SDW_DMCA_PHONE: "000-000-0000"
       SDW_DMCA_EMAIL: test@example.com
+      # The shop filter browser test must run here. Missing Chrome or puppeteer-core fails the job.
+      SDW_REQUIRE_PAGE_FILTER_BROWSER: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -30,10 +32,45 @@ jobs:
         with:
           node-version: "22"
       - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Install shop filter browser dependencies
+        run: |
+          set -euo pipefail
+          chrome=""
+          for candidate in \
+            "${CHROME:-}" \
+            /usr/bin/google-chrome \
+            /usr/bin/google-chrome-stable \
+            /usr/local/bin/google-chrome \
+            /usr/bin/chromium \
+            /usr/bin/chromium-browser
+          do
+            if [ -n "$candidate" ] && [ -x "$candidate" ]; then
+              chrome="$candidate"
+              break
+            fi
+          done
+          if [ -z "$chrome" ]; then
+            echo "Chrome is required for the shop filter browser test in Regression tests." >&2
+            exit 1
+          fi
+          prefix="${RUNNER_TEMP:-/tmp}/sdw-page-filter-browser"
+          npm install --prefix "$prefix" --no-fund --no-audit --omit=dev --ignore-scripts puppeteer-core@26.3.0
+          if [ ! -d "$prefix/node_modules/puppeteer-core" ]; then
+            echo "puppeteer-core@26.3.0 did not install; the shop filter browser test cannot run." >&2
+            exit 1
+          fi
+          {
+            echo "CHROME=$chrome"
+            echo "NODE_PATH=$prefix/node_modules"
+          } >> "$GITHUB_ENV"
+          echo "Shop filter browser deps: chrome=$chrome puppeteer-core=26.3.0"
       - name: Build the gitignored terms page for link checks
         run: python scripts/build_site.py
       - name: Run pytest
         run: python -m pytest tests -q
+      - name: Shop filter browser regression
+        run: |
+          python -m pytest tests/test_page_filters.py::PageFilterBrowserTests::test_chrome_filters_search_reset_and_back -vv --tb=short --capture=no
       - name: Run Node fixture tests
         run: |
           node tests/local-time.test.js

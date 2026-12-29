@@ -11,6 +11,7 @@ import urllib.request
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import unittest
 from html.parser import HTMLParser
@@ -20,6 +21,41 @@ from unittest import mock
 import scripts.build_site as site
 
 ROOT = Path(__file__).resolve().parents[1]
+PAGE_FILTER_BROWSER_REQUIRED = "SDW_REQUIRE_PAGE_FILTER_BROWSER"
+PAGE_FILTER_BROWSER_MISSING = "Chrome or puppeteer-core is not available"
+PAGE_FILTER_CHROME_CANDIDATES = (
+    "/usr/local/bin/google-chrome",
+    "/usr/bin/google-chrome",
+    "/usr/bin/google-chrome-stable",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+)
+
+
+def page_filter_browser_chrome():
+    configured = os.environ.get("CHROME")
+    if configured:
+        return configured
+    for candidate in PAGE_FILTER_CHROME_CANDIDATES:
+        if Path(candidate).exists():
+            return candidate
+    return PAGE_FILTER_CHROME_CANDIDATES[0]
+
+
+def page_filter_browser_modules():
+    return os.environ.get("NODE_PATH", "/tmp/qa-browser/node_modules")
+
+
+def page_filter_browser_ready(chrome=None, modules=None):
+    chrome = page_filter_browser_chrome() if chrome is None else chrome
+    modules = page_filter_browser_modules() if modules is None else modules
+    chrome_ok = Path(chrome).exists()
+    puppeteer_ok = any((Path(part) / "puppeteer-core").exists() for part in modules.split(os.pathsep) if part)
+    return chrome_ok and puppeteer_ok
+
+
+def page_filter_browser_required():
+    return os.environ.get(PAGE_FILTER_BROWSER_REQUIRED) == "1"
 
 
 class PageFilterMarkupTests(unittest.TestCase):
@@ -50,12 +86,33 @@ class PageFilterMarkupTests(unittest.TestCase):
             self.assertIn('data-filter="q"', doc, name)
             self.assertIn('data-filter="reset"', doc, name)
             self.assertIn('data-filter="instock"', doc, name)
-            self.assertIn('data-filter="sort"', doc, name)
+            products = len(re.findall(r'<section class="[^"]*\bgroup-sec\b', doc))
+            self.assertEqual('data-filter="sort"' in doc, products > 1, name)
+            if products > 1:
+                self.assertIn("Sort products", doc, name)
+            self.assertIn('<option value="in_stock">', doc, name)
             self.assertIn("Clear all", doc, name)
             self.assertIn("Nothing on this page matches those filters.", doc, name)
             self.assertGreaterEqual(rows, 2, name)
             if "data-country=" in doc:
                 self.assertGreaterEqual(doc.count("data-country="), 2, name)
+
+    def test_folded_tables_have_headers_and_never_render_empty(self):
+        sold = dict(store_id="atlas", store="Atlas", status="sold_out", label="Sage",
+                    type="Book", url="https://example.test/sage")
+        link = dict(sold, store_id="paper", store="Paper", status="link_only")
+        doc = site.collapsed_status_table([sold], [link])
+        self.assertEqual(doc.count("<table "), 2)
+        self.assertEqual(doc.count('<th scope="col">'), 6)
+        self.assertNotIn("<tbody></tbody>", doc)
+        self.assertIn("Show 1 sold-out listing</summary>", doc)
+        self.assertIn("Show 1 shop you can check directly</summary>", doc)
+        self.assertIn('<option value="in_stock">', site.list_filter([sold, link], "Shop", sort_products=False))
+        for name, doc in self.docs:
+            for table in re.findall(r'data-shop-table>(.*?)</table>', doc, re.S):
+                self.assertIn('<caption class="sr-only">', table, name)
+                self.assertEqual(table.count('<th scope="col">'), 3, name)
+                self.assertIn("<tbody><tr", table, name)
 
     def _countries_for(self, name):
         if name == "hobonichi-restock-tracker/":
@@ -563,15 +620,33 @@ class PageFilterMarkupTests(unittest.TestCase):
 
 class PageFilterBrowserTests(unittest.TestCase):
     def test_chrome_filters_search_reset_and_back(self):
-        chrome = "/usr/local/bin/google-chrome"
-        if not Path(chrome).exists() or not Path("/tmp/qa-browser/node_modules/puppeteer-core").exists():
-            self.skipTest("Chrome or puppeteer-core is not available")
-        out = Path("/tmp/qa-filters")
-        if out.exists():
-            shutil.rmtree(out)
+        chrome = page_filter_browser_chrome()
+        modules = page_filter_browser_modules()
+        if not page_filter_browser_ready(chrome, modules):
+            if page_filter_browser_required():
+                self.fail(PAGE_FILTER_BROWSER_MISSING + " (required for the shop filter browser test)")
+            self.skipTest(PAGE_FILTER_BROWSER_MISSING)
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        out = Path(tmp.name)
         (out / "assets").mkdir(parents=True)
         shutil.copy(ROOT / "site/assets/app.js", out / "assets/app.js")
         shutil.copy(ROOT / "site/assets/local-time.js", out / "assets/local-time.js")
+        shutil.copy(ROOT / "site/assets/style.css", out / "assets/style.css")
+        # Use the real template with a seventh available shop, two sold-out rows and one direct link.
+        def listing(sid, status):
+            return dict(store_id=sid, store=sid.title(), status=status, label="Notebook",
+                        type="Book", url=f"https://example.test/{sid}")
+        stock = [listing(f"shop{i}", "in_stock") for i in range(7)]
+        stock.extend([listing("atlas", "sold_out"), listing("other", "sold_out")])
+        links = [listing("paper", "link_only")]
+        (out / "folds.html").write_text(f"""<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="/assets/style.css">
+<section id="stock" class="card group-sec">
+{site.list_filter(stock + links, "Shop", sort_products=False)}
+{site.collapsed_status_table(stock, links)}
+<p class="card-empty" hidden>Nothing on this page matches those filters.</p></section>
+<script src="/assets/app.js"></script>""")
         (out / "list.html").write_text("""<!doctype html><html lang="en"><head><meta charset="utf-8"></head><body>
 <main id="content"><section class="card group-sec" id="stock">
 <form class="filters page-filter" role="search" onsubmit="return false">
@@ -597,6 +672,7 @@ class PageFilterBrowserTests(unittest.TestCase):
 <select id="f-store"><option value="">All stores</option><option value="atlas">Atlas</option></select>
 <select id="f-country"><option value="">All countries</option><option value="US">United States</option><option value="CA">Canada</option></select>
 <select id="f-status"><option value="">Any status</option><option value="in_stock">In stock</option><option value="sold_out">Sold out</option></select>
+<input id="f-instock" type="checkbox"><div id="filter-chips" hidden></div>
 <input id="f-q" type="search"><button type="button" id="f-reset">Reset</button></form>
 <p id="count"></p><table><tbody id="rows"></tbody></table><button id="more" hidden></button>
 <script id="stock-data" type="application/json">[{"g":"sage","p":"Sage","gn":"Sage","c":"sage","t":"Cover","s":"Atlas","sid":"atlas","rg":"US","st":"in_stock","u":"https://example.test/sage","title":"Sage dotted","az":"","azl":""},{"g":"black","p":"Black","gn":"Black","c":"black","t":"Cover","s":"Yoseka","sid":"yoseka","rg":"CA","st":"sold_out","u":"https://example.test/black","title":"Black","az":"","azl":""}]</script>
@@ -615,7 +691,8 @@ class PageFilterBrowserTests(unittest.TestCase):
 <script src="/assets/local-time.js"></script><script src="/assets/app.js"></script>
 </body></html>""")
         env = os.environ.copy()
-        env["NODE_PATH"] = "/tmp/qa-browser/node_modules"
+        env["CHROME"] = chrome
+        env["NODE_PATH"] = modules
         env["FIXTURE_ORIGIN"] = "http://127.0.0.1:8794"
         server = subprocess.Popen([sys.executable, "-m", "http.server", "8794", "--bind", "127.0.0.1"],
                                   cwd=out, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -633,3 +710,52 @@ class PageFilterBrowserTests(unittest.TestCase):
             server.wait(timeout=5)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertIn("browser page filters ok", run.stdout)
+        sys.stdout.write(run.stdout)
+        if run.stderr:
+            sys.stdout.write(run.stderr)
+        sys.stdout.flush()
+
+
+class PageFilterBrowserDependencyTests(unittest.TestCase):
+    missing_env = {
+        "CHROME": "/no/such/sdw-page-filter-chrome",
+        "NODE_PATH": "/no/such/sdw-page-filter-modules",
+    }
+
+    def _run_browser_test(self, extra_env):
+        env = dict(self.missing_env)
+        env.update(extra_env)
+        with mock.patch.dict(os.environ, env, clear=False):
+            if PAGE_FILTER_BROWSER_REQUIRED not in extra_env:
+                os.environ.pop(PAGE_FILTER_BROWSER_REQUIRED, None)
+            case = PageFilterBrowserTests("test_chrome_filters_search_reset_and_back")
+            result = unittest.TestResult()
+            case.run(result)
+        return result
+
+    def test_missing_browser_deps_skip_when_not_required(self):
+        result = self._run_browser_test({})
+        self.assertEqual(len(result.skipped), 1)
+        self.assertEqual(result.failures, [])
+        self.assertEqual(result.errors, [])
+        self.assertIn(PAGE_FILTER_BROWSER_MISSING, result.skipped[0][1])
+
+    def test_missing_browser_deps_fail_when_required(self):
+        result = self._run_browser_test({PAGE_FILTER_BROWSER_REQUIRED: "1"})
+        self.assertEqual(result.skipped, [])
+        self.assertEqual(result.errors, [])
+        self.assertEqual(len(result.failures), 1)
+        self.assertIn(PAGE_FILTER_BROWSER_MISSING, result.failures[0][1])
+        self.assertIn("required for the shop filter browser test", result.failures[0][1])
+
+    def test_regression_workflow_requires_the_shop_filter_browser(self):
+        tests = (ROOT / ".github/workflows/tests.yml").read_text()
+        checker = (ROOT / ".github/workflows/check-and-deploy.yml").read_text()
+        self.assertIn('SDW_REQUIRE_PAGE_FILTER_BROWSER: "1"', tests)
+        self.assertIn("puppeteer-core@26.3.0", tests)
+        self.assertIn("python -m pytest tests -q", tests)
+        self.assertIn("Shop filter browser regression", tests)
+        self.assertIn("--capture=no", tests)
+        self.assertNotIn("SDW_REQUIRE_PAGE_FILTER_BROWSER", checker)
+        self.assertNotIn("puppeteer-core", checker)
+        self.assertNotIn("qa-browser", checker)

@@ -462,7 +462,7 @@ def filter_compact_open():
     """Mobile/short-viewport sticky bar. Hidden until JS marks the document; the full controls stay usable without JS."""
     return ('<div class="filter-bar-compact">'
             '<button type="button" class="filter-panel-toggle" aria-expanded="false" aria-controls="filter-panel">Filters</button>'
-            '<p class="filter-match" data-filter-match></p>'
+            '<p class="filter-match" data-filter-match role="status"></p>'
             '<button type="button" class="filter-clear-compact" hidden>Clear</button>'
             '</div>'
             '<div class="filter-panel" id="filter-panel">')
@@ -1960,7 +1960,7 @@ def tracker_block(prods, rows, search_hint, other_opt="", extra="", prefix=""):
     store_opts = "".join(f'<option value="{E(x["id"])}">{E(x["name"])}</option>' for x in shops_led([x for x in stores["stores"] if x["id"] in sids]))
     prod_opts = "".join(f'<option value="{E(k)}">{E(v)}</option>' for k, v in canon.items() if any(p.get("canonical") == k for p in prods))
     type_opts = "".join(f'<option value="{E(t)}">{E(t)}</option>' for t in sorted({p["type"] for p in prods}))
-    # Status filter: known statuses present on the page, plus gone_confirmed when any listing needs review.
+    # In stock must be selectable even with no matches, to mirror the shortcut checkbox.
     present_status = []
     for k, v in STATUS.items():
         if k == "gone_confirmed":
@@ -1969,7 +1969,7 @@ def tracker_block(prods, rows, search_hint, other_opt="", extra="", prefix=""):
         elif k == "unknown":
             if any(p["status"] == "unknown" and not listing_gone(p) for p in prods):
                 present_status.append((k, v))
-        elif any(p["status"] == k for p in prods):
+        elif k == "in_stock" or any(p["status"] == k for p in prods):
             present_status.append((k, v))
     status_opts = "".join(f'<option value="{k}">{v}</option>' for k, v in present_status)
     if any(r["st"] == "link_only" for r in rows):
@@ -1999,7 +1999,7 @@ def tracker_block(prods, rows, search_hint, other_opt="", extra="", prefix=""):
         {filter_compact_open()}
         <label class="grow">Search<input id="f-q" type="search" placeholder="Search design or shop…" aria-label="Search design or shop, for example {E(search_hint.rstrip("…"))}" autocomplete="off"></label>
         <label class="filter-instock"><input type="checkbox" id="f-instock" value="1"> In stock only</label>
-        <label class="filter-sort">Sort<select id="f-sort" aria-label="Sort listings">
+        <label class="filter-sort">Sort products<select id="f-sort">
           <option value="status">Default</option>
           <option value="restocked">Recently restocked</option>
           <option value="shops">Most shops in stock</option>
@@ -4521,6 +4521,16 @@ def status_rows(ls, oe=None, compact=False):
                     f'<td class="shop-action"><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(action)}</a></td></tr>')
     return "".join(rows)
 
+def shop_table(rows, label):
+    """Each group is a separate table, including those inside a disclosure."""
+    if not rows:
+        return ""
+    return ('<div class="table-wrap" data-shop-table><table class="stock">'
+            f'<caption class="sr-only">{E(label)}</caption>'
+            '<thead><tr><th scope="col">Shop</th><th scope="col">Latest status</th>'
+            f'<th scope="col">Action</th></tr></thead><tbody>{rows}</tbody></table></div>')
+
+
 def collapsed_status_table(sl, lk=(), compact=False, hint=""):
     """Buying decision first: available rows, then collapsed sold-out and link-only lists."""
     buy = [l for l in sl if l["status"] in ("in_stock", "preorder")]
@@ -4532,21 +4542,25 @@ def collapsed_status_table(sl, lk=(), compact=False, hint=""):
     if len(buy) > 6:
         extra_buy = buy[6:]
         visible = buy[:6] + soon + unk
-    parts = [f'''<div class="table-wrap"><table class="stock">
-    <thead><tr><th>Shop</th><th>Latest status</th><th>Action</th></tr></thead>
-    <tbody>{status_rows(visible, compact=compact)}</tbody>
-  </table></div>''']
+    parts = [shop_table(status_rows(visible, compact=compact), "Shop listings")]
+
+    def fold(kind, summary, table):
+        parts.append(f'<details class="row-fold" data-rows="{kind}">'
+                     f'<summary>Show {summary}</summary>{table}</details>')
+
     if extra_buy:
-        parts.append(f'<details class="row-fold"><summary>Show {len({l["store_id"] for l in extra_buy})} more shops with stock</summary>'
-                     f'<div class="table-wrap"><table class="stock"><tbody>{status_rows(extra_buy, compact=compact)}</tbody></table></div></details>')
+        shops = len({l["store_id"] for l in extra_buy})
+        fold("available", f'{nshops(shops, "more shop")} with stock',
+             shop_table(status_rows(extra_buy, compact=compact), "Additional available listings"))
     if sold:
-        parts.append(f'<details class="row-fold"><summary>Show {len(sold)} sold-out listings</summary>'
-                     f'<div class="table-wrap"><table class="stock"><tbody>{status_rows(sold, compact=compact)}</tbody></table></div></details>')
+        fold("sold", nshops(len(sold), "sold-out listing"),
+             shop_table(status_rows(sold, compact=compact), "Sold-out listings"))
     if lk:
-        parts.append(f'<details class="row-fold"><summary>Show {len({l["store_id"] for l in lk})} shops you can check directly</summary>'
-                     f'<div class="table-wrap"><table class="stock"><tbody>{link_status_rows(lk, compact=compact)}</tbody></table></div></details>')
+        shops = len({l["store_id"] for l in lk})
+        fold("direct", f"{nshops(shops)} you can check directly",
+             shop_table(link_status_rows(lk, compact=compact), "Shops to check directly"))
     if hint:
-        parts.append(f'<p class="muted small">{hint}</p>')
+        parts.append(f'<p class="muted small shop-hint">{hint}</p>')
     return "".join(parts)
 
 # Category accordions (Field Notes, owner t3041u: "similar to the Hobonichi tracker"): a group sets folds=((key, name), ...)
@@ -4598,7 +4612,7 @@ def fold_blocks_html(g, order, sections, link_sections, ls):
     nav = f'<nav class="brand-jump" aria-label="Browse by category"><span class="brand-jump-label">Categories</span>{"".join(pills)}</nav>'
     return nav + "".join(blocks) + region_legend(l["store_id"] for l in ls)
 
-def list_filter(ls, hint, require_two_languages=False, language=True):
+def list_filter(ls, hint, require_two_languages=False, language=True, *, sort_products=True):
     """Search, store, and status for a shop list. The table stays in the HTML, so it works with no JavaScript."""
     if len(ls) < 2:
         return ""
@@ -4615,7 +4629,7 @@ def list_filter(ls, hint, require_two_languages=False, language=True):
         elif k == "unknown":
             if any(l["status"] == "unknown" and not listing_gone(l) for l in ls):
                 present_status.append((k, v))
-        elif any(l["status"] == k for l in ls):
+        elif k == "in_stock" or any(l["status"] == k for l in ls):
             present_status.append((k, v))
     status_opts = "".join(f'<option value="{k}">{v}</option>' for k, v in present_status)
     if any(l["status"] == "link_only" for l in ls):
@@ -4634,17 +4648,18 @@ def list_filter(ls, hint, require_two_languages=False, language=True):
         if any(not listing_language(l) for l in ls):
             lang_note = '<p class="muted small filter-note">Language is taken from the shop\'s own title. Listings that don\'t name one stay under All languages.</p>'
     country_label = country_filter_label((sid for sid, _ in seen), 'data-filter="country"')
-    return f"""<form class="filters page-filter card-filter" id="filters" role="search" aria-label="Filters" onsubmit="return false">
-      {filter_compact_open()}
-      <label class="grow">Search<input data-filter="q" type="search" placeholder="Search design or shop…" aria-label="Search design or shop, for example {E(hint.rstrip("…"))}" autocomplete="off"></label>
-      <label class="filter-instock"><input type="checkbox" data-filter="instock" value="1"> In stock only</label>
-      <label class="filter-sort">Sort<select data-filter="sort" aria-label="Sort listings">
+    sort_label = """
+      <label class="filter-sort">Sort products<select data-filter="sort">
         <option value="status">Default</option>
         <option value="restocked">Recently restocked</option>
         <option value="shops">Most shops in stock</option>
         <option value="alpha">Alphabetical</option>
         <option value="added">Recently added</option>
-      </select></label>
+      </select></label>""" if sort_products else ""
+    return f"""<form class="filters page-filter card-filter" id="filters" role="search" aria-label="Filters" onsubmit="return false">
+      {filter_compact_open()}
+      <label class="grow">Search<input data-filter="q" type="search" placeholder="Search design or shop…" aria-label="Search design or shop, for example {E(hint.rstrip("…"))}" autocomplete="off"></label>
+      <label class="filter-instock"><input type="checkbox" data-filter="instock" value="1"> In stock only</label>{sort_label}
       <details class="filter-more" open>
         <summary>Filters</summary>
         <div class="filter-fields">
@@ -4657,6 +4672,7 @@ def list_filter(ls, hint, require_two_languages=False, language=True):
       </details>
       <div class="filter-chips" data-filter="chips" hidden></div>
       <button type="button" class="filter-reset" data-filter="reset">Clear all</button>
+      <p class="muted small page-match" role="status" hidden></p>
       {group_toggle_html()}
       {filter_compact_close()}
     </form>
@@ -4979,7 +4995,7 @@ def build_group(g, oe=None):
         others += f'<li><a href="{HOBO_TRACKER}#tracker">Hobonichi tracker (every listing)</a></li>'
         shop_nav = dg_tracker = ""
     card_filter = list_filter(ls + link_listings(g["match"]), g.get("search_hint") or "Shop or design",
-                              require_two_languages=(g.get("section") == "everyday"))
+                              require_two_languages=(g.get("section") == "everyday"), sort_products=len(present) > 1)
     ds = designs_of(g["slug"])
     links = "".join(f'<li><a href="{design_fname(d)}">{E(d["name"])}</a></li>' for d in ds)
     design_nav = (f'<details class="design-fold"><summary>Design pages ({len(ds)})</summary>'
@@ -5171,7 +5187,7 @@ def build_everyday_brand(brand):
 </section>
 <div class="layout solo"><div class="main-col">
   <div id="tracker" class="card-filtered">
-  {list_filter(ls + link_ls, "Shop or notebook") or group_toggle_html()}
+  {list_filter(ls + link_ls, "Shop or notebook", sort_products=len(blocks) > 1) or group_toggle_html()}
   {''.join(blocks)}
   <p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p>
   </div>
@@ -5817,7 +5833,7 @@ def build_design(d, oe=None):
     table = (f"""<section class="card group-sec" id="stock"{listings_attr(ls + lsl)}>
   <div class="section-head"><h2>Where to buy</h2><p class="muted small">{E(count_line(ls).capitalize())} · {checked_line(ls)}</p></div>
   {buy_first}
-  {list_filter(ls + lsl, "Shop name")}
+  {list_filter(ls + lsl, "Shop name", sort_products=False)}
   {sold_everywhere_html(ls)}
   {collapsed_status_table(ls, lsl, hint="Open a shop's name to go straight to its listing.")}
   {link_note(lsl)}
@@ -5915,8 +5931,8 @@ def build_design(d, oe=None):
         enrich_html = ""
         table = (f'<section class="card group-sec" id="stock"{listings_attr(lsl)}><h2>Where to find it</h2>'
                  f'<p class="muted">Automatic stock alerts aren\'t available for link-only shops. Open the shop\'s page to check stock yourself.</p>'
-                 f'{list_filter(lsl, "Shop name")}<div class="table-wrap"><table class="stock">'
-                 f'<thead><tr><th>Shop</th><th>Latest status</th><th>Action</th></tr></thead><tbody>{link_status_rows(lsl)}</tbody></table></div>{link_note(lsl)}'
+                 f'{list_filter(lsl, "Shop name", sort_products=False)}'
+                 f'{shop_table(link_status_rows(lsl), "Shops to check directly")}{link_note(lsl)}'
                  f'<p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p></section>')
         lo_answer = (f"We don't check. {lo_shops} {'is' if one else 'are'} listed as {'a link only' if one else 'links only'}, so no status is shown. "
                      "Open the shop's page to see what it has.")
@@ -10841,6 +10857,7 @@ def build_inks():
     ls = INK_ROWS
     shops = ink_shops()
     buckets, names = [], {}
+    sort_products = False
     for b, info in INK_CFG["brands"].items():
         inks = [i for i in INK_CFG["inks"] if i["brand"] == b and i["id"] not in INK_RETIRED and any(r["ink_id"] == i["id"] for r in ls)]
         if not inks:
@@ -10853,6 +10870,8 @@ def build_inks():
         rows = [r for r in ls if any(r["ink_id"] == i["id"] for i in inks)]
         slug = INK_BRAND_PAGE.get(b)
         cards = [ink_card(i, hub_brand_slug=slug) for i in inks]
+        if len(cards) > 1:
+            sort_products = True
         if slug:
             link = (f'<p class="small brand-page-link"><a href="/{INK_SLUG}/{slug}/">{E(info["name"])} restock tracker</a>'
                     f' · {E(brand_tally(rows))}</p>')
@@ -10905,7 +10924,7 @@ def build_inks():
     {soon_html}
     <div id="tracker" class="card-filtered">
     <p id="ink-store-note" class="muted small" hidden></p>
-    {list_filter(ls, "Ink or shop", language=False) or group_toggle_html()}{''.join(parts)}
+    {list_filter(ls, "Ink or shop", language=False, sort_products=sort_products) or group_toggle_html()}{''.join(parts)}
     <p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p>
     </div>
     {retired_html}
@@ -10973,7 +10992,7 @@ def build_ink_brand(brand):
 <div class="layout solo"><div class="main-col">
   <div id="tracker" class="card-filtered">
   <p id="ink-store-note" class="muted small" hidden></p>
-  {list_filter(rows, "Ink or shop", language=False) or group_toggle_html()}
+  {list_filter(rows, "Ink or shop", language=False, sort_products=len(cards) > 1) or group_toggle_html()}
   {note}
   {''.join(cards)}
   <p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p>
