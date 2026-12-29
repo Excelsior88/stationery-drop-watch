@@ -13,6 +13,7 @@ import subprocess
 import sys
 import time
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 
 import scripts.build_site as site
@@ -279,17 +280,55 @@ class PageFilterMarkupTests(unittest.TestCase):
         note_re = re.compile(
             r"Sold out at every shop we track \(\d+ shops\)\.|Sold out at the only shop we track\.")
 
+        class NoteContainmentParser(HTMLParser):
+            def __init__(self):
+                super().__init__(convert_charrefs=True)
+                self.stack = []
+                self.contained = []
+
+            def handle_starttag(self, tag, attrs):
+                classes = ""
+                for key, value in attrs:
+                    if key == "class" and value:
+                        classes = value
+                parts = classes.split()
+                is_group = tag in ("section", "article") and ("group-sec" in parts or "compare" in parts)
+                self.stack.append((tag, is_group))
+
+            def handle_endtag(self, tag):
+                for index in range(len(self.stack) - 1, -1, -1):
+                    if self.stack[index][0] == tag:
+                        del self.stack[index:]
+                        break
+
+            def handle_data(self, data):
+                if note_re.search(data):
+                    self.contained.append(any(is_group for _tag, is_group in self.stack))
+
         def notes_sit_in_product_groups(doc, slug):
-            for match in note_re.finditer(doc):
-                start = max(doc.rfind("<section", 0, match.start()),
-                            doc.rfind("<article", 0, match.start()))
-                self.assertNotEqual(start, -1, slug)
-                open_tag = doc[start:doc.index(">", start) + 1]
-                self.assertTrue("group-sec" in open_tag or 'class="compare' in open_tag, (slug, open_tag))
-                closer = "</article>" if open_tag.startswith("<article") else "</section>"
-                close = doc.find(closer, match.end())
-                self.assertNotEqual(close, -1, slug)
-                self.assertLess(match.end(), close, slug)
+            parser = NoteContainmentParser()
+            parser.feed(doc)
+            parser.close()
+            for contained in parser.contained:
+                self.assertTrue(contained, slug)
+            return len(parser.contained)
+
+        fixture_group = site.compare_product([
+            {"st": "sold_out", "sid": "a", "s": "Alpha", "gn": "Camel", "g": "tn-regular-camel",
+             "p": "Camel", "t": "Notebook", "u": "https://example.test/a", "rg": "", "title": ""},
+            {"st": "sold_out", "sid": "b", "s": "Beta", "gn": "Camel", "g": "tn-regular-camel",
+             "p": "Camel", "t": "Notebook", "u": "https://example.test/b", "rg": "", "title": ""},
+        ])
+        self.assertGreater(notes_sit_in_product_groups(fixture_group, "fixture-group"), 0)
+        moved_outside = (
+            fixture_group.replace(
+                '<p class="muted small">Sold out at every shop we track (2 shops).</p>',
+                "",
+            )
+            + '<p class="muted small">Sold out at every shop we track (2 shops).</p>'
+        )
+        with self.assertRaises(AssertionError):
+            notes_sit_in_product_groups(moved_outside, "note-moved-outside")
 
         for g in site.GROUPS:
             _name, built = site.build_group(g, None)
