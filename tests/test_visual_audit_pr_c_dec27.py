@@ -52,7 +52,7 @@ class VisualAuditPrCTests(unittest.TestCase):
         self.assertIn("has_next_page", TAGS)
         self.assertIn("validKitId", TAGS)
         self.assertIn("retryLoadPage(token)", PREFS)
-        self.assertIn("If that address is subscribed and mail delivery is available", PREFS)
+        self.assertIn("If that address is subscribed, a management link is on its way", PREFS)
         self.assertIn("unconfirmed", PREFS)
         self.assertIn("lookup_failed", PREFS)
         self.assertIn("manageConfirmed", PREFS)

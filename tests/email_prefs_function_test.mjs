@@ -5,6 +5,7 @@ import path from "node:path";
 import { memoryPrefsKv, assertNoEmailInUrl } from "./memory_prefs_kv.mjs";
 const fn = await import(pathToFileURL(path.resolve(import.meta.dirname, "../site/functions/api/email-prefs.js")).href);
 const tokens = await import(pathToFileURL(path.resolve(import.meta.dirname, "../site/functions/_prefs-token.js")).href);
+const rateLimit = await import(pathToFileURL(path.resolve(import.meta.dirname, "../site/functions/_rate-limit.js")).href);
 
 let calls = [];
 let lookup = { subscribers: [{ id: 7, state: "active", email_address: "a@b.co" }] };
@@ -19,6 +20,10 @@ let tagsPayload = null;
 let tagsFailAfter = 0;
 let tagsGetCount = 0;
 let sequenceStatus = 200;
+let cfSendStatus = 200;
+let cfSendPayload = null;
+let cfSendThrow = false;
+let cfSendHang = false;
 let failAddAfter = 0;
 let addCount = 0;
 let failRemove = false;
@@ -107,10 +112,44 @@ globalThis.fetch = async (url, init = {}) => {
   if (init.method === "PUT" && /\/v4\/subscribers\/7$/.test(url)) return json({ subscriber: { id: 7 } }, 200);
   if (init.method === "POST" && /\/v4\/sequences\//.test(url)) return json({ subscriber: { id: 7 } }, sequenceStatus);
   if (init.method === "POST" && url.endsWith("/v4/subscribers")) return json({ subscriber: { id: 7 } }, 200);
+  if (url.includes("/email/sending/send")) {
+    if (cfSendThrow) throw new Error("cf email network");
+    if (cfSendHang) {
+      await new Promise((_, reject) => {
+        const signal = init.signal;
+        if (signal) {
+          if (signal.aborted) reject(Object.assign(new Error("aborted"), { name: "AbortError" }));
+          signal.addEventListener("abort", () => reject(Object.assign(new Error("aborted"), { name: "AbortError" })));
+        }
+      });
+    }
+    const body = cfSendPayload || {
+      success: true,
+      errors: [],
+      messages: [],
+      result: {
+        message_id: "<test@example.com>",
+        delivered: ["a@b.co"],
+        permanent_bounces: [],
+        queued: [],
+        suppressed_recipients: [],
+      },
+    };
+    return json(body, cfSendStatus);
+  }
   return json({}, 404);
 };
 const prefsKv = memoryPrefsKv();
-const env = { KIT_API_KEY: "k", TURNSTILE_SECRET: "s", PREFS_TOKEN_SECRET: "prefs-test-secret", KIT_MANAGE_SEQUENCE_ID: "55", PREFS_TOKENS: prefsKv };
+const env = {
+  KIT_API_KEY: "k",
+  TURNSTILE_SECRET: "s",
+  PREFS_TOKEN_SECRET: "prefs-test-secret",
+  CF_EMAIL_API_TOKEN: "cf-email-token",
+  CF_ACCOUNT_ID: "acct-test",
+  MANAGE_EMAIL_FROM: "Stationery Drop Watch <admin@stationerydropwatch.com>",
+  PREFS_TOKENS: prefsKv,
+};
+const SENT = "If that address is subscribed, a management link is on its way";
 const reset = () => {
   calls = [];
   lookup = { subscribers: [{ id: 7, state: "active", email_address: "a@b.co" }] };
@@ -125,11 +164,22 @@ const reset = () => {
   tagsFailAfter = 0;
   tagsGetCount = 0;
   sequenceStatus = 200;
+  cfSendStatus = 200;
+  cfSendPayload = null;
+  cfSendThrow = false;
+  cfSendHang = false;
   failAddAfter = 0;
   addCount = 0;
   failRemove = false;
   kitWritesNoop = false;
   logs.length = 0;
+  rateLimit.resetRateLimitMemory();
+};
+const cfCalls = () => calls.filter((c) => c.url.includes("/email/sending/send"));
+const failRecords = () => prefsKv.writes.filter((row) => String(row.key).startsWith("manage-fail:"));
+const assertStrictOrigin = (res) => {
+  assert.equal(res.headers.get("referrer-policy"), "strict-origin");
+  assert.notEqual(res.headers.get("referrer-policy"), "no-referrer");
 };
 const loadedFrom = (html) => {
   const m = String(html).match(/name="loaded" value="([^"]*)"/);
@@ -165,7 +215,9 @@ let r = await get("");
 let t = await r.text();
 assert.equal(r.status, 200);
 assert.equal(calls.length, 0);
+assertStrictOrigin(r);
 assert.match(t, /Manage existing alerts/);
+assert.match(t, /admin@stationerydropwatch.com/);
 assert.match(t, /name="action" value="request"/);
 assert.match(t, /class="cf-turnstile"/);
 assert.match(t, /data-size="flexible"/);
@@ -182,8 +234,25 @@ assert.match(t, /\.btn\{[^}]*background:#a8452e/);
 reset();
 r = await get("?email=A%40B.co&mode=daily");
 t = await r.text();
-assert.equal(r.status, 400);
+assert.equal(r.status, 303);
+assert.equal(r.headers.get("location"), "/api/email-prefs");
+assert.equal(r.headers.get("cache-control"), "no-store");
+assertStrictOrigin(r);
 assert.equal(calls.length, 0);
+assert.doesNotMatch(t, /a@b.co/i);
+assert.doesNotMatch(String(r.headers.get("location") || ""), /a@b.co|email=|mode=/i);
+
+reset();
+r = await get("?mode=instant");
+t = await r.text();
+assert.equal(r.status, 303);
+assert.equal(r.headers.get("location"), "/api/email-prefs");
+assert.doesNotMatch(t + String(r.headers.get("location") || ""), /mode=instant/);
+
+reset();
+r = await get("?email=A%40B.co&mode=daily&token=abc");
+t = await r.text();
+assert.equal(r.status, 400);
 assert.match(t, /incomplete or invalid/);
 assert.doesNotMatch(t, /a@b.co/i);
 
@@ -208,6 +277,7 @@ assert.match(t, /\.cf-turnstile iframe\{[^}]*max-width:100%/);
 assert.equal(r.headers.get("cache-control"), "no-store");
 assert.match(r.headers.get("content-security-policy"), /form-action 'self'/);
 assert.equal(r.headers.get("set-cookie"), null);
+assertStrictOrigin(r);
 
 reset();
 const instantTok = await mint({ email: "a@b.co", purpose: "cadence", mode: "instant" });
@@ -454,17 +524,28 @@ reset();
 r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
 t = await r.text();
 assert.equal(r.status, 200);
-assert.match(t, /If that address is subscribed and mail delivery is available, a management link is on its way/);
+assert.match(t, /If that address is subscribed, a management link is on its way/);
+assert.match(t, /admin@stationerydropwatch.com/);
 assert.doesNotMatch(t, /we sent a management link/);
 assert.ok(kitCalls().some((c) => c.url.includes("/v4/subscribers?")));
-assert.ok(kitCalls().some((c) => /\/sequences\/55\/subscribers/.test(c.url)));
+assert.equal(cfCalls().length, 1);
+assert.ok(!kitCalls().some((c) => /\/sequences\//.test(c.url)));
 assert.doesNotMatch(t, /a@b.co/);
 {
-  const fieldWrite = kitCalls().find((c) => c.init.method === "PUT" && /\/v4\/subscribers\/7$/.test(c.url));
-  assert.ok(fieldWrite);
-  const manageUrl = JSON.parse(fieldWrite.init.body).fields.sdw_manage_url;
-  assert.match(manageUrl, /^https:\/\/stationerydropwatch.com\/api\/email-prefs\?token=[0-9a-f]{64}$/);
+  const send = cfCalls()[0];
+  assert.match(send.url, /\/accounts\/acct-test\/email\/sending\/send$/);
+  assert.equal(send.init.headers.authorization, "Bearer cf-email-token");
+  const payload = JSON.parse(send.init.body);
+  assert.equal(payload.to, "a@b.co");
+  assert.deepEqual(payload.from, { address: "admin@stationerydropwatch.com", name: "Stationery Drop Watch" });
+  assert.equal(payload.subject, "Your Stationery Drop Watch management link");
+  assert.match(payload.text, /Stationery Drop Watch/);
+  assert.match(payload.text, /expires in 1 day and works once/);
+  assert.match(payload.text, /If you didn't ask for this, you can ignore this email/);
+  assert.doesNotMatch(payload.text, /[\u{1F300}-\u{1FAFF}]/u);
+  const manageUrl = payload.text.match(/https:\/\/stationerydropwatch.com\/api\/email-prefs\?token=[0-9a-f]{64}/)[0];
   assertNoEmailInUrl(assert, manageUrl, "a@b.co");
+  assert.match(payload.html, /Stationery Drop Watch/);
 }
 
 reset();
@@ -472,8 +553,16 @@ lookup = { subscribers: [] };
 r = await post([["action", "request"], ["email", "nobody@example.com"], ["cf-turnstile-response", "tok"]]);
 t = await r.text();
 assert.equal(r.status, 200);
-assert.match(t, /If that address is subscribed and mail delivery is available, a management link is on its way/);
-assert.ok(!kitCalls().some((c) => /\/sequences\//.test(c.url)));
+assert.match(t, /If that address is subscribed, a management link is on its way/);
+assert.equal(cfCalls().length, 0);
+assert.equal(failRecords().filter((row) => row.key !== "manage-fail:last").length, failRecords().length);
+{
+  const beforeUnknown = failRecords().length;
+  reset();
+  lookup = { subscribers: [] };
+  r = await post([["action", "request"], ["email", "nobody@example.com"], ["cf-turnstile-response", "tok"]]);
+  assert.equal(failRecords().length, beforeUnknown);
+}
 
 reset();
 lookup = { subscribers: [{ id: 7, state: "cancelled", email_address: "a@b.co" }] };
@@ -481,7 +570,7 @@ r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-respo
 t = await r.text();
 assert.equal(r.status, 200);
 assert.match(t, /management link/);
-assert.ok(!kitCalls().some((c) => /\/sequences\//.test(c.url)));
+assert.equal(cfCalls().length, 0);
 
 // Manage token GET is read-only and shows current trackers.
 reset();
@@ -656,28 +745,58 @@ r = await fn.onRequest({
 assert.equal(r.status, 400);
 assert.equal(kitCalls().length, 0);
 
-// R9: provider rejection and missing delivery config keep a uniform public reply and log without email/token.
+// R9: provider rejection keeps a uniform public reply and records a 30-day fail without email/token.
 reset();
-sequenceStatus = 500;
+cfSendStatus = 500;
+cfSendPayload = { success: false, errors: [{ code: 10002, message: "email.sending.error.internal_server" }], result: null };
 r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
 t = await r.text();
 assert.equal(r.status, 200);
-assert.match(t, /If that address is subscribed and mail delivery is available, a management link is on its way/);
+assert.match(t, /If that address is subscribed, a management link is on its way/);
 assert.doesNotMatch(t, /we sent a management link/);
 assert.doesNotMatch(t, /a@b.co/);
-assert.ok(logs.some((line) => /manage_email_send_failed/.test(line) && /kit_sequence_rejected/.test(line)));
+assert.ok(logs.some((line) => /manage_email_send_failed/.test(line) && /cf_email_rejected/.test(line)));
 assert.ok(logs.every((line) => !/a@b\.co/i.test(line) && !/token=/i.test(line) && !/manage_url/.test(line)));
+{
+  const recorded = failRecords().at(-1);
+  assert.ok(recorded);
+  assert.equal(recorded.expirationTtl, 30 * 24 * 3600);
+  assert.doesNotMatch(recorded.key, /last$/);
+  assert.doesNotMatch(recorded.value, /a@b\.co/i);
+  assert.equal(prefsKv.rows.has("manage-fail:last"), false);
+}
 
 reset();
 r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]], {}, {
   KIT_API_KEY: "k", TURNSTILE_SECRET: "s", PREFS_TOKEN_SECRET: "prefs-test-secret", PREFS_TOKENS: prefsKv,
 });
 t = await r.text();
-assert.equal(r.status, 200);
-assert.match(t, /If that address is subscribed and mail delivery is available, a management link is on its way/);
-assert.ok(logs.some((line) => /missing_delivery_config/.test(line)));
+assert.equal(r.status, 503);
+assert.match(t, /unavailable just now/);
+assert.match(t, /admin@stationerydropwatch.com/);
+assert.ok(logs.some((line) => /manage_email_unconfigured/.test(line)));
 assert.ok(logs.every((line) => !/a@b\.co/i.test(line)));
-assert.ok(!kitCalls().some((c) => /\/sequences\//.test(c.url)));
+assert.equal(kitCalls().length, 0);
+assert.equal(cfCalls().length, 0);
+
+reset();
+lookup = { subscribers: [] };
+r = await post([["action", "request"], ["email", "nobody@example.com"], ["cf-turnstile-response", "tok"]], {}, {
+  KIT_API_KEY: "k", TURNSTILE_SECRET: "s", PREFS_TOKEN_SECRET: "prefs-test-secret", PREFS_TOKENS: prefsKv,
+});
+assert.equal(r.status, 503);
+assert.equal(kitCalls().length, 0);
+
+reset();
+r = await get("", {
+  KIT_API_KEY: "k", TURNSTILE_SECRET: "s", PREFS_TOKEN_SECRET: "prefs-test-secret", PREFS_TOKENS: prefsKv,
+});
+t = await r.text();
+assert.equal(r.status, 503);
+assert.match(t, /unavailable just now/);
+assert.match(t, /admin@stationerydropwatch.com/);
+assert.doesNotMatch(t, /name="action" value="request"/);
+assertStrictOrigin(r);
 
 // R9 / SDW-09: a mid-save Kit failure reports honestly and offers a fresh-link recovery path.
 reset();
@@ -937,11 +1056,11 @@ async function requestReply(setup, email = "a@b.co") {
   reset();
   setup();
   const res = await post([["action", "request"], ["email", email], ["cf-turnstile-response", "tok"]]);
-  return { status: res.status, text: await res.text(), sent: kitCalls().some((c) => /\/sequences\//.test(c.url)) };
+  return { status: res.status, text: await res.text(), sent: cfCalls().length > 0 };
 }
 const unknownReply = await requestReply(() => { lookup = { subscribers: [] }; }, "nobody@example.com");
 assert.equal(unknownReply.status, 200);
-assert.match(unknownReply.text, /If that address is subscribed and mail delivery is available, a management link is on its way/);
+assert.match(unknownReply.text, /If that address is subscribed, a management link is on its way/);
 assert.equal(unknownReply.sent, false);
 
 for (const setup of [
@@ -1060,6 +1179,182 @@ reset();
   assert.equal(kitCalls().length, 0);
   prefsKv.failPutPrefix = "";
 }
+
+// Origin header from a same-origin form POST is accepted for request, cadence, and manage.
+reset();
+r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]], {
+  origin: "https://stationerydropwatch.com",
+});
+assert.equal(r.status, 200);
+assert.match(await r.text(), /Check your email/);
+
+reset();
+{
+  const tok = await mint({ email: "a@b.co", purpose: "cadence", mode: "daily" });
+  r = await post([["token", tok], ["mode", "daily"], ["action", "cadence"], ["cf-turnstile-response", "tok"]], {
+    origin: "https://stationerydropwatch.com",
+  });
+  assert.equal(r.status, 200);
+}
+
+reset();
+subscriberTags = [
+  { id: 26280763, name: "hobonichi" },
+  { id: 27596425, name: "instant-alerts" },
+];
+{
+  const tok = await mint({ email: "a@b.co", purpose: "manage" });
+  r = await get("?token=" + encodeURIComponent(tok));
+  t = await r.text();
+  const loaded = loadedFrom(t);
+  r = await post([
+    ["token", tok],
+    ["action", "manage"],
+    ["loaded", loaded],
+    ["tags[]", "26280763"],
+    ["mode", "instant"],
+    ["cf-turnstile-response", "tok"],
+  ], { origin: "https://stationerydropwatch.com" });
+  assert.equal(r.status, 200);
+}
+
+reset();
+r = await get("?token=not-a-valid-token");
+assert.equal(r.status, 400);
+assertStrictOrigin(r);
+
+reset();
+cfSendPayload = {
+  success: true,
+  result: { delivered: [], queued: ["a@b.co"], permanent_bounces: [], suppressed_recipients: [] },
+};
+r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
+assert.equal(r.status, 200);
+assert.equal(cfCalls().length, 1);
+
+reset();
+cfSendPayload = {
+  success: true,
+  result: { delivered: [], queued: [], permanent_bounces: ["a@b.co"], suppressed_recipients: [] },
+};
+r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
+t = await r.text();
+assert.equal(r.status, 200);
+assert.match(t, /If that address is subscribed, a management link is on its way/);
+assert.ok(logs.some((line) => /cf_email_bounced/.test(line)));
+assert.ok(failRecords().some((row) => /cf_email_bounced/.test(row.value) && row.expirationTtl === 30 * 24 * 3600));
+
+reset();
+cfSendPayload = {
+  success: true,
+  result: { delivered: [], queued: [], permanent_bounces: [], suppressed_recipients: ["a@b.co"] },
+};
+r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
+assert.equal(r.status, 200);
+assert.ok(logs.some((line) => /cf_email_suppressed/.test(line)));
+
+reset();
+cfSendPayload = {
+  success: true,
+  result: { delivered: [], queued: [], permanent_bounces: [], suppressed_recipients: [] },
+};
+r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
+assert.equal(r.status, 200);
+assert.ok(logs.some((line) => /cf_email_unconfirmed/.test(line)));
+
+reset();
+cfSendThrow = true;
+r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
+assert.equal(r.status, 200);
+assert.ok(logs.some((line) => /cf_email_unavailable/.test(line)));
+assert.ok(logs.every((line) => !/a@b\.co/i.test(line)));
+
+reset();
+cfSendHang = true;
+{
+  const started = Date.now();
+  r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
+  const elapsed = Date.now() - started;
+  t = await r.text();
+  assert.equal(r.status, 200);
+  assert.match(t, /If that address is subscribed, a management link is on its way/);
+  assert.ok(elapsed >= 7500, `timeout elapsed ${elapsed}`);
+  assert.ok(elapsed < 15000, `timeout elapsed ${elapsed}`);
+  assert.ok(logs.some((line) => /cf_email_unavailable/.test(line)));
+  assert.ok(failRecords().some((row) => /cf_email_unavailable/.test(row.value)));
+}
+
+reset();
+lookupStatus = 500;
+{
+  const before = failRecords().length;
+  r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
+  assert.equal(r.status, 200);
+  assert.equal(failRecords().length, before + 1);
+  assert.match(failRecords().at(-1).value, /lookup_failed/);
+}
+
+reset();
+{
+  const before = failRecords().length;
+  prefsKv.failPutPrefix = "prefs:";
+  r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
+  t = await r.text();
+  assert.equal(r.status, 200);
+  assert.match(t, /If that address is subscribed, a management link is on its way/);
+  prefsKv.failPutPrefix = "";
+  assert.equal(failRecords().length, before + 1);
+  assert.match(failRecords().at(-1).value, /token_store_failed/);
+}
+
+reset();
+{
+  const before = failRecords().length;
+  prefsKv.failPutPrefix = "manage-fail:";
+  cfSendStatus = 500;
+  cfSendPayload = { success: false, result: null };
+  r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
+  assert.equal(r.status, 200);
+  prefsKv.failPutPrefix = "";
+  assert.equal(failRecords().length, before);
+  assert.ok(logs.some((line) => /manage_email_fail_record_failed/.test(line)));
+}
+
+reset();
+{
+  const beforeSend = cfCalls().length;
+  for (let i = 0; i < rateLimit.RECIPIENT_RATE_LIMIT.LIMIT; i++) {
+    r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]]);
+    t = await r.text();
+    assert.equal(r.status, 200);
+    assert.match(t, /If that address is subscribed, a management link is on its way/);
+  }
+  const sentAfterLimit = cfCalls().length;
+  r = await post([["action", "request"], ["email", "A@B.co"], ["cf-turnstile-response", "tok"]]);
+  t = await r.text();
+  assert.equal(r.status, 200);
+  assert.match(t, /If that address is subscribed, a management link is on its way/);
+  assert.equal(cfCalls().length, sentAfterLimit);
+  assert.ok(sentAfterLimit > beforeSend);
+  r = await post([["action", "request"], ["email", "other@example.com"], ["cf-turnstile-response", "tok"]]);
+  assert.equal(r.status, 200);
+}
+
+reset();
+r = await post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]], {}, {
+  ...env,
+  MANAGE_EMAIL_FROM: "admin@stationerydropwatch.com",
+});
+assert.equal(r.status, 200);
+assert.equal(JSON.parse(cfCalls()[0].init.body).from, "admin@stationerydropwatch.com");
+
+reset();
+r = await fn.onRequest({
+  env: { ...env, CF_EMAIL_API_TOKEN: "", MANAGE_EMAIL_FROM: "" },
+  request: new Request("https://stationerydropwatch.com/api/email-prefs", { method: "HEAD" }),
+});
+assert.equal(r.status, 503);
+assertStrictOrigin(r);
 
 console.error = origError;
 console.log("email-prefs function: all checks passed");

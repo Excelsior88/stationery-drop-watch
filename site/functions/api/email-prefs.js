@@ -1,13 +1,13 @@
 // GET/POST /api/email-prefs: verified management for a confirmed Kit subscriber.
 // GET never mutates Kit tags (email security scanners pre-fetch links). It only renders a confirmation or request form.
-// Unsigned ?email= / ?mode= links are rejected. Restock emails and the Manage existing alerts flow use an opaque
-// random token (?token=) whose subscriber record lives in KV. POST requires that token (or a Turnstile-backed
+// Legacy unsigned ?email= / ?mode= links redirect to the request form and drop the query. Cadence and manage
+// tokens (?token=) stay opaque: the subscriber record lives in KV. POST requires that token (or a Turnstile-backed
 // request for a new management email), checks same-origin, and consumes the token nonce before any Kit change.
 // Unknown, unconfirmed and unsubscribed addresses get the same public reply, so the page never says who is on the list.
-// Secrets: KIT_API_KEY, TURNSTILE_SECRET, PREFS_TOKEN_SECRET. Required store: PREFS_TOKENS (or PREFS_NONCES) KV.
-// Optional: KIT_MANAGE_SEQUENCE_ID, MANAGE_EMAIL_WEBHOOK.
+// Secrets: KIT_API_KEY, TURNSTILE_SECRET, PREFS_TOKEN_SECRET, CF_EMAIL_API_TOKEN.
+// Required store: PREFS_TOKENS (or PREFS_NONCES) KV. Required vars: MANAGE_EMAIL_FROM, CF_ACCOUNT_ID.
 // Never log a token, email address, management link, query string, or secret.
-import { tooManyRequests, RATE_LIMIT } from "../_rate-limit.js";
+import { tooManyRequests, tooManyRecipientRequests, RATE_LIMIT } from "../_rate-limit.js";
 import { parseLimitedBody, MAX_BODY_BYTES } from "../_read-body.js";
 import { mintPrefsToken, verifyPrefsToken, consumeNonce, nonceConsumed, prefsSecret, prefsStore, manageUrl } from "../_prefs-token.js";
 import { CANONICAL_ITEMS, CANONICAL_ITEM_LABELS } from "./_canonical-items.js";
@@ -26,8 +26,10 @@ const TURNSTILE_SITEKEY = "0x4AAAAAAGM1G3F90gZdAcnK";
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 const HOME = "https://stationerydropwatch.com/";
 const ITEM_RE = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
-const MANAGE_FIELD = "sdw_manage_url";
 const ADD_MATCH_LIMIT = 25;
+const CF_EMAIL_SEND_TIMEOUT_MS = 8000;
+const MANAGE_FAIL_TTL_SEC = 30 * 24 * 3600;
+const CONTACT_EMAIL = "admin@stationerydropwatch.com";
 
 const MSG = {
   missing: "This preference link is incomplete or invalid. Request a new management link, or open the link from a Stationery Drop Watch email.",
@@ -37,11 +39,11 @@ const MSG = {
   check: "The anti-spam check didn't pass. Please reload the page and try again. It needs JavaScript and a browser that can run Cloudflare Turnstile.",
   upstream: "We couldn't update that preference just now. Please try again in a few minutes.",
   saved: "Thanks. If this address is on our restock list, the email preference is updated.",
-  sent: "If that address is subscribed and mail delivery is available, a management link is on its way. If it does not arrive, check spam, wait a few minutes, and request another link from this page.",
+  sent: "If that address is subscribed, a management link is on its way. If it does not arrive, check spam, wait a few minutes, and request another link from this page. If it still doesn't arrive, email admin@stationerydropwatch.com.",
   rate: "Too many preference changes from this network. Please wait a few minutes and try again.",
   body: "That request could not be read. Please reload the page and try again.",
   large: "That request is too large. Please reload the page and try again.",
-  unconfigured: "Email preference changes are unavailable just now. Please try again later.",
+  unconfigured: "Email preference changes are unavailable just now. Please try again later. You can email admin@stationerydropwatch.com if you need help.",
   load: "We couldn't load your current alert choices just now. Please try again in a few minutes. Nothing was changed.",
   stale: "Your saved alerts changed or could not be confirmed, so nothing was changed.",
   item: "That item isn't one we currently monitor for individual alerts. Search the eligible list and pick a tracked product.",
@@ -59,7 +61,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const SECURITY = {
   "Content-Security-Policy": "default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'unsafe-inline' https://challenges.cloudflare.com; img-src https://challenges.cloudflare.com data:; font-src 'self'; connect-src https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
-  "Referrer-Policy": "no-referrer",
+  "Referrer-Policy": "strict-origin",
 };
 
 function page(status, title, body) {
@@ -167,7 +169,7 @@ function turnstileWidget() {
 
 function requestForm() {
   return `<h1>Manage existing alerts</h1>
-<p>Enter the email you used for restock alerts. If that address is subscribed and mail delivery is available, we will send a management link. Opening a link does not change anything until you confirm. If the message does not arrive, check spam and request another link.</p>
+<p>Enter the email you used for restock alerts. If that address is subscribed, we will send a management link. Opening a link does not change anything until you confirm. If the message does not arrive, check spam and request another link. If it still doesn't arrive, email ${CONTACT_EMAIL}.</p>
 <form method="POST" action="/api/email-prefs">
   <input type="hidden" name="action" value="request">
   <label>Email <input type="email" name="email" required autocomplete="email"></label>
@@ -349,40 +351,166 @@ function logManageSend(reason, status) {
   console.error(JSON.stringify(detail));
 }
 
+function cfEmailToken(env) {
+  const token = env && env.CF_EMAIL_API_TOKEN;
+  return typeof token === "string" && token.trim() ? token.trim() : "";
+}
+
+function cfAccountId(env) {
+  const id = env && (env.CF_ACCOUNT_ID || env.CLOUDFLARE_ACCOUNT_ID);
+  return typeof id === "string" && id.trim() ? id.trim() : "";
+}
+
+function manageEmailFrom(env) {
+  const raw = String((env && env.MANAGE_EMAIL_FROM) || "").trim();
+  if (!raw) return null;
+  const angled = raw.match(/^(?:"?([^"<]*)"?\s*)?<([^<>\s]+@[^<>\s]+)>$/);
+  if (angled) {
+    const address = angled[2].trim();
+    const name = String(angled[1] || "").trim();
+    if (!EMAIL_RE.test(address)) return null;
+    return name ? { address, name } : address;
+  }
+  if (!EMAIL_RE.test(raw)) return null;
+  return raw;
+}
+
+function deliveryReady(env) {
+  return !!(cfEmailToken(env) && cfAccountId(env) && manageEmailFrom(env));
+}
+
+function requestFormReady(env) {
+  return !!(deliveryReady(env) && prefsSecret(env) && prefsStore(env) && env.KIT_API_KEY);
+}
+
+function listedRecipient(list, email) {
+  const needle = String(email || "").trim().toLowerCase();
+  return (Array.isArray(list) ? list : []).some((value) => String(value || "").trim().toLowerCase() === needle);
+}
+
+function manageEmailBodies(url) {
+  const text = [
+    "Hello,",
+    "",
+    "Here is your Stationery Drop Watch management link:",
+    url,
+    "",
+    "This link expires in 1 day and works once. Opening it does not change anything until you confirm.",
+    "",
+    "If you didn't ask for this, you can ignore this email.",
+    "",
+    "Stationery Drop Watch",
+    "https://stationerydropwatch.com/",
+  ].join("\n");
+  const html = `<p>Hello,</p>
+<p>Here is your Stationery Drop Watch management link:</p>
+<p><a href="${esc(url)}">${esc(url)}</a></p>
+<p>This link expires in 1 day and works once. Opening it does not change anything until you confirm.</p>
+<p>If you didn't ask for this, you can ignore this email.</p>
+<p>Stationery Drop Watch<br><a href="https://stationerydropwatch.com/">https://stationerydropwatch.com/</a></p>`;
+  return { text, html };
+}
+
+async function fetchWithTimeout(url, init, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function randomFailSuffix() {
+  const bytes = new Uint8Array(3);
+  crypto.getRandomValues(bytes);
+  return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function recordManageFail(env, reason, status) {
+  const store = prefsStore(env);
+  if (!store) return;
+  const key = `manage-fail:${new Date().toISOString()}:${randomFailSuffix()}`;
+  const value = JSON.stringify({
+    reason: String(reason || "unavailable"),
+    status: status == null || status === "" ? null : status,
+  });
+  try {
+    await store.put(key, value, { expirationTtl: MANAGE_FAIL_TTL_SEC });
+  } catch (_) {
+    console.error(JSON.stringify({ event: "manage_email_fail_record_failed" }));
+  }
+}
+
 async function sendManageEmail(env, sub, url) {
-  const sequenceId = env.KIT_MANAGE_SEQUENCE_ID;
-  if (sequenceId) {
-    const updated = await kitRequest(env, "PUT", `/subscribers/${sub.id}`, { fields: { [MANAGE_FIELD]: url } });
-    if (!((updated.status === 200 || updated.status === 201) && updated.jsonOk)) {
-      const upsert = await kitRequest(env, "POST", "/subscribers", { email_address: sub.email_address, fields: { [MANAGE_FIELD]: url } });
-      if (!((upsert.status === 200 || upsert.status === 201) && upsert.jsonOk)) {
-        logManageSend("kit_field_update_rejected", upsert.status);
-        return false;
-      }
-    }
-    const added = await kitRequest(env, "POST", `/sequences/${sequenceId}/subscribers`, { email_address: sub.email_address });
-    if ((added.status === 200 || added.status === 201) && added.jsonOk) return true;
-    logManageSend("kit_sequence_rejected", added.status);
-    return false;
+  const token = cfEmailToken(env);
+  const accountId = cfAccountId(env);
+  const from = manageEmailFrom(env);
+  if (!token || !accountId || !from) {
+    logManageSend("missing_delivery_config");
+    return { ok: false, reason: "missing_delivery_config", status: null };
   }
-  const hook = env.MANAGE_EMAIL_WEBHOOK;
-  if (hook) {
-    try {
-      const sent = await fetch(hook, {
+  const recipient = String(sub && sub.email_address || "").trim().toLowerCase();
+  const bodies = manageEmailBodies(url);
+  let response;
+  try {
+    response = await fetchWithTimeout(
+      `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/email/sending/send`,
+      {
         method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email: sub.email_address, manage_url: url }),
-      });
-      if (sent.ok) return true;
-      logManageSend("webhook_rejected", sent.status);
-      return false;
-    } catch (_) {
-      logManageSend("webhook_unavailable");
-      return false;
-    }
+        headers: {
+          authorization: `Bearer ${token}`,
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          to: recipient,
+          from,
+          subject: "Your Stationery Drop Watch management link",
+          text: bodies.text,
+          html: bodies.html,
+        }),
+      },
+      CF_EMAIL_SEND_TIMEOUT_MS,
+    );
+  } catch (_) {
+    logManageSend("cf_email_unavailable");
+    return { ok: false, reason: "cf_email_unavailable", status: null };
   }
-  logManageSend("missing_delivery_config");
-  return false;
+  let payload = null;
+  try { payload = await response.json(); } catch (_) { payload = null; }
+  const result = payload && payload.result && typeof payload.result === "object" ? payload.result : {};
+  if (listedRecipient(result.permanent_bounces, recipient)) {
+    logManageSend("cf_email_bounced", response.status);
+    return { ok: false, reason: "cf_email_bounced", status: response.status };
+  }
+  if (listedRecipient(result.suppressed_recipients, recipient)) {
+    logManageSend("cf_email_suppressed", response.status);
+    return { ok: false, reason: "cf_email_suppressed", status: response.status };
+  }
+  const accepted = response.ok && payload && payload.success === true
+    && (listedRecipient(result.delivered, recipient) || listedRecipient(result.queued, recipient));
+  if (accepted) return { ok: true, reason: "", status: response.status };
+  if (response.ok && payload && payload.success === true) {
+    logManageSend("cf_email_unconfirmed", response.status);
+    return { ok: false, reason: "cf_email_unconfirmed", status: response.status };
+  }
+  logManageSend("cf_email_rejected", response.status);
+  return { ok: false, reason: "cf_email_rejected", status: response.status };
+}
+
+function legacyPrefsRedirect() {
+  return new Response(null, {
+    status: 303,
+    headers: {
+      location: "/api/email-prefs",
+      "cache-control": "no-store",
+      ...SECURITY,
+    },
+  });
+}
+
+function unavailablePage() {
+  return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
 }
 
 async function cadenceSwap(env, subId, mode) {
@@ -446,11 +574,19 @@ export async function onRequest(context) {
   const { request, env } = context;
   if (request.method === "GET" || request.method === "HEAD") {
     const url = new URL(request.url);
+    const token = url.searchParams.get("token") || "";
+    if ((url.searchParams.get("email") || url.searchParams.get("mode")) && !token) {
+      return legacyPrefsRedirect();
+    }
     if (url.searchParams.get("email") || url.searchParams.get("mode")) {
       return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
     }
-    const token = url.searchParams.get("token") || "";
     if (!token) {
+      if (!requestFormReady(env)) {
+        const res = unavailablePage();
+        if (request.method === "HEAD") return new Response(null, { status: res.status, headers: res.headers });
+        return res;
+      }
       const res = page(200, "Manage existing alerts", requestForm());
       if (request.method === "HEAD") return new Response(null, { status: res.status, headers: res.headers });
       return res;
@@ -533,10 +669,18 @@ export async function onRequest(context) {
   if (action === "request") {
     const email = parseEmail(body.email);
     if (!email) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.missing)}</p>`);
+    if (!deliveryReady(env)) {
+      console.error(JSON.stringify({ event: "manage_email_unconfigured" }));
+      return unavailablePage();
+    }
+    if (await tooManyRecipientRequests(email, "email-prefs-manage", env)) {
+      return page(200, "Check your email", `<h1>Check your email</h1><p>${esc(MSG.sent)}</p>`);
+    }
     try {
       const found = await findSubscriberByEmail(env, email);
       if (found.error) {
         logManageSend("lookup_failed");
+        await recordManageFail(env, "lookup_failed", null);
         return page(200, "Check your email", `<h1>Check your email</h1><p>${esc(MSG.sent)}</p>`);
       }
       const sub = found.sub;
@@ -548,15 +692,19 @@ export async function onRequest(context) {
         } catch (_) {
           storeFailed = true;
           logManageSend("token_store_failed");
+          await recordManageFail(env, "token_store_failed", null);
         }
         if (minted) {
-          await sendManageEmail(env, sub, manageUrl(minted));
+          const sent = await sendManageEmail(env, sub, manageUrl(minted));
+          if (!sent.ok) await recordManageFail(env, sent.reason, sent.status);
         } else if (!storeFailed) {
           logManageSend("token_unconfigured");
+          await recordManageFail(env, "token_unconfigured", null);
         }
       }
     } catch (_) {
       logManageSend("request_exception");
+      await recordManageFail(env, "request_exception", null);
       return page(200, "Check your email", `<h1>Check your email</h1><p>${esc(MSG.sent)}</p>`);
     }
     return page(200, "Check your email", `<h1>Check your email</h1><p>${esc(MSG.sent)}</p>`);

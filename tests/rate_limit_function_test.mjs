@@ -111,4 +111,19 @@ assert.match(body.message, /Too many signup attempts/);
 assert.ok(helper.RATE_LIMIT.MAX_MEMORY >= 1);
 assert.ok(helper.rateLimitMemorySize() <= helper.RATE_LIMIT.MAX_MEMORY);
 
+helper.resetRateLimitMemory();
+const recipient = "Reader.Name+alerts@Example.COM";
+for (let i = 0; i < helper.RECIPIENT_RATE_LIMIT.LIMIT; i++) {
+  assert.equal(await helper.tooManyRecipientRequests(recipient, "email-prefs-manage", { PREFS_TOKEN_SECRET: "prefs-test-secret" }), false, `recipient hit ${i + 1}`);
+}
+assert.equal(await helper.tooManyRecipientRequests(recipient, "email-prefs-manage", { PREFS_TOKEN_SECRET: "prefs-test-secret" }), true);
+assert.equal(await helper.tooManyRecipientRequests("other@example.com", "email-prefs-manage", { PREFS_TOKEN_SECRET: "prefs-test-secret" }), false);
+assert.equal(await helper.tooManyRecipientRequests("", "email-prefs-manage", {}), false);
+for (const key of helper.rateLimitMemoryKeys()) {
+  assert.equal(key.includes("reader.name"), false, key);
+  assert.equal(key.includes("example.com"), false, key);
+  assert.equal(key.includes(recipient), false, key);
+  assert.match(key, /^[0-9a-f]{64}$/);
+}
+
 console.log("rate limit: all checks passed");

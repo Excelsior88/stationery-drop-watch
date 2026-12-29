@@ -13,7 +13,9 @@ const env = {
   KIT_API_KEY: "k",
   TURNSTILE_SECRET: "s",
   PREFS_TOKEN_SECRET: "prefs-test-secret",
-  KIT_MANAGE_SEQUENCE_ID: "55",
+  CF_EMAIL_API_TOKEN: "cf-email-token",
+  CF_ACCOUNT_ID: "acct-test",
+  MANAGE_EMAIL_FROM: "Stationery Drop Watch <admin@stationerydropwatch.com>",
   PREFS_TOKENS: store,
 };
 
@@ -90,6 +92,12 @@ globalThis.fetch = async (url) => {
   if (url.includes("siteverify")) return json({ success: true, hostname: "stationerydropwatch.com" });
   if (url.includes("/v4/subscribers?")) return json({ subscribers: [{ id: 7, state: "active", email_address: EMAIL.toLowerCase() }] });
   if (url.includes("/tags")) return json({ tags: [], pagination: { has_next_page: false } });
+  if (url.includes("/email/sending/send")) {
+    return json({
+      success: true,
+      result: { delivered: [EMAIL.toLowerCase()], queued: [], permanent_bounces: [], suppressed_recipients: [] },
+    });
+  }
   return json({}, 404);
 };
 
@@ -155,7 +163,7 @@ res = await fn.onRequest({
 });
 html = await res.text();
 assert.equal(res.status, 200);
-assert.match(html, /If that address is subscribed and mail delivery is available/);
+assert.match(html, /If that address is subscribed, a management link is on its way/);
 assert.ok(logs.some((line) => /token_store_failed/.test(line)));
 assert.ok(logs.every((line) => !line.toLowerCase().includes("reader.name") && !/token=/i.test(line)));
 console.error = origError;
