@@ -164,7 +164,7 @@ class PrivacyPageTests(unittest.TestCase):
 
     def test_only_known_numbers_appear_in_the_new_sections(self):
         new = self.text.split("How long we keep it", 1)[1].split("Links to other sites", 1)[0]
-        allowed = {"1", "7", "8", "30", "31", "13", "2026"}  # 1 day token TTL, 1 hour HMAC, Dec 7 and 8, 7 days, 30/31 days, age 13, year
+        allowed = {"1", "3", "7", "8", "30", "31", "13", "2026"}  # 1 day token TTL, 3 requests per hour, 1 hour HMAC, Dec 7 and 8, 7 days, 30/31 days, age 13, year
         for n in re.findall(r"\b\d+\b", new):
             self.assertIn(n, allowed, f"unexpected number {n!r} in the new privacy text")
 
