@@ -1,16 +1,39 @@
 """Visitor-local labels rewrite marked instants only. The stored ISO time and the Eastern Time fallback stay."""
+import datetime as dt
 import html
 import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site as site  # noqa: E402
 
 
+def freeze_now(when):
+    """Pin datetime.now so fmt_et() year handling can be checked on any calendar day."""
+    class FrozenDateTime(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            if tz is None:
+                return when.replace(tzinfo=None)
+            return when.astimezone(tz)
+    return mock.patch.object(site.dt, "datetime", FrozenDateTime)
+
+
 class TimeTagTests(unittest.TestCase):
+    def test_fmt_et_omits_the_year_in_the_same_year_and_adds_it_later(self):
+        iso = "2026-11-08T08:14:52+00:00"
+        with freeze_now(dt.datetime(2026, 12, 29, 12, 0, tzinfo=site.ET)):
+            self.assertEqual(site.fmt_et(iso), "Nov 8, 3:14 AM ET")
+        with freeze_now(dt.datetime(2027, 1, 1, 0, 30, tzinfo=site.ET)):
+            self.assertEqual(site.fmt_et(iso), "Nov 8, 2026, 3:14 AM ET")
+        with freeze_now(dt.datetime(2027, 6, 15, 12, 0, tzinfo=site.ET)):
+            self.assertEqual(site.fmt_et(iso), "Nov 8, 2026, 3:14 AM ET")
+            self.assertEqual(site.fmt_et("2027-06-15T16:00:00+00:00"), "Jun 15, 12:00 PM ET")
+
     def test_fallback_is_eastern_and_keeps_the_stored_instant(self):
         iso = "2026-11-08T08:14:52+00:00"
         tag = site.time_tag(iso)

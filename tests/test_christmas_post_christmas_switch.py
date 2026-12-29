@@ -24,6 +24,10 @@ def archived():
     return mock.patch.object(site, "christmas_archived", lambda today=None: True)
 
 
+def before_switch():
+    return mock.patch.object(site, "christmas_archived", lambda today=None: False)
+
+
 class PostChristmasSwitchTests(unittest.TestCase):
     def test_switch_starts_on_dec_26_detroit(self):
         self.assertEqual(site.XMAS_ARCHIVE_FROM, dt.date(2026, 12, 26))
@@ -32,12 +36,11 @@ class PostChristmasSwitchTests(unittest.TestCase):
         self.assertTrue(site.christmas_archived(dt.date(2027, 1, 5)))
 
     def test_before_switch_page_and_blurbs_are_unchanged(self):
-        if site.christmas_archived():
-            self.skipTest("running on or after Dec 26, 2026")
-        _, html = site.build_christmas_cutoffs()
-        self.assertNotIn(NOTICE, html)
-        self.assertNotIn("xmas-archive-notice", html)
-        self.assertEqual(site.guide_blurb(SLUG + "/"), site.GUIDE_BLURBS[SLUG + "/"])
+        with before_switch():
+            _, html = site.build_christmas_cutoffs()
+            self.assertNotIn(NOTICE, html)
+            self.assertNotIn("xmas-archive-notice", html)
+            self.assertEqual(site.guide_blurb(SLUG + "/"), site.GUIDE_BLURBS[SLUG + "/"])
 
     def test_after_switch_notice_is_at_the_top_with_both_links(self):
         with archived():
@@ -59,9 +62,8 @@ class PostChristmasSwitchTests(unittest.TestCase):
         return htmllib.unescape(re.search(r'<meta name="description" content="([^"]*)"', html).group(1))
 
     def test_meta_description_unchanged_before_switch(self):
-        if site.christmas_archived():
-            self.skipTest("running on or after Dec 26, 2026")
-        _, html = site.build_christmas_cutoffs()
+        with before_switch():
+            _, html = site.build_christmas_cutoffs()
         desc = self._meta_description(html)
         self.assertTrue(desc.startswith("Which stationery shops have posted a last day to order for Christmas 2026?"), desc)
         self.assertNotIn("Archived", desc)

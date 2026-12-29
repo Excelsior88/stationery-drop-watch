@@ -63,7 +63,7 @@ class RestockFeedTests(unittest.TestCase):
             self.assertNotIn("in_stock", li)
             self.assertNotIn("In stock", li)
             self.assertIn(f'datetime="{at}"', li)
-            self.assertIn("Nov 6, 6:18 PM ET", li)
+            self.assertIn(site.fmt_et(at), li)
             self.assertIn('href="https://shop.example/card-black"', li)
             self.assertIn("Fixture Shop (official)", li)
             self.assertIn("restocked", li)

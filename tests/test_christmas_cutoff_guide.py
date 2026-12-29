@@ -322,9 +322,10 @@ class ChristmasCutoffGuideTests(unittest.TestCase):
 
     def test_eyebrow_renders_the_checked_time_tag(self):
         html = doc()
+        checked = site.fmt_et("2026-12-24T07:19:00-05:00")
         self.assertIn(
             '<p class="eyebrow">Guide · Christmas delivery 2026 · checked '
-            '<time class="time-instant" datetime="2026-12-24T07:19:00-05:00" title="Dec 24, 7:19 AM ET">Dec 24, 7:19 AM ET</time>'
+            f'<time class="time-instant" datetime="2026-12-24T07:19:00-05:00" title="{checked}">{checked}</time>'
             ', 17 shops have posted a cutoff</p>',
             html,
         )
