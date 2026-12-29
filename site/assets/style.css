@@ -1288,3 +1288,45 @@ nav a{white-space:nowrap}
   .report .stock td,.report .stock th{overflow-wrap:break-word;word-break:normal;hyphens:none}
   .report .stock td:not(:first-child),.report .stock th:not(:first-child){white-space:nowrap}
 }
+/* Product-page "Where we track it" and the after-Christmas recent restock table.
+   At 640px the site-wide rules set table-layout:fixed and overflow-x:hidden, and
+   .stock time stays nowrap, so those columns clip or run into the next cell.
+   Stack each row into a card, the same idea as the ink color table and the
+   Christmas cutoff table. Desktop stays a normal four- or three-column table. */
+@media (max-width:640px){
+  .table-wrap:has(> table.where-tracked),
+  .table-wrap:has(> table.restock-recent){overflow-x:visible;border:0;background:transparent}
+  table.stock.where-tracked,
+  table.stock.restock-recent{table-layout:auto;width:100%;min-width:0;position:relative}
+  table.stock.where-tracked thead,
+  table.stock.restock-recent thead{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0
+  }
+  table.stock.where-tracked, table.stock.where-tracked tbody,
+  table.stock.restock-recent, table.stock.restock-recent tbody{display:block;width:100%}
+  table.stock.where-tracked tbody tr,
+  table.stock.restock-recent tbody tr{
+    display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;background:var(--paper)
+  }
+  table.stock.where-tracked tbody tr:last-child,
+  table.stock.restock-recent tbody tr:last-child{margin-bottom:0}
+  table.stock.where-tracked td,
+  table.stock.restock-recent td{
+    display:block;border-top:0;padding:2px 0;width:auto;min-width:0;max-width:none;
+    position:static;background:transparent;white-space:normal;overflow-wrap:anywhere
+  }
+  table.stock.where-tracked td:first-child,
+  table.stock.restock-recent td:first-child{font-weight:600;margin-bottom:6px}
+  table.stock.where-tracked td:not(:first-child),
+  table.stock.restock-recent td:not(:first-child){padding-top:8px}
+  table.stock.where-tracked td:empty,
+  table.stock.restock-recent td:empty{display:none;padding:0}
+  table.stock.where-tracked td[data-label]::before,
+  table.stock.restock-recent td[data-label]::before{
+    content:attr(data-label);display:block;margin-bottom:2px;
+    font:600 .74rem/1.3 var(--sans);letter-spacing:.02em;color:var(--ink-2)
+  }
+  table.stock.where-tracked time,
+  table.stock.restock-recent time{white-space:normal}
+}
