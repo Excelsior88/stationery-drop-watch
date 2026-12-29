@@ -19736,5 +19736,24 @@
   "url": "https://shop.archsupplies.com/products/hobonichi-techo-hon-2027-a6-colors-black-x-clear-blue-cover",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-29T16:24:42+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Cousin Avec A5 books, 2-book set (Japanese)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_avec/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-29T16:35:33+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Indigo",
+  "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-medium-a5-indigo?variant=49927079133427",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
