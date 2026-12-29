@@ -2147,6 +2147,129 @@ def right_now_sentence(ls):
         sentence += f". {len(unk)} {word} couldn't be checked this run"
     return sentence + "."
 
+def _dict_listings(ls):
+    """Stock rows only. Non-dict entries are skipped so a bad row cannot crash the build."""
+    return [listing for listing in (ls or []) if isinstance(listing, dict)]
+
+
+def stock_item_key(listing):
+    """Product key for a tracked product. Inks group by ink_id; other rows group by canonical."""
+    if not isinstance(listing, dict):
+        return ""
+    return listing.get("ink_id") or listing.get("canonical") or listing.get("url") or ""
+
+
+def stock_answer_counts(ls):
+    """Count tracked products from the listings a page already renders.
+    A product is in stock when any shop reports in_stock. Preorder and coming_soon
+    each have their own bucket. If no shop has it in stock, on preorder, or coming
+    soon, and any listing is unknown or gone, the product is couldn't-check."""
+    groups = {}
+    for listing in _dict_listings(ls):
+        key = stock_item_key(listing)
+        if not key:
+            continue
+        groups.setdefault(key, []).append(listing)
+    in_stock = preorder = coming_soon = unchecked = 0
+    for rows in groups.values():
+        statuses = {row.get("status") for row in rows}
+        if "in_stock" in statuses:
+            in_stock += 1
+        elif "preorder" in statuses:
+            preorder += 1
+        elif "coming_soon" in statuses:
+            coming_soon += 1
+        elif "unknown" in statuses or any(listing_gone(row) for row in rows):
+            unchecked += 1
+    return {"items": len(groups), "in_stock": in_stock, "preorder": preorder,
+            "coming_soon": coming_soon, "unchecked": unchecked}
+
+
+def _parse_instant(iso):
+    """Aware datetime for one stored timestamp, or None when it cannot be parsed."""
+    if not isinstance(iso, str) or not iso:
+        return None
+    try:
+        parsed = dt.datetime.fromisoformat(iso)
+    except (TypeError, ValueError):
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=dt.timezone.utc)
+    return parsed
+
+
+def last_checked_iso(ls, fallback=None):
+    """Newest checked_at on these listings, compared as instants so mixed offsets sort correctly.
+    Falls back to the run stamp when no row has a parseable checked_at."""
+    newest = None
+    newest_iso = None
+    for listing in _dict_listings(ls):
+        raw = listing.get("checked_at")
+        parsed = _parse_instant(raw)
+        if parsed is None:
+            continue
+        if newest is None or parsed > newest:
+            newest = parsed
+            newest_iso = raw
+    if newest_iso:
+        return newest_iso
+    return fallback if _parse_instant(fallback) else None
+
+
+def _join_extras(extras):
+    if not extras:
+        return ""
+    if len(extras) == 1:
+        body = extras[0]
+    elif len(extras) == 2:
+        body = extras[0] + ", and " + extras[1]
+    else:
+        body = ", ".join(extras[:-1]) + ", and " + extras[-1]
+    return body[0].upper() + body[1:] + "."
+
+
+def stock_answer_html(ls, run_finished=None):
+    """One or two sentences under a tracker H1. Omit the block when listings or a timestamp are missing."""
+    rows = _dict_listings(ls)
+    if not rows:
+        return ""
+    iso = last_checked_iso(rows, run_finished)
+    if not iso:
+        return ""
+    try:
+        stamp = time_tag(iso)
+    except (TypeError, ValueError):
+        return ""
+    counts = stock_answer_counts(rows)
+    total = counts["items"]
+    if not total:
+        return ""
+    product_word = "product" if total == 1 else "products"
+    if counts["unchecked"] == total:
+        if total == 1:
+            text = f"Last checked {stamp}, we couldn't check the 1 tracked product."
+        else:
+            text = f"Last checked {stamp}, we couldn't check any of the {total} tracked products."
+        return f'<p class="stock-answer">{text}</p>'
+    n = counts["in_stock"]
+    verb = "is" if n == 1 or total == 1 else "are"
+    first = (f"Last checked {stamp}, {n} of {total} tracked {product_word} {verb} in stock "
+             f"at one or more shops.")
+    extras = []
+    if counts["preorder"]:
+        p = counts["preorder"]
+        extras.append(f"{p} {'is' if p == 1 else 'are'} on preorder")
+    if counts["coming_soon"]:
+        c = counts["coming_soon"]
+        extras.append(f"{c} {'is' if c == 1 else 'are'} not yet on sale")
+    if counts["unchecked"]:
+        extras.append(f"{counts['unchecked']} couldn't be checked")
+    second = _join_extras(extras)
+    if not second:
+        return f'<p class="stock-answer">{first}</p>'
+    return f'<p class="stock-answer">{first} {second}</p>'
+
+
 def count_line(ls, unit="listings"):
     """'X of N in stock or on preorder', counting only listings we actually checked this run.
     Failed checks are reported as their own number; we never fold them into "not in stock"."""
@@ -2485,6 +2608,7 @@ def build_hobo_tracker():
 <section class="hero">
   {eyebrow("Hobonichi Techo 2027", f"{len({p['store_id'] for p in prods})} Hobonichi shops", f"{N_STORES} across all trackers", f"checked {CHECK_FREQ}")}
   <h1>Hobonichi 2027 restock tracker</h1>
+  {stock_answer_html(prods, stock.get("run_finished"))}
   <p class="lede">We check the official Hobonichi store and independent shops for sold-out Hobonichi planners and covers, and tell you when they come back.</p>
   {christmas_order_line()}
   {signup_for(section="hobonichi", compact=True)}
@@ -4857,6 +4981,7 @@ def build_group(g, oe=None):
 <section class="hero{' hero-compact' if not ext or g.get('parent') else ''}">
   {eyebrow(g.get('eyebrow', 'Hobonichi Techo 2027'), nshops(shops), f"{N_STORES} across all trackers", f"checked {CHECK_FREQ}") if ext and not g.get("parent") else eyebrow(g.get('eyebrow', 'Hobonichi Techo 2027'), nshops(shops), f"checked {CHECK_FREQ}")}
   <h1>{E(g['h1'])}</h1>
+  {stock_answer_html(ls, stock.get("run_finished"))}
   <p class="lede">{E(g['intro'])}</p>
   {g["after_lede"]() if g.get("after_lede") else ""}
   {xmas}
@@ -5026,6 +5151,7 @@ def build_everyday_brand(brand):
 <section class="hero hero-compact">
   {eyebrow("Everyday notebooks", nshops(len({l['store_id'] for l in ls})), f"checked {CHECK_FREQ}")}
   <h1>{E(name)} everyday notebooks</h1>
+  {stock_answer_html(ls, stock.get("run_finished"))}
   <p class="lede">{lede_html}</p>
   {signup_for(section="everyday", compact=True)}
   <p class="small"><a href="/{EVERYDAY_SLUG}/">Back to everyday notebooks</a></p>
@@ -10705,6 +10831,7 @@ def build_inks():
 <section class="hero">
   {eyebrow("Limited-edition fountain pen ink", nshops(len(shops)), f"{N_STORES} across all trackers", f"checked {CHECK_FREQ}")}
   <h1>Limited-edition fountain pen ink tracker</h1>
+  {stock_answer_html(ls, INK_STOCK.get("run_finished"))}
   <p class="lede">{E(INK_INTRO)}</p>
   {ink_hero_facts(ls)}
   {also_tracked(fname)}
@@ -10777,6 +10904,7 @@ def build_ink_brand(brand):
 <section class="hero hero-compact">
   {eyebrow("Limited-edition fountain pen ink", nshops(len({r['store_id'] for r in rows})), f"checked {CHECK_FREQ}")}
   <h1>{E(name)} limited-edition fountain pen inks</h1>
+  {stock_answer_html(rows, INK_STOCK.get("run_finished"))}
   <p class="lede">{E(ink_brand_lede(brand, rows, inks))}</p>
   {signup_for(section="inks", compact=True)}
   <p class="small"><a href="/{INK_SLUG}/">Back to limited-edition fountain pen inks</a></p>
@@ -11034,9 +11162,9 @@ def build_takedown_notice(slug, noindex=False):
 # Kept: everything the drop-alert routine reads from the LIVE file (status, status_since, checked_at, url,
 # label, type, store_id, store, canonical, title, first_seen, price fields, official_note, and "method",
 # which the alert gate uses to spot a variant row whose URL lost its ?variant= id). Dropped: the checker's
-# per-row error text, its variant counts, and status_held (the pre-gap status, only while a row is unknown).
+# per-row error text, its variant counts, and status_held and status_before_gone (the pre-gap status, only while a row is unknown).
 # The full file stays in data/ for the build, tests and checker.
-PUBLIC_STOCK_DROP = ("error", "available_variants", "total_variants", "status_held")
+PUBLIC_STOCK_DROP = ("error", "available_variants", "total_variants", "status_held", "status_before_gone")
 
 def public_stock(raw, stores_cfg=None):
     stores_cfg = stores_cfg or stores
