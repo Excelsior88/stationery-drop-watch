@@ -23,6 +23,7 @@ permissions:
 concurrency:
   group: sdw-production-publish
   cancel-in-progress: false
+  queue: max
 
 env:
   CF_PROJECT: stationery-drop-watch
