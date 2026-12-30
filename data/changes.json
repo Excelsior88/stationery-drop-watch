@@ -20770,5 +20770,24 @@
   "url": "https://www.dromgooles.com/products/hobonichi-a5-cousin-5-year-leather-cover-only-red-1",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-30T21:52:23+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Bow & Tie: Sheep Sheep Sheep (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-30T21:57:45+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Pumpkin",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-pumpkin-softcover?variant=44083434061923",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
