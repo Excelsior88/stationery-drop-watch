@@ -20673,5 +20673,25 @@
   "url": "https://laywines.com/products/hobonichi-a6-planner-english-book-2027",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-30T19:14:50+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Pumpkin",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-pumpkin-hardcover-ruled-pages?variant=44077346422883",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-30T19:22:05+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weekly Planner & Notebook Composition (B5) 2027 · Sunflower",
+  "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b5-composition-hardcover-weekly-planner-notebook-sunflower?variant=49715905233136",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
