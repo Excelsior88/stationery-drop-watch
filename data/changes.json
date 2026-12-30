@@ -20409,5 +20409,14 @@
   "section": "tomoe",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-30T08:49:15+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "A5 cover · Colors: Misty Cedar",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-a5-cousin-cover-colors-misty-cedar",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
