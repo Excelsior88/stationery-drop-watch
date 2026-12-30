@@ -20496,5 +20496,55 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-30T15:31:32+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Forest Green",
+  "url": "https://laywines.com/products/leuchtturm1917-weekly-planner-notebook-medium-a5-softcover-2027?variant=55508166148395",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-30T15:37:02+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Sunflower",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-sunflower-softcover?variant=44083437994083",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-30T15:43:44+00:00",
+  "store_id": "sterlingink",
+  "store": "Sterling Ink (official)",
+  "label": "Sterling Ink · 2027 Daily Planner · A5 Daily Full Year · FairyFloss / White",
+  "url": "https://sterling-ink.com/products/a5-daily-full-year-2027-daily-planner?variant=45185153171479",
+  "section": "tomoe",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-30T15:44:43+00:00",
+  "store_id": "sterlingink",
+  "store": "Sterling Ink (official)",
+  "label": "Sterling Ink · 2027 Common Planner · B6 Horizontal Full Year · Mulberry / Gold",
+  "url": "https://sterling-ink.com/products/b6-horizontal-full-year-2027-common-planner?variant=45128565522455",
+  "section": "tomoe",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-30T15:46:14+00:00",
+  "store_id": "sterlingink",
+  "store": "Sterling Ink (official)",
+  "label": "Sterling Ink · 2027 Common Planner Complete · A6 Complete Vertical Full Year · Softcover · Onyx / Gold / First Quality",
+  "url": "https://sterling-ink.com/products/softcover-a6-complete-vertical-full-year-2027-common-planner?variant=45293458489367",
+  "section": "tomoe",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
