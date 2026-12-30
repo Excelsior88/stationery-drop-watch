@@ -20389,5 +20389,15 @@
   "section": "tomoe",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-30T05:33:06+00:00",
+  "store_id": "auraestelle",
+  "store": "Aura Estelle (official)",
+  "label": "Aura Estelle · 2027 Magnet Daily A5 · A5 / Black",
+  "url": "https://www.auraestelle.com/products/2027-a5-daily-magnet-planner?variant=48703315017960",
+  "section": "tomoe",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
