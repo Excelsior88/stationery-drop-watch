@@ -85,7 +85,14 @@ Email-preference management links (`/api/email-prefs?token=`) carry a random 32-
 
 [Publication lag alarm](.github/workflows/publication-lag.yml) reads the public [stock](https://stationerydropwatch.com/data/stock.json) and [ink](https://stationerydropwatch.com/data/inks/stock.json) feeds outside the production queue. It runs when a checker dispatch is requested on `main` and independently at :07 and :37 each hour in case dispatches stop. The timer only reads the feeds. GitHub can delay scheduled checks.
 
-A feed reaches the alarm threshold when its `run_finished` is **75 minutes old** (two expected checks plus 15 minutes of grace). Stale, unreachable or invalid feeds get one more attempt after 10 seconds. A persistent problem fails the Actions job and adds an error annotation and a run summary for each affected feed. Check GitHub Actions notification settings for the operator account. Failures can repeat until recovery. There is no separate email or webhook.
+The read-only probe checks both feeds again after 10 seconds if needed, retrying only affected feeds. **Publication lag** means a verified `run_finished` time is at least 75 minutes old. **Could not verify** means a feed remained unreachable or invalid. The two jobs share a monitor-only concurrency group, so observations and issue updates cannot overlap. Only the reporting job gets `issues: write`. It receives fixed status codes and never sends the public response text to GitHub Issues.
+
+- **New incident.** The monitor opens a public GitHub issue and fails the run to trigger normal Actions failure notifications.
+- **Ongoing incident.** Look for the open bot issue and check the run summary. A green reporting job can mean an incident is still open. A change in either feed's status updates that issue in place. Identical results cause no writes or additional failure alerts.
+- **Recovery.** When both feeds are verified fresh, the monitor records recovery and closes the issue in one update. A later outage opens a new issue.
+- **Reporting failure.** If GitHub cannot confirm the issue operation, the job fails. Check the issue list before taking action. Use the next full observation for recovery. Retrying only the reporter skips stale results.
+
+After rollout, verify a normal dispatch probe and a separate timer run. Confirm the operator receives Actions failures and watches repository issues. Both signals depend on GitHub. [Scheduled workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) can be disabled after 60 days of inactivity in public repositories. Check the timer again after any extended pause.
 
 If the snapshot on `main` is newer, check queue wait, publication holds and the latest successful **Deploy (Direct Upload)** step. Compare the [served build](https://stationerydropwatch.com/data/build-source.json) and both public timestamps. Otherwise also check Worker dispatches and checker results. Timestamp-only updates can publish without a commit. A fresh public feed is healthy even if the commit is old. The alarm never dispatches checks, publishes data or replays alerts.
 

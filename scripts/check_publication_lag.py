@@ -3,6 +3,7 @@ import datetime as dt
 import http.client
 import json
 import os
+import sys
 import time
 from pathlib import Path
 
@@ -70,12 +71,12 @@ def probe(path, now):
     try:
         live = finished(fetch(path), now)
     except ProbeError as exc:
-        return False, f"cannot verify the public feed ({exc})"
+        return "unverified", f"cannot verify the public feed ({exc})"
 
     age = now - live
     message = f"last check {live.isoformat()} ({minutes(age)} min old)"
     if age < MAX_AGE:
-        return True, message
+        return "fresh", message
 
     # Timestamp-only changes can publish without a commit. A snapshot on
     # main provides context for the operator, never proof that Pages is fresh.
@@ -86,35 +87,44 @@ def probe(path, now):
     else:
         detail = (f"Main snapshot is {minutes(saved - live)} min ahead"
                   if saved > live else "No newer snapshot in this checkout")
-    return False, f"stale, {message}. {detail}"
+    return "lag", f"stale, {message}. {detail}"
 
 
-def main():
+def main(*, workflow=False):
     results = {}
     for attempt in range(2):
         if attempt:
             time.sleep(10)
         now = dt.datetime.now(dt.timezone.utc)
         for label, path in FEEDS.items():
-            if label not in results or not results[label][0]:
+            if label not in results or results[label][0] != "fresh":
                 results[label] = probe(path, now)
-        if all(ok for ok, _ in results.values()):
+        if all(status == "fresh" for status, _ in results.values()):
             break
 
     summary = ["## Publication lag", "", f"Alarm threshold is {minutes(MAX_AGE)} minutes for either feed.", ""]
-    for label, (ok, detail) in results.items():
+    for label, (status, detail) in results.items():
         line = f"{label} {detail}"
-        print(line if ok else f"::error title=Publication lag - {label}::{line}")
-        summary.append(f"- **{'OK' if ok else 'ALARM'}** [{label}](https://{HOST}{FEEDS[label]}) {detail}")
-    failed = any(not ok for ok, _ in results.values())
+        print(line if workflow or status == "fresh" else f"::error title=Publication - {label} {status}::{line}")
+        mark = "OK" if status == "fresh" else "ALARM"
+        summary.append(f"- **{mark}** [{label}](https://{HOST}{FEEDS[label]}) {detail}")
+    failed = any(status != "fresh" for status, _ in results.values())
     if failed:
         summary.extend(["", "Check Worker dispatch times, queue wait, publication holds and the last "
                         "successful Pages Direct Upload. Compare the [live build]"
                         "(https://stationerydropwatch.com/data/build-source.json) with the expected release."])
     if dest := os.environ.get("GITHUB_STEP_SUMMARY"):
         Path(dest).write_text("\n".join(summary) + "\n", encoding="utf-8")
+
+    # In Actions the isolated issue job decides whether to notify. Never pass
+    # response text or exception details to a job with write permissions.
+    if workflow:
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            for label, (status, _) in results.items():
+                print(f"{label.lower()}={status}", file=out)
+        return 0
     return int(failed)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(workflow=sys.argv[1:] == ["--workflow"]))

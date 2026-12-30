@@ -36,15 +36,15 @@ def test_december_incident_with_newer_repository_snapshot(monkeypatch, tmp_path)
     local.parent.mkdir()
     local.write_bytes(feed(NOW.replace(minute=37, second=42)))
     monkeypatch.setattr(alarm, "fetch", lambda path: feed(NOW.replace(hour=3, minute=12, second=43)))
-    ok, message = alarm.probe(STOCK, NOW)
-    assert not ok and "222 min old" in message and "204 min ahead" in message
+    state, message = alarm.probe(STOCK, NOW)
+    assert state == "lag" and "222 min old" in message and "204 min ahead" in message
 
 
-@pytest.mark.parametrize("seconds,ok", [(4499, True), (4500, False), (4501, False),
-                                         (-300, True), (-301, False)])
-def test_age_and_clock_skew_edges(monkeypatch, seconds, ok):
+@pytest.mark.parametrize("seconds,state", [(4499, "fresh"), (4500, "lag"), (4501, "lag"),
+                                            (-300, "fresh"), (-301, "unverified")])
+def test_age_and_clock_skew_edges(monkeypatch, seconds, state):
     monkeypatch.setattr(alarm, "fetch", lambda path: feed(NOW - dt.timedelta(seconds=seconds)))
-    assert alarm.probe(INK, NOW)[0] is ok
+    assert alarm.probe(INK, NOW)[0] == state
 
 
 def test_utc_and_offset_dates_are_equivalent():
@@ -130,15 +130,48 @@ def test_alarm_has_its_own_read_only_triggers_and_no_publish_queue():
         "schedule": [{"cron": "7,37 * * * *"}],
     }
     assert config["permissions"] == {"contents": "read"}
-    job, = config["jobs"].values()
-    assert "permissions" not in job
-    assert "concurrency" not in config and "concurrency" not in job
+    assert config["concurrency"] == {"group": "sdw-publication-lag-alarm",
+                                     "cancel-in-progress": "false", "queue": "max"}
+    assert "sdw-production-publish" not in source
     assert "secrets." not in source and "continue-on-error" not in source
-    assert job["if"] == "github.event_name == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch'"
+    assert set(config["jobs"]) == {"freshness", "incident"}
+    job = config["jobs"]["freshness"]
+    assert "permissions" not in job and "github.token" not in json.dumps(job)
+    assert job["if"] == ("github.repository == 'Excelsior88/stationery-drop-watch' && "
+                         "github.ref == 'refs/heads/main' && "
+                         "(github.event_name == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch')")
+    assert "concurrency" not in job
     checkout, check = job["steps"]
     assert checkout["uses"].startswith("actions/checkout@")
     assert checkout["with"]["persist-credentials"] == "false"
     assert "ref" not in checkout["with"]
     assert set(checkout["with"]["sparse-checkout"].splitlines()) == {
         "/scripts/check_publication_lag.py", STOCK, INK}
-    assert check["run"] == "python3 -I scripts/check_publication_lag.py"
+    assert check["run"] == "python3 -I scripts/check_publication_lag.py --workflow"
+    assert job["outputs"] == {"attempt": "${{ github.run_attempt }}",
+                              "stock": "${{ steps.probe.outputs.stock }}",
+                              "ink": "${{ steps.probe.outputs.ink }}"}
+    report = config["jobs"]["incident"]
+    assert report["needs"] == "freshness"
+    assert report["if"] == "needs.freshness.outputs.attempt == github.run_attempt"
+    assert report["permissions"] == {"contents": "read", "issues": "write"}
+    trusted, post = report["steps"]
+    assert trusted["uses"] == checkout["uses"]
+    assert trusted["with"] == {"persist-credentials": "false", "sparse-checkout-cone-mode": "false",
+                               "sparse-checkout": "/scripts/publication_incident.py"}
+    assert post["run"] == "python3 -I scripts/publication_incident.py"
+    assert post["env"] == {"GH_TOKEN": "${{ github.token }}", "STOCK_STATUS": "${{ needs.freshness.outputs.stock }}",
+                           "INK_STATUS": "${{ needs.freshness.outputs.ink }}"}
+
+
+def test_workflow_outputs_only_controlled_states(monkeypatch, tmp_path, capsys):
+    out = tmp_path / "out"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    monkeypatch.setattr(alarm, "fetch", lambda path: (
+        feed(dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=2)) if path == STOCK
+        else feed(NOW, run_finished="\n::notice::payload")))
+    assert alarm.main(workflow=True) == 0
+    assert out.read_text().splitlines() == ["stock=lag", "ink=unverified"]
+    output = capsys.readouterr().out
+    assert "payload" not in output and "::error" not in output
+    assert (tmp_path / "summary").read_text().count("**ALARM**") == 2
