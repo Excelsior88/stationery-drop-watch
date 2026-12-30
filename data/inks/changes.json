@@ -1300,5 +1300,27 @@
   "from": "coming_soon",
   "to": "in_stock",
   "ink_id": "wearingeul-night-before-christmas"
+ },
+ {
+  "at": "2026-12-30T20:45:41+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Ferris Wheel Press Serpentine Blooms (Year of the Snake special edition)",
+  "url": "https://www.atlasstationers.com/products/ferris-wheel-press-year-of-the-snake-serpentine-blooms-38ml-bottled-ink",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "fwp-serpentine-blooms"
+ },
+ {
+  "at": "2026-12-30T20:44:52+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Ferris Wheel Press Eightfold Fortune (2026 Lunar New Year, 20ml)",
+  "url": "https://www.gouletpens.com/products/ferris-wheel-press-eightfold-fortune-20ml-bottled-ink-lunar-new-year-edition",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "fwp-eightfold-fortune-20ml"
  }
 ]
