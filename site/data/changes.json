@@ -20366,5 +20366,35 @@
   "section": "tomoe",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-30T16:12:47+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weekly Planner Medium (A5) 2027 · Indigo",
+  "url": "https://hunterpaperco.com/products/leuchtturm-2027-a5-hardcover-diary-weekly-planner?variant=56914986107266",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-30T16:14:59+00:00",
+  "store_id": "sterlingink",
+  "store": "Sterling Ink (official)",
+  "label": "Sterling Ink · 2027 Daily Planner · A5 Daily Full Year · FairyFloss / White",
+  "url": "https://sterling-ink.com/products/a5-daily-full-year-2027-daily-planner?variant=45185153171479",
+  "section": "tomoe",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-30T16:15:59+00:00",
+  "store_id": "sterlingink",
+  "store": "Sterling Ink (official)",
+  "label": "Sterling Ink · 2027 Common Planner · B6 Horizontal Full Year · Mulberry / Gold",
+  "url": "https://sterling-ink.com/products/b6-horizontal-full-year-2027-common-planner?variant=45128565522455",
+  "section": "tomoe",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
