@@ -194,17 +194,54 @@ def missing_on_live(changes, change_rows, stock_rows):
     return missing
 
 
+def _aware_stamp(value):
+    try:
+        stamp = datetime.datetime.fromisoformat(value)
+    except (TypeError, ValueError):
+        return None
+    return stamp if stamp.tzinfo is not None else None
+
+
+def matching_listings(change, rows):
+    """Rows for this store, full variant URL and label. Ambiguous duplicates are omitted."""
+    matches = []
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        if (row.get("store_id") == change.get("store_id") and row.get("url") == change.get("url")
+                and row.get("label") == change.get("label")):
+            matches.append(row)
+    return matches
+
+
+def usable_buyable_row(row):
+    """A current listing that can confirm delivery: buyable, timestamped, and not gone."""
+    return bool(
+        row and not row.get("gone") and not row.get("gone_confirmed")
+        and row.get("status") in BUYABLE and _aware_stamp(row.get("status_since"))
+    )
+
+
 def live_observation_ready(change, change_rows, stock_rows, local_rows=None):
     """True when the live files show this restock and agree with the checker's current row.
 
-    The live site may still show the original event while a buyable switch is waiting
-    to publish. Delivery waits until the published status and status_since match.
+    The expected local listing must exist. Delivery waits while local data is missing,
+    the label differs, a gone flag is set, or the live site still shows an earlier
+    buyable observation.
     """
-    published = observation_row(change, stock_rows)
-    expected = observation_row(change, local_rows)
-    if (not published or (expected and any(expected.get(k) != published.get(k)
-                                          for k in ("status", "status_since")))
-            or missing_on_live([change], change_rows, stock_rows)):
+    if local_rows is None:
+        return False
+    expected_matches = matching_listings(change, local_rows)
+    published_matches = matching_listings(change, stock_rows)
+    if len(expected_matches) != 1 or len(published_matches) != 1:
+        return False
+    expected, published = expected_matches[0], published_matches[0]
+    if not usable_buyable_row(expected) or not usable_buyable_row(published):
+        return False
+    if any(expected.get(k) != published.get(k)
+           for k in ("store_id", "url", "label", "status", "status_since")):
+        return False
+    if missing_on_live([change], change_rows, stock_rows):
         return False
     return True
 
@@ -406,12 +443,9 @@ def load_local_stock_rows(kind):
 
 
 def observation_row(change, rows):
-    for row in rows or []:
-        if not isinstance(row, dict):
-            continue
-        if row.get("store_id") == change.get("store_id") and row.get("url") == change.get("url"):
-            return row
-    return None
+    """The unique listing for this store, full variant URL and label, if there is one."""
+    matches = matching_listings(change, rows)
+    return matches[0] if len(matches) == 1 else None
 
 
 def _local_history(ink):
