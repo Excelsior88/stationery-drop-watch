@@ -20513,5 +20513,34 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-30T19:41:24+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Moomin: At the Table",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-moomin-at-the-table",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-30T19:55:27+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Daily Planner Medium (A5) 2027 · Sunflower",
+  "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-daily-planner-sunflower?variant=49716670857456",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-30T19:52:48+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Lilac",
+  "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-softcover-medium-a5-lilac?variant=49927079690483",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
