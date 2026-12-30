@@ -1091,27 +1091,38 @@ def main(ink_stage=None):
     started = now()
     ROBOTS_PAUSED.clear()
     link_only = link_only_ids(cfg)
-    catalog_for = shopify_catalog
-    if ink_stage is None:
-        with ThreadPoolExecutor(max_workers=8) as ex:
-            results = [r for rs in ex.map(check_store, cfg["stores"]) for r in rs]
-    else:
-        from shop_scan import collect
-        results, hosts = collect(cfg, started, ink_stage)
-        # Candidate lookups also use this shop's clock, robots policy and cache.
-        def catalog_for(store):
-            return shopify_catalog(store, host=hosts[store["id"]])
     data_dir = ROOT / "data"; data_dir.mkdir(exist_ok=True)
     stock_f, changes_f = data_dir / "stock.json", data_dir / "changes.json"
     prev = {}
     if stock_f.exists():
         for old in json.loads(stock_f.read_text())["products"]:
             prev[canonical_stock_url(old["url"])] = old
-    results = restore_paused_rows(results, prev)
     changes = json.loads(changes_f.read_text()) if changes_f.exists() else []
-    for r in results:
-        note_gone(prev.get(canonical_stock_url(r["url"])), r)
-        note_transition(prev.get(canonical_stock_url(r["url"])), r, changes, link_only=link_only)
+    by_shop = {store["id"]: [] for store in cfg["stores"]}
+
+    def finish(store, rows):
+        # A shop can finish while another shop is still checking. Prepare its
+        # events immediately. Only the coordinator writes files, in catalog order.
+        rows = restore_paused_rows(rows, prev)
+        events = by_shop[store["id"]]
+        for row in rows:
+            previous = prev.get(canonical_stock_url(row["url"]))
+            note_gone(previous, row)
+            note_transition(previous, row, events, link_only=link_only)
+        return rows
+
+    catalog_for = shopify_catalog
+    if ink_stage is None:
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            results = [r for s, rows in zip(cfg["stores"], ex.map(check_store, cfg["stores"])) for r in finish(s, rows)]
+    else:
+        from shop_scan import collect
+        results, hosts = collect(cfg, started, ink_stage, finish_stock=finish)
+        # Candidate lookups also use this shop's clock, robots policy and cache.
+        def catalog_for(store):
+            return shopify_catalog(store, host=hosts[store["id"]])
+    for store in cfg["stores"]:
+        changes.extend(by_shop[store["id"]])
     summary = {k: sum(1 for r in results if r["status"] == k) for k in ("in_stock", "preorder", "coming_soon", "sold_out", "unknown")}
     blocked = [dict(id=s["id"], name=s["name"], url=s["url"], reason=s.get("note")) for s in cfg["stores"] if s["platform"] not in ("shopify", "hobonichi")]
     link_only_rows = [dict(id=s["id"], name=s["name"], url=s["url"], reason=s.get("link_only_reason")) for s in link_only_stores(cfg)]

@@ -390,6 +390,8 @@ def live_ready_file(kind, path, timeout_s=90, interval_s=10):
     if missing:
         print("live site is missing: " + ", ".join(missing), file=sys.stderr)
         return 1
+    from restock_latency import report
+    report(changes, "live")
     print(f"live site has {len(changes)} {kind} restock(s)")
     return 0
 
