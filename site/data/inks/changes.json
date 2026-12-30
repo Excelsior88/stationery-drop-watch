@@ -1241,5 +1241,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "fwp-demon-slayer-sets"
+ },
+ {
+  "at": "2026-12-30T18:59:19+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "Wearingeul The Night Before Christmas (Winter limited edition, 30ml)",
+  "url": "https://www.atlasstationers.com/products/wearingeul-the-night-before-christmas-30ml-bottled-ink",
+  "section": "inks",
+  "from": "coming_soon",
+  "to": "in_stock",
+  "ink_id": "wearingeul-night-before-christmas"
  }
 ]
