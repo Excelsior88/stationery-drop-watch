@@ -144,9 +144,9 @@ def apply_collections(status, handle, soon, pre):
     return status
 
 
-def check_shop(sid, store, listings, cfg):
+def check_shop(sid, store, listings, cfg, host=None):
     base = store["url"].rstrip("/")
-    h = checker.Host(base)
+    h = host or checker.Host(base)
     out, cache = [], {}
     if getattr(h, "robots_paused", False):
         for listing in listings:
@@ -226,7 +226,7 @@ def retire(rows, retired, now_iso, days=RETIRE_DAYS):
     return newly
 
 
-def check(argv=None):
+def plan():
     cfg = load(CONFIG, None)
     shops = stores_by_id()
     validate(cfg, shops)
@@ -235,12 +235,33 @@ def check(argv=None):
     stores_cfg = json.loads((ROOT / "stores.json").read_text())
     skip = checker.link_only_ids(stores_cfg)  # parse stores.json once for this run
     listings = [l for l in tracked(cfg, pending, retired) if l["store_id"] not in skip]
-    started = checker.now()
     by = {}
     for l in listings:
         by.setdefault(l["store_id"], []).append(l)
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        results = [r for rs in ex.map(lambda sid: check_shop(sid, shops[sid], by[sid], cfg), by) for r in rs]
+    return cfg, shops, by, retired, skip
+
+
+def check(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--from-scan", type=Path)
+    stage = parser.parse_args(argv or []).from_scan
+    cfg, shops, by, retired, skip = plan()
+    if stage is None:
+        started = checker.now()
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            results = [r for rs in ex.map(lambda sid: check_shop(sid, shops[sid], by[sid], cfg), by) for r in rs]
+        finished = checker.now()
+    else:
+        # Never run a second network pass if staging failed or the catalog changed.
+        snapshot = json.loads(stage.read_text())
+        started, finished = snapshot["started"], snapshot["finished"]
+        results = snapshot["rows"]
+        expected = [(sid, l["ink_id"], l["url"], l.get("color"), l["hidden"])
+                    for sid, listings in by.items() for l in listings]
+        actual = [(r["store_id"], r["ink_id"], r["url"], r.get("color"), r.get("hidden", False))
+                  for r in results]
+        if actual != expected or not results or started > finished:
+            raise ValueError("Incomplete or mismatched ink scan")
     prev = {checker.canonical_stock_url(p["url"]) + "|" + str(p.get("color", "")): p
             for p in load(DATA / "stock.json", {"products": []})["products"]}
     results = checker.restore_paused_rows(
@@ -252,7 +273,6 @@ def check(argv=None):
                                 link_only=skip)
         for c in changes[before:]:
             c.update(ink_id=r["ink_id"], **({"hidden": True} if r.get("hidden") else {}))
-    finished = checker.now()
     newly = retire(results, retired, finished)
     summary = {k: sum(1 for r in results if r["status"] == k) for k in ("in_stock", "preorder", "coming_soon", "sold_out", "unknown")}
     dump(DATA / "stock.json", dict(run_started=started, run_finished=finished, summary=summary, products=results))

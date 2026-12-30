@@ -83,6 +83,11 @@ jobs:
         run: echo "tested_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   check:
+    # Daily discovery reads the same retailers. Never overlap their network passes.
+    concurrency:
+      group: sdw-retailer-checks
+      cancel-in-progress: false
+      queue: max
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -128,10 +133,11 @@ jobs:
 
       # Live checks only. A push renders the committed data files: it does not
       # request shops, rewrite data/stock.json or data/changes.json, or alert.
+      # Stage ink reads off-tree in the same per-shop session. Fold them only after the stock guard.
       # Same polite checker as local: robots.txt respected, 2.5 s/host, one worker per host.
       - name: Run stock checker
         if: github.event_name != 'push' && inputs.test_ping != true
-        run: python scripts/checker.py
+        run: python scripts/checker.py --stage-ink "$RUNNER_TEMP/ink-scan.json"
 
       # Hobonichi, dot grid, everyday notebooks and Field Notes are not separate phases: one shop
       # often carries several of them, and checker.py runs every shop in parallel, then writes
@@ -248,7 +254,7 @@ jobs:
         id: ink
         if: github.event_name != 'push' && inputs.test_ping != true
         continue-on-error: true
-        run: python scripts/ink_tracker.py check
+        run: python scripts/ink_tracker.py check --from-scan "$RUNNER_TEMP/ink-scan.json"
 
       # A runner-wide HTTP 403 (Dec 11, 2026: 1,343/1,478 stock and 353/353 ink "Couldn't check")
       # is not a stock update. Over half of stock listings unknown, or over 80% of ink listings

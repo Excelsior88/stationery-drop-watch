@@ -37,7 +37,16 @@ After each production Cloudflare deploy, pages whose content changed are sent to
 
 ### Ink tracker (`scripts/ink_tracker.py`)
 
-    python3 scripts/ink_tracker.py check      # every checker run (check-and-deploy.yml): data/inks/stock.json, changes.json, retired.json
+The production checker groups stock and ink by shop. Ten workers serve distinct shops.
+The official feed and shops with the most unique product pages start first. Each shop
+has one session, clock and cache. Both feeds retain catalog order. The scan writes ink
+observations to runner temporary storage. The ink step validates and consumes them
+without a second network pass. A missing or incomplete batch fails the ink step.
+Daily discovery shares a retailer lock with the production check. The schedule,
+25-second timeout, identity and 2.5-second minimum are unchanged. Longer applicable
+Crawl-delay or numeric Request-rate intervals can slow or pause a shop.
+
+    python3 scripts/ink_tracker.py check      # standalone ink scan only
     python3 scripts/ink_tracker.py discover   # daily (ink-discovery.yml): data/inks/discovery.json, pending.json, new_finds.json
     python3 scripts/ink_tracker.py approve <find_id> --ink <ink_id> [--name "..."] [--color "..."]
 

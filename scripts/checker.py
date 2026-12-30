@@ -86,7 +86,15 @@ class GuardedSession(requests.Session):
         host = (urlparse(request.url).hostname or "").lower()
         if host in LINK_ONLY_HOSTS:
             raise LinkOnlyHostError(f"{host} is link-only: no requests are made to it")
-        return super().send(request, **kwargs)
+        if getattr(self, "_sending", False):
+            # requests follows redirects inside the first send().
+            self.before_redirect(request.url)
+            return super().send(request, **kwargs)
+        self._sending = True
+        try:
+            return super().send(request, **kwargs)
+        finally:
+            self._sending = False
 
 # ---- Cloudflare challenge fallback ---------------------------------------------------------------
 # Dec 11-12, 2026: from GitHub-hosted (Azure) runner IPs, many shops' Cloudflare answered Python's
@@ -103,7 +111,7 @@ def is_cf_challenge(resp):
     """True for a Cloudflare managed-challenge answer (cf-mitigated: challenge). A bare 403 is not one."""
     return resp.status_code in (403, 429, 503) and resp.headers.get("cf-mitigated", "").strip().lower() == "challenge"
 
-def curl_fetch(url, timeout=TIMEOUT):
+def curl_fetch(url, timeout=TIMEOUT, before_redirect=None):
     """GET url with the system curl and the checker's User-Agent; returns a requests.Response.
 
     Redirects are followed here, not by curl, so a link-only host is refused on every hop (the same rule
@@ -148,6 +156,8 @@ def curl_fetch(url, timeout=TIMEOUT):
         location = resp.headers.get("location")
         if resp.status_code in (301, 302, 303, 307, 308) and location:
             url = urljoin(url, location)
+            if before_redirect is not None:
+                before_redirect(url)
             continue
         return resp
     raise requests.exceptions.TooManyRedirects(f"more than {CURL_MAX_REDIRECTS} redirects")
@@ -214,13 +224,13 @@ class Robots:
     """
     def __init__(self, lines):
         self.groups = []
-        agents, rules, started = [], [], False
+        agents, rules, delays, started = [], [], [], False
 
         def flush():
-            nonlocal agents, rules, started
+            nonlocal agents, rules, delays, started
             if agents:
-                self.groups.append((agents, rules))
-            agents, rules, started = [], [], False
+                self.groups.append((agents, rules, delays))
+            agents, rules, delays, started = [], [], [], False
 
         for raw in lines:
             line = raw.split("#", 1)[0].strip()
@@ -236,15 +246,24 @@ class Robots:
             if not agents:
                 continue
             started = True
+            # These are optional extensions. Never use them to shorten our own delay.
+            if key == "crawl-delay" and re.fullmatch(r"[0-9]+(?:[.][0-9]+)?", val):
+                delays.append(float(val))
+            if key == "request-rate":
+                match = re.fullmatch(r"([0-9]+)\s*/\s*([0-9]+)", val)
+                if match:
+                    count, seconds = map(float, match.groups())
+                    delays.append(seconds / count if count else float("inf"))
             if key not in ("allow", "disallow") or not val:
                 continue
             rules.append((key == "allow", val))
         flush()
 
-    def _rules_for(self, user_agent):
+    def _applicable(self, user_agent, *, timing=False):
         specific = "stationerydropwatch" in (user_agent or "").lower()
         named, star, saw_named = [], [], False
-        for agents, rules in self.groups:
+        for agents, paths, delays in self.groups:
+            rules = delays if timing else paths
             tokens = [a.split("/")[0].strip().lower() for a in agents]
             if specific and ROBOTS_TOKEN in tokens:
                 saw_named = True
@@ -253,6 +272,12 @@ class Robots:
                 star.extend(rules)
         # A named group is used on its own, even when it has no rules.
         return named if saw_named else star
+
+    def _rules_for(self, user_agent):
+        return self._applicable(user_agent)
+
+    def delay_for(self, user_agent):
+        return max([DELAY] + self._applicable(user_agent, timing=True))
 
     def rules_text(self, user_agent):
         """The Allow/Disallow lines that apply to user_agent, one per line (for the robots-block record)."""
@@ -443,7 +468,9 @@ class Host:
         self.base = base
         self.s = GuardedSession()
         self.s.headers["User-Agent"] = UA
-        self.last = 0.0
+        self.s.before_redirect = self.before_redirect
+        self.last = None
+        self.delay = DELAY
         self.cache = {}
         self.retry_spent = False  # one connection-error retry per host per run
         self.transport = "requests"   # "curl" once this host has challenged requests and curl got through
@@ -454,6 +481,15 @@ class Host:
         lines, text = self._read_robots()
         self.robots = Robots(lines)
         self.robots_text = text
+        self.delay = self.robots.delay_for(UA)
+        if self.delay > TIMEOUT:
+            self.pause_for_rate()
+
+    def pause_for_rate(self):
+        self.robots_paused = True
+        self.robots_pause_reason = "robots.txt rate cannot fit the check budget"
+        ROBOTS_PAUSED[self.base] = self.robots_pause_reason
+        print(f"::warning::{self.base}: {self.robots_pause_reason}. Keeping previous observations.")
 
     def _read_robots(self):
         url = f"{self.base}/robots.txt"
@@ -490,17 +526,28 @@ class Host:
             return False
         return self.robots.allowed(UA, url)
 
+    def before_redirect(self, url):
+        target = urlparse(url)
+        if (target.hostname or "").lower() in LINK_ONLY_HOSTS:
+            raise LinkOnlyHostError("link-only redirect")
+        if target.scheme not in ("http", "https") or target.hostname not in _host_variants(self.base):
+            raise PermissionError("redirect outside the shop's robots policy")
+        if hasattr(self, "robots") and not self.allowed(url):
+            note_robots_block(self, url)
+            raise PermissionError(ROBOTS_DISALLOWED)
+        time.sleep(self.delay)
+
     def _send(self, url):
         """One HTTP GET. requests first; after a Cloudflare challenge, curl for the rest of this host's run."""
         if self.transport == "curl":
-            return curl_fetch(url)
+            return curl_fetch(url, before_redirect=self.before_redirect)
         resp = self.s.get(url, timeout=TIMEOUT)
         if self.curl_tried or not CURL_BIN or not is_cf_challenge(resp):
             return resp
         self.curl_tried = True
         host = urlparse(url).hostname
-        time.sleep(DELAY)  # the extra request still waits out the per-host delay
-        via_curl = curl_fetch(url)
+        time.sleep(self.delay)  # the extra request still waits out the per-host delay
+        via_curl = curl_fetch(url, before_redirect=self.before_redirect)
         worked = not is_cf_challenge(via_curl) and via_curl.status_code != 403
         if worked:
             self.transport = "curl"
@@ -526,17 +573,17 @@ class Host:
         may_retry = bool(retry) and not self.retry_spent
         last_exc = None
         for attempt in (0, 1):
-            wait = self.last + DELAY - time.time()
+            wait = 0 if self.last is None else self.last + self.delay - time.monotonic()
             if wait > 0:
                 time.sleep(wait)
             try:
                 resp = self._send(url)
-            except LinkOnlyHostError as exc:
+            except (LinkOnlyHostError, PermissionError) as exc:
                 self.cache[key] = exc
-                self.last = time.time()
+                self.last = time.monotonic()
                 raise
             except Exception as exc:
-                self.last = time.time()
+                self.last = time.monotonic()
                 last_exc = exc
                 if attempt == 0 and may_retry:
                     self.retry_spent = True
@@ -546,7 +593,7 @@ class Host:
                 raise
             # 4xx and 5xx come back as a response. They are not retried.
             self.cache[key] = resp
-            self.last = time.time()
+            self.last = time.monotonic()
             return resp
         raise last_exc
 
@@ -860,8 +907,8 @@ def restore_paused_rows(results, prev, key_fn=None):
     return restored
 
 
-def check_shopify_store(store):
-    base = store["url"].rstrip("/"); h = Host(base); out = []
+def check_shopify_store(store, host=None):
+    base = store["url"].rstrip("/"); h = host or Host(base); out = []
     if getattr(h, "robots_paused", False):
         return paused_store_rows(store, h.robots_pause_reason)
     currency = shop_currency(h, base)  # prices are recorded only for USD shops
@@ -1039,13 +1086,21 @@ def check_store(store):
     if store["platform"] == "hobonichi": return check_hobonichi(store)
     return []  # blocked / robots-disallowed stores are link-only
 
-def main():
+def main(ink_stage=None):
     cfg = json.loads((ROOT / "stores.json").read_text())
     started = now()
     ROBOTS_PAUSED.clear()
     link_only = link_only_ids(cfg)
-    with ThreadPoolExecutor(max_workers=8) as ex:   # one worker per host, hosts in parallel
-        results = [r for rs in ex.map(check_store, cfg["stores"]) for r in rs]
+    catalog_for = shopify_catalog
+    if ink_stage is None:
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            results = [r for rs in ex.map(check_store, cfg["stores"]) for r in rs]
+    else:
+        from shop_scan import collect
+        results, hosts = collect(cfg, started, ink_stage)
+        # Candidate lookups also use this shop's clock, robots policy and cache.
+        def catalog_for(store):
+            return shopify_catalog(store, host=hosts[store["id"]])
     data_dir = ROOT / "data"; data_dir.mkdir(exist_ok=True)
     stock_f, changes_f = data_dir / "stock.json", data_dir / "changes.json"
     prev = {}
@@ -1065,7 +1120,7 @@ def main():
     changes = [c for c in changes if c.get("store_id") not in link_only]  # self-heals if a stale copy brings old link-only events back
     changes_f.write_text(json.dumps(changes, indent=1, ensure_ascii=False))
     write_robots_blocks(cfg["stores"], results, now())
-    write_dead_links(cfg["stores"], results, now())
+    write_dead_links(cfg["stores"], results, now(), catalog_for=catalog_for)
     ok = len(results) - summary["unknown"]
     print(f"checked {len(results)} products: {ok} classified, {summary['unknown']} failed -> {summary}")
     for r in results:
@@ -1073,4 +1128,9 @@ def main():
     print(f"new status changes this run: {sum(1 for c in changes if c['at'] >= started)}")
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    # ink_tracker imports checker too. Use this instance for robots records and locks.
+    sys.modules["checker"] = sys.modules[__name__]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--stage-ink", type=Path)
+    main(parser.parse_args().stage_ink)
