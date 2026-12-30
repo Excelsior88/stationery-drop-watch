@@ -14,8 +14,8 @@ DUMMY = {
     "SDW_DMCA_EMAIL": "test@example.com",
 }
 DMCA_STEPS = (
-    "Ping stock restocks",
-    "Ping ink restocks",
+    "Prepare stock restock site",
+    "Prepare ink restock site",
     "Build site",
     "Commit data changes (skip timestamp-only updates)",
     "IndexNow page fingerprints",

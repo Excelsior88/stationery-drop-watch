@@ -116,6 +116,8 @@ class PendingUnknownObservationTests(unittest.TestCase):
             "id": "atlas",
             "products": [{"url": self.change["url"], "label": self.change["label"]}],
         }]}))
+        (self.tmp / "inks.json").write_text(json.dumps({"inks": [
+            {"id": "fixture-ink", "listings": [self.change]}]}))
         nis.LINK_ONLY_STORES = nis._link_only_ids()
         self.pending.write_text(json.dumps({"events": []}) + "\n")
         (self.tmp / "data" / "changes.json").write_text("[]\n")
@@ -294,7 +296,7 @@ class PendingUnknownObservationTests(unittest.TestCase):
             "stock", history[0], original_row, switched, history)
 
     def test_ink_live_ready_waits_until_live_matches_the_switch(self):
-        ink = dict(self.change, tracker="inks", section="inks")
+        ink = dict(self.change, tracker="inks", section="inks", ink_id="fixture-ink")
         switch = dict(ink, at="2026-12-28T16:00:00+00:00", to="preorder")
         switch["from"] = "in_stock"
         original_row = observed(ink, "in_stock")
@@ -306,7 +308,7 @@ class PendingUnknownObservationTests(unittest.TestCase):
             "ink", ink, original_row, switched_row, [ink, switch])
 
     def test_ink_retry_checks_full_chain_in_ink_history_only(self):
-        ink = dict(self.change, tracker="inks", section="inks")
+        ink = dict(self.change, tracker="inks", section="inks", ink_id="fixture-ink")
         switch = dict(ink, at="2026-12-28T10:01:00-05:00", to="preorder")
         switch["from"] = "in_stock"
         row = observed(switch, "preorder")
@@ -363,7 +365,7 @@ class PendingUnknownObservationTests(unittest.TestCase):
                 self.assertEqual(self._pending_ids(), {nis.event_id(self.change)})
 
     def test_ink_recheck_uses_its_own_observation_and_needs_a_timestamp(self):
-        ink = dict(self.change, tracker="inks", section="inks")
+        ink = dict(self.change, tracker="inks", section="inks", ink_id="fixture-ink")
         path = self.tmp / "data" / "inks" / "stock.json"
         for since, expected in ((ink["at"], "ready"), ("2026-12-28T15:00:01Z", "unverified"),
                                 (None, "unverified")):

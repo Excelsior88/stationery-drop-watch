@@ -155,6 +155,34 @@ def _require_stock_time(stock_started, stock_finished, run_started, run_updated,
         f"{run_started.isoformat()}..{run_updated.isoformat()}")
 
 
+def _carried_ink(out_dir):
+    source = Path(out_dir) / BUILD_SOURCE
+    if not source.exists():
+        return False
+    try:
+        doc = json.loads(source.read_text())
+    except (OSError, ValueError):
+        raise DeployRefused("unreadable artifact source") from None
+    if not isinstance(doc, dict):
+        raise DeployRefused("invalid artifact source")
+    return doc.get("ink_outcome") == "failure"
+
+
+def _verify_carried_ink(out_dir, fetch, live_ink=None):
+    """On failure allow only the complete, still live public feed and history."""
+    base = Path(out_dir) / "data" / "inks"
+    try:
+        ink = json.loads((base / "stock.json").read_text())
+        history = json.loads((base / "changes.json").read_text())
+    except (OSError, ValueError):
+        raise DeployRefused("incomplete carried ink snapshot") from None
+    if not isinstance(history, list) or not isinstance(ink, dict) or not ink.get("products"):
+        raise DeployRefused("invalid carried ink snapshot")
+    live = live_ink if live_ink is not None else fetch("/data/inks/stock.json")
+    if ink != live or history != fetch("/data/inks/changes.json"):
+        raise DeployRefused("carried ink snapshot differs from live observations or history")
+
+
 def accept(tar_path, out_dir, event_name, conclusion, branch, run_id, head_sha, run_started_at, run_updated_at, run_created_at="", trigger_event=""):
     """Extract one artifact and require its stock check to match that run.
 
@@ -190,7 +218,19 @@ def accept(tar_path, out_dir, event_name, conclusion, branch, run_id, head_sha, 
                 raise DeployRefused("refusing deploy: missing ink or mismatched checker revision")
             _source_sha(staging, head_sha)
         if ink_finished is not None:
-            _require_stock_time(ink_started, ink_finished, run_started, run_updated, trigger_event, label="ink")
+            if _carried_ink(staging):
+                # A failed check may carry the last public ink snapshot only.
+                # The current stock bounds and the ink upper bound still apply.
+                if trigger_event not in ("schedule", "workflow_dispatch"):
+                    raise DeployRefused("invalid ink carry-forward")
+                _load_stock(staging / "data" / "inks" / "stock.json")
+                if ink_finished > run_updated + SKEW:
+                    raise DeployRefused("carried ink observation is in the future")
+                _verify_carried_ink(staging, fetch_live_json)
+            else:
+                _require_stock_time(ink_started, ink_finished, run_started, run_updated, trigger_event, label="ink")
+        elif _carried_ink(staging):
+            raise DeployRefused("missing carried ink timestamp")
     except Exception:
         shutil.rmtree(staging, ignore_errors=True)
         raise
@@ -337,6 +377,9 @@ def older_than_live(out_dir, live_stock=None, live_ink=None, fetch=None):
                 raise DeployRefused(
                     "refusing deploy: artifact ink "
                     f"{artifact_ink_finished.isoformat()} is older than live ink {live_ink_finished.isoformat()}")
+    # Early uploads precede the final build-source record.
+    if _carried_ink(out_dir) or os.getenv("SDW_INK_CARRIED") == "1":
+        _verify_carried_ink(out_dir, fetch, live_ink)
     return artifact_stock_finished
 
 

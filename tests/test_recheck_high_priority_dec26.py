@@ -193,6 +193,8 @@ class TestPingIsolationTests(unittest.TestCase):
         subprocess.run(["git", "-c", "user.email=test@example.test", "-c", "user.name=test", "commit", "-m", "history"],
                        cwd=work, check=True, capture_output=True)
         changes_path.write_text(json.dumps([pending_event, new_event], indent=1) + "\n")
+        (work / "stores.json").write_text(json.dumps({"stores": [
+            {"id": row["store_id"], "products": [row]} for row in (pending_event, new_event)]}))
         collected = work / "fresh.json"
         run = subprocess.run(
             [sys.executable, str(ROOT / "scripts/new_in_stock.py"), "--pending", str(pending_path), str(collected)],

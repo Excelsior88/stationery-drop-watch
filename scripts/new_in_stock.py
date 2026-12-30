@@ -32,7 +32,6 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import catalog  # noqa: E402
 from restock_rule import BUYABLE, is_restock_event, restock_window  # noqa: E402  # SDW-11 shared with build_site
 
 
@@ -50,7 +49,7 @@ def _link_only_ids():
     """Shops flagged "link_only" in stores.json: no checks, so never an alert, even if a stray event exists."""
     try:
         return {s["id"] for s in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "stores.json")))["stores"] if s.get("link_only")}
-    except (OSError, ValueError, KeyError):
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return set()
 
 
@@ -74,36 +73,56 @@ def taken_down(change):
             or change.get("store_id") in LINK_ONLY_STORES)
 
 
-def _cwd_catalog():
-    """Catalog files in the working tree. Fixture repos without stores.json skip the URL filter."""
-    stores_path = Path("stores.json") if os.path.exists("stores.json") else None
-    inks_path = Path("inks.json") if os.path.exists("inks.json") else None
-    return stores_path, inks_path
+def _records(path, collection, children):
+    """An invalid snapshot cannot prove either membership or removal."""
+    rows = json.loads(Path(path).read_text(encoding="utf-8"))[collection]
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("missing catalog")
+    result = {}
+    for row in rows:
+        ident = row["id"]
+        if not isinstance(ident, str) or not ident.strip() or ident in result:
+            raise ValueError("bad id")
+        if not isinstance(row[children], list) or not isinstance(row.get("link_only", False), bool):
+            raise ValueError("bad children")
+        for item in row[children]:
+            if not isinstance(item["url"], str) or not item["url"].strip():
+                raise ValueError("bad listing")
+            if children == "listings" and (not isinstance(item["store_id"], str) or not item["store_id"]):
+                raise ValueError("bad shop")
+        result[ident] = row
+    return result
+
+
+def catalog_verdict(change, ink):
+    """True permits this exact listing, False excludes it and None holds it for a later scan."""
+    try:
+        shops = _records("stores.json", "stores", "products")
+        sid, url = change["store_id"], change["url"]
+        if taken_down(change) or held(change) or change.get("hidden"):
+            return False
+        if ink:
+            inks = _records("inks.json", "inks", "listings")
+            if not change.get("ink_id"):
+                return None
+            if any(l["store_id"] not in shops for i in inks.values() for l in i["listings"]):
+                return None
+        if sid not in shops or shops[sid].get("link_only"):
+            return False
+        if ink:
+            item = inks.get(change["ink_id"])
+            return bool(item and any(l["url"] == url and l["store_id"] == sid for l in item["listings"]))
+        return any(p["url"] == url for p in shops[sid]["products"])
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
 
 
 def catalog_allows_stock(change):
-    """Active notification rows must still be in the current catalog when stores.json is present."""
-    stores_path, _ = _cwd_catalog()
-    if stores_path is None:
-        return True
-    try:
-        return catalog.notification_stock_change(change, catalog.load_stores(stores_path))
-    except (OSError, ValueError, KeyError, TypeError):
-        return True
+    return catalog_verdict(change, False)
 
 
 def catalog_allows_ink(change):
-    stores_path, inks_path = _cwd_catalog()
-    if stores_path is None or inks_path is None:
-        return not change.get("hidden")
-    try:
-        stores = catalog.load_stores(stores_path)
-        inks = catalog.load_inks(inks_path)
-        if not inks.get("inks"):
-            return not change.get("hidden")
-        return catalog.notification_ink_change(change, stores, inks)
-    except (OSError, ValueError, KeyError, TypeError):
-        return not change.get("hidden")
+    return catalog_verdict(change, True)
 
 
 def fresh_in_stock(old, new):
@@ -281,8 +300,8 @@ def wait_until_live(kind, changes, timeout_s=90, interval_s=10, fetch=None, slee
             missing = [change.get("url") or change.get("label") or "?"
                        for change in changes
                        if not live_observation_ready(change, change_rows, stock_rows, local_rows)]
-        except Exception as exc:
-            print(f"live check: {type(exc).__name__}: {exc}", file=sys.stderr)
+        except Exception:
+            print("live check unavailable", file=sys.stderr)
             missing = [change.get("url") or "?" for change in changes] or ["live check failed"]
         if not missing:
             return []
@@ -304,8 +323,8 @@ def split_live_ready(changes, fetch=None, origin=LIVE_ORIGIN):
         local[kind] = load_local_stock_rows(kind)
         try:
             live[kind] = live_documents(kind, fetch=fetch, origin=origin)
-        except Exception as exc:
-            print(f"live check: {type(exc).__name__}: {exc}", file=sys.stderr)
+        except Exception:
+            print("live check unavailable", file=sys.stderr)
             live[kind] = None
     ready, unready = [], []
     for change in changes:
@@ -476,14 +495,14 @@ def pending_recheck(change):
     if taken_down(change) or held(change):
         return "obsolete", "excluded"
     ink = is_ink_change(change)
-    if ink:
-        if not catalog_allows_ink(change):
-            return "obsolete", "removed"
-        rows = load_local_stock_rows("ink")
-    else:
-        if not catalog_allows_stock(change):
-            return "obsolete", "removed"
-        rows = load_local_stock_rows("stock")
+    if ink and os.environ.get("SDW_INK_CARRIED") == "1":
+        return "unverified", "ink_check_failed"
+    allowed = catalog_verdict(change, ink)
+    if allowed is None:
+        return "unverified", "catalog_unavailable"
+    if not allowed:
+        return "obsolete", "removed"
+    rows = load_local_stock_rows("ink" if ink else "stock")
     if rows is None:
         return "unverified", "missing_observation"
     row = observation_row(change, rows)
@@ -605,19 +624,28 @@ def merge_pending(fresh, pending, only=None):
     return out
 
 
-def fresh_changes(only=None, pending_path=None):
+def fresh_changes(only=None, pending_path=None, exclude=()):
     """New restock changes versus HEAD. only='stock' or only='ink' reads just that checker."""
     if only not in (None, "stock", "ink"):
         raise SystemExit("--only must be stock or ink")
-    fresh = []
+    fresh, blocked = [], []
+
+    def collect(rows, ink):
+        for row in without_pinged(rows, exclude):
+            allowed = catalog_verdict(row, ink)
+            if allowed is None:
+                blocked.append(row)
+            elif allowed:
+                fresh.append(row)
+
     if only != "ink":
         old, new = load_changes("data/changes.json", False)
-        fresh += [change for change in fresh_in_stock(old, new) if catalog_allows_stock(change)]
-    if only != "stock":
+        collect(fresh_in_stock(old, new), False)
+    if only != "stock" and os.environ.get("SDW_INK_CARRIED") != "1":
         ink_path = "data/inks/changes.json"
         if os.path.exists(ink_path):
             ink_old, ink_new = load_changes(ink_path, True)
-            fresh += [change for change in fresh_ink_in_stock(ink_old, ink_new) if catalog_allows_ink(change)]
+            collect(fresh_ink_in_stock(ink_old, ink_new), True)
     if pending_path and os.path.exists(pending_path):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import deliver_webhook
@@ -626,7 +654,14 @@ def fresh_changes(only=None, pending_path=None):
         except ValueError as exc:
             raise SystemExit(f"pending queue was not updated: {exc}") from exc
         fresh = merge_pending(fresh, pending, only=only)
-    return fresh
+    if blocked:
+        print(f"::warning::{len(blocked)} restock(s) held for catalog verification", file=sys.stderr)
+        if not pending_path:
+            raise SystemExit("Catalog unavailable and no pending queue was supplied")
+        delivery, doc = _pending_doc(pending_path)
+        delivery.hold_unsent(doc, blocked, reason="catalog unavailable")
+        delivery.save_pending(doc, pending_path)
+    return without_pinged(fresh, exclude)
 
 
 def main(argv=None):
@@ -692,13 +727,14 @@ def main(argv=None):
         return live_split_file(live_split, pending or "data/pending-webhooks.json")
     if args and args[0] == "--webhook":
         changes = json.load(open(args[1]))
+        if any(catalog_verdict(c, is_ink_change(c)) is not True for c in changes):
+            raise SystemExit("Restock batch no longer verified against the active catalog")
         run_at = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
         body = webhook_body(changes, run_at, test=os.environ.get("TEST_PING") == "true")
         json.dump(body, open(args[2], "w"))
         return 0
-    fresh = fresh_changes(only, pending_path=pending)
-    if exclude and os.path.exists(exclude):
-        fresh = without_pinged(fresh, json.load(open(exclude)))
+    sent = json.loads(Path(exclude).read_text()) if exclude and os.path.exists(exclude) else []
+    fresh = fresh_changes(only, pending_path=pending, exclude=sent)
     json.dump(fresh, open(args[0], "w"), indent=1)
     print(len(fresh))
     return 0

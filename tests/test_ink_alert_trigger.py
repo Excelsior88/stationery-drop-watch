@@ -61,6 +61,10 @@ class CliTests(unittest.TestCase):
             run("git", "commit", "-qm", "head", "--allow-empty")
             for name, obj in files.items():
                 (d / name).write_text(json.dumps(obj))
+            (d / "stores.json").write_text(json.dumps({"stores": [
+                {"id": "atlas", "products": files["data/changes.json"]}]}))
+            (d / "inks.json").write_text(json.dumps({"inks": [
+                {"id": "sailor-x", "listings": files["data/inks/changes.json"]}]}))
             out = d / "out.json"
             r = subprocess.run([sys.executable, str(ROOT / "scripts/new_in_stock.py"), str(out)], cwd=d, capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stderr)

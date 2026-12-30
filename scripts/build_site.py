@@ -58,7 +58,53 @@ def amazon_associate_note():
     return f'<p class="muted small">{AMAZON_ASSOCIATE_DISCLOSURE}</p>'
 
 stores = json.loads((ROOT / "stores.json").read_text())
+PUBLIC_STOCK_DROP = ("error", "available_variants", "total_variants", "status_held", "status_before_gone")
+
+# Never promote arbitrary diagnostics or new internal fields to a visitor feed.
+PUBLIC_LISTING = frozenset("""
+    store_id store canonical label type url section title checked_at first_seen status
+    status_since method gone first_seen_gone gone_confirmed official_note price_cents
+    price_max_cents currency robots_paused last_successful_at
+""".split())
+PUBLIC_INK = PUBLIC_LISTING | {"ink_id", "ink", "brand", "color", "available_variants", "total_variants"}
+PUBLIC_EVENT = frozenset("at from to store_id store label url section ink_id hidden".split())
+
+
+def project(record, fields):
+    return {k: v for k, v in record.items() if k in fields}
+
+
+def public_snapshot(raw, products, fields):
+    out = project(raw, {"run_started", "run_finished", "not_checked", "link_only"})
+    out["products"] = [project(row, fields) for row in products]
+    out["summary"] = catalog.recount(out["products"])
+    return out
+
+
+def public_stock(raw, stores_cfg=None):
+    stores_cfg = stores_cfg or stores
+    products = catalog.filter_stock_rows(raw.get("products") or [], stores_cfg)
+    return public_snapshot(raw, products, PUBLIC_LISTING)
+
+
+def align_for_build(public, path):
+    from observation_times import align_times, DeployRefused
+    try:
+        if align_times(public, path):
+            print(f"Using verified observation times from {path}")
+    except DeployRefused:
+        print(f"::warning::Unable to refresh {path}. The final freshness check still applies.")
+
+
+USE_LIVE_TIMES = os.environ.get("SDW_CODE_REBUILD") == "1"
 stock = json.loads((ROOT / "data/stock.json").read_text())
+if USE_LIVE_TIMES:
+    _published_stock = public_stock(stock)
+    align_for_build(_published_stock, "/data/stock.json")
+    stock.update({k: _published_stock[k] for k in ("run_started", "run_finished")})
+    for row, published in zip(catalog.filter_stock_rows(stock["products"], stores), _published_stock["products"]):
+        if "checked_at" in published:
+            row["checked_at"] = published["checked_at"]
 changes = json.loads((ROOT / "data/changes.json").read_text())
 picks = json.loads((ROOT / "content/editor_picks.json").read_text())
 
@@ -160,6 +206,15 @@ def _ink_load(name, default):
     f = ROOT / "data/inks" / name
     return json.loads(f.read_text()) if f.exists() else default
 INK_STOCK = _ink_load("stock.json", {"products": [], "run_started": None, "run_finished": None})
+INK_CARRIED = os.environ.get("SDW_INK_CARRIED") == "1"
+if USE_LIVE_TIMES or INK_CARRIED:
+    _rows = catalog.filter_ink_rows(INK_STOCK["products"], stores, INK_CFG)
+    _published_ink = public_snapshot(INK_STOCK, _rows, PUBLIC_INK)
+    align_for_build(_published_ink, "/data/inks/stock.json")
+    INK_STOCK.update({k: _published_ink[k] for k in ("run_started", "run_finished")})
+    for _original, _published in zip(_rows, _published_ink["products"]):
+        if "checked_at" in _published:
+            _original["checked_at"] = _published["checked_at"]
 INKS = {i["id"]: i for i in INK_CFG["inks"]}
 _INK_URLS = {l["url"] for i in INK_CFG["inks"] for l in i["listings"]}
 _STORE_IDS = {x["id"] for x in stores["stores"]}
@@ -174,6 +229,13 @@ INK_RETIRED = {k: v for k, v in _ink_load("retired.json", {}).items() if k in IN
 INK_SLUG = "limited-edition-fountain-pen-ink"
 INK_NAV = "Limited inks"
 INK_LIVE = bool(INK_ROWS)
+
+def ink_delay_notice():
+    if not INK_CARRIED:
+        return ""
+    return ('<p class="muted" role="status">The latest ink check failed. '
+            f'Ink availability was last checked {time_tag(INK_STOCK["run_finished"])}. '
+            'Confirm availability at the shop.</p>')
 
 # Lamy special and limited edition release calendar (lamy.json, owner-approved design Nov 23, 2026). A resource page, not a
 # restock tracker: it is not in NAV_TRACKERS or the tracker count, and no script requests any shop for it. Pens, dates,
@@ -2916,6 +2978,7 @@ def build_index():
   <h1>Never miss a stationery restock.</h1>
   <p class="lede">Search live stock for Hobonichi, dot grid journals, notebooks, Field Notes, planners and inks.</p>
   <p class="stat-strip">{tracker_count_label()} · {N_STORES} shops · Checked {CHECK_FREQ} · {scan_html}</p>
+  {ink_delay_notice()}
   {find_bar()}
   {category_quick_links()}
   {how_we_check(scan_rows)}
@@ -10957,6 +11020,7 @@ def build_inks():
 <section class="hero">
   {eyebrow("Limited-edition fountain pen ink", nshops(len(shops)), f"{N_STORES} across all trackers", f"checked {CHECK_FREQ}")}
   <h1>Limited-edition fountain pen ink tracker</h1>
+  {ink_delay_notice()}
   {stock_answer_html(ls, INK_STOCK.get("run_finished"))}
   {LISTINGS_JUMP}
   <p class="lede">{E(INK_INTRO)}</p>
@@ -11032,6 +11096,7 @@ def build_ink_brand(brand):
 <section class="hero hero-compact">
   {eyebrow("Limited-edition fountain pen ink", nshops(len({r['store_id'] for r in rows})), f"checked {CHECK_FREQ}")}
   <h1>{E(name)} limited-edition fountain pen inks</h1>
+  {ink_delay_notice()}
   {stock_answer_html(rows, INK_STOCK.get("run_finished"))}
   <p class="lede">{E(ink_brand_lede(brand, rows, inks))}</p>
   {signup_for(section="inks", compact=True)}
@@ -11292,19 +11357,9 @@ def build_takedown_notice(slug, noindex=False):
 # which the alert gate uses to spot a variant row whose URL lost its ?variant= id). Dropped: the checker's
 # per-row error text, its variant counts, and status_held and status_before_gone (the pre-gap status, only while a row is unknown).
 # The full file stays in data/ for the build, tests and checker.
-PUBLIC_STOCK_DROP = ("error", "available_variants", "total_variants", "status_held", "status_before_gone")
-
-def public_stock(raw, stores_cfg=None):
-    stores_cfg = stores_cfg or stores
-    products = catalog.filter_stock_rows(raw.get("products") or [], stores_cfg)
-    out = {k: v for k, v in raw.items() if k != "products"}
-    out["products"] = [{k: v for k, v in row.items() if k not in PUBLIC_STOCK_DROP} for row in products]
-    out["summary"] = catalog.recount(out["products"])
-    return out
-
 def publish_stock_data():
-    raw = json.loads((ROOT / "data/stock.json").read_text())
-    (SITE / "data/stock.json").write_text(json.dumps(public_stock(raw), indent=1, ensure_ascii=False) + "\n")
+    public = _published_stock if USE_LIVE_TIMES else public_stock(json.loads((ROOT / "data/stock.json").read_text()))
+    (SITE / "data/stock.json").write_text(json.dumps(public, indent=1, ensure_ascii=False) + "\n")
 
 
 def publish_ink_data():
@@ -11320,14 +11375,11 @@ def publish_ink_data():
     if stock_p.exists():
         stock = json.loads(stock_p.read_text())
         products = catalog.filter_ink_rows(stock.get("products") or [], stores, INK_CFG)
-        stock["products"] = products
-        # Summary in data/inks/stock.json counts every checked row, including hidden pending finds.
-        # Recount from the rows this file actually writes, so the public totals match the array.
-        stock["summary"] = catalog.recount(products)
+        stock = _published_ink if USE_LIVE_TIMES or INK_CARRIED else public_snapshot(stock, products, PUBLIC_INK)
         (out / "stock.json").write_text(json.dumps(stock, indent=1, ensure_ascii=False) + "\n")
     if changes_p.exists():
         # Historical retention: keep non-hidden ink events even if the listing later left the catalog.
-        changes = [c for c in json.loads(changes_p.read_text()) if catalog.ink_history_eligible(c)]
+        changes = [project(c, PUBLIC_EVENT) for c in json.loads(changes_p.read_text()) if catalog.ink_history_eligible(c)]
         (out / "changes.json").write_text(json.dumps(changes, indent=1, ensure_ascii=False) + "\n")
 
 
@@ -11699,7 +11751,7 @@ def main():
         json.dumps(search_index(), ensure_ascii=False, separators=(",", ":")) + "\n")
     # Published feed: same active filtering as the pages (takedowns, untracked URLs, link-only shops).
     # data/changes.json keeps the checker's full history; this public copy is the active feed.
-    (SITE / "data/changes.json").write_text(json.dumps(changes, indent=1, ensure_ascii=False))
+    (SITE / "data/changes.json").write_text(json.dumps([project(c, PUBLIC_EVENT) for c in changes], indent=1, ensure_ascii=False))
     publish_ink_data()
     (SITE / "index.html").write_text(build_index())
     (SITE / HOBO_TRACKER).mkdir(parents=True, exist_ok=True)
