@@ -1274,5 +1274,16 @@
   "from": "sold_out",
   "to": "in_stock",
   "ink_id": "fwp-eightfold-fortune-20ml"
+ },
+ {
+  "at": "2026-12-30T21:16:19+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "Ferris Wheel Press - Harry Potter Carousel Fountain Pen & Ink Set - Slytherin (Limited Edition)",
+  "url": "https://www.buchanst.com/products/ferris-wheel-press-harry-potter-carousel-fountain-pen-ink-set-slytherin-limited-edition",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "fwp-harry-potter-sets"
  }
 ]
