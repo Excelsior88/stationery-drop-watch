@@ -14,8 +14,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: ink-discovery
+  group: sdw-retailer-checks
   cancel-in-progress: false
+  queue: max
 
 jobs:
   discover:
