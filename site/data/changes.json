@@ -20666,5 +20666,24 @@
   "url": "https://www.dromgooles.com/products/hobonichi-a5-cousin-cover-only-yoshie-watanabe-petit-bloom",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-30T23:28:08+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Hobonichi · Hiroko Kubota graph notebook A5",
+  "url": "https://www.thepapermouse.com/products/hobonichi-graph-notebook-hiroko-kubota-another-night-of-falling-star-sparklers?variant=47581549822181",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-30T23:27:07+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "A5 5-year cover · Hiroko Kubota: The Sea's Dream at Dawn",
+  "url": "https://www.thejournalshop.com/products/hobonichi-hiroko-kubota-the-sea-s-dream-at-dawn-large-5-year-techo",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
