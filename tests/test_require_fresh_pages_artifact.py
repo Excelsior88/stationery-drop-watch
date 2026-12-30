@@ -250,7 +250,7 @@ class FreshArtifactTests(unittest.TestCase):
     def test_workflow_cannot_fall_back_to_checked_in_stock(self):
         workflow = (ROOT / ".github" / "workflows" / "cloudflare-pages.yml").read_text()
         checker = (ROOT / ".github" / "workflows" / "check-and-deploy.yml").read_text()
-        self.assertIn("conclusion == 'success'", workflow)
+        self.assertIn("inputs.result == 'success'", workflow)
         self.assertNotIn("!= 'cancelled'", workflow)
         self.assertNotIn("build_site.py", workflow)
         self.assertNotIn("continue-on-error", workflow)
@@ -259,8 +259,10 @@ class FreshArtifactTests(unittest.TestCase):
         self.assertNotIn("github.sha", workflow)
         self.assertIn("require_fresh_pages_artifact.py preflight", workflow)
         self.assertIn("require_fresh_pages_artifact.py accept artifact/artifact.tar out", workflow)
-        self.assertEqual(workflow.count("DEPLOY_TRIGGER: ${{ github.event.workflow_run.event }}"), 2)
-        self.assertIn("run-id: ${{ github.event.workflow_run.id }}", workflow)
+        self.assertIn("DEPLOY_TRIGGER: ${{ github.event_name }}", workflow)
+        self.assertIn("artifact-ids: ${{ inputs.artifact_id }}", workflow)
+        self.assertNotIn("github.event.workflow_run", workflow)
+        self.assertNotIn("run-id: ${{", workflow)
         self.assertIn("python scripts/checker.py", checker)
         self.assertNotIn("checked-in data/stock.json", (ROOT / "scripts" / "require_fresh_pages_artifact.py").read_text())
 
@@ -385,7 +387,7 @@ class FreshArtifactTests(unittest.TestCase):
         self.assertIn("require_fresh_pages_artifact.py current out", workflow)
         self.assertLess(workflow.index("require_fresh_pages_artifact.py current out"),
                         workflow.index("pages deploy out"))
-        self.assertEqual(workflow.count("steps.current.outputs.superseded == 'false'"), 2)
+        self.assertEqual(workflow.count("steps.current.outputs.superseded == 'false'"), 3)
         self.assertIn("site/data/build-source.json", checker)
         self.assertIn("tested_sha", checker)
         self.assertLess(checker.index("site/data/build-source.json"), checker.index("upload-pages-artifact"))

@@ -107,3 +107,38 @@ In the Pages project, add a Durable Object binding named `MANAGE_LINK_LIMITER` p
 The function selects a limiter object by HMAC of the normalized address and reserves a slot before looking up the subscriber. At most three requests per address are admitted in a rolling hour. Over-limit requests receive the normal generic reply. Used-link markers use a separate object name (`used:` plus the random nonce) so they do not share limiter state. A missing, unavailable, or hanging limiter prevents new sends and management-link opens or saves with HTTP 503. Verify delivery to an owner-controlled inbox after setup.
 
 **Deploy the updated Worker first**, even if the binding already exists. Its successful responses include `X-SDW-Link-Result` with `reserved`, `unused`, or `consumed` for the corresponding operation. Updated Pages Functions reject a bare 204 with HTTP 503 and use an internal PUT for claims so older Workers reject the operation before modifying state. The new Worker also accepts the previous POST during rollout. If a link expires during a save, the Worker returns 410 and Pages shows the expired-link message. Missing limiter bindings are recorded in the token KV namespace when available, using the same 30-day failure records as runtime errors.
+
+### Publication timing
+
+The production checker holds one queue slot through the final Pages upload.
+After tests and the checker succeed on main, it calls the local Pages workflow
+with the immutable artifact ID from this attempt. There is no second scheduled
+publisher. A diagnostic, blocked check or absent artifact cannot publish.
+A failed-job-only retry cannot promote a previous attempt's artifact. Inspect
+the live build before considering a retry. Use the next normal validated check
+for fresh observations. The existing Pages project must already exist.
+
+In the checker run, inspect **publish / deploy** and **Deploy (Direct Upload)**.
+The following step compares the live build record and both feeds to the uploaded
+files, then records their age in the run summary. A check-to-live age over five
+minutes warns on normal scans. A failed confirmation fails the job and never
+repeats the upload or sends any alert. An upload can have succeeded even when
+confirmation fails. A skipped upload is never proof of recovery.
+
+#### If Direct Upload succeeds but confirmation fails
+
+Manually check the public site before any retry. Use the artifact ID from this
+attempt and the **Deploy (Direct Upload)** log. A successful upload can take
+time to appear on all three public URLs.
+
+1. Compare the [live build](https://stationerydropwatch.com/data/build-source.json)
+   with the artifact's `data/build-source.json`. Check both `sha` and `tested_sha`.
+2. Refresh [stock](https://stationerydropwatch.com/data/stock.json) and
+   [ink](https://stationerydropwatch.com/data/inks/stock.json) without the browser
+   cache. Compare each `run_finished` and the complete JSON with the artifact.
+   Timestamp-only updates can share a commit.
+3. If all three match, record that confirmation lagged. If a newer verified
+   upload is live, keep it. In either case, do not redeploy. For a missing,
+   mixed or older result, record the run URL, revisions and both timestamps,
+   report the discrepancy and follow the next normal validated check. Never
+   force an upload, reuse the old artifact or replay alerts to clear a failure.

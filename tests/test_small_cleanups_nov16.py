@@ -77,7 +77,9 @@ class WorkflowNode24Tests(unittest.TestCase):
         node = self._step(self.cf["jobs"]["deploy"]["steps"], "actions/setup-node@v7")
         self.assertEqual(node["with"]["node-version"], "22")
         download = self._step(self.cf["jobs"]["deploy"]["steps"], "actions/download-artifact@v8")
-        self.assertEqual(download["with"]["name"], "github-pages")
+        self.assertEqual(download["with"]["artifact-ids"], "${{ inputs.artifact_id }}")
+        self.assertNotIn("github-token", download["with"])
+        self.assertNotIn("run-id", download["with"])
         self.assertEqual(download["with"]["path"], "artifact")
 
 
