@@ -20457,5 +20457,15 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-30T14:35:49+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Cherry",
+  "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-softcover-pocket-a6-cherry?variant=49927081132275",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
