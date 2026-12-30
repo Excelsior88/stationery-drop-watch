@@ -410,17 +410,23 @@
       if (!btn.getAttribute("data-alert-text")) btn.setAttribute("data-alert-text", (btn.textContent || "").trim() || "Add to watchlist");
       const idle = btn.getAttribute("data-alert-text") || "Add to watchlist";
       btn.setAttribute("aria-pressed", on ? "true" : "false");
+      const label = btn.getAttribute("data-alert-label") || id;
+      btn.setAttribute("aria-label", on ? "On watchlist: " + label : idle + ": " + label);
+      if (on) btn.setAttribute("aria-disabled", "true");
+      else btn.removeAttribute("aria-disabled");
       btn.classList.toggle("is-added", on);
       btn.textContent = on ? "On watchlist" : idle;
-      if (on && !btn.parentElement.querySelector(".watch-remove-inline")) {
+      const extra = Array.from(btn.parentElement.querySelectorAll(".watch-remove-inline"))
+        .find(el => el.getAttribute("data-remove-item") === id);
+      if (on && !extra) {
         const remove = document.createElement("button");
         remove.type = "button";
         remove.className = "watch-remove-inline";
         remove.setAttribute("data-remove-item", id);
+        remove.setAttribute("aria-label", "Remove " + label + " from watchlist");
         remove.textContent = "Remove";
         btn.after(remove);
       } else if (!on) {
-        const extra = btn.parentElement && btn.parentElement.querySelector('.watch-remove-inline[data-remove-item="' + id + '"]');
         if (extra) extra.remove();
       }
     });
@@ -1666,6 +1672,9 @@
     const removeWatchedItem = (item, fromEl) => {
       const idx = watchedItems.findIndex(it => it.id === item);
       if (idx < 0) return;
+      const original = fromEl && fromEl.parentElement &&
+        Array.from(fromEl.parentElement.querySelectorAll("[data-alert-item]"))
+          .find(el => el.getAttribute("data-alert-item") === item);
       watchedItems.splice(idx, 1);
       saveDraftWatch();
       document.querySelectorAll("[data-alert-item]").forEach(btn => {
@@ -1674,7 +1683,8 @@
         if (note) note.remove();
       });
       renderWatch();
-      const next = document.querySelector("[data-alert-item='" + item + "']")
+      const next = (original && original.isConnected && original)
+        || Array.from(document.querySelectorAll("[data-alert-item]")).find(el => el.getAttribute("data-alert-item") === item)
         || (fromEl && fromEl.parentElement && fromEl.parentElement.querySelector("button"))
         || document.querySelector(".item-watch-chip button, [data-alert-item]");
       if (next) next.focus({ preventScroll: true });
@@ -1690,6 +1700,7 @@
       const trigger = ev.target.closest && ev.target.closest("[data-alert-item]");
       if (trigger) {
         ev.preventDefault();
+        if (trigger.getAttribute("aria-disabled") === "true") return;
         addWatchedItem(trigger.getAttribute("data-alert-item") || "", trigger.getAttribute("data-alert-label") || "", trigger);
         return;
       }

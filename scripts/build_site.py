@@ -2145,7 +2145,8 @@ def hero_facts(ls):
     A zero stays on the tile. Every page shows the same five tiles."""
     s = {k: sum(p["status"] == k for p in ls) for k in ("in_stock", "preorder", "sold_out", "coming_soon", "unknown")}
     tracked, checked_shops, _ = shop_sets(ls)
-    return f'''<div class="stats five">
+    return f'''<p class="listing-count-label">Shop listings by status</p>
+  <div class="stats five" role="group" aria-label="Shop listings by status">
     <div><b>{s["in_stock"]}</b><span>in stock</span></div>
     <div><b>{s["preorder"]}</b><span>preorder</span></div>
     <div><b>{s["sold_out"]}</b><span>sold out</span></div>
@@ -4232,6 +4233,7 @@ def build_book_page(book):
         ld=(crumbs_ld(("shop/", "Shop"), (fname, book["crumb"])), _book_jsonld(book), _book_faq_ld(book)))
 
 def build_about():
+    alert_trackers = names_and(["Hobonichi"] + [SECTIONS[k]["name"] for k in LIVE] + (["limited-edition inks"] if INK_LIVE else []))
     n_checked = N_STORES  # same count as the FAQ and footer: shops the checker actually checks
     body = f"""
 <article class="prose">
@@ -4249,7 +4251,7 @@ def build_about():
 <p>Stationery Drop Watch is operated by Stationery Drop Watch LLC, a Michigan limited liability company.</p>
 </section>
 <h2>How it works</h2>
-<p>A small script visits the public product pages of {n_checked} stores {CHECK_FREQ}, at a polite pace and following each store's robots.txt. It reads whether each listing can be bought right now. On a sold-out Hobonichi Store row, a short note passes on what Hobonichi's own store data says: a restock is planned, a restock is undecided, or sales have ended. Each brand family has its own section, never mixed: the <a href="{HOBO_TRACKER}">Hobonichi tracker</a> (the official store and independent shops){"".join(f', <a href="{SECTIONS[k]["slug"]}/">{E(SECTIONS[k]["name"])}</a> ({E(shop_names(k))})' for k in LIVE)}{f', and <a href="{INK_SLUG}/">limited-edition and anniversary fountain pen inks</a> (Diamine, Sailor, Robert Oster, Wearingeul and Ferris Wheel Press, only at shops on each brand\'s own dealer list)' if INK_LIVE else ''}.{f' Separately, our <a href="{LAMY_SLUG}/">Lamy release calendar</a> lists Lamy&#x27;s special and limited edition pens, when each was first listed, and the authorized shops that sell them. It is not a tracker, and we don&#x27;t check stock on those links.' if LAMY_LIVE else ''} When a sold-out Hobonichi, dot grid journal, everyday notebook, Field Notes or limited-edition ink listing becomes available again, it shows up in <a href="index.html#restocked">Recent restocks</a>. Restocks from the Hobonichi, dot grid journal, limited-edition ink, everyday notebook and Field Notes trackers also go out by email to the people who picked that tracker. Ink restocks show on the inks page.</p>
+<p>A small script visits the public product pages of {n_checked} stores {CHECK_FREQ}, at a polite pace and following each store's robots.txt. It reads whether each listing can be bought right now. On a sold-out Hobonichi Store row, a short note passes on what Hobonichi's own store data says: a restock is planned, a restock is undecided, or sales have ended. Each brand family has its own section, never mixed: the <a href="{HOBO_TRACKER}">Hobonichi tracker</a> (the official store and independent shops){"".join(f', <a href="{SECTIONS[k]["slug"]}/">{E(SECTIONS[k]["name"])}</a> ({E(shop_names(k))})' for k in LIVE)}{f', and <a href="{INK_SLUG}/">limited-edition and anniversary fountain pen inks</a> (Diamine, Sailor, Robert Oster, Wearingeul and Ferris Wheel Press, only at shops on each brand\'s own dealer list)' if INK_LIVE else ''}.{f' Separately, our <a href="{LAMY_SLUG}/">Lamy release calendar</a> lists Lamy&#x27;s special and limited edition pens, when each was first listed, and the authorized shops that sell them. It is not a tracker, and we don&#x27;t check stock on those links.' if LAMY_LIVE else ''} Restock emails cover {E(alert_trackers)}. You choose which trackers to follow. See <a href="index.html#restocked">Recent restocks</a> for new availability and the inks page for ink restocks.</p>
 <p>We only show what the stores report. If a check fails, we say so instead of guessing.</p>
 <p>Clip, the paper clip with the magnifying glass on our <a href="index.html">home page</a>, is the site's mascot.</p>
 {TIP_ABOUT}
@@ -8956,7 +8958,7 @@ REPORTS_SLUG = "reports"
 REPORT_NOV_SLUG = "reports/2026-11"
 REPORT_NOV_PUBLISHED = "2026-12-23"
 REPORT_NOV_TITLE = "November 2026 Restock Report: Sellout Speed"
-REPORT_NOV_DESC = "November 2026: 110 restocks across tracked stationery shops. The median restock sold out in 2.75 hours, and 35% were gone within an hour."
+REPORT_NOV_DESC = "In November 2026, 110 restocks began. For the 94 cycles that ended that month, the median time in stock was 2.75 hours and 35% ended within an hour."
 REPORT_HUB_TITLE = "Monthly Restock Report"
 REPORT_HUB_DESC = "Monthly restock speed and availability reports from our public tracker log. Official brand stores and independent shops as a group."
 CC_BY_40 = "https://creativecommons.org/licenses/by/4.0/"
@@ -8969,7 +8971,7 @@ REPORT_NOV_CITE = ("Source: Stationery Drop Watch LLC, Monthly Restock Report �
                    "Summary dataset and charts licensed under CC BY 4.0.")
 # Published November 2026 figures already on /reports/2026-11/. The page does not state a November shop count.
 REPORT_NOV_DATASET_DESC = ("November 2026 restock summary from Stationery Drop Watch: 350 status changes, "
-                           "110 restocks, 94 completed restock-to-sellout cycles, and a median time in stock of 2.75 hours.")
+                           "110 restocks began. The 94 completed restock-to-sellout cycles ending in November had a median time in stock of 2.75 hours.")
 REPORT_NOV_DISTRIBUTION = [
     {"@type": "DataDownload",
      "name": "November 2026 restock summary (CSV)",
@@ -8980,7 +8982,7 @@ REPORT_NOV_DISTRIBUTION = [
      "encodingFormat": "application/json",
      "contentUrl": REPORT_NOV_RAW_BASE + "/sdw-restock-summary-2026-11.json"},
     {"@type": "DataDownload",
-     "name": "November 2026 anonymized restock events (CSV)",
+     "name": "November 2026 restock events with shop names omitted (CSV)",
      "encodingFormat": "text/csv",
      "contentUrl": REPORT_NOV_RAW_BASE + "/sdw-restock-events-2026-11.csv"},
 ]
@@ -9089,14 +9091,14 @@ def build_report_november():
 {crumbs((REPORTS_SLUG + "/", "Reports"), (fname, "November 2026"))}
 {eyebrow("Monthly Restock Report", "Issue #1", "November 2026")}
 <h1>November 2026 Restock Report</h1>
-<p class="lede"><strong>Across the shops we track, the typical November restock was gone in 2.75 hours, and 35% sold out within an hour.</strong> Issue #1 of the Stationery Drop Watch Monthly Restock Report. Most of November's data comes from Nov 10–30, because early-November checks were less frequent.</p>
+<p class="lede"><strong>The 94 restock cycles that ended in November lasted a median of 2.75 hours. About 35% ended within an hour.</strong> Issue #1 of the Stationery Drop Watch Monthly Restock Report. Most of November's data comes from Nov 10–30, because early-November checks were less frequent.</p>
 <div class="kpi-strip">
-  <div><strong>110</strong><span>restocks detected</span></div>
-  <div><strong>94</strong><span>restock-to-sellout cycles</span></div>
+  <div><strong>110</strong><span>restocks began</span></div>
+  <div><strong>94</strong><span>cycles ended</span></div>
   <div><strong>2.75 h</strong><span>median time in stock</span></div>
   <div><strong>35.1%</strong><span>gone within 1 hour</span></div>
 </div>
-<p>Our checker logged 350 status changes in November, 110 of them restocks. We could follow 94 of those restocks until they sold out again; each is a restock-to-sellout cycle, and the speed numbers below use them.</p>
+<p>Our checker logged 350 status changes in November, 110 of them restocks. Of those 110 restocks, 93 sold out in November. One more began in October and sold out in November. The speed figures cover all 94 cycles that ended in November.</p>
 <p>61% of cycles were gone within 4 hours and 81% within a day. A few long cycles pull the average up to 27.6 hours, so we use the median.</p>
 <h2>How quickly restocks sold out</h2>
 {speed}
@@ -9123,7 +9125,7 @@ def build_report_november():
 <p>To hear when something comes back, <a href="/follow/">sign up for free restock emails</a>. You can choose instant alerts or one daily roundup at 8:30 PM ET.</p>
 <h2>How we measured</h2>
 <section class="card report-method">
-  <p><strong>How we measured:</strong> Stationery Drop Watch checks public product pages at authorized stationery shops about every 30 minutes. A "restock" is a change to in stock, and a cycle ends at the next change away from in stock on the same listing, timed at the check that detected it. Times are accurate to within about ±30 minutes, and brief in-stock periods between checks can be missed. Cycles detected less than 30 minutes apart are reported as "under 30 minutes". We record whether a listing could be bought, not how many units were available or sold. Period: November 1–30, 2026 (UTC calendar month). Sample: 94 completed restock-to-sellout cycles across 43 listings. This report covers our Hobonichi and dot grid journal log; limited-edition inks are logged separately.</p>
+  <p><strong>How we measured:</strong> Stationery Drop Watch checks public product pages at authorized stationery shops about every 30 minutes. A "restock" is a change to in stock, and a cycle ends at the next change away from in stock on the same listing, timed at the check that detected it. Durations measure time between detections. Gaps can exceed 30 minutes and short restocks can be missed. Cycles detected less than 30 minutes apart are reported as "under 30 minutes". We record whether a listing could be bought, not how many units were available or sold. Period: November 1–30, 2026 (UTC calendar month). Sample: 94 completed restock-to-sellout cycles across 43 listings. This report covers our Hobonichi and dot grid journal log; limited-edition inks are logged separately.</p>
   <p><strong>Coverage note:</strong> Early November checks were less frequent, and most November events were recorded from Nov 10–30 (338 of 350). Until Nov 3 our checker ran hourly, and many of those runs were missed. Also, 72 historical November events were later removed from the public log when certain product lines were taken down, delisted items were retired, or shops became link-only. Figures come from the live public log as fetched on Dec 23, 2026; older copies may show different counts.</p>
   <p>Official brand stores and independent shops are reported separately or as groups; individual independent shops are not ranked. Stationery Drop Watch is independent and not affiliated with any brand or shop mentioned.</p>
 </section>
@@ -9131,7 +9133,8 @@ def build_report_november():
 <section class="card" id="cite-this-data">
   <h2>Cite this data</h2>
   <p>{E(REPORT_NOV_CITE)}</p>
-  <p>Download the anonymized November 2026 CSV and JSON dataset on <a href="{REPORT_NOV_DATASETS_FOLDER}">GitHub</a>.</p>
+  <p>Shop names and URLs are omitted. Matching product details and timestamps to the public tracker may identify shops.</p>
+  <p>Download the November 2026 CSV and JSON dataset on <a href="{REPORT_NOV_DATASETS_FOLDER}">GitHub</a>.</p>
 </section>
 <p class="muted"><em>Data as of Dec 23, 2026. Next issue: December 2026.</em></p>
 </article>"""
@@ -9159,7 +9162,7 @@ def build_reports_index():
 <p class="lede">Stationery Drop Watch publishes monthly restock speed and availability reports from its public tracker log. Official brand stores and independent shops are shown as groups. Independent shops are never ranked against each other.</p>
 <ul class="guide-list">
   <li><a href="/{REPORT_NOV_SLUG}/"><strong>Issue #1 · November 2026 Restock Report</strong><br>
-  <span class="muted">110 restocks, 2.75 h median time in stock, 35% gone within 1 hour.</span></a></li>
+  <span class="muted">110 restocks began. Of the 94 cycles that ended, 35% closed within 1 hour. Median time in stock was 2.75 h.</span></a></li>
 </ul>
 <p class="muted">Issue #2 (December 2026) will follow in early January.</p>
 {report_license_note(github_repo=True)}
@@ -10385,7 +10388,7 @@ def build_llms_txt(updated=None):
     L += ["", "## About the site", "",
           f"- [Guides index]({url_for('guides/')}): short guides for choosing and finding stationery that sells out.",
           f"- [Monthly Restock Report]({url_for(REPORTS_SLUG + '/')}): monthly restock speed and availability from the public tracker log.",
-          f"- [November 2026 Restock Report]({url_for(REPORT_NOV_SLUG + '/')}): Issue #1. 110 restocks, 2.75 h median time in stock, 35% gone within 1 hour.",
+          f"- [November 2026 Restock Report]({url_for(REPORT_NOV_SLUG + '/')}): Issue #1. 110 restocks began. Of the 94 cycles that ended, 35% closed within 1 hour. Median time in stock was 2.75 h.",
           f"- [Follow us]({url_for('follow/')}): restock alerts and planner news.",
           f"- [Sold out everywhere]({url_for(SOLDOUT_SLUG + '/')}): items no shop we track has in stock or on preorder, each linked to its restock page.",
           f"- [About]({url_for('about/')})",
@@ -10566,13 +10569,18 @@ def build_shop():
 {eyebrow("Shop", "made by Stationery Drop Watch")}
 <h1>{SHOP_NAME}</h1>
 <p class="lede">{E(lede)}</p>
+<nav class="shop-formats" aria-label="Shop by format">
+  <a href="#printed-books">Printed books</a>
+  <a href="#printable-pdfs">Printable PDFs</a>
+  <a href="#classroom-printables">Classroom printables</a>
+</nav>
 {print_drop_card()}
-<h2>Printed planners and journals on Amazon</h2>
+<h2 id="printed-books">Printed planners and journals on Amazon</h2>
 {amz_intro}
 <ul class="shop-list">{amz}</ul>
 {shop_specs_html()}
 {bookish_card()}
-<h2>Printable PDFs on Etsy</h2>
+<h2 id="printable-pdfs">Printable PDFs on Etsy</h2>
 {etsy_intro}<ul class="shop-list">{etsy}</ul>
 <h2 id="classroom-printables">Classroom printables on Teachers Pay Teachers</h2>
 <p class="muted">{E(tpt_intro)}</p>
@@ -10785,7 +10793,8 @@ def ink_hero_facts(ls):
     tracked, checked_shops, _ = shop_sets(ls)
     when = INK_STOCK.get("run_finished")
     last = f'{scan_completed_html(when)} · ' if when else ""
-    return f'''<div class="stats five">
+    return f'''<p class="listing-count-label">Shop listings by status</p>
+  <div class="stats five" role="group" aria-label="Shop listings by status">
     <div><b>{s["in_stock"]}</b><span>in stock</span></div>
     <div><b>{s["preorder"]}</b><span>preorder</span></div>
     <div><b>{s["sold_out"]}</b><span>sold out</span></div>

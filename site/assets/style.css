@@ -1355,3 +1355,12 @@ nav a{white-space:nowrap}
   table.stock.where-tracked time,
   table.stock.restock-recent time{white-space:normal}
 }
+
+/* Let long citation URLs wrap inside the report card on narrow screens. */
+.report #cite-this-data{min-width:0;overflow-wrap:anywhere}
+.shop-formats{display:flex;gap:.45rem;flex-wrap:wrap;margin-block:1rem}
+.shop-formats a{display:inline-flex;align-items:center;min-height:44px;padding:.25rem .8rem;border:1px solid currentColor;border-radius:2rem;font-weight:600}
+.shop-formats a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.shop #printed-books,.shop #printable-pdfs,.shop #classroom-printables{scroll-margin-top:calc(var(--mast,0px) + 1rem)}
+.listing-count-label{margin:1.2rem 0 .4rem;font-weight:650;font-size:.95rem}
+.alert-item-btn[aria-disabled="true"]{cursor:default}

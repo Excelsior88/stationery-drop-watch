@@ -157,7 +157,7 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertIn('href="https://www.amazon.com/dp/B0HPBDNS7F?tag=sdwbooks-20"', blush)
         self.assertIn("data-own-product", blush[blush.find("Also comes in"):])
         # The 8.5x11 hardcover is no longer a featured Amazon card, only the note link.
-        amazon = self.shop.split("<h2>Printable PDFs on Etsy</h2>", 1)[0].split('<h2 id="sizes-and-formats">', 1)[0]
+        amazon = self.shop.split('<h2 id="printable-pdfs">Printable PDFs on Etsy</h2>', 1)[0].split('<h2 id="sizes-and-formats">', 1)[0]
         self.assertNotIn("/assets/books/B0HPBDNS7F.jpg", amazon)
         self.assertNotIn("/assets/shop/inside/B0HPBDNS7F-", amazon)
         self.assertEqual(amazon.count("https://www.amazon.com/dp/B0HPBDNS7F"), 1)
@@ -193,7 +193,7 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertIn('href="https://www.amazon.com/dp/B0HP9PXSR1?tag=sdwbooks-20"', mens)
         self.assertIn("data-own-product", mens[mens.find("Also comes in"):])
         # The 8.5x11 paperback is no longer a featured Amazon card, only the note link.
-        amazon = self.shop.split("<h2>Printable PDFs on Etsy</h2>", 1)[0].split('<h2 id="sizes-and-formats">', 1)[0]
+        amazon = self.shop.split('<h2 id="printable-pdfs">Printable PDFs on Etsy</h2>', 1)[0].split('<h2 id="sizes-and-formats">', 1)[0]
         self.assertNotIn("/assets/books/B0HP9PXSR1.jpg", amazon)
         self.assertNotIn("/assets/shop/inside/B0HP9PXSR1-", amazon)
         self.assertEqual(amazon.count("https://www.amazon.com/dp/B0HP9PXSR1"), 1)
@@ -211,7 +211,7 @@ class ShopSeeInsideTests(unittest.TestCase):
         # The 6x9 edition is only the "Also available in 6x9" note link, like the 8.5x11 planners.
         self.assertIn('Also available in <a href="https://www.amazon.com/dp/B0HQ5TLDK3?tag=sdwbooks-20" data-own-product', habit)
         self.assertIn(">6x9 paperback</a>", habit)
-        amazon = self.shop.split("<h2>Printable PDFs on Etsy</h2>", 1)[0].split('<h2 id="sizes-and-formats">', 1)[0]
+        amazon = self.shop.split('<h2 id="printable-pdfs">Printable PDFs on Etsy</h2>', 1)[0].split('<h2 id="sizes-and-formats">', 1)[0]
         self.assertEqual(amazon.count("https://www.amazon.com/dp/B0HQ5TLDK3"), 1)
         self.assertNotIn("/assets/books/B0HQ5TLDK3.jpg", amazon)
         self.assertNotIn("/assets/shop/inside/B0HQ5TLDK3-", amazon)
@@ -427,17 +427,17 @@ class ShopSeeInsideTests(unittest.TestCase):
         self.assertNotIn("<details class=\"shop-inside\" open", seasonal)
         self.assertNotIn("Seasonal Reset Dashboards", self.home)
 
-        etsy_at = self.shop.find("<h2>Printable PDFs on Etsy</h2>")
+        etsy_at = self.shop.find('<h2 id="printable-pdfs">Printable PDFs on Etsy</h2>')
         tpt_at = self.shop.find('<h2 id="classroom-printables">Classroom printables on Teachers Pay Teachers</h2>')
         etsy_section = self.shop[etsy_at:tpt_at]
         self.assertLess(etsy_section.find("The Holiday Planner Pages"), etsy_section.find("Happy Mail &amp; Washi Club"))
         self.assertLess(etsy_section.find("Happy Mail &amp; Washi Club"), etsy_section.find("Seasonal Reset Dashboards &amp; Slip Pocket"))
 
     def test_etsy_and_amazon_detail_lists_are_behind_a_collapsed_details_toggle(self):
-        etsy_at = self.shop.find("<h2>Printable PDFs on Etsy</h2>")
+        etsy_at = self.shop.find('<h2 id="printable-pdfs">Printable PDFs on Etsy</h2>')
         tpt_at = self.shop.find('<h2 id="classroom-printables">Classroom printables on Teachers Pay Teachers</h2>')
         etsy_section = self.shop[etsy_at:tpt_at]
-        amazon_section = self.shop.split("<h2>Printable PDFs on Etsy</h2>", 1)[0]
+        amazon_section = self.shop.split('<h2 id="printable-pdfs">Printable PDFs on Etsy</h2>', 1)[0]
         tpt_section = self.shop[tpt_at:]
         etsy_titles = [
             "2027 Printable Planner, Blush",
@@ -509,7 +509,7 @@ class ShopSeeInsideTests(unittest.TestCase):
 
         from PIL import Image
         store = "https://www.teacherspayteachers.com/store/stationery-drop-watch"
-        etsy_at = self.shop.find("<h2>Printable PDFs on Etsy</h2>")
+        etsy_at = self.shop.find('<h2 id="printable-pdfs">Printable PDFs on Etsy</h2>')
         tpt_at = self.shop.find('<h2 id="classroom-printables">Classroom printables on Teachers Pay Teachers</h2>')
         self.assertGreater(etsy_at, 0)
         self.assertGreater(tpt_at, etsy_at)

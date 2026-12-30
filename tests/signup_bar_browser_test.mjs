@@ -207,6 +207,15 @@ try {
   const views = [[1280, 800], [520, 800], [414, 896], [390, 844], [375, 812], [340, 568], [320, 568]];
   const pages = ["/", "/everyday-notebooks/"];
 
+  for (const width of [320, 390, 1280]) {
+    await setViewport(width, 844);
+    await goto(origin + "/reports/2026-11/");
+    assert.equal(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"), true);
+    await goto(origin + "/shop/");
+    assert.equal(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"), true);
+    assert.equal(await evaluate("document.querySelectorAll('.shop-formats a').length"), 3);
+    assert.equal(await evaluate("Array.from(document.querySelectorAll('.shop-formats a')).every(a => document.querySelector(a.hash)?.tagName === 'H2')"), true);
+  }
   await setViewport(1280, 800);
   await goto(origin + "/");
   let state = await signupState();
@@ -294,6 +303,11 @@ try {
   const watchClicked = await evaluate(`(() => {
     const btn = document.querySelector("[data-alert-item]");
     if (!btn) return false;
+    for (let parent = btn.parentElement; parent; parent = parent.parentElement) {
+      if (parent.tagName === "DETAILS") parent.open = true;
+    }
+    btn.focus();
+    if (document.activeElement !== btn) return false;
     btn.click();
     return true;
   })()`);
@@ -301,6 +315,26 @@ try {
   await evaluate("new Promise((r) => setTimeout(r, 80))");
   state = await signupState();
   assert.equal(state.open, true, "Add to watchlist expands the signup bar");
+
+  const watchLabels = await evaluate(`(() => {
+    const btn = document.querySelector('[data-alert-item][aria-pressed="true"]');
+    const remove = Array.from(btn.parentElement.querySelectorAll(".watch-remove-inline"))
+      .find(el => el.dataset.removeItem === btn.dataset.alertItem);
+    const result = {
+      label: btn.dataset.alertLabel, selected: btn.getAttribute('aria-label'),
+      disabled: btn.getAttribute('aria-disabled'), remove: remove.getAttribute('aria-label')
+    };
+    remove.click();
+    result.focus = document.activeElement === btn;
+    result.add = btn.getAttribute('aria-label');
+    btn.click();
+    return result;
+  })()`);
+  assert.equal(watchLabels.selected, "On watchlist: " + watchLabels.label);
+  assert.equal(watchLabels.disabled, "true");
+  assert.equal(watchLabels.remove, "Remove " + watchLabels.label + " from watchlist");
+  assert.ok(watchLabels.add.includes(watchLabels.label));
+  assert.equal(watchLabels.focus, true);
 
   const cadenceLock = await evaluate(`(() => {
     const daily = document.querySelector('input[name=cadence][value=daily]');
