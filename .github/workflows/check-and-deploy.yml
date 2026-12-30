@@ -84,6 +84,12 @@ jobs:
 
   check:
     needs: test
+    if: github.repository == 'Excelsior88/stationery-drop-watch' && github.ref == 'refs/heads/main'
+    outputs:
+      artifact_id: ${{ steps.bundle.outputs.artifact_id }}
+      attempt: ${{ steps.window.outputs.attempt }}
+      started: ${{ steps.window.outputs.started }}
+      finished: ${{ steps.seal.outputs.finished }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -119,6 +125,13 @@ jobs:
           fi
           git reset --hard origin/main
           echo "Starting from $(git rev-parse --short HEAD)"
+
+      - name: Open the checker observation window
+        id: window
+        if: success() && steps.sync.outputs.skip_publish != 'true' && inputs.test_ping != true
+        run: |
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          echo "started=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -549,8 +562,7 @@ jobs:
 
       # Catch-up for a restock whose section publish or webhook did not succeed.
       # Those events were queued in pending-webhooks.json before the stock commit.
-      # This ping still runs before the follow-up "Deploy to Cloudflare Pages"
-      # workflow, so it first checks that the live Pages files already contain
+      # This ping still runs before the final Pages job, so it first checks that the live Pages files already contain
       # each event's observation. Ready events can be delivered; an event leaves
       # the pending queue only after the receiver acknowledges it. A split or a
       # failed send never drops one. Never accept or clear a catch-up alert
@@ -707,7 +719,7 @@ jobs:
           python scripts/build_site.py
           python scripts/indexnow.py fingerprint || echo "::warning::IndexNow fingerprint failed after the rebuild; the deploy continues."
 
-      # Site artifact for "Deploy to Cloudflare Pages" (download name: github-pages).
+      # Only the publication job of this same attempt can use this artifact.
       # GitHub Pages is not published from this workflow. The old publish step only updated
       # excelsior88.github.io/stationery-drop-watch/, which 301-redirects to stationerydropwatch.com.
       # That step did not build this artifact, and neither this workflow nor cloudflare-pages.yml
@@ -738,8 +750,40 @@ jobs:
           cat site/data/build-source.json
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-        if: success() && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true' && steps.rebuild.outputs.skip_publish != 'true' && steps.sync.outputs.skip_publish != 'true' && steps.built.outputs.skip_publish != 'true'
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        if: success() && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true' && steps.rebuild.outputs.skip_publish != 'true' && steps.sync.outputs.skip_publish != 'true' && steps.built.outputs.skip_publish != 'true'
+        if: success() && inputs.test_ping != true && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true' && steps.rebuild.outputs.skip_publish != 'true' && steps.sync.outputs.skip_publish != 'true' && steps.built.outputs.skip_publish != 'true'
+      - id: bundle
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: success() && inputs.test_ping != true && steps.massblock.outputs.blocked != 'true' && steps.build.outputs.skip_publish != 'true' && steps.commit.outputs.skip_publish != 'true' && steps.rebuild.outputs.skip_publish != 'true' && steps.sync.outputs.skip_publish != 'true' && steps.built.outputs.skip_publish != 'true'
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: site
+
+      - name: Close the checker observation window
+        id: seal
+        if: success() && steps.sync.outputs.skip_publish != 'true' && steps.bundle.outcome == 'success'
+        run: |
+          test -n "${{ steps.bundle.outputs.artifact_id }}"
+          echo "finished=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
+
+  # The caller owns the production lock through Direct Upload. There is no
+  # second queue entry and no separate manual or completion-triggered publisher.
+  publish:
+    needs: [test, check]
+    if: >-
+      success() && github.repository == 'Excelsior88/stationery-drop-watch' &&
+      github.ref == 'refs/heads/main' && inputs.test_ping != true &&
+      needs.test.result == 'success' && needs.check.result == 'success' &&
+      needs.check.outputs.artifact_id != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/cloudflare-pages.yml
+    with:
+      artifact_id: ${{ needs.check.outputs.artifact_id }}
+      attempt: ${{ needs.check.outputs.attempt }}
+      started: ${{ needs.check.outputs.started }}
+      finished: ${{ needs.check.outputs.finished }}
+      tested_sha: ${{ needs.test.outputs.tested_sha }}
+      result: ${{ needs.check.result }}
+    secrets:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

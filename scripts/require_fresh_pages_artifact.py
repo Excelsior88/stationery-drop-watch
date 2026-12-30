@@ -57,7 +57,22 @@ def preflight(event_name, conclusion, branch, run_id, head_sha, run_started_at, 
     trigger_event is the event that started that run (push, schedule, workflow_dispatch).
     accept() uses it. preflight only checks the run itself, so the value is unused here.
     """
-    if event_name != "workflow_run":
+    if event_name == "checker_job":
+        # Local workflow_call preserves the caller's event and run identity.
+        # A failed-job-only rerun must not promote the previous attempt.
+        if (os.getenv("GITHUB_REPOSITORY") != "Excelsior88/stationery-drop-watch"
+                or os.getenv("GITHUB_WORKFLOW") != "Check stock and deploy site"
+                or os.getenv("GITHUB_REF") != "refs/heads/main"
+                or trigger_event not in {"workflow_dispatch", "schedule", "push"}
+                or trigger_event != os.getenv("GITHUB_EVENT_NAME")
+                or not re.fullmatch("[1-9][0-9]*", run_id or "")
+                or run_id != os.getenv("GITHUB_RUN_ID")
+                or not re.fullmatch("[1-9][0-9]*", os.getenv("CHECKER_ATTEMPT", ""))
+                or os.getenv("CHECKER_ATTEMPT") != os.getenv("GITHUB_RUN_ATTEMPT")
+                or not re.fullmatch("[1-9][0-9]*", os.getenv("CHECKER_ARTIFACT", ""))
+                or not SHA_RE.fullmatch(head_sha or "") or head_sha != os.getenv("GITHUB_SHA")):
+            raise DeployRefused("refusing deploy: wrong checker, revision, run or attempt")
+    elif event_name != "workflow_run":
         raise DeployRefused("refusing deploy: manual dispatch has no checker artifact")
     if branch != "main":
         raise DeployRefused(f"refusing deploy: checker run is on {branch!r}, not main")
@@ -170,6 +185,10 @@ def accept(tar_path, out_dir, event_name, conclusion, branch, run_id, head_sha, 
         stock_started, stock_finished = _load_stock(staging / "data" / "stock.json")
         _require_stock_time(stock_started, stock_finished, run_started, run_updated, trigger_event)
         ink_started, ink_finished = _load_ink(staging / "data" / "inks" / "stock.json")
+        if event_name == "checker_job":
+            if _tested_sha(staging) != head_sha or ink_finished is None:
+                raise DeployRefused("refusing deploy: missing ink or mismatched checker revision")
+            _source_sha(staging, head_sha)
         if ink_finished is not None:
             _require_stock_time(ink_started, ink_finished, run_started, run_updated, trigger_event, label="ink")
     except Exception:
@@ -407,6 +426,7 @@ def main(argv):
             out = os.environ.get("GITHUB_OUTPUT")
             if out:
                 with open(out, "a", encoding="utf-8") as fh:
+                    fh.write(f"source_sha={source}\n")
                     fh.write(f"superseded={'true' if superseded else 'false'}\n")
         elif command == "live-guard":
             if len(argv) != 3:

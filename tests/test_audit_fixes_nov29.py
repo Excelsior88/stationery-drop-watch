@@ -114,7 +114,11 @@ class WorkflowHygiene(unittest.TestCase):
         cf = yaml.safe_load(cf_src)
         self.assertRegex(cf["env"]["WRANGLER_VERSION"], r"^4\.\d+\.\d+$")
         self.assertNotIn("wrangler@4 ", cf_src)
-        self.assertEqual(cf_src.count('wrangler@"$WRANGLER_VERSION"'), 3)
+        self.assertEqual(cf_src.count('wrangler@"$WRANGLER_VERSION"'), 1)
+        self.assertNotIn("pages project create", cf_src)
         for wf in (ROOT / ".github/workflows").glob("*.yml"):
             for uses in re.findall(r"uses:\s*(\S+)", wf.read_text()):
+                if wf.name == "check-and-deploy.yml" and uses == "./.github/workflows/cloudflare-pages.yml":
+                    # GitHub pins a local reusable workflow to the calling commit.
+                    continue
                 self.assertRegex(uses, r"@[0-9a-f]{40}$", (wf.name, uses))

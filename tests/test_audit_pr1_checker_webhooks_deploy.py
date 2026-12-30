@@ -328,7 +328,9 @@ class FreshnessGuardTests(unittest.TestCase):
         self.assertIn("pull_request:", tests)
         self.assertIn("needs: test", checker_wf)
         self.assertIn("group: sdw-production-publish", checker_wf)
-        self.assertIn("group: sdw-production-publish", pages)
+        self.assertIn("uses: ./.github/workflows/cloudflare-pages.yml", checker_wf)
+        self.assertIn("workflow_call:", pages)
+        self.assertNotIn("concurrency:", pages)  # already inside the caller's lock
         self.assertIn("require_fresh_pages_artifact.py live-guard site", checker_wf)
         self.assertIn("deliver_webhook.py", checker_wf)
         self.assertNotIn("curl -sS -o /dev/null -w '%{http_code}'", checker_wf)

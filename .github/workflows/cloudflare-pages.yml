@@ -1,134 +1,91 @@
 name: Deploy to Cloudflare Pages
 
-# Publishes only the site artifact from a successful "Check stock and deploy site" run on main.
-# A push run rebuilt site/ from the committed stock files. A schedule or workflow_dispatch run
-# uploaded that run's live check. Direct Upload, so Cloudflare does not rebuild the site.
-# A failed or corrupt artifact is not replaced with checked-in data/ or site/. A successful
-# checker run that uploaded no artifact (a mass HTTP 403 hold in check-and-deploy.yml) skips
-# this deploy and leaves the live site as it is. Manual dispatch fails closed.
-# Inert until both repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID exist: the job
-# prints a notice and succeeds. Schedules stay on the checker workflow. GitHub Pages is untouched.
-
+# Local call from the tested checker on main. Its workflow-level queue lock
+# remains held. Taking that lock again in this job would deadlock publication.
 on:
-  workflow_run:
-    workflows: ["Check stock and deploy site"]
-    types: [completed]
-  workflow_dispatch:
+  workflow_call:
+    inputs:
+      artifact_id:
+        required: true
+        type: string
+      attempt:
+        required: true
+        type: string
+      started:
+        required: true
+        type: string
+      finished:
+        required: true
+        type: string
+      tested_sha:
+        required: true
+        type: string
+      result:
+        required: true
+        type: string
+    secrets:
+      CLOUDFLARE_ACCOUNT_ID:
+        required: true
+      CLOUDFLARE_API_TOKEN:
+        required: true
 
 permissions:
   contents: read
-  actions: read        # download the artifact from the triggering run
-  deployments: write
-
-concurrency:
-  group: sdw-production-publish
-  cancel-in-progress: false
-  queue: max
 
 env:
   CF_PROJECT: stationery-drop-watch
-  # Pinned (audit Nov 29, 2026): 4.169.0 is the version the Nov 29 deploys ran. Bump on purpose, not by drift.
   WRANGLER_VERSION: "4.169.0"
 
 jobs:
   deploy:
-    # A failed or skipped checker run must not reach the deploy steps. Manual dispatch is
-    # failed inside the guard, because it has no checker artifact.
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success')
+    if: >-
+      github.repository == 'Excelsior88/stationery-drop-watch' &&
+      github.ref == 'refs/heads/main' && github.workflow == 'Check stock and deploy site' &&
+      inputs.result == 'success' && inputs.artifact_id != ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      DEPLOY_EVENT: checker_job
+      DEPLOY_CONCLUSION: ${{ inputs.result }}
+      DEPLOY_BRANCH: ${{ github.ref_name }}
+      DEPLOY_RUN_ID: ${{ github.run_id }}
+      DEPLOY_HEAD_SHA: ${{ inputs.tested_sha }}
+      DEPLOY_RUN_STARTED_AT: ${{ inputs.started }}
+      DEPLOY_RUN_UPDATED_AT: ${{ inputs.finished }}
+      DEPLOY_TRIGGER: ${{ github.event_name }}
+      CHECKER_ATTEMPT: ${{ inputs.attempt }}
+      CHECKER_ARTIFACT: ${{ inputs.artifact_id }}
     steps:
-      - name: Check Cloudflare secrets
-        id: gate
-        run: |
-          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set; skipping Cloudflare Pages deploy."
-          fi
-
-      # Workflow files and the Cloudflare headers only. The site itself is the checker artifact.
-      # No github-pages artifact means the checker held the run back (mass block) and exited 0.
-      # Leave the live site untouched instead of failing this job red every half hour.
-      - name: See whether the checker uploaded a site
-        id: artifact
-        if: steps.gate.outputs.enabled == 'true' && github.event_name == 'workflow_run'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CHECKER_RUN_ID: ${{ github.event.workflow_run.id }}
-        run: |
-          python3 - <<'PY'
-          import json, os, urllib.request
-          repo = os.environ["GITHUB_REPOSITORY"]
-          run_id = os.environ["CHECKER_RUN_ID"]
-          req = urllib.request.Request(
-              f"https://api.github.com/repos/{repo}/actions/runs/{run_id}/artifacts?per_page=100",
-              headers={
-                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
-                  "Accept": "application/vnd.github+json",
-                  "User-Agent": "stationery-drop-watch",
-                  "X-GitHub-Api-Version": "2022-11-28",
-              },
-          )
-          with urllib.request.urlopen(req, timeout=30) as resp:
-              data = json.load(resp)
-          present = any(
-              item.get("name") == "github-pages" and not item.get("expired")
-              for item in data.get("artifacts") or [])
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
-              fh.write(f"present={'true' if present else 'false'}\n")
-          if not present:
-              print("::notice::Checker run uploaded no site artifact. Leaving the live site untouched.")
-          PY
-
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: steps.gate.outputs.enabled == 'true' && (github.event_name != 'workflow_run' || steps.artifact.outputs.present == 'true')
+        with:
+          persist-credentials: false
 
       - name: Require a successful main checker run
-        if: success() && steps.gate.outputs.enabled == 'true' && (github.event_name != 'workflow_run' || steps.artifact.outputs.present == 'true')
-        env:
-          DEPLOY_EVENT: ${{ github.event_name }}
-          DEPLOY_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
-          DEPLOY_BRANCH: ${{ github.event.workflow_run.head_branch }}
-          DEPLOY_RUN_ID: ${{ github.event.workflow_run.id }}
-          DEPLOY_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
-          DEPLOY_RUN_STARTED_AT: ${{ github.event.workflow_run.run_started_at }}
-          DEPLOY_RUN_CREATED_AT: ${{ github.event.workflow_run.created_at }}
-          DEPLOY_RUN_UPDATED_AT: ${{ github.event.workflow_run.updated_at }}
-          # push: committed stock may be older than this run. schedule and workflow_dispatch may not.
-          DEPLOY_TRIGGER: ${{ github.event.workflow_run.event }}
         run: python scripts/require_fresh_pages_artifact.py preflight
 
+      # No cross-run token or run-id. Select the immutable ID from this
+      # attempt's upload. Fail if that artifact has expired or is missing.
       - name: Download site artifact from the checker run
-        if: success() && steps.gate.outputs.enabled == 'true' && github.event_name == 'workflow_run' && steps.artifact.outputs.present == 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: github-pages
+          artifact-ids: ${{ inputs.artifact_id }}
+          merge-multiple: true
           path: artifact
-          run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ github.token }}
 
       - name: Require a fresh checker artifact
-        if: success() && steps.gate.outputs.enabled == 'true' && (github.event_name != 'workflow_run' || steps.artifact.outputs.present == 'true')
-        env:
-          DEPLOY_EVENT: ${{ github.event_name }}
-          DEPLOY_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
-          DEPLOY_BRANCH: ${{ github.event.workflow_run.head_branch }}
-          DEPLOY_RUN_ID: ${{ github.event.workflow_run.id }}
-          DEPLOY_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
-          DEPLOY_RUN_STARTED_AT: ${{ github.event.workflow_run.run_started_at }}
-          DEPLOY_RUN_CREATED_AT: ${{ github.event.workflow_run.created_at }}
-          DEPLOY_RUN_UPDATED_AT: ${{ github.event.workflow_run.updated_at }}
-          # Same value as preflight. Only a push may ship stock checked before this run.
-          DEPLOY_TRIGGER: ${{ github.event.workflow_run.event }}
         run: python scripts/require_fresh_pages_artifact.py accept artifact/artifact.tar out
 
+      - name: Check Cloudflare secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Missing Pages configuration. Nothing published."
+            exit 1
+          fi
+
       - name: Add Cloudflare-only config (_redirects, _headers, security.txt)
-        if: success() && steps.gate.outputs.enabled == 'true' && (github.event_name != 'workflow_run' || steps.artifact.outputs.present == 'true')
         run: |
           cp cloudflare/_redirects cloudflare/_headers out/
           # security.txt lives here, not in site/: the Pages artifact drops dot-folders such as .well-known/.
@@ -141,24 +98,13 @@ jobs:
       # (tests/test_require_fresh_pages_artifact.py), so both end in `|| echo` and cannot fail.
       # fetch retries a transient 404/5xx; a restock publish that omitted the file is a real miss, not a blip.
       - name: IndexNow - read the live page fingerprints
-        if: success() && steps.gate.outputs.enabled == 'true' && (github.event_name != 'workflow_run' || steps.artifact.outputs.present == 'true')
         run: |
           python3 scripts/indexnow.py fetch --out /tmp/indexnow-prev.json --run-id "${{ github.run_id }}" \
             || echo "No live page fingerprints; this deploy is the IndexNow baseline."
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        if: success() && steps.gate.outputs.enabled == 'true' && (github.event_name != 'workflow_run' || steps.artifact.outputs.present == 'true')
         with:
           node-version: "22"
-
-      - name: Create Pages project if missing
-        if: success() && steps.gate.outputs.enabled == 'true' && (github.event_name != 'workflow_run' || steps.artifact.outputs.present == 'true')
-        run: |
-          if npx --yes wrangler@"$WRANGLER_VERSION" pages project list --json | grep -q "\"$CF_PROJECT\""; then
-            echo "Project $CF_PROJECT exists."
-          else
-            npx --yes wrangler@"$WRANGLER_VERSION" pages project create "$CF_PROJECT" --production-branch=main
-          fi
 
       # A checker run that started on an older main must not put that old code back on top of a
       # newer deploy (Dec 16, 2026: run 49958000491 built from 1ce3165 after PR #261 was live).
@@ -169,21 +115,15 @@ jobs:
       # updates still deploy.
       - name: Refuse an artifact built from older code
         id: current
-        if: success() && steps.gate.outputs.enabled == 'true' && (github.event_name != 'workflow_run' || steps.artifact.outputs.present == 'true')
         env:
           GH_TOKEN: ${{ github.token }}
-          DEPLOY_EVENT: ${{ github.event_name }}
-          DEPLOY_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
-          DEPLOY_BRANCH: ${{ github.event.workflow_run.head_branch }}
-          DEPLOY_RUN_ID: ${{ github.event.workflow_run.id }}
-          DEPLOY_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
-          DEPLOY_RUN_STARTED_AT: ${{ github.event.workflow_run.run_started_at }}
-          DEPLOY_RUN_CREATED_AT: ${{ github.event.workflow_run.created_at }}
-          DEPLOY_RUN_UPDATED_AT: ${{ github.event.workflow_run.updated_at }}
         run: python scripts/require_fresh_pages_artifact.py current out
 
       - name: Deploy (Direct Upload)
-        if: success() && steps.gate.outputs.enabled == 'true' && (github.event_name != 'workflow_run' || steps.artifact.outputs.present == 'true') && steps.current.outputs.superseded == 'false'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        if: success() && steps.current.outputs.superseded == 'false'
         run: |
           # wrangler compiles Pages Functions from ./functions in the working directory,
           # not from the asset directory. The checker artifact keeps them in out/functions.
@@ -193,12 +133,26 @@ jobs:
           fi
           npx --yes wrangler@"$WRANGLER_VERSION" pages deploy out \
             --project-name="$CF_PROJECT" --branch=main \
-            --commit-hash="${{ github.event.workflow_run.head_sha }}" --commit-dirty=true
+            --commit-hash="${{ steps.current.outputs.source_sha }}" --commit-dirty=true
+
+      - name: Confirm the live build and measure both feed ages
+        if: success() && steps.current.outputs.superseded == 'false'
+        run: |
+          if ! python scripts/confirm_publication.py out; then
+            printf '%s\n' \
+              '### Direct Upload completed but live confirmation failed' \
+              'Manually check the public site before any retry. Compare this attempt’s artifact with all three live files.' \
+              '- [Build record](https://stationerydropwatch.com/data/build-source.json) — compare `sha` and `tested_sha`.' \
+              '- [Stock](https://stationerydropwatch.com/data/stock.json) and [ink](https://stationerydropwatch.com/data/inks/stock.json) — compare both `run_finished` times and feed contents.' \
+              'If this build or a newer verified one is live, leave it in place. If unsure, report the run and wait for the next normal check. Do not repeat the upload or replay alerts.' \
+              >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
 
       # Only pages whose content changed (new, edited or removed sitemap pages); stock-only runs send nothing.
       # Logs the URLs and IndexNow's HTTP status. Never fails the deploy.
       - name: IndexNow - submit pages whose content changed
-        if: success() && steps.gate.outputs.enabled == 'true' && (github.event_name != 'workflow_run' || steps.artifact.outputs.present == 'true') && steps.current.outputs.superseded == 'false'
+        if: success() && steps.current.outputs.superseded == 'false'
         run: |
           python3 scripts/indexnow.py ping --old /tmp/indexnow-prev.json --new out/data/indexnow-pages.json \
             || echo "::warning::IndexNow step errored; the deploy above is unaffected."

@@ -314,16 +314,14 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertNotIn("continue-on-error", text)
         wf = yaml.safe_load(text)
         steps = wf["jobs"]["deploy"]["steps"]
-        seen = False
-        for step in steps:
-            if step.get("id") == "artifact":
-                seen = True
-                self.assertIn("github-pages", step["run"])
-                continue
-            if not seen:
-                continue
-            cond = step.get("if") or ""
-            self.assertIn("steps.artifact.outputs.present == 'true'", cond, step.get("name") or step.get("uses"))
+        self.assertIn("inputs.artifact_id != ''", wf["jobs"]["deploy"]["if"])
+        checker = yaml.safe_load((ROOT / ".github/workflows/check-and-deploy.yml").read_text())
+        publish = checker["jobs"]["publish"]
+        self.assertIn("needs.check.outputs.artifact_id != ''", publish["if"])
+        self.assertEqual(publish["with"]["artifact_id"], "${{ needs.check.outputs.artifact_id }}")
+        self.assertEqual(checker["jobs"]["check"]["outputs"]["artifact_id"], "${{ steps.bundle.outputs.artifact_id }}")
+        download = next(s for s in steps if s.get("uses", "").startswith("actions/download-artifact@"))
+        self.assertEqual(download["with"]["artifact-ids"], "${{ inputs.artifact_id }}")
 
 
 if __name__ == "__main__":
