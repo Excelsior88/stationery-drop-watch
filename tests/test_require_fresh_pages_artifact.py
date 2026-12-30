@@ -7,9 +7,12 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import tomllib
 import unittest
 import datetime as dt
 from pathlib import Path
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -228,6 +231,22 @@ class FreshArtifactTests(unittest.TestCase):
         self.assertIn(b"fresh", (self.tmp / "out" / "index.html").read_bytes())
         self.assertEqual(json.loads((self.tmp / "out" / "data" / "stock.json").read_text())["marker"], "artifact")
 
+    def test_worker_owns_the_only_half_hour_checker_schedule(self):
+        workflows = ROOT / ".github/workflows"
+        source = (workflows / "check-and-deploy.yml").read_text()
+        triggers = yaml.load(source, Loader=yaml.BaseLoader)["on"]
+        self.assertNotIn("schedule", triggers)
+        self.assertIn("test_ping", triggers["workflow_dispatch"]["inputs"])
+        self.assertEqual(triggers["push"]["branches"], ["main"])
+        self.assertEqual(triggers["push"]["paths-ignore"], ["data/**"])
+
+        worker = ROOT / "infra/checker-trigger"
+        config = tomllib.loads((worker / "wrangler.toml").read_text())
+        self.assertEqual(config["triggers"]["crons"], ["17,47 * * * *"])
+        code = (worker / config["main"]).read_text()
+        self.assertIn('const WORKFLOW = "check-and-deploy.yml"', code)
+        self.assertIn('JSON.stringify({ ref: "main" })', code)
+
     def test_workflow_cannot_fall_back_to_checked_in_stock(self):
         workflow = (ROOT / ".github" / "workflows" / "cloudflare-pages.yml").read_text()
         checker = (ROOT / ".github" / "workflows" / "check-and-deploy.yml").read_text()
@@ -242,7 +261,6 @@ class FreshArtifactTests(unittest.TestCase):
         self.assertIn("require_fresh_pages_artifact.py accept artifact/artifact.tar out", workflow)
         self.assertEqual(workflow.count("DEPLOY_TRIGGER: ${{ github.event.workflow_run.event }}"), 2)
         self.assertIn("run-id: ${{ github.event.workflow_run.id }}", workflow)
-        self.assertIn('cron: "17,47 * * * *"', checker)
         self.assertIn("python scripts/checker.py", checker)
         self.assertNotIn("checked-in data/stock.json", (ROOT / "scripts" / "require_fresh_pages_artifact.py").read_text())
 

@@ -1,8 +1,8 @@
 name: Check stock and deploy site
 
 on:
-  schedule:
-    - cron: "17,47 * * * *"  # twice an hour, off the busy :00 slot (GitHub was dropping most :00 runs)
+  # Only the Cloudflare checker-trigger Worker schedules checks at :17 and :47.
+  # A second GitHub cron can arrive late and queue an extra full stock check.
   workflow_dispatch:
     inputs:
       test_ping:
