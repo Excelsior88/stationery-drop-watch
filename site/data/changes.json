@@ -20415,5 +20415,35 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-30T17:32:50+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Maruman Mnemosyne · A5 blank notebook",
+  "url": "https://www.gouletpens.com/products/maruman-mnemosyne-n183-a5-inspiration-notepad-blank",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-30T17:32:53+00:00",
+  "store_id": "goulet",
+  "store": "The Goulet Pen Company",
+  "label": "Maruman Mnemosyne · A5 grid notebook",
+  "url": "https://www.gouletpens.com/products/maruman-mnemosyne-n182-a5-inspiration-notepad-graph",
+  "section": "everyday",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2026-12-30T17:43:31+00:00",
+  "store_id": "sterlingink",
+  "store": "Sterling Ink (official)",
+  "label": "Sterling Ink · 2027 Common Planner · A5 Vertical Full Year · Forest / Gold",
+  "url": "https://sterling-ink.com/products/a5-vertical-full-year-2027-common-planner?variant=45172647591959",
+  "section": "tomoe",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
