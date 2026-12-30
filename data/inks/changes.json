@@ -1267,5 +1267,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "fwp-demon-slayer-sets"
+ },
+ {
+  "at": "2026-12-30T03:13:28+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Energy",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-sheen-bottled-ink-in-energy-50-ml",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
