@@ -126,6 +126,7 @@ def test_alarm_has_its_own_read_only_triggers_and_no_publish_queue():
     config = yaml.load(source, Loader=yaml.BaseLoader)
     checker = yaml.safe_load((workflows / "check-and-deploy.yml").read_text())
     assert config["on"] == {
+        "workflow_dispatch": "",
         "workflow_run": {"workflows": [checker["name"]], "types": ["requested"], "branches": ["main"]},
         "schedule": [{"cron": "7,37 * * * *"}],
     }
@@ -139,7 +140,8 @@ def test_alarm_has_its_own_read_only_triggers_and_no_publish_queue():
     assert "permissions" not in job and "github.token" not in json.dumps(job)
     assert job["if"] == ("github.repository == 'Excelsior88/stationery-drop-watch' && "
                          "github.ref == 'refs/heads/main' && "
-                         "(github.event_name == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch')")
+                         "(github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||\n"
+                         " (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'workflow_dispatch'))")
     assert "concurrency" not in job
     checkout, check = job["steps"]
     assert checkout["uses"].startswith("actions/checkout@")

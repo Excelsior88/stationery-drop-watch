@@ -1,8 +1,10 @@
 name: Publication lag alarm
 
 # Run when a check is requested, even if the publisher never gets a runner.
-# The separate timer still probes both feeds if dispatches stop altogether.
+# The alarm Worker can also request a probe if checker dispatches stop.
+# Keep GitHub's schedule as a fallback during cutover and Worker outages.
 on:
+  workflow_dispatch:
   workflow_run:
     workflows: ["Check stock and deploy site"]
     types: [requested]
@@ -24,7 +26,8 @@ jobs:
     if: >-
       github.repository == 'Excelsior88/stationery-drop-watch' &&
       github.ref == 'refs/heads/main' &&
-      (github.event_name == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch')
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'workflow_dispatch'))
     runs-on: ubuntu-latest
     timeout-minutes: 4
     outputs:

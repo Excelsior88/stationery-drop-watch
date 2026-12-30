@@ -85,7 +85,7 @@ Email-preference management links (`/api/email-prefs?token=`) carry a random 32-
 
 ### Publication lag alarm
 
-[Publication lag alarm](.github/workflows/publication-lag.yml) reads the public [stock](https://stationerydropwatch.com/data/stock.json) and [ink](https://stationerydropwatch.com/data/inks/stock.json) feeds outside the production queue. It runs when a checker dispatch is requested on `main` and independently at :07 and :37 each hour in case dispatches stop. The timer only reads the feeds. GitHub can delay scheduled checks.
+[Publication lag alarm](.github/workflows/publication-lag.yml) reads the public [stock](https://stationerydropwatch.com/data/stock.json) and [ink](https://stationerydropwatch.com/data/inks/stock.json) feeds outside the production queue. It runs when a checker dispatch is requested on `main`. After separate activation, the [alarm Worker](infra/publication-alarm-trigger/README.md) requests a probe every ten minutes, even if checker dispatches stop. GitHub's :07 and :37 schedule remains a fallback and can run late. None of these probes starts a stock check.
 
 The read-only probe checks both feeds again after 10 seconds if needed, retrying only affected feeds. **Publication lag** means a verified `run_finished` time is at least 75 minutes old. **Could not verify** means a feed remained unreachable or invalid. The two jobs share a monitor-only concurrency group, so observations and issue updates cannot overlap. Only the reporting job gets `issues: write`. It receives fixed status codes and never sends the public response text to GitHub Issues.
 
