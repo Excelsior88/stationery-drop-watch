@@ -20,6 +20,19 @@ OLD_URL = re.compile(r"(travelers-company-limited-edition/[a-z0-9-]+/|midori-md-
 
 
 class GonePagesTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "node not installed")
+    def test_missing_and_retired_route_responses(self):
+        subprocess.run(["node", "tests/error_routes_test.mjs"], cwd=ROOT, check=True)
+
+    def test_raw_feed_indexing_policy_keeps_tracker_pages_crawlable(self):
+        headers = (ROOT / "cloudflare/_headers").read_text()
+        self.assertEqual(headers.splitlines().count("/data/*"), 1)
+        self.assertRegex(headers, r"(?m)^/data/\*\n  X-Robots-Tag: noindex$")
+        self.assertNotRegex(headers, r"(?m)^/\*\n(?:  .*\n)*  X-Robots-Tag:")
+        robots = (ROOT / "site/robots.txt").read_text()
+        self.assertIn("Allow: /", robots)
+        self.assertNotRegex(robots, r"(?im)^Disallow:\s*/data")
+
     def test_middleware_list_matches_build(self):
         src = MIDDLEWARE.read_text()
         listed = re.findall(r'^  "([a-z0-9/-]+)",$', src, re.M)

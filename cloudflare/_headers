@@ -68,6 +68,10 @@ https://:version.:project.pages.dev/*
   Cache-Control: public, max-age=86400
 /favicon.ico
   Cache-Control: public, max-age=86400
+# Keep change history, stock snapshots and build metadata out of search results.
+# Crawlers can still fetch the data used to render the indexed tracker pages.
+/data/*
+  X-Robots-Tag: noindex
 # The Hobonichi tracker's listing rows (site/data/tracker/<name>-<content hash>.json). A new check writes a new
 # file name and the page points at it, so each URL never changes and can be cached for a year.
 /data/tracker/*
