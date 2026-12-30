@@ -129,7 +129,11 @@ for fresh observations. The existing Pages project must already exist.
 
 In the checker run, inspect **publish / deploy** and **Deploy (Direct Upload)**.
 The following step compares the live build record and both feeds to the uploaded
-files, then records their age in the run summary. A check-to-live age over five
+files. Two consecutive complete matches three seconds apart confirm publication.
+A mismatch or failed read resets the count. Reads back off for up to two minutes.
+IndexNow still evaluates changed pages after a successful Direct Upload if the
+CDN check fails. Skipped, superseded, failed or cancelled uploads do not qualify.
+The summary records both feed ages at confirmation. A check-to-live age over five
 minutes warns on normal scans. A failed confirmation fails the job and never
 repeats the upload or sends any alert. An upload can have succeeded even when
 confirmation fails. A skipped upload is never proof of recovery.

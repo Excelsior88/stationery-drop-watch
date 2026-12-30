@@ -117,7 +117,7 @@ def test_green_upload_with_stale_build_or_either_feed_is_not_success(tmp_path, b
     waits = []
     with pytest.raises(guard.DeployRefused):
         live.confirm(tmp_path, read=docs.__getitem__, sleep=waits.append)
-    assert waits == [8, 8]
+    assert waits == [3, 5, 8, 12, 16, 20, 20, 20]
 
 
 def test_publication_timing_waits_for_the_public_data(tmp_path):
@@ -129,7 +129,7 @@ def test_publication_timing_waits_for_the_public_data(tmp_path):
         return docs[name]
     times = live.confirm(tmp_path, read=read, sleep=waits.append,
                          clock=lambda: dt.datetime.fromisoformat(END) + dt.timedelta(seconds=44))
-    assert waits == [8]
+    assert waits == [3, 3]
     assert times == {"data/stock.json": 44, "data/inks/stock.json": 884}
 
 
@@ -139,3 +139,67 @@ def test_stale_start_cannot_open_or_seal_a_publication_window():
     assert ids.index("sync") < ids.index("window") < ids.index("bundle") < ids.index("seal")
     for key in ("window", "seal"):
         assert "steps.sync.outputs.skip_publish != 'true'" in steps[ids.index(key)]["if"]
+
+
+def test_confirmation_recovers_after_a_minute_and_a_reverting_edge(tmp_path):
+    docs = fixture(tmp_path)
+    seconds = 0
+    snapshots = []
+    def wait(delay):
+        nonlocal seconds
+        seconds += delay
+    def read(path):
+        if path.endswith("build-source.json"):
+            snapshots.append(seconds)
+        # A single matching pass at 16 s, then another stale response.
+        if path.endswith("/stock.json") and seconds < 60 and seconds != 16:
+            return {"old": True}
+        return docs[path]
+    live.confirm(tmp_path, read=read, sleep=wait, monotonic=lambda: seconds)
+    assert snapshots == [0, 3, 8, 16, 19, 35, 55, 75, 78]
+
+
+@pytest.mark.parametrize("failure", [False, True])
+def test_one_good_sample_never_confirms_a_flapping_feed(tmp_path, failure):
+    docs = fixture(tmp_path)
+    reads = 0
+    def read(path):
+        nonlocal reads
+        if path == "/data/inks/stock.json":
+            reads += 1
+            if reads % 2 == 0:
+                if failure:
+                    raise guard.DeployRefused("edge timeout")
+                return {"stale": True}
+        return docs[path]
+    with pytest.raises(guard.DeployRefused):
+        live.confirm(tmp_path, read=read, sleep=lambda _: None)
+    assert 2 < reads <= 10
+
+
+def test_confirmation_deadline_includes_read_time(tmp_path):
+    docs = fixture(tmp_path)
+    seconds = 0
+    def wait(delay):
+        nonlocal seconds
+        seconds += delay
+    def read(path):
+        wait(22)
+        return docs[path]
+    with pytest.raises(guard.DeployRefused):
+        live.confirm(tmp_path, read=read, sleep=wait, monotonic=lambda: seconds)
+    assert 120 <= seconds <= 142
+
+
+def test_indexnow_follows_successful_upload_even_if_confirmation_fails():
+    steps = workflow("cloudflare-pages.yml")["jobs"]["deploy"]["steps"]
+    upload = next(step for step in steps if step.get("name") == "Deploy (Direct Upload)")
+    confirm = next(step for step in steps if "confirm_publication.py" in step.get("run", ""))
+    ping = next(step for step in steps if "scripts/indexnow.py ping" in step.get("run", ""))
+    assert steps.index(upload) < steps.index(confirm) < steps.index(ping)
+    assert upload["id"] == "upload"
+    assert upload["if"] == confirm["if"] == "success() && steps.current.outputs.superseded == 'false'"
+    assert "continue-on-error" not in confirm and "exit 1" in confirm["run"]
+    assert ping["if"] == ("${{ !cancelled() && steps.current.outputs.superseded == 'false' "
+                          "&& steps.upload.outcome == 'success' }}")
+    assert "pages deploy" not in ping["run"] and "deliver_webhook" not in ping["run"]

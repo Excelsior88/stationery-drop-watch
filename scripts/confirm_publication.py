@@ -16,22 +16,49 @@ def fetch(path):
     return fetch_live_json(path, opener=lambda req, timeout: urllib.request.urlopen(req, timeout=min(timeout, 6)))
 
 
-def confirm(directory, *, read=fetch, sleep=time.sleep, clock=lambda: dt.datetime.now(dt.timezone.utc)):
+# Allow a slow CDN edge to converge without tying up the shared publish
+# queue indefinitely. Each request still has its own short timeout.
+BACKOFF = (3, 5, 8, 12, 16, 20, 20, 20)
+STABILITY_SECONDS = 3
+WINDOW_SECONDS = 120
+
+
+def confirm(directory, *, read=fetch, sleep=time.sleep, clock=lambda: dt.datetime.now(dt.timezone.utc),
+            monotonic=time.monotonic):
     expected = {name: json.loads((directory / name).read_text()) for name in FILES}
-    for attempt in range(3):
+    deadline = monotonic() + WINDOW_SECONDS
+    matched = False
+    last_issue = "no complete observation"
+    # Reserve one final read for a match at the end of the backoff schedule.
+    for attempt in range(len(BACKOFF) + 2):
         if attempt:
-            sleep(8)
+            if not matched and attempt > len(BACKOFF):
+                break
+            delay = STABILITY_SECONDS if matched else BACKOFF[attempt - 1]
+            if monotonic() + delay >= deadline:
+                break
+            sleep(delay)
         try:
             for name, value in expected.items():
+                if monotonic() >= deadline:
+                    raise DeployRefused("confirmation window elapsed")
                 if read("/" + name) != value:
+                    last_issue = f"{name} did not match"
+                    matched = False
                     break
             else:
-                now = clock()
-                return {name: int((now - _parse_time(expected[name]["run_finished"], name)).total_seconds())
-                        for name in FILES[1:]}
+                if matched and monotonic() < deadline:
+                    now = clock()
+                    return {name: int((now - _parse_time(expected[name]["run_finished"], name)).total_seconds())
+                            for name in FILES[1:]}
+                matched = True
+                last_issue = "only one complete match"
         except DeployRefused:
-            pass
-    raise DeployRefused("Upload finished but the public build and both feeds could not be confirmed")
+            matched = False
+            last_issue = f"could not verify {name}"
+        if monotonic() >= deadline:
+            break
+    raise DeployRefused(f"Upload finished but the public build and both feeds did not stabilize ({last_issue})")
 
 
 if __name__ == "__main__":

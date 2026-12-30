@@ -120,6 +120,7 @@ jobs:
         run: python scripts/require_fresh_pages_artifact.py current out
 
       - name: Deploy (Direct Upload)
+        id: upload
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -151,8 +152,10 @@ jobs:
 
       # Only pages whose content changed (new, edited or removed sitemap pages); stock-only runs send nothing.
       # Logs the URLs and IndexNow's HTTP status. Never fails the deploy.
+      # A delayed CDN read must not suppress the change notification. The
+      # confirmation failure stays red. Never ping for a failed or skipped upload.
       - name: IndexNow - submit pages whose content changed
-        if: success() && steps.current.outputs.superseded == 'false'
+        if: ${{ !cancelled() && steps.current.outputs.superseded == 'false' && steps.upload.outcome == 'success' }}
         run: |
           python3 scripts/indexnow.py ping --old /tmp/indexnow-prev.json --new out/data/indexnow-pages.json \
             || echo "::warning::IndexNow step errored; the deploy above is unaffected."
