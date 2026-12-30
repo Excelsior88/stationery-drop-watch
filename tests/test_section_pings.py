@@ -4,6 +4,8 @@ The end-of-run ping excludes changes already sent in the same run. Nothing here 
 two verified restocks are two alerts, including ones a second apart.
 """
 import json
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -35,6 +37,18 @@ def recorded_row(change):
 
 
 class LiveSiteTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        (self.tmp / "data" / "inks").mkdir(parents=True)
+        self._cwd = os.getcwd()
+        os.chdir(self.tmp)
+        self.addCleanup(os.chdir, self._cwd)
+
+    def _write_local(self, kind, change):
+        path = self.tmp / ("data/inks/stock.json" if kind == "ink" else "data/stock.json")
+        path.write_text(json.dumps({"products": [recorded_row(change)]}))
+
     def test_a_restock_is_ready_only_when_the_change_and_the_row_agree(self):
         change = stock()
         row = recorded_row(change)
@@ -59,6 +73,7 @@ class LiveSiteTests(unittest.TestCase):
     def test_wait_retries_until_the_live_row_is_the_one_the_checker_wrote(self):
         change = stock()
         row = recorded_row(change)
+        self._write_local("stock", change)
         state = {"n": 0}
 
         def fetch(url):
@@ -77,6 +92,7 @@ class LiveSiteTests(unittest.TestCase):
 
     def test_ink_check_reads_the_ink_files(self):
         change = ink()
+        self._write_local("ink", change)
         seen = []
 
         def fetch(url):

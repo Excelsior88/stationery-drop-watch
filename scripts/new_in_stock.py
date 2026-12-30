@@ -8,13 +8,13 @@ There is no product, cover, or Weeks filter, and no cooldown: two restocks are t
 The webhook body is that list plus the run clock.
 
 --only stock|ink limits the list to that checker. --exclude FILE drops changes already pinged
-this run (same at/store/label/to key). --pending FILE adds unresolved webhook events from a
+this run (same at/store/url/label/to ID). --pending FILE adds unresolved webhook events from a
 previous run after rechecking current catalog membership, exclusions, and stock/ink
 observation. Obsolete pending events are retired with a log line and are not re-alerted.
 --mark-pinged FRESH PINGED records them after a ping succeeds. --live-ready
 stock|ink FRESH exits 0 only when the live site already shows each change: the change is in
-the live changes file, and the stock row matches the change's `to` status with status_since
-equal to the change time. --live-split FRESH --pending FILE keeps only events whose
+the live changes file and the current row matches it directly or through documented
+buyable-to-buyable changes. --live-split FRESH --pending FILE keeps only events whose
 observation is already on the live Pages files. Every event in the batch stays pending
 until delivery is acknowledged; a split never removes one. --persist-unsent FRESH
 --pending FILE writes every collected event into the pending queue before the stock
@@ -33,11 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import catalog  # noqa: E402
-from restock_rule import is_restock_event  # noqa: E402  # SDW-11 shared with build_site
-
-
-def key(change):
-    return "|".join(str(change.get(k, "")) for k in ("at", "store_id", "label", "to"))
+from restock_rule import BUYABLE, is_restock_event, restock_window  # noqa: E402  # SDW-11 shared with build_site
 
 
 def event_id(change):
@@ -112,10 +108,9 @@ def catalog_allows_ink(change):
 
 def fresh_in_stock(old, new):
     """New restocks not already in HEAD's copy (shared rule with the site counter)."""
-    seen = {key(change) for change in old}
-    return [change for change in new
-            if is_restock_event(change) and key(change) not in seen
-            and not taken_down(change) and not held(change)]
+    eligible = (change for change in new
+                if is_restock_event(change) and not taken_down(change) and not held(change))
+    return without_pinged(eligible, old)
 
 
 def fresh_ink_in_stock(old, new):
@@ -124,14 +119,9 @@ def fresh_ink_in_stock(old, new):
     Same rule as fresh_in_stock (restock_rule.is_restock_event). ink_tracker.check only writes a change
     when a listing it already had a status for flips, so a newly tracked ink never produces an event. Hidden rows
     (ink_tracker marks them hidden) never alert."""
-    seen = {key(change) for change in old}
-    out = []
-    for change in new:
-        if (not is_restock_event(change) or change.get("hidden") or key(change) in seen
-                or taken_down(change)):
-            continue
-        out.append(dict(change, tracker="inks", section="inks"))
-    return out
+    eligible = (dict(change, tracker="inks", section="inks") for change in new
+                if is_restock_event(change) and not change.get("hidden") and not taken_down(change))
+    return without_pinged(eligible, old)
 
 
 def synthetic_test_change(run_at):
@@ -161,9 +151,15 @@ def webhook_body(changes, run_at, test=False):
 
 
 def without_pinged(changes, pinged):
-    """Drop changes already sent this run. The key is the event itself (at, store, label, to), not a time bucket."""
-    seen = {key(change) for change in pinged if isinstance(change, dict)}
-    return [change for change in changes if key(change) not in seen]
+    """Keep each unseen webhook ID once. Same-label variants have distinct URLs."""
+    seen = {event_id(change) for change in pinged if isinstance(change, dict)}
+    out = []
+    for change in changes:
+        eid = event_id(change)
+        if eid not in seen:
+            seen.add(eid)
+            out.append(change)
+    return out
 
 
 # The drop-alert ingest reads these live files and ignores a webhook item that is not in them yet.
@@ -172,10 +168,6 @@ LIVE_FILES = {
     "stock": ("/data/changes.json", "/data/stock.json"),
     "ink": ("/data/inks/changes.json", "/data/inks/stock.json"),
 }
-
-
-def _same_change(row, change):
-    return all(row.get(k) == change.get(k) for k in ("at", "store_id", "label", "url", "to"))
 
 
 def _recorded_row(row, change):
@@ -187,19 +179,71 @@ def _recorded_row(row, change):
 
 
 def missing_on_live(changes, change_rows, stock_rows):
-    """URLs whose change is not in the live changes file, or whose stock row is not the checker's record.
+    """URLs whose restock is not yet current on the live change log and stock row.
 
     An empty list means every change is recorded. Both files have to agree; one is not enough.
+    A later buyable switch stays current when the live history is a complete chain.
     """
     change_rows = change_rows if isinstance(change_rows, list) else []
     stock_rows = stock_rows if isinstance(stock_rows, list) else []
     missing = []
     for change in changes:
-        on_file = any(_same_change(row, change) for row in change_rows if isinstance(row, dict))
-        on_row = any(_recorded_row(row, change) for row in stock_rows if isinstance(row, dict))
-        if not (on_file and on_row):
+        if not any(restock_window(change, row, change_rows) == "current"
+                   for row in stock_rows if isinstance(row, dict)):
             missing.append(change.get("url") or change.get("label") or "?")
     return missing
+
+
+def _aware_stamp(value):
+    try:
+        stamp = datetime.datetime.fromisoformat(value)
+    except (TypeError, ValueError):
+        return None
+    return stamp if stamp.tzinfo is not None else None
+
+
+def matching_listings(change, rows):
+    """Rows for this store, full variant URL and label. Ambiguous duplicates are omitted."""
+    matches = []
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        if (row.get("store_id") == change.get("store_id") and row.get("url") == change.get("url")
+                and row.get("label") == change.get("label")):
+            matches.append(row)
+    return matches
+
+
+def usable_buyable_row(row):
+    """A current listing that can confirm delivery: buyable, timestamped, and not gone."""
+    return bool(
+        row and not row.get("gone") and not row.get("gone_confirmed")
+        and row.get("status") in BUYABLE and _aware_stamp(row.get("status_since"))
+    )
+
+
+def live_observation_ready(change, change_rows, stock_rows, local_rows=None):
+    """True when the live files show this restock and agree with the checker's current row.
+
+    The expected local listing must exist. Delivery waits while local data is missing,
+    the label differs, a gone flag is set, or the live site still shows an earlier
+    buyable observation.
+    """
+    if local_rows is None:
+        return False
+    expected_matches = matching_listings(change, local_rows)
+    published_matches = matching_listings(change, stock_rows)
+    if len(expected_matches) != 1 or len(published_matches) != 1:
+        return False
+    expected, published = expected_matches[0], published_matches[0]
+    if not usable_buyable_row(expected) or not usable_buyable_row(published):
+        return False
+    if any(expected.get(k) != published.get(k)
+           for k in ("store_id", "url", "label", "status", "status_since")):
+        return False
+    if missing_on_live([change], change_rows, stock_rows):
+        return False
+    return True
 
 
 def fetch_json(url, opener=None):
@@ -230,9 +274,13 @@ def wait_until_live(kind, changes, timeout_s=90, interval_s=10, fetch=None, slee
     """Poll the live files until every change is recorded, or the timeout. Returns the URLs still missing."""
     sleep = time.sleep if sleep is None else sleep
     started = time.monotonic()
+    local_rows = load_local_stock_rows(kind)
     while True:
         try:
-            missing = missing_on_live(changes, *live_documents(kind, fetch=fetch, origin=origin))
+            change_rows, stock_rows = live_documents(kind, fetch=fetch, origin=origin)
+            missing = [change.get("url") or change.get("label") or "?"
+                       for change in changes
+                       if not live_observation_ready(change, change_rows, stock_rows, local_rows)]
         except Exception as exc:
             print(f"live check: {type(exc).__name__}: {exc}", file=sys.stderr)
             missing = [change.get("url") or "?" for change in changes] or ["live check failed"]
@@ -249,9 +297,11 @@ def split_live_ready(changes, fetch=None, origin=LIVE_ORIGIN):
     for change in changes:
         groups["ink" if is_ink_change(change) else "stock"].append(change)
     live = {}
+    local = {}
     for kind, group in groups.items():
         if not group:
             continue
+        local[kind] = load_local_stock_rows(kind)
         try:
             live[kind] = live_documents(kind, fetch=fetch, origin=origin)
         except Exception as exc:
@@ -261,7 +311,7 @@ def split_live_ready(changes, fetch=None, origin=LIVE_ORIGIN):
     for change in changes:
         kind = "ink" if is_ink_change(change) else "stock"
         docs = live.get(kind)
-        if not docs or missing_on_live([change], *docs):
+        if not docs or not live_observation_ready(change, docs[0], docs[1], local[kind]):
             unready.append(change)
         else:
             ready.append(change)
@@ -393,12 +443,26 @@ def load_local_stock_rows(kind):
 
 
 def observation_row(change, rows):
+    """The first listing for this store and full variant URL.
+
+    pending_recheck uses this lookup so a renamed sold-out or gone listing can
+    still retire. The live delivery gate uses matching_listings instead.
+    """
     for row in rows or []:
         if not isinstance(row, dict):
             continue
         if row.get("store_id") == change.get("store_id") and row.get("url") == change.get("url"):
             return row
     return None
+
+
+def _local_history(ink):
+    path = Path("data/inks/changes.json" if ink else "data/changes.json")
+    try:
+        history = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return []
+    return history if isinstance(history, list) else []
 
 
 def pending_recheck(change):
@@ -436,8 +500,15 @@ def pending_recheck(change):
         if row.get("status_before_gone") in ("sold_out", "coming_soon"):
             return "obsolete", "sold_out"
         return "unverified", "unconfirmed_gone"
-    if status in ("in_stock", "preorder"):
-        return "ready", "ready"
+    if status in BUYABLE:
+        if change.get("at") and _recorded_row(row, change):
+            return "ready", "ready"
+        window = restock_window(change, row, _local_history(ink))
+        if window == "current":
+            return "ready", "ready"
+        if window == "superseded":
+            return "obsolete", "superseded"
+        return "unverified", "observation_mismatch"
     if status == "unknown":
         # A failed check is not proof the listing is unavailable (SDW-23).
         # Judge only by the last status a check actually read.

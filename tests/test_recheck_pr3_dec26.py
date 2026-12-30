@@ -170,6 +170,16 @@ class PendingRecheckTests(unittest.TestCase):
 
 
 class CatchupLiveTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        (self.tmp / "data" / "inks").mkdir(parents=True)
+        self._cwd = os.getcwd()
+        os.chdir(self.tmp)
+        self.addCleanup(os.chdir, self._cwd)
+        (self.tmp / "data" / "stock.json").write_text(json.dumps({"products": []}))
+        (self.tmp / "data" / "inks" / "stock.json").write_text(json.dumps({"products": []}))
+
     def test_delayed_publication_keeps_the_event_pending(self):
         change = stock_change()
         pending = Path(tempfile.mkdtemp()) / "pending.json"
@@ -199,6 +209,9 @@ class CatchupLiveTests(unittest.TestCase):
     def test_mixed_batch_delivers_only_live_ready_events(self):
         live = stock_change()
         delayed = stock_change(url="https://shop.example/cousin", label="Cousin", at="2026-12-26T12:05:00+00:00")
+        (self.tmp / "data" / "stock.json").write_text(json.dumps({
+            "products": [recorded_row(live), recorded_row(delayed)],
+        }))
 
         def fetch(url):
             if url.endswith("/data/changes.json"):
