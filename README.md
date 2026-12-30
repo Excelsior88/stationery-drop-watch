@@ -71,7 +71,9 @@ After each production Cloudflare deploy, pages whose content changed are sent to
 
 ## Hosting (Cloudflare Pages)
 
-`.github/workflows/check-and-deploy.yml` runs the live checker on demand and on cron `17,47 * * * *`. GitHub was skipping most of those scheduled runs, so `infra/checker-trigger/` (Worker `dropwatch-checker-trigger`, same cron) dispatches that workflow (`workflow_dispatch`, not a push). A push to `main` does not check stock: it rebuilds `site/` from the committed data files and uploads that artifact, without committing `data/stock.json` or `data/changes.json` or sending drop alerts. The checker still commits `data/` and `site/` only when a status changed. That commit is pushed with the Actions `GITHUB_TOKEN`, which does not start `on: push` workflows. `.github/workflows/cloudflare-pages.yml` deploys the artifact from a successful run of either kind to Cloudflare Pages. GitHub Pages is not the host.
+The Cloudflare Worker `dropwatch-checker-trigger` in `infra/checker-trigger/` is the only automatic stock check timer. At :17 and :47 each hour it dispatches `.github/workflows/check-and-deploy.yml` on `main` through `workflow_dispatch`. A second GitHub cron can arrive late and add an extra check to the shared publication queue. If automatic checks stop, inspect the Worker cron, dispatch status and token binding before considering a manual check. Confirm there is no pending or active check first.
+
+A push to `main` does not check stock: it rebuilds `site/` from the committed data files and uploads that artifact, without committing `data/stock.json` or `data/changes.json` or sending drop alerts. The checker still commits `data/` and `site/` only when a status changed. That commit is pushed with the Actions `GITHUB_TOKEN`, which does not start `on: push` workflows. `.github/workflows/cloudflare-pages.yml` deploys the artifact from a successful run of either kind to Cloudflare Pages. GitHub Pages is not the host.
 
 Custom domain: `stationerydropwatch.com` (Cloudflare Pages). No `site/CNAME` file is shipped. Local links are root-relative (`/assets/...`), so the site must be served from a domain root.
 
