@@ -9,6 +9,8 @@ REPO = "Excelsior88/stationery-drop-watch"
 WEB = f"https://github.com/{REPO}"
 BOT = "github-actions[bot]"
 MARKER = "<!-- sdw-publication-incident:v1 -->"
+TITLE_PREFIX = "SDW publication alarm | "
+OWNER = "@Excelsior88"
 LABEL = {"fresh": "Fresh", "lag": "Publication lag", "unverified": "Could not verify"}
 PAGE_SIZE = 50
 
@@ -39,12 +41,15 @@ def github(method, suffix, payload=None):
         conn.close()
 
 
-def owned(issue):
+def bot_issue(issue):
     user = issue.get("user")
-    body = issue.get("body")
     return ("pull_request" not in issue and isinstance(user, dict)
-            and user.get("login") == BOT and user.get("type") == "Bot"
-            and isinstance(body, str) and body.splitlines()[:1] == [MARKER])
+            and user.get("login") == BOT and user.get("type") == "Bot")
+
+
+def marked(issue):
+    body = issue.get("body")
+    return isinstance(body, str) and body.splitlines()[:1] == [MARKER]
 
 
 def current_issue():
@@ -56,7 +61,12 @@ def current_issue():
         if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
             raise IncidentError("Invalid issue list")
         for issue in rows:
-            if not owned(issue) or issue.get("state") != "open":
+            if not bot_issue(issue) or issue.get("state") != "open":
+                continue
+            if not marked(issue):
+                # A title alone never grants permission to edit or close an issue.
+                if str(issue.get("title", "")).startswith(TITLE_PREFIX):
+                    raise IncidentError("A possible publication incident lost its marker. Review before writing.")
                 continue
             if current is not None:
                 raise IncidentError("Multiple open publication incidents. Review them manually.")
@@ -81,7 +91,7 @@ def reconcile(stock, ink, run_id):
     if healthy and issue is None:
         return "healthy", None
 
-    title = f"SDW publication alarm | Stock — {LABEL[stock]} | Ink — {LABEL[ink]}"
+    title = f"{TITLE_PREFIX}Stock — {LABEL[stock]} | Ink — {LABEL[ink]}"
     if issue and not healthy and issue.get("title") == title:
         return "ongoing", number(issue)
 
@@ -92,12 +102,14 @@ def reconcile(stock, ink, run_id):
         opened = re.search(r"\[First observed\]\(" + re.escape(WEB) + r"/actions/runs/([0-9]+)\)", issue["body"])
         if opened:
             first = opened.group(1)
-    body = (f"{MARKER}\n\n**Stock** — {LABEL[stock]}  \n**Ink** — {LABEL[ink]}\n\n"
+    # Mention the owner only on creation. Delivery still depends on notification settings.
+    attention = f"{OWNER} please check the public feeds.\n\n" if issue is None else ""
+    body = (f"{MARKER}\n\n{attention}**Stock** — {LABEL[stock]}  \n**Ink** — {LABEL[ink]}\n\n"
             f"[First observed]({WEB}/actions/runs/{first}) · [Probe details]({run}) · [Monitor history]({WEB}/actions/workflows/publication-lag.yml)\n\n")
     if healthy:
         # Record recovery and close in one write so a retry cannot double-post a comment.
         body += "Recovered. Both public feeds are verifiable and below the 75-minute threshold."
-        title = "SDW publication alarm | Recovered"
+        title = TITLE_PREFIX + "Recovered"
     else:
         body += ("Publication lag means a feed is at least 75 minutes old. Could not verify means "
                  "the feed could not be read or validated after retry. Check dispatches, queue wait, "
@@ -110,7 +122,8 @@ def reconcile(stock, ink, run_id):
         saved = github("PATCH", f"/{number(issue)}", payload)
     else:
         saved = github("POST", "", payload)
-    if (not isinstance(saved, dict) or not owned(saved) or saved.get("title") != title
+    if (not isinstance(saved, dict) or not bot_issue(saved) or not marked(saved)
+            or saved.get("title") != title or (attention and attention.strip() not in saved["body"])
             or saved.get("state") != ("closed" if healthy else "open")
             or (issue and number(saved) != number(issue))):
         raise IncidentError("GitHub did not confirm the incident update")

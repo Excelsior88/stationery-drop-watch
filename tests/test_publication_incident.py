@@ -159,3 +159,89 @@ def test_http_create_uses_fixed_repo_and_json(monkeypatch):
     assert args == ("POST", "/repos/Excelsior88/stationery-drop-watch/issues")
     assert kwargs["headers"]["Authorization"] == "Bearer fixture-token"
     assert json.loads(kwargs["body"]) == {"title": "fixture"}
+
+
+def test_owner_is_mentioned_on_open_only(monkeypatch):
+    writes = []
+    active = []
+
+    def api(method, suffix, payload=None):
+        if method == "GET":
+            return active
+        writes.append(payload)
+        active[:] = [issue(**payload)]
+        return active[0]
+
+    monkeypatch.setattr(incident, "github", api)
+    for stock, ink, action in [("unverified", "fresh", "opened"), ("unverified", "fresh", "ongoing"),
+                               ("lag", "fresh", "updated"), ("fresh", "fresh", "recovered")]:
+        assert incident.reconcile(stock, ink, "123") == (action, 42)
+    assert len(writes) == 3
+    assert writes[0]["body"].splitlines()[2].startswith("@Excelsior88 ")
+    assert sum(w["body"].count("@Excelsior88") for w in writes) == 1
+
+
+def test_removed_marker_never_creates_or_closes_a_second_issue(monkeypatch):
+    edited = issue(title="SDW publication alarm | Stock — Publication lag | Ink — Fresh", body="edited")
+    api = Mock(return_value=[edited])
+    monkeypatch.setattr(incident, "github", api)
+    for state in ("lag", "fresh"):
+        with pytest.raises(incident.IncidentError, match="marker"):
+            incident.reconcile(state, "fresh", "123")
+    assert all(c.args[0] == "GET" for c in api.call_args_list)
+
+
+@pytest.mark.parametrize("refreshed,expected", [
+    (("fresh", "fresh"), None),
+    (("fresh", "lag"), "Stock — Fresh | Ink — Publication lag"),
+    (("unverified", "fresh"), "Stock — Could not verify | Ink — Fresh"),
+])
+def test_retry_after_failed_create_uses_new_probe(monkeypatch, tmp_path, refreshed, expected):
+    import check_publication_lag as probe
+
+    posts = []
+
+    def api(method, suffix, payload=None):
+        if method == "GET":
+            return []
+        assert method == "POST"
+        posts.append(payload)
+        if len(posts) == 1:
+            raise incident.IncidentError("Create failed")
+        return issue(**payload)
+
+    monkeypatch.setattr(incident, "github", api)
+    assert incident.main() == 1
+    assert len(posts) == 1 and "Stock — Publication lag" in posts[0]["title"]
+
+    # Simulate a reporter-only retry in a sparse checkout with neither data file.
+    with monkeypatch.context() as retry:
+        retry.delenv("GH_TOKEN")
+        retry.setattr(probe, "ROOT", tmp_path)
+        retry.setattr(probe.time, "sleep", Mock())
+        observed = dict(zip(probe.FEEDS.values(), refreshed))
+        check = Mock(side_effect=lambda path, now: (observed[path], "fixture"))
+        retry.setattr(probe, "probe", check)
+        retry.setenv("GITHUB_OUTPUT", str(tmp_path / "retry"))
+        assert probe.main(workflow=True) == 0
+        assert {args.args[0] for args in check.call_args_list} == set(probe.FEEDS.values())
+
+    for line in (tmp_path / "retry").read_text().splitlines():
+        key, value = line.split("=")
+        monkeypatch.setenv(key.upper() + "_STATUS", value)
+    if expected:
+        assert incident.main() == 1
+        assert len(posts) == 2 and expected in posts[-1]["title"]
+        assert "@Excelsior88 " in posts[-1]["body"]
+    else:
+        assert incident.main() == 0
+        assert len(posts) == 1
+
+
+def test_incomplete_lookup_stops_before_any_write(monkeypatch):
+    api = Mock(return_value=[issue(body="other")] * incident.PAGE_SIZE)
+    monkeypatch.setattr(incident, "github", api)
+    with pytest.raises(incident.IncidentError, match="incomplete"):
+        incident.reconcile("lag", "fresh", "123")
+    assert api.call_count == 10
+    assert all(c.args[0] == "GET" for c in api.call_args_list)

@@ -153,15 +153,16 @@ def test_alarm_has_its_own_read_only_triggers_and_no_publish_queue():
                               "ink": "${{ steps.probe.outputs.ink }}"}
     report = config["jobs"]["incident"]
     assert report["needs"] == "freshness"
-    assert report["if"] == "needs.freshness.outputs.attempt == github.run_attempt"
     assert report["permissions"] == {"contents": "read", "issues": "write"}
-    trusted, post = report["steps"]
+    trusted, _, post = report["steps"]
     assert trusted["uses"] == checkout["uses"]
-    assert trusted["with"] == {"persist-credentials": "false", "sparse-checkout-cone-mode": "false",
-                               "sparse-checkout": "/scripts/publication_incident.py"}
+    assert trusted["with"]["persist-credentials"] == "false"
+    assert trusted["with"]["sparse-checkout-cone-mode"] == "false" and "ref" not in trusted["with"]
+    assert set(trusted["with"]["sparse-checkout"].splitlines()) == {
+        "/scripts/publication_incident.py", "/scripts/check_publication_lag.py"}
     assert post["run"] == "python3 -I scripts/publication_incident.py"
-    assert post["env"] == {"GH_TOKEN": "${{ github.token }}", "STOCK_STATUS": "${{ needs.freshness.outputs.stock }}",
-                           "INK_STATUS": "${{ needs.freshness.outputs.ink }}"}
+    assert set(post["env"]) == {"GH_TOKEN", "STOCK_STATUS", "INK_STATUS"}
+    assert post["env"]["GH_TOKEN"] == "${{ github.token }}"
 
 
 def test_workflow_outputs_only_controlled_states(monkeypatch, tmp_path, capsys):
@@ -175,3 +176,21 @@ def test_workflow_outputs_only_controlled_states(monkeypatch, tmp_path, capsys):
     output = capsys.readouterr().out
     assert "payload" not in output and "::error" not in output
     assert (tmp_path / "summary").read_text().count("**ALARM**") == 2
+
+
+def test_reporter_rechecks_old_attempts_before_exposing_the_token():
+    source = (ROOT / ".github/workflows/publication-lag.yml").read_text()
+    report = yaml.load(source, Loader=yaml.BaseLoader)["jobs"]["incident"]
+    assert "if" not in report  # failed-job retries must reach the reporter
+    checkout, retry, post = report["steps"]
+    assert retry["if"] == "needs.freshness.outputs.attempt != github.run_attempt"
+    assert retry["id"] == "retry"
+    assert retry["run"] == "python3 -I scripts/check_publication_lag.py --workflow"
+    assert "env" not in retry and "env" not in report and "if" not in post
+    assert "github.token" not in json.dumps([checkout, retry])
+    assert "continue-on-error" not in report and "continue-on-error" not in retry
+    for feed in ("stock", "ink"):
+        # A missing retry output must never fall back to stale observations.
+        assert post["env"][feed.upper() + "_STATUS"] == (
+            "${{ needs.freshness.outputs.attempt == github.run_attempt && "
+            f"needs.freshness.outputs.{feed} || steps.retry.outputs.{feed}" + " }}")
