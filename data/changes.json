@@ -20333,5 +20333,24 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_tiesheep/#japanese-edition",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-30T02:23:33+00:00",
+  "store_id": "baum",
+  "store": "Baum-kuchen",
+  "label": "Stalogy · 1/2 Year A5 grid notebook",
+  "url": "https://www.baum-kuchen.net/products/018-half-year-a5?variant=31081694986307",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-30T02:33:20+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "Weeks · Smooth: Café au Lait",
+  "url": "https://www.dromgooles.com/products/hobonichi-2027-weeks-smooth-cafe-au-lait",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
