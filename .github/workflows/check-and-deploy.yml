@@ -154,11 +154,126 @@ jobs:
       # Same polite checker as local: robots.txt respected, 2.5 s/host, one worker per host.
       - name: Run stock checker
         if: github.event_name != 'push' && inputs.test_ping != true && steps.sync.outputs.skip_publish != 'true'
-        run: python scripts/checker.py
         env:
           SDW_INK_STAGE: ${{ runner.temp }}/ink-scan.json
+        run: |
+          # One scanner with independent files, no .git directory or deploy credentials.
+          scan="$RUNNER_TEMP/stock-scan"
+          mkdir "$scan" "$scan/shops"
+          cp -R scripts data stores.json inks.json "$scan/"
+          (
+            cd "$scan" || exit 1
+            code=0
+            env -i PATH="$PATH" HOME="$HOME" LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" RUNNER_TRACKING_ID="${RUNNER_TRACKING_ID:-}" \
+              SDW_SHOP_RESULTS="$scan/shops" SDW_INK_STAGE="$SDW_INK_STAGE" \
+              python scripts/checker.py || code=$?
+            echo "$code" > result.tmp
+            mv result.tmp exit
+          ) </dev/null > "$scan/log" 2>&1 &
 
-      # Validate both feeds before either can reach an early upload.
+      - name: Look for a completed shop with a new stock restock
+        id: checkpoint
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.test_ping != true && steps.sync.outputs.skip_publish != 'true'
+        continue-on-error: true
+        env:
+          CONFIGURED: ${{ secrets.DROP_WEBHOOK_URL != '' && secrets.DROP_WEBHOOK_KEY != '' && secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          if [ "$CONFIGURED" = true ]; then python scripts/stock_checkpoint.py collect; fi
+
+      - name: Build one stock checkpoint over the verified live snapshot
+        id: checkpointstage
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.test_ping != true && steps.sync.outputs.skip_publish != 'true' && steps.checkpoint.outcome == 'success' && steps.checkpoint.outputs.ready == 'true'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SDW_DMCA_AGENT_NAME: ${{ secrets.SDW_DMCA_AGENT_NAME }}
+          SDW_DMCA_PHONE: ${{ secrets.SDW_DMCA_PHONE }}
+          SDW_DMCA_EMAIL: ${{ secrets.SDW_DMCA_EMAIL }}
+        run: |
+          python scripts/dmca_publish_guard.py
+          unset GITHUB_TOKEN
+          python scripts/stock_checkpoint.py prepare
+          if [ -f "$RUNNER_TEMP/stock-scan/exit" ]; then exit 0; fi
+          # Carry ink and its history exactly. The staged scan has not finished.
+          export SDW_INK_CARRIED=1
+          python scripts/build_site.py
+          python scripts/indexnow.py preserve --out site/data/indexnow-pages.json
+          python scripts/require_fresh_pages_artifact.py live-guard site
+          stage=$(mktemp -d)
+          cp -a site "$stage/out"
+          cp cloudflare/_redirects cloudflare/_headers "$stage/out/"
+          mkdir -p "$stage/out/.well-known"
+          cp cloudflare/security.txt "$stage/out/.well-known/security.txt"
+          if [ -d "$stage/out/functions" ]; then mv "$stage/out/functions" "$stage/functions"; fi
+          echo "stage=$stage" >> "$GITHUB_OUTPUT"
+
+      - name: Save the checkpoint and pending IDs before any upload
+        id: checkpointsave
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.test_ping != true && steps.sync.outputs.skip_publish != 'true' && steps.checkpointstage.outcome == 'success' && steps.checkpointstage.outputs.stage != ''
+        continue-on-error: true
+        run: bash scripts/checkpoint_commit.sh save
+
+      - name: Upload the committed stock checkpoint
+        id: checkpointpublish
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.test_ping != true && steps.sync.outputs.skip_publish != 'true' && steps.checkpointsave.outcome == 'success' && steps.checkpointsave.outputs.sha != ''
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          STAGE: ${{ steps.checkpointstage.outputs.stage }}
+          SOURCE_SHA: ${{ steps.checkpointsave.outputs.sha }}
+          CF_PROJECT: stationery-drop-watch
+          WRANGLER_VERSION: "4.169.0"
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" || exit 1
+          test "$SOURCE_SHA" = "$(git rev-parse HEAD)"
+          test "$SOURCE_SHA" = "$(git ls-remote origin refs/heads/main | cut -f1)"
+          cd "$STAGE"
+          printf '{"sha":"%s","tested_sha":"%s","stock_checkpoint":true,"ink_outcome":"carried"}\n' \
+            "$SOURCE_SHA" "$TESTED_SHA" > out/data/build-source.json
+          npx --yes wrangler@"$WRANGLER_VERSION" pages deploy out \
+            --project-name="$CF_PROJECT" --branch=main \
+            --commit-hash="$SOURCE_SHA" --commit-dirty=true
+          echo "published=true" >> "$GITHUB_OUTPUT"
+
+      - name: Notify only for verified live checkpoint events
+        id: checkpointping
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.test_ping != true && steps.sync.outputs.skip_publish != 'true' && steps.checkpointpublish.outcome == 'success' && steps.checkpointpublish.outputs.published == 'true'
+        continue-on-error: true
+        env:
+          DROP_WEBHOOK_URL: ${{ secrets.DROP_WEBHOOK_URL }}
+          DROP_WEBHOOK_KEY: ${{ secrets.DROP_WEBHOOK_KEY }}
+        run: |
+          scan="$RUNNER_TEMP/stock-scan"
+          test -n "$DROP_WEBHOOK_URL" && test -n "$DROP_WEBHOOK_KEY" || exit 1
+          export -n DROP_WEBHOOK_URL DROP_WEBHOOK_KEY
+          python scripts/new_in_stock.py --live-ready stock "$scan/fresh.json"
+          python scripts/stock_checkpoint.py live
+          python scripts/new_in_stock.py --webhook "$scan/fresh.json" "$scan/payload.json"
+          export DROP_WEBHOOK_URL DROP_WEBHOOK_KEY
+          python scripts/deliver_webhook.py --payload "$scan/payload.json" --fresh "$scan/fresh.json" \
+            --pinged /tmp/pinged_restocks.json --pending data/pending-webhooks.json
+          unset DROP_WEBHOOK_URL DROP_WEBHOOK_KEY
+          python scripts/stock_checkpoint.py accepted
+
+      - name: Persist the checkpoint acknowledgement or failed attempt
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.test_ping != true && steps.sync.outputs.skip_publish != 'true' && steps.checkpointping.outcome != 'skipped' && steps.checkpointsave.outputs.sha != ''
+        continue-on-error: true
+        run: bash scripts/checkpoint_commit.sh receipt
+
+      - name: Join the paced scan before normal stock and ink processing
+        if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.sync.outputs.skip_publish != 'true'
+        run: |
+          scan="$RUNNER_TEMP/stock-scan"
+          # Discard any provisional writes from a rejected checkpoint. A
+          # committed queue belongs to the foreground, never to the scanner.
+          if [ ! -f "$scan/saved" ]; then
+            git restore --source=HEAD --staged --worktree -- data/stock.json data/changes.json data/pending-webhooks.json
+          fi
+          trap 'cat "$scan/log"' EXIT
+          python scripts/stock_checkpoint.py finish
+
+      # Validate both complete feeds before the shared stock/ink upload.
       - name: Stock mass-block check
         id: stockblock
         if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.sync.outputs.skip_publish != 'true'

@@ -138,6 +138,38 @@ minutes warns on normal scans. A failed confirmation fails the job and never
 repeats the upload or sends any alert. An upload can have succeeded even when
 confirmation fails. A skipped upload is never proof of recovery.
 
+#### Stock alerts during a scan
+
+On a normal main dispatch the checker runs once in a separate working directory.
+It hands off each shop's complete stock results before folding ink. During the
+first 12 minutes, the first eligible restock opens a five-second batching window.
+At most one extra upload can run while the other retailers are still being
+checked. Later batches, unfinished shops, ink and old retries use the existing
+full-scan path. There are no extra retailer reads or schedule changes.
+
+The checkpoint replaces only confirmed restock rows. It requires a healthy
+shop, the mass-block check across observations so far, exact catalog membership,
+and a complete baseline matching public stock and history. The public ink
+snapshot and history must match live exactly. The global timestamps still
+describe the last full pass. The changed rows have their own newer
+`checked_at`. A temporary `stock_checkpoint: true` in the public build record
+distinguishes this upload from a completed pass. It does not count as a normal
+cycle, reset the lag alarm, or trigger IndexNow.
+
+The foreground job checks the tested revision and unchanged main, then saves
+the stock delta, history and original pending IDs in one data commit. Only
+after a successful upload and matching live changes and stock does it call
+the webhook. An acknowledgement retires those IDs. Failed attempts retain
+the same IDs and retry limits. The final scan must reproduce the committed
+events exactly once. A failed scan cannot overwrite the checkpoint or queue.
+The normal publication guards still apply to the full pass.
+
+For a real event, compare the oldest observation age at the `live` and
+`accepted` log entries with the sender outcome separately. Webhook acceptance
+does not establish email delivery. If the checkpoint is refused, inspect the
+full scan and pending queue before considering any intervention. Never replay
+an event just because a step failed.
+
 #### If Direct Upload succeeds but confirmation fails
 
 Manually check the public site before any retry. Use the artifact ID from this
