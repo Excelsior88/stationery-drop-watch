@@ -460,7 +460,7 @@
       box.innerHTML = ns.textContent;
       const notice = document.createElement("p");
       notice.setAttribute("role", "status");
-      notice.textContent = "We couldn’t load the filters. These are all listings from the last page update. Your filters haven’t been applied.";
+      notice.textContent = "We couldn\u2019t load the filters. These are all listings from the last page update. Your filters haven\u2019t been applied.";
       const retry = document.createElement("button");
       retry.type = "button";
       retry.className = "btn-ghost tracker-retry";
@@ -818,10 +818,8 @@
       }
       renderChips();
       const countEl = $("count");
-      if (countEl) {
-        const page = shownGroups.length < groups.length ? ` · First ${shownGroups.length} products shown` : "";
-        countEl.textContent = resultCount(n, out.length, groups.length) + page;
-      }
+      const page = shownGroups.length < groups.length ? ` \u00b7 First ${shownGroups.length} products shown` : "";
+      if (countEl) countEl.textContent = resultCount(n, out.length, groups.length) + page;
       if (window.DropWatchSyncFilterChrome) {
         let activeCount = 0;
         Object.keys(f).forEach(k => {
