@@ -1132,5 +1132,5 @@ if __name__ == "__main__":
     # ink_tracker imports checker too. Use this instance for robots records and locks.
     sys.modules["checker"] = sys.modules[__name__]
     parser = argparse.ArgumentParser()
-    parser.add_argument("--stage-ink", type=Path)
+    parser.add_argument("--stage-ink", type=Path, default=os.environ.get("SDW_INK_STAGE"))
     main(parser.parse_args().stage_ink)

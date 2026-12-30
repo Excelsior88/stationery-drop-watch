@@ -137,7 +137,9 @@ jobs:
       # Same polite checker as local: robots.txt respected, 2.5 s/host, one worker per host.
       - name: Run stock checker
         if: github.event_name != 'push' && inputs.test_ping != true
-        run: python scripts/checker.py --stage-ink "$RUNNER_TEMP/ink-scan.json"
+        run: python scripts/checker.py
+        env:
+          SDW_INK_STAGE: ${{ runner.temp }}/ink-scan.json
 
       # Hobonichi, dot grid, everyday notebooks and Field Notes are not separate phases: one shop
       # often carries several of them, and checker.py runs every shop in parallel, then writes

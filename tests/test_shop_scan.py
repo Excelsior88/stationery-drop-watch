@@ -61,7 +61,8 @@ def test_published_contract():
     assert check["concurrency"] == discovery["concurrency"] == {
         "group": "sdw-retailer-checks", "cancel-in-progress": False, "queue": "max"}
     steps = {s.get("name"): s for s in check["steps"]}
-    assert '--stage-ink "$RUNNER_TEMP/ink-scan.json"' in steps["Run stock checker"]["run"]
+    assert steps["Run stock checker"]["run"] == "python scripts/checker.py"
+    assert steps["Run stock checker"]["env"]["SDW_INK_STAGE"] == "${{ runner.temp }}/ink-scan.json"
     assert '--from-scan "$RUNNER_TEMP/ink-scan.json"' in steps["Run ink checker"]["run"]
 
 
