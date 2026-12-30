@@ -443,9 +443,17 @@ def load_local_stock_rows(kind):
 
 
 def observation_row(change, rows):
-    """The unique listing for this store, full variant URL and label, if there is one."""
-    matches = matching_listings(change, rows)
-    return matches[0] if len(matches) == 1 else None
+    """The first listing for this store and full variant URL.
+
+    pending_recheck uses this lookup so a renamed sold-out or gone listing can
+    still retire. The live delivery gate uses matching_listings instead.
+    """
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        if row.get("store_id") == change.get("store_id") and row.get("url") == change.get("url"):
+            return row
+    return None
 
 
 def _local_history(ink):

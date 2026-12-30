@@ -335,6 +335,23 @@ class PendingUnknownObservationTests(unittest.TestCase):
                 self.assertEqual(nis.missing_on_live([self.change], history, [row]), [self.change["url"]])
                 self.assertEqual(nis.missing_on_live([new], history, [row]), [])
 
+    def test_renamed_sold_out_listing_still_retires(self):
+        self._queue_unsent_restock()
+        renamed = dict(observed(self.change, "sold_out"), label="Renamed listing")
+        self._write_stock([renamed])
+        self.assertEqual(nis.pending_recheck(self.change), ("obsolete", "sold_out"))
+        self.assertEqual(self._collect(), [])
+        self.assertEqual(self._pending_ids(), set())
+
+    def test_renamed_gone_confirmed_listing_still_retires(self):
+        self._queue_unsent_restock()
+        renamed_gone = dict(observed(self.change, "in_stock", gone=True, gone_confirmed=True),
+                            label="Renamed listing")
+        self._write_stock([renamed_gone])
+        self.assertEqual(nis.pending_recheck(self.change), ("obsolete", "removed"))
+        self.assertEqual(self._collect(), [])
+        self.assertEqual(self._pending_ids(), set())
+
     def test_uncertain_available_observation_does_not_send_or_retire(self):
         self._queue_unsent_restock()
         for fields in ({"status_since": None}, {"status_since": "invalid"},

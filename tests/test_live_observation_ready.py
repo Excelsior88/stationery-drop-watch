@@ -240,14 +240,24 @@ class LiveObservationReadyTests(unittest.TestCase):
         weeks = stock_change()
         cousin = stock_change(label="Cousin")
         rows = [listing(weeks), listing(cousin)]
-        self.assertEqual(nis.matching_listings(weeks, rows), [listing(weeks)])
-        self.assertEqual(nis.observation_row(cousin, rows), listing(cousin))
+        self.assertEqual(nis.observation_row(weeks, rows), listing(weeks))
+        self.assertEqual(nis.observation_row(cousin, rows), listing(weeks))
         # restock_window still keys history by store and URL, so a second label on
         # that URL leaves the live-history check unverified and the event pending.
         self.assertFalse(nis.live_observation_ready(weeks, [weeks, cousin], rows, rows))
-        self.assertIsNone(nis.observation_row(weeks, [listing(weeks), listing(weeks)]))
         self.assertFalse(nis.live_observation_ready(
             weeks, [weeks], [listing(weeks)], [listing(weeks), listing(weeks)]))
+
+    def test_renamed_sold_out_listing_still_retires(self):
+        change = stock_change()
+        self._write_kind("stock", [change], [listing(change, label="Renamed listing", status="sold_out")])
+        self.assertEqual(nis.pending_recheck(change), ("obsolete", "sold_out"))
+
+    def test_renamed_gone_confirmed_listing_still_retires(self):
+        change = stock_change()
+        self._write_kind("stock", [change], [listing(change, label="Renamed listing", gone=True,
+                                                    gone_confirmed=True)])
+        self.assertEqual(nis.pending_recheck(change), ("obsolete", "removed"))
 
     def test_webhook_503_keeps_the_event_pending(self):
         change = stock_change()
