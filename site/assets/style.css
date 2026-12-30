@@ -145,6 +145,14 @@ nav a[aria-current]{background:var(--ink);color:var(--paper)}
 .lede{font-size:1.15rem;color:var(--ink-2);margin:0 0 1.2em}
 .hero .stock-answer{font-size:1.12rem;line-height:1.45;color:var(--ink);font-weight:600;margin:0 0 .7em}
 .hero .stock-answer time{font-weight:600}
+.check-reasons,.tracker-extra{margin:.5rem 0 1rem;color:var(--ink-2)}
+.check-reasons summary,.tracker-extra summary,.shop-options summary{cursor:pointer;padding:10px 0;min-height:44px;color:var(--ink);font-weight:600}
+.check-reasons ul{margin:.25rem 0;padding-left:1.4rem}
+.shop-options summary{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.shop-options[open] .compare-shops{margin:0}
+html:not(.has-js) #tracker .filters,html:not(.has-js) #tracker .filter-note,
+#tracker .filters[hidden],#tracker .filter-note[hidden]{display:none}
+.tracker-retry{margin:0 0 1em}
 .hero .listings-jump{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0 0 1em}
 .listings-jump span{font-size:1.15rem;line-height:1}
 #tracker,#trackers,#lamy-filters{scroll-margin-top:calc(var(--mast, 0px) + 12px)}

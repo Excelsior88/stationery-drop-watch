@@ -2064,6 +2064,7 @@ def tracker_block(prods, rows, search_hint, other_opt="", extra="", prefix=""):
       </form>
       {lang_note}
       {prefix}
+      <noscript><p class="muted small">Browse all listings below. Search and filters require JavaScript.</p></noscript>
       <div id="rows" class="tracker-groups"><noscript>{noscript_rows}</noscript></div>
       <button type="button" id="more" class="btn-ghost more" hidden>Show all</button>
       <p class="muted small">Groups can be collapsed. "Not yet on sale" means the store has a preview page up but isn't taking orders yet. "Couldn't check" is a failed check, not a sold-out guess. "{GONE_LABEL}" means the shop page is missing and under review.{link_help}</p>
@@ -2140,6 +2141,43 @@ def shops_checked_phrase(tracked, checked):
         return "1 shop checked" if checked else "the one shop we track couldn't be checked this run"
     return f"{len(checked)} of {nshops(len(tracked))} checked"
 
+def unchecked_detail(rows):
+    """Explain exactly the unresolved listing count without printing raw errors."""
+    categories = {
+        "listing no longer available": 0, "checks paused": 0,
+        "options with different stock levels": 0, "shop data unavailable": 0,
+        "other unverified listings": 0,
+    }
+    for row in rows:
+        if row.get("status") != "unknown":
+            continue
+        error = str(row.get("error") or "")
+        if listing_gone(row):
+            reason = "listing no longer available"
+        elif row.get("robots_paused"):
+            reason = "checks paused"
+        elif error.startswith("named variants do not share one availability"):
+            reason = "options with different stock levels"
+        elif error.startswith("HTTP 404 on .js"):
+            reason = "shop data unavailable"
+        else:
+            reason = "other unverified listings"
+        categories[reason] += 1
+    count = sum(categories.values())
+    if not count:
+        return ""
+    items = "".join(f"<li>{reason.capitalize()} ({amount})</li>"
+                    for reason, amount in categories.items() if amount)
+    unit = "listing" if count == 1 else "listings"
+    return (f'<details class="check-reasons small"><summary>Why we couldn’t check {count} {unit}</summary>'
+            f'<ul>{items}</ul><p>Missing shop data alone doesn’t mean a product is sold out '
+            'or that the shop removed the listing.</p></details>')
+
+
+def tracker_extra(promo):
+    return f'<details class="tracker-extra"><summary>Printable planner pages</summary>{promo}</details>'
+
+
 def hero_facts(ls):
     """Status tiles and the line under them, from this page's listings only.
     A zero stays on the tile. Every page shows the same five tiles."""
@@ -2152,7 +2190,8 @@ def hero_facts(ls):
     <div><b>{s["coming_soon"]}</b><span>not yet on sale</span></div>
     <div class="unk"><b>{s["unknown"]}</b><span>couldn't check this run</span></div>
   </div>
-  <p class="muted small hero-check">{scan_completed_html()} · {len(ls) - s["unknown"]} of {len(ls)} listings checked successfully · {shops_checked_phrase(tracked, checked_shops)}.</p>'''
+  <p class="muted small hero-check">{scan_completed_html()} · {len(ls) - s["unknown"]} of {len(ls)} listings checked successfully · {shops_checked_phrase(tracked, checked_shops)}.</p>
+  {unchecked_detail(ls)}'''
 
 def also_tracked(here):
     """The other trackers, in the same place on every tracker hero."""
@@ -2797,6 +2836,7 @@ def how_we_check(prods):
   <summary>How we check stock</summary>
   <p>We read each shop's public product data {CHECK_FREQ}. A listing we could not check stays marked unresolved instead of guessed as in stock or sold out. <span class="time-zone-note">Times are labeled Eastern Time.</span></p>
   {trust_strip(prods)}
+  {unchecked_detail(prods)}
 </details>'''
 
 
@@ -5066,7 +5106,7 @@ def build_group(g, oe=None):
 <div class="layout solo">
   <div class="main-col">
     <section class="card"><h2>Recent restocks</h2>{restock_html}</section>
-    {print_drop_compact(print_drop_weekly_line() if g["slug"] == "hobonichi-weeks-2027" else "")}
+    {tracker_extra(print_drop_compact()) if tracker_hub else print_drop_compact(print_drop_weekly_line() if g["slug"] == "hobonichi-weeks-2027" else "")}
     <div id="tracker"{' class="card-filtered"' if ext else ''}>
     {listings_heading(_SEARCH_SECTION_KEY[g_sec(g)]) if tracker_hub else ''}
     {shop_nav}{card_filter or group_toggle_html()}{design_nav}{folds_html}{''.join(parts)}
@@ -10792,7 +10832,8 @@ def ink_hero_facts(ls):
     <div><b>{s["coming_soon"]}</b><span>not yet on sale</span></div>
     <div class="unk"><b>{s["unknown"]}</b><span>couldn't check this run</span></div>
   </div>
-  <p class="muted small hero-check">{last}{len(ls) - s["unknown"]} of {len(ls)} listings checked successfully · {shops_checked_phrase(tracked, checked_shops)}.</p>'''
+  <p class="muted small hero-check">{last}{len(ls) - s["unknown"]} of {len(ls)} listings checked successfully · {shops_checked_phrase(tracked, checked_shops)}.</p>
+  {unchecked_detail(ls)}'''
 
 def ink_checked_line(rows=None):
     if rows:
@@ -10960,15 +11001,15 @@ def build_inks():
   {stock_answer_html(ls, INK_STOCK.get("run_finished"))}
   {LISTINGS_JUMP}
   <p class="lede">{E(INK_INTRO)}</p>
+  {signup_for(section="inks")}
   {ink_hero_facts(ls)}
   {also_tracked(fname)}
   <p class="small section-switch ink-guide-line">Guide: <a href="{INKVENT_SLUG}/">where to buy Diamine Inkvent 2026</a>, shop by shop.</p>
-  {signup_for(section="inks")}
 </section>
 <div class="layout solo">
   <div class="main-col">
     <section class="card"><h2>Recent restocks</h2>{ink_restock_html()}</section>
-    {print_drop_compact()}
+    {tracker_extra(print_drop_compact())}
     {soon_html}
     <div id="tracker" class="card-filtered">
     {listings_heading("i")}

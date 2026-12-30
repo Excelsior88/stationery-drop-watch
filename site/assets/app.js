@@ -458,7 +458,19 @@
       const box = document.createElement("div");
       box.id = "rows-static";
       box.innerHTML = ns.textContent;
-      ns.after(box);
+      const notice = document.createElement("p");
+      notice.setAttribute("role", "status");
+      notice.textContent = "We couldn’t load the filters. These are all listings from the last page update. Your filters haven’t been applied.";
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "btn-ghost tracker-retry";
+      retry.textContent = "Retry loading filters";
+      retry.addEventListener("click", () => location.reload());
+      ns.replaceWith(notice, retry, box);
+      document.querySelectorAll("#tracker #filters, #tracker .filter-note, #more").forEach(el => { el.hidden = true; });
+      if (window.DropWatchTime) window.DropWatchTime.showLocalTimes(box);
+      pinMast();
+      if (location.hash) window.requestAnimationFrame(() => openLinkedDetails(true));
     }
   };
   const runTracker = raw => {
@@ -495,7 +507,23 @@
     readParams();
     const PAGE = 15; let limit = PAGE;
     const more = document.getElementById("more");
-    if (more) more.addEventListener("click", () => { limit += 1e9; render(); });
+    if (more) more.addEventListener("click", () => {
+      const cards = [...document.querySelectorAll("#rows article.compare")];
+      const expanded = cards.map(c => !!c.querySelector(".shop-options[open]"));
+      limit += PAGE;
+      render();
+      const next = document.querySelectorAll("#rows article.compare");
+      expanded.forEach((open, i) => {
+        const panel = next[i]?.querySelector(".shop-options");
+        if (open && panel) panel.open = true;
+      });
+      const first = next[cards.length];
+      if (first) {
+        first.tabIndex = -1;
+        first.focus({ preventScroll: true });
+        first.scrollIntoView({ block: "start" });
+      }
+    });
     let filterTimer = 0;
     const syncUrl = (push) => {
       const p = new URLSearchParams();
@@ -644,7 +672,7 @@
       return `<span class="tally-primary">${esc(parts.primary)}</span>`
         + (parts.secondary ? `<span class="tally-secondary">${esc(parts.secondary)}</span>` : "");
     }
-    function productCard(ls, full) {
+    function productCard(ls, full, compact = false) {
       full = full || ls;
       const h = ls[0] || full[0];
       const anchor = h.c && /^[A-Za-z][\w-]*$/.test(h.c) ? ` id="${esc(h.c)}"` : "";
@@ -657,7 +685,11 @@
       const alertBtn = watchable && h.c && /^[A-Za-z][\w-]*$/.test(h.c)
         ? `<button type="button" class="alert-item-btn" data-alert-item="${esc(h.c)}" data-alert-label="${esc(h.gn)}" data-alert-text="Add to watchlist" aria-pressed="false" aria-label="${esc("Add " + h.gn + " to watchlist")}">Add to watchlist</button>`
         : "";
-      return `<article class="compare"${anchor}><header class="compare-head"><h3>${h.dp && !h.dpl ? `<a href="${esc(safeHref(h.dp))}">${esc(h.gn)}</a>` : esc(h.gn)}</h3>${restockBadge}${alertBtn}<p class="compare-tally">${tallyMarkup(ls, full)}</p><p class="sub">${bits.join(" \u00b7 ")}</p>${soldEverywhereNote(full)}</header><ul class="compare-shops">${shopsHtml}</ul></article>`;
+      const list = `<ul class="compare-shops">${shopsHtml}</ul>`;
+      const options = compact
+        ? `<details class="shop-options"><summary>View ${ls.length} ${pluralWord(ls.length, "listing", "listings")}<span class="sr-only"> for ${esc(h.gn)}</span></summary>${list}</details>`
+        : list;
+      return `<article class="compare"${anchor}><header class="compare-head"><h3>${h.dp && !h.dpl ? `<a href="${esc(safeHref(h.dp))}">${esc(h.gn)}</a>` : esc(h.gn)}</h3>${restockBadge}${alertBtn}<p class="compare-tally">${tallyMarkup(ls, full)}</p><p class="sub">${bits.join(" \u00b7 ")}</p>${soldEverywhereNote(full)}</header>${options}</article>`;
     }
     let honorHash = true;
     const stockFilterOn = () => !!((instockEl && instockEl.checked) || (f.status && f.status.value === "in_stock"));
@@ -711,12 +743,22 @@
         fullByGroup.get(r.g).push(r);
       }
       const hasFam = groups.some(ls => ls[0].fam);
-      if (hasFam && limit === PAGE) limit = 1e9;
-      const shownGroups = []; let n = 0;
-      for (const g of groups) { if (n >= limit) break; shownGroups.push(g); n += g.length; }
+      // Page whole products in display order, never split one product's shops.
+      // Keep the unfiltered family directory intact for section and design links.
+      const compact = hasFam && contentFiltersOn() && groups.length > PAGE && !!more;
+      const linked = honorHash && hashId();
+      if (compact) {
+        groups.sort((a, b) => (a[0].fo ?? 99) - (b[0].fo ?? 99));
+        const target = linked && groups.findIndex(ls => ls.some(r => r.c === linked || r.g === linked || r.fam === linked));
+        if (target >= limit) limit = (Math.floor(target / PAGE) + 1) * PAGE;
+      }
+      const shownGroups = compact ? groups.slice(0, limit) : groups;
+      const n = shownGroups.reduce((total, ls) => total + ls.length, 0);
       if (more) {
-        more.hidden = n >= out.length;
-        more.textContent = `Show all ${out.length} listings`;
+        const remaining = groups.length - shownGroups.length;
+        more.hidden = !remaining;
+        const next = Math.min(PAGE, remaining);
+        more.textContent = `Show ${next} more ${pluralWord(next, "product", "products")}`;
       }
       let html;
       if (!shownGroups.length) {
@@ -748,7 +790,6 @@
         }
         fams.sort((a, b) => a.fo - b.fo);
         const active = filtersActive();
-        const linked = hashId();
         html = fams.map(fam => {
           const flat = fam.items.flat();
           const fullFlat = fam.items.flatMap(ls => fullByGroup.get(ls[0].g) || ls);
@@ -761,7 +802,7 @@
               status: stockFilterOn() ? "in_stock" : (f.status && f.status.value),
             }, tally(fullFlat))
             : tally(fullFlat);
-          return `<details class="fam-block"${fid}${open}><summary><span class="fam-name">${esc(fam.name)}</span><span class="fam-meta">${esc(famCopy)}</span></summary><div class="fam-products">${fam.items.map(ls => productCard(ls, fullByGroup.get(ls[0].g) || ls)).join("")}</div></details>`;
+          return `<details class="fam-block"${fid}${open}><summary><span class="fam-name">${esc(fam.name)}</span><span class="fam-meta">${esc(famCopy)}</span></summary><div class="fam-products">${fam.items.map(ls => productCard(ls, fullByGroup.get(ls[0].g) || ls, compact)).join("")}</div></details>`;
         }).join("");
       }
       box.innerHTML = html;
@@ -769,10 +810,18 @@
       const emptyReset = document.getElementById("f-reset-empty");
       if (emptyReset && reset) emptyReset.addEventListener("click", () => reset.click());
       syncAlertButtons();
-      if (honorHash) openHashTarget(false);
+      if (honorHash) {
+        openHashTarget(false);
+        const target = linked && $(linked);
+        const panel = target && target.matches("article.compare") && target.querySelector(".shop-options");
+        if (panel) panel.open = true;
+      }
       renderChips();
       const countEl = $("count");
-      if (countEl) countEl.textContent = resultCount(n, out.length, groups.length);
+      if (countEl) {
+        const page = shownGroups.length < groups.length ? ` · First ${shownGroups.length} products shown` : "";
+        countEl.textContent = resultCount(n, out.length, groups.length) + page;
+      }
       if (window.DropWatchSyncFilterChrome) {
         let activeCount = 0;
         Object.keys(f).forEach(k => {
@@ -808,16 +857,33 @@
       honorHash = true;
     });
     window.addEventListener("popstate", () => { clearTimeout(filterTimer); readParams(); limit = PAGE; render(); });
+    window.addEventListener("hashchange", () => {
+      const id = hashId();
+      if (!id) return;
+      if (!$(id) && more && !more.hidden) render();
+      const target = $(id);
+      if (target && target.matches("#rows article.compare")) {
+        const panel = target.querySelector(".shop-options");
+        if (panel) panel.open = true;
+        openHashTarget(true);
+      }
+    });
     render();
+    // The initial fragment may have been processed while the JSON was in flight.
+    const target = $(hashId());
+    if (target && target.closest("#rows")) openHashTarget(true);
   };
   if (dataEl) {
     if (dataEl.dataset.src) {
-      fetch(dataEl.dataset.src, { credentials: "same-origin" })
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 12000);
+      fetch(dataEl.dataset.src, { credentials: "same-origin", signal: controller.signal })
         .then(r => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
         .then(runTracker)
-        .catch(showStaticRows);
+        .catch(showStaticRows)
+        .finally(() => clearTimeout(timeout));
     } else {
-      runTracker(JSON.parse(dataEl.textContent));
+      try { runTracker(JSON.parse(dataEl.textContent)); } catch (_) { showStaticRows(); }
     }
   }
   // Shop lists on family pages and design pages: search, store, and status, in place.
