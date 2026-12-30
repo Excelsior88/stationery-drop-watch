@@ -27,8 +27,8 @@ permissions:
   # GitHub Pages deploy step needed an OIDC token (audit Nov 29, 2026).
 
 # Production publication is serialized: scrape runs, push rebuilds, and the
-# Cloudflare Pages deploy share sdw-production-publish. A queued run is not
-# cancelled, because it may already be committing a stock update. Waiting is
+# Cloudflare Pages deploy share sdw-production-publish. Keep up to 100 waiting
+# runs so the next arrival does not replace a pending deploy. Waiting is
 # not enough on its own, because checkout uses the SHA from when the run was
 # triggered. A queued checker resets to the latest origin/main before it reads
 # the old data, and if a push is still rejected it rebuilds on the new main
@@ -37,6 +37,7 @@ permissions:
 concurrency:
   group: sdw-production-publish
   cancel-in-progress: false
+  queue: max
 
 jobs:
   test:
