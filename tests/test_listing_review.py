@@ -114,6 +114,10 @@ class FallbackTests(unittest.TestCase):
             row, calls = check(markup(offer("InStock", VARIANT["url"])), item)
             self.assertEqual(calls, [])
             self.assertEqual(row["status"], "unknown")
+            if type(item.get("variant_id")) is int:
+                self.assertIn(f"variant {item['variant_id']} ", row["error"])
+            else:
+                self.assertEqual(row["error"], "variant ID missing or invalid")
 
     def test_denial_or_throttle_does_not_expand_requests(self):
         for code in (401, 403, 429, 503):

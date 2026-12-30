@@ -971,7 +971,9 @@ def check_shopify_store(store):
             query = urlparse(p["url"]).query
             if ((vid is not None and (type(vid) is not int or vid < 1))
                     or (query and (not vid or query != f"variant={vid}"))):
-                rec.update(checked_at=now(), error="variant ID and URL disagree")
+                reason = (f"variant {vid} does not match the listing URL"
+                          if type(vid) is int and vid > 0 else "variant ID missing or invalid")
+                rec.update(checked_at=now(), error=reason)
                 out.append(rec)
                 continue
             r = h.get(p["url"].split("?")[0] + ".js"); rec["checked_at"] = now()
