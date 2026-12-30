@@ -1278,5 +1278,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2026-12-30T07:10:57+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Ferris Wheel Press x Demon Slayer Masque Fountain Pen and 38ml Ink Set - Nezuko Kamado (Limited Edition)",
+  "url": "https://www.penboutique.com/products/ferris-wheel-press-demon-slayer-masque-gift-set-nezuko-kamado-limited-edition",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "fwp-demon-slayer-sets"
  }
 ]
