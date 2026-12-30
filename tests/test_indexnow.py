@@ -238,8 +238,8 @@ class LiveManifestTests(unittest.TestCase):
         self.assertNotIn("curl -fsS --max-time 20 -H 'Cache-Control: no-cache' -o /tmp/indexnow-prev.json", pages)
         self.assertNotIn("continue-on-error", pages)
         self.assertEqual(checker.count("python scripts/indexnow.py preserve --out site/data/indexnow-pages.json"), 2)
-        stock = checker.split("name: Ping stock restocks", 1)[1].split("name: Run ink checker", 1)[0]
-        ink = checker.split("name: Ping ink restocks", 1)[1].split("name: Commit alerted stock", 1)[0]
+        stock = checker.split("name: Collect early stock restocks", 1)[1].split("name: Collect early ink restocks", 1)[0]
+        ink = checker.split("name: Collect early ink restocks", 1)[1].split("name: Commit alerted stock", 1)[0]
         for block in (stock, ink):
             self.assertLess(block.index("python scripts/build_site.py"), block.index("indexnow.py preserve"))
             self.assertLess(block.index("indexnow.py preserve"), block.index("pages deploy out"))

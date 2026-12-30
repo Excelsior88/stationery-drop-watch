@@ -168,6 +168,10 @@ class CliSplitTests(unittest.TestCase):
                 path = d / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(json.dumps(obj))
+            (d / "stores.json").write_text(json.dumps({"stores": [
+                {"id": "atlas", "products": files["data/changes.json"]}]}))
+            (d / "inks.json").write_text(json.dumps({"inks": [
+                {"id": "sailor-x", "listings": files["data/inks/changes.json"]}]}))
             out = d / "out.json"
             r = subprocess.run([sys.executable, str(ROOT / "scripts/new_in_stock.py"), *args, str(out)],
                                cwd=d, capture_output=True, text=True)

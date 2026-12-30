@@ -29,7 +29,7 @@ def stock_change(**extra):
 
 
 def ink_change(**extra):
-    return stock_change(tracker="inks", section="inks", label="Sailor ink",
+    return stock_change(tracker="inks", section="inks", ink_id="fixture-ink", label="Sailor ink",
                         url="https://shop.example/ink?variant=9", **extra)
 
 
@@ -56,6 +56,10 @@ class LiveObservationReadyTests(unittest.TestCase):
         self.pending = self.tmp / "data" / "pending-webhooks.json"
         self.fresh = self.tmp / "fresh.json"
         self.pending.write_text(json.dumps({"events": []}) + "\n")
+        (self.tmp / "stores.json").write_text(json.dumps({"stores": [
+            {"id": "atlas", "products": [stock_change()]}]}))
+        (self.tmp / "inks.json").write_text(json.dumps({"inks": [
+            {"id": "fixture-ink", "listings": [ink_change()]}]}))
         self._write_kind("stock", [], [])
         self._write_kind("ink", [], [])
 

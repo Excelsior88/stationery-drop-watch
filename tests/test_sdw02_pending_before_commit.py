@@ -85,6 +85,8 @@ class CatchupDropReproductionTests(unittest.TestCase):
             url="https://shop.example/cousin",
             at="2026-12-28T04:01:00+00:00",
         )
+        (self.tmp / "stores.json").write_text(json.dumps({"stores": [
+            {"id": "atlas", "products": [self.weeks, self.cousin]}]}))
         self.pending.write_text(json.dumps({"events": []}) + "\n")
         (self.tmp / "data" / "changes.json").write_text("[]\n")
         (self.tmp / "data" / "stock.json").write_text(json.dumps({
