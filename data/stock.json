@@ -2,10 +2,10 @@
  "run_started": "2026-12-31T19:29:20+00:00",
  "run_finished": "2026-12-31T19:44:53+00:00",
  "summary": {
-  "in_stock": 1601,
+  "in_stock": 1602,
   "preorder": 18,
   "coming_soon": 6,
-  "sold_out": 2083,
+  "sold_out": 2082,
   "unknown": 92
  },
  "not_checked": [
@@ -4101,17 +4101,17 @@
    "label": "A5 cover · Akiko Miyakoshi: An Airport at Night",
    "type": "Cover",
    "url": "https://www.thepapermouse.com/products/hobonichi-techo-a5-cousin-cover-akiko-miyakoshi-an-airport-at-night",
-   "checked_at": "2026-12-31T19:32:02+00:00",
-   "status": "sold_out",
+   "checked_at": "2026-12-31T19:54:36+00:00",
+   "status": "in_stock",
    "method": "shopify .js",
-   "available_variants": 0,
+   "available_variants": 1,
    "total_variants": 1,
    "title": "Hobonichi Techo A5 Cousin Cover | Akiko Miyakoshi: An Airport at Night",
    "error": null,
    "currency": "USD",
    "price_cents": 5500,
    "first_seen": "2026-11-22T06:26:38+00:00",
-   "status_since": "2026-11-22T06:26:38+00:00"
+   "status_since": "2026-12-31T19:54:36+00:00"
   },
   {
    "store_id": "papermouse",
@@ -71729,5 +71729,8 @@
    "first_seen": "2026-12-26T07:54:23+00:00",
    "status_since": "2026-12-26T07:54:23+00:00"
   }
+ ],
+ "checkpoint_shops": [
+  "papermouse"
  ]
 }
