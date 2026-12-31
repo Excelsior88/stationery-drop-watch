@@ -1371,49 +1371,49 @@
  },
  "shops": {
   "atlas": {
-   "last_ok": "2026-12-30T18:33:10+00:00",
+   "last_ok": "2026-12-31T12:39:01+00:00",
    "products_scanned": 8890,
    "candidates": 174,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "dromgooles": {
-   "last_ok": "2026-12-30T18:33:10+00:00",
-   "products_scanned": 11297,
+   "last_ok": "2026-12-31T12:39:01+00:00",
+   "products_scanned": 11298,
    "candidates": 42,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "goldspot": {
-   "last_ok": "2026-12-30T18:33:10+00:00",
-   "products_scanned": 8008,
+   "last_ok": "2026-12-31T12:39:01+00:00",
+   "products_scanned": 8007,
    "candidates": 196,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "penboutique": {
-   "last_ok": "2026-12-30T18:33:10+00:00",
-   "products_scanned": 11397,
+   "last_ok": "2026-12-31T12:39:01+00:00",
+   "products_scanned": 11401,
    "candidates": 647,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "goulet": {
-   "last_ok": "2026-12-30T18:33:10+00:00",
-   "products_scanned": 3551,
+   "last_ok": "2026-12-31T12:39:01+00:00",
+   "products_scanned": 3548,
    "candidates": 62,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "cultpens": {
-   "last_ok": "2026-12-30T18:33:10+00:00",
-   "products_scanned": 10962,
+   "last_ok": "2026-12-31T12:39:01+00:00",
+   "products_scanned": 10930,
    "candidates": 56,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "yoseka": {
-   "last_ok": "2026-12-30T18:33:10+00:00",
-   "products_scanned": 16237,
+   "last_ok": "2026-12-31T12:39:01+00:00",
+   "products_scanned": 16234,
    "candidates": 17,
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "wonder": {
-   "last_ok": "2026-12-30T18:33:10+00:00",
+   "last_ok": "2026-12-31T12:39:01+00:00",
    "products_scanned": 10040,
    "candidates": 13,
    "baseline_at": "2026-11-22T03:27:08+00:00"
@@ -1425,59 +1425,59 @@
    "baseline_at": "2026-11-22T03:27:08+00:00"
   },
   "hunterpaper": {
-   "last_ok": "2026-12-30T18:33:10+00:00",
+   "last_ok": "2026-12-31T12:39:01+00:00",
    "products_scanned": 5132,
    "candidates": 1,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   },
   "bobo": {
-   "last_ok": "2026-12-30T18:33:10+00:00",
+   "last_ok": "2026-12-31T12:39:01+00:00",
    "products_scanned": 1857,
    "candidates": 1,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   },
   "buchan": {
-   "last_ok": "2026-12-30T18:33:10+00:00",
+   "last_ok": "2026-12-31T12:39:01+00:00",
    "products_scanned": 7713,
    "candidates": 11,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   },
   "colorswatch": {
-   "last_ok": "2026-12-30T18:33:10+00:00",
+   "last_ok": "2026-12-31T12:39:01+00:00",
    "products_scanned": 3849,
    "candidates": 0,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   },
   "jennibick": {
-   "last_ok": "2026-12-30T18:33:10+00:00",
-   "products_scanned": 4522,
+   "last_ok": "2026-12-31T12:39:01+00:00",
+   "products_scanned": 4523,
    "candidates": 1,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   },
   "mlovewell": {
-   "last_ok": "2026-12-30T18:33:10+00:00",
+   "last_ok": "2026-12-31T12:39:01+00:00",
    "products_scanned": 5170,
    "candidates": 2,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   },
   "papermouse": {
-   "last_ok": "2026-12-30T18:33:10+00:00",
+   "last_ok": "2026-12-31T12:39:01+00:00",
    "products_scanned": 5481,
    "candidates": 29,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   },
   "zakkajoy": {
-   "last_ok": "2026-12-30T18:33:10+00:00",
-   "products_scanned": 10022,
+   "last_ok": "2026-12-31T12:39:01+00:00",
+   "products_scanned": 10029,
    "candidates": 2,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   },
   "laywines": {
-   "last_ok": "2026-12-30T18:33:10+00:00",
+   "last_ok": "2026-12-31T12:39:01+00:00",
    "products_scanned": 1548,
    "candidates": 0,
    "baseline_at": "2026-12-20T16:13:22+00:00"
   }
  },
- "last_run": "2026-12-30T18:33:10+00:00"
+ "last_run": "2026-12-31T12:39:01+00:00"
 }
