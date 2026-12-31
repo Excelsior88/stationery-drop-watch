@@ -144,7 +144,7 @@ def apply_collections(status, handle, soon, pre):
     return status
 
 
-def check_shop(sid, store, listings, cfg, host=None):
+def check_shop(sid, store, listings, cfg, host=None, *, progress=None):
     base = store["url"].rstrip("/")
     h = host or checker.Host(base)
     out, cache = [], {}
@@ -203,6 +203,8 @@ def check_shop(sid, store, listings, cfg, host=None):
             rec["checked_at"] = checker.now()
             rec["error"] = f"{type(e).__name__}: {e}"[:200]
         out.append(rec)
+        if progress and len(out) % 10 == 0:
+            progress(out)
     return out
 
 

@@ -391,9 +391,18 @@ class FreshArtifactTests(unittest.TestCase):
         self.assertIn("site/data/build-source.json", checker)
         self.assertIn("tested_sha", checker)
         self.assertLess(checker.index("site/data/build-source.json"), checker.index("upload-pages-artifact"))
-        # Both mid-run restock publishes build on the latest main code first.
+        # The full-scan publishers catch up first. The checkpoint instead
+        # requires an exact match, both before saving and immediately before upload.
         self.assertEqual(checker.count("bash scripts/catch_up_to_main.sh"), 2)
-        self.assertEqual(checker.count("pages deploy out"), 2)
+        self.assertEqual(checker.count("pages deploy out"), 3)
+        checkpoint = (ROOT / "scripts/checkpoint_commit.sh").read_text()
+        self.assertLess(checkpoint.index('require_tested_code.py check "$TESTED_SHA" origin/main'),
+                        checkpoint.index("git push origin HEAD:main"))
+        self.assertIn('"$base" != "$(git rev-parse origin/main)"', checkpoint)
+        self.assertLess(checker.index("bash scripts/checkpoint_commit.sh save"),
+                        checker.index("git ls-remote origin refs/heads/main"))
+        self.assertLess(checker.index("git ls-remote origin refs/heads/main"),
+                        checker.index("pages deploy out"))
         self.assertIn("require_tested_code.py check", checker)
 
     def _bytes_tar(self, payload):

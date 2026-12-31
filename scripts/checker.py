@@ -907,7 +907,7 @@ def restore_paused_rows(results, prev, key_fn=None):
     return restored
 
 
-def check_shopify_store(store, host=None):
+def check_shopify_store(store, host=None, *, progress=None):
     base = store["url"].rstrip("/"); h = host or Host(base); out = []
     if getattr(h, "robots_paused", False):
         return paused_store_rows(store, h.robots_pause_reason)
@@ -948,6 +948,8 @@ def check_shopify_store(store, host=None):
         except Exception as e:
             rec["checked_at"] = now(); rec["error"] = f"{type(e).__name__}: {e}"[:200]
         out.append(rec)
+        if progress and len(out) % 10 == 0:
+            progress(out)
     return out
 
 # Short notes from Hobonichi's own items.json, shown on sold-out official rows. Our wording, not theirs.

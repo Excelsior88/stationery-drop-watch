@@ -50,6 +50,7 @@ class WorkflowNode24Tests(unittest.TestCase):
             "actions/setup-python@v7",
             "actions/configure-pages@v6",
             "actions/upload-pages-artifact@v5",
+            "actions/checkout@v7",  # read-only recovery on a fresh runner
         ])
         self.assertNotIn("deploy", self.check["jobs"])
         self.assertNotIn("uses: actions/deploy-pages", (ROOT / ".github/workflows/check-and-deploy.yml").read_text())

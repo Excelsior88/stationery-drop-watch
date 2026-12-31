@@ -237,10 +237,11 @@ class LiveManifestTests(unittest.TestCase):
         self.assertIn("python3 scripts/indexnow.py fetch --out /tmp/indexnow-prev.json", pages)
         self.assertNotIn("curl -fsS --max-time 20 -H 'Cache-Control: no-cache' -o /tmp/indexnow-prev.json", pages)
         self.assertNotIn("continue-on-error", pages)
-        self.assertEqual(checker.count("python scripts/indexnow.py preserve --out site/data/indexnow-pages.json"), 2)
+        self.assertEqual(checker.count("python scripts/indexnow.py preserve --out site/data/indexnow-pages.json"), 3)
+        checkpoint = checker.split("name: Build one stock checkpoint", 1)[1].split("name: Join the paced scan", 1)[0]
         stock = checker.split("name: Collect early stock restocks", 1)[1].split("name: Collect early ink restocks", 1)[0]
         ink = checker.split("name: Collect early ink restocks", 1)[1].split("name: Commit alerted stock", 1)[0]
-        for block in (stock, ink):
+        for block in (checkpoint, stock, ink):
             self.assertLess(block.index("python scripts/build_site.py"), block.index("indexnow.py preserve"))
             self.assertLess(block.index("indexnow.py preserve"), block.index("pages deploy out"))
         self.assertIn("python scripts/indexnow.py fingerprint", checker)

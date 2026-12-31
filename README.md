@@ -138,6 +138,64 @@ minutes warns on normal scans. A failed confirmation fails the job and never
 repeats the upload or sends any alert. An upload can have succeeded even when
 confirmation fails. A skipped upload is never proof of recovery.
 
+#### Stock alerts during a scan
+
+On a normal main dispatch the checker runs once in a separate working directory.
+Only complete, healthy shops can nominate new stock alerts. The first batch
+waits at least five seconds and can grow while the safety checks run. There is
+at most one checkpoint in the first 12 minutes. Late batches, unfinished shops,
+ink and prior retries use the usual full-scan path. Retailer requests, clocks,
+concurrency and the dispatch schedule stay the same.
+
+Before saving or uploading, apply the full mass-block thresholds to the worst
+possible outcome. Count every unobserved, paused or unreadable listing as
+unknown. At least half of all planned stock and one fifth of all planned ink
+(including hidden pending ink) must already have real readings. Each shop
+reports progress every ten listings. A complete result replaces that shop's
+progress. No listing counts twice. If either threshold cannot be proved in
+time, the normal scan takes over. Both normal mass-block checks still run.
+
+The checkpoint replaces only verified restock rows. Require exact catalog
+membership and match the live stock, history, ink and ink history. Keep the
+last full-pass timestamps and put the newer times on the changed rows. The
+temporary build record has `stock_checkpoint: true` and a run/attempt marker.
+It does not count as a cycle, reset the lag alarm or trigger IndexNow.
+
+The foreground job checks the tested revision and unchanged main, then saves
+the stock delta, history and original pending IDs in one data commit. Only
+after a successful upload and matching live changes and stock does it call
+the webhook. An acknowledgement retires those IDs. Failed attempts retain
+the same IDs and retry limits. The full scan must reproduce each event once.
+
+**Recovery after a worker or publication failure**
+
+Before Direct Upload, pin the previous complete Pages production deployment.
+Require its build source to match the tested code and recheck its public
+build and four data files. If Pages cannot verify that target, skip the
+checkpoint upload. The full scan still runs. The upload records the pin
+in its Pages deployment metadata so recovery survives loss of the scanner.
+
+A separate job under the same publication lock checks for a stranded
+checkpoint after the normal publish job finishes or is skipped. It can only
+[restore the pinned Pages deployment](https://developers.cloudflare.com/pages/configuration/rollbacks/)
+when the current production marker, source, public build and workflow attempt
+all match. A replacement deployment takes precedence. Recovery verifies
+the restored build, both feeds and both histories. It leaves Git observations,
+alert IDs, receipts and retry counts intact. The next normal scan reconciles
+them. Push rebuilds cannot promote an incomplete stock file.
+
+A restoration leaves the run red. If the provider response is ambiguous,
+verification fails or the workflow itself is cancelled, inspect the production
+deployment, build record, both feeds and both histories before intervening.
+Never repeat a rollback blindly. Recovery needs the project's existing Pages
+read and deploy access. No alert or Git write credentials go to this job.
+
+For a real event, compare the oldest observation age at the `live` and
+`accepted` log entries with the sender outcome separately. Webhook acceptance
+does not establish email delivery. If the checkpoint is refused, inspect the
+full scan and pending queue before considering any intervention. Never replay
+an event just because a step failed.
+
 #### If Direct Upload succeeds but confirmation fails
 
 Manually check the public site before any retry. Use the artifact ID from this
