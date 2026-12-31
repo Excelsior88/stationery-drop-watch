@@ -89,15 +89,20 @@ class StockAnswerCountsTests(unittest.TestCase):
         self.assertNotIn("0 of", text)
         self.assertNotRegex(text.lower(), r"failed-item|sold out")
 
-    def test_gone_listing_counts_as_couldnt_check(self):
+    def test_gone_listing_is_under_review_and_not_a_failed_check(self):
         rows = [listing(canonical="gone-item", status="unknown", gone_confirmed=True)]
         counts = site.stock_answer_counts(rows)
-        self.assertEqual(counts["unchecked"], 1)
+        self.assertEqual(counts["unchecked"], 0)
+        self.assertEqual(counts["unavailable"], 1)
         self.assertEqual(counts["in_stock"], 0)
         self.assertEqual(
             answer_text(rows),
-            f"Last checked {checked_et()}, we couldn't check the 1 tracked product.",
+            f"Last checked {checked_et()}, all listings for 1 tracked product are unavailable and under review.",
         )
+        rows.append(listing(canonical="gone-item", status="unknown", url="https://example.test/temp"))
+        self.assertEqual(site.stock_answer_counts(rows)["unchecked"], 1)
+        self.assertEqual(site.stock_answer_counts(rows)["unavailable"], 0)
+        self.assertIn("couldn't check the 1 tracked product", answer_text(rows))
 
     def test_empty_or_missing_data_omits_the_block(self):
         self.assertEqual(site.stock_answer_html([]), "")

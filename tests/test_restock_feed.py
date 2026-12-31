@@ -283,26 +283,38 @@ class RestockFeedTests(unittest.TestCase):
             docs.append((fname, doc))
         by_url = {}
         for p in site.stock["products"]:
-            by_url.setdefault(p["url"], set()).add(p.get("status"))
+            status = "gone_confirmed" if p.get("gone_confirmed") else p.get("status")
+            by_url.setdefault(p["url"], set()).add(status)
+        removed = [(site.E(site.restock_feed_label(c)), site.E(c["store"]), site.time_tag(c["at"]))
+                   for c in site.changes if by_url.get(c.get("url")) == {"gone_confirmed"} and site.is_restock_event(c)]
         seen = 0
         for name, doc in docs:
             for li in re.findall(r'<li class="feed-item"[^>]*>(.*?)</li>', doc, re.S):
                 seen += 1
-                href = html.unescape(re.search(r'href="([^"]+)"', li).group(1))
                 badges = badge(li)
                 self.assertEqual(len(badges), 1, name)
                 st, label = badges[0]
-                statuses = by_url.get(href)
-                if not statuses or len(statuses) != 1 or next(iter(statuses)) not in site.STATUS:
-                    self.assertEqual((st, label), ("unknown", "No current check"), name)
-                else:
-                    cur = next(iter(statuses))
-                    self.assertEqual((st, label), (cur, site.STATUS[cur]), f"{name} {href}")
                 self.assertIn("restocked", li)
                 self.assertRegex(li, r'datetime="20\d\d-')
                 if st != "in_stock":
                     self.assertNotIn("in_stock", li)
                     self.assertNotIn("In stock", li)
+                link = re.search(r'href="([^"]+)"', li)
+                if st == "gone_confirmed":
+                    self.assertIsNone(link, name)
+                    self.assertEqual(label, site.GONE_LABEL, name)
+                    self.assertTrue(any(title in li and shop in li and stamp in li
+                                        for title, shop, stamp in removed), name)
+                    continue
+                self.assertIsNotNone(link, name)
+                href = html.unescape(link.group(1))
+                statuses = by_url.get(href)
+                self.assertNotEqual(statuses, {"gone_confirmed"}, name)
+                if not statuses or len(statuses) != 1 or next(iter(statuses)) not in site.STATUS:
+                    self.assertEqual((st, label), ("unknown", "No current check"), name)
+                else:
+                    cur = next(iter(statuses))
+                    self.assertEqual((st, label), (cur, site.STATUS[cur]), f"{name} {href}")
         self.assertGreater(seen, 0)
 
 

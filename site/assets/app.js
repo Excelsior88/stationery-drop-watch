@@ -571,7 +571,16 @@
       else list.sort((a, b) => (best(a) - best(b)) || (nShops(b) - nShops(a)) || alpha(a, b));
       return list;
     }
-    function tally(all) {
+    function listingTally(all, summarize) {
+      const active = all.filter(r => displayStatus(r) !== "gone_confirmed");
+      const gone = all.length - active.length;
+      if (!gone) return summarize(active);
+      return (active.length ? summarize(active) + " \u00b7 " : "")
+        + gone + " " + pluralWord(gone, "listing", "listings") + " unavailable";
+    }
+    const tally = all => listingTally(all, activeTally);
+    const shopTally = all => listingTally(all, activeShopTally);
+    function activeTally(all) {
       // Link-only listings are never counted as checked or in stock.
       const ls = all.filter(r => r.st !== "link_only");
       const n = ls.length;
@@ -582,13 +591,13 @@
       if (unk) return inn + " of " + (n - unk) + " checked listings in stock \u00b7 " + unk + " couldn't be checked";
       return inn + " of " + n + " listings in stock";
     }
-    function shopTally(all) {
+    function activeShopTally(all) {
       const ls = all.filter(r => r.st !== "link_only");
       const links = new Set(all.filter(r => r.st === "link_only").map(r => r.sid)).size;
-      if (!ls.length) return tally(all);
+      if (!ls.length) return activeTally(all);
       const shops = new Set(ls.map(r => r.sid)).size;
       const inShops = new Set(ls.filter(r => r.st === "in_stock").map(r => r.sid)).size;
-      return tally(ls) + " \u00b7 " + inShops + " of " + shops + " " + (shops === 1 ? "shop" : "shops") + " in stock" + (links ? " \u00b7 " + links + " " + (links === 1 ? "shop" : "shops") + " link only" : "");
+      return activeTally(ls) + " \u00b7 " + inShops + " of " + shops + " " + (shops === 1 ? "shop" : "shops") + " in stock" + (links ? " \u00b7 " + links + " " + (links === 1 ? "shop" : "shops") + " link only" : "");
     }
     function soldEverywhereNote(ls) {
       const monitored = ls.filter(r => r.st !== "link_only");
@@ -605,7 +614,7 @@
       return when + flag + action;
     }
     function listingView(rows) {
-      return (rows || []).map(r => ({ s: r.sid, st: r.st, n: r.s }));
+      return (rows || []).map(r => ({ s: r.sid, st: displayStatus(r), n: r.s }));
     }
     function contentFiltersOn() {
       return Object.values(f).some(el => {

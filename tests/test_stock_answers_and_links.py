@@ -132,3 +132,64 @@ class StockAnswerTests(unittest.TestCase):
             if item["sec"] != "inks" and not site.design_page_for(item["ls"]):
                 self.assertTrue(path.endswith("#" + site.product_key(item["ls"][0])), path)
             self.assertIn('href="/' + html.escape(path) + '"', page)
+
+
+class GoneListingTests(unittest.TestCase):
+    def setUp(self):
+        self.design = next(d for d in site.DESIGNS if d["slug"] == "starlight")
+        rows = site.design_listings(self.design)
+        self.gone = rows[0]
+        self.other = next(r for r in rows if r["store_id"] != self.gone["store_id"])
+        self.enterContext(patch.dict(self.gone, status="unknown", gone_confirmed=True))
+        self.enterContext(patch.dict(self.other, status="unknown", gone_confirmed=False))
+        self.enterContext(patch.object(site, "design_listings", return_value=[self.gone, self.other]))
+
+    def test_shop_and_restock_links_follow_current_listing_not_old_restock(self):
+        for row in (self.gone, self.other):
+            event = dict(row, at=site.stock["run_finished"], to="in_stock")
+            href = 'href="' + site.E(row["url"]) + '"'
+            feed = site.restock_feed_item([event, event])
+            self.assertIn("Earlier restock (1)", feed)
+            self.assertIn(site.time_tag(event["at"]), feed)
+            for doc in (site._shop_table([row]), feed, site.just_restocked_item(event, "Weeks", "/weeks/")):
+                with self.subTest(store=row["store"], surface=doc[:40]):
+                    self.assertEqual(href in doc, row is self.other)
+                    self.assertEqual(site.GONE_LABEL in doc, row is self.gone)
+                    self.assertEqual("Couldn't check" in html.unescape(doc), row is self.other)
+
+    def test_design_faq_distinguishes_unavailable_from_failed(self):
+        self.other["status"] = "in_stock"
+        for rows in ([self.gone, self.other], [self.gone]):
+            with patch.object(site, "design_listings", return_value=rows):
+                doc = site.build_design(self.design)[1]
+            answer = schema(doc, "FAQPage")["mainEntity"][0]["acceptedAnswer"]["text"]
+            self.assertIn(self.gone["store"], answer)
+            self.assertIn("under review", answer)
+            self.assertNotIn("couldn't check", answer.lower())
+            self.assertNotIn("sold out", answer.lower())
+            self.assertIn(answer, html.unescape(re.sub(r"<[^>]*>", "", doc.split('<section class="card faq"')[1])))
+            if len(rows) > 1:
+                self.assertIn(self.other["store"], answer)
+            else:
+                self.assertNotIn("Sold out at every shop", doc)
+        self.assertIn(site.GONE_LABEL, site.design_where_html([self.gone], []))
+
+    def test_item_lists_remove_only_gone_urls_and_renumber_the_remaining_entries(self):
+        # Keep the valid listing even when the gone shop sorts first for the same design.
+        a, b = sorted((self.gone, self.other), key=lambda row: row["store"])
+        with patch.dict(a, gone_confirmed=True), patch.dict(b, gone_confirmed=False):
+            doc = site.build_design(self.design)[1]
+            items = schema(doc, "ItemList")
+            self.assertEqual(items["numberOfItems"], 1)
+            self.assertEqual([(i["position"], i["url"]) for i in items["itemListElement"]], [(1, b["url"])])
+            with patch.object(site, "hobo_products", return_value=[a, b]):
+                tracker = schema(site.build_hobo_tracker(), "ItemList")
+                self.assertEqual([i["url"] for i in tracker["itemListElement"]], [b["url"]])
+
+    def test_gone_rows_do_not_inflate_temporary_failure_counts(self):
+        rows = [self.gone, self.other]
+        self.assertIn('<div class="unk"><b>1</b>', site.hero_facts(rows))
+        for tally in (site.count_line(rows), site.brand_tally(rows), site.shop_tally(site.tracker_rows(rows))):
+            self.assertIn("unavailable", tally)
+            self.assertIn("couldn't", tally.lower())
+            self.assertNotIn("these 2", tally)

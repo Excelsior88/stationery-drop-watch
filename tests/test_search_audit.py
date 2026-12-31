@@ -1,6 +1,8 @@
 """Check the generated HTML as crawlers and readers receive it, without network calls."""
+from html import unescape
 import json
 from pathlib import Path
+import re
 
 from scripts.audit_search import BASE, audit
 
@@ -12,6 +14,24 @@ def test_built_search_and_answer_parity():
     assert counts["sitemap_pages"] > 1
     assert counts["FAQ_answers"] >= counts["FAQ_pages"] > 0
     assert counts["item_lists"] > 0
+
+
+def test_built_pages_never_link_confirmed_removals():
+    root = Path(__file__).resolve().parents[1] / "site"
+    gone = {r["url"] for feed in ("stock.json", "inks/stock.json")
+            for r in json.loads((root / "data" / feed).read_text())["products"] if r.get("gone_confirmed")}
+    for path in root.rglob("*.html"):
+        doc = path.read_text()
+        links = {unescape(u) for u in re.findall(r'<a\b[^>]*\shref="([^"]+)"', doc)}
+        assert not (links & gone), (path, links & gone)
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', doc, re.S):
+            data = json.loads(block)
+            if data.get("@type") == "ItemList":
+                entries = data["itemListElement"]
+                assert data.get("numberOfItems", len(entries)) == len(entries), path
+                for pos, entry in enumerate(entries, 1):
+                    assert entry.get("position", pos) == pos, path
+                    assert entry.get("url") not in gone, (path, entry)
 
 
 def test_reject_wrong_canonical_broken_anchor_and_misleading_answers(tmp_path):
