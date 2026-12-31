@@ -21093,5 +21093,15 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T22:30:50+00:00",
+  "store_id": "sterlingink",
+  "store": "Sterling Ink (official)",
+  "label": "Sterling Ink · 2027 Common Planner · A5 Vertical Full Year · Mulberry / White",
+  "url": "https://sterling-ink.com/products/a5-vertical-full-year-2027-common-planner?variant=45172647264279",
+  "section": "tomoe",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
