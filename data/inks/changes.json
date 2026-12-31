@@ -1333,5 +1333,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "fwp-harry-potter-sets"
+ },
+ {
+  "at": "2026-12-31T02:03:00+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Fir & Fog",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-chameleon-bottled-ink-in-fir-fog-50-ml",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
