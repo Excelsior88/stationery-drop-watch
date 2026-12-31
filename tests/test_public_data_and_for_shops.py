@@ -26,7 +26,20 @@ class PublicStockTests(unittest.TestCase):
             for k in site.PUBLIC_STOCK_DROP:
                 self.assertNotIn(k, row)
         self.assertEqual(set(site.PUBLIC_STOCK_DROP), {"error", "available_variants", "total_variants", "status_held", "status_before_gone"})
-        self.assertEqual({k for k in self.pub if k != "products"}, {k for k in self.raw if k != "products"})
+        # A scheduled scan can start on an early update. Its list of checked
+        # shops is private, while the public metadata must stay intact.
+        self.assertEqual(set(self.pub), set(self.raw) - {"checkpoint_shops"})
+
+    def test_checkpoint_shops_do_not_change_the_public_feed(self):
+        complete = self.raw.copy()
+        complete.pop("checkpoint_shops", None)
+        early = dict(complete, checkpoint_shops=["private-shop"])
+        public = site.public_stock(complete)
+        self.assertEqual(set(public), set(complete))
+        checkpoint = site.public_stock(early)
+        self.assertNotIn("checkpoint_shops", checkpoint)
+        self.assertEqual(checkpoint, public)
+        self.assertEqual(early["checkpoint_shops"], ["private-shop"])
 
     def test_keeps_every_field_the_alert_routine_reads(self):
         for raw_row, row in zip(self.raw["products"], self.pub["products"]):
