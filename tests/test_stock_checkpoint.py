@@ -22,6 +22,7 @@ import deliver_webhook as delivery
 import new_in_stock as alerts
 import shop_scan
 import stock_checkpoint as cp
+import checkpoint_recovery as recovery
 
 START = "2026-12-30T21:52:19+00:00"
 AT = "2026-12-30T21:52:23+00:00"
@@ -50,6 +51,7 @@ def fixture(tmp_path, monkeypatch):
     fast, slow = shop("fast", [a, b]), shop("slow", [c])
     stores = {"stores": [fast, slow]}
     monkeypatch.setattr(site, "stores", stores)
+    monkeypatch.setattr(cp.ink_tracker, "plan", lambda: ({}, {}, {}, {}, set()))
     cp.write(Path("stores.json"), stores)
     stock = dict(run_started=BEFORE, run_finished=BEFORE, products=[a, b, c])
     prior = dict(at=BEFORE, store_id="fast", store="Test", url=a["url"], label=a["label"],
@@ -64,12 +66,17 @@ def fixture(tmp_path, monkeypatch):
     batch = dict(started=START, rows=[dict(a, status="in_stock", checked_at=AT),
                                     dict(b, status="preorder", checked_at=AT)])
     public = {"/data/stock.json": site.public_stock(stock, stores), "/data/changes.json": [prior]}
+    public.update({recovery.BUILD: {"sha": "a"*40, "tested_sha": "a"*40},
+                   "/data/inks/stock.json": {"products": [dict(c, ink_id="blue")]},
+                   "/data/inks/changes.json": []})
     return SimpleNamespace(scan=scan, fast=fast, stock=stock, prev={r["url"]: r for r in [a,b,c]},
                            public=public, batch=batch, stores=stores)
 
 
 def offer(f):
     batch = cp.candidates(f.fast, f.batch, f.prev, NOW)
+    cp.write(f.scan / "shops/0.json", f.batch)
+    cp.write(f.scan / "proof.json", {"started": START})
     cp.write(f.scan / "offer.json", batch)
     return batch
 
@@ -99,7 +106,7 @@ def test_observed_to_batch_does_not_wait_for_slow_shop(fixture, monkeypatch):
     monkeypatch.setattr(shop_scan.checker, "Host", lambda *a: SimpleNamespace(robots_paused=False, delay=2.5))
     calls = []
 
-    def check(store, host):
+    def check(store, host, *, progress):
         calls.append(store["id"])
         if store["id"] == "slow":
             ready.set()
@@ -372,12 +379,14 @@ else:
 
 def test_aggregate_outage_defers_even_if_fast_shop_looks_good(fixture):
     f = fixture
+    failed = [dict(listing(i, "slow"), status="unknown", checked_at=AT) for i in range(3)]
+    f.stores["stores"][1] = shop("slow", failed)
+    cp.write(Path("stores.json"), f.stores)
     cp.write(f.scan / "shops/0.json", f.batch)
-    cp.write(f.scan / "shops/1.json", dict(started=START, rows=[
-        dict(listing(i, "slow"), status="unknown", checked_at=AT) for i in range(3)]))
+    cp.write(f.scan / "shops/1.json", dict(started=START, rows=failed))
     clock = [0]
     assert not cp.collect(f.scan, clock=lambda: clock[0], sleep=lambda n: clock.__setitem__(0, clock[0]+n))
-    assert clock[0] == cp.BATCH_SECONDS
+    assert clock[0] == cp.WINDOW_SECONDS
     assert not delivery.pending_changes(cp.PENDING)
 
 
@@ -437,3 +446,319 @@ def test_failed_webhook_keeps_id_and_attempt_at_join(fixture):
     assert [e["id"] for e in attempts] == [alerts.event_id(c) for c in events]
     assert alerts.recheck_pending(delivery.pending_changes(cp.PENDING), cp.PENDING) == [
         dict(c, id=alerts.event_id(c)) for c in events]
+
+
+def test_late_shop_collapse_cannot_follow_an_early_save(fixture, monkeypatch):
+    # At t=0 every completed observation looks perfect. The slow shop can
+    # still sink the whole pass at t=10, after the original five-second wait.
+    f = fixture
+    failed = [dict(listing(i, "slow"), status="unknown", checked_at=AT) for i in range(3)]
+    f.stores["stores"][1] = shop("slow", failed)
+    cp.write(Path("stores.json"), f.stores)
+    cp.write(f.scan / "shops/0.json", f.batch)
+    before = [p.read_bytes() for p in (cp.STOCK, cp.HISTORY, cp.PENDING)]
+    t = [0]
+
+    def tick(n):
+        t[0] += n
+        if t[0] == 10:
+            cp.write(f.scan / "shops/1.json", dict(started=START, rows=failed))
+        if t[0] == 12:
+            (f.scan / "exit").write_text("0")
+
+    assert not cp.collect(f.scan, clock=lambda: t[0], sleep=tick)
+    assert t[0] == 12
+    assert not (f.scan / "proof.json").exists()
+    (f.scan / "exit").unlink()
+    offer(f)
+    with pytest.raises(cp.DeployRefused):
+        cp.prepare(f.scan, fetch=f.public.__getitem__)
+    assert before == [p.read_bytes() for p in (cp.STOCK, cp.HISTORY, cp.PENDING)]
+
+
+def test_ink_coverage_delays_batch_until_full_guard_is_irreversible(fixture, monkeypatch):
+    f = fixture
+    ink = [dict(listing(i, "slow"), ink_id=f"ink{i}", checked_at=AT, hidden=i == 4) for i in range(5)]
+    plan = {"slow": ink}
+    monkeypatch.setattr(cp.ink_tracker, "plan", lambda: ({}, {}, plan, {}, set()))
+    cp.write(f.scan / "shops/0.json", f.batch)
+    t = [0]
+
+    def tick(n):
+        t[0] += n
+        if t[0] == 8:
+            cp.write(f.scan / "shops/1.ink", dict(started=START, rows=ink[:1]))
+
+    # One known ink is necessary and sufficient even if the other four fail.
+    assert len(cp.collect(f.scan, clock=lambda: t[0], sleep=tick)) == 2
+    assert t[0] == 8
+    assert not cp.guard.decide(1, 3, 4, 5)[0]
+    assert cp.guard.decide(1, 3, 5, 5)[0]
+    for row in ink[1:]:
+        row["status"] = "unknown"
+    cp.write(f.scan / "shops/1.ink", dict(started=START, rows=ink))
+    assert cp.coverage(f.scan, f.stores["stores"], plan, START)
+
+
+def test_progress_never_nominates_an_alert_or_counts_twice(fixture):
+    f = fixture
+    cp.write(f.scan / "shops/0.stock", f.batch)
+    t = [0]
+    assert not cp.collect(f.scan, clock=lambda: t[0], sleep=lambda n: t.__setitem__(0, t[0]+n))
+    cp.write(f.scan / "shops/0.json", f.batch)
+    slow = [dict(listing(i, "slow"), checked_at=AT) for i in range(4)]
+    f.stores["stores"][1] = shop("slow", slow)
+    # Both files for the fast shop represent the same two listings.
+    assert not cp.coverage(f.scan, f.stores["stores"], {}, START)
+    cp.write(f.scan / "shops/1.stock", dict(started=START, rows=slow[:1]))
+    assert cp.coverage(f.scan, f.stores["stores"], {}, START)  # 3/6 exactly
+    for bad in (dict(slow[0], robots_paused=True), dict(slow[0], status="unknown")):
+        cp.write(f.scan / "shops/1.stock", dict(started=START, rows=[bad]))
+        assert not cp.coverage(f.scan, f.stores["stores"], {}, START)
+    for wrong in (dict(started=BEFORE, rows=slow), dict(started=START, rows=slow[::-1]),
+                  dict(started=START, rows=[slow[0]] * 5)):
+        cp.write(f.scan / "shops/1.stock", wrong)
+        with pytest.raises(cp.DeployRefused):
+            cp.coverage(f.scan, f.stores["stores"], {}, START)
+
+
+def test_proof_bound_for_all_remaining_statuses():
+    for total in range(1, 21):
+        for known in range(total + 1):
+            for line in (cp.guard.over_half, cp.guard.over_eighty):
+                if not line(total-known, total):
+                    assert all(not line(n, total) for n in range(total-known + 1))
+
+
+def test_stale_checkpoint_is_never_used_for_a_new_one_or_a_push(fixture):
+    f = fixture
+    save(f)
+    assert not cp.collect(f.scan)
+    assert "checkpoint_shops" in STEPS["Start from the latest main"]["run"]
+    assert "skip_publish=true" in STEPS["Start from the latest main"]["run"].split("checkpoint_shops")[1]
+
+
+def test_step_refuses_webhook_if_worker_dies_while_waiting(tmp_path):
+    scan = tmp_path / "stock-scan"
+    scan.mkdir()
+    log = tmp_path / "commands"
+    stub = """
+python() {
+    echo "$*" >> "$LOG"
+    case "$*" in
+      *"--live-ready stock"*) echo 1 > "$RUNNER_TEMP/stock-scan/exit" ;;
+    esac
+}
+"""
+    step = STEPS["Notify only for verified live checkpoint events"]
+    p = subprocess.run(["/bin/bash", "-e", "-c", stub + step["run"]], cwd=tmp_path,
+                       env=dict(PATH=str(tmp_path), LOG=str(log), RUNNER_TEMP=str(tmp_path),
+                                DROP_WEBHOOK_URL="dummy", DROP_WEBHOOK_KEY="dummy"))
+    assert p.returncode != 0
+    assert "--live-ready" in log.read_text() and "deliver_webhook" not in log.read_text()
+
+
+PREFIX = "SDW checkpoint 123/1"
+OLD_ID, NEW_ID = "11111111-1111-4111-a111-111111111111", "22222222-2222-4222-b222-222222222222"
+OLD, NEW, TESTED = "a"*40, "b"*40, "c"*40
+
+
+def deployment(identifier, sha, message="normal upload"):
+    return {"environment": "production", "id": identifier, "latest_stage": {"status": "success"},
+            "deployment_trigger": {"metadata": {"branch": "main", "commit_hash": sha, "commit_message": message}}}
+
+
+class Pages:
+    """A fake Pages control plane and an independent simulated CDN."""
+    def __init__(self, f):
+        self.old = self.active = deployment(OLD_ID, OLD)
+        self.before = copy.deepcopy(f.public)
+        self.public = copy.deepcopy(f.public)
+        self.posts = []
+        self.delayed = 0
+
+    def api(self, path="", method="GET"):
+        if method == "POST":
+            assert path == f"/deployments/{OLD_ID}/rollback"
+            self.posts.append(path)
+            self.active = self.old
+            if not self.delayed:
+                self.public = self.before
+            return self.old
+        if path:
+            assert path == f"/deployments/{OLD_ID}"
+            return self.old
+        return {"canonical_deployment": self.active, "name": recovery.PROJECT, "production_branch": "main"}
+
+    def read(self, path):
+        if self.posts and self.delayed:
+            self.delayed -= 1
+            if self.delayed == 0:
+                self.public = self.before
+        return self.public[path]
+
+    def upload(self):
+        expected = list(recovery.snapshot(self.before.__getitem__))
+        msg = recovery.pin(PREFIX, NEW, expected, api=self.api, read=self.read)
+        self.active = deployment(NEW_ID, NEW, msg)
+        self.public[recovery.BUILD] = dict(sha=NEW, tested_sha=TESTED, stock_checkpoint=True, attempt=PREFIX)
+        self.public["/data/stock.json"]["products"][0]["status"] = "in_stock"
+        self.public["/data/changes.json"].append({"at": AT})
+
+    def recover(self):
+        return recovery.recover(PREFIX, TESTED, api=self.api, read=self.read, sleep=lambda _: None)
+
+
+@pytest.mark.parametrize("failure", ["crash", "deadline", "join_mismatch", "massblock"])
+@pytest.mark.parametrize("ack", [True, False])
+def test_failed_pass_restores_last_complete_deployment_without_touching_ids(fixture, failure, ack):
+    f = fixture
+    pages = Pages(f)
+    events = [e for e, _ in save(f)]
+    pages.upload()
+    if ack:
+        doc = delivery.load_pending(cp.PENDING)
+        delivery.drop_pending(doc, events)
+        delivery.save_pending(doc, cp.PENDING)
+    evidence = [p.read_bytes() for p in (cp.STOCK, cp.HISTORY, cp.PENDING)]
+    if failure == "massblock":
+        assert cp.guard.decide(3, 4, 0, 5)[0]
+    else:
+        if failure == "crash":
+            (f.scan / "exit").write_text("1")
+        elif failure == "deadline":
+            (f.scan / "deadline").write_text("0")
+        else:
+            complete(f, [])
+        with pytest.raises((SystemExit, ValueError)):
+            cp.finish(f.scan)
+    pages.delayed = 7
+    assert pages.recover()
+    assert pages.public == f.public and len(pages.posts) == 1
+    assert not pages.recover() and len(pages.posts) == 1
+    assert evidence == [p.read_bytes() for p in (cp.STOCK, cp.HISTORY, cp.PENDING)]
+    assert delivery.pending_changes(cp.PENDING) == ([] if ack else events)
+
+
+@pytest.mark.parametrize("change", ["full", "other_attempt", "different_sha", "wrong_target",
+                                    "wrong_build", "unconfirmed", "preview", "newer_during_check"])
+def test_never_roll_back_an_unrelated_publication(fixture, change):
+    pages = Pages(fixture)
+    pages.upload()
+    if change == "full":
+        pages.public[recovery.BUILD] = dict(sha=NEW, tested_sha=TESTED)
+        pages.active = deployment(NEW_ID, NEW)
+        assert not pages.recover()
+    elif change == "other_attempt":
+        assert not recovery.recover("SDW checkpoint 123/2", TESTED, api=pages.api, read=pages.read)
+    else:
+        if change == "different_sha":
+            pages.active["deployment_trigger"]["metadata"]["commit_hash"] = "e"*40
+        elif change == "wrong_target":
+            pages.old = deployment(OLD_ID, "d"*40)
+        elif change == "wrong_build":
+            pages.public[recovery.BUILD]["tested_sha"] = OLD
+        elif change == "unconfirmed":
+            pages.active["latest_stage"]["status"] = "failure"
+        elif change == "preview":
+            pages.old["environment"] = "preview"
+        elif change == "newer_during_check":
+            def supersede(path):
+                pages.active = deployment(NEW_ID, NEW)
+                return pages.public[path]
+            pages.read = supersede
+        with pytest.raises(recovery.DeployRefused):
+            pages.recover()
+    assert not pages.posts
+
+
+def test_ambiguous_rollback_response_never_retries(fixture):
+    pages = Pages(fixture)
+    pages.upload()
+    api = pages.api
+
+    def ambiguous(path="", method="GET"):
+        result = api(path, method)
+        if method == "POST":
+            raise recovery.DeployRefused("timeout")
+        return result
+
+    pages.api = ambiguous
+    with pytest.raises(recovery.DeployRefused, match="timeout"):
+        pages.recover()
+    assert len(pages.posts) == 1
+
+
+def test_snapshot_must_match_before_arming_and_after_restoration(fixture):
+    pages = Pages(fixture)
+    expected = list(recovery.snapshot(pages.read))
+    pages.public["/data/inks/changes.json"].append({"at": AT})
+    with pytest.raises(recovery.DeployRefused):
+        recovery.pin(PREFIX, NEW, expected, api=pages.api, read=pages.read)
+    pages.public = copy.deepcopy(fixture.public)
+    pages.upload()
+    pages.before["/data/changes.json"].clear()
+    with pytest.raises(recovery.DeployRefused, match="confirm restoration"):
+        pages.recover()
+    assert len(pages.posts) == 1
+
+
+def test_recovery_is_an_independent_restricted_job():
+    job = WF["jobs"]["recover"]
+    assert job["needs"] == ["test", "check", "publish"]
+    assert job["permissions"] == {"contents": "read"}
+    assert job["steps"][0]["with"]["persist-credentials"] is False
+    for cond in ("!cancelled()", "github.ref == 'refs/heads/main'", "inputs.test_ping != true",
+                 "github.repository == 'Excelsior88/stationery-drop-watch'", "needs.test.result == 'success'",
+                 "github.event_name == 'workflow_dispatch'", "needs.check.result == 'failure'",
+                 "needs.check.outputs.checkpoint_attempted == 'true'"):
+        assert cond in job["if"]
+    assert set(job["steps"][1]["env"]) == {"TESTED_SHA", "CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"}
+    assert job["steps"][1]["run"] == "python3 scripts/checkpoint_recovery.py recover"
+    upload = STEPS["Upload the committed stock checkpoint"]["run"]
+    assert upload.index("checkpoint_recovery.py pin") < upload.index("git ls-remote") < upload.index("pages deploy")
+    assert '--commit-message="$marker"' in upload
+    assert "attempted=true" in upload
+
+
+def test_missing_metadata_cannot_hide_an_active_checkpoint(fixture):
+    pages = Pages(fixture)
+    pages.upload()
+    pages.active["deployment_trigger"]["metadata"].pop("commit_message")
+    with pytest.raises(cp.DeployRefused, match="metadata"):
+        pages.recover()
+    assert not pages.posts
+
+
+@pytest.mark.parametrize("context", [
+    {"GITHUB_REF": "refs/heads/feature"}, {"GITHUB_REPOSITORY": "other/repo"},
+    {"GITHUB_WORKFLOW": "Unexpected"}, {"GITHUB_EVENT_NAME": "push"}, {"TESTED_SHA": OLD},
+])
+def test_no_recovery_outside_tested_dispatch(context, monkeypatch):
+    env = dict(GITHUB_REPOSITORY="Excelsior88/stationery-drop-watch", GITHUB_REF="refs/heads/main",
+               GITHUB_WORKFLOW="Check stock and deploy site", GITHUB_EVENT_NAME="workflow_dispatch",
+               GITHUB_RUN_ID="123", GITHUB_RUN_ATTEMPT="1", TESTED_SHA=TESTED, GITHUB_SHA=TESTED)
+    for k, v in {**env, **context}.items():
+        monkeypatch.setenv(k, v)
+    with patch.object(recovery, "recover", side_effect=AssertionError):
+        with pytest.raises(cp.DeployRefused, match="context"):
+            recovery.main("recover")
+
+
+def test_api_scope_and_response_redaction(monkeypatch):
+    account = "a"*32
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", account)
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "fixture-token")
+    with patch.object(recovery.urllib.request, "build_opener") as build:
+        client = build.return_value
+        client.open.side_effect = OSError("fixture-token")
+        with pytest.raises(cp.DeployRefused) as exc:
+            recovery.pages("/deployments/" + OLD_ID + "/rollback", "POST")
+        assert "fixture-token" not in str(exc.value)
+        assert client.open.call_count == 1
+        request = client.open.call_args.args[0]
+        assert request.method == "POST"
+        assert request.full_url == (f"https://api.cloudflare.com/client/v4/accounts/{account}/pages/"
+                                    f"projects/stationery-drop-watch/deployments/{OLD_ID}/rollback")
+        assert request.get_header("Authorization") == "Bearer fixture-token"
+        assert build.call_args.args[0].redirect_request(None, None, 301, None, {}, "https://other.invalid") is None

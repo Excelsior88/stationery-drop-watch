@@ -95,6 +95,7 @@ jobs:
       attempt: ${{ steps.window.outputs.attempt }}
       started: ${{ steps.window.outputs.started }}
       finished: ${{ steps.seal.outputs.finished }}
+      checkpoint_attempted: ${{ steps.checkpointpublish.outputs.attempted }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -132,6 +133,13 @@ jobs:
           git reset --hard origin/main
           echo "Starting from $(git rev-parse --short HEAD)"
           if [ "${{ github.event_name }}" = "push" ]; then
+            # A checkpoint is durable alert evidence, never a complete rebuild input.
+            partial=$(python3 -c 'import json; print("checkpoint_shops" in json.load(open("data/stock.json")))')
+            if [ "$partial" = True ]; then
+              echo "::warning::Waiting for a full scan before publishing this rebuild."
+              echo "skip_publish=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
             echo "SDW_CODE_REBUILD=1" >> "$GITHUB_ENV"
           fi
 
@@ -160,6 +168,7 @@ jobs:
           # One scanner with independent files, no .git directory or deploy credentials.
           scan="$RUNNER_TEMP/stock-scan"
           mkdir "$scan" "$scan/shops"
+          python -c 'import time; print(time.monotonic() + 25 * 60)' > "$scan/deadline"
           cp -R scripts data stores.json inks.json "$scan/"
           (
             cd "$scan" || exit 1
@@ -193,6 +202,9 @@ jobs:
           python scripts/dmca_publish_guard.py
           unset GITHUB_TOKEN
           python scripts/stock_checkpoint.py prepare
+          # A recovery may restore data, never an older application revision.
+          previous=$(python scripts/stock_checkpoint.py baseline)
+          python scripts/require_tested_code.py check "$previous" HEAD
           if [ -f "$RUNNER_TEMP/stock-scan/exit" ]; then exit 0; fi
           # Carry ink and its history exactly. The staged scan has not finished.
           export SDW_INK_CARRIED=1
@@ -211,7 +223,9 @@ jobs:
         id: checkpointsave
         if: success() && github.event_name == 'workflow_dispatch' && inputs.test_ping != true && steps.sync.outputs.skip_publish != 'true' && steps.checkpointstage.outcome == 'success' && steps.checkpointstage.outputs.stage != ''
         continue-on-error: true
-        run: bash scripts/checkpoint_commit.sh save
+        run: |
+          test ! -e "$RUNNER_TEMP/stock-scan/exit"
+          bash scripts/checkpoint_commit.sh save
 
       - name: Upload the committed stock checkpoint
         id: checkpointpublish
@@ -227,12 +241,16 @@ jobs:
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" || exit 1
           test "$SOURCE_SHA" = "$(git rev-parse HEAD)"
+          test ! -e "$RUNNER_TEMP/stock-scan/exit"
+          marker=$(python scripts/checkpoint_recovery.py pin)
           test "$SOURCE_SHA" = "$(git ls-remote origin refs/heads/main | cut -f1)"
+          test ! -e "$RUNNER_TEMP/stock-scan/exit"
           cd "$STAGE"
-          printf '{"sha":"%s","tested_sha":"%s","stock_checkpoint":true,"ink_outcome":"carried"}\n' \
-            "$SOURCE_SHA" "$TESTED_SHA" > out/data/build-source.json
+          printf '{"sha":"%s","tested_sha":"%s","stock_checkpoint":true,"ink_outcome":"carried","attempt":"SDW checkpoint %s/%s"}\n' \
+            "$SOURCE_SHA" "$TESTED_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > out/data/build-source.json
+          echo "attempted=true" >> "$GITHUB_OUTPUT"
           npx --yes wrangler@"$WRANGLER_VERSION" pages deploy out \
-            --project-name="$CF_PROJECT" --branch=main \
+            --project-name="$CF_PROJECT" --branch=main --commit-message="$marker" \
             --commit-hash="$SOURCE_SHA" --commit-dirty=true
           echo "published=true" >> "$GITHUB_OUTPUT"
 
@@ -247,7 +265,9 @@ jobs:
           scan="$RUNNER_TEMP/stock-scan"
           test -n "$DROP_WEBHOOK_URL" && test -n "$DROP_WEBHOOK_KEY" || exit 1
           export -n DROP_WEBHOOK_URL DROP_WEBHOOK_KEY
+          test ! -e "$scan/exit"
           python scripts/new_in_stock.py --live-ready stock "$scan/fresh.json"
+          test ! -e "$scan/exit"
           python scripts/stock_checkpoint.py live
           python scripts/new_in_stock.py --webhook "$scan/fresh.json" "$scan/payload.json"
           export DROP_WEBHOOK_URL DROP_WEBHOOK_KEY
@@ -989,6 +1009,30 @@ jobs:
         run: |
           test -n "${{ steps.bundle.outputs.artifact_id }}"
           echo "finished=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
+
+  # A fresh runner can recover even if the scanner or its VM died. The
+  # workflow still holds the production lock. Never run on a push or test.
+  recover:
+    needs: [test, check, publish]
+    if: >-
+      !cancelled() && github.repository == 'Excelsior88/stationery-drop-watch' &&
+      github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' &&
+      inputs.test_ping != true && needs.test.result == 'success' &&
+      (needs.check.outputs.checkpoint_attempted == 'true' || needs.check.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Restore a stranded checkpoint from this attempt only
+        env:
+          TESTED_SHA: ${{ needs.test.outputs.tested_sha }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 scripts/checkpoint_recovery.py recover
 
   # The caller owns the production lock through Direct Upload. There is no
   # second queue entry and no separate manual or completion-triggered publisher.

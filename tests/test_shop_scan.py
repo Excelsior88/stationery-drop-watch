@@ -150,3 +150,25 @@ def test_parallel_stores_stable_order_and_ink_failure(tmp_path, monkeypatch):
     assert rows == ["a", "b"] and not stage.exists()
     with pytest.raises(FileNotFoundError):
         ink.check(["--from-scan", str(stage)])
+
+
+def test_prefix_handoffs_reuse_the_paced_session_without_new_requests(tmp_path, monkeypatch):
+    s = store("a", 12)
+    inks = [dict(listing(s), url=s["url"] + f"/products/ink-{i}") for i in range(11)]
+    calls = setup_scan(monkeypatch, tmp_path, [s], {"a": inks})
+    monkeypatch.setenv("SDW_SHOP_RESULTS", str(tmp_path))
+    captured = []
+    original = scan.handoff
+
+    def observe(path, started, rows):
+        captured.append((path.name, len(rows)))
+        original(path, started, rows)
+
+    monkeypatch.setattr(scan, "handoff", observe)
+    begin = c.now()
+    rows, _ = scan.collect({"stores": [s]}, begin, tmp_path / "stage")
+    assert captured == [("0.stock", 10), ("0.json", 12), ("0.ink", 10), ("0.ink", 11)]
+    assert json.loads((tmp_path / "0.json").read_text()) == dict(started=begin, rows=rows)
+    assert len(json.loads((tmp_path / "0.ink").read_text())["rows"]) == 11
+    assert len(calls[s["url"]]) == 25  # robots, currency, 12 stock, 11 ink
+    assert all(b[0] - a[0] >= 4 for a, b in zip(calls[s["url"]], calls[s["url"]][1:]))

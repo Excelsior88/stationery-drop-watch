@@ -19,19 +19,22 @@ def pages(store, inks):
     return len(urls) + 1  # currency
 
 
+def handoff(path, started, rows):
+    # One writer per shop and file. Incomplete data can only delay the checkpoint.
+    try:
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_text(json.dumps({"started": started, "rows": rows}))
+        tmp.replace(path)
+    except (OSError, ValueError, TypeError):
+        print("::warning::Shop handoff unavailable. Using the complete scan.")
+
+
 def checkpoint_writer(spool, stores, started, finish):
-    """Hand off an immutable shop observation before any other processing."""
+    """Only complete stock results can nominate events, before any row processing."""
     slots = {s["id"]: i for i, s in enumerate(stores)}
 
     def write(store, rows):
-        # The foreground job sees either a complete shop or nothing.
-        # A missing handoff must never block the full scan.
-        try:
-            tmp = Path(spool) / f"{slots[store['id']]}.tmp"
-            tmp.write_text(json.dumps({"started": started, "rows": rows}))
-            tmp.replace(tmp.with_suffix(".json"))
-        except (OSError, ValueError, TypeError):
-            print("::warning::Shop handoff unavailable. Using the complete scan.")
+        handoff(Path(spool) / f"{slots[store['id']]}.json", started, rows)
         return finish(store, rows) if finish is not None else rows
 
     return write
@@ -69,9 +72,18 @@ def collect(cfg, started, stage, finish_stock=None):
     ordered = schedule(stores, by)
     if spool := os.environ.get("SDW_SHOP_RESULTS"):
         finish_stock = checkpoint_writer(spool, stores, started, finish_stock)
+        slots = {s["id"]: i for i, s in enumerate(stores)}
 
     def scan(store):
         sid = store["id"]
+
+        def progress(section):
+            # Prefixes prove coverage only. They never nominate a restock.
+            if not spool:
+                return {}
+            path = Path(spool) / f"{slots[sid]}.{section}"
+            return {"progress": lambda rows: handoff(path, started, rows)}
+
         begin = time.monotonic()
         host, inks = None, []
         if store["platform"] == "hobonichi":
@@ -81,12 +93,14 @@ def collect(cfg, started, stage, finish_stock=None):
             # Do not let a long shop-specific delay consume the entire job.
             if not host.robots_paused and host.delay > checker.DELAY and host.delay * pages(store, by.get(sid, [])) > 20 * 60:
                 host.pause_for_rate()
-            stock = checker.check_shopify_store(store, host=host)
+            stock = checker.check_shopify_store(store, host=host, **progress("stock"))
         if finish_stock is not None:
             stock = finish_stock(store, stock)
         if sid in by and host is not None:
             try:
-                inks = ink_tracker.check_shop(sid, store, by[sid], ink_cfg, host=host)
+                inks = ink_tracker.check_shop(sid, store, by[sid], ink_cfg, host=host, **progress("ink"))
+                if spool:
+                    handoff(Path(spool) / f"{slots[sid]}.ink", started, inks)
             except Exception as exc:
                 print(f"::warning::Ink check failed for {sid} ({type(exc).__name__})")
         print(f"Shop {sid} finished in {time.monotonic() - begin:.1f}s", flush=True)

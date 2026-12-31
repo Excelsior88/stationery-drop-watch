@@ -16,6 +16,7 @@ import time
 import catalog
 import checker
 import deliver_webhook as delivery
+import ink_tracker
 import mass_block_guard as guard
 import new_in_stock as alerts
 from require_fresh_pages_artifact import DeployRefused, fetch_live_json
@@ -34,7 +35,9 @@ def read(path):
 
 
 def write(path, value):
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=1))
+    scratch = path.with_name(path.name + ".tmp")
+    scratch.write_text(json.dumps(value, ensure_ascii=False, indent=1))
+    scratch.replace(path)
 
 
 def instant(value):
@@ -75,44 +78,115 @@ def candidates(shop, batch, previous, now):
     return changes
 
 
+def coverage(scan, shops, ink_plan, started):
+    """Prove BOTH final thresholds even if every outstanding request fails.
+
+    Use the scan's exact catalog denominators, including hidden pending inks.
+    Each shop has one slot per feed. A stock completion replaces its prefix,
+    never adds to it. Paused, malformed and unknown observations get no credit.
+    """
+    def known(path, shop, expected, *, ink=False):
+        if not path.exists():
+            return 0
+        doc = read(path)
+        rows = doc["rows"]
+        if doc["started"] != started or len(rows) > len(expected):
+            raise DeployRefused("checkpoint coverage from a different pass")
+        count = 0
+        for row, product in zip(rows, expected):
+            if (row["store_id"] != shop["id"] or row["url"] != product["url"]
+                    or (ink and (row["ink_id"], row.get("color"), row.get("hidden", False)) !=
+                        (product["ink_id"], product.get("color"), product["hidden"]))):
+                raise DeployRefused("checkpoint coverage differs from catalog")
+            if (row.get("status") in checker.REAL_STATUSES and not row.get("robots_paused")
+                    and instant(started) <= instant(row["checked_at"]) <= now):
+                count += 1
+        return count
+
+    now = dt.datetime.now(dt.timezone.utc)
+    stocks = inks = known_stock = known_ink = 0
+    for i, shop in enumerate(shops):
+        if shop.get("link_only") or shop["platform"] not in ("shopify", "hobonichi"):
+            continue
+        slot = scan / "shops" / str(i)
+        complete = slot.with_suffix(".json")
+        stock_path = complete if complete.exists() else slot.with_suffix(".stock")
+        stocks += len(shop["products"])
+        known_stock += known(stock_path, shop, shop["products"])
+        rows = ink_plan.get(shop["id"], [])
+        inks += len(rows)
+        known_ink += known(slot.with_suffix(".ink"), shop, rows, ink=True)
+    if not stocks or inks != sum(map(len, ink_plan.values())):
+        raise DeployRefused("incomplete checkpoint plan")
+    blocked, _ = guard.decide(stocks - known_stock, stocks, inks - known_ink, inks)
+    if not blocked:
+        print(f"Verified {known_stock}/{stocks} stock and {known_ink}/{inks} ink. "
+              "Both mass-block checks pass with every other listing unknown.")
+    return not blocked
+
+
 def collect(scan, *, clock=time.monotonic, sleep=time.sleep):
-    """Return the first batch, independent of thread and catalog order."""
+    """Wait for complete candidate shops AND enough classified listings."""
     shops = read(Path("stores.json"))["stores"]
-    base = read(STOCK)["products"]
+    raw = read(STOCK)
+    if guard.over_eighty(*guard.counts(Path("data/inks/stock.json"))):
+        return []  # Even a failed ink fold must have a safe fallback.
+    if "checkpoint_shops" in raw:
+        return []  # A previous pass did not finish. Require a full pass first.
+    base = raw["products"]
     prev = {checker.canonical_stock_url(r["url"]): r for r in base}
     if len(prev) != len(base):
         return []
+    ink_plan = ink_tracker.plan()[2]
     seen, batch = set(), []
-    unknown = observed = 0
     end = clock() + WINDOW_SECONDS
+    started = batch_ready = None
     while clock() < end and not (scan / "exit").exists():
         for f in sorted((scan / "shops").glob("*.json")):
-            if f not in seen:
-                seen.add(f)
-                snapshot = read(f)
-                observed += len(snapshot["rows"])
-                unknown += sum(r["status"] == "unknown" for r in snapshot["rows"])
-                found = candidates(shops[int(f.stem)], snapshot, prev, dt.datetime.now(dt.timezone.utc))
-                if found and not batch:
-                    end = min(end, clock() + BATCH_SECONDS)
-                batch.extend(found)
+            if f in seen:
+                continue
+            seen.add(f)
+            snapshot = read(f)
+            if started is None:
+                started = snapshot["started"]
+                if instant(started) < instant(raw["run_finished"]):
+                    return []
+            if started != snapshot["started"] or f.stem != str(int(f.stem)) or int(f.stem) < 0:
+                return []
+            found = candidates(shops[int(f.stem)], snapshot, prev, dt.datetime.now(dt.timezone.utc))
+            if found and not batch:
+                batch_ready = clock() + BATCH_SECONDS
+            batch.extend(found)
+        if batch and clock() >= batch_ready and coverage(scan, shops, ink_plan, started):
+            if (scan / "exit").exists():
+                return []
+            write(scan / "proof.json", {"started": started})
+            return batch
         sleep(1)
-    if (scan / "exit").exists() or guard.over_half(unknown, observed):
-        return []
-    return batch
+    return []
+
+
+def require_coverage(scan):
+    started = read(scan / "proof.json")["started"]
+    if ((scan / "exit").exists() or "checkpoint_shops" in read(STOCK)
+            or not coverage(scan, read(Path("stores.json"))["stores"], ink_tracker.plan()[2], started)):
+        raise DeployRefused("checkpoint requires a healthy running scan")
 
 
 def prepare(scan, *, fetch=fetch_live_json):
     """Only replace verified restock rows. All other rows must match live."""
     import build_site as site
+    from checkpoint_recovery import snapshot
     from observation_times import align_times
 
+    require_coverage(scan)
     batch = read(scan / "offer.json")
     raw, history = read(STOCK), read(HISTORY)
     excluded = catalog.link_only_ids(site.stores)
     if any(c.get("store_id") in excluded for c in history):
         raise DeployRefused("defer history cleanup to the full scan")
     public = site.public_stock(raw)
+    baseline = snapshot(fetch)
     live = fetch("/data/stock.json")
     align_times(public, "/data/stock.json", fetch=lambda _: live)
     published = [site.project(c, site.PUBLIC_EVENT) for c in catalog.filter_stock_rows(history, site.stores)]
@@ -146,6 +220,7 @@ def prepare(scan, *, fetch=fetch_live_json):
     # Private marker forces a subsequent complete snapshot commit even when
     # the only other differences are timestamps. Never project it to visitors.
     raw["checkpoint_shops"] = sorted({e["store_id"] for e in events})
+    write(scan / "baseline.json", baseline)
     write(STOCK, raw)
     write(HISTORY, history)
     write(scan / "fresh.json", events)
@@ -154,7 +229,8 @@ def prepare(scan, *, fetch=fetch_live_json):
 
 def finish(scan):
     """Join the one network pass. Never import a worker's copy of the queue."""
-    deadline = time.monotonic() + 25 * 60
+    # Leave time to report a dead scanner within the check job's 30-minute budget.
+    deadline = float((scan / "deadline").read_text()) if (scan / "deadline").exists() else time.monotonic() + 25 * 60
     while not (scan / "exit").exists():
         if time.monotonic() > deadline:
             raise SystemExit("Stock worker did not finish")
@@ -194,6 +270,8 @@ if __name__ == "__main__":
                 print("ready=true", file=output)
     elif action == "prepare":
         prepare(directory)
+    elif action == "baseline":
+        print(read(directory / "baseline.json")[0])
     elif action in ("live", "accepted"):
         changes = read(directory / "fresh.json")
         oldest = min(instant(c["at"]) for c in changes)
