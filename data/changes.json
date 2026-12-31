@@ -21015,5 +21015,14 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T16:25:54+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · Bow & Tie: Candy Dream",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-bow-tie-candy-dream-english",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
