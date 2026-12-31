@@ -20912,5 +20912,14 @@
   "section": "tomoe",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-31T17:26:00+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks · MOTHER: Mr. Saturn Pattern",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-2027-weeks-planner-mother-mr-saturn-pattern-english",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
