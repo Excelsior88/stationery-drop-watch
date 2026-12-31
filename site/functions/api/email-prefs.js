@@ -1,3 +1,4 @@
+import { requestBindings, boundedCall, boundedFetch, timeLeft } from "../_deadline.js";
 // GET/POST /api/email-prefs: verified management for a confirmed Kit subscriber.
 // GET never mutates Kit tags (email security scanners pre-fetch links). It only renders a confirmation or request form.
 // Legacy unsigned ?email= / ?mode= links redirect to the request form and drop the query. Management
@@ -15,7 +16,7 @@ import { CANONICAL_ITEMS, CANONICAL_ITEM_LABELS } from "./_canonical-items.js";
 import {
   TRACKER_TAGS, MAX_WATCH_ITEMS,
   kitRequest, listSubscriberTags, findSubscriberByEmail, reconcileManagedTags, reconcileSucceeded,
-  selectionFromTags, isManagedTag,
+  selectionFromTags, isManagedTag, managedTagsMatch, CADENCE_TAGS,
 } from "./_sdw-tags.js";
 
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
@@ -166,7 +167,7 @@ async function verifyTurnstile(request, env, token) {
   const ip = request.headers.get("cf-connecting-ip");
   if (ip) vf.set("remoteip", ip);
   let verdict;
-  try { verdict = await (await fetch(SITEVERIFY, { method: "POST", body: vf })).json(); } catch (_) { return { ok: false, status: 502 }; }
+  try { verdict = await boundedFetch(env, SITEVERIFY, { method: "POST", body: vf }, r => r.json()); } catch (_) { return { ok: false, status: 502 }; }
   if (!verdict || verdict.success !== true || verdict.hostname !== "stationerydropwatch.com") return { ok: false, status: 400 };
   return { ok: true };
 }
@@ -208,12 +209,20 @@ function managedTagFingerprint(tags) {
     .join("|");
 }
 
-async function loadedStateMac(secret, nonce, tags) {
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const bytes = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(String(nonce || "") + "\n" + managedTagFingerprint(tags))));
-  let bin = "";
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+async function loadedStateMac(secret, nonce, tags, supplied) {
+  const data = new TextEncoder().encode(String(nonce || "") + "\n" + managedTagFingerprint(tags));
+  const verify = supplied !== undefined;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" }, false, [verify ? "verify" : "sign"]);
+  if (verify) {
+    if (!/^[A-Za-z0-9_-]{43}$/.test(supplied)) return false;
+    const encoded = supplied.replace(/-/g, "+").replace(/_/g, "/") + "=";
+    const binary = atob(encoded);
+    if (btoa(binary) !== encoded) return false; // Reject noncanonical padding bits.
+    return crypto.subtle.verify("HMAC", key, Uint8Array.from(binary, c => c.charCodeAt(0)), data);
+  }
+  const bytes = new Uint8Array(await crypto.subtle.sign("HMAC", key, data));
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
 
 function eligibleCatalog() {
@@ -428,7 +437,7 @@ async function recordManageFail(env, reason, status, code) {
   };
   if (Number.isFinite(code)) record.code = code;
   try {
-    await store.put(key, JSON.stringify(record), { expirationTtl: MANAGE_FAIL_TTL_SEC });
+    await boundedCall(env, () => store.put(key, JSON.stringify(record), { expirationTtl: MANAGE_FAIL_TTL_SEC }));
   } catch (_) {
     console.error(JSON.stringify({ event: "manage_email_fail_record_failed" }));
   }
@@ -446,27 +455,13 @@ async function hmacEmail(secret, email) {
   return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function withTimeout(promise, ms) {
-  let timer;
-  try {
-    return await Promise.race([
-      promise,
-      new Promise((_, reject) => {
-        timer = setTimeout(() => reject(new Error("timeout")), ms);
-      }),
-    ]);
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 async function reserveManageRequest(env, email) {
   const limiter = manageLimiter(env);
   if (!limiter) throw new Error("Management link limiter unavailable");
   const key = await hmacEmail(prefsSecret(env), email);
   const stub = limiter.get(limiter.idFromName(key));
-  const response = await withTimeout(
-    stub.fetch("https://limiter.internal/reserve", { method: "POST" }),
+  const response = await boundedCall(env,
+    () => stub.fetch("https://limiter.internal/reserve", { method: "POST" }),
     PREFS_TOKEN.DO_TIMEOUT_MS,
   );
   if (response.status === 429) return false;
@@ -484,16 +479,13 @@ async function sendManageEmail(env, sub, url) {
   }
   const recipient = String(sub && sub.email_address || "").trim().toLowerCase();
   const bodies = manageEmailBodies(url);
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), CF_EMAIL_SEND_TIMEOUT_MS);
   let response;
   let payload;
   try {
-    response = await fetch(
+    payload = await boundedFetch(env,
       `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/email/sending/send`,
       {
         method: "POST",
-        signal: controller.signal,
         headers: {
           authorization: `Bearer ${token}`,
           "content-type": "application/json",
@@ -506,16 +498,14 @@ async function sendManageEmail(env, sub, url) {
           html: bodies.html,
         }),
       },
+      r => { response = r; return r.json(); },
+      CF_EMAIL_SEND_TIMEOUT_MS,
     );
-    // fetch resolves at the headers. Keep the deadline active while reading the body.
-    payload = await response.json();
-  } catch (_) {
-    const reason = response && !controller.signal.aborted ? "cf_email_rejected" : "cf_email_unavailable";
+  } catch (err) {
+    const reason = response && err?.name !== "TimeoutError" ? "cf_email_rejected" : "cf_email_unavailable";
     const status = response ? response.status : null;
     logManageSend(reason, status);
     return { ok: false, reason, status };
-  } finally {
-    clearTimeout(timer);
   }
   const result = payload && payload.result && typeof payload.result === "object" ? payload.result : {};
   const errorCode = payload && Array.isArray(payload.errors) && payload.errors[0] && Number.isFinite(payload.errors[0].code)
@@ -555,28 +545,52 @@ function unavailablePage() {
   return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
 }
 
-function sameIdSet(left, right) {
-  const a = [...new Set((left || []).map(String))].sort();
-  const b = [...new Set((right || []).map(String))].sort();
-  return a.length === b.length && a.every((value, index) => value === b[index]);
+function manageConfirmed(tags, intent) {
+  return managedTagsMatch(tags, intent);
 }
 
-function manageConfirmed(tags, { tags: wantedTags = [], items = [], cadence = "instant" } = {}) {
-  if (!tags) return false;
-  const got = selectionFromTags(tags);
-  if (items.length) {
-    return sameIdSet(got.items, items) && got.cadence === "instant" && !got.trackers.length;
+// Show only public labels and explicit cadence tags to this verified user.
+// A partial update can leave both cadences, or neither, so never infer one.
+function choiceSummary(trackers, items, cadence) {
+  const labels = trackers.map(id => TRACKER_TAGS[id]).filter(Boolean);
+  for (const id of items) labels.push(CANONICAL_ITEMS.has(id) ? itemLabel(id) : "Previously tracked item");
+  return esc([labels.join(", ") || "No tracker or item", cadence].join(" · "));
+}
+
+function saveFailedResponse(current, intent) {
+  let details = "<p>We couldn't confirm which settings are active. Please check them with a fresh link.</p>";
+  if (Array.isArray(current) && intent) {
+    const actual = selectionFromTags(current);
+    const modes = Object.entries(CADENCE_TAGS)
+      .filter(([, id]) => current.some(tag => String(tag.id) === id)).map(([mode]) => mode);
+    details = `<h2>Last settings we could verify</h2>
+<p>Current tags — ${choiceSummary(actual.trackers, actual.items, modes.join(" and ") || "No cadence")}</p>
+<p>Requested — ${choiceSummary(intent.items.length ? [] : intent.tags, intent.items, intent.cadence)}</p>
+<p>Delivery may be incomplete. Use a fresh link to review your choices and finish saving.</p>`;
   }
-  const wantedCadence = cadence === "daily" ? "daily" : "instant";
-  return !got.items.length && sameIdSet(got.trackers, wantedTags) && got.cadence === wantedCadence;
+  return page(502, "Preference not saved", freshLinkPage(MSG.saveFailed) + details);
 }
 
-function saveFailedResponse() {
-  return page(502, "Preference not saved", freshLinkPage(MSG.saveFailed));
+async function saveLease(env, verified) {
+  const limiter = manageLimiter(env);
+  const key = await hmacEmail(prefsSecret(env), "save:" + verified.email.trim().toLowerCase());
+  const stub = limiter.get(limiter.idFromName("save:" + key));
+  const headers = {
+    "X-SDW-Owner": crypto.randomUUID(),
+    "X-SDW-Claim": await hmacEmail(prefsSecret(env), "claim:" + verified.nonce),
+  };
+  const call = method => boundedCall(env, () => stub.fetch("https://limiter.internal/save", { method, headers }), 2000);
+  const response = await call("PUT");
+  if (response.status === 409) {
+    return { busy: true, duplicate: response.headers.get("X-SDW-Link-Result") === "duplicate" };
+  }
+  if (!limiterAcknowledged(response, "locked")) throw new Error("Save unavailable");
+  return { release: () => call("DELETE") };
 }
 
 export async function onRequest(context) {
-  const { request, env } = context;
+  const { request } = context;
+  const env = requestBindings(context.env);
   if (request.method === "GET" || request.method === "HEAD") {
     const url = new URL(request.url);
     const token = url.searchParams.get("token") || "";
@@ -648,7 +662,9 @@ export async function onRequest(context) {
 
   if (!sameOrigin(request)) return page(403, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.origin)}</p>`);
 
-  if (await tooManyRequests(request, "email-prefs", env)) {
+  const limit = await tooManyRequests(request, "email-prefs", env);
+  if (limit === null) return unavailablePage();
+  if (limit) {
     const limited = page(429, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.rate)}</p>`);
     const headers = new Headers(limited.headers);
     headers.set("retry-after", String(RATE_LIMIT.WINDOW_SEC));
@@ -754,8 +770,7 @@ export async function onRequest(context) {
     if (preview.sub && preview.sub.state === "active" && preview.sub.id) {
       const current = await listSubscriberTags(env, preview.sub.id);
       if (!current) return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
-      const expected = await loadedStateMac(prefsSecret(env), verified.nonce, current);
-      if (expected !== String(body.loaded || "")) {
+      if (!await loadedStateMac(prefsSecret(env), verified.nonce, current, String(body.loaded || ""))) {
         return page(409, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.stale)}</p>`);
       }
     }
@@ -763,50 +778,93 @@ export async function onRequest(context) {
     return page(502, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.upstream)}</p>`);
   }
 
-  const consumed = await consumeNonce(env, verified.nonce, verified.exp, body.token);
-  if (!consumed.ok) {
-    if (consumed.reason === "unconfigured" || consumed.reason === "unavailable") {
-      await recordManageFail(env, "consume_unavailable", null);
-      return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
+  let lease;
+  try {
+    lease = await saveLease(env, verified);
+  } catch {
+    await recordManageFail(env, "consume_unavailable", null);
+    return unavailablePage();
+  }
+  if (lease.duplicate) {
+    // A lost lock response can leave the link untouched. Only the one-use
+    // marker can distinguish that case from a completed claim.
+    const state = await nonceConsumed(env, verified.nonce);
+    if (state.reason) return unavailablePage();
+    if (state.consumed) return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.expired)}</p>`);
+  }
+  if (lease.busy) return page(409, "Save in progress",
+    "<h1>Another save is in progress</h1><p>Wait a minute, then reopen your link and review the latest choices. This request changed nothing.</p>");
+  let uncertain = false;
+  try {
+    return await saveChoices();
+  } finally {
+    // A timed-out write may still finish remotely. Let the lease expire in that case.
+    if (!uncertain) {
+      try { await lease.release(); } catch { console.warn("Preference lock release delayed"); }
     }
-    return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.expired)}</p>`);
   }
 
-  let receipt = "";
-  try {
-    const found = await findSubscriberByEmail(env, verified.email);
-    if (found.error) return saveFailedResponse();
-    const sub = found.sub;
-    if (sub && sub.state === "active" && sub.id) {
-      const current = await listSubscriberTags(env, sub.id);
-      if (!current) return saveFailedResponse();
-      const expected = await loadedStateMac(prefsSecret(env), verified.nonce, current);
-      if (expected !== String(body.loaded || "")) {
-        return page(409, "Preference not saved", freshLinkPage(MSG.stale));
+  async function saveChoices() {
+    if (timeLeft(env) <= 0) return unavailablePage();
+    const consumed = await consumeNonce(env, verified.nonce, verified.exp, body.token);
+    if (!consumed.ok) {
+      uncertain = consumed.uncertain === true;
+      if (consumed.reason === "unconfigured" || consumed.reason === "unavailable") {
+        await recordManageFail(env, "consume_unavailable", null);
+        if (uncertain) return page(503, "Preference not saved", freshLinkPage(MSG.saveFailed));
+        return page(503, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.unconfigured)}</p>`);
       }
-      const reconciled = await reconcileManagedTags(env, sub.id, { tags, items, cadence });
-      if (!reconcileSucceeded(reconciled)) {
-        console.error(JSON.stringify({
-          event: "prefs_save_failed",
-          reason: (reconciled && reconciled.reason) || "kit",
-          partial: !!(reconciled && reconciled.partial),
-        }));
-        return saveFailedResponse();
-      }
-      const confirmed = await listSubscriberTags(env, sub.id);
-      if (!manageConfirmed(confirmed, { tags, items, cadence })) {
-        console.error(JSON.stringify({ event: "prefs_save_failed", reason: "unconfirmed" }));
-        return saveFailedResponse();
-      }
-      // Only a verified save with a matching read-back can retire local draft items.
-      if (items.length) {
-        receipt = `<p id="confirmed-watch-items" data-items="${esc(JSON.stringify(items))}" hidden></p>
-${PREFS_SCRIPT}`;
-      }
+      return page(400, "Email preference", `<h1>Email preference</h1><p>${esc(MSG.expired)}</p>`);
     }
-  } catch (_) {
-    console.error(JSON.stringify({ event: "prefs_save_failed", reason: "exception" }));
-    return saveFailedResponse();
+
+    let receipt = "";
+    let subscriber;
+    const intent = { tags, items, cadence };
+    async function recover() {
+      // Never blindly repeat or undo a write. A fresh authorized submission
+      // re-reads the new state and applies only the remaining differences.
+      let current = null;
+      if (subscriber) {
+        try { current = await listSubscriberTags(env, subscriber); } catch { /* unknown */ }
+      }
+      return saveFailedResponse(current, intent);
+    }
+    try {
+      const found = await findSubscriberByEmail(env, verified.email);
+      if (found.error) return saveFailedResponse();
+      const sub = found.sub;
+      if (sub && sub.state === "active" && sub.id) {
+        const current = await listSubscriberTags(env, sub.id);
+        if (!current) return saveFailedResponse();
+        if (!await loadedStateMac(prefsSecret(env), verified.nonce, current, String(body.loaded || ""))) {
+          return page(409, "Preference not saved", freshLinkPage(MSG.stale));
+        }
+        subscriber = sub.id;
+        const reconciled = await reconcileManagedTags(env, sub.id, intent);
+        if (!reconcileSucceeded(reconciled)) {
+          console.error(JSON.stringify({
+            event: "prefs_save_failed",
+            reason: (reconciled && reconciled.reason) || "kit",
+            partial: !!(reconciled && reconciled.partial),
+          }));
+          return recover();
+        }
+        const confirmed = await listSubscriberTags(env, sub.id);
+        if (!manageConfirmed(confirmed, { tags, items, cadence })) {
+          console.error(JSON.stringify({ event: "prefs_save_failed", reason: "unconfirmed" }));
+          return saveFailedResponse(confirmed, intent);
+        }
+        // Only a verified save with a matching read-back can retire local draft items.
+        if (items.length) {
+          receipt = `<p id="confirmed-watch-items" data-items="${esc(JSON.stringify(items))}" hidden></p>
+  ${PREFS_SCRIPT}`;
+        }
+      }
+    } catch (_) {
+      uncertain = !!subscriber;
+      console.error(JSON.stringify({ event: "prefs_save_failed", reason: "exception" }));
+      return recover();
+    }
+    return page(200, "Preference saved", `<h1>Preference saved</h1><p>${esc(MSG.saved)}</p>${receipt}`);
   }
-  return page(200, "Preference saved", `<h1>Preference saved</h1><p>${esc(MSG.saved)}</p>${receipt}`);
 }

@@ -1,3 +1,4 @@
+import { boundedFetch } from "../_deadline.js";
 // Managed Kit tags for Stationery Drop Watch alerts. Unrelated Kit tags are never added or removed here.
 export const TRACKER_TAGS = {
   "26280763": "Hobonichi",
@@ -39,13 +40,13 @@ export async function kitRequest(env, method, path, body) {
     headers["Content-Type"] = "application/json";
     init.body = JSON.stringify(body);
   }
-  const r = await fetch(`https://api.kit.com/v4${path}`, init);
-  const text = await r.text();
-  if (!text) return { status: r.status, data: null, jsonOk: false, empty: true };
+  const { status, text } = await boundedFetch(env, `https://api.kit.com/v4${path}`, init,
+    async (r) => ({ status: r.status, text: await r.text() }));
+  if (!text) return { status, data: null, jsonOk: false, empty: true };
   try {
-    return { status: r.status, data: JSON.parse(text), jsonOk: true, empty: false };
+    return { status, data: JSON.parse(text), jsonOk: true, empty: false };
   } catch (_) {
-    return { status: r.status, data: null, jsonOk: false, empty: false };
+    return { status, data: null, jsonOk: false, empty: false };
   }
 }
 
@@ -55,6 +56,9 @@ function kitReadOk(listed) {
 
 function kitWriteOk(result) {
   if (!result) return false;
+  // A provider error can arrive while the write is still being applied.
+  // Follow the existing timeout path so a second save waits for lease expiry.
+  if (result.status >= 500) throw new Error("Kit write outcome unknown");
   if (result.status === 204) return true;
   return (result.status === 200 || result.status === 201) && result.jsonOk;
 }
@@ -88,7 +92,13 @@ export async function listSubscriberTags(env, subId) {
   return null;
 }
 
-async function ensureNamedTag(env, name) {
+async function ensureNamedTag(env, name, current) {
+  // Reuse only a unique exact match from this subscriber's fresh tag read.
+  // Do not cache tags between requests or infer an ID from a similar label.
+  const matches = current.filter(tag => tag.name === name);
+  if (matches.length === 1 && /^[1-9][0-9]*$/.test(String(matches[0].id))) {
+    return String(matches[0].id);
+  }
   const ensured = await kitRequest(env, "POST", "/tags", { name });
   if (!kitWriteOk(ensured) || ensured.status === 204) return "";
   const id = ensured.data && ensured.data.tag && ensured.data.tag.id;
@@ -137,7 +147,7 @@ export async function reconcileManagedTags(env, subId, { tags = [], items = [], 
   if (itemMode) {
     for (const item of wantedItems) {
       const name = `item:${item}`;
-      const id = await ensureNamedTag(env, name);
+      const id = await ensureNamedTag(env, name, current);
       if (!id) return failResult({ reason: "ensure", failed: { op: "ensure", name } });
       wantedIds.add(id);
       wantedNames.set(id, name);
@@ -152,7 +162,7 @@ export async function reconcileManagedTags(env, subId, { tags = [], items = [], 
         const slug = TAG_SLUGS[String(tid)];
         if (!slug) continue;
         const name = `instant:${slug}`;
-        const id = await ensureNamedTag(env, name);
+        const id = await ensureNamedTag(env, name, current);
         if (!id) return failResult({ reason: "ensure", failed: { op: "ensure", name } });
         wantedIds.add(id);
         wantedNames.set(id, name);
@@ -226,8 +236,11 @@ function uniqueWantedTrackers(tags) {
 // Read back the subscriber's Kit tags and confirm the intended SDW selection is
 // fully present (and stale managed tags are gone) before a confirmation email
 // is allowed to go out. Unrelated Kit tags are ignored.
-export async function verifyManagedTags(env, subId, { tags = [], items = [], cadence = "instant" } = {}) {
-  const current = await listSubscriberTags(env, subId);
+export async function verifyManagedTags(env, subId, intent) {
+  return managedTagsMatch(await listSubscriberTags(env, subId), intent);
+}
+
+export function managedTagsMatch(current, { tags = [], items = [], cadence = "instant" } = {}) {
   if (!current) return false;
   const wantedItems = uniqueWantedItems(items);
   if (wantedItems.length > MAX_WATCH_ITEMS) return false;

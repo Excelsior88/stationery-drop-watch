@@ -1,3 +1,4 @@
+import { requestBindings, boundedFetch } from "../_deadline.js";
 // POST /api/subscribe: restock-alert signup.
 // Flow: body ceiling -> honeypot -> same-origin check -> email + tag/item validation -> Cloudflare Turnstile siteverify -> Kit API v4.
 // Kit: create the subscriber as "inactive", reconcile and verify the chosen tracker tag ids, item tags, cadence tag,
@@ -111,7 +112,8 @@ function cadenceOf(value) {
 }
 
 export async function onRequest(context) {
-  const { request, env } = context;
+  const { request } = context;
+  const env = requestBindings(context.env);
   if (request.method !== "POST") {
     if (request.method === "GET" || request.method === "HEAD") {
       return new Response(null, { status: 303, headers: { ...SECURITY, location: new URL("/#alerts", request.url).toString() } });
@@ -128,7 +130,9 @@ export async function onRequest(context) {
     if (!host || host !== new URL(request.url).host) return reply(request, 403, false, MSG.origin);
   }
 
-  if (await tooManyRequests(request, "subscribe", env)) {
+  const limit = await tooManyRequests(request, "subscribe", env);
+  if (limit === null) return reply(request, 503, false, MSG.upstream);
+  if (limit) {
     const limited = reply(request, 429, false, MSG.rate);
     const headers = new Headers(limited.headers);
     headers.set("retry-after", String(RATE_LIMIT.WINDOW_SEC));
@@ -159,7 +163,7 @@ export async function onRequest(context) {
   const ip = request.headers.get("cf-connecting-ip");
   if (ip) vf.set("remoteip", ip);
   let verdict;
-  try { verdict = await (await fetch(SITEVERIFY, { method: "POST", body: vf })).json(); } catch (_) { return reply(request, 502, false, MSG.upstream); }
+  try { verdict = await boundedFetch(env, SITEVERIFY, { method: "POST", body: vf }, r => r.json()); } catch (_) { return reply(request, 502, false, MSG.upstream); }
   // siteverify success is not enough: the token must have been issued for this host.
   // A token minted on any other hostname (including a pages.dev preview) is rejected the same way as a failed check.
   if (!verdict || verdict.success !== true || verdict.hostname !== "stationerydropwatch.com") return reply(request, 400, false, MSG.check);

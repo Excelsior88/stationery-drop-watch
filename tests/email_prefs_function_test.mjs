@@ -234,6 +234,163 @@ async function managePost(tok, fields = []) {
   return post([["token", tok], ["action", "manage"], ["loaded", loaded], ...fields, ["cf-turnstile-response", "tok"]]);
 }
 
+// A lost response after the Worker acquired the lease does not spend the link.
+// Work against the real limiter with only the transport and stores mocked.
+async function interruptedSave(stage) {
+  reset();
+  const token = await mint({ email: "a@b.co" });
+  const alt = await mint({ email: "a@b.co" });
+  const fields = [["tags[]", "26280763"], ["mode", "daily"]];
+  const loaded = loadedFrom(await (await get("?token=" + token)).text());
+  const form = [["action", "manage"], ["token", token], ["loaded", loaded],
+    ...fields, ["cf-turnstile-response", "tok"]];
+  const ns = env.MANAGE_LINK_LIMITER;
+  const clock = Date.now;
+  const start = clock();
+  let elapsed = 0, entered = false, finish, watchdog;
+  const pending = new Promise(resolve => { finish = resolve; });
+  const kv = Object.create(prefsKv);
+  const limiter = {
+    idFromName: ns.idFromName,
+    get: id => ({ fetch: async (url, init) => {
+      const result = await ns.get(id).fetch(url, init);
+      if (url.endsWith("/save") && init.method === "PUT") {
+        assert.equal(result.status, 204);
+        if (stage === "lost") throw new Error("lost lock response");
+        if (stage === "read") elapsed = 24950;
+      }
+      if (url.includes("/consume?") && stage === "delete") elapsed = 24950;
+      return result;
+    } }),
+  };
+  kv.get = key => {
+    if (key.startsWith("nonce:") && stage === "read") { entered = true; return pending; }
+    return prefsKv.get(key);
+  };
+  kv.delete = key => {
+    if (stage === "delete") { entered = true; return pending; }
+    return prefsKv.delete(key);
+  };
+  try {
+    Date.now = () => start + elapsed;
+    const response = await Promise.race([
+      post(form, {}, { ...env, PREFS_TOKENS: kv, MANAGE_LINK_LIMITER: limiter }),
+      new Promise((_, reject) => {
+        watchdog = setTimeout(() => reject(new Error("Exceeded remaining budget at " + stage)), 1000);
+      }),
+    ]);
+    clearTimeout(watchdog);
+    assert.equal(response.status, 503);
+    assert.equal(entered, stage !== "lost");
+    assert.doesNotMatch(await response.text(), /Preference saved|confirmed-watch-items/);
+    const state = await tokens.verifyPrefsToken(env, token);
+    assert.equal(state.ok, true);
+    assert.equal((await tokens.nonceConsumed(env, state.nonce)).consumed, stage === "delete");
+    if (stage === "delete") {
+      // The marker was committed but cleanup is outstanding. Even a stale KV
+      // copy cannot authorize another write, and a second link stays unused.
+      assert.equal((await get("?token=" + token)).status, 400);
+      assert.equal((await managePost(alt, fields)).status, 409);
+      assert.ok(prefsKv.rows.has("prefs:" + alt));
+    } else if (stage === "lost") {
+      const retry = await post(form);
+      assert.equal(retry.status, 409);
+      const body = await retry.text();
+      assert.match(body, /Wait a minute, then reopen your link/);
+      assert.doesNotMatch(body, /expired or was already used/);
+      assert.equal((await get("?token=" + token)).status, 200);
+      prefsKv.failGetPrefix = "nonce:";
+      try { assert.equal((await post(form)).status, 503); }
+      finally { prefsKv.failGetPrefix = ""; }
+    }
+    elapsed = 61000;
+    finish(null);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.ok(kitCalls().every(c => c.init.method === "GET"));
+    assert.equal((await managePost(stage === "delete" ? alt : token, fields)).status, 200);
+    assert.deepEqual(postedTagIds().filter(id => id === "26280763"), ["26280763"]);
+  } finally {
+    clearTimeout(watchdog);
+    Date.now = clock;
+    finish(null);
+  }
+}
+for (const stage of ["lost", "read", "delete"]) await interruptedSave(stage);
+
+// A failed alarm registration must leave no orphaned record or second writer.
+{
+  const ns = memoryManageLimiter(), stub = ns.get("save:alarm");
+  const storage = ns.objects.get("save:alarm").storage;
+  const headers = { "X-SDW-Claim": "e".repeat(64), "X-SDW-Owner": crypto.randomUUID() };
+  const lock = () => stub.fetch("https://limiter.internal/save", { method: "PUT", headers });
+  const original = storage.setAlarm;
+  storage.setAlarm = async () => { throw new Error("alarm failed"); };
+  await assert.rejects(lock(), /alarm failed/);
+  assert.equal(storage.kv.get("save"), undefined);
+  storage.setAlarm = original;
+  assert.equal((await lock()).status, 204);
+  assert.equal(storage.nextAlarm, storage.kv.get("save").until);
+}
+
+// The state proof must use the exact encoding and bind this link and its tags.
+reset();
+{
+  const tok = await mint({ email: "a@b.co" });
+  const loaded = loadedFrom(await (await get("?token=" + tok)).text());
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  const alias = loaded.slice(0, -1) + alphabet[alphabet.indexOf(loaded.at(-1)) + 1];
+  assert.deepEqual(Buffer.from(alias, "base64url"), Buffer.from(loaded, "base64url"));
+  for (const bad of [alias, loaded + "=", "!" + loaded.slice(1),
+    (loaded[0] === "Z" ? "Y" : "Z") + loaded.slice(1)]) {
+    const res = await post([["token", tok], ["action", "manage"], ["loaded", bad],
+      ["tags[]", "26280763"], ["mode", "daily"], ["cf-turnstile-response", "tok"]]);
+    assert.equal(res.status, 409);
+  }
+  assert.equal(prefsKv.rows.has("prefs:" + tok), true);
+  assert.ok(kitCalls().every(c => c.init.method === "GET"));
+}
+
+// Even the link delivery and its error record share the original request clock.
+reset();
+{
+  const clock = Date.now;
+  const start = clock();
+  let elapsed = 0;
+  const kv = Object.create(prefsKv);
+  kv.get = async key => {
+    const row = await prefsKv.get(key);
+    if (key.startsWith("prefs:")) elapsed = 24950;
+    return row;
+  };
+  const realFetch = globalThis.fetch;
+  let aborted = false, attempts = 0, watchdog;
+  const before = failRecords().length;
+  try {
+    Date.now = () => start + elapsed;
+    globalThis.fetch = (url, init) => {
+      if (!url.includes("/email/sending/send")) return realFetch(url, init);
+      attempts++;
+      init.signal.addEventListener("abort", () => { aborted = true; elapsed = 25000; });
+      return new Promise(() => {});
+    };
+    const response = await Promise.race([
+      post([["action", "request"], ["email", "a@b.co"], ["cf-turnstile-response", "tok"]],
+        {}, { ...env, PREFS_TOKENS: kv }),
+      new Promise((_, reject) => {
+        watchdog = setTimeout(() => reject(new Error("Management email exceeded budget")), 1000);
+      }),
+    ]);
+    assert.equal(response.status, 200);
+    assert.equal(attempts, 1);
+    assert.equal(aborted, true);
+    assert.equal(failRecords().length, before);
+  } finally {
+    clearTimeout(watchdog);
+    Date.now = clock;
+    globalThis.fetch = realFetch;
+  }
+}
+
 reset();
 let r = await get("");
 let t = await r.text();
@@ -836,6 +993,9 @@ t = await r.text();
 assert.equal(r.status, 502);
 assert.match(t, /We couldn(?:'|&#39;)t finish updating those preferences/);
 assert.match(t, /Some changes may already have been applied/);
+assert.match(t, /Last settings we could verify/);
+assert.match(t, /Current tags[^<]*Hobonichi/);
+assert.match(t, /Requested/);
 assert.doesNotMatch(t, /confirmed-watch-items/);
 assert.match(t, /Request a new management link/);
 assert.match(t, /already been used/);
@@ -1427,10 +1587,14 @@ reset();
     ["tags[]", "26280763"], ["cf-turnstile-response", "tok"]];
   for (const result of [null, "reserved"]) {
     const operations = [];
+    let acceptLease = false;
     const limiter = {
       idFromName: key => key,
       get: () => ({ fetch: async (url, init) => {
         operations.push([new URL(url).pathname, init.method]);
+        if (acceptLease && new URL(url).pathname === "/save") {
+          return new Response(null, {status: 204, headers: {"X-SDW-Link-Result": init.method === "PUT" ? "locked" : "released"}});
+        }
         return new Response(null, {
           status: 204, headers: result ? { "X-SDW-Link-Result": result } : {},
         });
@@ -1445,8 +1609,13 @@ reset();
     assert.equal((await get("?token=" + token, config)).status, 503);
     const before = failRecords().length;
     assert.equal((await post(save, {}, config)).status, 503);
-    assert.deepEqual(operations.at(-1), ["/consume", "PUT"]);
+    assert.deepEqual(operations.at(-1), ["/save", "PUT"]);
+    assert.equal(prefsKv.rows.has("prefs:" + token), true);
     assert.equal(failRecords().length, before + 1);
+    acceptLease = true;
+    assert.equal((await post(save, {}, config)).status, 503);
+    assert.deepEqual(operations.slice(-3), [["/save", "PUT"], ["/consume", "PUT"], ["/save", "DELETE"]]);
+    assert.equal(failRecords().length, before + 2);
     assert.equal(JSON.parse(failRecords().at(-1).value).reason, "consume_unavailable");
     assert.equal(prefsKv.rows.has("prefs:" + token), true);
   }
@@ -1641,6 +1810,200 @@ reset();
   const reserveStub = limiter.get("cd".repeat(32));
   assert.equal((await reserveStub.fetch("https://limiter.internal/reserve", { method: "POST" })).status, 204);
   assert.equal(limiter.objects.get("cd".repeat(32)).storage.kv.get("used"), undefined);
+}
+
+// Two independently authorized links cannot interleave writes. The blocked link
+// remains unused and still has to pass its own state check after the first save.
+reset();
+{
+  const [one, two] = await Promise.all([mint({ email: "a@b.co" }), mint({ email: "a@b.co" })]);
+  const form = async (token, id) => [["action", "manage"], ["token", token],
+    ["loaded", loadedFrom(await (await get("?token=" + token)).text())],
+    ["tags[]", id], ["mode", "daily"], ["cf-turnstile-response", "tok"]];
+  const first = await form(one, "26280763");
+  const next = await form(two, "26280764");
+  const original = globalThis.fetch;
+  let resume, notify;
+  const blocked = new Promise(resolve => { resume = resolve; });
+  const entered = new Promise(resolve => { notify = resolve; });
+  globalThis.fetch = async (url, init) => {
+    if (init.method === "POST" && url.includes("/tags/26280763/")) {
+      notify();
+      await blocked;
+    }
+    return original(url, init);
+  };
+  try {
+    const save = post(first);
+    await Promise.race([entered, save.then(() => { throw new Error("No write attempted"); })]);
+    const other = await post(next);
+    assert.equal(other.status, 409);
+    assert.match(await other.text(), /Another save is in progress/);
+    assert.ok(prefsKv.rows.has("prefs:" + two));
+    resume();
+    assert.equal((await save).status, 200);
+    assert.equal((await post(next)).status, 409);
+    assert.ok(!postedTagIds().includes("26280764"));
+    assert.ok([...env.MANAGE_LINK_LIMITER.objects.keys()].every(name => !name.includes("@")));
+  } finally {
+    resume();
+    globalThis.fetch = original;
+  }
+}
+
+// A 5xx can arrive before the upstream write finishes. No other authorized
+// link may write in the meantime, and contention must leave that link usable.
+for (const method of ["POST", "DELETE"]) {
+  reset();
+  subscriberTags = [{ id: 27596334, name: "daily-roundup" }, { id: 26280764, name: "dot-grid" }];
+  const fields = [["tags[]", "26280763"], ["mode", "daily"]];
+  const original = globalThis.fetch;
+  const clock = Date.now;
+  let attempts = 0;
+  try {
+    globalThis.fetch = async (url, init) => {
+      if (init.method === method && url.includes("/tags/") && ++attempts === 1) {
+        return new Response(null, { status: 503 });
+      }
+      return original(url, init);
+    };
+    assert.equal((await managePost(await mint({ email: "a@b.co" }), fields)).status, 502);
+    const second = await mint({ email: "a@b.co" });
+    const other = await managePost(second, fields);
+    assert.equal(other.status, 409);
+    assert.match(await other.text(), /Another save is in progress/);
+    assert.equal(attempts, 1);
+    assert.ok(prefsKv.rows.has("prefs:" + second));
+    Date.now = () => clock() + 61000;
+    assert.equal((await managePost(second, fields)).status, 200);
+  } finally {
+    globalThis.fetch = original;
+    Date.now = clock;
+  }
+}
+
+// Maximum-size watchlist, replacing one item. Reuse the nine exact named
+// memberships and verify the final read-back without ten ensure requests.
+reset();
+{
+  const kept = manyItems.slice(0, 9);
+  subscriberTags = kept.map((name, i) => ({ id: 95000 + i, name: "item:" + name }));
+  subscriberTags.push({ id: 96000, name: "item:" + manyItems[9] },
+    { id: 27596425, name: "instant-alerts" }, { id: 97000, name: "unrelated" });
+  const wanted = [...kept, manyItems[10]];
+  const response = await managePost(await mint({ email: "a@b.co" }),
+    wanted.map(name => ["items[]", name]));
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /confirmed-watch-items/);
+  assert.deepEqual(createdMirrorNames(), ["item:" + manyItems[10]]);
+  assert.deepEqual(deletedTagIds(), ["96000"]);
+  assert.equal(postedTagIds().length, 1);
+  assert.ok(subscriberTags.some(tag => tag.id === 97000));
+  assert.deepEqual(subscriberTags.filter(tag => tag.name.startsWith("item:"))
+    .map(tag => tag.name.slice(5)).sort(), wanted.sort());
+}
+
+// A tracker save with all six mirrors already present needs no named-tag requests.
+reset();
+{
+  const trackers = ["26280763", "26280764", "26280765", "27283429", "27299974", "27864106"];
+  subscriberTags = [...trackers, ...Object.values(MIRROR_IDS), "27596425"]
+    .map(id => ({ id: Number(id), name: TAG_NAMES[id] }));
+  const response = await managePost(await mint({ email: "a@b.co" }),
+    [...trackers.map(id => ["tags[]", id]), ["mode", "instant"]]);
+  assert.equal(response.status, 200);
+  assert.deepEqual(createdMirrorNames(), []);
+  assert.deepEqual(postedTagIds(), []);
+  assert.deepEqual(deletedTagIds(), []);
+}
+
+// A full tracker-to-item switch may exhaust the shared budget even when
+// each provider request is quick. A fresh save resumes only the missing work.
+reset();
+{
+  const trackers = ["26280763", "26280764", "26280765", "27283429", "27299974", "27864106"];
+  subscriberTags = [...trackers, ...Object.values(MIRROR_IDS), "27596425"]
+    .map(id => ({ id: Number(id), name: TAG_NAMES[id] }));
+  const fields = manyItems.slice(0, 10).map(id => ["items[]", id]);
+  const original = globalThis.fetch;
+  const clock = Date.now;
+  let elapsed = 0;
+  try {
+    Date.now = () => clock() + elapsed;
+    globalThis.fetch = async (url, init) => {
+      if (url.startsWith("https://api.kit.com/")) elapsed += 750;
+      return original(url, init);
+    };
+    const failed = await managePost(await mint({ email: "a@b.co" }), fields);
+    assert.equal(failed.status, 502);
+    assert.doesNotMatch(await failed.text(), /confirmed-watch-items|Preference saved/);
+    assert.equal(postedTagIds().length, 10);
+    assert.ok(deletedTagIds().length > 0 && deletedTagIds().length < 12);
+    elapsed += 61000;
+    const resumed = await managePost(await mint({ email: "a@b.co" }), fields);
+    assert.equal(resumed.status, 200);
+    assert.match(await resumed.text(), /confirmed-watch-items/);
+    assert.equal(createdMirrorNames().length, 10);
+    assert.equal(postedTagIds().length, 10);
+    assert.equal(deletedTagIds().length, 12);
+    assert.equal(new Set(deletedTagIds()).size, 12);
+  } finally {
+    globalThis.fetch = original;
+    Date.now = clock;
+  }
+}
+
+// Successful first removal, failed second removal. Reauthorize and apply just
+// the remaining differences; never retry the first delete or disclose private tags.
+reset();
+{
+  subscriberTags = [{ id: 26280763, name: "hobonichi" }, { id: 26280764, name: "dot-grid" },
+    { id: 77000, name: "private-tag" }, { id: 27596334, name: "daily-roundup" }];
+  const fields = [["tags[]", "27299974"], ["mode", "daily"]];
+  const original = globalThis.fetch;
+  let deletes = 0;
+  globalThis.fetch = async (url, init) => {
+    if (init.method === "DELETE" && ++deletes === 2) return new Response(null, { status: 503 });
+    return original(url, init);
+  };
+  try {
+    const failure = await managePost(await mint({ email: "a@b.co" }), fields);
+    const html = await failure.text();
+    assert.equal(failure.status, 502);
+    assert.match(html, /Current tags[^<]*Dot grid journals, Field Notes/);
+    assert.match(html, /Requested[^<]*Field Notes/);
+    assert.doesNotMatch(html, /private-tag|a@b\.co|confirmed-watch-items/);
+  } finally { globalThis.fetch = original; }
+  const next = await mint({ email: "a@b.co" });
+  assert.equal((await managePost(next, fields)).status, 409);
+  assert.deepEqual(deletedTagIds(), ["26280763"]);
+  const clock = Date.now;
+  try {
+    Date.now = () => clock() + 61000;
+    assert.equal((await managePost(next, fields)).status, 200);
+  } finally { Date.now = clock; }
+  assert.deepEqual(deletedTagIds(), ["26280763", "26280764"]);
+  assert.deepEqual(postedTagIds(), ["27299974"]);
+  assert.ok(subscriberTags.some(tag => tag.id === 77000));
+}
+
+// A previous owner cannot release its replacement. A late alarm must not clear it either.
+{
+  const ns = memoryManageLimiter(), stub = ns.get("save:test");
+  const headers = { "X-SDW-Claim": "f".repeat(64), "X-SDW-Owner": crypto.randomUUID() };
+  const action = (method, headers) => stub.fetch("https://limiter.internal/save", { method, headers });
+  const now = Date.now;
+  try {
+    assert.equal((await action("PUT", headers)).status, 204);
+    assert.equal((await action("PUT", headers)).status, 409);
+    Date.now = () => now() + 61000;
+    const next = { ...headers, "X-SDW-Owner": crypto.randomUUID() };
+    assert.equal((await action("PUT", next)).status, 204);
+    await ns.objects.get("save:test").alarm();
+    assert.equal((await action("DELETE", headers)).status, 409);
+    assert.equal((await action("PUT", headers)).status, 409);
+    assert.equal((await action("DELETE", next)).status, 204);
+  } finally { Date.now = now; }
 }
 
 console.error = origError;
