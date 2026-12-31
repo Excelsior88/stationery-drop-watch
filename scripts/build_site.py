@@ -11641,6 +11641,17 @@ def build_takedown_notice(slug, noindex=False):
     return fname, page(fname, TAKEDOWN_HEADING, TAKEDOWN_DESC, body,
                        ld=(crumbs_ld((fname, TAKEDOWN_HEADING)),), og_type="article", noindex=noindex)
 
+def public_stock_changes(history):
+    """Project raw history identically for the feed and the early checkpoint guard."""
+    events = [project(c, PUBLIC_EVENT) for c in catalog.filter_stock_rows(history, stores)]
+    for event in events:
+        # Public history uses the display names from the pages. Leave the raw
+        # events untouched for identity, queue persistence and final reconciliation.
+        if event.get("store") in _STRIP:
+            event["store"] = _STRIP[event["store"]]
+    return events
+
+
 # Public site/data/stock.json: the checker's data/stock.json minus fields no page or reader needs.
 # Kept: everything the drop-alert routine reads from the LIVE file (status, status_since, checked_at, url,
 # label, type, store_id, store, canonical, title, first_seen, price fields, official_note, and "method",
@@ -12041,7 +12052,8 @@ def main():
         json.dumps(search_index(), ensure_ascii=False, separators=(",", ":")) + "\n")
     # Published feed: same active filtering as the pages (takedowns, untracked URLs, link-only shops).
     # data/changes.json keeps the checker's full history; this public copy is the active feed.
-    (SITE / "data/changes.json").write_text(json.dumps([project(c, PUBLIC_EVENT) for c in changes], indent=1, ensure_ascii=False))
+    raw_changes = json.loads((ROOT / "data/changes.json").read_text())
+    (SITE / "data/changes.json").write_text(json.dumps(public_stock_changes(raw_changes), indent=1, ensure_ascii=False))
     publish_ink_data()
     remove_old_tracker_exports()
     (SITE / "index.html").write_text(build_index())

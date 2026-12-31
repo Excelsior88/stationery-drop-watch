@@ -189,7 +189,7 @@ def prepare(scan, *, fetch=fetch_live_json):
     baseline = snapshot(fetch)
     live = fetch("/data/stock.json")
     align_times(public, "/data/stock.json", fetch=lambda _: live)
-    published = [site.project(c, site.PUBLIC_EVENT) for c in catalog.filter_stock_rows(history, site.stores)]
+    published = site.public_stock_changes(history)
     if (guard.over_half(sum(r["status"] == "unknown" for r in public["products"]), len(public["products"]))
             or public != live or published != fetch("/data/changes.json")):
         raise DeployRefused("checkpoint base differs from live stock or history")
