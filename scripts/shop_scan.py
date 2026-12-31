@@ -21,8 +21,6 @@ def schedule(stores, by):
     active = [s for s in stores if not s.get("link_only") and s["platform"] in ("shopify", "hobonichi")]
     # Refuse configuration aliases before opening a session. A second store ID
     # for the same host must never start a second independent request clock.
-    if len({s["id"] for s in active}) != len(active):
-        raise ValueError("duplicate shop id")
     seen = set()
     for s in active:
         host = urlparse(checker.store_host_base(s)).hostname.lower().removeprefix("www.")
@@ -38,7 +36,7 @@ def schedule(stores, by):
     return sorted(active, key=lambda s: (s["platform"] != "hobonichi", -pages(s, by.get(s["id"], []))))
 
 
-def collect(cfg, started, stage, finish_stock=None):
+def collect(cfg, started, stage):
     stage.unlink(missing_ok=True)
     try:
         ink_cfg, _, by, _, _ = ink_tracker.plan()
@@ -60,13 +58,11 @@ def collect(cfg, started, stage, finish_stock=None):
             if not host.robots_paused and host.delay > checker.DELAY and host.delay * pages(store, by.get(sid, [])) > 20 * 60:
                 host.pause_for_rate()
             stock = checker.check_shopify_store(store, host=host)
-        if finish_stock is not None:
-            stock = finish_stock(store, stock)
-        if sid in by and host is not None:
-            try:
-                inks = ink_tracker.check_shop(sid, store, by[sid], ink_cfg, host=host)
-            except Exception as exc:
-                print(f"::warning::Ink check failed for {sid} ({type(exc).__name__})")
+            if sid in by:
+                try:
+                    inks = ink_tracker.check_shop(sid, store, by[sid], ink_cfg, host=host)
+                except Exception as exc:
+                    print(f"::warning::Ink check failed for {sid} ({type(exc).__name__})")
         print(f"Shop {sid} finished in {time.monotonic() - begin:.1f}s", flush=True)
         return sid, (stock, inks, host)
 

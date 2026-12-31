@@ -446,6 +446,8 @@ def main(argv):
                     change.get("url") or change.get("label") or "?" for change in unready
                 ), file=sys.stderr)
                 return 1
+            from restock_latency import report
+            report(ready, "live")
         else:
             raise DeployRefused("refusing deploy: unknown command")
     except DeployRefused as exc:

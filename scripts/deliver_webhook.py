@@ -325,7 +325,7 @@ def main(argv=None):
     if not test and args.fresh and args.pinged:
         mark_pinged_file(args.fresh, args.pinged)
         from restock_latency import report
-        report(payload.get("changes", []), "webhook accepted")
+        report(payload.get("changes", []), "webhook accepted", fresh_path=args.fresh)
     return 0
 
 
