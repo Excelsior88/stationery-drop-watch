@@ -2181,6 +2181,7 @@ def tracker_block(prods, rows, search_hint, other_opt="", extra="", prefix=""):
       </form>
       {lang_note}
       {prefix}
+      <noscript><p class="muted small">Browse all listings below. Search and filters require JavaScript.</p></noscript>
       <div id="rows" class="tracker-groups"><noscript>{noscript_rows}</noscript></div>
       <button type="button" id="more" class="btn-ghost more" hidden>Show all</button>
       <p class="muted small">Groups can be collapsed. "Not yet on sale" means the store has a preview page up but isn't taking orders yet. "Couldn't check" is a failed check, not a sold-out guess. "{GONE_LABEL}" means the shop page is missing and under review.{link_help}</p>
@@ -2764,7 +2765,7 @@ def just_restocked_feed(groups, limit=12, now=None):
 def build_hobo_tracker():
     """The full Hobonichi tracker (the old homepage), now at HOBO_TRACKER. Copy, FAQ and FAQ schema unchanged."""
     prods = hobo_products()  # Hobonichi section only; dot grid shops live on their own page
-    s = {k: sum(p["status"] == k for p in prods) for k in STATUS}
+    s = collections.Counter(map(display_status, prods))
     urls = {p["url"] for p in prods}
     restocks = [c for c in changes if c["url"] in urls and is_restock_event(c)]
     restocks.sort(key=lambda c: c["at"], reverse=True)
@@ -2802,6 +2803,7 @@ def build_hobo_tracker():
   {christmas_order_line()}
   {signup_for(section="hobonichi", compact=True)}
   {hero_facts(prods)}
+  {unchecked_detail(prods)}
   {also_tracked(HOBO_TRACKER)}
 </section>
 
@@ -2902,12 +2904,50 @@ def hub_art(kind):
         body = f'<rect x="54" y="8" width="52" height="48" rx="2" fill="{paper}" stroke="{ink}" stroke-width="2"/><path d="M54 20 h52" stroke="{sage}" stroke-width="6"/><path d="M66 32 h28 M66 40 h28" stroke="{ink}" stroke-width="1.6" stroke-linecap="round"/>'
     return f'<svg {common}>{body}</svg>'
 
+def unchecked_detail(rows):
+    """Explain exactly the unresolved listing count without printing raw errors."""
+    categories = {
+        "checks paused": 0,
+        "options with different stock levels": 0, "shop data unavailable": 0,
+        "other unverified listings": 0,
+    }
+    for row in rows:
+        if display_status(row) != "unknown":
+            continue
+        error = str(row.get("error") or "")
+        if row.get("robots_paused"):
+            reason = "checks paused"
+        elif error.startswith("named variants do not share one availability"):
+            reason = "options with different stock levels"
+        elif error.startswith("HTTP 404 on .js"):
+            reason = "shop data unavailable"
+        else:
+            reason = "other unverified listings"
+        categories[reason] += 1
+    count = sum(categories.values())
+    if not count:
+        return ""
+    items = "".join(f"<li>{reason.capitalize()} ({amount})</li>"
+                    for reason, amount in categories.items() if amount)
+    unit = "listing" if count == 1 else "listings"
+    return (f'<details class="check-reasons small"><summary>Why we couldn’t check {count} {unit}</summary>'
+            f'<ul>{items}</ul><p>Missing shop data alone doesn’t mean a product is sold out '
+            'or that the shop removed the listing.</p></details>')
+
+
+def tracker_extra(promo):
+    return f'<details class="tracker-extra"><summary>Printable planner pages</summary>{promo}</details>'
+
+
 def trust_strip(prods):
     """Shops, cadence, last check, and the honest checked-successfully count. No availability bar."""
-    unknown = sum(p["status"] == "unknown" for p in prods)
-    checked = len(prods) - unknown
+    counts = collections.Counter(map(display_status, prods))
+    unknown, gone = counts["unknown"], counts["gone_confirmed"]
+    checked = len(prods) - unknown - gone
     missed = (f' <span class="trust-miss">{unknown} couldn\'t be checked this run.</span>'
               if unknown else "")
+    if gone:
+        missed += f' <span class="trust-miss">{nshops(gone, "listing")} unavailable and under review.</span>'
     # One pattern on every card: the figure first, the short label after it in the text.
     # "Every 30 min" is the same half-hour check; other pages still say CHECK_FREQ.
     facts = f'''<ul class="trust" aria-label="Inventory monitoring">
@@ -2926,7 +2966,7 @@ def trust_strip(prods):
 def scan_warning(prods):
     """Visible banner when a significant share of this scan could not be checked."""
     total = len(prods)
-    unknown = sum(p["status"] == "unknown" for p in prods)
+    unknown = sum(display_status(p) == "unknown" for p in prods)
     if not total or unknown / total < 0.10:
         return ""
     return (f'<p class="scan-warn" role="status">{unknown} of {total} listings couldn\'t be checked this run. '
@@ -2939,6 +2979,7 @@ def how_we_check(prods):
   <summary>How we check stock</summary>
   <p>We read each shop's public product data {CHECK_FREQ}. A listing we could not check stays marked unresolved instead of guessed as in stock or sold out. <span class="time-zone-note">Times are labeled Eastern Time.</span></p>
   {trust_strip(prods)}
+  {unchecked_detail(prods)}
 </details>'''
 
 
@@ -5218,12 +5259,13 @@ def build_group(g, oe=None):
   {xmas}
   {group_signup(g, buy)}
   {hero_facts(ls)}
+  {unchecked_detail(ls)}
   {also_tracked(g["slug"] + "/") if ext and not g.get("parent") else ""}
 </section>
 <div class="layout solo">
   <div class="main-col">
     <section class="card"><h2>Recent restocks</h2>{restock_html}</section>
-    {print_drop_compact(print_drop_weekly_line() if g["slug"] == "hobonichi-weeks-2027" else "")}
+    {tracker_extra(print_drop_compact()) if tracker_hub else print_drop_compact(print_drop_weekly_line() if g["slug"] == "hobonichi-weeks-2027" else "")}
     <div id="tracker"{' class="card-filtered"' if ext else ''}>
     {listings_heading(_SEARCH_SECTION_KEY[g_sec(g)]) if tracker_hub else ''}
     {shop_nav}{card_filter or group_toggle_html()}{design_nav}{folds_html}{''.join(parts)}
@@ -6148,7 +6190,7 @@ def build_design(d, oe=None):
     if d["slug"].startswith("leuchtturm1917-") and everyday_see_also():
         intro += " " + everyday_see_also(tag="")
     eyebrow_html = eyebrow(ey, nshops(shops), f"checked {CHECK_FREQ}")
-    facts_html = hero_facts(ls)
+    facts_html = hero_facts(ls) + unchecked_detail(ls)
     restock_card = f'<section class="card"><h2>Recent restocks</h2>{restock_html}</section>'
     enrich_html = (design_history_html(d, ls, parent) + design_where_html(ls, lsl) + design_formats_html(ls)
                    + design_related_html(d)) if ls else ""
@@ -6212,7 +6254,10 @@ def build_design(d, oe=None):
     if not ls and lsl:
         title = f'{d["name"]} · link only'
         desc = f"{d['name']}: we list it as a link only and don't check its stock. Open the shop's own page to see what it has."[:DESC_LIMIT]
-    return fname, page(fname, title, desc, body, ld=(crumbs_ld(*hub_trail(parent), (parent["slug"] + "/", parent["short"]), (fname, d["name"])), items, faq_ld),
+    breadcrumb = crumbs_ld(*hub_trail(parent), (parent["slug"] + "/", parent["short"]), (fname, d["name"]))
+    # Link-only designs have no monitored offers. Keep the visible links and omit the empty list.
+    schemas = (breadcrumb, items, faq_ld) if items["itemListElement"] else (breadcrumb, faq_ld)
+    return fname, page(fname, title, desc, body, ld=schemas,
                        og_image=parent.get("og_image", OG_IMAGE), og_alt=parent.get("og_alt", OG_ALT), noindex=design_is_link_only(d))
 
 def design_lastmod(d):
@@ -9208,11 +9253,12 @@ def report_dataset_ld(*, same_as, distribution=None):
     return data
 
 
-def report_table(headers, rows):
+def report_table(headers, rows, *, labelled_by=None):
     """A stock-styled table for a monthly report. rows are lists of already-safe HTML cells."""
     head = "".join(f"<th>{h}</th>" for h in headers)
     body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows)
-    return f'<div class="table-wrap"><table class="stock report-table"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+    region = f' role="region" aria-labelledby="{E(labelled_by)}" tabindex="0"' if labelled_by else ""
+    return f'<div class="table-wrap"{region}><table class="stock report-table"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
 def report_hbar(label, value, width, fill, note=""):
@@ -9253,11 +9299,13 @@ def build_report_november():
         ("Time in stock", "Cycles", "Share of 94"),
         (("1 hour or less", "33", "35.1%"),
          ("4 hours or less", "57", "60.6%"),
-         ("24 hours or less", "76", "80.9%")))
+         ("24 hours or less", "76", "80.9%")),
+        labelled_by="report-speed")
     groups = report_table(
         ("Group", "Cycles", "Median time in stock", "Gone within 1 hour", "Gone within 24 hours"),
         (("Official brand stores", "64", "1.95 h", "40.6%", "92.2%"),
-         ("Independent shops (combined)", "30", "20.11 h", "23.3%", "56.7%")))
+         ("Independent shops (combined)", "30", "20.11 h", "23.3%", "56.7%")),
+        labelled_by="report-stores")
     products = report_table(
         ("Product", "Cycles", "Median time in stock", "Fastest sellout"),
         (('<a href="/hobonichi-weeks-2027/starlight/">Weeks · tanakadaisuke: Starlight</a>', "7", "30 min", "under 30 min"),
@@ -9268,14 +9316,16 @@ def build_report_november():
          ('<a href="/hobonichi-weeks-2027/leather-forest-green/">Weeks · Leather: Forest Green</a>', "4", "2.75 h", "under 30 min"),
          ('<a href="/dot-grid-journal-restock-tracker/archer-and-olive-storybook-plum/">Storybook in Plum · dot grid</a>', "4", "3 h", "1.9 h"),
          ('<a href="/hobonichi-techo-2027-covers/yoshie-watanabe-petit-bloom-a6/">A6 cover · Yoshie Watanabe: Petit Bloom</a>', "5", "3.5 h", "1.5 h"),
-         ('<a href="/dot-grid-journal-restock-tracker/archer-and-olive-songbird-blue/">Songbird in Blue · dot grid</a>', "3", "18 h", "15.5 h")))
+         ('<a href="/dot-grid-journal-restock-tracker/archer-and-olive-songbird-blue/">Songbird in Blue · dot grid</a>', "3", "18 h", "15.5 h")),
+        labelled_by="report-products")
     categories = report_table(
         ("Category", "Restocks", "Cycles", "Median time in stock", "Gone within 1 hour"),
         (("Hobonichi Weeks &amp; Weeks Mega", "71", "62", "1.5 h", "43.5%"),
          ("Hobonichi covers", "17", "15", "3.5 h", "33.3%"),
          ("Dot grid journals", "17", "11", "15.5 h", "0%"),
          ("Hobonichi HON", "5", "5", "too few cycles to report", ""),
-         ("Hobonichi books &amp; calendars", "0", "1", "too few cycles to report", "")))
+         ("Hobonichi books &amp; calendars", "0", "1", "too few cycles to report", "")),
+        labelled_by="report-categories")
     body = f"""
 <article class="prose report">
 {crumbs((REPORTS_SLUG + "/", "Reports"), (fname, "November 2026"))}
@@ -9290,20 +9340,20 @@ def build_report_november():
 </div>
 <p>Our checker logged 350 status changes in November, 110 of them restocks. Of those 110 restocks, 93 sold out in November. One more began in October and sold out in November. The speed figures cover all 94 cycles that ended in November.</p>
 <p>61% of cycles were gone within 4 hours and 81% within a day. A few long cycles pull the average up to 27.6 hours, so we use the median.</p>
-<h2>How quickly restocks sold out</h2>
+<h2 id="report-speed">How quickly restocks sold out</h2>
 {speed}
 <p class="muted small"><em>Shares are cumulative.</em></p>
 {report_chart_sellout_share()}
-<h2>Official brand stores vs. independent shops</h2>
+<h2 id="report-stores">Official brand stores vs. independent shops</h2>
 <p>At official brand stores, meaning stores run by the brand itself, the median restock lasted 1.95 hours. At independent shops, counted together as one group, the median restock lasted 20.11 hours.</p>
 {groups}
 {report_chart_official_vs_indie()}
 <p>The groups carry different product mixes, so this compares groups, not identical items. Independent shops are shown only as a group, never ranked against each other.</p>
-<h2>Products that moved fastest</h2>
+<h2 id="report-products">Products that moved fastest</h2>
 <p>Nine products had at least three completed cycles in November, sorted here by median time in stock. A higher cycle count means more restocks, not more shops.</p>
 {products}
 <p>The Starlight Weeks had the shortest typical window, about 30 minutes across 7 cycles, while the Songbird in Blue dot grid lasted longest, about 18 hours. By restock count, the Snufkin Weeks led with 14, followed by the At the Table and Graph Plaid Weeks with 11 each.</p>
-<h2>Category pulse</h2>
+<h2 id="report-categories">Category pulse</h2>
 <p>Every November change in this log was a Hobonichi Techo 2027 item or a dot grid journal.</p>
 {categories}
 <p>Weeks made up most of the activity and moved fastest. Dot grid journals lasted much longer, and none of their 11 cycles sold out within an hour. HON and books had too few cycles for a reliable speed figure.</p>
@@ -11172,15 +11222,16 @@ def build_inks():
   {stock_answer_html(ls, INK_STOCK.get("run_finished"))}
   {LISTINGS_JUMP}
   <p class="lede">{E(INK_INTRO)}</p>
+  {signup_for(section="inks")}
   {ink_hero_facts(ls)}
+  {unchecked_detail(ls)}
   {also_tracked(fname)}
   <p class="small section-switch ink-guide-line">Guide: <a href="{INKVENT_SLUG}/">where to buy Diamine Inkvent 2026</a>, shop by shop.</p>
-  {signup_for(section="inks")}
 </section>
 <div class="layout solo">
   <div class="main-col">
     <section class="card"><h2>Recent restocks</h2>{ink_restock_html()}</section>
-    {print_drop_compact()}
+    {tracker_extra(print_drop_compact())}
     {soon_html}
     <div id="tracker" class="card-filtered">
     {listings_heading("i")}
