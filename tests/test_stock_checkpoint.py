@@ -762,3 +762,34 @@ def test_api_scope_and_response_redaction(monkeypatch):
                                     f"projects/stationery-drop-watch/deployments/{OLD_ID}/rollback")
         assert request.get_header("Authorization") == "Bearer fixture-token"
         assert build.call_args.args[0].redirect_request(None, None, 301, None, {}, "https://other.invalid") is None
+
+
+@pytest.mark.parametrize("old_name", ["Leuchtturm1917 US", "Leuchtturm1917 US (official)"])
+def test_checkpoint_compares_published_shop_names_without_rewriting_history(fixture, old_name):
+    f = fixture
+    original = dict(cp.read(cp.HISTORY)[0], store=old_name, private_note="private")
+    cp.write(cp.HISTORY, [original])
+    f.public["/data/changes.json"][0]["store"] = "Leuchtturm1917 (official)"
+    pairs = save(f)
+    assert cp.read(cp.HISTORY) == [original] + [event for event, _ in pairs]
+    assert cp.read(f.scan / "fresh.json") == [event for event, _ in pairs]
+    assert len(delivery.pending_changes(cp.PENDING)) == len(pairs) == 2
+
+
+@pytest.mark.parametrize("field, value", [
+    ("store", "Leuchtturm1917 US"), ("store_id", "another-shop"),
+    ("at", START), ("to", "preorder"), ("url", "https://fast.example/item?variant=4"),
+])
+def test_checkpoint_never_normalizes_or_trusts_different_remote_history(fixture, field, value):
+    f = fixture
+    original = dict(cp.read(cp.HISTORY)[0], store="Leuchtturm1917 US")
+    cp.write(cp.HISTORY, [original])
+    f.public["/data/changes.json"][0].update(store="Leuchtturm1917 (official)")
+    f.public["/data/changes.json"][0][field] = value
+    offer(f)
+    with pytest.raises(cp.DeployRefused, match="differs from live"):
+        cp.prepare(f.scan, fetch=f.public.__getitem__)
+    assert cp.read(cp.HISTORY) == [original]
+    assert cp.read(cp.STOCK) == f.stock
+    assert not delivery.pending_changes(cp.PENDING)
+    assert not (f.scan / "fresh.json").exists()
