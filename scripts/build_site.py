@@ -675,7 +675,7 @@ def checked_line(ls):
     """Product-group observation time: one stamp, or a range when shops were checked at different times."""
     if not ls:
         return ""
-    times = observation_times(ls)
+    times = observation_times([l for l in ls if l.get("status") != "unknown"])
     if not times:
         return scan_completed_html()
     if len(times) == 1:
@@ -687,6 +687,8 @@ def observation_flag(listing, run_started=None):
     Confirmed-gone rows use the unavailable badge instead of a 'Check failed' flag."""
     if listing_gone(listing):
         return ""
+    if listing.get("robots_paused") or listing.get("paused"):
+        return '<span class="obs-flag obs-failed">Check paused</span>'
     if listing.get("status") == "unknown" or listing.get("st") == "unknown":
         return '<span class="obs-flag obs-failed">Check failed</span>'
     checked = listing.get("checked_at") or listing.get("ck")
@@ -2003,9 +2005,14 @@ def compare_product(ls):
         region = f' <span class="region" title="Shop\'s home country">{E(r["rg"])}</span> ' if r.get("rg") else ""
         variant = f'<span class="sub variant">{E(r["p"])}</span>' if r.get("p") and r["p"] != r.get("gn") else ""
         title = f'<span class="sub">{E(r["title"])}</span>' if r.get("title") and r["title"] not in (r.get("gn"), r.get("p")) else ""
-        observed = f'<span class="sub obs-when">Observed {time_tag(r["ck"])}</span>' if r.get("ck") else ""
-        flag = observation_flag({"status": r["st"], "checked_at": r.get("ck"), "gc": r.get("gc"), "gone_confirmed": r.get("gc")})
+        stamp = "Attempted" if r["st"] == "unknown" else "Observed"
+        observed = f'<span class="sub obs-when">{stamp} {time_tag(r["ck"])}</span>' if r.get("ck") else ""
+        flag = observation_flag(r)
         dst = display_status(r)
+        if listing_gone(r):
+            items.append(f'<li><span class="compare-shop">{E(r["s"])}{region}{variant}{title}</span>'
+                         f'{status_badge(dst, gone_confirmed=True)}{observed}</li>')
+            continue
         items.append(
             f'<li><span class="compare-shop"><a href="{E(r["u"])}" target="_blank" rel="noopener">{E(r["s"])}</a>{region}{variant}{title}</span>'
             f'{status_badge(dst, gone_confirmed=bool(r.get("gc")))}{observed}{flag}'
@@ -2145,6 +2152,8 @@ def tracker_rows(prods, out_everywhere=None, links=()):
                  u=safe_href(p["url"], p.get("store_id", "")), title=p.get("title") or "",
                  sz=listing_size(p), lg=listing_language(p), famn=famn, fam=fam, fo=fam_index.get(fam, 99),
                  ck=p.get("checked_at") or ""))
+        if p.get("robots_paused"):
+            rows[-1]["paused"] = True
         if p.get("gone_confirmed"):
             rows[-1]["gc"] = True  # SDW-13: app.js shows Listing unavailable · under review
         if p.get("first_seen"):
@@ -4608,7 +4617,8 @@ def status_rows(ls, oe=None, compact=False):
             since_html += f' <span class="sub official-note">{E(note)}</span>'
         checked = l.get("checked_at")
         if checked:
-            since_html += f' <span class="sub obs-when">Observed {time_tag(checked)}</span>'
+            stamp = "Attempted" if l["status"] == "unknown" else "Observed"
+            since_html += f' <span class="sub obs-when">{stamp} {time_tag(checked)}</span>'
         flag = observation_flag(l)
         if flag:
             since_html += " " + flag
@@ -4622,6 +4632,10 @@ def status_rows(ls, oe=None, compact=False):
         if country or not compact:
             attrs.append(f'data-country="{E(country)}"')
         region = region_tag(l["store_id"], compact=compact)
+        if listing_gone(l):
+            rows.append(f'<tr {" ".join(attrs)}><td>{E(l["store"])}{region} <span class="sub variant">{E(l.get("title") or l["label"])}</span></td>'
+                        f'<td>{status_badge(dst)}{since_html}</td><td class="shop-action">Under review</td></tr>')
+            continue
         action = "Check shop" if l["status"] in ("sold_out", "unknown", "coming_soon") else "Shop"
         rows.append(f'<tr {" ".join(attrs)}><td><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(l["store"])}</a>{region} <span class="sub variant">{E(l.get("title") or l["label"])}</span></td>'
                     f'<td>{status_badge(dst)}{since_html}</td>'
@@ -5895,6 +5909,8 @@ def design_answer_lead(d, ls):
         return f"We couldn't check the shops that list it (checked {when}). "
     m = len(checked)
     if not buy:
+        if any(l["status"] == "unknown" for l in ls):
+            return f"No checked listing was in stock or on preorder. Other listings remain unverified (checked {when}). "
         return f"Not in stock or on preorder at any of the {m} shops we could check (checked {when}). "
     n = len(buy)
     if buy <= in_stock:
@@ -5926,20 +5942,25 @@ def build_design(d, oe=None):
     if ls:
         buy_names = names_and(names_by_shop(buy)) if buy else ""
         if buy:
-            buy_first = f'<p class="buy-decision"><strong>In stock or on preorder at {E(buy_names.rstrip("."))}.</strong> Confirm on the shop page before you buy.</p>'
+            availability = ("In stock" if all(l["status"] == "in_stock" for l in buy) else
+                            "On preorder" if all(l["status"] == "preorder" for l in buy) else "In stock or on preorder")
+            buy_first = f'<p class="buy-decision"><strong>{availability} at {E(buy_names.rstrip("."))}.</strong> Confirm on the shop page before you buy.</p>'
         elif unk and len(unk) == len(ls):
-            last_ok = max((l.get("checked_at") for l in ls if l.get("checked_at")), default=None)
-            shop_links = ", ".join(f'<a href="{E(l["url"])}" rel="noopener" target="_blank">{E(l["store"])}</a>' for l in ls)
+            last_ok = max((l["last_successful_at"] for l in ls if l.get("last_successful_at")),
+                          key=dt.datetime.fromisoformat, default=None)
+            history = f' Last successful observation: {time_tag(last_ok)}.' if last_ok else ""
             buy_first = (f'<p class="buy-decision empty-unresolved"><strong>Stock data is unavailable.</strong> '
-                         f'We could not check this run. Last successful observation: {time_tag(last_ok) if last_ok else "none recorded"}. '
-                         f'Shop pages: {shop_links}.</p>')
+                         f'We could not check this run.{history}</p>')
+        elif not buy and any(l["status"] == "coming_soon" for l in ls):
+            buy_first = ('<p class="buy-decision"><strong>Not yet on sale at some shops.</strong> '
+                         'See the status of each listing below.</p>')
         elif not buy and not unk:
             watch = item_alert_button((design_canonical_ids(d) or [""])[0], d["full"]) if design_canonical_ids(d) else ""
             buy_first = (f'<div class="empty buy-decision"><p><strong>Sold out at every shop we could check.</strong> '
                          f'Add it to your watchlist or view other editions.</p>{watch}</div>')
         elif not buy:
             buy_first = ('<p class="buy-decision empty-unresolved"><strong>No shop we could check has it in stock.</strong> '
-                         'Some shops could not be checked, so this is not a sold-out-everywhere claim.</p>')
+                         'Availability at the other shops is unknown.</p>')
     table = (f"""<section class="card group-sec" id="stock"{listings_attr(ls + lsl)}>
   <div class="section-head"><h2>Where to buy</h2><p class="muted small">{E(count_line(ls).capitalize())} · {checked_line(ls)}</p></div>
   {buy_first}
@@ -5965,27 +5986,38 @@ def build_design(d, oe=None):
     if not ls:
         a1 = f"At the last check ({when}) none of the shops we track listed it."
     elif len(unk) == len(ls):
-        a1 = (f"We don't know. At the last check ({when}) we couldn't reach "
-              f"{'the shop' if shops == 1 else f'any of the {shops} shops'} that list{'s' if shops == 1 else ''} it, so its status is unknown. Open the shop's page in the table above to see it there.")
+        a1 = f"We don't know. At the last check ({when}) we couldn't verify stock for any listing."
     else:
         chk = len({l["store_id"] for l in ls if l["status"] != "unknown"})
         of = f"{nshops(chk)} we could check" if unk else nshops(shops)
         if not buy:
-            if shops == 1:
+            if unk:
+                a1 = (f"We couldn't confirm availability at the last check ({when}). "
+                      "None of the listings we could check was in stock or on preorder.")
+            elif shops == 1:
                 a1 = f"No. At the last check ({when}) {names(ls)} didn't have it in stock or on preorder."
             else:
                 a1 = (f"Not at the shops we track. At the last check ({when}) none of the {of} had it in stock or on preorder." if chk > 1 else
                       f"Not at the shops we track. At the last check ({when}) the {'one shop we could check' if unk else 'one shop we track'} didn't have it in stock or on preorder.")
+        elif shops > 1 and all(l["status"] == "preorder" for l in buy):
+            a1 = f"On preorder at {names(buy).rstrip('.')} at the last check ({when}). No checked listing was in stock."
         elif shops == 1:
             avail = ("in stock" if any(l["status"] == "in_stock" for l in buy) else "on preorder")
             a1 = f"Yes, {avail} at {names(buy)} at the last check ({when}). Stock can change within minutes, so confirm on the shop's page."
         else:
-            a1 = f"Yes, at {len({l['store_id'] for l in buy})} of {of} at the last check ({when}): {names(buy).rstrip(".")}. Stock can change within minutes, so confirm on the shop's page."
+            available = [l for l in buy if l["status"] == "in_stock"]
+            preorders = [l for l in buy if l["status"] == "preorder"]
+            a1 = f"Yes, at {len({l['store_id'] for l in available})} of {of} at the last check ({when}): {names(available).rstrip('.')}."
+            if preorders:
+                a1 += f" On preorder at {names(preorders).rstrip('.')}."
+            a1 += " Stock can change within minutes, so confirm on the shop's page."
         if unk:
             a1 += (f" We couldn't check {nshops(len(unk), 'listing')} at {names(unk)} this run, so we don't know {'its' if len(unk) == 1 else 'their'} status."
                    if shops == 1 else f" We couldn't check {names(unk)} this run, so we don't know their status.")
     a2 = (f"We track it at {shops} {'shop' if shops == 1 else 'shops'}: {names(ls).rstrip('.')}. Each name in the table above opens that shop's own listing."
           if ls else "No shop we check lists it right now.")
+    if any(listing_gone(l) for l in ls):
+        a2 = f"We track it at {nshops(shops)}: {names(ls).rstrip('.')}. Unavailable listings are under review."
     lo = names_by_shop(lsl)
     if lo and ls:  # link-only rows are in the table and Store filter above, so the answer names them too
         one = len(lo) == 1
@@ -6004,7 +6036,7 @@ def build_design(d, oe=None):
         f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a).replace(E(when), when_html, 1)}</p></details>' for q, a in qa) + "</section>"
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
-    sources = "".join(f'<li><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(l["store"])}: {E(l.get("title") or l["label"])}</a></li>' for l in sorted(ls, key=lambda l: (shop_priority(l["store_id"]), l["store"].lower(), l.get("title") or l["label"])))
+    sources = "".join(f'<li><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(l["store"])}: {E(l.get("title") or l["label"])}</a></li>' for l in sorted(ls, key=lambda l: (shop_priority(l["store_id"]), l["store"].lower(), l.get("title") or l["label"])) if not listing_gone(l))
     extra_links = UNCHECKED_LINKS.get(d["parent"] + "/" + d["slug"], []) + [
         dict(store=l["store"], url=l["url"], note="Link to the shop's own page. We don't check this shop's stock.") for l in sorted(lsl, key=lambda l: (shop_priority(l["store_id"]), l["store"].lower()))]
     extra_html = ""
@@ -6167,6 +6199,12 @@ def everyday_stock_faq():
                      f"at the last check ({when}): {names_and(names_by_shop(pre))}.")
         else:
             plain = f"No. At the last check ({when}) none of the {m} shops had it in stock or on preorder."
+        if m and len(checked) != len(ls):
+            if not n and not pre:
+                plain = f"We couldn't confirm availability at the last check ({when}). No checked listing was in stock or on preorder."
+            elif not n:
+                plain = plain.replace("Not in stock.", "No checked listing was in stock.")
+            plain += " Some listings could not be checked."
         return E(plain).replace(E(when), stamp, 1), plain
 
     out = []
@@ -6277,7 +6315,7 @@ def build_sitemap():
     urls += [(url_for(f), d) for f, d in STATIC_LASTMOD.items()]
     urls += [(url_for(slug + "/"), TAKEDOWN_DATE) for slug in (TN_SLUG,)]  # the indexed takedown notices
     hobo_mod = latest(*[p.get("status_since") for p in hobo_products()], GUIDES_LASTMOD)
-    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(JP_SLUG + "/"), latest(JP_PUBLISHED, guide_modified(build_japanese_edition))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for(FN_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("fieldnotes")], FN_GUIDE_PUBLISHED, guide_modified(build_field_notes_guide))), (url_for(ADHD_GUIDE_SLUG + "/"), latest(ADHD_GUIDE_PUBLISHED, guide_modified(build_adhd_guide))), (url_for(ACW_SLUG + "/"), latest(ACW_PUBLISHED, guide_modified(build_after_christmas_watch))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED, FN_GUIDE_PUBLISHED, ADHD_GUIDE_PUBLISHED, ACW_PUBLISHED)), (url_for(REPORTS_SLUG + "/"), REPORT_NOV_PUBLISHED), (url_for(REPORT_NOV_SLUG + "/"), REPORT_NOV_PUBLISHED), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-12-08"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], CONTENT_LASTMOD))]
+    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(JP_SLUG + "/"), latest(JP_PUBLISHED, guide_modified(build_japanese_edition))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for(FN_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("fieldnotes")], FN_GUIDE_PUBLISHED, guide_modified(build_field_notes_guide))), (url_for(ADHD_GUIDE_SLUG + "/"), latest(ADHD_GUIDE_PUBLISHED, guide_modified(build_adhd_guide))), (url_for(ACW_SLUG + "/"), latest(ACW_PUBLISHED, guide_modified(build_after_christmas_watch))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED, FN_GUIDE_PUBLISHED, ADHD_GUIDE_PUBLISHED, ACW_PUBLISHED)), (url_for(REPORTS_SLUG + "/"), REPORT_NOV_PUBLISHED), (url_for(REPORT_NOV_SLUG + "/"), REPORT_NOV_PUBLISHED), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-12-08"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], ink_lastmod(), CONTENT_LASTMOD))]
     urls += [(url_for(b["path"]), BOOK_PAGE_DATE) for b in BOOK_PAGES]
     def w3c(iso):
         """Every sitemap lastmod is a full W3C datetime, including dates that were stored as YYYY-MM-DD."""
@@ -10683,32 +10721,48 @@ SOCIALS = [  # (platform, handle, url, note)
 ]
 
 SOLDOUT_SLUG = "sold-out-everywhere"
-SEC_LABEL = {"hobonichi": "Hobonichi Techo 2027", **{k: SECTIONS[k]["nav"] for k in SECTIONS}}
+SEC_LABEL = {"hobonichi": "Hobonichi Techo 2027", "inks": INK_NAV, **{k: SECTIONS[k]["nav"] for k in SECTIONS}}
 
 def sold_out_everywhere():
-    """Items (listings grouped by product_key) that no shop we track has in stock or on preorder, from this run's
-    stock.json. Strict, so the page never overstates: at least one listing is sold out, every other listing is sold out
-    or not yet on sale, and none failed to check this run (an unchecked shop might have it)."""
+    """Only current, complete sellouts. Keep ink IDs separate from regular product keys."""
     canon = {c["id"]: c["label"] for c in stores["canonical"]}
     by = {}
     for p in stock["products"]:
-        by.setdefault(product_key(p), []).append(p)
+        by.setdefault((None, product_key(p)), []).append(p)
+    if os.environ.get("SDW_INK_CARRIED") != "1":
+        for row in INK_ROWS:
+            if row["ink_id"] not in INK_RETIRED:
+                by.setdefault(("inks", row["ink_id"]), []).append(row)
     items, skipped = [], 0
-    for key, ls in by.items():
-        sts = [l["status"] for l in ls]
-        if any(x in BUYABLE for x in sts) or "sold_out" not in sts:
+    for (sec, key), ls in by.items():
+        sec = sec or section_of(ls[0])
+        sts = {l["status"] for l in ls}
+        if "sold_out" not in sts or sts & {"in_stock", "preorder", "coming_soon"}:
             continue
-        if "unknown" in sts:
+        snapshot = INK_STOCK if sec == "inks" else stock
+        start = snapshot.get("run_started")
+        if sts != {"sold_out"} or any(
+                l.get("robots_paused") or l.get("gone") or listing_gone(l)
+                or not l.get("checked_at") or (start and l["checked_at"] < start) for l in ls):
             skipped += 1
             continue
-        name = canon.get(ls[0].get("canonical") or "") or (ls[0].get("title") or ls[0]["label"])
-        page_ = design_page_for(ls)
-        group = next((g for g in GROUPS if any(g["match"](l) for l in ls)), None)
-        items.append(dict(name=name, ls=ls, page=page_, group=group, sec=section_of(ls[0]),
-                          sold=len({l["store_id"] for l in ls if l["status"] == "sold_out"}),
-                          soon=len({l["store_id"] for l in ls if l["status"] == "coming_soon"}),
-                          since=max(l.get("status_since") or l["checked_at"] for l in ls if l["status"] == "sold_out")))
-    order = ["hobonichi"] + list(SECTIONS)
+        if sec == "inks":
+            ink = INKS.get(key)
+            if not ink or ink["brand"] not in INK_BRAND_PAGE:
+                continue
+            page_ = f'{INK_SLUG}/{INK_BRAND_PAGE[ink["brand"]]}/#ink-{key}'
+            name = ink["name"]
+        else:
+            name = canon.get(key) or ls[0].get("title") or ls[0]["label"]
+            page_ = design_page_for(ls)
+            if not page_ and re.fullmatch(r"[A-Za-z][\w-]*", key):
+                tracker = HOBO_TRACKER if sec == "hobonichi" else SECTIONS[sec]["slug"] + "/"
+                page_ = tracker + "#" + key
+        items.append(dict(name=name, ls=ls, page=page_, sec=sec,
+                          sold=len({l["store_id"] for l in ls}),
+                          since=max((l.get("status_since") or l["checked_at"] for l in ls),
+                                    key=dt.datetime.fromisoformat)))
+    order = ["hobonichi", *SECTIONS, "inks"]
     items.sort(key=lambda x: (order.index(x["sec"]) if x["sec"] in order else 99, x["name"].lower()))
     return items, skipped
 
@@ -10717,25 +10771,18 @@ def build_sold_out():
     items, skipped = sold_out_everywhere()
     run = stock["run_finished"]
     def li(x):
-        where = f'Sold out at {nshops(x["sold"])}' + (f', not yet on sale at {nshops(x["soon"])}' if x["soon"] else "")
-        since = f' · sold out at every check since {time_tag(x["since"])}'
-        if x["page"]:
-            link = f'<a href="{x["page"]}">{E(x["name"])}</a>'
-            more = ""
-        elif x["group"]:
-            link = f'<strong>{E(x["name"])}</strong>'
-            more = f' <span class="small">No page of its own yet. It\'s listed on the <a href="{x["group"]["slug"]}/">{E(x["group"]["short"])} restock page</a>.</span>'
-        else:
-            link, more = f'<strong>{E(x["name"])}</strong>', ' <span class="small">No page of its own yet.</span>'
+        where = f'Sold out at {nshops(x["sold"])}'
+        since = f' · sold out across these shops since {time_tag(x["since"])}'
+        link = f'<a href="{E(x["page"])}">{E(x["name"])}</a>' if x["page"] else f'<strong>{E(x["name"])}</strong>'
         alert = item_alert_button((x["ls"][0].get("canonical") or ""), x["name"])
         alert_html = f" {alert}" if alert else ""
-        return f'<li>{link}{more}{alert_html}<br><span class="muted small">{where}{since}</span></li>'
+        return f'<li>{link}{alert_html}<br><span class="muted small">{where}{since}</span></li>'
     secs = ""
     for sec in dict.fromkeys(x["sec"] for x in items):
         rows = "".join(li(x) for x in items if x["sec"] == sec)
         secs += f'<section class="card"><h2>{E(SEC_LABEL.get(sec, sec))}</h2><ul class="link-list soldout-list">{rows}</ul></section>'
     if not items:
-        secs = '<section class="card"><p>Nothing right now: every item we track is in stock or on preorder at one shop or more, or isn\'t on sale yet.</p></section>'
+        secs = '<section class="card"><p>No complete sellouts were confirmed in this scan.</p></section>'
     n = len(items)
     count = f"{n} item{'s' if n != 1 else ''}"
     note = (f'<p class="muted small">Left out this run: {skipped} item{"s" if skipped != 1 else ""} we couldn\'t check at every shop, '
@@ -10749,20 +10796,18 @@ def build_sold_out():
         title = f"Sold out everywhere: {count} to watch"
     breakdown = names_and([f'{sum(1 for x in items if x["sec"] == sec)} {SEC_LABEL.get(sec, sec)}' for sec in secs_present])
     if items:
-        lede = (f"{n} {'items are' if n != 1 else 'item is'} sold out at every shop we track, with none in stock or on preorder "
-                f"(last check {time_tag(run)}): {breakdown}. Each one links to its page with every shop's status. "
-                "This list rebuilds on every check, so items drop off as soon as a shop has them again.")
+        lede = f"{n} {'items are' if n != 1 else 'item is'} sold out at every shop we track for that item. {breakdown}."
     else:
-        lede = f"Nothing we track is sold out at every shop right now (last check {time_tag(run)})."
-    def item_url(x):
-        if x["page"]:
-            return url_for(x["page"])
-        if x["group"]:
-            return url_for(x["group"]["slug"] + "/")
-        return url_for(fname)
+        lede = "No item was confirmed sold out at all its tracked shops."
+    lede += f" Planner and notebook check completed {time_tag(run)}."
+    if os.environ.get("SDW_INK_CARRIED") == "1":
+        lede += " Limited inks are excluded because the latest ink check failed."
+    elif INK_ROWS and INK_STOCK.get("run_finished"):
+        lede += f' Limited ink check completed {time_tag(INK_STOCK["run_finished"])}.'
     item_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Sold out everywhere we track",
                "numberOfItems": n, "itemListElement": [
-                   {"@type": "ListItem", "position": i + 1, "name": x["name"], "url": item_url(x)}
+                   {"@type": "ListItem", "position": i + 1, "name": x["name"],
+                    **({"url": url_for(x["page"])} if x["page"] else {})}
                    for i, x in enumerate(items)]}
     body = f"""
 <article class="prose soldout">
@@ -10777,7 +10822,7 @@ def build_sold_out():
 </article>"""
     ld = (crumbs_ld((fname, "Sold out everywhere")),) + ((item_ld,) if items else ())
     return fname, page(fname, title,
-                       "Items no shop we track has in stock or on preorder, with a link to each item's restock page. Updated about every 30 minutes.",
+                       "See planners, notebooks and limited inks sold out at every tracked shop. Follow restock page links to compare listings and check times.",
                        body, ld=ld)
 
 def build_follow():

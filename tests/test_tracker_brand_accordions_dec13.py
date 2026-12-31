@@ -63,7 +63,15 @@ class EverydayBrandAccordionTests(unittest.TestCase):
             if (ROOT / "site" / "everyday-notebooks" / slug / "index.html").exists())
         for l in listings:
             href = 'href="' + site.E(l["url"]) + '"'
-            self.assertTrue(href in inside or href in brand_pages, l["url"])
+            if l.get("gone_confirmed"):
+                self.assertNotIn(href, inside + brand_pages)
+                name = site.E(l.get("title") or l["label"])
+                rows = re.findall(r'<tr data-store="' + re.escape(l["store_id"]) +
+                                  r'" data-status="gone_confirmed"[^>]*>(.*?)</tr>', inside + brand_pages, re.S)
+                self.assertTrue(any(name in row and "Listing unavailable" in row and
+                                    "href=" not in row for row in rows), l["url"])
+            else:
+                self.assertTrue(href in inside or href in brand_pages, l["url"])
         self.assertEqual(inside.count('data-store="'), self.tracker.count('data-store="'))
         for cid in ("lt-hardcover-a5-ruled", "lt-hardcover-a5-squared", "lt-hardcover-a5-blank",
                     "rhodia-webbie-a5-lined", "rhodia-pad-16-graph", "ao-a5-lined", "ao-a5-blank"):
