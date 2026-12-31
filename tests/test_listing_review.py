@@ -119,6 +119,21 @@ class FallbackTests(unittest.TestCase):
             else:
                 self.assertEqual(row["error"], "variant ID missing or invalid")
 
+    def test_invalid_variant_still_contributes_to_scan_progress(self):
+        # The configuration guard must use the same completion path as an HTTP failure.
+        products = [dict(VARIANT, url=f"{URL}-{i}?variant=7", variant_id=8) for i in range(20)]
+        counts = []
+        with mock.patch.object(checker, "Host") as host, mock.patch.object(checker, "shop_currency", return_value="USD"):
+            host.return_value.robots_paused = False
+            # The pre-checkpoint branch has no callback. Require it on every build with #381.
+            checkpoints = (ROOT / "scripts" / "stock_checkpoint.py").exists()
+            options = {"progress": lambda done: counts.append(len(done))} if checkpoints else {}
+            rows = checker.check_shopify_store(dict(STORE, products=products), **options)
+        host.return_value.get.assert_not_called()
+        self.assertEqual(counts, [10, 20] if checkpoints else [])
+        self.assertEqual([r["url"] for r in rows], [p["url"] for p in products])
+        self.assertTrue(all(r["status"] == "unknown" and "variant 8" in r["error"] for r in rows))
+
     def test_denial_or_throttle_does_not_expand_requests(self):
         for code in (401, 403, 429, 503):
             for item in (ITEM, VARIANT):

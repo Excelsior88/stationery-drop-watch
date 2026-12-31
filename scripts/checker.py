@@ -974,34 +974,33 @@ def check_shopify_store(store):
                 reason = (f"variant {vid} does not match the listing URL"
                           if type(vid) is int and vid > 0 else "variant ID missing or invalid")
                 rec.update(checked_at=now(), error=reason)
-                out.append(rec)
-                continue
-            r = h.get(p["url"].split("?")[0] + ".js"); rec["checked_at"] = now()
-            if r.ok and r.headers.get("content-type", "").startswith(("application/json", "text/javascript", "application/javascript")):
-                js = r.json()
-                res = classify_shopify_variant(js, vid) if vid else classify_shopify(js)
-                if res:
-                    st, a, t, title = res
-                    rec.update(status=st, available_variants=a, total_variants=t, title=title, method="shopify .js variant" if vid else "shopify .js")
-                    pr = shopify_price(js, vid) if currency == "USD" else None
-                    if pr:
-                        rec.update(currency="USD", price_cents=pr[0], **({"price_max_cents": pr[1]} if pr[1] != pr[0] else {}))
-                    if not vid and named_variants_disagree(js):
-                        rec["error"] = "named variants do not share one availability"
-                else:
-                    rec["error"] = f"variant {vid} no longer on this product"
-            elif r.status_code in (401, 403, 429, 503) or (vid and r.status_code not in GONE_CODES):
-                rec["error"] = f"HTTP {r.status_code} on .js"
             else:
-                # The same page request already used to distinguish a missing endpoint from a gone page.
-                r2 = h.get(p["url"].split("?")[0] if vid else p["url"]); rec["checked_at"] = now()
-                st = classify_html(r2, p)
-                if st:
-                    rec.update(status=st, method="html schema.org variant" if vid else "html schema.org")
+                r = h.get(p["url"].split("?")[0] + ".js"); rec["checked_at"] = now()
+                if r.ok and r.headers.get("content-type", "").startswith(("application/json", "text/javascript", "application/javascript")):
+                    js = r.json()
+                    res = classify_shopify_variant(js, vid) if vid else classify_shopify(js)
+                    if res:
+                        st, a, t, title = res
+                        rec.update(status=st, available_variants=a, total_variants=t, title=title, method="shopify .js variant" if vid else "shopify .js")
+                        pr = shopify_price(js, vid) if currency == "USD" else None
+                        if pr:
+                            rec.update(currency="USD", price_cents=pr[0], **({"price_max_cents": pr[1]} if pr[1] != pr[0] else {}))
+                        if not vid and named_variants_disagree(js):
+                            rec["error"] = "named variants do not share one availability"
+                    else:
+                        rec["error"] = f"variant {vid} no longer on this product"
+                elif r.status_code in (401, 403, 429, 503) or (vid and r.status_code not in GONE_CODES):
+                    rec["error"] = f"HTTP {r.status_code} on .js"
                 else:
-                    reason = "no matching variant offer" if vid else "no unambiguous product offer"
-                    rec["error"] = f"HTTP {r.status_code} on .js, HTTP {r2.status_code} on page, {reason}"
-                    if r.status_code in GONE_CODES and r2.status_code in GONE_CODES: rec["gone_now"] = True
+                    # The same page request already used to distinguish a missing endpoint from a gone page.
+                    r2 = h.get(p["url"].split("?")[0] if vid else p["url"]); rec["checked_at"] = now()
+                    st = classify_html(r2, p)
+                    if st:
+                        rec.update(status=st, method="html schema.org variant" if vid else "html schema.org")
+                    else:
+                        reason = "no matching variant offer" if vid else "no unambiguous product offer"
+                        rec["error"] = f"HTTP {r.status_code} on .js, HTTP {r2.status_code} on page, {reason}"
+                        if r.status_code in GONE_CODES and r2.status_code in GONE_CODES: rec["gone_now"] = True
         except Exception as e:
             rec["checked_at"] = now(); rec["error"] = f"{type(e).__name__}: {e}"[:200]
         out.append(rec)
