@@ -20,6 +20,14 @@ def test_alarm_timer_is_private_and_independent_of_checker():
     assert checker["triggers"]["crons"] == ["17,47 * * * *"]
 
 
+def test_alarm_worker_runtime_supports_redirect_error():
+    # Node's mocked fetch accepts redirect="error" even if Workers would reject the request.
+    worker = tomllib.loads((ROOT / "infra/publication-alarm-trigger/wrangler.toml").read_text())
+    flags = worker.get("compatibility_flags", [])
+    assert "no_fetch_redirect_error" not in flags
+    assert worker["compatibility_date"] >= "2026-12-22" or "fetch_redirect_error" in flags
+
+
 def test_alarm_worker_offline():
     subprocess.run(["node", "--test", "tests/publication_alarm_trigger.test.mjs"],
                    cwd=ROOT, check=True, timeout=30)
