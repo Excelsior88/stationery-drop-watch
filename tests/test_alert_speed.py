@@ -105,3 +105,35 @@ def test_unwritable_log_cannot_turn_acceptance_into_a_retry(monkeypatch, tmp_pat
     monkeypatch.setattr(deliver_webhook, "mark_pinged_file", lambda *a: marks.append(a))
     assert deliver_webhook.main(["--payload", str(path), "--fresh", "fresh", "--pinged", "pinged"]) == 0
     assert marks == [("fresh", "pinged")]
+
+
+def test_failed_diagnostic_cannot_change_live_or_delivery_results(monkeypatch, tmp_path, capsys):
+    import deliver_webhook
+
+    attempts = []
+
+    def broken(rows, stage, **kwargs):
+        attempts.append(stage)
+        raise RuntimeError("diagnostic failed")
+
+    monkeypatch.setattr(restock_latency, "report", broken)
+    events = [{"at": "2026-12-29T14:10:00+00:00"}]
+    path = tmp_path / "fresh.json"
+    path.write_text(json.dumps(events))
+    monkeypatch.setattr(new_in_stock, "wait_until_live", lambda *a, **kw: [])
+    assert new_in_stock.live_ready_file("stock", path) == 0
+    capsys.readouterr()
+    monkeypatch.setattr(artifact, "catchup_live_split", lambda rows: (rows, []))
+    assert artifact.main(["guard", "live-events", str(path)]) == 0
+    assert json.loads(capsys.readouterr().out) == {"ready": 1, "unready": 0}
+    monkeypatch.setenv("DROP_WEBHOOK_URL", "https://example.invalid")
+    monkeypatch.setenv("DROP_WEBHOOK_KEY", "fixture")
+    monkeypatch.delenv("TEST_PING", raising=False)
+    calls = []
+    monkeypatch.setattr(deliver_webhook, "deliver",
+                        lambda *a, **kw: (calls.append("accepted") or True, 202, ""))
+    monkeypatch.setattr(deliver_webhook, "mark_pinged_file", lambda *a: calls.append("marked"))
+    path.write_text(json.dumps({"changes": events}))
+    assert deliver_webhook.main(["--payload", str(path), "--fresh", "fresh", "--pinged", "pinged"]) == 0
+    assert attempts == ["live", "live", "webhook accepted"]
+    assert calls == ["accepted", "marked"]

@@ -324,8 +324,12 @@ def main(argv=None):
         return 1
     if not test and args.fresh and args.pinged:
         mark_pinged_file(args.fresh, args.pinged)
-        from restock_latency import report
-        report(payload.get("changes", []), "webhook accepted", fresh_path=args.fresh)
+        try:
+            from restock_latency import report
+            report(payload.get("changes", []), "webhook accepted", fresh_path=args.fresh)
+        except Exception:
+            # Optional timing must not change a successful result.
+            pass
     return 0
 
 
