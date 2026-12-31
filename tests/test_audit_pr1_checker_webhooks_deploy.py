@@ -96,6 +96,19 @@ class WebhookDeliveryTests(unittest.TestCase):
         self.assertIsNone(status)
         self.assertEqual(len(json.loads(self.pending.read_text())["events"]), 1)
 
+    def test_transport_does_not_save_or_print_exception_text(self):
+        marker = "private-transport-marker"
+        with patch("sys.stdout", new_callable=io.StringIO) as out:
+            ok, _, error = deliver_webhook.deliver(
+                self.payload, "https://hooks.example/drop", "key",
+                pending_path=self.pending, opener=self._opener(error=OSError(marker)))
+        self.assertFalse(ok)
+        self.assertNotIn(marker, self.pending.read_text() + out.getvalue() + error)
+        self.assertNotIn(marker, checker.failure_reason(TimeoutError(marker)))
+        self.assertNotIn(marker, checker.failure_reason(ValueError(marker)))
+        self.assertEqual(checker.failure_reason(PermissionError(checker.ROBOTS_DISALLOWED)),
+                         checker.ROBOTS_DISALLOWED)
+
     def test_2xx_marks_delivered_and_clears_pending(self):
         deliver_webhook.deliver(
             self.payload, "https://hooks.example/drop", "key",
@@ -206,7 +219,7 @@ class RobotsOutageTests(unittest.TestCase):
         robots = checker.Robots(lines)
         self.assertFalse(robots.allowed(checker.UA, "https://shop.example/products/x"))
 
-    def test_paused_rows_keep_last_known_stock(self):
+    def test_pause_keeps_history_without_claiming_live_stock(self):
         prev = {"https://shop.example/weeks": {
             "url": "https://shop.example/weeks", "status": "in_stock", "store_id": "atlas",
             "store": "Atlas", "label": "Weeks",
@@ -215,11 +228,37 @@ class RobotsOutageTests(unittest.TestCase):
         paused = [{
             "url": "https://shop.example/weeks", "status": "unknown", "store_id": "atlas",
             "robots_paused": True, "error": "robots.txt unavailable: HTTP 503"}]
-        restored = checker.restore_paused_rows(paused, prev)
-        self.assertEqual(restored[0]["status"], "in_stock")
-        self.assertEqual(restored[0]["status_since"], "2026-12-25T00:00:00+00:00")
-        changes = checker.note_transition(prev["https://shop.example/weeks"], dict(restored[0]), [])
-        self.assertEqual(changes, [])
+        url = paused[0]["url"]
+        paused[0]["checked_at"] = "2026-12-26T00:00:00+00:00"
+        old = prev[url]
+        for _ in range(2):
+            row, = checker.restore_paused_rows(paused, {url: old})
+            checker.note_gone(old, row)
+            self.assertEqual(checker.note_transition(old, row, [], link_only=set()), [])
+            self.assertTrue(row["robots_paused"])
+            self.assertEqual(row["status"], "unknown")
+            self.assertEqual(row["status_held"], "in_stock")
+            self.assertEqual(row["checked_at"], paused[0]["checked_at"])
+            self.assertEqual(row["status_since"], prev[url]["status_since"])
+            self.assertEqual(row["last_successful_at"], prev[url]["checked_at"])
+            old = row
+        current = dict(prev[url], checked_at="2026-12-27T00:00:00+00:00")
+        self.assertEqual(checker.note_transition(old, current, [], link_only=set()), [])
+        self.assertEqual(current["status_since"], prev[url]["status_since"])
+        self.assertNotIn("robots_paused", current)
+        new, = checker.restore_paused_rows(paused, {})
+        self.assertTrue(new["robots_paused"])
+        self.assertNotIn("last_successful_at", new)
+
+    def test_pause_does_not_clear_or_confirm_a_missing_listing(self):
+        for confirmed in (True, False):
+            old = dict(status="unknown", gone=True, gone_confirmed=confirmed, first_seen_gone="then")
+            row, = checker.restore_paused_rows([dict(url="x", robots_paused=True, status="unknown")],
+                                               {"x": old}, key_fn=lambda r: r["url"])
+            checker.note_gone(old, row)
+            self.assertTrue(row["gone"])
+            self.assertEqual(row["gone_confirmed"], confirmed)
+            self.assertEqual(row["first_seen_gone"], "then")
 
 
 class LinkOnlyParseTests(unittest.TestCase):

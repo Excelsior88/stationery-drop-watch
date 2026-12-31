@@ -131,11 +131,23 @@ class NewCoverDesignPages(unittest.TestCase):
             self.assertIn(f"/{parent}/{slug}/", covers if parent == COV else weeks)
 
     def test_page_lists_every_shop_row_with_exact_url(self):
+        saved = {r["url"]: r for r in site.stock["products"]}
         for cid, (parent, slug) in NEW.items():
             html = (ROOT / "site" / (COV if cid in MERGED else f"{parent}/{slug}") / "index.html").read_text()
             for sid, p in self.rows:
-                if p["canonical"] == cid:
-                    self.assertIn(p["url"].replace("&", "&amp;"), html, f"{slug} {sid}")
+                if p["canonical"] != cid:
+                    continue
+                href = 'href="' + site.E(p["url"]) + '"'
+                row = saved.get(p["url"], {})
+                if row.get("gone_confirmed"):
+                    self.assertNotIn(href, html)
+                    title = site.E(row.get("title") or row["label"])
+                    matches = re.findall(r'<tr data-store="' + re.escape(sid) +
+                                         r'" data-status="gone_confirmed"[^>]*>(.*?)</tr>', html, re.S)
+                    self.assertTrue(any(title in tr and "Listing unavailable" in tr and "href=" not in tr
+                                        for tr in matches), f"{slug} {sid}")
+                else:
+                    self.assertIn(href, html, f"{slug} {sid}")
 
 
 if __name__ == "__main__":

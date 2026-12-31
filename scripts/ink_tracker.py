@@ -201,7 +201,7 @@ def check_shop(sid, store, listings, cfg, host=None, *, progress=None):
                 rec["error"] = f"HTTP {r.status_code} on .js"
         except Exception as e:
             rec["checked_at"] = checker.now()
-            rec["error"] = f"{type(e).__name__}: {e}"[:200]
+            rec["error"] = checker.failure_reason(e)
         out.append(rec)
         if progress and len(out) % 10 == 0:
             progress(out)
@@ -222,7 +222,7 @@ def retire(rows, retired, now_iso, days=RETIRE_DAYS):
                and dt.datetime.fromisoformat(r["status_since"]) <= cutoff for r in rs):
             retired[ink_id] = dict(retired_at=now_iso, name=rs[0]["ink"], brand=rs[0]["brand"],
                                    hidden=any(r.get("hidden") for r in rs),
-                                   sold_out_since=min(r["status_since"] for r in rs),
+                                   sold_out_since=max((r["status_since"] for r in rs), key=dt.datetime.fromisoformat),
                                    shops=sorted({r["store_id"] for r in rs}))
             newly.append(ink_id)
     return newly
@@ -352,7 +352,7 @@ def scan_shop(sid, store, brands, cfg):
         else:
             err = f"stopped at {MAX_PAGES} pages"
     except Exception as e:
-        err = f"{type(e).__name__}: {e}"[:200]
+        err = checker.failure_reason(e)
     return sid, found, err, n
 
 

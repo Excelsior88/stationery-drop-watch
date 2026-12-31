@@ -281,7 +281,10 @@ class PageFilterMarkupTests(unittest.TestCase):
             name, doc = site.build_group(g)
             self.assertIn(f"{site.nshops(len(tracked))} ·", doc.split("<h1>")[0], name)
             self.assertIn(site.shops_checked_phrase(tracked, checked), doc, name)
-            unk = sum(1 for l in ls if l["status"] == "unknown")
+            gone = sum(bool(l.get("gone_confirmed")) for l in ls)
+            if gone:
+                self.assertIn(site.unavailable_count(gone), doc)
+            unk = sum(1 for l in ls if l["status"] == "unknown" and not l.get("gone_confirmed"))
             self.assertIn(f'<div class="unk"><b>{unk}</b><span>couldn\'t check this run</span></div>', doc, name)
         for d in site.DESIGNS:
             ls = site.design_listings(d)
@@ -291,7 +294,10 @@ class PageFilterMarkupTests(unittest.TestCase):
             doc = next(doc for n, doc in self.docs if n == site.design_fname(d))
             self.assertIn(f"{site.nshops(len(tracked))} ·", doc.split("<h1>")[0], d["slug"])
             self.assertIn(site.shops_checked_phrase(tracked, checked), doc, d["slug"])
-            unk = sum(1 for l in ls if l["status"] == "unknown")
+            gone = sum(bool(l.get("gone_confirmed")) for l in ls)
+            if gone:
+                self.assertIn(site.unavailable_count(gone), doc)
+            unk = sum(1 for l in ls if l["status"] == "unknown" and not l.get("gone_confirmed"))
             self.assertIn(f'<div class="unk"><b>{unk}</b><span>couldn\'t check this run</span></div>', doc, d["slug"])
 
     def test_every_tracker_uses_the_same_section_order(self):

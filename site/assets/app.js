@@ -577,7 +577,16 @@
       else list.sort((a, b) => (best(a) - best(b)) || (nShops(b) - nShops(a)) || alpha(a, b));
       return list;
     }
-    function tally(all) {
+    function listingTally(all, summarize) {
+      const active = all.filter(r => displayStatus(r) !== "gone_confirmed");
+      const gone = all.length - active.length;
+      if (!gone) return summarize(active);
+      return (active.length ? summarize(active) + " \u00b7 " : "")
+        + gone + " " + pluralWord(gone, "listing", "listings") + " unavailable";
+    }
+    const tally = all => listingTally(all, activeTally);
+    const shopTally = all => listingTally(all, activeShopTally);
+    function activeTally(all) {
       // Link-only listings are never counted as checked or in stock.
       const ls = all.filter(r => r.st !== "link_only");
       const n = ls.length;
@@ -588,13 +597,13 @@
       if (unk) return inn + " of " + (n - unk) + " checked listings in stock \u00b7 " + unk + " couldn't be checked";
       return inn + " of " + n + " listings in stock";
     }
-    function shopTally(all) {
+    function activeShopTally(all) {
       const ls = all.filter(r => r.st !== "link_only");
       const links = new Set(all.filter(r => r.st === "link_only").map(r => r.sid)).size;
-      if (!ls.length) return tally(all);
+      if (!ls.length) return activeTally(all);
       const shops = new Set(ls.map(r => r.sid)).size;
       const inShops = new Set(ls.filter(r => r.st === "in_stock").map(r => r.sid)).size;
-      return tally(ls) + " \u00b7 " + inShops + " of " + shops + " " + (shops === 1 ? "shop" : "shops") + " in stock" + (links ? " \u00b7 " + links + " " + (links === 1 ? "shop" : "shops") + " link only" : "");
+      return activeTally(ls) + " \u00b7 " + inShops + " of " + shops + " " + (shops === 1 ? "shop" : "shops") + " in stock" + (links ? " \u00b7 " + links + " " + (links === 1 ? "shop" : "shops") + " link only" : "");
     }
     function soldEverywhereNote(ls) {
       const monitored = ls.filter(r => r.st !== "link_only");
@@ -604,13 +613,14 @@
       return `<p class="muted small">${text}</p>`;
     }
     function observationBits(r) {
-      const when = r.ck ? `<span class="sub obs-when">Observed <time class="time-instant" datetime="${esc(r.ck)}" title="${esc(r.ck)}">${esc(r.ck)}</time></span>` : "";
-      const flag = (!r.gc && r.st === "unknown") ? `<span class="obs-flag obs-failed">Check failed</span>` : "";
+      const when = r.ck ? `<span class="sub obs-when">${r.st === "unknown" ? "Attempted" : "Observed"} <time class="time-instant" datetime="${esc(r.ck)}" title="${esc(r.ck)}">${esc(r.ck)}</time></span>` : "";
+      if (r.gc) return when;
+      const flag = r.paused ? '<span class="obs-flag obs-failed">Check paused</span>' : (r.st === "unknown") ? `<span class="obs-flag obs-failed">Check failed</span>` : "";
       const action = `<a class="shop-action" href="${esc(safeHref(r.u))}" target="_blank" rel="noopener">${r.st === "in_stock" || r.st === "preorder" ? "Shop" : "Check shop"}</a>`;
       return when + flag + action;
     }
     function listingView(rows) {
-      return (rows || []).map(r => ({ s: r.sid, st: r.st, n: r.s }));
+      return (rows || []).map(r => ({ s: r.sid, st: displayStatus(r), n: r.s }));
     }
     function contentFiltersOn() {
       return Object.values(f).some(el => {
@@ -657,7 +667,7 @@
       const shops = new Set(full.map(r => r.sid)).size;
       const bits = [esc(h.t), shops + " " + (shops === 1 ? "shop" : "shops")];
       if (h.dp) bits.push(`<a href="${esc(safeHref(h.dp))}">${esc(h.dpl || "Design page")}</a>`);
-      const shopsHtml = ls.map(r => `<li><span class="compare-shop"><a href="${esc(safeHref(r.u))}" target="_blank" rel="noopener">${esc(r.s)}</a>${r.rg ? ` <span class="region" title="Shop's home country">${esc(r.rg)}</span> ` : ""}${r.p && r.p !== r.gn ? `<span class="sub variant">${esc(r.p)}</span>` : ""}${r.title && r.title !== r.gn && r.title !== r.p ? `<span class="sub">${esc(r.title)}</span>` : ""}</span>${statusBadge(r.st, r.gc)}${observationBits(r)}${r.on && r.st === "sold_out" ? `<span class="official-note">${esc(r.on)}</span>` : ""}</li>`).join("");
+      const shopsHtml = ls.map(r => `<li><span class="compare-shop">${r.gc ? esc(r.s) : `<a href="${esc(safeHref(r.u))}" target="_blank" rel="noopener">${esc(r.s)}</a>`}${r.rg ? ` <span class="region" title="Shop's home country">${esc(r.rg)}</span> ` : ""}${r.p && r.p !== r.gn ? `<span class="sub variant">${esc(r.p)}</span>` : ""}${r.title && r.title !== r.gn && r.title !== r.p ? `<span class="sub">${esc(r.title)}</span>` : ""}</span>${statusBadge(r.st, r.gc)}${observationBits(r)}${r.on && r.st === "sold_out" ? `<span class="official-note">${esc(r.on)}</span>` : ""}</li>`).join("");
       const restockBadge = h.rl ? `<span class="badge restock-count">${esc(h.rl)}</span>` : "";
       const watchable = full.some(r => r.st !== "link_only");
       const alertBtn = watchable && h.c && /^[A-Za-z][\w-]*$/.test(h.c)

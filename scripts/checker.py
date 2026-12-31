@@ -302,6 +302,18 @@ class Robots:
 # Nothing is emailed or posted, and the Transparency page is never edited from here.
 ROBOTS_DISALLOWED = "disallowed by robots.txt"
 ROBOTS_UNAVAILABLE = "robots.txt unavailable"
+
+
+def failure_reason(exc):
+    """Keep diagnostics bounded. Transport errors may echo private request details."""
+    if isinstance(exc, PermissionError) and exc.args == (ROBOTS_DISALLOWED,):
+        return ROBOTS_DISALLOWED
+    if isinstance(exc, (TimeoutError, requests.Timeout)):
+        return "TimeoutError: request timed out"
+    if isinstance(exc, ValueError):
+        return "invalid response"
+    return "request failed"
+
 ROBOTS_BLOCKS_FILE = ROOT / "data" / "robots-blocks.json"
 def robots_cache_path():
     override = os.environ.get("SDW_ROBOTS_CACHE")
@@ -388,7 +400,7 @@ def write_robots_blocks(stores, results, at, path=None):
         for e in new["events"][len(old.get("events", [])):]:
             print(f"::warning::robots.txt {e['kind']}: {e['store']} ({e['store_id']}) - see data/robots-blocks.json")
     except Exception as exc:  # never let the record stop a stock check
-        print(f"robots-blocks record skipped: {type(exc).__name__}: {exc}")
+        print(f"robots-blocks record skipped: {failure_reason(exc)}")
 
 def _parse_cache_time(value):
     try:
@@ -496,7 +508,7 @@ class Host:
         try:
             response = self.get(url, check_robots=False, retry=False)
         except Exception as exc:
-            return self._robots_fallback(f"{type(exc).__name__}: {exc}")
+            return self._robots_fallback(failure_reason(exc))
         if response.ok:
             remember_robots_policy(self.base, 200, response.text)
             self.robots_source = "live"
@@ -724,6 +736,8 @@ CANDIDATE_RECHECK_HOURS = 24  # a standing alert re-searches the shop's feed at 
 def note_gone(old, rec):
     """Finish one row's gone fields from this run's internal gone_now flag and the previous row. Always removes the flag."""
     now_gone = rec.pop("gone_now", False)
+    if rec.get("robots_paused"):
+        return rec
     for k in ("gone", "first_seen_gone", "gone_confirmed"):
         rec.pop(k, None)
     if not now_gone or rec.get("status") != "unknown":
@@ -873,10 +887,10 @@ def write_dead_links(stores, results, at, path=None, catalog_for=shopify_catalog
         open_n = sum(1 for v in new.get("listings", {}).values() if v.get("status") == "gone")
         if open_n: print(f"{open_n} listing(s) confirmed gone (404): see data/dead-links.json")
     except Exception as exc:  # never let the record stop a stock check
-        print(f"dead-links record skipped: {type(exc).__name__}: {exc}")
+        print(f"dead-links record skipped: {failure_reason(exc)}")
 
 def paused_store_rows(store, reason, checked_at=None):
-    """Placeholder rows for a host whose robots.txt permission is uncertain. main() restores last known stock."""
+    """Placeholder rows for a host whose robots.txt permission is uncertain. The prior observation is kept as history only."""
     checked_at = checked_at or now()
     rows = []
     for p in store["products"]:
@@ -890,19 +904,17 @@ def paused_store_rows(store, reason, checked_at=None):
 
 
 def restore_paused_rows(results, prev, key_fn=None):
-    """Keep the last known stock row when robots.txt permission was uncertain this run."""
+    """Use the current identity and attempt time. A pause cannot confirm stock or a missing page."""
     key_fn = key_fn or (lambda row: canonical_stock_url(row["url"]))
     restored = []
     for rec in results:
         if rec.get("robots_paused"):
-            old = prev.get(key_fn(rec))
-            if old:
-                kept = dict(old)
-                kept.pop("robots_paused", None)
-                restored.append(kept)
-                continue
-            rec = dict(rec)
-            rec.pop("robots_paused", None)
+            rec = dict(rec, status="unknown")
+            old = prev.get(key_fn(rec)) or {}
+            # note_transition carries the prior state across unknown reads for alert continuity.
+            for key in ("gone", "gone_confirmed", "first_seen_gone"):
+                if key in old:
+                    rec[key] = old[key]
         restored.append(rec)
     return restored
 
@@ -946,7 +958,7 @@ def check_shopify_store(store, host=None, *, progress=None):
                     rec["error"] = f"HTTP {r.status_code} on .js, HTTP {r2.status_code} on page, no availability markup"
                     if r.status_code in GONE_CODES and r2.status_code in GONE_CODES: rec["gone_now"] = True
         except Exception as e:
-            rec["checked_at"] = now(); rec["error"] = f"{type(e).__name__}: {e}"[:200]
+            rec["checked_at"] = now(); rec["error"] = failure_reason(e)
         out.append(rec)
         if progress and len(out) % 10 == 0:
             progress(out)
@@ -983,7 +995,7 @@ def check_hobonichi(store):
     try:
         feed = h.get("https://www.1101.com/store/techo/2027/items.json").json()["items"]; err = None
     except Exception as e:
-        feed, err = {}, f"{type(e).__name__}: {e}"[:200]
+        feed, err = {}, failure_reason(e)
     t = now()
     for p in store["products"]:
         rec = dict(store_id=store["id"], store=store["name"], canonical=p.get("canonical"), label=p["label"],
@@ -1045,6 +1057,10 @@ def note_transition(old, rec, changes, link_only=None):
     rec["first_seen"] = old.get("first_seen", rec["checked_at"]) if old else rec["checked_at"]
     rec["status_since"] = old.get("status_since") if old and old["status"] == rec["status"] else rec["checked_at"]
     prior = last_real_status(old)
+    if rec["status"] == "unknown" and old:
+        success = old.get("checked_at") if old.get("status") in REAL_STATUSES else old.get("last_successful_at")
+        if success:
+            rec["last_successful_at"] = success
     if rec["status"] == "unknown":
         if prior:
             rec["status_since"] = old.get("status_since")  # transient failure: don't reset the clock

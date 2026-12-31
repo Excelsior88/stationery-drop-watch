@@ -155,8 +155,11 @@ def post_webhook(url, key, payload, timeout=10, opener=None):
     except urllib.error.HTTPError as exc:
         retry_after = exc.headers.get("Retry-After") if exc.headers else None
         return int(exc.code), retry_after, None
-    except Exception as exc:
-        return None, None, f"{type(exc).__name__}: {exc}"
+    except TimeoutError:
+        return None, None, "webhook timeout"
+    except Exception:
+        # Never put raw transport errors (which can include the private URL) in logs or the queue.
+        return None, None, "webhook transport failure"
 
 
 def _retry_delay(retry_after):

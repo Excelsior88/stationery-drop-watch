@@ -78,7 +78,16 @@ class FieldNotesPageTests(unittest.TestCase):
     def test_every_field_notes_row_is_on_the_page(self):
         rows = [p for p in site.stock["products"] if site.section_of(p) == "fieldnotes"]
         for p in rows:
-            self.assertIn('href="' + site.E(p["url"]) + '"', self.doc)
+            href = 'href="' + site.E(p["url"]) + '"'
+            if p.get("gone_confirmed"):
+                self.assertNotIn(href, self.doc)
+                name = site.E(p.get("title") or p["label"])
+                matches = re.findall(r'<tr data-store="' + re.escape(p["store_id"]) +
+                                  r'" data-status="gone_confirmed"[^>]*>(.*?)</tr>', self.doc, re.S)
+                self.assertTrue(any(name in row and "Listing unavailable" in row and
+                                    "href=" not in row for row in matches), p["url"])
+            else:
+                self.assertIn(href, self.doc)
         self.assertEqual(self.doc.count('<section class="compare group-sec"'), len({p["canonical"] for p in rows}))
 
     def test_site_wide_links(self):

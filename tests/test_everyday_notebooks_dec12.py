@@ -82,14 +82,26 @@ class EverydayNotebooksTests(unittest.TestCase):
         page = text("dot-grid-journal-restock-tracker/index.html")
         everyday = text("everyday-notebooks/index.html")
         leuchtturm = text("everyday-notebooks/leuchtturm1917/index.html")
+        saved = {r["url"]: r for r in self.stock["products"]}
         for s, p in self.rows:
-            url = html.escape(p["url"])
             if p.get("canonical") in EVERYDAY:
-                self.assertNotIn(url + '"', page)
-                self.assertTrue(url + '"' in everyday or url + '"' in leuchtturm, p["url"])
+                expected, other = everyday + leuchtturm, page
             elif p.get("canonical") == "lt-hardcover-a5" and p["label"].split(" · ")[-1] in NEW_DOTTED:
-                self.assertIn(url + '"', page)
-                self.assertNotIn(url + '"', everyday)
+                expected, other = page, everyday + leuchtturm
+            else:
+                continue
+            url = html.escape(p["url"])
+            self.assertNotIn(url + '"', other)
+            row = saved[p["url"]]
+            if row.get("gone_confirmed"):
+                self.assertNotIn('href="' + url + '"', expected)
+                title = html.escape(row.get("title") or row["label"])
+                matches = re.findall(r'<tr data-store="' + re.escape(s["id"]) +
+                                     r'" data-status="gone_confirmed"[^>]*>(.*?)</tr>', expected, re.S)
+                self.assertTrue(any(title in tr and "Listing unavailable" in tr and "href=" not in tr
+                                    for tr in matches), p["url"])
+            else:
+                self.assertIn('href="' + url + '"', expected, p["url"])
 
 
 if __name__ == "__main__":

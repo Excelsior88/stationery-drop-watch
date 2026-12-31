@@ -67,6 +67,15 @@ class RetireTests(unittest.TestCase):
         self.assertEqual(ink.retire(self.rows("2026-09-20T00:00:00+00:00"), retired, now), ["i"])
         self.assertIn("i", retired)
 
+    def test_everywhere_since_starts_when_the_last_store_sells_out(self):
+        rows = self.rows("2026-01-02T01:00:00+00:00")
+        rows[1]["status_since"] = "2026-01-01T23:30:00-05:00"
+        rows.append(dict(rows[0], store_id="c", status_since="2025-12-10T02:00:00+00:00"))
+        retired = {}
+        self.assertEqual(ink.retire(rows, retired, "2026-03-03T04:29:59+00:00"), [])
+        self.assertEqual(ink.retire(rows, retired, "2026-03-03T04:30:00+00:00"), ["i"])
+        self.assertEqual(retired["i"]["sold_out_since"], rows[1]["status_since"])
+
     def test_59_days_or_one_shop_in_stock_does_not_retire(self):
         now = "2026-11-22T00:00:00+00:00"
         self.assertEqual(ink.retire(self.rows("2026-09-25T00:00:00+00:00"), {}, now), [])
