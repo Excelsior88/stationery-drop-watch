@@ -180,3 +180,17 @@ if (APP.includes("Hide the other inks") || APP.includes('card.hidden = !hit')) {
 } else {
   ok("ink tracker no longer has a second visibility pass");
 }
+
+// Retired listings stay discoverable but never inflate an availability denominator.
+const available = {s:"paper", st:"in_stock", n:"Paper"};
+const removed = {s:"paper", st:"gone_confirmed", n:"Paper"};
+const withRemoved = [available, removed, {s:"link", st:"link_only"}];
+assert.equal(F.listingTallyCopy(withRemoved, "in_stock"), "1 of 1 listing in stock · 1 listing unavailable");
+assert.equal(F.listingTallyCopy([{st:"unknown", gc:true}], ""), "1 listing unavailable");
+assert.equal(F.listingTallyCopy([removed, removed], ""), "2 listings unavailable");
+const counts = F.filteredCardParts(withRemoved, [available], {store:"paper", status:"in_stock"});
+assert.match(counts.primary, /1 of 1 listing in stock · 1 listing unavailable/);
+assert.match(counts.secondary, /1 of 1 listing in stock or on preorder · 1 listing unavailable/);
+assert.match(F.filteredCardParts(withRemoved, [removed], {status:"gone_confirmed"}).primary, /1 unavailable listing/);
+assert.match(F.listingTallyCopy([available, {st:"unknown"}], ""), /1 of 2 listings/);
+ok("filtered totals distinguish unavailable listings from temporary errors and link-only shops");

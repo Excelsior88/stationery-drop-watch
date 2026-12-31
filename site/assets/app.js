@@ -276,8 +276,12 @@
     return rows.filter(l => l.st === "in_stock" || l.st === "preorder").length;
   };
   const listingTallyCopy = (listings, statusFilter) => {
-    const rows = checkedListings(listings);
-    return buyableCount(rows, statusFilter) + " of " + rows.length + " " + pluralWord(rows.length, "listing", "listings") + " " + availabilityPhrase(statusFilter);
+    const tracked = checkedListings(listings);
+    const rows = tracked.filter(row => displayStatus(row) !== "gone_confirmed");
+    const gone = tracked.length - rows.length;
+    const count = buyableCount(rows, statusFilter) + " of " + rows.length + " " + pluralWord(rows.length, "listing", "listings") + " " + availabilityPhrase(statusFilter);
+    if (!gone) return count;
+    return (rows.length ? count + " \u00b7 " : "") + gone + " " + pluralWord(gone, "listing", "listings") + " unavailable";
   };
   const shopNameOf = (listings, storeId) => {
     const hit = (listings || []).find(l => l && l.s === storeId && l.n);

@@ -2141,43 +2141,6 @@ def shops_checked_phrase(tracked, checked):
         return "1 shop checked" if checked else "the one shop we track couldn't be checked this run"
     return f"{len(checked)} of {nshops(len(tracked))} checked"
 
-def unchecked_detail(rows):
-    """Explain exactly the unresolved listing count without printing raw errors."""
-    categories = {
-        "listing no longer available": 0, "checks paused": 0,
-        "options with different stock levels": 0, "shop data unavailable": 0,
-        "other unverified listings": 0,
-    }
-    for row in rows:
-        if row.get("status") != "unknown":
-            continue
-        error = str(row.get("error") or "")
-        if listing_gone(row):
-            reason = "listing no longer available"
-        elif row.get("robots_paused"):
-            reason = "checks paused"
-        elif error.startswith("named variants do not share one availability"):
-            reason = "options with different stock levels"
-        elif error.startswith("HTTP 404 on .js"):
-            reason = "shop data unavailable"
-        else:
-            reason = "other unverified listings"
-        categories[reason] += 1
-    count = sum(categories.values())
-    if not count:
-        return ""
-    items = "".join(f"<li>{reason.capitalize()} ({amount})</li>"
-                    for reason, amount in categories.items() if amount)
-    unit = "listing" if count == 1 else "listings"
-    return (f'<details class="check-reasons small"><summary>Why we couldn’t check {count} {unit}</summary>'
-            f'<ul>{items}</ul><p>Missing shop data alone doesn’t mean a product is sold out '
-            'or that the shop removed the listing.</p></details>')
-
-
-def tracker_extra(promo):
-    return f'<details class="tracker-extra"><summary>Printable planner pages</summary>{promo}</details>'
-
-
 def hero_facts(ls):
     """Status tiles and the line under them, from this page's listings only.
     A zero stays on the tile. Every page shows the same five tiles."""
@@ -2190,8 +2153,7 @@ def hero_facts(ls):
     <div><b>{s["coming_soon"]}</b><span>not yet on sale</span></div>
     <div class="unk"><b>{s["unknown"]}</b><span>couldn't check this run</span></div>
   </div>
-  <p class="muted small hero-check">{scan_completed_html()} · {len(ls) - s["unknown"]} of {len(ls)} listings checked successfully · {shops_checked_phrase(tracked, checked_shops)}.</p>
-  {unchecked_detail(ls)}'''
+  <p class="muted small hero-check">{scan_completed_html()} · {len(ls) - s["unknown"]} of {len(ls)} listings checked successfully · {shops_checked_phrase(tracked, checked_shops)}.</p>'''
 
 def also_tracked(here):
     """The other trackers, in the same place on every tracker hero."""
@@ -2662,7 +2624,7 @@ def just_restocked_feed(groups, limit=12, now=None):
 def build_hobo_tracker():
     """The full Hobonichi tracker (the old homepage), now at HOBO_TRACKER. Copy, FAQ and FAQ schema unchanged."""
     prods = hobo_products()  # Hobonichi section only; dot grid shops live on their own page
-    s = {k: sum(p["status"] == k for p in prods) for k in STATUS}
+    s = collections.Counter(map(display_status, prods))
     urls = {p["url"] for p in prods}
     restocks = [c for c in changes if c["url"] in urls and is_restock_event(c)]
     restocks.sort(key=lambda c: c["at"], reverse=True)
@@ -2700,6 +2662,7 @@ def build_hobo_tracker():
   {christmas_order_line()}
   {signup_for(section="hobonichi", compact=True)}
   {hero_facts(prods)}
+  {unchecked_detail(prods)}
   {also_tracked(HOBO_TRACKER)}
 </section>
 
@@ -2799,12 +2762,50 @@ def hub_art(kind):
         body = f'<rect x="54" y="8" width="52" height="48" rx="2" fill="{paper}" stroke="{ink}" stroke-width="2"/><path d="M54 20 h52" stroke="{sage}" stroke-width="6"/><path d="M66 32 h28 M66 40 h28" stroke="{ink}" stroke-width="1.6" stroke-linecap="round"/>'
     return f'<svg {common}>{body}</svg>'
 
+def unchecked_detail(rows):
+    """Explain exactly the unresolved listing count without printing raw errors."""
+    categories = {
+        "checks paused": 0,
+        "options with different stock levels": 0, "shop data unavailable": 0,
+        "other unverified listings": 0,
+    }
+    for row in rows:
+        if display_status(row) != "unknown":
+            continue
+        error = str(row.get("error") or "")
+        if row.get("robots_paused"):
+            reason = "checks paused"
+        elif error.startswith("named variants do not share one availability"):
+            reason = "options with different stock levels"
+        elif error.startswith("HTTP 404 on .js"):
+            reason = "shop data unavailable"
+        else:
+            reason = "other unverified listings"
+        categories[reason] += 1
+    count = sum(categories.values())
+    if not count:
+        return ""
+    items = "".join(f"<li>{reason.capitalize()} ({amount})</li>"
+                    for reason, amount in categories.items() if amount)
+    unit = "listing" if count == 1 else "listings"
+    return (f'<details class="check-reasons small"><summary>Why we couldn’t check {count} {unit}</summary>'
+            f'<ul>{items}</ul><p>Missing shop data alone doesn’t mean a product is sold out '
+            'or that the shop removed the listing.</p></details>')
+
+
+def tracker_extra(promo):
+    return f'<details class="tracker-extra"><summary>Printable planner pages</summary>{promo}</details>'
+
+
 def trust_strip(prods):
     """Shops, cadence, last check, and the honest checked-successfully count. No availability bar."""
-    unknown = sum(p["status"] == "unknown" for p in prods)
-    checked = len(prods) - unknown
+    counts = collections.Counter(map(display_status, prods))
+    unknown, gone = counts["unknown"], counts["gone_confirmed"]
+    checked = len(prods) - unknown - gone
     missed = (f' <span class="trust-miss">{unknown} couldn\'t be checked this run.</span>'
               if unknown else "")
+    if gone:
+        missed += f' <span class="trust-miss">{nshops(gone, "listing")} unavailable and under review.</span>'
     # One pattern on every card: the figure first, the short label after it in the text.
     # "Every 30 min" is the same half-hour check; other pages still say CHECK_FREQ.
     facts = f'''<ul class="trust" aria-label="Inventory monitoring">
@@ -2823,7 +2824,7 @@ def trust_strip(prods):
 def scan_warning(prods):
     """Visible banner when a significant share of this scan could not be checked."""
     total = len(prods)
-    unknown = sum(p["status"] == "unknown" for p in prods)
+    unknown = sum(display_status(p) == "unknown" for p in prods)
     if not total or unknown / total < 0.10:
         return ""
     return (f'<p class="scan-warn" role="status">{unknown} of {total} listings couldn\'t be checked this run. '
@@ -5101,6 +5102,7 @@ def build_group(g, oe=None):
   {xmas}
   {group_signup(g, buy)}
   {hero_facts(ls)}
+  {unchecked_detail(ls)}
   {also_tracked(g["slug"] + "/") if ext and not g.get("parent") else ""}
 </section>
 <div class="layout solo">
@@ -6001,7 +6003,7 @@ def build_design(d, oe=None):
     if d["slug"].startswith("leuchtturm1917-") and everyday_see_also():
         intro += " " + everyday_see_also(tag="")
     eyebrow_html = eyebrow(ey, nshops(shops), f"checked {CHECK_FREQ}")
-    facts_html = hero_facts(ls)
+    facts_html = hero_facts(ls) + unchecked_detail(ls)
     restock_card = f'<section class="card"><h2>Recent restocks</h2>{restock_html}</section>'
     enrich_html = (design_history_html(d, ls, parent) + design_where_html(ls, lsl) + design_formats_html(ls)
                    + design_related_html(d)) if ls else ""
@@ -6066,7 +6068,10 @@ def build_design(d, oe=None):
     if not ls and lsl:
         title = f'{d["name"]} · link only'
         desc = f"{d['name']}: we list it as a link only and don't check its stock. Open the shop's own page to see what it has."[:DESC_LIMIT]
-    return fname, page(fname, title, desc, body, ld=(crumbs_ld(*hub_trail(parent), (parent["slug"] + "/", parent["short"]), (fname, d["name"])), items, faq_ld),
+    breadcrumb = crumbs_ld(*hub_trail(parent), (parent["slug"] + "/", parent["short"]), (fname, d["name"]))
+    # Link-only designs have no monitored offers. Keep the visible links and omit the empty list.
+    schemas = (breadcrumb, items, faq_ld) if items["itemListElement"] else (breadcrumb, faq_ld)
+    return fname, page(fname, title, desc, body, ld=schemas,
                        og_image=parent.get("og_image", OG_IMAGE), og_alt=parent.get("og_alt", OG_ALT), noindex=design_is_link_only(d))
 
 def design_lastmod(d):
@@ -10832,8 +10837,7 @@ def ink_hero_facts(ls):
     <div><b>{s["coming_soon"]}</b><span>not yet on sale</span></div>
     <div class="unk"><b>{s["unknown"]}</b><span>couldn't check this run</span></div>
   </div>
-  <p class="muted small hero-check">{last}{len(ls) - s["unknown"]} of {len(ls)} listings checked successfully · {shops_checked_phrase(tracked, checked_shops)}.</p>
-  {unchecked_detail(ls)}'''
+  <p class="muted small hero-check">{last}{len(ls) - s["unknown"]} of {len(ls)} listings checked successfully · {shops_checked_phrase(tracked, checked_shops)}.</p>'''
 
 def ink_checked_line(rows=None):
     if rows:
@@ -11003,6 +11007,7 @@ def build_inks():
   <p class="lede">{E(INK_INTRO)}</p>
   {signup_for(section="inks")}
   {ink_hero_facts(ls)}
+  {unchecked_detail(ls)}
   {also_tracked(fname)}
   <p class="small section-switch ink-guide-line">Guide: <a href="{INKVENT_SLUG}/">where to buy Diamine Inkvent 2026</a>, shop by shop.</p>
 </section>
