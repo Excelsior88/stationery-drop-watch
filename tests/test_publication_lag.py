@@ -155,7 +155,7 @@ def test_alarm_has_its_own_read_only_triggers_and_no_publish_queue():
                               "ink": "${{ steps.probe.outputs.ink }}"}
     report = config["jobs"]["incident"]
     assert report["needs"] == "freshness"
-    assert report["permissions"] == {"contents": "read", "issues": "write"}
+    assert report["permissions"] == {"contents": "read", "actions": "read", "issues": "write"}
     trusted, _, post = report["steps"]
     assert trusted["uses"] == checkout["uses"]
     assert trusted["with"]["persist-credentials"] == "false"

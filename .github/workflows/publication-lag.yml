@@ -58,6 +58,7 @@ jobs:
     timeout-minutes: 6
     permissions:
       contents: read
+      actions: read  # Read only the checker workflow run history at report time.
       issues: write
     steps:
       # Use the trusted workflow revision. Only the last step gets GH_TOKEN.
@@ -74,7 +75,7 @@ jobs:
         id: retry
         if: needs.freshness.outputs.attempt != github.run_attempt
         run: python3 -I scripts/check_publication_lag.py --workflow
-      - name: Report a new incident, update it or record recovery
+      - name: Verify the checker request and reconcile the incident
         env:
           GH_TOKEN: ${{ github.token }}
           STOCK_STATUS: ${{ needs.freshness.outputs.attempt == github.run_attempt && needs.freshness.outputs.stock || steps.retry.outputs.stock }}
