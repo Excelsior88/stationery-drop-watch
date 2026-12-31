@@ -1,3 +1,5 @@
+import { boundedCall } from "./_deadline.js";
+
 // Opaque, expiring, single-use management tokens for /api/email-prefs.
 // Cadence-purpose tokens are no longer minted or accepted.
 // The query string carries only a random reference. The subscriber email lives in
@@ -76,29 +78,15 @@ function kvTtl(ttlSec) {
   return Math.max(60, Math.floor(ttl));
 }
 
-async function readWithRetry(store, key) {
-  let stored = await store.get(key);
+async function readWithRetry(env, store, key) {
+  let stored = await boundedCall(env, () => store.get(key));
   if (stored) return stored;
   for (const delay of READ_RETRY_DELAYS_MS) {
-    await sleep(delay);
-    stored = await store.get(key);
+    await boundedCall(env, () => sleep(delay));
+    stored = await boundedCall(env, () => store.get(key));
     if (stored) return stored;
   }
   return stored;
-}
-
-async function withTimeout(promise, ms) {
-  let timer;
-  try {
-    return await Promise.race([
-      promise,
-      new Promise((_, reject) => {
-        timer = setTimeout(() => reject(new Error("timeout")), ms);
-      }),
-    ]);
-  } finally {
-    clearTimeout(timer);
-  }
 }
 
 async function limiterFetch(env, name, path, init) {
@@ -109,7 +97,7 @@ async function limiterFetch(env, name, path, init) {
     throw err;
   }
   const stub = limiter.get(limiter.idFromName(name));
-  return withTimeout(stub.fetch("https://limiter.internal" + path, init), DO_TIMEOUT_MS);
+  return boundedCall(env, () => stub.fetch("https://limiter.internal" + path, init), DO_TIMEOUT_MS);
 }
 
 export async function mintPrefsToken(env, { email, purpose = "manage", ttlSec } = {}) {
@@ -137,8 +125,8 @@ export async function mintPrefsToken(env, { email, purpose = "manage", ttlSec } 
   };
   const payload = JSON.stringify(record);
   try {
-    await store.put(storeKey(token), payload, { expirationTtl: kvTtl(ttl) });
-    const readBack = await readWithRetry(store, storeKey(token));
+    await boundedCall(env, () => store.put(storeKey(token), payload, { expirationTtl: kvTtl(ttl) }));
+    const readBack = await readWithRetry(env, store, storeKey(token));
     if (readBack !== payload) {
       throw new Error("PREFS token store read-back failed");
     }
@@ -158,7 +146,7 @@ export async function verifyPrefsToken(env, token) {
   if (!TOKEN_RE.test(raw)) return { ok: false, reason: "invalid" };
   let stored;
   try {
-    stored = await readWithRetry(store, storeKey(raw));
+    stored = await readWithRetry(env, store, storeKey(raw));
   } catch (_) {
     return { ok: false, reason: "unavailable" };
   }
@@ -188,7 +176,7 @@ async function legacyNonceSeen(env, nonce) {
   const store = prefsStore(env);
   if (!store) return { seen: false, reason: "unconfigured" };
   try {
-    if (await store.get(nonceKey(nonce))) return { seen: true };
+    if (await boundedCall(env, () => store.get(nonceKey(nonce)))) return { seen: true };
   } catch (_) {
     return { seen: false, reason: "unavailable" };
   }
@@ -218,13 +206,19 @@ export async function consumeNonce(env, nonce, exp, token) {
     if (!limiterAcknowledged(response, "consumed")) return { ok: false, reason: "unavailable" };
   } catch (err) {
     if (err && err.reason === "unconfigured") return { ok: false, reason: "unconfigured" };
-    return { ok: false, reason: "unavailable" };
+    // An interrupted /consume may still have committed the one-use marker.
+    return { ok: false, reason: "unavailable", uncertain: true };
   }
   const raw = String(token || "").trim().toLowerCase();
   if (TOKEN_RE.test(raw) && typeof store.delete === "function") {
     try {
-      await store.delete(storeKey(raw));
-    } catch (_) { /* used-link marker still blocks reuse */ }
+      await boundedCall(env, () => store.delete(storeKey(raw)));
+    } catch (err) {
+      // A timeout cannot cancel KV. Do not continue into Kit after a stalled
+      // delete. The committed marker still prevents replay of the link.
+      if (err?.name === "TimeoutError") return { ok: false, reason: "unavailable", uncertain: true };
+      // An ordinary cleanup error is safe because the marker is authoritative.
+    }
   }
   return { ok: true };
 }

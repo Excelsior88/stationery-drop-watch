@@ -112,3 +112,24 @@ assert.ok(helper.RATE_LIMIT.MAX_MEMORY >= 1);
 assert.ok(helper.rateLimitMemorySize() <= helper.RATE_LIMIT.MAX_MEMORY);
 
 console.log("rate limit: all checks passed");
+
+// The optional shared mode cannot silently downgrade. Use the real limiter
+// implementation with in-memory storage and independent calls from two clients.
+{
+  const { memoryManageLimiter } = await import("./memory_manage_limiter.mjs");
+  const shared = { MANAGE_LINK_LIMITER: memoryManageLimiter(), SDW_RATE_LIMIT_MODE: "shared", RATE_LIMIT_SALT: "a".repeat(40) };
+  const ip = "203.0.113.33";
+  const attempt = (cfg, bucket = "subscribe") => helper.tooManyRequests(req(ip), bucket, cfg);
+  const outcomes = await Promise.all(Array.from({ length: 20 }, () => attempt({ ...shared })));
+  assert.equal(outcomes.filter(x => x === false).length, 8);
+  assert.equal(outcomes.filter(x => x === true).length, 12);
+  assert.equal(await attempt(shared, "email-prefs"), false);
+  for (const key of shared.MANAGE_LINK_LIMITER.objects.keys()) assert.match(key, /^rate:[a-f0-9]{64}$/);
+  for (const config of [{ RATE_LIMIT_SALT: "" }, { PREFS_TOKEN_SECRET: shared.RATE_LIMIT_SALT },
+    { MANAGE_LINK_LIMITER: null }, { SDW_RATE_LIMIT_MODE: "typo" },
+    { MANAGE_LINK_LIMITER: { idFromName: String, get: () => ({ fetch: async () => new Response(null, { status: 204 }) }) } }]) {
+    assert.equal(await attempt({ ...shared, ...config }), null);
+  }
+  assert.equal(await helper.tooManyRequests(req(""), "subscribe", shared), null);
+  assert.equal((await subscribe.onRequest({ env: { ...shared, RATE_LIMIT_SALT: "" }, request: req(ip) })).status, 503);
+}

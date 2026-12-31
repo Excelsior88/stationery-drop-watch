@@ -1568,8 +1568,19 @@
           }
           payload.set("cf-turnstile-response", token);
           say("Sending your request...", true);
-          const res = await fetch(form.action, { method: "POST", body: payload, headers: { Accept: "application/json" } });
-          const data = await res.json().catch(() => ({}));
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 35000);
+          let data;
+          try {
+            const res = await fetch(form.action, { method: "POST", body: payload, headers: { Accept: "application/json" }, signal: controller.signal });
+            data = await res.json();
+          } catch (err) {
+            if (!controller.signal.aborted) throw err;
+            say("We couldn't confirm your request in time. Check your inbox before trying again. Your choices are still here.", false);
+            return;
+          } finally {
+            clearTimeout(timer);
+          }
           say(data.message || "Something went wrong. Please try again.", !!data.ok);
           if (data.ok) {
             // Existing addresses get the same response even when nothing was applied.

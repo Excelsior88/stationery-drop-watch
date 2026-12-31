@@ -302,3 +302,21 @@ assert.equal(consumeStore.rows.has("nonce:" + consumeVerified.nonce), false);
 }
 
 console.log("opaque prefs tokens: all checks passed");
+
+// An exhausted request must not even start a KV call. A timed-out mint
+// cannot fall through to verification or issue a second write.
+{
+  const { requestBindings } = await import("../site/functions/_deadline.js");
+  let writes = 0, reads = 0;
+  const mock = { ...env, PREFS_TOKENS: {
+    get: () => { reads++; return new Promise(() => {}); },
+    put: () => { writes++; return new Promise(() => {}); },
+  } };
+  const expiredRequest = requestBindings(mock, 0);
+  assert.equal((await tokens.verifyPrefsToken(expiredRequest, manage)).reason, "unavailable");
+  await assert.rejects(tokens.mintPrefsToken(expiredRequest, { email: EMAIL }), /write failed/);
+  assert.deepEqual([reads, writes], [0, 0]);
+  await assert.rejects(tokens.mintPrefsToken(requestBindings(mock, 100), {email: EMAIL}), /write failed/);
+  assert.equal((await tokens.verifyPrefsToken(requestBindings(mock, 100), manage)).reason, "unavailable");
+  assert.deepEqual([reads, writes], [1, 1]);
+}

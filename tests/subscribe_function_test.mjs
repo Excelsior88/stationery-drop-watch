@@ -522,3 +522,26 @@ assert.deepEqual(activeOk, inactiveOk);
 assert.equal(activeOk.ok, true);
 
 console.log("subscribe function: all checks passed");
+
+// Body reads share the same deadline as the upstream headers. No blind retries.
+{
+  const { requestBindings, boundedFetch } = await import("../site/functions/_deadline.js");
+  const { kitRequest } = await import("../site/functions/api/_sdw-tags.js");
+  const original = globalThis.fetch;
+  const seen = [];
+  try {
+    globalThis.fetch = async (url, init) => {
+      seen.push(init.signal);
+      return { status: 201, text: () => new Promise(() => {}) };
+    };
+    const env = requestBindings({ KIT_API_KEY: "fake" }, 30);
+    await assert.rejects(kitRequest(env, "POST", "/tags/1/subscribers/7", {}), { name: "TimeoutError" });
+    assert.equal(seen[0].aborted, true);
+    await assert.rejects(kitRequest(requestBindings({}, 0), "GET", "/subscribers"), { name: "TimeoutError" });
+    assert.equal(seen.length, 1);
+    globalThis.fetch = async (_, init) => { seen.push(init.signal); return new Promise(() => {}); };
+    await assert.rejects(boundedFetch(requestBindings({}, 30), "https://example.test/verify", { method: "POST" }, r => r.json()), { name: "TimeoutError" });
+    assert.equal(seen.length, 2);
+    assert.equal(seen[1].aborted, true);
+  } finally { globalThis.fetch = original; }
+}
