@@ -21074,5 +21074,24 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T22:05:34+00:00",
+  "store_id": "bobo",
+  "store": "Bobo Design Studio",
+  "label": "HON A6 · V&A Series: Vine",
+  "url": "https://bobodesignstudio.com/products/hobonichi-techo-2027-hon-a6-the-v7a-series-vine",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T21:58:02+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Spring Leaf",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-spring-leaf-softcover?variant=44083463979107",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
