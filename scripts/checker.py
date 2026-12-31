@@ -18,6 +18,7 @@ records no price, so pages can say "see price at the shop" instead of guessing.
 """
 import json, os, re, shutil, subprocess, sys, tempfile, time, threading, datetime as dt
 from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, urlunparse
 import requests
@@ -706,13 +707,75 @@ def shop_currency(h, base):
     except Exception:
         return None
 
-def classify_html(html):
-    """Fallback: schema.org availability in JSON-LD / microdata."""
-    m = re.findall(r'schema\.org/(InStock|OutOfStock|SoldOut|PreOrder|BackOrder|LimitedAvailability)', html)
-    if not m: return None
-    if "PreOrder" in m or "BackOrder" in m: return "preorder"
-    if "InStock" in m or "LimitedAvailability" in m: return "in_stock"
-    return "sold_out"
+class _ProductMarkup(HTMLParser):
+    """Read JSON-LD only. A badge, recommendation, comment or JS string cannot prove stock."""
+    def __init__(self):
+        super().__init__()
+        self.reading = False
+        self.products = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            self.reading = (dict(attrs).get("type") or "").lower() == "application/ld+json"
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.reading = False
+
+    def handle_data(self, text):
+        if not self.reading:
+            return
+        try:
+            data = json.loads(text)
+        except (ValueError, RecursionError):
+            return
+        for node in data if isinstance(data, list) else [data]:
+            if not isinstance(node, dict) or node.get("@context") not in (
+                    "https://schema.org", "https://schema.org/", "http://schema.org", "http://schema.org/"):
+                continue
+            nodes = node.get("@graph", [node])
+            if isinstance(nodes, list):
+                self.products.extend(p for p in nodes if isinstance(p, dict) and p.get("@type") == "Product")
+
+
+def classify_html(page, product):
+    """Use only explicit offers for the requested listing on its own product page."""
+    target = canonical_stock_url(product["url"])
+    base = target.split("?")[0]
+    vid = product.get("variant_id")
+    if vid is not None and (type(vid) is not int or vid < 1):
+        return None
+    if target != (f"{base}?variant={vid}" if vid else base):
+        return None
+    if (page.status_code != 200 or canonical_stock_url(getattr(page, "url", "")) != base
+            or page.headers.get("content-type", "").split(";")[0].strip().lower() != "text/html"):
+        return None
+    parser = _ProductMarkup()
+    parser.feed(page.text)
+    parser.close()
+    states = set()
+    availability = {"InStock": "in_stock", "LimitedAvailability": "in_stock", "PreOrder": "preorder",
+                    "BackOrder": "preorder", "OutOfStock": "sold_out", "SoldOut": "sold_out"}
+    for item in parser.products:
+        if item.get("url") != base:
+            continue
+        offers = item.get("offers")
+        for offer in offers if isinstance(offers, list) else [offers]:
+            if not isinstance(offer, dict) or offer.get("@type") != "Offer":
+                return None
+            link = offer.get("url")
+            if link != target:
+                if vid and isinstance(link, str) and re.fullmatch(re.escape(base) + r"\?variant=[1-9][0-9]*", link):
+                    continue  # another specific option of this product
+                return None
+            value = offer.get("availability")
+            if not isinstance(value, str):
+                return None
+            status = availability.get(re.sub(r"^https?://schema\.org/", "", value))
+            if status is None:
+                return None
+            states.add(status)
+    return states.pop() if len(states) == 1 else None
 
 # ---- gone listings (dead links) --------------------------------------------------------------------
 # A Shopify listing whose page AND .js both answer 404/410 is "gone": the shop took the product down or the URL was
@@ -770,10 +833,17 @@ def mismatch_flags(source_title, cand_title):
     flags = []
     ea, eb = {_EDITION[t] for t in a if t in _EDITION}, {_EDITION[t] for t in b if t in _EDITION}
     if ea and eb and ea != eb: flags.append("edition differs")
-    sa, sb = {t for t in a if t in ("a5", "a6", "mega")}, {t for t in b if t in ("a5", "a6", "mega")}
-    if sa != sb: flags.append("size differs")
-    for kind in ("weeks", "cover"):
-        if (kind in a) != (kind in b): flags.append("product type differs"); break
+    for values, field in (({"a4", "a5", "a6", "b5", "b6", "mega"}, "size"),
+                          ({"hardcover", "softcover", "flexcover"}, "binding"),
+                          ({"squared", "dotted", "lined", "plain"}, "ruling")):
+        if a & values != b & values:
+            flags.append(f"{field} differs")
+    if {t for t in a if re.fullmatch("20[0-9]{2}", t)} != {t for t in b if re.fullmatch("20[0-9]{2}", t)}:
+        flags.append("year differs")
+    for kind in ("weeks", "cover", "planner", "notebook"):
+        if (kind in a or kind + "s" in a) != (kind in b or kind + "s" in b):
+            flags.append("product type differs")
+            break
     return flags
 
 def shopify_catalog(store, host=None, pages=CANDIDATE_PAGES):
@@ -796,9 +866,15 @@ def shopify_catalog(store, host=None, pages=CANDIDATE_PAGES):
 
 def find_candidates(store, row, catalog, limit=CANDIDATE_MAX):
     """Suggested replacement URLs for one gone row, best first. Pure: `catalog` is a list of Shopify product dicts.
-    A JAN/SKU/barcode match is strongest; otherwise every word of the design name must be in the title or handle.
+    A variant must keep its exact ID. Otherwise match JAN/SKU/barcode or every design word.
     Candidates that are already tracked at this shop, or are the dead URL, are left out. Never auto-applied."""
     base = store["url"].rstrip("/")
+    query = urlparse(row["url"]).query
+    if query and not re.fullmatch(r"variant=[1-9][0-9]*", query):
+        return []
+    if "variant_id" in row and query != f"variant={row['variant_id']}":
+        return []
+    variant = query.removeprefix("variant=")
     jan = listing_jan(row["url"])
     design = listing_design(row.get("label"))
     dtoks = set(design.split())
@@ -807,21 +883,41 @@ def find_candidates(store, row, catalog, limit=CANDIDATE_MAX):
     stoks = set(_tokens(src))
     found = []
     for p in catalog:
-        url = f"{base}/products/{p.get('handle')}"
+        handle = p.get("handle")
+        if not isinstance(handle, str) or not re.fullmatch(r"[\w-]+", handle):
+            continue
+        url = f"{base}/products/{handle}"
         if url == row["url"].split("?")[0] or url in tracked:
             continue
-        ids = {str(v.get(k) or "").strip() for v in p.get("variants", []) for k in ("sku", "barcode")}
+        variants = p.get("variants") or []
+        if not isinstance(variants, list) or any(not isinstance(v, dict) for v in variants):
+            continue
+        if not isinstance(p.get("title") or "", str):
+            continue
+        ids = {str(v.get(k) or "").strip() for v in variants for k in ("sku", "barcode")}
         title = re.sub(r"<[^>]+>", "", p.get("title") or "")
         ttoks = set(_tokens(title + " " + (p.get("handle") or "")))
-        if jan and jan in ids:
+        evidence = {}
+        if variant:
+            variants = [v for v in variants if str(v.get("id")) == variant]
+            if len(variants) != 1 or type(variants[0].get("available")) is not bool:
+                continue
+            url += f"?variant={variant}"
+            evidence["variant_id"] = variant
+            how = "variant ID match"
+        elif jan and jan in ids:
+            evidence["jan"] = jan
             how = "JAN/SKU match"
         elif dtoks and dtoks <= ttoks:
             how = "design name match"
         else:
             continue
+        flags = mismatch_flags(src, title)
+        if how == "design name match" and title and not (stoks & ttoks) - dtoks:
+            flags.append("only design words match")
         score = len(stoks & set(_tokens(title))) / max(1, len(stoks | set(_tokens(title))))
-        found.append(dict(url=url, title=title, available=any(v.get("available") for v in p.get("variants", [])),
-                          matched_on=how, flags=mismatch_flags(src, title), _s=(how == "JAN/SKU match", -len(mismatch_flags(src, title)), score)))
+        found.append(dict(url=url, title=title, available=any(v.get("available") is True for v in variants),
+                          matched_on=how, flags=flags, **evidence, _s=(how == "JAN/SKU match", -len(flags), score)))
     found.sort(key=lambda c: c["_s"], reverse=True)
     for c in found: c.pop("_s")
     return found[:limit]
@@ -931,32 +1027,39 @@ def check_shopify_store(store, host=None, *, progress=None):
                    **({"section": p["section"]} if p.get("section") else {}))
         try:
             vid = p.get("variant_id")   # optional: track one size/paper option, not the whole product
-            r = h.get(p["url"].split("?")[0] + ".js"); rec["checked_at"] = now()
-            if r.ok and r.headers.get("content-type", "").startswith(("application/json", "text/javascript", "application/javascript")):
-                js = r.json()
-                res = classify_shopify_variant(js, vid) if vid else classify_shopify(js)
-                if res:
-                    st, a, t, title = res
-                    rec.update(status=st, available_variants=a, total_variants=t, title=title, method="shopify .js variant" if vid else "shopify .js")
-                    pr = shopify_price(js, vid) if currency == "USD" else None
-                    if pr:
-                        rec.update(currency="USD", price_cents=pr[0], **({"price_max_cents": pr[1]} if pr[1] != pr[0] else {}))
-                    if not vid and named_variants_disagree(js):
-                        rec["error"] = "named variants do not share one availability"
-                else:
-                    rec["error"] = f"variant {vid} no longer on this product"
-            elif vid:
-                rec["error"] = f"HTTP {r.status_code} on .js"  # page markup can't say which size is in stock
-                if r.status_code in GONE_CODES:
-                    r2 = h.get(p["url"].split("?")[0]); rec["checked_at"] = now()
-                    if r2.status_code in GONE_CODES: rec["gone_now"] = True
+            query = urlparse(p["url"]).query
+            if ((vid is not None and (type(vid) is not int or vid < 1))
+                    or (query and (not vid or query != f"variant={vid}"))):
+                reason = (f"variant {vid} does not match the listing URL"
+                          if type(vid) is int and vid > 0 else "variant ID missing or invalid")
+                rec.update(checked_at=now(), error=reason)
             else:
-                r2 = h.get(p["url"]); rec["checked_at"] = now()
-                st = classify_html(r2.text) if r2.ok else None
-                if st: rec.update(status=st, method="html schema.org")
+                r = h.get(p["url"].split("?")[0] + ".js"); rec["checked_at"] = now()
+                if r.ok and r.headers.get("content-type", "").startswith(("application/json", "text/javascript", "application/javascript")):
+                    js = r.json()
+                    res = classify_shopify_variant(js, vid) if vid else classify_shopify(js)
+                    if res:
+                        st, a, t, title = res
+                        rec.update(status=st, available_variants=a, total_variants=t, title=title, method="shopify .js variant" if vid else "shopify .js")
+                        pr = shopify_price(js, vid) if currency == "USD" else None
+                        if pr:
+                            rec.update(currency="USD", price_cents=pr[0], **({"price_max_cents": pr[1]} if pr[1] != pr[0] else {}))
+                        if not vid and named_variants_disagree(js):
+                            rec["error"] = "named variants do not share one availability"
+                    else:
+                        rec["error"] = f"variant {vid} no longer on this product"
+                elif r.status_code in (401, 403, 429, 503) or (vid and r.status_code not in GONE_CODES):
+                    rec["error"] = f"HTTP {r.status_code} on .js"
                 else:
-                    rec["error"] = f"HTTP {r.status_code} on .js, HTTP {r2.status_code} on page, no availability markup"
-                    if r.status_code in GONE_CODES and r2.status_code in GONE_CODES: rec["gone_now"] = True
+                    # The same page request already used to distinguish a missing endpoint from a gone page.
+                    r2 = h.get(p["url"].split("?")[0] if vid else p["url"]); rec["checked_at"] = now()
+                    st = classify_html(r2, p)
+                    if st:
+                        rec.update(status=st, method="html schema.org variant" if vid else "html schema.org")
+                    else:
+                        reason = "no matching variant offer" if vid else "no unambiguous product offer"
+                        rec["error"] = f"HTTP {r.status_code} on .js, HTTP {r2.status_code} on page, {reason}"
+                        if r.status_code in GONE_CODES and r2.status_code in GONE_CODES: rec["gone_now"] = True
         except Exception as e:
             rec["checked_at"] = now(); rec["error"] = failure_reason(e)
         out.append(rec)
