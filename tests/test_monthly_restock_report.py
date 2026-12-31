@@ -33,7 +33,7 @@ class MonthlyRestockReportTests(unittest.TestCase):
     def test_issue_title_and_description_are_the_approved_strings(self):
         self.assertIn("<title>November 2026 Restock Report: Sellout Speed · Drop Watch</title>", self.issue)
         self.assertIn(
-            'content="November 2026: 110 restocks across tracked stationery shops. The median restock sold out in 2.75 hours, and 35% were gone within an hour."',
+            'content="In November 2026, 110 restocks began. For the 94 cycles that ended that month, the median time in stock was 2.75 hours and 35% ended within an hour."',
             self.issue,
         )
         self.assertIn("<h1>November 2026 Restock Report</h1>", self.issue)
@@ -76,7 +76,7 @@ class MonthlyRestockReportTests(unittest.TestCase):
         self.assertIn("never ranked against each other", self.hub)
         self.assertIn('href="/reports/2026-11/"', self.hub)
         self.assertRegex(self.hub, r'<a href="/reports/2026-11/"><strong>Issue #1')
-        self.assertIn("110 restocks, 2.75 h median time in stock, 35% gone within 1 hour", self.hub)
+        self.assertIn("110 restocks began. Of the 94 cycles that ended, 35% closed within 1 hour. Median time in stock was 2.75 h", self.hub)
         self.assertIn("Issue #2 (December 2026) will follow in early January.", self.hub)
         self.assertEqual(ld_types(self.hub), ["BreadcrumbList", "CollectionPage", "Dataset"])
         self.assertEqual(self.hub.count("kit-signup-form"), 0)
@@ -136,7 +136,7 @@ class MonthlyRestockReportTests(unittest.TestCase):
              "encodingFormat": "application/json",
              "contentUrl": "https://raw.githubusercontent.com/Excelsior88/stationery-drop-watch-datasets/main/2026-11/sdw-restock-summary-2026-11.json"},
             {"@type": "DataDownload",
-             "name": "November 2026 anonymized restock events (CSV)",
+             "name": "November 2026 restock events with shop names omitted (CSV)",
              "encodingFormat": "text/csv",
              "contentUrl": "https://raw.githubusercontent.com/Excelsior88/stationery-drop-watch-datasets/main/2026-11/sdw-restock-events-2026-11.csv"},
         ])
@@ -150,7 +150,12 @@ class MonthlyRestockReportTests(unittest.TestCase):
             self.assertIn(needle.split()[0], html.unescape(self.issue))
         self.assertIn("350 status changes", html.unescape(self.issue))
         self.assertIn("110 of them restocks", html.unescape(self.issue))
-        self.assertIn("94", html.unescape(self.issue))
+        self.assertIn("93 sold out in November", self.issue)
+        self.assertIn("One more began in October", self.issue)
+        self.assertIn("all 94 cycles that ended in November", self.issue)
+        self.assertIn("may identify shops", self.issue)
+        self.assertNotIn("±30 minutes", self.issue)
+        self.assertNotIn("anonymized", self.issue)
         self.assertIn("2.75 h", html.unescape(self.issue))
         cite = ("Source: Stationery Drop Watch LLC, Monthly Restock Report — November 2026 "
                 "(https://stationerydropwatch.com/reports/2026-11/). "
@@ -160,7 +165,7 @@ class MonthlyRestockReportTests(unittest.TestCase):
         self.assertIn("Creative Commons Attribution 4.0 International (CC BY 4.0)", self.issue)
         cite_block = re.search(r'<section class="card" id="cite-this-data">(.*?)</section>', self.issue, re.S).group(1)
         self.assertIn('href="https://github.com/Excelsior88/stationery-drop-watch-datasets/tree/main/2026-11"', cite_block)
-        self.assertIn("Download the anonymized November 2026 CSV and JSON dataset on", html.unescape(cite_block))
+        self.assertIn("Download the November 2026 CSV and JSON dataset on", html.unescape(cite_block))
         self.assertNotIn("changes.json", cite_block)
         self.assertNotIn("stock.json", cite_block)
 
