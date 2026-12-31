@@ -404,3 +404,36 @@ python() {
     assert child.returncode != 0
     assert "--live-ready stock" in log.read_text()
     assert "deliver_webhook" not in log.read_text()
+
+
+def test_handoff_precedes_optional_row_processing_and_survives_spool_failure(fixture):
+    f = fixture
+    def finish(store, rows):
+        rows[0]["finished"] = True
+        return rows
+
+    rows = f.batch["rows"]
+    wrapped = shop_scan.checkpoint_writer(f.scan / "shops", f.stores["stores"], START, finish)
+    assert wrapped(f.fast, rows)[0]["finished"]
+    assert "finished" not in cp.read(f.scan / "shops/0.json")["rows"][0]
+    failed = shop_scan.checkpoint_writer(f.scan / "absent", f.stores["stores"], START, finish)
+    assert failed(f.fast, copy.deepcopy(rows))[0]["finished"]
+
+
+def test_failed_webhook_keeps_id_and_attempt_at_join(fixture):
+    f = fixture
+    events = [c for c, _ in save(f)]
+
+    def unavailable(req, timeout):
+        raise TimeoutError("offline")
+
+    ok, _, _ = delivery.deliver(alerts.webhook_body(events, AT), "https://fixture.invalid", "fake",
+                                pending_path=cp.PENDING, opener=unavailable, sleeper=lambda _: None)
+    assert not ok
+    complete(f, events)
+    cp.finish(f.scan)
+    attempts = cp.read(cp.PENDING)["events"]
+    assert all(e["attempts"] > 0 for e in attempts)
+    assert [e["id"] for e in attempts] == [alerts.event_id(c) for c in events]
+    assert alerts.recheck_pending(delivery.pending_changes(cp.PENDING), cp.PENDING) == [
+        dict(c, id=alerts.event_id(c)) for c in events]

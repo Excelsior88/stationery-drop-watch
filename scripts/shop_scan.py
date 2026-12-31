@@ -19,10 +19,30 @@ def pages(store, inks):
     return len(urls) + 1  # currency
 
 
+def checkpoint_writer(spool, stores, started, finish):
+    """Hand off an immutable shop observation before any other processing."""
+    slots = {s["id"]: i for i, s in enumerate(stores)}
+
+    def write(store, rows):
+        # The foreground job sees either a complete shop or nothing.
+        # A missing handoff must never block the full scan.
+        try:
+            tmp = Path(spool) / f"{slots[store['id']]}.tmp"
+            tmp.write_text(json.dumps({"started": started, "rows": rows}))
+            tmp.replace(tmp.with_suffix(".json"))
+        except (OSError, ValueError, TypeError):
+            print("::warning::Shop handoff unavailable. Using the complete scan.")
+        return finish(store, rows) if finish is not None else rows
+
+    return write
+
+
 def schedule(stores, by):
     active = [s for s in stores if not s.get("link_only") and s["platform"] in ("shopify", "hobonichi")]
     # Refuse configuration aliases before opening a session. A second store ID
     # for the same host must never start a second independent request clock.
+    if len({s["id"] for s in active}) != len(active):
+        raise ValueError("duplicate shop id")
     seen = set()
     for s in active:
         host = urlparse(checker.store_host_base(s)).hostname.lower().removeprefix("www.")
@@ -38,7 +58,7 @@ def schedule(stores, by):
     return sorted(active, key=lambda s: (s["platform"] != "hobonichi", -pages(s, by.get(s["id"], []))))
 
 
-def collect(cfg, started, stage):
+def collect(cfg, started, stage, finish_stock=None):
     stage.unlink(missing_ok=True)
     try:
         ink_cfg, _, by, _, _ = ink_tracker.plan()
@@ -47,10 +67,8 @@ def collect(cfg, started, stage):
         ink_cfg, by = None, {}
     stores = cfg["stores"]
     ordered = schedule(stores, by)
-    spool = os.environ.get("SDW_SHOP_RESULTS")
-    slots = {s["id"]: i for i, s in enumerate(stores)}
-    if len(slots) != len(stores):
-        raise ValueError("duplicate shop id")
+    if spool := os.environ.get("SDW_SHOP_RESULTS"):
+        finish_stock = checkpoint_writer(spool, stores, started, finish_stock)
 
     def scan(store):
         sid = store["id"]
@@ -64,16 +82,9 @@ def collect(cfg, started, stage):
             if not host.robots_paused and host.delay > checker.DELAY and host.delay * pages(store, by.get(sid, [])) > 20 * 60:
                 host.pause_for_rate()
             stock = checker.check_shopify_store(store, host=host)
-        if spool:
-            # The foreground job sees either a complete shop or nothing. Never
-            # block a normal scan on this optional handoff or mutate its rows.
-            try:
-                tmp = Path(spool) / f"{slots[sid]}.tmp"
-                tmp.write_text(json.dumps({"started": started, "rows": stock}))
-                tmp.replace(tmp.with_suffix(".json"))
-            except (OSError, ValueError, TypeError):
-                print("::warning::Shop handoff unavailable. Using the complete scan.")
-        if host is not None and sid in by:
+        if finish_stock is not None:
+            stock = finish_stock(store, stock)
+        if sid in by and host is not None:
             try:
                 inks = ink_tracker.check_shop(sid, store, by[sid], ink_cfg, host=host)
             except Exception as exc:
