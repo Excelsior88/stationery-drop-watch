@@ -21007,5 +21007,14 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T19:54:36+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "A5 cover · Akiko Miyakoshi: An Airport at Night",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-a5-cousin-cover-akiko-miyakoshi-an-airport-at-night",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
