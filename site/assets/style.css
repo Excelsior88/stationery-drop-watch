@@ -629,6 +629,7 @@ nav a:focus-visible,button:focus-visible,.btn:focus-visible,.btn-ghost:focus-vis
 .shop-observations>summary{padding:10px 0;min-height:44px;font-weight:600}
 .shop-observations>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .shop-observations .link-list{max-width:75ch;overflow-wrap:anywhere}
+.shop-observations a{display:inline-block;max-width:100%;padding-block:12px;min-height:44px}
 .nobr{white-space:nowrap}
 .hero{padding-bottom:6px}
 /* Homepage item search. First action under the short intro. Sans for the label, field and button. */

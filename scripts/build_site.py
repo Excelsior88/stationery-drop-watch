@@ -750,6 +750,10 @@ def listings_attr(ls):
     rows = []
     for l in ls:
         f = listing_facet(l)
+        # Ink has hundreds of rows. The filter searches both n and q, so
+        # keep the shop in n once to make room for machine-readable times.
+        if l.get("ink_id") and f["n"]:
+            f["q"] = f["q"].removeprefix(f["n"] + " ")
         rows.append("|".join((f[k] or "").replace("|", " ").replace(";", " ") for k in ("s", "st", "c", "z", "l", "n", "q")))
     return f' data-listing-facets="{E(";;".join(rows))}"'
 
@@ -2439,6 +2443,30 @@ def observation_bounds(rows):
     return sorted({min(times), max(times)}) if times else []
 
 
+def availability_observation(fname, row):
+    """Share the same evidence and freshness labels between HTML and Markdown."""
+    status = display_status(row)
+    if status == "gone_confirmed":
+        return status, "", None
+    if row.get("robots_paused"):
+        return "paused", "", None
+    checked = _parse_instant(row.get("checked_at"))
+    if status not in STATUS:
+        status = "unknown"
+    if not checked:
+        return status, "Check time unavailable", None
+    if status == "unknown":
+        return status, "Attempted", checked
+    ink = fname == INK_SLUG + "/"
+    started = _parse_instant((INK_STOCK if ink else stock).get("run_started"))
+    # A checkpoint reuses the last complete run's bounds. Individual variants
+    # at one shop can fall on opposite sides of that boundary.
+    prior_end = _parse_instant(stock.get("run_finished")) if not ink and "checkpoint_shops" in stock else None
+    previous = ((started and checked < started) or (ink and INK_CARRIED)
+                or (prior_end and checked <= prior_end))
+    return status, "Previous observation" if previous else "Observed", checked
+
+
 def availability_details(fname, rows):
     # Cloudflare's HTML conversion omits noscript, including every Hobonichi shop row.
     # Keep an accessible summary and a direct link to all variants outside that block.
@@ -2447,15 +2475,32 @@ def availability_details(fname, rows):
         shops[row["store"]].append(row)
     items = []
     for shop, listings in sorted(shops.items()):
-        counts = collections.Counter(map(display_status, listings))
-        tally = ", ".join(f"{counts[k]} {label.lower()}" for k, label in STATUS.items()
-                          if counts[k] and k != "gone_confirmed")
-        if counts["gone_confirmed"]:
-            tally = ", ".join(filter(None, (tally, unavailable_count(counts["gone_confirmed"]))))
-        bounds = observation_bounds(listings)
-        stamp = " to ".join(dict.fromkeys(fmt_et(t.isoformat()) for t in bounds))
-        when = f" Observed {stamp}." if stamp else ""
-        items.append(f"<li><strong>{E(shop)}</strong> · {E(tally)}.{when}</li>")
+        groups = collections.defaultdict(collections.Counter)
+        times = collections.defaultdict(list)
+        for row in listings:
+            status, kind, checked = availability_observation(fname, row)
+            successful = kind in ("Observed", "Previous observation")
+            group = kind if successful else ""
+            groups[group][status] += 1
+            if successful:
+                times[group].append(checked)
+        parts = []
+        for group in ("Observed", "Previous observation", ""):
+            counts = groups[group]
+            if not counts:
+                continue
+            labels = [f"{counts[k]} {label.lower()}" for k, label in STATUS.items()
+                      if counts[k] and k != "gone_confirmed"]
+            if counts["paused"]:
+                labels.append(f'Check paused ({counts["paused"]})')
+            if counts["gone_confirmed"]:
+                labels.append(unavailable_count(counts["gone_confirmed"]))
+            parts.append(E(", ".join(labels)) + ".")
+            if group:
+                bounds = sorted({min(times[group]), max(times[group])})
+                stamp = " to ".join(time_tag(t.isoformat()) for t in bounds)
+                parts.append(f"{group} {stamp}.")
+        items.append(f'<li><strong>{E(shop)}</strong> · {" ".join(parts)}</li>')
     notice = availability_notice(fname)
     lead = f"{E(notice)} " if notice else ""
     href = url_for(availability_path(fname))
@@ -2480,16 +2525,11 @@ def _md_shop(row):
         return shop
     # Angle brackets protect parentheses in shop URLs. Escape entity syntax without
     # re-encoding query parameters (some identify the exact variant).
-    return f'[{shop}](<{url.replace("&", "&amp;")}>)'
+    url = re.sub(r"&(?=#?\w+;)", "&amp;", url)
+    return f'[{shop}](<{url}>)'
 
 
 def availability_markdown(fname, name, rows):
-    ink = fname == INK_SLUG + "/"
-    source = INK_STOCK if ink else stock
-    started = _parse_instant(source.get("run_started"))
-    # The checkpoint reuses the last complete run's bounds. Only individual new
-    # rows after that run's end have been checked again, even at the same shop.
-    prior_end = _parse_instant(stock.get("run_finished")) if not ink and "checkpoint_shops" in stock else None
     counts = stock_answer_counts(rows)
     lines = [f"# {name} · Stock by shop", "", f"[Stationery Drop Watch]({url_for(fname)})", ""]
     notice = availability_notice(fname)
@@ -2503,21 +2543,11 @@ def availability_markdown(fname, name, rows):
         parts = dict.fromkeys(x for x in (row.get("ink"), row.get("label"),
                                           row.get("color"), row.get("title")) if x)
         product = " · ".join(_md_text(p) for p in parts)
-        status = display_status(row)
-        label = STATUS.get(status, STATUS["unknown"])
-        checked = _parse_instant(row.get("checked_at"))
-        if status == "gone_confirmed":
-            stamp = ""
-        elif row.get("robots_paused"):
-            label, stamp = "Check paused", ""
-        elif not checked:
-            stamp = " · Check time unavailable"
-        elif status == "unknown" or status not in STATUS:
-            stamp = f" · Attempted {checked.isoformat()}"
-        else:
-            earlier = ((started and checked < started) or (ink and INK_CARRIED)
-                       or (prior_end and checked <= prior_end))
-            stamp = f' · {"Previous observation" if earlier else "Observed"} {checked.isoformat()}'
+        status, kind, checked = availability_observation(fname, row)
+        label = "Check paused" if status == "paused" else STATUS[status]
+        stamp = f" · {kind}" if kind else ""
+        if checked:
+            stamp += " " + checked.isoformat()
         lines.append(f"- {product} — {_md_shop(row)} — **{label}**{stamp}")
     return "\n".join(lines) + "\n"
 

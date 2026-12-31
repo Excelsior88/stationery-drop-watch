@@ -81,9 +81,9 @@ def test_checkpoint_distinguishes_individual_variants_even_at_the_same_shop(monk
                            title="English edition", url="https://example.org/p(a)?variant=11&size=b"),
     ])
     assert "scan is in progress" in md
-    assert "Bow & Tie · Japanese edition" in md and "variant=22&amp;size=b" in md
+    assert "Bow & Tie · Japanese edition" in md and "variant=22&size=b" in md
     assert "**In stock** · Previous observation 2026-12-30T20:10:00+00:00" in md
-    assert "English edition" in md and "variant=11&amp;size=b" in md
+    assert "English edition" in md and "variant=11&size=b" in md
     assert "**Preorder** · Observed 2026-12-30T15:11:00-05:00" in md
 
 
@@ -124,3 +124,49 @@ def test_calendar_points_to_verified_stock_without_promising_a_restock_date():
     assert "no single date" in answer
     for dest in ("hobonichi-techo-2027-original-a6", "hobonichi-techo-2027-cousin-a5", "hobonichi-weeks-2027"):
         assert f'href="/{dest}/"' in answer
+
+
+def test_paused_shop_is_distinct_from_a_failed_check_in_html_and_markdown():
+    paused = listing(status="unknown", robots_paused=True)
+    html = site.availability_details(site.HOBO_TRACKER, [paused])
+    assert "Check paused" in html and "couldn" not in html.lower()
+    assert "Observed " not in html and "<time" not in html
+    md = site.availability_markdown(site.HOBO_TRACKER, "Weeks", [paused])
+    assert "**Check paused**" in md and "Attempted" not in md
+    mixed = site.availability_details(site.HOBO_TRACKER, [paused, listing(status="unknown")])
+    assert "Check paused" in mixed and "1 couldn" in mixed and "2 couldn" not in mixed
+
+
+def test_checkpoint_shop_splits_previous_from_new_observations(monkeypatch):
+    old = "2026-12-30T20:10:00+00:00"
+    new = "2026-12-30T20:11:00+00:00"
+    monkeypatch.setattr(site, "stock", dict(run_started="2026-12-30T20:00:00Z",
+                                          run_finished=old, checkpoint_shops=["test"]))
+    earlier = listing(checked_at=old)
+    html = site.availability_details(site.HOBO_TRACKER, [earlier])
+    assert "Previous observation" in html and "Observed " not in html
+    mixed = site.availability_details(site.HOBO_TRACKER,
+                                      [earlier, listing(status="preorder", checked_at=new)])
+    assert re.search(r'Previous observation <time [^>]*datetime="' + re.escape(old) + '"', mixed)
+    assert re.search(r'Observed <time [^>]*datetime="' + re.escape(new) + '"', mixed)
+    assert mixed.count("<time ") == 2
+    assert "1 preorder" in mixed and "1 in stock" in mixed
+
+
+def test_carried_ink_shop_has_no_fresh_observation_even_within_ink_run(monkeypatch):
+    monkeypatch.setattr(site, "INK_CARRIED", True)
+    monkeypatch.setattr(site, "INK_STOCK", {"run_started": "2026-12-30T20:00:00Z"})
+    monkeypatch.setattr(site, "stock", {"checkpoint_shops": ["test"]})
+    for checkpoint in (True, False):
+        if not checkpoint:
+            monkeypatch.delitem(site.stock, "checkpoint_shops")
+        html = site.availability_details(site.INK_SLUG + "/", [listing()])
+        assert "Previous observation" in html and "Observed " not in html
+        assert 'datetime="2026-12-30T20:10:00+00:00"' in html
+
+
+def test_ink_filter_keeps_shop_title_and_variant_once_in_search_payload():
+    row = listing(ink_id="ink", store="Example Pens", title="Bottle", label="Cobalt")
+    fields = unescape(site.listings_attr([row])).split('"')[1].split("|")
+    assert fields[5] == "Example Pens"
+    assert fields[6] == "Bottle Cobalt"
