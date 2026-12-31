@@ -20741,5 +20741,24 @@
   "section": "tomoe",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T06:03:37+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Sage",
+  "url": "https://laywines.com/products/leuchtturm1917-weekly-planner-notebook-pocket-a6-softcover-2027?variant=55508167917867",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T05:52:20+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weeks · Moomin: At the Table",
+  "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-moomin-at-the-table",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]

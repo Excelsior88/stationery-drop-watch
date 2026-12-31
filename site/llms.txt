@@ -176,7 +176,7 @@ As an Amazon Associate I earn from qualifying purchases.
 
 - [Guides index](https://stationerydropwatch.com/guides/): short guides for choosing and finding stationery that sells out.
 - [Monthly Restock Report](https://stationerydropwatch.com/reports/): monthly restock speed and availability from the public tracker log.
-- [November 2026 Restock Report](https://stationerydropwatch.com/reports/2026-11/): Issue #1. 110 restocks, 2.75 h median time in stock, 35% gone within 1 hour.
+- [November 2026 Restock Report](https://stationerydropwatch.com/reports/2026-11/): Issue #1. 110 restocks began. Of the 94 cycles that ended, 35% closed within 1 hour. Median time in stock was 2.75 h.
 - [Follow us](https://stationerydropwatch.com/follow/): restock alerts and planner news.
 - [Sold out everywhere](https://stationerydropwatch.com/sold-out-everywhere/): items no shop we track has in stock or on preorder, each linked to its restock page.
 - [About](https://stationerydropwatch.com/about/)
