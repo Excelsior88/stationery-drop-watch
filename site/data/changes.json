@@ -21103,5 +21103,15 @@
   "section": "tomoe",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T22:59:26+00:00",
+  "store_id": "wonder",
+  "store": "Wonder Pens",
+  "label": "Stalogy · 365 Days B6 grid notebook",
+  "url": "https://wonderpens.ca/products/stalogy-365-days-notebook-b6-slim-black-graph",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
