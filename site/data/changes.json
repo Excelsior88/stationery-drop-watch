@@ -20694,5 +20694,24 @@
   "url": "https://www.atlasstationers.com/products/hobonichi-techo-weeks-yumi-kitagishi-white-cat-wallpaper",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T00:25:00+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "HON A6 · V&A Series: Vine",
+  "url": "https://hunterpaperco.com/products/hobonichi-techo-a6-hon-2027-v-a-series-vine-january-start",
+  "from": "preorder",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T00:34:46+00:00",
+  "store_id": "auraestelle",
+  "store": "Aura Estelle (official)",
+  "label": "Aura Estelle · 2027 Magnet Daily A5 · A5 / Black",
+  "url": "https://www.auraestelle.com/products/2027-a5-daily-magnet-planner?variant=48703315017960",
+  "section": "tomoe",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
