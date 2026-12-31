@@ -1392,6 +1392,17 @@
     }
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => openLinkedDetails(true)).catch(() => {});
+  // The HTML keeps report tables keyboard accessible without JS. Skip a Tab stop
+  // when the columns fit, including after zoom, rotation or a font change.
+  if (typeof ResizeObserver !== "undefined") {
+    document.querySelectorAll(".report .table-wrap[aria-labelledby]").forEach(wrap => {
+      const update = () => { wrap.tabIndex = wrap.scrollWidth > wrap.clientWidth ? 0 : -1; };
+      const observer = new ResizeObserver(update);
+      observer.observe(wrap);
+      observer.observe(wrap.querySelector("table"));
+      update();
+    });
+  }
   // Horizontal scrollers cannot use viewport sticky, so pin only tables near the viewport.
   // IntersectionObserver keeps the nearby set; scroll only measures those tables.
   let pinQueued = 0;

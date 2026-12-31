@@ -52,6 +52,40 @@ try {
     await Promise.all([page.waitForNavigation(), action()]);
   };
 
+  // Use real Tab and arrow keys. The shop comparison and category tables have no links.
+  await page.setViewport({ width: 390, height: 844 });
+  await open("/reports/2026-11/");
+  await page.focus('.report a[href="/reports/"]');
+  for (const title of ["Official brand stores vs. independent shops", "Products that moved fastest", "Category pulse"]) {
+    await page.keyboard.press("Tab");
+    const focused = await page.evaluate(() => {
+      const el = document.activeElement;
+      return {
+        heading: document.getElementById(el.getAttribute("aria-labelledby"))?.textContent,
+        role: el.getAttribute("role"), tab: el.getAttribute("tabindex"),
+        outline: parseFloat(getComputedStyle(el).outlineWidth) >= 2,
+        scrollable: el.scrollWidth > el.clientWidth,
+      };
+    });
+    assert.deepEqual(focused, { heading: title, role: "region", tab: "0", outline: true, scrollable: true });
+    await page.keyboard.press("ArrowRight");
+    await page.waitForFunction(() => document.activeElement.scrollLeft > 0);
+    await page.keyboard.press("ArrowLeft");
+    await page.waitForFunction(() => document.activeElement.scrollLeft === 0);
+    assert.equal(await page.evaluate(() => window.scrollX), 0);
+    if (title === "Products that moved fastest") {
+      await page.keyboard.press("Tab");
+      assert.equal(await page.evaluate(() => document.activeElement === document.querySelector(".report-table a")), true);
+      await page.$$eval(".report-table a", links => links.at(-1).focus());
+    }
+  }
+  await page.keyboard.press("Tab");
+  assert.equal(await page.evaluate(() => document.activeElement.matches(".report a") && !document.activeElement.closest("table")), true);
+  await page.setViewport({ width: 1366, height: 844 });
+  await page.waitForFunction(() => !document.querySelector('.report .table-wrap[tabindex="0"]'));
+  await page.setViewport({ width: 390, height: 844 });
+  await page.waitForFunction(() => document.querySelectorAll('.report .table-wrap[tabindex="0"]').length === 3);
+
   for (const width of [390, 1280]) {
     await page.setViewport({ width, height: 844 });
     await open("/");
@@ -174,6 +208,11 @@ try {
   assert.equal(await page.$eval("#f-q", el => el.value), "weeks");
   assert.equal(await page.$("#rows-static"), null);
   await page.setJavaScriptEnabled(false);
+  await page.goto(origin + "/reports/2026-11/");
+  assert.ok(await page.$$eval(".report .table-wrap", wraps => {
+    const wide = wraps.filter(w => w.scrollWidth > w.clientWidth);
+    return wide.length >= 2 && wide.every(w => w.tabIndex === 0 && document.getElementById(w.getAttribute("aria-labelledby")));
+  }));
   await page.goto(origin + index.trackers.h.u);
   assert.ok(await page.$eval("#filters", el => el.offsetHeight === 0));
   assert.ok(await page.$("#rows .fam-block"));

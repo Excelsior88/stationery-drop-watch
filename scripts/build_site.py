@@ -9061,11 +9061,12 @@ def report_dataset_ld(*, same_as, distribution=None):
     return data
 
 
-def report_table(headers, rows):
+def report_table(headers, rows, *, labelled_by=None):
     """A stock-styled table for a monthly report. rows are lists of already-safe HTML cells."""
     head = "".join(f"<th>{h}</th>" for h in headers)
     body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows)
-    return f'<div class="table-wrap"><table class="stock report-table"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+    region = f' role="region" aria-labelledby="{E(labelled_by)}" tabindex="0"' if labelled_by else ""
+    return f'<div class="table-wrap"{region}><table class="stock report-table"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
 def report_hbar(label, value, width, fill, note=""):
@@ -9106,11 +9107,13 @@ def build_report_november():
         ("Time in stock", "Cycles", "Share of 94"),
         (("1 hour or less", "33", "35.1%"),
          ("4 hours or less", "57", "60.6%"),
-         ("24 hours or less", "76", "80.9%")))
+         ("24 hours or less", "76", "80.9%")),
+        labelled_by="report-speed")
     groups = report_table(
         ("Group", "Cycles", "Median time in stock", "Gone within 1 hour", "Gone within 24 hours"),
         (("Official brand stores", "64", "1.95 h", "40.6%", "92.2%"),
-         ("Independent shops (combined)", "30", "20.11 h", "23.3%", "56.7%")))
+         ("Independent shops (combined)", "30", "20.11 h", "23.3%", "56.7%")),
+        labelled_by="report-stores")
     products = report_table(
         ("Product", "Cycles", "Median time in stock", "Fastest sellout"),
         (('<a href="/hobonichi-weeks-2027/starlight/">Weeks · tanakadaisuke: Starlight</a>', "7", "30 min", "under 30 min"),
@@ -9121,14 +9124,16 @@ def build_report_november():
          ('<a href="/hobonichi-weeks-2027/leather-forest-green/">Weeks · Leather: Forest Green</a>', "4", "2.75 h", "under 30 min"),
          ('<a href="/dot-grid-journal-restock-tracker/archer-and-olive-storybook-plum/">Storybook in Plum · dot grid</a>', "4", "3 h", "1.9 h"),
          ('<a href="/hobonichi-techo-2027-covers/yoshie-watanabe-petit-bloom-a6/">A6 cover · Yoshie Watanabe: Petit Bloom</a>', "5", "3.5 h", "1.5 h"),
-         ('<a href="/dot-grid-journal-restock-tracker/archer-and-olive-songbird-blue/">Songbird in Blue · dot grid</a>', "3", "18 h", "15.5 h")))
+         ('<a href="/dot-grid-journal-restock-tracker/archer-and-olive-songbird-blue/">Songbird in Blue · dot grid</a>', "3", "18 h", "15.5 h")),
+        labelled_by="report-products")
     categories = report_table(
         ("Category", "Restocks", "Cycles", "Median time in stock", "Gone within 1 hour"),
         (("Hobonichi Weeks &amp; Weeks Mega", "71", "62", "1.5 h", "43.5%"),
          ("Hobonichi covers", "17", "15", "3.5 h", "33.3%"),
          ("Dot grid journals", "17", "11", "15.5 h", "0%"),
          ("Hobonichi HON", "5", "5", "too few cycles to report", ""),
-         ("Hobonichi books &amp; calendars", "0", "1", "too few cycles to report", "")))
+         ("Hobonichi books &amp; calendars", "0", "1", "too few cycles to report", "")),
+        labelled_by="report-categories")
     body = f"""
 <article class="prose report">
 {crumbs((REPORTS_SLUG + "/", "Reports"), (fname, "November 2026"))}
@@ -9143,20 +9148,20 @@ def build_report_november():
 </div>
 <p>Our checker logged 350 status changes in November, 110 of them restocks. We could follow 94 of those restocks until they sold out again; each is a restock-to-sellout cycle, and the speed numbers below use them.</p>
 <p>61% of cycles were gone within 4 hours and 81% within a day. A few long cycles pull the average up to 27.6 hours, so we use the median.</p>
-<h2>How quickly restocks sold out</h2>
+<h2 id="report-speed">How quickly restocks sold out</h2>
 {speed}
 <p class="muted small"><em>Shares are cumulative.</em></p>
 {report_chart_sellout_share()}
-<h2>Official brand stores vs. independent shops</h2>
+<h2 id="report-stores">Official brand stores vs. independent shops</h2>
 <p>At official brand stores, meaning stores run by the brand itself, the median restock lasted 1.95 hours. At independent shops, counted together as one group, the median restock lasted 20.11 hours.</p>
 {groups}
 {report_chart_official_vs_indie()}
 <p>The groups carry different product mixes, so this compares groups, not identical items. Independent shops are shown only as a group, never ranked against each other.</p>
-<h2>Products that moved fastest</h2>
+<h2 id="report-products">Products that moved fastest</h2>
 <p>Nine products had at least three completed cycles in November, sorted here by median time in stock. A higher cycle count means more restocks, not more shops.</p>
 {products}
 <p>The Starlight Weeks had the shortest typical window, about 30 minutes across 7 cycles, while the Songbird in Blue dot grid lasted longest, about 18 hours. By restock count, the Snufkin Weeks led with 14, followed by the At the Table and Graph Plaid Weeks with 11 each.</p>
-<h2>Category pulse</h2>
+<h2 id="report-categories">Category pulse</h2>
 <p>Every November change in this log was a Hobonichi Techo 2027 item or a dot grid journal.</p>
 {categories}
 <p>Weeks made up most of the activity and moved fastest. Dot grid journals lasted much longer, and none of their 11 cycles sold out within an hour. HON and books had too few cycles for a reliable speed figure.</p>
