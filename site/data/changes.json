@@ -20713,5 +20713,14 @@
   "section": "tomoe",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-31T01:03:40+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "A6 5-year cover · Red Leather",
+  "url": "https://minimaru.com/products/hobonichi-techo-5-year-techo-leather-cover-red",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
