@@ -1,9 +1,12 @@
 """Manage one bot-owned issue per publication outage, using only fixed status codes."""
+import datetime as dt
 import http.client
 import json
 import os
 import re
+import time
 from pathlib import Path
+from urllib.parse import urlencode
 
 REPO = "Excelsior88/stationery-drop-watch"
 WEB = f"https://github.com/{REPO}"
@@ -12,33 +15,96 @@ MARKER = "<!-- sdw-publication-incident:v1 -->"
 TITLE_PREFIX = "SDW publication alarm | "
 OWNER = "@Excelsior88"
 LABEL = {"fresh": "Fresh", "lag": "Publication lag", "unverified": "Could not verify"}
+DISPATCH = {"received": "Received", "missing": "No on-time request", "unverified": "Could not verify"}
+DISPATCH_GRACE = dt.timedelta(minutes=5)
+CHECKER = "check-and-deploy.yml"
 PAGE_SIZE = 50
+MAX_BYTES = 8 * 1024 * 1024
 
 
 class IncidentError(Exception):
     """Controlled diagnostics only. Do not expose issue text, responses or credentials."""
 
 
-def github(method, suffix, payload=None):
+def _request(method, path, payload=None):
     """One request. Never follow redirects or retry an ambiguous issue creation."""
     token = os.environ.get("GH_TOKEN")
     if not token:
         raise IncidentError("Missing issue token")
     conn = http.client.HTTPSConnection("api.github.com", timeout=12)
     try:
-        conn.request(method, f"/repos/{REPO}/issues{suffix}",
+        conn.request(method, f"/repos/{REPO}/{path}",
                      body=json.dumps(payload) if payload is not None else None,
                      headers={"Authorization": f"Bearer {token}", "User-Agent": "sdw-publication-monitor",
                               "Accept": "application/vnd.github+json", "Content-Type": "application/json",
                               "X-GitHub-Api-Version": "2026-03-10"})
         response = conn.getresponse()
         if response.status != (201 if method == "POST" else 200):
-            raise IncidentError(f"GitHub issue {method} failed (HTTP {response.status})")
-        return json.loads(response.read(8 * 1024 * 1024))
+            raise IncidentError(f"GitHub {method} failed (HTTP {response.status})")
+        raw = response.read(MAX_BYTES + 1)
+        if len(raw) > MAX_BYTES:
+            raise IncidentError("GitHub response exceeded the size limit")
+        return json.loads(raw)
     except (OSError, http.client.HTTPException, ValueError, RecursionError):
-        raise IncidentError(f"Could not confirm GitHub issue {method}") from None
+        raise IncidentError(f"Could not confirm GitHub {method}") from None
     finally:
         conn.close()
+
+
+def github(method, suffix, payload=None):
+    return _request(method, "issues" + suffix, payload)
+
+
+def due_slot(now):
+    """Most recent :17 or :47 whose five-minute grace has fully elapsed."""
+    cutoff = now.astimezone(dt.timezone.utc) - DISPATCH_GRACE
+    return cutoff.replace(second=0, microsecond=0) - dt.timedelta(minutes=(cutoff.minute - 17) % 30)
+
+
+def _request_seen(slot):
+    end = slot + DISPATCH_GRACE
+    window = f"{slot:%Y-%m-%dT%H:%M:%SZ}..{end:%Y-%m-%dT%H:%M:%SZ}"
+    query = urlencode({"event": "workflow_dispatch", "branch": "main", "created": window,
+                       "exclude_pull_requests": "true", "per_page": 100})
+    result = _request("GET", f"actions/workflows/{CHECKER}/runs?{query}")
+    rows = result.get("workflow_runs") if isinstance(result, dict) else None
+    # A normal five-minute window has zero or one request. Never infer a miss
+    # from truncated history, a partial page or unexpected response data.
+    if (not isinstance(rows, list) or type(result.get("total_count")) is not int
+            or result["total_count"] != len(rows) or len(rows) > 100):
+        raise IncidentError("Incomplete checker history")
+    seen = False
+    for row in rows:
+        if (not isinstance(row, dict) or type(row.get("id")) is not int or row["id"] <= 0
+                or not all(isinstance(row.get(k), str) and row[k]
+                           for k in ("path", "event", "head_branch", "created_at"))):
+            raise IncidentError("Invalid checker record")
+        if (row["event"] != "workflow_dispatch" or row["head_branch"] != "main"
+                or row["path"] != f".github/workflows/{CHECKER}"):
+            continue
+        # created_at, unlike run_started_at, cannot move a queue delay or a
+        # rerun into another slot. Completion is separate from dispatch.
+        stamp = row["created_at"]
+        if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", stamp):
+            raise IncidentError("Invalid checker timestamp")
+        created = dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        if slot <= created <= end:
+            seen = True
+    return seen
+
+
+def dispatch_check(slot):
+    """Repeat a negative or uncertain read once, holding the same slot fixed."""
+    for attempt in range(2):
+        if attempt:
+            time.sleep(10)
+        try:
+            if _request_seen(slot):
+                return "received"
+            status = "missing"
+        except (IncidentError, ValueError, OverflowError):
+            status = "unverified"
+    return status
 
 
 def bot_issue(issue):
@@ -83,15 +149,22 @@ def number(issue):
     return value
 
 
-def reconcile(stock, ink, run_id):
+def validate(stock, ink, run_id):
     if stock not in LABEL or ink not in LABEL or not re.fullmatch(r"[1-9][0-9]*", run_id):
         raise IncidentError("Missing or invalid probe results or run ID")
-    healthy = stock == ink == "fresh"
+
+
+def reconcile(stock, ink, run_id, dispatch):
+    validate(stock, ink, run_id)
+    if dispatch not in DISPATCH:
+        raise IncidentError("Invalid dispatch status")
+    healthy = stock == ink == "fresh" and dispatch == "received"
     issue = current_issue()
     if healthy and issue is None:
         return "healthy", None
 
     title = f"{TITLE_PREFIX}Stock — {LABEL[stock]} | Ink — {LABEL[ink]}"
+    title += f" | Checker request — {DISPATCH[dispatch]}"
     if issue and not healthy and issue.get("title") == title:
         return "ongoing", number(issue)
 
@@ -103,17 +176,17 @@ def reconcile(stock, ink, run_id):
         if opened:
             first = opened.group(1)
     # Mention the owner only on creation. Delivery still depends on notification settings.
-    attention = f"{OWNER} please check the public feeds.\n\n" if issue is None else ""
-    body = (f"{MARKER}\n\n{attention}**Stock** — {LABEL[stock]}  \n**Ink** — {LABEL[ink]}\n\n"
+    attention = f"{OWNER} please check the stock monitor.\n\n" if issue is None else ""
+    body = (f"{MARKER}\n\n{attention}**Stock** — {LABEL[stock]}  \n**Ink** — {LABEL[ink]}  \n"
+            f"**Checker request** — {DISPATCH[dispatch]}\n\n"
             f"[First observed]({WEB}/actions/runs/{first}) · [Probe details]({run}) · [Monitor history]({WEB}/actions/workflows/publication-lag.yml)\n\n")
     if healthy:
         # Record recovery and close in one write so a retry cannot double-post a comment.
-        body += "Recovered. Both public feeds are verifiable and below the 75-minute threshold."
+        body += "Recovered. The latest due request was received and both feeds are under 75 minutes old."
         title = TITLE_PREFIX + "Recovered"
     else:
-        body += ("Publication lag means a feed is at least 75 minutes old. Could not verify means "
-                 "the feed could not be read or validated after retry. Check dispatches, queue wait, "
-                 "publication holds and the last successful Pages Direct Upload.")
+        body += ("See the run summary for the affected checks. A request confirms scheduling only. "
+                 "Verify the scan and live publication separately.")
 
     payload = {"title": title, "body": body}
     if healthy:
@@ -133,12 +206,22 @@ def reconcile(stock, ink, run_id):
 def main():
     stock, ink = os.getenv("STOCK_STATUS", ""), os.getenv("INK_STATUS", "")
     try:
-        action, issue = reconcile(stock, ink, os.getenv("GITHUB_RUN_ID", ""))
+        run_id = os.getenv("GITHUB_RUN_ID", "")
+        validate(stock, ink, run_id)
+        # Always query at report time, including failed-job-only retries.
+        slot = due_slot(dt.datetime.now(dt.timezone.utc))
+        dispatch = dispatch_check(slot)
+        action, issue = reconcile(stock, ink, run_id, dispatch)
     except IncidentError as exc:
         print(f"::error title=Publication incident reporting failed::{exc}")
         return 1
 
     result = f"Publication monitor {action}. Stock — {LABEL[stock]}. Ink — {LABEL[ink]}."
+    result += f" Checker request due at {slot:%Y-%m-%d %H:%M} UTC — {DISPATCH[dispatch]}."
+    if dispatch == "missing":
+        result += " No matching request within five minutes. Check the stock timer and Actions history."
+    elif dispatch == "unverified":
+        result += " Could not verify Actions history. Check API availability and read access."
     if issue:
         result += f" {WEB}/issues/{issue}"
     if dest := os.getenv("GITHUB_STEP_SUMMARY"):

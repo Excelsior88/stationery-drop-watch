@@ -13,6 +13,7 @@ import publication_incident as incident  # noqa: E402
 @pytest.fixture(autouse=True)
 def isolated(monkeypatch, tmp_path):
     monkeypatch.setattr(incident.http.client, "HTTPSConnection", Mock(side_effect=AssertionError("network")))
+    monkeypatch.setattr(incident, "dispatch_check", Mock(return_value="received"))
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "summary"))
     monkeypatch.setenv("GITHUB_RUN_ID", "101")
     monkeypatch.setenv("GH_TOKEN", "fixture-token")
@@ -76,7 +77,7 @@ def test_one_alarm_updates_in_place_and_recovers_once(monkeypatch, capsys, tmp_p
 def test_never_close_a_human_issue_unrelated_bot_issue_or_pr(monkeypatch, unrelated):
     api = Mock(return_value=[unrelated])
     monkeypatch.setattr(incident, "github", api)
-    assert incident.reconcile("fresh", "fresh", "12") == ("healthy", None)
+    assert incident.reconcile("fresh", "fresh", "12", "received") == ("healthy", None)
     assert api.call_count == 1 and api.call_args.args[0] == "GET"
 
 
@@ -85,7 +86,7 @@ def test_pagination_finds_existing_incident(monkeypatch):
     api = Mock(side_effect=[[issue(body="one"), issue(body="two")], [issue()],
                             issue(state="closed", title="SDW publication alarm | Recovered")])
     monkeypatch.setattr(incident, "github", api)
-    assert incident.reconcile("fresh", "fresh", "88") == ("recovered", 42)
+    assert incident.reconcile("fresh", "fresh", "88", "received") == ("recovered", 42)
     assert "page=2" in api.call_args_list[1].args[1]
     assert api.call_args_list[2].args[:2] == ("PATCH", "/42")
 
@@ -175,7 +176,7 @@ def test_owner_is_mentioned_on_open_only(monkeypatch):
     monkeypatch.setattr(incident, "github", api)
     for stock, ink, action in [("unverified", "fresh", "opened"), ("unverified", "fresh", "ongoing"),
                                ("lag", "fresh", "updated"), ("fresh", "fresh", "recovered")]:
-        assert incident.reconcile(stock, ink, "123") == (action, 42)
+        assert incident.reconcile(stock, ink, "123", "received") == (action, 42)
     assert len(writes) == 3
     assert writes[0]["body"].splitlines()[2].startswith("@Excelsior88 ")
     assert sum(w["body"].count("@Excelsior88") for w in writes) == 1
@@ -187,7 +188,7 @@ def test_removed_marker_never_creates_or_closes_a_second_issue(monkeypatch):
     monkeypatch.setattr(incident, "github", api)
     for state in ("lag", "fresh"):
         with pytest.raises(incident.IncidentError, match="marker"):
-            incident.reconcile(state, "fresh", "123")
+            incident.reconcile(state, "fresh", "123", "received")
     assert all(c.args[0] == "GET" for c in api.call_args_list)
 
 
@@ -229,12 +230,14 @@ def test_retry_after_failed_create_uses_new_probe(monkeypatch, tmp_path, refresh
     for line in (tmp_path / "retry").read_text().splitlines():
         key, value = line.split("=")
         monkeypatch.setenv(key.upper() + "_STATUS", value)
+    result = incident.main()
+    assert incident.dispatch_check.call_count == 2
     if expected:
-        assert incident.main() == 1
+        assert result == 1
         assert len(posts) == 2 and expected in posts[-1]["title"]
         assert "@Excelsior88 " in posts[-1]["body"]
     else:
-        assert incident.main() == 0
+        assert result == 0
         assert len(posts) == 1
 
 
@@ -242,6 +245,6 @@ def test_incomplete_lookup_stops_before_any_write(monkeypatch):
     api = Mock(return_value=[issue(body="other")] * incident.PAGE_SIZE)
     monkeypatch.setattr(incident, "github", api)
     with pytest.raises(incident.IncidentError, match="incomplete"):
-        incident.reconcile("lag", "fresh", "123")
+        incident.reconcile("lag", "fresh", "123", "received")
     assert api.call_count == 10
     assert all(c.args[0] == "GET" for c in api.call_args_list)
