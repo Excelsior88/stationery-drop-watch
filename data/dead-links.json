@@ -839,11 +839,11 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:47:02+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-dotted-notebook-rising-sun": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-dotted-notebook-rising-sun",
@@ -855,11 +855,11 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:47:07+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-black?variant=49716018282736": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-black?variant=49716018282736",
@@ -871,7 +871,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:50:24+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -913,7 +913,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-sunflower?variant=49716194738416": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-sunflower?variant=49716194738416",
@@ -925,7 +925,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:50:34+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -939,7 +939,7 @@
     {
      "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-sunflower",
      "title": "Leuchtturm1917 2027 Wallet-Sized Weekly Planner & Dotted Notebook - Sunflower",
-     "available": true,
+     "available": false,
      "matched_on": "design name match",
      "flags": []
     },
@@ -967,7 +967,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-sage?variant=49716147290352": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-sage?variant=49716147290352",
@@ -979,7 +979,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:50:40+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1018,7 +1018,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-forest-green?variant=49716205748464": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-forest-green?variant=49716205748464",
@@ -1030,7 +1030,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:50:53+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1070,7 +1070,7 @@
      "flags": []
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-black?variant=49716050297072": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-black?variant=49716050297072",
@@ -1082,7 +1082,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:14+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1122,7 +1122,7 @@
      "flags": []
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-b5-composition-hardcover-weekly-planner-notebook-dusty-rose?variant=49715893141744": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b5-composition-hardcover-weekly-planner-notebook-dusty-rose?variant=49715893141744",
@@ -1134,7 +1134,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:19+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1178,7 +1178,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-indigo?variant=49716015235312": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-indigo?variant=49716015235312",
@@ -1190,7 +1190,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:30+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1234,7 +1234,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-indigo?variant=49716206272752": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-indigo?variant=49716206272752",
@@ -1246,7 +1246,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:38+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1286,7 +1286,7 @@
      "flags": []
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-cherry?variant=49716006977776": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-cherry?variant=49716006977776",
@@ -1298,7 +1298,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:43+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1342,7 +1342,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-cherry?variant=49716258406640": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-cherry?variant=49716258406640",
@@ -1354,7 +1354,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:56+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1400,7 +1400,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-dusty-rose?variant=49716250837232": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-dusty-rose?variant=49716250837232",
@@ -1412,7 +1412,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:01+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1458,7 +1458,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-black?variant=49716239532272": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-black?variant=49716239532272",
@@ -1470,7 +1470,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:07+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1512,7 +1512,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-sage?variant=49716195098864": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-sage?variant=49716195098864",
@@ -1524,7 +1524,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:12+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1559,7 +1559,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-cherry?variant=49716194410736": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-cherry?variant=49716194410736",
@@ -1571,7 +1571,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:17+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1585,7 +1585,7 @@
     {
      "url": "https://www.dromgooles.com/products/zebra-clickart-retractable-marker-cherry-pink-0-6mm",
      "title": "ZEBRA CLiCKART Retractable Marker - Cherry Pink (0.6mm)",
-     "available": true,
+     "available": false,
      "matched_on": "design name match",
      "flags": []
     },
@@ -1613,7 +1613,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-dusty-rose?variant=49716193460464": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b6-paperback-softcover-weekly-planner-notebook-dusty-rose?variant=49716193460464",
@@ -1625,7 +1625,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:23+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1669,7 +1669,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-forest-green?variant=49716049871088": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-forest-green?variant=49716049871088",
@@ -1681,7 +1681,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:28+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1723,7 +1723,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-sage?variant=49716049740016": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-sage?variant=49716049740016",
@@ -1735,7 +1735,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:33+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1776,7 +1776,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-cherry?variant=49716045545712": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-cherry?variant=49716045545712",
@@ -1788,7 +1788,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:39+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1834,7 +1834,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-forest-green?variant=49716015169776": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-forest-green?variant=49716015169776",
@@ -1846,7 +1846,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:44+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1886,7 +1886,7 @@
      "flags": []
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-dusty-rose?variant=49715955368176": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-dusty-rose?variant=49715955368176",
@@ -1898,7 +1898,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:49+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1938,7 +1938,7 @@
      "flags": []
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-lilac?variant=49715937738992": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-lilac?variant=49715937738992",
@@ -1950,10 +1950,17 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:55+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-sketchbook-a5-medium-hardcover-lilac",
+     "title": "Leuchtturm1917 Sketchbook A5 Medium Hardcover - Lilac",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
     {
      "url": "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-address-book-lilac-discontinued",
      "title": "Leuchtturm1917 A5 Medium Hardcover Address Book - Lilac (Discontinued)",
@@ -1981,18 +1988,9 @@
      "available": true,
      "matched_on": "design name match",
      "flags": []
-    },
-    {
-     "url": "https://www.dromgooles.com/products/leuchtturm1917-b6-paperback-softcover-ruled-notebook-lilac",
-     "title": "Leuchtturm1917 B6+ Paperback Softcover Ruled Notebook - Lilac",
-     "available": false,
-     "matched_on": "design name match",
-     "flags": [
-      "size differs"
-     ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-dotted-notebook-black?variant=49716276625648": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-dotted-notebook-black?variant=49716276625648",
@@ -2004,7 +2002,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:32+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2044,7 +2042,7 @@
      "flags": []
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-indigo?variant=49716265943280": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-indigo?variant=49716265943280",
@@ -2056,7 +2054,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:37+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2098,7 +2096,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-forest-green?variant=49716265353456": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-forest-green?variant=49716265353456",
@@ -2110,7 +2108,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:42+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2152,7 +2150,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-sage?variant=49716264665328": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-sage?variant=49716264665328",
@@ -2164,7 +2162,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:48+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2205,7 +2203,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-indigo?variant=49716158005488": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-indigo?variant=49716158005488",
@@ -2217,7 +2215,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:53+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2261,7 +2259,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-forest-green?variant=49716148502768": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-forest-green?variant=49716148502768",
@@ -2273,7 +2271,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:58+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2313,7 +2311,7 @@
      "flags": []
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-sunflower?variant=49716147028208": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-sunflower?variant=49716147028208",
@@ -2325,7 +2323,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:03+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2365,7 +2363,7 @@
      "flags": []
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-cherry?variant=49716094206192": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-cherry?variant=49716094206192",
@@ -2377,7 +2375,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:09+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2421,7 +2419,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-port-red?variant=49716090011888": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-port-red?variant=49716090011888",
@@ -2433,11 +2431,11 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:14+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-dusty-rose?variant=49716057571568": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-dusty-rose?variant=49716057571568",
@@ -2449,7 +2447,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:19+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2489,7 +2487,7 @@
      "flags": []
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-lilac?variant=49716053180656": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-lilac?variant=49716053180656",
@@ -2501,10 +2499,17 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:25+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
+    {
+     "url": "https://www.dromgooles.com/products/leuchtturm1917-sketchbook-a5-medium-hardcover-lilac",
+     "title": "Leuchtturm1917 Sketchbook A5 Medium Hardcover - Lilac",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
     {
      "url": "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-address-book-lilac-discontinued",
      "title": "Leuchtturm1917 A5 Medium Hardcover Address Book - Lilac (Discontinued)",
@@ -2532,18 +2537,9 @@
      "available": true,
      "matched_on": "design name match",
      "flags": []
-    },
-    {
-     "url": "https://www.dromgooles.com/products/leuchtturm1917-b6-paperback-softcover-ruled-notebook-lilac",
-     "title": "Leuchtturm1917 B6+ Paperback Softcover Ruled Notebook - Lilac",
-     "available": false,
-     "matched_on": "design name match",
-     "flags": [
-      "size differs"
-     ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-indigo?variant=49716050231536": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-indigo?variant=49716050231536",
@@ -2555,7 +2551,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:30+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2597,7 +2593,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-sunflower?variant=49716048593136": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-sunflower?variant=49716048593136",
@@ -2609,7 +2605,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:35+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2630,7 +2626,7 @@
     {
      "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-sunflower",
      "title": "Leuchtturm1917 2027 Wallet-Sized Weekly Planner & Dotted Notebook - Sunflower",
-     "available": true,
+     "available": false,
      "matched_on": "design name match",
      "flags": [
       "size differs"
@@ -2655,7 +2651,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-dusty-rose?variant=49716045250800": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-hardcover-weekly-planner-notebook-dusty-rose?variant=49716045250800",
@@ -2667,7 +2663,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:41+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2713,7 +2709,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-navy?variant=49716015399152": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-navy?variant=49716015399152",
@@ -2725,7 +2721,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:46+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2765,7 +2761,7 @@
      "flags": []
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-spring-leaf?variant=49716015071472": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-spring-leaf?variant=49716015071472",
@@ -2777,11 +2773,11 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:51+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-sage?variant=49716012056816": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-sage?variant=49716012056816",
@@ -2793,7 +2789,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:56+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2832,7 +2828,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-sunflower?variant=49716011925744": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-sunflower?variant=49716011925744",
@@ -2844,7 +2840,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:02+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2884,7 +2880,7 @@
      "flags": []
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-pumpkin?variant=49716011237616": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-pumpkin?variant=49716011237616",
@@ -2896,11 +2892,11 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:07+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-port-red?variant=49716001374448": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-notebook-port-red?variant=49716001374448",
@@ -2912,11 +2908,11 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:12+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-b5-composition-hardcover-weekly-planner-notebook-sage?variant=49715916570864": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-b5-composition-hardcover-weekly-planner-notebook-sage?variant=49715916570864",
@@ -2928,7 +2924,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:18+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2963,7 +2959,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-indigo?variant=49716308738288": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-indigo?variant=49716308738288",
@@ -2975,7 +2971,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:23+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3019,7 +3015,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-dotted-notebook-dusty-rose?variant=49716277936368": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-hardcover-weekly-planner-dotted-notebook-dusty-rose?variant=49716277936368",
@@ -3031,7 +3027,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:36+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3071,7 +3067,7 @@
      "flags": []
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-sunflower?variant=49716262633712": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a6-pocket-softcover-weekly-planner-notebook-sunflower?variant=49716262633712",
@@ -3083,7 +3079,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:41+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3113,7 +3109,7 @@
     {
      "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-wallet-sized-weekly-planner-dotted-notebook-sunflower",
      "title": "Leuchtturm1917 2027 Wallet-Sized Weekly Planner & Dotted Notebook - Sunflower",
-     "available": true,
+     "available": false,
      "matched_on": "design name match",
      "flags": [
       "size differs"
@@ -3129,7 +3125,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-navy?variant=49716162035952": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-navy?variant=49716162035952",
@@ -3141,7 +3137,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:47+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3181,7 +3177,7 @@
      "flags": []
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-pumpkin?variant=49716094566640": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-a5-medium-softcover-weekly-planner-notebook-pumpkin?variant=49716094566640",
@@ -3193,11 +3189,11 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:52+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-2027-master-a4-weekly-planner-notebook-cherry?variant=49715878101232": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-master-a4-weekly-planner-notebook-cherry?variant=49715878101232",
@@ -3209,7 +3205,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:57+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3223,7 +3219,7 @@
     {
      "url": "https://www.dromgooles.com/products/zebra-clickart-retractable-marker-cherry-pink-0-6mm",
      "title": "ZEBRA CLiCKART Retractable Marker - Cherry Pink (0.6mm)",
-     "available": true,
+     "available": false,
      "matched_on": "design name match",
      "flags": []
     },
@@ -3251,7 +3247,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-30T19:28:38+00:00"
+   "candidates_checked_at": "2026-12-31T19:44:53+00:00"
   },
   "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-squared-notebook-mint-green": {
    "url": "https://www.dromgooles.com/products/leuchtturm1917-a5-medium-hardcover-squared-notebook-mint-green",
@@ -3263,7 +3259,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T18:14:48+00:00",
    "confirmed_at": "2026-12-27T23:24:40+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [
@@ -3338,7 +3334,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-28T19:00:24+00:00",
    "confirmed_at": "2026-12-28T19:38:31+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [
@@ -3390,7 +3386,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-28T19:00:32+00:00",
    "confirmed_at": "2026-12-28T19:38:31+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3406,7 +3402,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-28T19:00:37+00:00",
    "confirmed_at": "2026-12-28T19:38:31+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3422,7 +3418,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-28T19:31:13+00:00",
    "confirmed_at": "2026-12-28T20:07:22+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3438,7 +3434,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T00:11:23+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [
@@ -3462,7 +3458,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T00:12:47+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3478,7 +3474,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T00:13:10+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3494,7 +3490,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T00:13:20+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3510,7 +3506,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T00:14:15+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [
@@ -3899,7 +3895,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T10:09:27+00:00",
    "confirmed_at": "2026-12-29T11:13:51+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [
@@ -3936,7 +3932,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T21:08:25+00:00",
    "confirmed_at": "2026-12-29T21:42:39+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3952,7 +3948,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-30T05:30:44+00:00",
    "confirmed_at": "2026-12-30T06:09:23+00:00",
-   "last_seen_gone": "2026-12-31T19:08:19+00:00",
+   "last_seen_gone": "2026-12-31T19:44:53+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
