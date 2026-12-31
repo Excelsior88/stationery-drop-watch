@@ -59,14 +59,57 @@ function nostrJson(request) {
   return new Response(body, { status: 200, headers });
 }
 
-async function notFoundPage(context, status) {
+// Keep the six tracker links available even if the Pages error document is unavailable.
+const TRACKERS = [
+  ["/hobonichi-restock-tracker/", "Hobonichi"],
+  ["/dot-grid-journal-restock-tracker/", "Dot grid journals"],
+  ["/everyday-notebooks/", "Everyday notebooks"],
+  ["/field-notes-restock-tracker/", "Field Notes"],
+  ["/tomoe-river-planners/", "Tomoe River planners"],
+  ["/limited-edition-fountain-pen-ink/", "Limited inks"],
+];
+const FALLBACK = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Page unavailable · Stationery Drop Watch</title></head>
+<body><main><h1>This page is unavailable</h1><p>Choose a restock tracker or <a href="/">go home</a>.</p>
+<ul>${TRACKERS.map(([url, name]) => `<li><a href="${url}">${name}</a></li>`).join("")}</ul></main></body></html>`;
+
+async function errorDocument(context) {
   const assetUrl = new URL(context.request.url);
   assetUrl.pathname = "/404.html";
-  const asset = await context.env.ASSETS.fetch(new Request(assetUrl.toString(), { method: "GET" }));
-  const headers = new Headers(asset.headers);
-  headers.set("content-type", "text/html; charset=utf-8");
-  headers.set("x-robots-tag", "noindex");
-  return new Response(asset.body, { status, headers });
+  assetUrl.search = "";
+  assetUrl.hash = "";
+  const load = () => context.env.ASSETS.fetch(new Request(assetUrl, { redirect: "manual" }));
+  try {
+    let asset = await load();
+    // Pages may canonicalize /404.html to /404. Only try this fixed asset once,
+    // without forwarding a query, cookies or a Location supplied by the asset.
+    if ([301, 302, 303, 307, 308].includes(asset.status)) {
+      assetUrl.pathname = "/404";
+      asset = await load();
+    }
+    if (![200, 404].includes(asset.status) || !/^text\/html(?:;|$)/i.test(asset.headers.get("content-type"))) {
+      return FALLBACK;
+    }
+    // An edge-generated 404 can also be HTML but omit all useful navigation.
+    const html = await asset.text();
+    return TRACKERS.every(([url]) => html.includes(`href="${url}"`)) ? html : FALLBACK;
+  } catch {
+    return FALLBACK;
+  }
+}
+
+async function notFoundPage(context, status) {
+  const headers = {
+    ...SECURITY_HEADERS,
+    "content-type": "text/html; charset=utf-8",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "no-referrer",
+    "cache-control": "no-store",
+    "x-robots-tag": "noindex",
+  };
+  const body = context.request.method === "HEAD" ? null : await errorDocument(context);
+  return new Response(body, { status, headers });
 }
 
 export async function onRequest(context) {
