@@ -839,7 +839,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:47:02+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -855,7 +855,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:47:07+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -871,7 +871,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:50:24+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -925,7 +925,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:50:34+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -979,7 +979,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:50:40+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1030,7 +1030,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:50:53+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1082,7 +1082,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:14+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1134,7 +1134,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:19+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1190,7 +1190,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:30+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1246,7 +1246,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:38+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1298,7 +1298,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:43+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1354,7 +1354,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:56+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1412,7 +1412,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:01+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1470,7 +1470,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:07+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1524,7 +1524,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:12+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1571,7 +1571,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:17+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1625,7 +1625,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:23+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1681,7 +1681,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:28+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1735,7 +1735,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:33+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1788,7 +1788,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:39+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1846,7 +1846,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:44+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1898,7 +1898,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:49+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -1950,7 +1950,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:55+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2004,7 +2004,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:32+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2056,7 +2056,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:37+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2110,7 +2110,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:42+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2164,7 +2164,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:48+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2217,7 +2217,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:53+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2273,7 +2273,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:58+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2325,7 +2325,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:03+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2377,7 +2377,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:09+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2433,7 +2433,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:14+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [],
@@ -2449,7 +2449,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:19+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2501,7 +2501,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:25+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2555,7 +2555,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:30+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2609,7 +2609,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:35+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2667,7 +2667,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:41+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2725,7 +2725,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:46+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2777,7 +2777,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:51+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [],
@@ -2793,7 +2793,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:56+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2844,7 +2844,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:02+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2896,7 +2896,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:07+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [],
@@ -2912,7 +2912,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:12+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [],
@@ -2928,7 +2928,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:18+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -2975,7 +2975,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:23+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3031,7 +3031,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:36+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3083,7 +3083,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:41+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3141,7 +3141,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:47+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3193,7 +3193,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:52+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [],
@@ -3209,7 +3209,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:57+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
    "cleared_at": null,
    "candidates": [
@@ -3263,7 +3263,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T18:14:48+00:00",
    "confirmed_at": "2026-12-27T23:24:40+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [
@@ -3338,7 +3338,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-28T19:00:24+00:00",
    "confirmed_at": "2026-12-28T19:38:31+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [
@@ -3390,7 +3390,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-28T19:00:32+00:00",
    "confirmed_at": "2026-12-28T19:38:31+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3406,7 +3406,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-28T19:00:37+00:00",
    "confirmed_at": "2026-12-28T19:38:31+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3422,7 +3422,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-28T19:31:13+00:00",
    "confirmed_at": "2026-12-28T20:07:22+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3438,7 +3438,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T00:11:23+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [
@@ -3462,7 +3462,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T00:12:47+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3478,7 +3478,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T00:13:10+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3494,7 +3494,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T00:13:20+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3510,7 +3510,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T00:14:15+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [
@@ -3531,12 +3531,12 @@
    "canonical": "lt-weekly-nb-medium-2027",
    "label": "Weekly Planner & Notebook Medium (A5) 2027 · Forest Green",
    "source_title": "LEUCHTTURM1917 Weekly Planner & Notebook 2027 Hardcover Medium A5 Forest Green",
-   "status": "cleared",
-   "first_seen_gone": "2026-12-29T08:33:58+00:00",
-   "confirmed_at": "2026-12-29T09:11:18+00:00",
-   "last_seen_gone": "2026-12-29T12:12:12+00:00",
+   "status": "gone",
+   "first_seen_gone": "2026-12-31T07:01:24+00:00",
+   "confirmed_at": "2026-12-31T07:37:22+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
-   "cleared_at": "2026-12-29T12:41:48+00:00",
+   "cleared_at": null,
    "candidates": [
     {
      "url": "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-411-medium-a5-forest-green",
@@ -3555,8 +3555,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-29T09:11:18+00:00",
-   "cleared_because": "listing no longer gone"
+   "candidates_checked_at": "2026-12-31T07:37:22+00:00"
   },
   "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-composition-b5-forest-green?variant=49927078412531": {
    "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-composition-b5-forest-green?variant=49927078412531",
@@ -3601,12 +3600,12 @@
    "canonical": "lt-weekly-nb-comp-2027",
    "label": "Weekly Planner & Notebook Composition (B5) 2027 · Black",
    "source_title": "LEUCHTTURM1917 Weekly Planner & Notebook 2027 Hardcover Composition B5 Black",
-   "status": "cleared",
-   "first_seen_gone": "2026-12-29T08:34:42+00:00",
-   "confirmed_at": "2026-12-29T09:11:18+00:00",
-   "last_seen_gone": "2026-12-29T12:12:12+00:00",
+   "status": "gone",
+   "first_seen_gone": "2026-12-31T07:02:11+00:00",
+   "confirmed_at": "2026-12-31T07:37:22+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
-   "cleared_at": "2026-12-29T12:41:48+00:00",
+   "cleared_at": null,
    "candidates": [
     {
      "url": "https://cultpens.com/products/leuchtturm1917-bauhaus-edition-hardcover-notebook-medium-black-dotted",
@@ -3644,8 +3643,7 @@
      "flags": []
     }
    ],
-   "candidates_checked_at": "2026-12-29T09:11:18+00:00",
-   "cleared_because": "listing no longer gone"
+   "candidates_checked_at": "2026-12-31T07:37:22+00:00"
   },
   "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-softcover-medium-a5-navy?variant=49927080214771": {
    "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-softcover-medium-a5-navy?variant=49927080214771",
@@ -3654,12 +3652,12 @@
    "canonical": "lt-weekly-nb-medium-soft-2027",
    "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Navy",
    "source_title": "LEUCHTTURM1917 Weekly Planner & Notebook 2027 Softcover Medium A5 Navy",
-   "status": "cleared",
-   "first_seen_gone": "2026-12-29T08:35:13+00:00",
-   "confirmed_at": "2026-12-29T09:11:18+00:00",
-   "last_seen_gone": "2026-12-29T12:12:12+00:00",
+   "status": "gone",
+   "first_seen_gone": "2026-12-31T07:02:42+00:00",
+   "confirmed_at": "2026-12-31T07:37:22+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
-   "cleared_at": "2026-12-29T12:41:48+00:00",
+   "cleared_at": null,
    "candidates": [
     {
      "url": "https://cultpens.com/products/leuchtturm1917-120g-edition-notebook-medium-navy",
@@ -3707,8 +3705,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-29T09:11:18+00:00",
-   "cleared_because": "listing no longer gone"
+   "candidates_checked_at": "2026-12-31T07:37:22+00:00"
   },
   "https://cultpens.com/products/leuchtturm1917-daily-planner-2027-hardcover-pocket-a6-cherry?variant=49926973784307": {
    "url": "https://cultpens.com/products/leuchtturm1917-daily-planner-2027-hardcover-pocket-a6-cherry?variant=49926973784307",
@@ -3717,12 +3714,12 @@
    "canonical": "lt-daily-pocket-a6-2027",
    "label": "Daily Planner Pocket (A6) 2027 · Cherry",
    "source_title": "LEUCHTTURM1917 Daily Planner 2027 Hardcover Pocket A6 Cherry",
-   "status": "cleared",
-   "first_seen_gone": "2026-12-29T08:35:37+00:00",
-   "confirmed_at": "2026-12-29T09:11:18+00:00",
-   "last_seen_gone": "2026-12-29T12:12:12+00:00",
+   "status": "gone",
+   "first_seen_gone": "2026-12-31T07:03:08+00:00",
+   "confirmed_at": "2026-12-31T07:37:22+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
-   "cleared_at": "2026-12-29T12:41:48+00:00",
+   "cleared_at": null,
    "candidates": [
     {
      "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-pocket-a6-cherry",
@@ -3768,8 +3765,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-29T09:11:18+00:00",
-   "cleared_because": "listing no longer gone"
+   "candidates_checked_at": "2026-12-31T07:37:22+00:00"
   },
   "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-hardcover-medium-a5-sage?variant=49927081459955": {
    "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-hardcover-medium-a5-sage?variant=49927081459955",
@@ -3778,12 +3774,12 @@
    "canonical": "lt-weekly-medium-a5-2027",
    "label": "Weekly Planner Medium (A5) 2027 · Sage",
    "source_title": "LEUCHTTURM1917 Weekly Planner 2027 Hardcover Medium A5 Sage",
-   "status": "cleared",
-   "first_seen_gone": "2026-12-29T08:35:42+00:00",
-   "confirmed_at": "2026-12-29T09:11:18+00:00",
-   "last_seen_gone": "2026-12-29T12:12:12+00:00",
+   "status": "gone",
+   "first_seen_gone": "2026-12-31T07:03:13+00:00",
+   "confirmed_at": "2026-12-31T07:37:22+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
-   "cleared_at": "2026-12-29T12:41:48+00:00",
+   "cleared_at": null,
    "candidates": [
     {
      "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-pocket-a6-sage",
@@ -3831,8 +3827,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-29T09:11:18+00:00",
-   "cleared_because": "listing no longer gone"
+   "candidates_checked_at": "2026-12-31T07:37:22+00:00"
   },
   "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-composition-b5-dusty-rose?variant=49927078183155": {
    "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-composition-b5-dusty-rose?variant=49927078183155",
@@ -3841,12 +3836,12 @@
    "canonical": "lt-weekly-nb-comp-2027",
    "label": "Weekly Planner & Notebook Composition (B5) 2027 · Dusty Rose",
    "source_title": "LEUCHTTURM1917 Weekly Planner & Notebook 2027 Hardcover Composition B5 Dusty Rose",
-   "status": "cleared",
-   "first_seen_gone": "2026-12-29T08:35:50+00:00",
-   "confirmed_at": "2026-12-29T09:11:18+00:00",
-   "last_seen_gone": "2026-12-29T12:12:12+00:00",
+   "status": "gone",
+   "first_seen_gone": "2026-12-31T07:03:21+00:00",
+   "confirmed_at": "2026-12-31T07:37:22+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js",
-   "cleared_at": "2026-12-29T12:41:48+00:00",
+   "cleared_at": null,
    "candidates": [
     {
      "url": "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-b5-dusty-rose-1",
@@ -3886,8 +3881,7 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-29T09:11:18+00:00",
-   "cleared_because": "listing no longer gone"
+   "candidates_checked_at": "2026-12-31T07:37:22+00:00"
   },
   "https://minimaru.com/products/hobonichi-techo-weeks-cover-alettone-sweets-4580812710138": {
    "url": "https://minimaru.com/products/hobonichi-techo-weeks-cover-alettone-sweets-4580812710138",
@@ -3899,7 +3893,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T10:09:27+00:00",
    "confirmed_at": "2026-12-29T11:13:51+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [
@@ -3936,7 +3930,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-29T21:08:25+00:00",
    "confirmed_at": "2026-12-29T21:42:39+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
@@ -3952,11 +3946,189 @@
    "status": "gone",
    "first_seen_gone": "2026-12-30T05:30:44+00:00",
    "confirmed_at": "2026-12-30T06:09:23+00:00",
-   "last_seen_gone": "2026-12-31T07:08:35+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no availability markup",
    "cleared_at": null,
    "candidates": [],
    "candidates_checked_at": "2026-12-31T06:38:21+00:00"
+  },
+  "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-medium-a5-sage?variant=49927078838515": {
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-medium-a5-sage?variant=49927078838515",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "canonical": "lt-weekly-nb-medium-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Sage",
+   "source_title": "LEUCHTTURM1917 Weekly Planner & Notebook 2027 Hardcover Medium A5 Sage",
+   "status": "gone",
+   "first_seen_gone": "2026-12-31T07:00:44+00:00",
+   "confirmed_at": "2026-12-31T07:37:22+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-pocket-a6-sage",
+     "title": "LEUCHTTURM1917 Weekly Planner 2027 Pocket A6 Sage",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://cultpens.com/products/toms-studio-lumos-refillable-duo-tip-fineliner-and-brush-pen-rose-sage",
+     "title": "Tom's Studio Lumos Refillable Duo Tip Fineliner and Brush Pen Rose Sage",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://cultpens.com/products/rhodia-script-fountain-pen-sage",
+     "title": "Rhodia scRipt Fountain Pen Sage",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://cultpens.com/products/toms-studio-the-studio-fountain-pen-sage",
+     "title": "Tom's Studio The Studio Fountain Pen Sage",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://cultpens.com/products/ferris-wheel-press-fountain-pen-ink-38ml-sage-serenade",
+     "title": "Ferris Wheel Press Fountain Pen Ink 38ml Sage Serenade",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-31T07:37:22+00:00"
+  },
+  "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-medium-a5-indigo?variant=49927079133427": {
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-medium-a5-indigo?variant=49927079133427",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "canonical": "lt-weekly-nb-medium-2027",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Indigo",
+   "source_title": "LEUCHTTURM1917 Weekly Planner & Notebook 2027 Hardcover Medium A5 Indigo",
+   "status": "gone",
+   "first_seen_gone": "2026-12-31T07:00:55+00:00",
+   "confirmed_at": "2026-12-31T07:37:22+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-medium-a5-indigo",
+     "title": "LEUCHTTURM1917 Hardcover Notebook Medium A5 Indigo",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://cultpens.com/products/leuchtturm1917-softcover-notebook-medium-a5-indigo",
+     "title": "LEUCHTTURM1917 Softcover Notebook Medium A5 Indigo",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-pocket-a6-indigo",
+     "title": "LEUCHTTURM1917 Weekly Planner 2027 Pocket A6 Indigo",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://cultpens.com/products/leuchtturm1917-drehgriffel-mechanical-pencil-indigo",
+     "title": "LEUCHTTURM1917 Drehgriffel Mechanical Pencil Indigo",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://cultpens.com/products/leuchtturm1917-drehgriffel-gel-pen-indigo",
+     "title": "LEUCHTTURM1917 Drehgriffel Gel Pen Indigo",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-31T07:37:22+00:00"
+  },
+  "https://cultpens.com/products/leuchtturm1917-daily-planner-2027-hardcover-medium-a5-black?variant=49926959726835": {
+   "url": "https://cultpens.com/products/leuchtturm1917-daily-planner-2027-hardcover-medium-a5-black?variant=49926959726835",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "canonical": "lt-daily-medium-a5-2027",
+   "label": "Daily Planner Medium (A5) 2027 · Black",
+   "source_title": "LEUCHTTURM1917 Daily Planner 2027 Hardcover Medium A5 Black",
+   "status": "gone",
+   "first_seen_gone": "2026-12-31T07:01:10+00:00",
+   "confirmed_at": "2026-12-31T07:37:22+00:00",
+   "last_seen_gone": "2026-12-31T07:37:22+00:00",
+   "error": "HTTP 404 on .js",
+   "cleared_at": null,
+   "candidates": [
+    {
+     "url": "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-411-medium-a5-black",
+     "title": "LEUCHTTURM1917 Hardcover Notebook 411 Medium A5 Black",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://cultpens.com/products/rhodia-webplanner-2027-diary-a5-horizontal-black",
+     "title": "Rhodia Webplanner 2027 Diary A5 Horizontal Black",
+     "available": false,
+     "matched_on": "design name match",
+     "flags": []
+    },
+    {
+     "url": "https://cultpens.com/products/leuchtturm1917-bauhaus-edition-hardcover-notebook-medium-black-dotted",
+     "title": "LEUCHTTURM1917 Bauhaus Edition Hardcover Notebook Medium Black Dotted",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://cultpens.com/products/montblanc-medium-notebook-black-leather-squared",
+     "title": "Montblanc Medium Notebook Black Leather Squared",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    },
+    {
+     "url": "https://cultpens.com/products/montblanc-medium-notebook-black-leather-blank",
+     "title": "Montblanc Medium Notebook Black Leather Blank",
+     "available": true,
+     "matched_on": "design name match",
+     "flags": [
+      "size differs"
+     ]
+    }
+   ],
+   "candidates_checked_at": "2026-12-31T07:37:22+00:00"
   }
  },
  "events": [
@@ -5992,6 +6164,156 @@
    "url": "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-akiko-miyakoshi-an-airport-at-night-4580812708784",
    "first_seen_gone": "2026-12-30T05:30:44+00:00",
    "candidates": [],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-31T07:37:22+00:00",
+   "kind": "gone",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Sage",
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-medium-a5-sage?variant=49927078838515",
+   "first_seen_gone": "2026-12-31T07:00:44+00:00",
+   "candidates": [
+    "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-pocket-a6-sage",
+    "https://cultpens.com/products/toms-studio-lumos-refillable-duo-tip-fineliner-and-brush-pen-rose-sage",
+    "https://cultpens.com/products/rhodia-script-fountain-pen-sage",
+    "https://cultpens.com/products/toms-studio-the-studio-fountain-pen-sage",
+    "https://cultpens.com/products/ferris-wheel-press-fountain-pen-ink-38ml-sage-serenade"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-31T07:37:22+00:00",
+   "kind": "gone",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Indigo",
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-medium-a5-indigo?variant=49927079133427",
+   "first_seen_gone": "2026-12-31T07:00:55+00:00",
+   "candidates": [
+    "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-medium-a5-indigo",
+    "https://cultpens.com/products/leuchtturm1917-softcover-notebook-medium-a5-indigo",
+    "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-pocket-a6-indigo",
+    "https://cultpens.com/products/leuchtturm1917-drehgriffel-mechanical-pencil-indigo",
+    "https://cultpens.com/products/leuchtturm1917-drehgriffel-gel-pen-indigo"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-31T07:37:22+00:00",
+   "kind": "gone",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "label": "Daily Planner Medium (A5) 2027 · Black",
+   "url": "https://cultpens.com/products/leuchtturm1917-daily-planner-2027-hardcover-medium-a5-black?variant=49926959726835",
+   "first_seen_gone": "2026-12-31T07:01:10+00:00",
+   "candidates": [
+    "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-411-medium-a5-black",
+    "https://cultpens.com/products/rhodia-webplanner-2027-diary-a5-horizontal-black",
+    "https://cultpens.com/products/leuchtturm1917-bauhaus-edition-hardcover-notebook-medium-black-dotted",
+    "https://cultpens.com/products/montblanc-medium-notebook-black-leather-squared",
+    "https://cultpens.com/products/montblanc-medium-notebook-black-leather-blank"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-31T07:37:22+00:00",
+   "kind": "gone",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "label": "Weekly Planner & Notebook Medium (A5) 2027 · Forest Green",
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-medium-a5-forest-green?variant=49927079067891",
+   "first_seen_gone": "2026-12-31T07:01:24+00:00",
+   "candidates": [
+    "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-411-medium-a5-forest-green",
+    "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-pocket-a6-forest-green"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-31T07:37:22+00:00",
+   "kind": "gone",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "label": "Weekly Planner & Notebook Composition (B5) 2027 · Black",
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-composition-b5-black?variant=49926461423859",
+   "first_seen_gone": "2026-12-31T07:02:11+00:00",
+   "candidates": [
+    "https://cultpens.com/products/leuchtturm1917-bauhaus-edition-hardcover-notebook-medium-black-dotted",
+    "https://cultpens.com/products/montblanc-large-notebook-black-leather-lined",
+    "https://cultpens.com/products/montblanc-medium-notebook-black-leather-squared",
+    "https://cultpens.com/products/montblanc-medium-notebook-black-leather-blank",
+    "https://cultpens.com/products/montblanc-medium-notebook-black-leather-lined"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-31T07:37:22+00:00",
+   "kind": "gone",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Navy",
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-softcover-medium-a5-navy?variant=49927080214771",
+   "first_seen_gone": "2026-12-31T07:02:42+00:00",
+   "candidates": [
+    "https://cultpens.com/products/leuchtturm1917-120g-edition-notebook-medium-navy",
+    "https://cultpens.com/products/penco-soft-pp-notebook-b6-grid-navy",
+    "https://cultpens.com/products/chasing-threads-stitch-europe-travel-notebook-navy",
+    "https://cultpens.com/products/chasing-threads-stitch-world-travel-notebook-navy",
+    "https://cultpens.com/products/kaweco-sport-piston-filler-fountain-pen-and-32ml-ink-set-navy"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-31T07:37:22+00:00",
+   "kind": "gone",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "label": "Daily Planner Pocket (A6) 2027 · Cherry",
+   "url": "https://cultpens.com/products/leuchtturm1917-daily-planner-2027-hardcover-pocket-a6-cherry?variant=49926973784307",
+   "first_seen_gone": "2026-12-31T07:03:08+00:00",
+   "candidates": [
+    "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-pocket-a6-cherry",
+    "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-medium-a5-cherry",
+    "https://cultpens.com/products/leuchtturm1917-drehgriffel-mechanical-pencil-cherry",
+    "https://cultpens.com/products/leuchtturm1917-drehgriffel-gel-pen-cherry",
+    "https://cultpens.com/products/leuchtturm1917-drehgriffel-ballpoint-pen-cherry"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-31T07:37:22+00:00",
+   "kind": "gone",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "label": "Weekly Planner Medium (A5) 2027 · Sage",
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-hardcover-medium-a5-sage?variant=49927081459955",
+   "first_seen_gone": "2026-12-31T07:03:13+00:00",
+   "candidates": [
+    "https://cultpens.com/products/leuchtturm1917-weekly-planner-2027-pocket-a6-sage",
+    "https://cultpens.com/products/rhodia-script-fountain-pen-sage",
+    "https://cultpens.com/products/toms-studio-the-studio-fountain-pen-sage",
+    "https://cultpens.com/products/ferris-wheel-press-fountain-pen-ink-38ml-sage-serenade",
+    "https://cultpens.com/products/graf-von-faber-castell-ballpoint-pen-guilloche-sage-green"
+   ],
+   "review": "pending"
+  },
+  {
+   "at": "2026-12-31T07:37:22+00:00",
+   "kind": "gone",
+   "store_id": "cultpens",
+   "store": "Cult Pens",
+   "label": "Weekly Planner & Notebook Composition (B5) 2027 · Dusty Rose",
+   "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-composition-b5-dusty-rose?variant=49927078183155",
+   "first_seen_gone": "2026-12-31T07:03:21+00:00",
+   "candidates": [
+    "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-b5-dusty-rose-1",
+    "https://cultpens.com/products/leuchtturm1917-softcover-notebook-b5-dusty-rose",
+    "https://cultpens.com/products/leuchtturm1917-softcover-notebook-b6-dusty-rose",
+    "https://cultpens.com/products/leuchtturm1917-master-classic-dusty-rose",
+    "https://cultpens.com/products/leuchtturm1917-hardcover-notebook-411-medium-a5-dusty-rose"
+   ],
    "review": "pending"
   }
  ]

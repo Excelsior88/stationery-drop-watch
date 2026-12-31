@@ -20760,5 +20760,24 @@
   "url": "https://www.jennibick.com/products/hobonichi-techo-weeks-2027-moomin-at-the-table",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T07:35:54+00:00",
+  "store_id": "scribbles",
+  "store": "Scribbles That Matter (official)",
+  "label": "Dotted Journal Pro · A5 160gsm · Charcoal",
+  "url": "https://scribblesthatmatter.com/products/dotted-journal-pro?variant=42136311300272",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T07:34:34+00:00",
+  "store_id": "wonderland222",
+  "store": "Wonderland 222 (official)",
+  "label": "Wonderland 222 · 2027 A5 Weekly Planner · Core · Horizontal · Coastal Bluff",
+  "url": "https://wonderland222.com/products/2027-a5-weekly-planner-core-horizontal?variant=45048807489651",
+  "section": "tomoe",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
