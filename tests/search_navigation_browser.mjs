@@ -152,6 +152,17 @@ try {
     assert.ok(await page.$("#tracker .group-sec:not([hidden])"), term);
   }
 
+  // Keep this case independent of which shops restocked in the last few days.
+  // A long status badge must stay readable without widening the tracker.
+  await page.evaluate(() => {
+    const card = document.createElement("section");
+    card.className = "card";
+    card.innerHTML = '<div class="restocks"><div class="feed-item"><span class="feed-now">now '
+      + '<span class="badge gone_confirmed">Listing unavailable · under review</span></span></div></div>';
+    document.querySelector("#tracker").before(card);
+  });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+
   await open(index.trackers.h.u + "?q=weeks");
   await page.waitForSelector("#rows article.compare");
   await checkLanding();
