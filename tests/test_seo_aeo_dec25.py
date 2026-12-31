@@ -143,6 +143,8 @@ class LlmsTxtTests(unittest.TestCase):
             path = urlparse(url.split("#")[0]).path
             if path in ("/", ""):
                 target = SITE / "index.html"
+            elif path in {"/" + site.availability_path(slug) for slug, _ in site.NAV_TRACKERS}:
+                target = SITE / path.lstrip("/")
             elif path == "/terms/":
                 continue
             else:

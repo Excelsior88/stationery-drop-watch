@@ -1100,7 +1100,9 @@ def mailto_email():
     return f'<!--email_off--><a href="mailto:{E(PUBLIC_EMAIL)}">{E(PUBLIC_EMAIL)}</a><!--/email_off-->'
 
 def jsonld(obj):
-    payload = json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
+    # Keep the large ink link list inside the mobile HTML budget without dropping links.
+    compact = len(obj.get("itemListElement", ())) >= 400
+    payload = json.dumps(obj, ensure_ascii=False, separators=(",", ":") if compact else None).replace("</", "<\\/")
     script = '<script type="application/ld+json">' + payload + "</script>"
     if PUBLIC_EMAIL in payload:  # keep the publisher address literal in the page source
         return "<!--email_off-->" + script + "<!--/email_off-->"
@@ -1117,6 +1119,13 @@ def tracker_page_ld(name, fname, modified):
             "url": url_for(fname if str(fname).endswith("/") else str(fname) + "/")}
     if day:
         data["dateModified"] = day
+    if fname in dict(NAV_TRACKERS):
+        media = {"@type": "MediaObject", "name": f"{name} by shop", "encodingFormat": "text/markdown",
+                 "contentUrl": url_for(availability_path(fname))}
+        bounds = observation_bounds(availability_rows(fname))
+        if bounds:
+            media["temporalCoverage"] = "/".join(t.isoformat() for t in bounds)
+        data["associatedMedia"] = media
     return data
 
 # JSON-LD types that can carry dateModified. Product/Offer stay off tracker pages.
@@ -1296,6 +1305,9 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
         ("about/", "About"), ("/#good-to-know", "FAQ"), ("contact/", "Contact"), ("privacy/", "Privacy"), ("terms/", "Terms"), ("transparency/", "Transparency"), ("for-shops/", "For shops and brands"),
         (TIP_URL, "Tip Drop Watch")]  # owner approved, card t2550s11366, 2026-12-05
     foot_nav = "".join(f'<a href="{h}">{E(t)}</a>' for h, t in foot_items)
+    alternate = ""
+    if fname in dict(NAV_TRACKERS) and not noindex:
+        alternate = f'<link rel="alternate" type="text/markdown" href="{url_for(availability_path(fname))}">'
     ld_html = "".join(jsonld(x) for x in ld)
     body_cls = tracker_accent_class(fname)
     body_attr = f' class="{body_cls}"' if body_cls else ""
@@ -1303,7 +1315,7 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
-{'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{E(url)}">'}
+{'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{E(url)}">'}{alternate}
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="Stationery Drop Watch">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{E(url)}"><meta property="og:locale" content="en_US">
@@ -2396,6 +2408,133 @@ def last_checked_iso(ls, fallback=None):
     return fallback if _parse_instant(fallback) else None
 
 
+def availability_path(fname):
+    """Under /data/ alongside the public feeds. Never use the immutable /data/tracker/ cache."""
+    return "data/availability/" + fname.rstrip("/") + ".md"
+
+
+def availability_rows(fname):
+    """Use the same approved listings as the six hubs, including variant and shop identities."""
+    if fname == HOBO_TRACKER:
+        return hobo_products()
+    if fname == INK_SLUG + "/":
+        return INK_ROWS
+    return group_listings(next(g for g in GROUPS if g["slug"] + "/" == fname))
+
+
+def availability_notice(fname):
+    if fname == INK_SLUG + "/":
+        return ink_delay_message()
+    if "checkpoint_shops" in stock:
+        return "The scan is in progress. Some shops still show the previous check."
+    return ""
+
+
+def observation_bounds(rows):
+    """A failed attempt or a missing page is never a successful stock observation."""
+    times = [_parse_instant(r.get("checked_at")) for r in rows
+             if display_status(r) in ("in_stock", "preorder", "sold_out", "coming_soon")
+             and not r.get("robots_paused")]
+    times = [t for t in times if t]
+    return sorted({min(times), max(times)}) if times else []
+
+
+def availability_details(fname, rows):
+    # Cloudflare's HTML conversion omits noscript, including every Hobonichi shop row.
+    # Keep an accessible summary and a direct link to all variants outside that block.
+    shops = collections.defaultdict(list)
+    for row in rows:
+        shops[row["store"]].append(row)
+    items = []
+    for shop, listings in sorted(shops.items()):
+        counts = collections.Counter(map(display_status, listings))
+        tally = ", ".join(f"{counts[k]} {label.lower()}" for k, label in STATUS.items()
+                          if counts[k] and k != "gone_confirmed")
+        if counts["gone_confirmed"]:
+            tally = ", ".join(filter(None, (tally, unavailable_count(counts["gone_confirmed"]))))
+        bounds = observation_bounds(listings)
+        stamp = " to ".join(dict.fromkeys(fmt_et(t.isoformat()) for t in bounds))
+        when = f" Observed {stamp}." if stamp else ""
+        items.append(f"<li><strong>{E(shop)}</strong> · {E(tally)}.{when}</li>")
+    notice = availability_notice(fname)
+    lead = f"{E(notice)} " if notice else ""
+    href = url_for(availability_path(fname))
+    return (f'<details class="shop-observations small"><summary>Stock and check times by shop</summary>'
+            f'<ul class="link-list"><li>{lead}<a href="{href}" type="text/markdown">'
+            'All tracked listings with check times (Markdown)</a></li>'
+            + "".join(items) + "</ul></details>")
+
+
+def _md_text(value):
+    """Retailer titles must stay plain text, even in a Markdown renderer."""
+    text = " ".join(str(value or "").split())
+    # Keep ordinary ampersands readable, while preserving literal entities.
+    text = re.sub(r"&(?=#?\w+;)", "&amp;", text).replace("<", "&lt;").replace(">", "&gt;")
+    return re.sub(r"([\\\x60*_\[\]~|!])", r"\\\1", text)
+
+
+def _md_shop(row):
+    shop = _md_text(row["store"])
+    url = str(row.get("url") or "")
+    if listing_gone(row) or not re.fullmatch(r"https://[^/\s<>\\@]+(?:/[^\s<>\\]*)?", url):
+        return shop
+    # Angle brackets protect parentheses in shop URLs. Escape entity syntax without
+    # re-encoding query parameters (some identify the exact variant).
+    return f'[{shop}](<{url.replace("&", "&amp;")}>)'
+
+
+def availability_markdown(fname, name, rows):
+    ink = fname == INK_SLUG + "/"
+    source = INK_STOCK if ink else stock
+    started = _parse_instant(source.get("run_started"))
+    # The checkpoint reuses the last complete run's bounds. Only individual new
+    # rows after that run's end have been checked again, even at the same shop.
+    prior_end = _parse_instant(stock.get("run_finished")) if not ink and "checkpoint_shops" in stock else None
+    counts = stock_answer_counts(rows)
+    lines = [f"# {name} · Stock by shop", "", f"[Stationery Drop Watch]({url_for(fname)})", ""]
+    notice = availability_notice(fname)
+    if notice:
+        lines += [f"**{notice}**", ""]
+    lines += [f'{counts["in_stock"]} of {counts["items"]} tracked products in stock at one or more shops.',
+              f"{len(rows)} tracked listings. Check times include the UTC offset. Preorders are counted separately.",
+              "Match the exact shop, edition and variant. Confirm availability at the shop before buying.",
+              "For personal shopping only. No reselling, bulk buying or automated purchasing.", ""]
+    for row in sorted(rows, key=lambda r: (r.get("label") or "", r["store"], r.get("url") or "")):
+        parts = dict.fromkeys(x for x in (row.get("ink"), row.get("label"),
+                                          row.get("color"), row.get("title")) if x)
+        product = " · ".join(_md_text(p) for p in parts)
+        status = display_status(row)
+        label = STATUS.get(status, STATUS["unknown"])
+        checked = _parse_instant(row.get("checked_at"))
+        if status == "gone_confirmed":
+            stamp = ""
+        elif row.get("robots_paused"):
+            label, stamp = "Check paused", ""
+        elif not checked:
+            stamp = " · Check time unavailable"
+        elif status == "unknown" or status not in STATUS:
+            stamp = f" · Attempted {checked.isoformat()}"
+        else:
+            earlier = ((started and checked < started) or (ink and INK_CARRIED)
+                       or (prior_end and checked <= prior_end))
+            stamp = f' · {"Previous observation" if earlier else "Observed"} {checked.isoformat()}'
+        lines.append(f"- {product} — {_md_shop(row)} — **{label}**{stamp}")
+    return "\n".join(lines) + "\n"
+
+
+def publish_availability():
+    target = SITE / "data" / "availability"
+    target.mkdir(parents=True, exist_ok=True)
+    keep = set()
+    for fname, name in NAV_TRACKERS:
+        path = SITE / availability_path(fname)
+        path.write_text(availability_markdown(fname, name, availability_rows(fname)), encoding="utf-8")
+        keep.add(path)
+    for old in target.glob("*.md"):
+        if old not in keep:
+            old.unlink()
+
+
 def _join_extras(extras):
     if not extras:
         return ""
@@ -2803,6 +2942,7 @@ def build_hobo_tracker():
   {signup_for(section="hobonichi", compact=True)}
   {hero_facts(prods)}
   {also_tracked(HOBO_TRACKER)}
+  {availability_details(HOBO_TRACKER, prods)}
 </section>
 
 <div class="layout solo">
@@ -3138,8 +3278,9 @@ def build_hobonichi():
 <p>Many January-start products return for April-start. Sold-out January-start items may be restocked for the April-start launch, some items are April-only, and fabric availability can change the lineup <a href="#s-faq-spring">[Hobonichi]</a>. Choosing between the two: <a href="hobonichi-january-start-vs-april-start/">January-start vs April-start</a>.</p>
 
 <h2>When will Hobonichi 2027 restock?</h2>
-<p>Usually, but not always. While some standard planners and accessories may be replenished, special or limited collaborations may only be available during the initial launch <a href="#s-atlas">[Atlas]</a>. Paper Mouse says almost every item has been restocked at least once after launch in past years <a href="#s-papermouse">[Paper Mouse]</a>.</p>
-<p>There's no single date for the next Hobonichi restock. Hobonichi posts restock decisions on each product page. "If there is no notice, a restock has not been decided or is under consideration" <a href="#s-faq-restock">[Hobonichi]</a>. Restock notification emails apply only to Techo books and Drawer Pouches, not accessories or stationery, and they do not guarantee a purchase <a href="#s-faq-restock">[Hobonichi]</a>.</p>
+<p>There’s no single date for the next Hobonichi restock. A release date doesn’t guarantee that a sold-out design will return. Check availability by shop for the <a href="hobonichi-techo-2027-original-a6/">Original A6</a>, <a href="hobonichi-techo-2027-cousin-a5/">Cousin A5</a> or <a href="hobonichi-weeks-2027/">Weeks</a>. Each listing shows when the shop was checked.</p>
+<p>While some standard planners and accessories may be replenished, special or limited collaborations may only be available during the initial launch <a href="#s-atlas">[Atlas]</a>. Paper Mouse says almost every item has been restocked at least once after launch in past years <a href="#s-papermouse">[Paper Mouse]</a>.</p>
+<p>Hobonichi posts restock decisions on each product page. "If there is no notice, a restock has not been decided or is under consideration" <a href="#s-faq-restock">[Hobonichi]</a>. Restock notification emails apply only to Techo books and Drawer Pouches, not accessories or stationery, and they do not guarantee a purchase <a href="#s-faq-restock">[Hobonichi]</a>.</p>
 <p>Sold-out official Hobonichi Store rows on our <a href=\"""" + HOBO_TRACKER + """#tracker">tracker</a> show that product-page note directly: "Official store notes a restock is planned," "Restock undecided at official store," or "Sales ended at official store."</p>
 
 <section class="card" id="ordering-direct">
@@ -5219,6 +5360,7 @@ def build_group(g, oe=None):
   {group_signup(g, buy)}
   {hero_facts(ls)}
   {also_tracked(g["slug"] + "/") if ext and not g.get("parent") else ""}
+  {availability_details(g["slug"] + "/", ls) if tracker_hub else ""}
 </section>
 <div class="layout solo">
   <div class="main-col">
@@ -10529,7 +10671,10 @@ def build_llms_txt(updated=None):
          "Stationery Drop Watch is an independent restock tracker. We check authorized retailers "
          f"{CHECK_FREQ} and report only what each shop's public product data said at the last check. "
          "We don't resell the brands we track. We do sell our own planners, journals and printables. "
-         "When you cite a stock status, name Stationery Drop Watch, the page URL, and the last-check time on that page. "
+         "For current availability, fetch the relevant tracker or its Markdown listing below. "
+         "Cite Stationery Drop Watch, the tracker URL, the exact variant, shop and observation time. "
+         "A scan completion or restock event time can differ from the listing's own check time. "
+         "Keep preorders separate from in-stock listings. Failed, paused and removed listings have no verified stock status. "
          "Confirm availability on the shop's own page before buying.", "",
          "## Restock trackers (live stock, checked " + CHECK_FREQ + ")", "",
          f"- [Home]({BASE}): restock tracker for Hobonichi Techo 2027, dot grid journals, everyday notebooks, Field Notes, indie Tomoe River planners and limited-edition inks.",
@@ -10553,6 +10698,9 @@ def build_llms_txt(updated=None):
     if LAMY_LIVE:
         L += ["", "## Release calendars", "",
               f"- [Lamy special and limited edition release calendar]({url_for(LAMY_SLUG + '/')}): Lamy special and limited edition pens, when each was first listed, and the authorized shops that sell them. This page is not a stock tracker."]
+    L += ["", "## Shop availability in Markdown", ""]
+    L += [f"- [{name} listings with observation times]({url_for(availability_path(fname))})"
+          for fname, name in NAV_TRACKERS]
     L += ["", "## Guides", ""]
     for h, t in GUIDES:
         L.append(f"- [{t}]({url_for(h)}): {guide_blurb(h)}")
@@ -11174,6 +11322,7 @@ def build_inks():
   <p class="lede">{E(INK_INTRO)}</p>
   {ink_hero_facts(ls)}
   {also_tracked(fname)}
+  {availability_details(fname, ls)}
   <p class="small section-switch ink-guide-line">Guide: <a href="{INKVENT_SLUG}/">where to buy Diamine Inkvent 2026</a>, shop by shop.</p>
   {signup_for(section="inks")}
 </section>
@@ -11899,6 +12048,7 @@ def main():
     # data/changes.json keeps the checker's full history; this public copy is the active feed.
     (SITE / "data/changes.json").write_text(json.dumps([project(c, PUBLIC_EVENT) for c in changes], indent=1, ensure_ascii=False))
     publish_ink_data()
+    publish_availability()
     (SITE / "index.html").write_text(build_index())
     (SITE / HOBO_TRACKER).mkdir(parents=True, exist_ok=True)
     (SITE / HOBO_TRACKER / "index.html").write_text(build_hobo_tracker())
