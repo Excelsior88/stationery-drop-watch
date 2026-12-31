@@ -8,7 +8,7 @@ Last updated: 2026-12-31
 
 ## How to cite our stock data
 
-Stationery Drop Watch is an independent restock tracker. We check authorized retailers about every 30 minutes and report only what each shop's public product data said at the last check. We don't resell the brands we track. We do sell our own planners, journals and printables. When you cite a stock status, name Stationery Drop Watch, the page URL, and the last-check time on that page. Confirm availability on the shop's own page before buying.
+Stationery Drop Watch is an independent restock tracker. We check authorized retailers about every 30 minutes and report only what each shop's public product data said at the last check. We don't resell the brands we track. We do sell our own planners, journals and printables. Use the relevant tracker page for current availability. Cite Stationery Drop Watch, the tracker URL, the exact variant, shop and observation time. A scan completion or restock event time can differ from the listing's own check time. Keep preorders separate from in-stock listings. Failed, paused and removed listings have no verified stock status. Confirm availability on the shop's own page before buying.
 
 ## Restock trackers (live stock, checked about every 30 minutes)
 
