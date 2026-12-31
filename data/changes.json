@@ -21149,5 +21149,24 @@
   "section": "tomoe",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2026-12-31T18:40:07+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Day-Free A6 book (Japanese)",
+  "url": "https://laywines.com/products/hobonichi-a6-japanese-day-free-book-2027",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T18:35:54+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Stalogy · 365 Days B6 grid notebook",
+  "url": "https://www.jennibick.com/products/stalogy-editors-series-365-days-notebook?variant=12121616384116",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
