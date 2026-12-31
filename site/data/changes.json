@@ -20863,5 +20863,54 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T16:57:25+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Black",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-weekly-planner-notebook-black-hardcover-ruled-pages?variant=44075549851747",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T17:00:47+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Hobonichi · Hiroko Kubota graph notebook A6",
+  "url": "https://www.jennibick.com/products/hobonichi-a6-graph-notebook-another-night-of-falling-star-sparklers",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T17:06:10+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Keeper of the Bees in Soft Teal · B6 dot grid",
+  "url": "https://www.archerandolive.com/products/keeper-of-the-bees-in-soft-teal-notebook?variant=47636131676315",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T17:06:09+00:00",
+  "store_id": "auraestelle",
+  "store": "Aura Estelle (official)",
+  "label": "Aura Estelle · 2027 Magnet Daily A5 · A5 / Black",
+  "url": "https://www.auraestelle.com/products/2027-a5-daily-magnet-planner?variant=48703315017960",
+  "section": "tomoe",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T17:05:22+00:00",
+  "store_id": "wonderland222",
+  "store": "Wonderland 222 (official)",
+  "label": "Wonderland 222 · 2027 A5 Weekly Planner · Core · Horizontal · Coastal Bluff",
+  "url": "https://wonderland222.com/products/2027-a5-weekly-planner-core-horizontal?variant=45048807489651",
+  "section": "tomoe",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
