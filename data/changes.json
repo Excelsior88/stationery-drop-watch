@@ -21234,5 +21234,25 @@
   "section": "tomoe",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T21:26:53+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "National Parks · Series B",
+  "url": "https://www.jennibick.com/products/field-notes-national-parks-series-b-memo-book-set-of-3",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2026-12-31T21:27:06+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "Weekly Planner & Notebook Pocket (A6) 2027 · Sage",
+  "url": "https://www.buchanst.com/products/leuchtturm1917-2027-weekly-planner-notebook-a6-lined-sage?variant=53551470608663",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
