@@ -230,10 +230,20 @@ INK_SLUG = "limited-edition-fountain-pen-ink"
 INK_NAV = "Limited inks"
 INK_LIVE = bool(INK_ROWS)
 
-def ink_delay_notice():
+def ink_delay_message():
     if not INK_CARRIED:
         return ""
-    return ('<p class="muted" role="status">The latest ink check failed. '
+    # Early stock updates reuse the previous ink feed while the scan continues.
+    # The complete scan replaces the private checkpoint marker.
+    if "checkpoint_shops" in stock:
+        return "Ink results are pending for this update."
+    return "The latest ink check failed."
+
+def ink_delay_notice():
+    message = ink_delay_message()
+    if not message:
+        return ""
+    return (f'<p class="muted" role="status">{message} '
             f'Ink availability was last checked {time_tag(INK_STOCK["run_finished"])}. '
             'Confirm availability at the shop.</p>')
 
@@ -10729,7 +10739,7 @@ def sold_out_everywhere():
     by = {}
     for p in stock["products"]:
         by.setdefault((None, product_key(p)), []).append(p)
-    if os.environ.get("SDW_INK_CARRIED") != "1":
+    if not INK_CARRIED:
         for row in INK_ROWS:
             if row["ink_id"] not in INK_RETIRED:
                 by.setdefault(("inks", row["ink_id"]), []).append(row)
@@ -10799,9 +10809,12 @@ def build_sold_out():
         lede = f"{n} {'items are' if n != 1 else 'item is'} sold out at every shop we track for that item. {breakdown}."
     else:
         lede = "No item was confirmed sold out at all its tracked shops."
-    lede += f" Planner and notebook check completed {time_tag(run)}."
-    if os.environ.get("SDW_INK_CARRIED") == "1":
-        lede += " Limited inks are excluded because the latest ink check failed."
+    if "checkpoint_shops" in stock:
+        lede += f" Last full planner and notebook check completed {time_tag(run)}."
+    else:
+        lede += f" Planner and notebook check completed {time_tag(run)}."
+    if INK_CARRIED:
+        lede += f" {ink_delay_message()} Limited inks are excluded from this list."
     elif INK_ROWS and INK_STOCK.get("run_finished"):
         lede += f' Limited ink check completed {time_tag(INK_STOCK["run_finished"])}.'
     item_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Sold out everywhere we track",

@@ -16,6 +16,44 @@ def schema(doc, kind):
     return next(b for b in map(json.loads, blocks) if b.get("@type") == kind)
 
 
+class InkNoticeTests(unittest.TestCase):
+    def assert_carried_ink(self, checkpoint):
+        # Only the early stock update has checkpoint_shops. A failed final
+        # check also carries the previous ink feed, without that marker.
+        stock = dict(site.stock)
+        stock.pop("checkpoint_shops", None)
+        if checkpoint:
+            stock["checkpoint_shops"] = ["example"]
+        with patch.object(site, "stock", stock), patch.object(site, "INK_CARRIED", True):
+            pages = [site.build_index(), site.build_inks()[1]]
+            pages.extend(doc for _, doc in site.build_ink_brand_pages())
+            sold = site.build_sold_out()[1]
+            for doc in [*pages, sold]:
+                self.assertEqual("Ink results are pending for this update." in doc, checkpoint)
+                self.assertEqual("latest ink check failed" in doc, not checkpoint)
+                self.assertNotIn("checkpoint_shops", doc)
+            for doc in pages:
+                self.assertIn("Ink availability was last checked " + site.time_tag(site.INK_STOCK["run_finished"]), doc)
+            self.assertIn("Limited inks are excluded", sold)
+            self.assertNotIn("#ink-", sold)
+            self.assertNotIn("Limited ink check completed", sold)
+            if checkpoint:
+                self.assertIn("Last full planner and notebook check", sold)
+
+    def test_early_stock_update_keeps_prior_ink_time_without_failure(self):
+        self.assert_carried_ink(checkpoint=True)
+
+    def test_failed_ink_check_keeps_failure_warning_and_excludes_inks(self):
+        self.assert_carried_ink(checkpoint=False)
+
+    def test_fresh_ink_has_no_delay_notice(self):
+        with patch.object(site, "INK_CARRIED", False):
+            self.assertEqual(site.ink_delay_notice(), "")
+            sold = site.build_sold_out()[1]
+            self.assertIn("Limited ink check completed " + site.time_tag(site.INK_STOCK["run_finished"]), sold)
+            self.assertNotIn("Limited inks are excluded", sold)
+
+
 class StockAnswerTests(unittest.TestCase):
     def test_unknown_is_not_evidence_of_success_or_sellout(self):
         d = next(d for d in site.DESIGNS if d["slug"] == "starlight")
@@ -60,7 +98,7 @@ class StockAnswerTests(unittest.TestCase):
         base = dict(site.INK_ROWS[0], status="sold_out")
         second = dict(base, store_id="other")
         with patch.object(site, "INK_ROWS", [base, second]), patch.dict(site.stock, products=[]), \
-                patch.dict(site.os.environ, SDW_INK_CARRIED="0"):
+                patch.object(site, "INK_CARRIED", False):
             for state in ("preorder", "coming_soon", "unknown", "in_stock", "unexpected"):
                 second["status"] = state
                 self.assertEqual(site.sold_out_everywhere()[0], [])
@@ -70,7 +108,7 @@ class StockAnswerTests(unittest.TestCase):
             self.assertEqual(len(items), 1)
             self.assertIn("#ink-" + base["ink_id"], items[0]["url"])
             self.assertIn('href="/' + items[0]["url"].removeprefix(site.BASE) + '"', page)
-            with patch.dict(site.os.environ, SDW_INK_CARRIED="1"):
+            with patch.object(site, "INK_CARRIED", True):
                 self.assertEqual(site.sold_out_everywhere()[0], [])
             second["robots_paused"] = True
             self.assertEqual(site.sold_out_everywhere()[0], [])
