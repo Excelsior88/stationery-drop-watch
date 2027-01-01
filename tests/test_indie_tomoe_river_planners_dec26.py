@@ -7,6 +7,8 @@ import unittest
 from pathlib import Path
 from urllib.parse import urlparse
 
+from brand_tallies import expected_brand_tallies
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site as site  # noqa: E402
@@ -150,8 +152,8 @@ class IndieTomoeRiverPageTests(unittest.TestCase):
         self.assertEqual([b[1] for b in blocks], BRAND_NAMES)
         self.assertEqual([b[0] for b in blocks],
                          ["brand-sterling-ink", "brand-take-a-note", "brand-aura-estelle", "brand-wonderland-222"])
-        for _id, _name, tally in blocks:
-            self.assertRegex(tally, r"^\d+ of \d+ in stock")
+        self.assertEqual({bid: tally for bid, _, tally in blocks},
+                         expected_brand_tallies(site, site.TOMOE_SLUG))
         self.assertNotRegex(tracker, r'<details class="fam-block brand-accordion"[^>]*\sopen')
         nav = re.search(r'<nav class="brand-jump" aria-label="Browse by brand">(.*?)</nav>', tracker, re.S).group(1)
         jumps = re.findall(r'data-brand-jump="(brand-[a-z0-9-]+)"', nav)

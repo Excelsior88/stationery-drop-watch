@@ -104,15 +104,38 @@ class MassBlockGuardTests(unittest.TestCase):
         self.assertFalse(guard.decide(0, 0, 0, 0)[0])
 
     def test_stock_line_alone_ignores_ink(self):
-        clear, message = guard.stock_hold(739, 1478)  # exactly half does not trip
+        clear, message = guard.stock_hold(20, 40)  # small catalog at exactly half
         self.assertFalse(clear)
-        self.assertIn("739/1478", message)
+        self.assertIn("20/40", message)
         self.assertIn("can be alerted", message)
         held, held_message = guard.stock_hold(740, 1478)
         self.assertTrue(held)
         self.assertIn("exceeds 50%", held_message)
         self.assertIn("Not pinging stock restocks", held_message)
         self.assertFalse(guard.stock_hold(0, 0)[0])
+
+    def test_partial_outage_holds_each_feed_independently_then_recovers(self):
+        for stock, ink in ((1435, 142), (1435, 8), (92, 142)):
+            with self.subTest(stock=stock, ink=ink):
+                held, message = guard.decide(stock, 3800, ink, 468)
+                self.assertTrue(held)
+                self.assertEqual(guard.stock_hold(stock, 3800)[0], stock == 1435)
+                if stock == 1435:
+                    self.assertIn("exceeds 30%", message)
+                if ink == 142:
+                    self.assertIn("exceeds 25%", message)
+        self.assertFalse(guard.decide(92, 3800, 8, 468)[0])
+        self.assertFalse(guard.decide(331 + 92, 3800, 90 + 8, 468)[0])
+
+    def test_partial_boundaries_and_absolute_floor(self):
+        self.assertFalse(guard.decide(1140, 3800, 117, 468)[0])
+        self.assertTrue(guard.decide(1141, 3800, 117, 468)[0])
+        self.assertTrue(guard.decide(1140, 3800, 118, 468)[0])
+        self.assertFalse(guard.decide(99, 300, 99, 300)[0])
+        self.assertTrue(guard.decide(100, 300, 0, 300)[0])
+        self.assertTrue(guard.decide(0, 300, 100, 300)[0])
+        self.assertTrue(guard.decide(21, 40, 0, 5)[0])
+        self.assertTrue(guard.decide(0, 40, 5, 5)[0])
 
     def test_script_exits_zero_and_writes_the_output(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -229,8 +252,17 @@ class WorkflowGuardTests(unittest.TestCase):
         for name in scrape_only:
             self.assertIn("github.event_name != 'push'", named(name)["if"], name)
         guard_run = named("Skip publish when most checks failed")["run"]
-        self.assertLess(guard_run.index('"$EVENT_NAME" = "push"'), guard_run.index("python scripts/mass_block_guard.py"))
-        self.assertIn("blocked=false", guard_run)
+        self.assertNotIn("push", named("Skip publish when most checks failed")["if"])
+        self.assertNotIn("push", guard_run)
+        self.assertEqual(guard_run.strip().splitlines()[-1], "python scripts/mass_block_guard.py")
+        self.assertEqual(guard_run.count("blocked=false"), 1)
+        self.assertIn("inputs.test_ping", guard_run)
+        pair = named("Check the effective stock and ink pair before early stock publication")
+        self.assertLess(steps.index(named("Discard blocked ink before any publication")), steps.index(pair))
+        self.assertLess(steps.index(pair), steps.index(named("Collect early stock restocks")))
+        self.assertEqual(pair["run"], "python scripts/mass_block_guard.py")
+        self.assertIn("steps.stockblock.outputs.blocked == 'false'", pair["if"])
+        self.assertIn("steps.stockpair.outputs.blocked == 'false'", named("Collect early stock restocks")["if"])
         build_if = named("Build site")["if"]
         self.assertIn("steps.massblock.outputs.blocked != 'true'", build_if)
         self.assertNotIn("!= 'push'", build_if)

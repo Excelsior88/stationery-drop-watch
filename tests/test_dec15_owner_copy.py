@@ -7,6 +7,7 @@ designs, and puts the full version list in a <details> element.
 import html
 import re
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import scripts.build_site as site
@@ -74,8 +75,12 @@ class ArcherOliveDisclosure(unittest.TestCase):
                 if p["store_id"] == "archerolive" and p["status"] in site.BUYABLE]
 
     def test_count_link_preview_and_full_list(self):
-        cell = self.cells[0]
-        labels = self.labels()
+        # Exercise a long disclosure even when this shop cannot be checked.
+        products = [dict(p, status="in_stock") if p["store_id"] == "archerolive" else p
+                    for p in site.stock["products"]]
+        with patch.object(site, "stock", dict(site.stock, products=products)):
+            cell = stock_cells(site.build_dotgrid_guide()[1])[0]
+            labels = self.labels()
         self.assertGreater(len(labels), site.AO_STOCK_PREVIEW)
         self.assertIn(f"<strong>{len(labels)} of ", cell)
         self.assertIn('href="/dot-grid-journal-restock-tracker/#ao-storybook-navy">live stock</a>', cell)
@@ -108,8 +113,18 @@ class ArcherOliveDisclosure(unittest.TestCase):
     def test_published_page_has_the_disclosure_only_in_that_cell(self):
         doc = (ROOT / "site/best-dot-grid-journals/index.html").read_text()
         cells = stock_cells(doc)
-        self.assertIn("<details>", cells[0])
-        self.assertIn("in-stock versions</summary>", cells[0])
+        labels = self.labels()
+        designs = {label.split(" · ", 1)[0] for label in labels}
+        folded = len(labels) > min(len(designs), site.AO_STOCK_PREVIEW)
+        self.assertEqual(cells[0].count("<details>"), int(folded))
+        self.assertIn(f"<strong>{len(labels)} of ", cells[0])
+        self.assertIn('href="/dot-grid-journal-restock-tracker/#ao-storybook-navy">live stock</a>', cells[0])
+        if folded:
+            self.assertIn(f"Show all {len(labels)} in-stock versions</summary>", cells[0])
+        if labels:
+            self.assertIn("In stock: " + html.escape("; ".join(labels)), cells[0])
+        else:
+            self.assertNotIn("In stock:", cells[0])
         for cell in cells[1:]:
             self.assertNotIn("<details", cell)
 

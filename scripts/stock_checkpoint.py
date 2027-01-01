@@ -125,12 +125,18 @@ def coverage(scan, shops, ink_plan, started):
     return not blocked
 
 
+def blocked_base(products):
+    # A delta cannot repair a degraded baseline. Leave recovery to a full pass.
+    unknown = sum(r["status"] == "unknown" for r in products)
+    return guard.decide(unknown, len(products), *guard.counts(Path("data/inks/stock.json")))[0]
+
+
 def collect(scan, *, clock=time.monotonic, sleep=time.sleep):
     """Wait for complete candidate shops AND enough classified listings."""
     shops = read(Path("stores.json"))["stores"]
     raw = read(STOCK)
-    if guard.over_eighty(*guard.counts(Path("data/inks/stock.json"))):
-        return []  # Even a failed ink fold must have a safe fallback.
+    if blocked_base(raw["products"]):
+        return []
     if "checkpoint_shops" in raw:
         return []  # A previous pass did not finish. Require a full pass first.
     base = raw["products"]
@@ -190,8 +196,8 @@ def prepare(scan, *, fetch=fetch_live_json):
     live = fetch("/data/stock.json")
     align_times(public, "/data/stock.json", fetch=lambda _: live)
     published = site.public_stock_changes(history)
-    if (guard.over_half(sum(r["status"] == "unknown" for r in public["products"]), len(public["products"]))
-            or public != live or published != fetch("/data/changes.json")):
+    if (blocked_base(public["products"]) or public != live
+            or published != fetch("/data/changes.json")):
         raise DeployRefused("checkpoint base differs from live stock or history")
     raw.update({k: live[k] for k in ("run_started", "run_finished")})
     for row, served in zip(catalog.filter_stock_rows(raw["products"], site.stores), live["products"], strict=True):

@@ -11886,6 +11886,11 @@ def search_index():
                 refs.append(shop_at[sid])
         return refs
 
+    def search_fields(name, key, refs):
+        # app.js itemHay already indexes these fields. Keep only extra
+        # search words in q, leaving room for longer availability summaries.
+        return " ".join([name, track[key][0], *(shops[i]["n"] for i in refs)])
+
     items = []
     for cid in order:
         bucket = by_canon[cid]
@@ -11928,10 +11933,11 @@ def search_index():
         blobs.extend(listing_size(p) for p in checked + links)
         blobs.extend(listing_language(p) for p in checked + links)
         blobs.extend(sorted({(p.get("label") or "") for p in checked + links}))
-        extra = _search_extra(name, blobs)
+        refs = shop_refs(checked + links)
+        key = _search_key(sample)
+        extra = _search_extra(search_fields(name, key, refs), blobs)
         extra = " ".join(w for w in extra.split() if w != "bullet" and not _SEARCH_BANNED.search(w))
-        item = {"id": cid, "n": name, "t": _search_key(sample),
-                "s": summary, "u": url, "sh": shop_refs(checked + links)}
+        item = {"id": cid, "n": name, "t": key, "s": summary, "u": url, "sh": refs}
         if extra:
             item["q"] = extra
         items.append(item)
@@ -11945,11 +11951,13 @@ def search_index():
             if not rows or _SEARCH_BANNED.search(ink.get("name") or ""):
                 continue
             colors = sorted({r.get("color") or "" for r in rows if r.get("color")})
-            extra = _search_extra(ink["name"], [_search_public(ink.get("kind") or ""), _search_public(ink.get("note") or ""),
-                                                brands.get(ink.get("brand"), ""), *colors])
+            refs = shop_refs(rows)
+            fields = search_fields(ink["name"], "i", refs)
+            extra = _search_extra(fields, [_search_public(ink.get("kind") or ""), _search_public(ink.get("note") or ""),
+                                           brands.get(ink.get("brand"), ""), *colors])
             extra = " ".join(w for w in extra.split() if w != "bullet" and not _SEARCH_BANNED.search(w))
             item = {"id": ink["id"], "n": _search_public(ink["name"]), "t": "i", "s": count_line(rows).capitalize(),
-                    "u": f"/{INK_SLUG}/#ink-{ink['id']}", "sh": shop_refs(rows)}
+                    "u": f"/{INK_SLUG}/#ink-{ink['id']}", "sh": refs}
             if extra:
                 item["q"] = extra
             items.append(item)

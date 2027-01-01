@@ -1,8 +1,7 @@
 """Archer and Olive's "192 Pags" variant title is shown as "192 Pages".
 
-The shop's own product .js still says "Pags" (checked Dec 14, 2026). The checker
-matches the row by variant id, then stores that shop title. Display cleaning
-fixes the pages. Changing the stored title does not change the stock match.
+A successful check can record the shop spelling. An unsuccessful check can
+retain the corrected catalog spelling. Both must display the same variant.
 """
 import json
 import unittest
@@ -28,8 +27,11 @@ class ArcherOlivePagesTypoTests(unittest.TestCase):
         self.assertIn("The Writer's Desk | Notebook · A5: 192 Pages / Blank", titles)
         raw = json.loads((ROOT / "data" / "stock.json").read_text())
         by_url = {row["url"]: row for row in raw["products"]}
-        self.assertIn("192 Pags", by_url[DOT]["title"])
-        self.assertIn("192 Pags", by_url[BLANK]["title"])
+        for url, ruling in ((DOT, "Dot Grid"), (BLANK, "Blank")):
+            expected = f"The Writer's Desk | Notebook · A5: 192 Pages / {ruling}"
+            for spelling in (expected, expected.replace("Pages", "Pags")):
+                self.assertEqual(site.display_title(spelling), expected)
+            self.assertIn(by_url[url]["title"], (expected, expected.replace("Pages", "Pags")))
         shown = {row["url"]: row["title"] for row in site.stock["products"] if row["url"] in (DOT, BLANK)}
         self.assertEqual(shown[DOT], "The Writer's Desk | Notebook · A5: 192 Pages / Dot Grid")
         self.assertEqual(shown[BLANK], "The Writer's Desk | Notebook · A5: 192 Pages / Blank")

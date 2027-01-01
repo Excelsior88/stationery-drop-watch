@@ -1,22 +1,12 @@
 #!/usr/bin/env python3
-"""Hold a checker run when a blocked runner turns most listings into "Couldn't check".
+"""Protect the last publication from widespread unreadable listings.
 
-Dec 11, 2026: one GitHub-hosted runner IP got HTTP 403 from shop CDNs. 1,343 of 1,478
-stock listings and all 353 ink listings came back status "unknown". Publishing that
-would replace the live site with a failed check. A later run the same evening still
-had 762 of 1,478 stock listings unknown, almost all HTTP 403.
+Keep the catastrophic limits for every catalog size. At 100 or more unknown
+listings in a feed, also catch partial outages above 30% stock or 25% ink.
+All comparisons are strict. A hold is a successful check with blocked=true,
+so subsequent scheduled scans can recover without a manual intervention.
 
-Thresholds (strictly greater than):
-  stock: more than half of data/stock.json listings are unknown
-  ink:   more than 80% of data/inks/stock.json listings are unknown
-
-Either one is enough. One shop, even the largest, stays under both. Exit 0 either way.
-When the threshold trips, print a GitHub Actions warning and set blocked=true on
-$GITHUB_OUTPUT so the workflow skips the rebuild, commit, and deploy.
-
---stock-only applies just the stock line. The checker pings stock restocks as soon as
-the stock checker finishes, and that ping has to know whether this run's stock results
-are a mass failure before the ink checker has started.
+--stock-only checks the stock side of the same rule before stock alerts.
 """
 import json
 import os
@@ -34,6 +24,28 @@ def over_half(unknown, total):
 def over_eighty(unknown, total):
     return total > 0 and unknown * 5 > total * 4
 
+# The checkpoint proof treats every unfinished listing as unknown. For a
+# fixed catalog, reducing the unknown count must never turn a pass into a hold.
+PARTIAL_MIN = 100
+
+
+def stock_limit(unknown, total):
+    """Return the breached percentage, or None for a safe count."""
+    if over_half(unknown, total):
+        return 50
+    if total > 0 and unknown >= PARTIAL_MIN and unknown * 10 > total * 3:
+        return 30
+    return None
+
+
+def ink_limit(unknown, total):
+    if over_eighty(unknown, total):
+        return 80
+    if total > 0 and unknown >= PARTIAL_MIN and unknown * 4 > total:
+        return 25
+    return None
+
+
 def counts(path):
     """(unknown, total) for a stock file. A missing file is 0/0 (nothing new to judge)."""
     path = Path(path)
@@ -47,29 +59,29 @@ def counts(path):
     return unknown, len(products)
 
 def decide(stock_unknown, stock_total, ink_unknown, ink_total):
-    """Return (blocked, one-line message). blocked when stock >50% unknown or ink >80% unknown."""
-    stock_hit = over_half(stock_unknown, stock_total)
-    ink_hit = over_eighty(ink_unknown, ink_total)
+    """Return (blocked, one-line message) for the pair of feeds."""
+    stock_hit = stock_limit(stock_unknown, stock_total)
+    ink_hit = ink_limit(ink_unknown, ink_total)
     counts_line = (f"{stock_unknown}/{stock_total} stock listings unknown, "
                    f"{ink_unknown}/{ink_total} ink listings unknown")
     if not (stock_hit or ink_hit):
         return False, f"Check results: {counts_line}. Under the mass-block thresholds; continuing."
     why = []
     if stock_hit:
-        why.append(f"stock {stock_unknown}/{stock_total} unknown exceeds 50%")
+        why.append(f"stock {stock_unknown}/{stock_total} unknown exceeds {stock_hit}%")
     if ink_hit:
-        why.append(f"ink {ink_unknown}/{ink_total} unknown exceeds 80%")
+        why.append(f"ink {ink_unknown}/{ink_total} unknown exceeds {ink_hit}%")
     return True, (
         f"Mass check failure ({'; '.join(why)}). Counts: {counts_line}. "
         "Skipping rebuild, commit, and deploy so the live site keeps the last good data.")
 
 def stock_hold(unknown, total):
-    """The stock line on its own. True when more than half of the stock listings are unknown."""
-    if not over_half(unknown, total):
+    limit = stock_limit(unknown, total)
+    if limit is None:
         return False, (f"Stock check: {unknown}/{total} listings unknown. "
-                       "Under the 50% line; stock restocks can be alerted.")
+                       "Within the stock limits; stock restocks can be alerted.")
     return True, (
-        f"Mass check failure (stock {unknown}/{total} unknown exceeds 50%). "
+        f"Mass check failure (stock {unknown}/{total} unknown exceeds {limit}%). "
         "Not pinging stock restocks. The full guard still decides the publish.")
 
 

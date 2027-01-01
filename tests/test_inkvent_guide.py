@@ -80,8 +80,18 @@ class InkventGuideTests(unittest.TestCase):
         cal = [r for r in rows if r["ink_id"] == site.INKVENT_CAL]
         for r in cal:
             self.assertIn(r["url"].replace("&", "&amp;"), html)
-        n_buy = sum(r["status"] in site.BUYABLE for r in cal)
-        self.assertIn(f"<strong>{n_buy} of {len(cal)}</strong>" if n_buy else f"any of the {len(cal)} shops", html)
+        shops = {r["store_id"] for r in cal}
+        checked = {r["store_id"] for r in cal if r["status"] != "unknown"}
+        buy = {r["store_id"] for r in cal if r["status"] in site.BUYABLE}
+        if not checked:
+            claim = site._inkvent_could_not_check(len(shops))
+        elif buy:
+            claim = f"in stock or on preorder at <strong>{len(buy)} of {len(shops)}</strong>"
+        elif checked != shops:
+            claim = f"none of the {len(checked)} shops we could check had it in stock or on preorder"
+        else:
+            claim = f"not in stock or on preorder at any of the {len(shops)} shops we check right now"
+        self.assertIn(f'2026 Burgundy Edition calendar</a>: {claim}', html)
 
     def test_teal_table_has_25_inks_in_every_shop_column(self):
         d = site.INKVENT_DATA

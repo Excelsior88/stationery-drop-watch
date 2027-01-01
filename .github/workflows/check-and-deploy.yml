@@ -323,14 +323,8 @@ jobs:
       - name: Skip publish when most checks failed
         id: massblock
         if: success() && steps.sync.outputs.skip_publish != 'true'
-        env:
-          EVENT_NAME: ${{ github.event_name }}
+        # A push rebuild must also check the committed feeds.
         run: |
-          if [ "$EVENT_NAME" = "push" ]; then
-            echo "blocked=false" >> "$GITHUB_OUTPUT"
-            echo "Push rebuild: mass-block guard not run."
-            exit 0
-          fi
           if [ "${{ inputs.test_ping }}" = "true" ]; then
             echo "blocked=false" >> "$GITHUB_OUTPUT"
             echo "Test ping: mass-block guard not run."
@@ -347,11 +341,18 @@ jobs:
           git restore --source=HEAD --worktree -- data/inks/
           echo "SDW_INK_CARRIED=1" >> "$GITHUB_ENV"
 
+      # Stock can still publish with carried ink, but only if the restored
+      # feed itself is healthy. Never republish a degraded prior snapshot.
+      - name: Check the effective stock and ink pair before early stock publication
+        id: stockpair
+        if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.stockblock.outputs.blocked == 'false' && steps.sync.outputs.skip_publish != 'true'
+        run: python scripts/mass_block_guard.py
+
       # A successful early upload contains both feeds. Each section still
       # requires its own live verification and acknowledgement.
       - name: Collect early stock restocks
         id: stockearly
-        if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.stockblock.outputs.blocked != 'true' && steps.sync.outputs.skip_publish != 'true'
+        if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.stockpair.outputs.blocked == 'false' && steps.sync.outputs.skip_publish != 'true'
         continue-on-error: true
         env:
           WEBHOOK_CONFIGURED: ${{ secrets.DROP_WEBHOOK_URL != '' && secrets.DROP_WEBHOOK_KEY != '' }}
