@@ -9,26 +9,45 @@
     return /(?:Z|[+-]\d{2}:\d{2})$/i.test(iso);
   }
 
-  function formatInstant(iso, timeZone, locale, now) {
-    if (typeof iso !== "string" || iso.indexOf("T") < 0 || !hasExplicitZone(iso)) return null;
-    var date = new Date(iso);
-    if (isNaN(date.getTime())) return null;
-    if (!timeZone) return null;
+  // A tracker can contain thousands of times. Keep the formatters within
+  // one render so changing zone, locale or calendar year cannot reuse them.
+  function instantFormatter(timeZone, locale, now) {
     var nowDate = now ? new Date(now) : new Date();
     if (isNaN(nowDate.getTime())) nowDate = new Date();
-    var loc = locale || "en-US";
+    var yearFmt = new Intl.DateTimeFormat("en-US", { timeZone: timeZone, year: "numeric" });
+    var currentYear = yearFmt.format(nowDate);
+    var formats = {};
+    return function (iso) {
+      if (typeof iso !== "string" || iso.indexOf("T") < 0 || !hasExplicitZone(iso)) return null;
+      var date = new Date(iso);
+      if (isNaN(date.getTime())) return null;
+      try {
+        var showYear = yearFmt.format(date) !== currentYear;
+        if (!formats[showYear]) {
+          var opt = {
+            timeZone: timeZone, month: "short", day: "numeric",
+            hour: "numeric", minute: "2-digit", hour12: true, timeZoneName: "short"
+          };
+          if (showYear) opt.year = "numeric";
+          formats[showYear] = new Intl.DateTimeFormat(locale || "en-US", opt);
+        }
+        return instantText(formats[showYear].formatToParts(date));
+      } catch (e) {
+        return null;
+      }
+    };
+  }
+
+  function formatInstant(iso, timeZone, locale, now) {
+    if (!timeZone) return null;
     try {
-      var yearFmt = new Intl.DateTimeFormat("en-US", { timeZone: timeZone, year: "numeric" });
-      var showYear = yearFmt.format(date) !== yearFmt.format(nowDate);
-      var opt = {
-        timeZone: timeZone, month: "short", day: "numeric",
-        hour: "numeric", minute: "2-digit", hour12: true, timeZoneName: "short"
-      };
-      if (showYear) opt.year = "numeric";
-      var parts = new Intl.DateTimeFormat(loc, opt).formatToParts(date);
+      return instantFormatter(timeZone, locale, now)(iso);
     } catch (e) {
       return null;
     }
+  }
+
+  function instantText(parts) {
     function val(type) {
       var out = "";
       for (var i = 0; i < parts.length; i++) if (parts[i].type === type) out += parts[i].value;
@@ -61,10 +80,17 @@
   function applyLocalTimes(doc, timeZone, locale, now) {
     if (!doc || !doc.querySelectorAll || !timeZone) return 0;
     var nodes = doc.querySelectorAll("time.time-instant[datetime]");
+    if (!nodes.length) return 0;
+    var format;
+    try {
+      format = instantFormatter(timeZone, locale, now);
+    } catch (e) {
+      return 0;
+    }
     var n = 0;
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
-      var text = formatInstant(el.getAttribute("datetime"), timeZone, locale, now);
+      var text = format(el.getAttribute("datetime"));
       if (!text) continue;
       el.textContent = text;
       n++;
