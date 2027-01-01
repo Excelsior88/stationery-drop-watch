@@ -327,8 +327,9 @@ def robots_cache_path():
 
 ROBOTS_CACHE_FILE = ROOT / "data" / "robots-cache.json"
 ROBOTS_CACHE_TTL = dt.timedelta(hours=24)
-ROBOTS_ABSENT = tuple(range(400, 500))  # RFC 9309: 4xx means the file is unavailable, so allow. 429 is handled as transient below.
-ROBOTS_TRANSIENT_4XX = (429,)
+# Only an explicitly missing file or a fresh policy can lift an access denial.
+ROBOTS_ABSENT = (404, 410)
+ROBOTS_DENIED = (401, 403)
 ROBOTS_SNAPSHOT_MAX = 20000   # characters of robots.txt kept per record
 ROBOTS_SAMPLE_URLS = 5
 _robots_lock = threading.Lock()
@@ -394,6 +395,8 @@ def write_robots_blocks(stores, results, at, path=None):
     try:
         old = json.loads(path.read_text()) if path.exists() else {}
         checked = {s["id"] for s in stores if not s.get("link_only") and s.get("platform") in ("shopify", "hobonichi")}
+        # A pause is not evidence that a previously observed rule was lifted.
+        checked.difference_update(r["store_id"] for r in results if r.get("robots_paused"))
         blocked = robots_blocked_now(stores, results, dict(ROBOTS_HITS))
         new = update_robots_blocks(old, blocked, checked, at)
         if new != old or not path.exists():
@@ -422,11 +425,39 @@ def load_robots_cache(path=None):
     return doc if isinstance(doc, dict) else {}
 
 
+def usable_robots_body(text):
+    """An empty or comments-only file is valid. A login page is not a policy."""
+    if not isinstance(text, str):
+        return False
+    has_content = has_directive = False
+    for raw in text.lstrip("\ufeff").splitlines():
+        line = raw.partition("#")[0].strip()
+        if not line:
+            continue
+        if line.startswith("<"):
+            return False
+        has_content = True
+        key, _, value = line.partition(":")
+        if key.strip().lower() in ("user-agent", "sitemap") and value.strip():
+            has_directive = True
+    return not has_content or has_directive
+
+
+def robots_denied(entry):
+    # Legacy checkers saved HTTP denials as an empty allow-all policy.
+    return isinstance(entry, dict) and bool(
+        entry.get("access_denied") or entry.get("status") in ROBOTS_DENIED)
+
+
 def cached_robots_policy(base, now=None, path=None):
     """A still-valid cached robots policy, or None."""
     entry = load_robots_cache(path).get(base)
-    if not isinstance(entry, dict):
+    if not isinstance(entry, dict) or robots_denied(entry):
         return None
+    if entry.get("status") != 200 and entry.get("status") not in ROBOTS_ABSENT:
+        return None
+    if entry["status"] == 200 and not usable_robots_body(entry.get("body")):
+        return None  # Older caches could contain a challenge page under HTTP 200.
     fetched = _parse_cache_time(entry.get("fetched_at"))
     if fetched is None:
         return None
@@ -437,23 +468,38 @@ def cached_robots_policy(base, now=None, path=None):
 
 
 def remember_robots_policy(base, status, body, path=None):
+    """A None status records a pause without inventing a policy or a response."""
     path = Path(path or robots_cache_path())
     with _robots_lock:
         doc = load_robots_cache(path)
-        doc[base] = {
-            "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-            "status": status,
-            "body": body if status == 200 else "",
-        }
+        if status is None or status in ROBOTS_DENIED:
+            # Preserve the last policy and its original age. A later transient
+            # error must not reactivate it after a denial.
+            prior = doc.get(base)
+            if robots_denied(prior):
+                return
+            doc[base] = dict(prior if isinstance(prior, dict) else {}, access_denied=True)
+        elif status == 200 or status in ROBOTS_ABSENT:
+            doc[base] = {
+                "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                "status": status,
+                "body": body if status == 200 else "",
+            }
+        else:
+            return
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+        # The foreground checkpoint can read this while other shops finish.
+        with tempfile.TemporaryDirectory(dir=path.parent) as directory:
+            temp = Path(directory) / path.name
+            temp.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+            temp.replace(path)
 
 
 def robots_lines_from_cache(entry):
     if not entry:
         return []
     if entry.get("status") == 200:
-        return str(entry.get("body") or "").splitlines()
+        return str(entry.get("body") or "").lstrip("\ufeff").splitlines()
     return []
 
 
@@ -466,14 +512,13 @@ class Host:
     A Cloudflare challenge answer to requests (cf-mitigated: challenge) is tried
     once through curl; if curl gets through, the rest of the host's run uses curl.
     A connection error is tried once more, then that host does not retry again
-    this run. robots.txt is not retried. An HTTP response, including 4xx and
-    5xx, is not a failed attempt and is not retried.
+    this run. There are no connection retries for robots.txt and no retries
+    for plain HTTP errors.
 
-    robots.txt: HTTP 200 is the live policy. HTTP 404/410, and other 4xx
-    except 429, mean the file is unavailable, so every path is allowed.
-    A 429, 5xx, timeout, or connection error reuses a still-valid cached
-    policy when one exists; otherwise checks for that host pause and the
-    last known stock is kept.
+    Every unresolved robots.txt pause suspends cached permission for this host.
+    A fresh policy or an absent file (404 or 410) clears the pause.
+    A transient failure can use a still-valid policy without a later denial.
+    During a pause prior observations are history only.
     """
     def __init__(self, base):
         if (urlparse(base).hostname or "").lower() in LINK_ONLY_HOSTS:
@@ -499,10 +544,7 @@ class Host:
             self.pause_for_rate()
 
     def pause_for_rate(self):
-        self.robots_paused = True
-        self.robots_pause_reason = "robots.txt rate cannot fit the check budget"
-        ROBOTS_PAUSED[self.base] = self.robots_pause_reason
-        print(f"::warning::{self.base}: {self.robots_pause_reason}. Keeping previous observations.")
+        self._pause_robots("robots.txt rate cannot fit the check budget")
 
     def _read_robots(self):
         url = f"{self.base}/robots.txt"
@@ -510,15 +552,24 @@ class Host:
             response = self.get(url, check_robots=False, retry=False)
         except Exception as exc:
             return self._robots_fallback(failure_reason(exc))
-        if response.ok:
-            remember_robots_policy(self.base, 200, response.text)
+        status = response.status_code
+        if response.headers.get("cf-mitigated", "").strip().lower() == "challenge":
+            return self._pause_robots(f"HTTP {status}")
+        if status == 200:
+            content_type = response.headers.get("Content-Type", "").lower().split(";")[0].strip()
+            text = response.text.lstrip("\ufeff")
+            if content_type in ("text/html", "application/xhtml+xml") or not usable_robots_body(text):
+                return self._pause_robots("unexpected robots.txt response")
+            remember_robots_policy(self.base, 200, text)
             self.robots_source = "live"
-            return response.text.splitlines(), response.text
-        if response.status_code in ROBOTS_ABSENT and response.status_code not in ROBOTS_TRANSIENT_4XX:
-            remember_robots_policy(self.base, response.status_code, "")
+            return text.splitlines(), text
+        if status in ROBOTS_ABSENT:
+            remember_robots_policy(self.base, status, "")
             self.robots_source = "absent"
             return [], ""
-        return self._robots_fallback(f"HTTP {response.status_code}")
+        if status == 429 or status >= 500:
+            return self._robots_fallback(f"HTTP {status}")
+        return self._pause_robots(f"HTTP {status}")
 
     def _robots_fallback(self, reason):
         cached = cached_robots_policy(self.base)
@@ -527,6 +578,15 @@ class Host:
             print(f"::notice::{self.base}: robots.txt {reason}; using cached policy from {cached.get('fetched_at')}")
             lines = robots_lines_from_cache(cached)
             return lines, "\n".join(lines)
+        return self._pause_robots(reason)
+
+    def _pause_robots(self, reason):
+        # Persist the decision, independent of HTTP status. This also covers
+        # HTML served as 200 and prevents a later outage reviving a cached allow.
+        try:
+            remember_robots_policy(self.base, None, "")
+        except OSError:
+            print(f"::warning::{self.base}: could not save robots.txt denial")
         self.robots_paused = True
         self.robots_pause_reason = reason
         self.robots_source = "paused"
@@ -560,7 +620,26 @@ class Host:
         self.curl_tried = True
         host = urlparse(url).hostname
         time.sleep(self.delay)  # the extra request still waits out the per-host delay
-        via_curl = curl_fetch(url, before_redirect=self.before_redirect)
+        robots = url == f"{self.base}/robots.txt"
+        try:
+            via_curl = curl_fetch(url, before_redirect=self.before_redirect)
+        except Exception:
+            # A failed challenge response must not turn a robots denial into
+            # a temporary error that could allow use of a cached policy.
+            if robots:
+                return resp
+            raise
+        if robots:
+            if via_curl.status_code in ROBOTS_DENIED:
+                return via_curl
+            # Keep the challenge signal on a transient second response too.
+            if via_curl.status_code == 429 or via_curl.status_code >= 500:
+                return resp
+            if resp.status_code == 403 and (
+                    via_curl.status_code != 200
+                    or via_curl.headers.get("cf-mitigated", "").strip().lower() == "challenge"
+                    or "text/html" in via_curl.headers.get("Content-Type", "").lower()):
+                return resp
         worked = not is_cf_challenge(via_curl) and via_curl.status_code != 403
         if worked:
             self.transport = "curl"
@@ -576,7 +655,7 @@ class Host:
             if isinstance(hit, BaseException):
                 raise hit
             return hit
-        if check_robots and self.robots_paused:
+        if self.robots_paused:
             raise PermissionError(f"{ROBOTS_UNAVAILABLE}: {self.robots_pause_reason}")
         if check_robots and not self.allowed(url):
             note_robots_block(self, url)
@@ -935,6 +1014,7 @@ def update_dead_links(doc, results, stores, at, catalog_for=None, recheck_hours=
     by_store = {s["id"]: s for s in stores}
     gone = {r["url"]: r for r in results if r.get("gone_confirmed") and r.get("store_id") in by_store}
     checked = {r["url"] for r in results}
+    paused = {r["url"] for r in results if r.get("robots_paused")}
     catalogs = {}
     def cands(store, row):
         if store.get("platform") != "shopify" or catalog_for is None: return []
@@ -943,6 +1023,8 @@ def update_dead_links(doc, results, stores, at, catalog_for=None, recheck_hours=
             except Exception: catalogs[store["id"]] = []
         return find_candidates(store, row, catalogs[store["id"]])
     for url, r in gone.items():
+        if url in paused:
+            continue  # No new evidence and no catalog requests from a paused shop.
         store = by_store[r["store_id"]]; cur = entries.get(url)
         if cur and cur.get("status") == "gone":
             cur.update(last_seen_gone=at, error=r.get("error"))
@@ -958,7 +1040,7 @@ def update_dead_links(doc, results, stores, at, catalog_for=None, recheck_hours=
         events.append({"at": at, "kind": "gone", "store_id": r["store_id"], "store": r["store"], "label": r["label"], "url": url,
                        "first_seen_gone": r["first_seen_gone"], "candidates": [c["url"] for c in entries[url]["candidates"]], "review": "pending"})
     for url, cur in entries.items():
-        if cur.get("status") == "gone" and url not in gone:
+        if cur.get("status") == "gone" and url not in gone and url not in paused:
             why = "listing no longer gone" if url in checked else "listing removed from stores.json"
             cur.update(status="cleared", cleared_at=at, cleared_because=why)
             events.append({"at": at, "kind": "cleared", "store_id": cur.get("store_id"), "store": cur.get("store"), "label": cur.get("label"),

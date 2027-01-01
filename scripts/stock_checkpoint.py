@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import time
 
@@ -24,6 +25,7 @@ from require_fresh_pages_artifact import DeployRefused, fetch_live_json
 STOCK = Path("data/stock.json")
 HISTORY = Path("data/changes.json")
 PENDING = Path("data/pending-webhooks.json")
+ROBOTS = Path("data/robots-cache.json")
 BATCH_SECONDS = 5
 # Bound the opportunity, not the paced scan. Late discoveries go through
 # the normal end-of-pass path without delaying its publication.
@@ -233,6 +235,32 @@ def prepare(scan, *, fetch=fetch_live_json):
     alerts.persist_unsent_file(scan / "fresh.json", PENDING)
 
 
+def stage_robots_changes(scan):
+    """Carry only denial transitions into a checkpoint or a held run.
+
+    The foreground may already contain unpublished results. Start from HEAD,
+    and read the scanner's atomic snapshot once, even before the scan joins.
+    Never infer permission from a missing entry or refresh unrelated TTLs.
+    """
+    if not (scan / ROBOTS).exists():
+        return False
+    observed = read(scan / ROBOTS)
+    tracked = subprocess.check_output(["git", "ls-tree", "HEAD", "--", str(ROBOTS)])
+    prior = json.loads(subprocess.check_output(["git", "show", f"HEAD:{ROBOTS}"])) if tracked else {}
+    changed = False
+    for base, entry in observed.items():
+        denied = checker.robots_denied(entry)
+        if denied == checker.robots_denied(prior.get(base)):
+            continue
+        if not denied and entry.get("status") not in (200, *checker.ROBOTS_ABSENT):
+            raise ValueError("invalid robots.txt recovery")
+        prior[base] = entry
+        changed = True
+    if changed:
+        write(ROBOTS, prior)
+    return changed
+
+
 def finish(scan):
     """Join the one network pass. Never import a worker's copy of the queue."""
     # Leave time to report a dead scanner within the check job's 30-minute budget.
@@ -260,7 +288,7 @@ def finish(scan):
             tail.remove(event)
         write(scan / HISTORY, saved + tail)
     for path in [STOCK, HISTORY, Path("data/robots-blocks.json"),
-                 Path("data/robots-cache.json"), Path("data/dead-links.json")]:
+                 ROBOTS, Path("data/dead-links.json")]:
         if path in (STOCK, HISTORY) or (scan / path).exists():
             shutil.copyfile(scan / path, path)
 
@@ -283,6 +311,9 @@ if __name__ == "__main__":
         oldest = min(instant(c["at"]) for c in changes)
         age = int((dt.datetime.now(dt.timezone.utc) - oldest).total_seconds())
         print(f"Stock checkpoint {action}: {len(changes)} event(s), oldest observation {age}s ago")
+    elif action == "robots":
+        if stage_robots_changes(directory):
+            print("changed")
     elif action == "finish":
         finish(directory)
     else:
