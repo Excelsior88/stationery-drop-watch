@@ -510,7 +510,7 @@
       }
       const n = watchedItems.length;
       setup.querySelector(".watch-setup-count").textContent =
-        n + (n === 1 ? " item" : " items") + (draftScope === "draft" ? " selected · Alerts still need setup" : " in draft");
+        n + (n === 1 ? " item" : " items") + (draftScope === "draft" ? " selected \u00b7 Alerts still need setup" : " in draft");
     });
   }
   function syncDraftBar() {
