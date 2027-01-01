@@ -1411,7 +1411,7 @@ SIGNUP_LABELS = {
 ITEM_BAR_LINE = "Instant alerts or 8:30 PM ET daily roundup · up to 10 items with instant alerts"
 TRACKER_BAR_LINE = "Tracker alerts · Instant or 8:30 PM ET daily roundup"
 ITEM_HINT = "Pick whole trackers, or click Add to watchlist on up to 10 products to get instant alerts for just those items."
-TRACKER_HINT = "Here you can pick whole trackers. To watch individual items, use Add to watchlist where available."
+TRACKER_HINT = "Choose whole-tracker alerts here. If you already have a draft watchlist, you can use it instead."
 
 def item_tracker_link(fname, body):
     """Point readers to the matching item controls where the subject is unambiguous."""
