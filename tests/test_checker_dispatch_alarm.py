@@ -36,6 +36,7 @@ def offline(monkeypatch, tmp_path):
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "summary"))
     monkeypatch.setattr(monitor.http.client, "HTTPSConnection", Mock(side_effect=AssertionError("network")))
     monkeypatch.setattr(time, "sleep", Mock())
+    monkeypatch.setattr(monitor, "checker_result", Mock(return_value="published"))
 
 
 @pytest.mark.parametrize("instant,expected", [
@@ -181,7 +182,7 @@ def test_lost_or_oversized_history_never_silently_closes_incident(monkeypatch):
     issues = Mock(return_value=[{"user": {"login": "github-actions[bot]", "type": "Bot"},
                                  "number": 4, "body": monitor.MARKER, "state": "open",
                                  "title": "SDW publication alarm | Stock — Fresh | Ink — Fresh"
-                                          " | Checker request — Could not verify"}])
+                                          " | Checker request — Could not verify | Checker result — Confirmed"}])
     monkeypatch.setattr(monitor, "github", issues)
     assert monitor.main() == 0
     assert issues.call_count == 1 and issues.call_args.args[0] == "GET"

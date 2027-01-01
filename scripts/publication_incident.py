@@ -16,6 +16,7 @@ TITLE_PREFIX = "SDW publication alarm | "
 OWNER = "@Excelsior88"
 LABEL = {"fresh": "Fresh", "lag": "Publication lag", "unverified": "Could not verify"}
 DISPATCH = {"received": "Received", "missing": "No on-time request", "unverified": "Could not verify"}
+CHECK = {"published": "Confirmed", "failed": "Failed", "unverified": "Could not verify"}
 DISPATCH_GRACE = dt.timedelta(minutes=5)
 CHECKER = "check-and-deploy.yml"
 PAGE_SIZE = 50
@@ -107,6 +108,82 @@ def dispatch_check(slot):
     return status
 
 
+def _confirmed_publication(run_id):
+    # A successful workflow can be a test ping, a held snapshot, or a
+    # superseded revision. None of those can resolve a previous failure.
+    result = _request("GET", f"actions/runs/{run_id}/jobs?filter=latest&per_page=100")
+    jobs = result.get("jobs") if isinstance(result, dict) else None
+    if (not isinstance(jobs, list) or not jobs or type(result.get("total_count")) is not int
+            or len(jobs) != result["total_count"] or not all(isinstance(j, dict) for j in jobs)):
+        raise IncidentError("Incomplete checker job history")
+    for job in jobs:
+        if job.get("name") == "publish" and job.get("conclusion") == "skipped":
+            return False
+        if job.get("name") != "publish / deploy" or job.get("conclusion") != "success":
+            continue
+        if not isinstance(job.get("steps"), list):
+            raise IncidentError("Incomplete checker steps")
+        for step in job["steps"]:
+            if isinstance(step, dict) and step.get("name") == "Confirm the live build and measure both feed ages":
+                if step.get("conclusion") in ("success", "skipped"):
+                    return step["conclusion"] == "success"
+    raise IncidentError("Unknown checker publication outcome")
+
+
+def _checker_result(failed_id):
+    # Independent of the due slot. A failure can arrive inside the five-minute
+    # grace period, and a new request can arrive while the failure is ongoing.
+    limit = 8
+    query = urlencode({"event": "workflow_dispatch", "branch": "main",
+                       "exclude_pull_requests": "true", "per_page": limit})
+    result = _request("GET", f"actions/workflows/{CHECKER}/runs?{query}")
+    rows = result.get("workflow_runs") if isinstance(result, dict) else None
+    if (not isinstance(rows, list) or type(result.get("total_count")) is not int
+            or len(rows) != min(limit, result["total_count"])):
+        raise IncidentError("Incomplete checker outcomes")
+    for row in rows:
+        if (not isinstance(row, dict) or type(row.get("id")) is not int or row["id"] <= 0
+                or row.get("path") != f".github/workflows/{CHECKER}"
+                or row.get("event") != "workflow_dispatch" or row.get("head_branch") != "main"):
+            raise IncidentError("Invalid checker outcome")
+
+    # Newest dispatch wins. A delayed completion notification must not undo
+    # a later recovery. Conversely, stale API history must not hide the event.
+    for row in sorted(rows, key=lambda r: r["id"], reverse=True):
+        if row["id"] < failed_id or (row["id"] == failed_id and row.get("run_attempt") == 1):
+            return "failed"
+        if row.get("status") in ("queued", "in_progress", "waiting", "pending", "requested"):
+            if row.get("run_attempt", 1) != 1 or row["id"] == failed_id:
+                return "unverified"
+            continue
+        if row.get("status") != "completed":
+            raise IncidentError("Invalid checker state")
+        if row.get("conclusion") in ("failure", "timed_out", "cancelled", "startup_failure",
+                                     "action_required", "stale"):
+            return "failed"
+        if row.get("conclusion") != "success":
+            raise IncidentError("Unconfirmed checker result")
+        if _confirmed_publication(row["id"]):
+            return "published"
+    return "failed" if failed_id else "unverified"
+
+
+def checker_result():
+    event_id = os.getenv("FAILED_CHECKER_ID", "")
+    if event_id and not re.fullmatch(r"[1-9][0-9]{0,19}", event_id):
+        raise IncidentError("Invalid completion event ID")
+    for attempt in range(2):
+        if attempt:
+            time.sleep(10)
+        try:
+            result = _checker_result(int(event_id or 0))
+            if result != "unverified":
+                return result
+        except IncidentError:
+            pass
+    return "unverified"
+
+
 def bot_issue(issue):
     user = issue.get("user")
     return ("pull_request" not in issue and isinstance(user, dict)
@@ -154,17 +231,20 @@ def validate(stock, ink, run_id):
         raise IncidentError("Missing or invalid probe results or run ID")
 
 
-def reconcile(stock, ink, run_id, dispatch):
+def reconcile(stock, ink, run_id, dispatch, check):
     validate(stock, ink, run_id)
     if dispatch not in DISPATCH:
         raise IncidentError("Invalid dispatch status")
-    healthy = stock == ink == "fresh" and dispatch == "received"
+    if check not in CHECK:
+        raise IncidentError("Invalid checker result")
+    healthy = stock == ink == "fresh" and dispatch == "received" and check == "published"
     issue = current_issue()
     if healthy and issue is None:
         return "healthy", None
 
     title = f"{TITLE_PREFIX}Stock — {LABEL[stock]} | Ink — {LABEL[ink]}"
     title += f" | Checker request — {DISPATCH[dispatch]}"
+    title += f" | Checker result — {CHECK[check]}"
     if issue and not healthy and issue.get("title") == title:
         return "ongoing", number(issue)
 
@@ -178,15 +258,14 @@ def reconcile(stock, ink, run_id, dispatch):
     # Mention the owner only on creation. Delivery still depends on notification settings.
     attention = f"{OWNER} please check the stock monitor.\n\n" if issue is None else ""
     body = (f"{MARKER}\n\n{attention}**Stock** — {LABEL[stock]}  \n**Ink** — {LABEL[ink]}  \n"
-            f"**Checker request** — {DISPATCH[dispatch]}\n\n"
+            f"**Checker request** — {DISPATCH[dispatch]}  \n**Checker result** — {CHECK[check]}\n\n"
             f"[First observed]({WEB}/actions/runs/{first}) · [Probe details]({run}) · [Monitor history]({WEB}/actions/workflows/publication-lag.yml)\n\n")
     if healthy:
         # Record recovery and close in one write so a retry cannot double-post a comment.
-        body += "Recovered. The latest due request was received and both feeds are under 75 minutes old."
+        body += "Recovered. The checker confirmed publication, the due request arrived and both feeds are fresh."
         title = TITLE_PREFIX + "Recovered"
     else:
-        body += ("See the run summary for the affected checks. A request confirms scheduling only. "
-                 "Verify the scan and live publication separately.")
+        body += "See the run summary for the affected checks."
 
     payload = {"title": title, "body": body}
     if healthy:
@@ -211,13 +290,15 @@ def main():
         # Always query at report time, including failed-job-only retries.
         slot = due_slot(dt.datetime.now(dt.timezone.utc))
         dispatch = dispatch_check(slot)
-        action, issue = reconcile(stock, ink, run_id, dispatch)
+        check = checker_result()
+        action, issue = reconcile(stock, ink, run_id, dispatch, check)
     except IncidentError as exc:
         print(f"::error title=Publication incident reporting failed::{exc}")
         return 1
 
     result = f"Publication monitor {action}. Stock — {LABEL[stock]}. Ink — {LABEL[ink]}."
     result += f" Checker request due at {slot:%Y-%m-%d %H:%M} UTC — {DISPATCH[dispatch]}."
+    result += f" Checker result — {CHECK[check]}."
     if dispatch == "missing":
         result += " No matching request within five minutes. Check the stock timer and Actions history."
     elif dispatch == "unverified":
