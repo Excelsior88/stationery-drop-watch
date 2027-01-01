@@ -1409,9 +1409,9 @@ SIGNUP_LABELS = {
 }
 
 ITEM_BAR_LINE = "Instant alerts or 8:30 PM ET daily roundup · up to 10 items with instant alerts"
-TRACKER_BAR_LINE = "Whole trackers only · Instant alerts or 8:30 PM ET daily roundup"
+TRACKER_BAR_LINE = "Tracker alerts · Instant or 8:30 PM ET daily roundup"
 ITEM_HINT = "Pick whole trackers, or click Add to watchlist on up to 10 products to get instant alerts for just those items."
-TRACKER_HINT = "Pick whole trackers for restock emails. This page uses whole-tracker alerts."
+TRACKER_HINT = "Choose whole-tracker alerts here. If you already have a draft watchlist, you can use it instead."
 
 def item_tracker_link(fname, body):
     """Point readers to the matching item controls where the subject is unambiguous."""
@@ -1464,12 +1464,12 @@ def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None,
         f'<div class="strip-cadence-options">'
         f'<label class="strip-radio"><input type="radio" name="cadence" value="instant" id="{sid}-cadence-instant" checked>'
         f'<span class="strip-radio-copy"><span class="strip-radio-label">Instant alerts</span>'
-        f'<span class="strip-radio-desc">Every restock, right away</span></span></label>'
+        f'<span class="strip-radio-desc">After we verify a matching restock</span></span></label>'
         f'<label class="strip-radio strip-radio-daily"><input type="radio" name="cadence" value="daily" id="{sid}-cadence-daily">'
         f'<span class="strip-radio-copy"><span class="strip-radio-label">Daily roundup (8:30 PM ET)</span>'
         f'<span class="strip-radio-desc">One evening email on days your trackers have restocks</span></span></label>'
         f'</div>'
-        f'<p class="item-cadence-note" hidden>Item alerts need Instant delivery, so they go out right away when those items restock. Your previous Daily or Instant choice returns when the draft list is empty.</p>'
+        f'<p class="item-cadence-note" hidden>Item alerts need Instant delivery. We email you after we verify a matching restock. Your previous Daily or Instant choice returns when the draft list is empty.</p>'
         f'</fieldset>')
     watch_hint = ITEM_HINT if item_watch else TRACKER_HINT
     bar_heading = {"field-notes": "Get Field Notes restock emails", "inks": "Get ink restock emails"}.get(preselect, "Get restock emails")
@@ -2863,7 +2863,7 @@ def build_hobo_tracker():
         start = tracking_start(prods)
         lead = "No restocks spotted yet." if not restocks else "No restocks in the last 14 days."
         feed_html = f"""<div class="empty"><p><strong>{lead}</strong> Tracking started {time_tag(start)}.
-  A restock shows up here the moment a sold-out item flips back to in stock or preorder between two checks.</p>
+  We show a restock here when a check finds a sold-out item back in stock or available for preorder.</p>
   <p class="muted">Right now: {s['sold_out']} tracked listings are sold out and {s['coming_soon']} aren't on sale yet. Those are the ones we're watching.{f" {s['unknown']} couldn't be checked this run." if s['unknown'] else ""}</p></div>"""
 
     # table data (embedded so the page works without fetch)
@@ -3173,7 +3173,7 @@ def build_index():
         start = tracking_start(prods)
         lead = "Nothing new has appeared yet." if not restocks else "Nothing new in the last 14 days."
         feed_html = f"""<div class="empty"><p><strong>{lead}</strong> Tracking started {time_tag(start)}.
-  A restock shows up here the moment a sold-out item flips back to in stock or preorder between two checks.</p>
+  We show a restock here when a check finds a sold-out item back in stock or available for preorder.</p>
   <p class="muted">Right now: {s['sold_out']} tracked listings are sold out and {s['coming_soon']} aren't on sale yet.</p></div>"""
     guides = "".join(f'<li><a href="{h}">{E(t)}</a>{f"<p class=\"muted small\">{E(guide_blurb(h))}</p>" if h in GUIDE_BLURBS else ""}</li>' for h, t in GUIDES)
     faq_html, faq_ld = faq_block(only=HUB_FAQ, sid="good-to-know")
@@ -3345,7 +3345,7 @@ def build_privacy():
 <h2>Email alerts (Kit)</h2>
 <p>If you sign up for restock alerts, your email address and the trackers you pick (Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes, Tomoe River planners) go to <a href="https://kit.com" target="_blank" rel="noopener">Kit</a>, the service that stores the list and sends the emails. Kit sends a confirmation email first; we only add the address to the list after you click the link. We use it only to send restock alerts for the trackers you chose, management links you request, and occasional site updates. Every restock alert and site update includes an unsubscribe link, and you can also email us to be removed. Kit's own privacy policy is at <a href="https://kit.com/privacy" target="_blank" rel="noopener">kit.com/privacy</a>.</p>
 <p>If you pick specific items (up to 10) instead of a full tracker, we store those items' tags in Kit so we only email you when those items restock.</p>
-<p>When you sign up you choose how often we email you. Instant alerts send every restock right away, which can mean multiple emails per day when items drop. Daily roundup is one evening email at 8:30 PM ET covering only the trackers you picked, with what's still in stock and what's already sold out. You can switch later from a link in a restock email, or use Manage existing alerts on the signup box. Both open a form at stationerydropwatch.com/api/email-prefs. The link in our current restock emails is the same for everyone and doesn't contain your email address or a personal code. Enter your email address on that form and pass a Cloudflare Turnstile check. If the address is subscribed, we email it a management link through Cloudflare Email Sending. That link carries a random token rather than your email address. Our server temporarily keeps a record in Cloudflare KV storage that matches the token to your address. Opening the management link doesn't change anything. Choose your preferences, press Save, and pass another Turnstile check, and we update Kit only after that. Each management link works once and expires after 1 day.</p>
+<p>When you sign up you choose how often we email you. With Instant alerts, we email you after we detect and verify a matching restock. You may get several emails in a day. An item can sell out between checks or before we can send an alert. The Daily roundup is one email at 8:30 PM ET on days your chosen trackers have restocks, with what's still in stock and what's already sold out. You can switch later from a link in a restock email, or use Manage existing alerts on the signup box. Both open a form at stationerydropwatch.com/api/email-prefs. The link in our current restock emails is the same for everyone and doesn't contain your email address or a personal code. Enter your email address on that form and pass a Cloudflare Turnstile check. If the address is subscribed, we email it a management link through Cloudflare Email Sending. That link carries a random token rather than your email address. Our server temporarily keeps a record in Cloudflare KV storage that matches the token to your address. Opening the management link doesn't change anything. Choose your preferences, press Save, and pass another Turnstile check, and we update Kit only after that. Each management link works once and expires after 1 day.</p>
 <p>Some earlier restock emails had a preference link that included the subscriber's email address. That continued for a short time after Dec 28, 2026, when this notice began saying those links used a random token instead. If you open one of those older links, Cloudflare and our server still receive it, but our server doesn't use or save the address. It takes you to the form described above and changes nothing.</p>
 <p>Kit tracks basic email opens and link clicks, for example through Kit tracking links such as click.kit-mail3.com and a standard open pixel, so we can see whether restock alerts are read and clean out inactive addresses. Those are email delivery stats, separate from this website, which sets no cookies and runs no ad trackers.</p>
 <p>Clicking unsubscribe stops future alerts by placing your address on a suppression list so we don't re-email you, whereas emailing {mailto_email()} permanently deletes your record from Kit.</p>
@@ -3358,7 +3358,7 @@ def build_privacy():
 <p>The site uses <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a>, a cookie-free analytics service from our host, Cloudflare. It loads a small script (beacon.min.js from static.cloudflareinsights.com) that counts page views and measures how pages perform, and sends those counts to this site at /cdn-cgi/rum. The statistics we can see include pages visited, referrer, browser and device type, country, and load times. Cloudflare says Web Analytics collects the minimum information needed to show how a site performs and does not track individual end users across its customers' Internet properties.</p>
 <p>This site doesn't set its own cookies and doesn't run ad trackers.</p>
 <h2 id="browser-storage">Browser storage on this device</h2>
-<p>If you click Add to watchlist, this site keeps a draft list in your browser's local storage under the name <code>sdw-draft-watchlist</code>. The draft holds the product ids and labels you picked, not your email address. A second local-storage name, <code>sdw-draft-cadence</code>, remembers whether you had Instant or Daily selected before the draft switched the form to Instant. Even after a successful signup, the draft stays on this device. When you use Manage existing alerts on this browser, a verified save removes only the items confirmed on your watchlist. You can also discard the draft, clear the list or clear this site's stored data in your browser. We receive your item choices when you submit them through signup or Manage existing alerts. Closing the tab does not erase the draft. We do not use session storage for the draft.</p>
+<p>If you click Add to watchlist and your browser allows it, this site keeps a draft list in your browser's local storage under the name <code>sdw-draft-watchlist</code>. The draft holds the product ids and labels you picked, not your email address. A second local-storage name, <code>sdw-draft-cadence</code>, remembers whether you had Instant or Daily selected before the draft switched the form to Instant. Even after a successful signup, the draft stays on this device. When you use Manage existing alerts on this browser, a verified save removes only the items confirmed on your watchlist. You can also discard the draft, clear the list or clear this site's stored data in your browser. We receive your item choices when you submit them through signup or Manage existing alerts. Closing the tab does not erase a saved draft. If browser storage is blocked, new changes to the draft last only on the current page. We do not use session storage for the draft.</p>
 <h2 id="how-long-we-keep-it">How long we keep it</h2>
 <ul>
 <li><strong>Alert signups (Kit):</strong> until you unsubscribe. After you unsubscribe, Kit keeps your address marked as unsubscribed so we don't re-email you. If you email {mailto_email()}, we delete your record from Kit completely. The short-lived management-link and delivery records described below expire on their own schedules, and we'll remove a Cloudflare suppression entry for your address if you ask.</li>
@@ -3618,7 +3618,7 @@ def build_transparency():
 # standing site rule: the User-Agent and per-shop delay come from scripts/checker.py, the check frequency is
 # CHECK_FREQ, link-only shops are never requested (checker LINK_ONLY_HOSTS), and tracked shop links carry no affiliate tag.
 FOR_SHOPS_SLUG = "for-shops"
-FOR_SHOPS_DATE = "2026-12-25"
+FOR_SHOPS_DATE = "2027-01-01"
 _CHECKER_SRC = (ROOT / "scripts/checker.py").read_text()
 CHECKER_UA = re.search(r'^UA = "([^"]+)"', _CHECKER_SRC, re.M).group(1)
 CHECKER_DELAY = re.search(r'^DELAY = ([0-9.]+)', _CHECKER_SRC, re.M).group(1)
@@ -3639,7 +3639,7 @@ def build_for_shops():
 <h2>What we do</h2>
 <ul>
 <li>We check {CHECK_FREQ}. Each check reads the same public product information your shop already shows every visitor: whether a product or option is available, and the product title.</li>
-<li>Every listing links straight to your own product page, so readers buy from you, on your site, at your price.</li>
+<li>Active listings link directly to your product pages so readers buy from you at your price. If a page is confirmed missing, we remove the link while we review the listing.</li>
 <li>Links to tracked stationery shops carry no affiliate tag and no referral code. We don't charge shops anything, and we don't take a cut of any sale of a tracked shop's products.</li>
 </ul>
 
@@ -3652,8 +3652,8 @@ def build_for_shops():
 <li><strong>It never shops.</strong> It doesn't log in, add to cart, reserve stock or check out.</li>
 </ul>
 
-<h2>Why this can't power checkout bots</h2>
-<p>A status on our site is only as fresh as our last check, which is often half an hour old, sometimes more. Checkout bots work in seconds, so a page that updates {CHECK_FREQ} is no use to them. Our <a href="terms/#prohibited-uses">Terms</a> also forbid using the site, its alerts or its data for reselling, bulk or automated buying, or to feed any bot or buying service.</p>
+<h2>Stock checks and automated buying</h2>
+<p>We check {CHECK_FREQ}. A listing can be older if a check fails, and availability can change between checks. Our <a href="terms/#prohibited-uses">Terms</a> forbid using the site, its alerts or its data for reselling, bulk or automated buying, or to feed any bot or buying service.</p>
 
 <h2>You're in control</h2>
 <ul>
@@ -5211,6 +5211,11 @@ def build_group(g, oe=None):
     for l in ls:
         sections.setdefault(listing_group_id(l), []).append(l)
     present = set(sections) | set(link_sections)  # link-only-only products (Notebook Therapy) still get a tracker section
+    link_only_count = len(present - set(sections))
+    count_note = ""
+    if link_only_count and g["slug"] in BRAND_PAGE_ORDER:
+        count_note = (f'<p class="muted small">{len(present)} products in total. '
+                      f'We check stock for {len(sections)} and list {link_only_count} by link only.</p>')
     known = [c["id"] for c in stores["canonical"] if c["id"] in present]
     extra = [k for k in present if k not in known and k != ""]
     order = known + extra + ([""] if "" in present else [])
@@ -5317,7 +5322,7 @@ def build_group(g, oe=None):
     else:
         start = tracking_start(ls)
         restock_html = f'''<div class="empty"><p><strong>No restocks spotted yet.</strong> Tracking started {time_tag(start)}.
-  A restock shows up here the moment a sold-out listing flips back to in stock or preorder between two checks.</p></div>'''
+  We show a restock here when a check finds a sold-out listing back in stock or available for preorder.</p></div>'''
     others = "".join(f'<li><a href="{x["slug"]}/">{E(x["short"])}</a></li>' for x in GROUPS if x is not g and (g_sec(x) != "hobonichi") == ext)
     if not ext:
         others += explore_items()
@@ -5362,7 +5367,7 @@ def build_group(g, oe=None):
     {tracker_extra(print_drop_compact()) if tracker_hub else print_drop_compact(print_drop_weekly_line() if g["slug"] == "hobonichi-weeks-2027" else "")}
     <div id="tracker"{' class="card-filtered"' if ext else ''}>
     {listings_heading(_SEARCH_SECTION_KEY[g_sec(g)]) if tracker_hub else ''}
-    {shop_nav}{card_filter or group_toggle_html()}{design_nav}{folds_html}{''.join(parts)}
+    {count_note}{shop_nav}{card_filter or group_toggle_html()}{design_nav}{folds_html}{''.join(parts)}
     <p class="muted small card-empty" hidden>Nothing on this page matches those filters.</p>
     </div>
     {dg_tracker}{lines_grid_card() if g.get("slug") == "hobonichi-weeks-2027" else ""}
@@ -6199,7 +6204,7 @@ def build_design(d, oe=None):
     else:
         start = tracking_start(ls) if ls else stock["run_started"]
         restock_html = f'''<div class="empty"><p><strong>No restocks spotted yet.</strong> Tracking started {time_tag(start)}.
-  A restock shows up here the moment a sold-out listing flips back to in stock or preorder between two checks.</p></div>'''
+  We show a restock here when a check finds a sold-out listing back in stock or available for preorder.</p></div>'''
     # short FAQ, answered from this run's data
     names = lambda xs: ", ".join(names_by_shop(xs)) or "none"
     when = fmt_et(run)
@@ -6376,7 +6381,7 @@ FAQ = [
      "The stationery we track is sold by the shops themselves; we just link you to them. "),
     ("How do restock alerts work?",
      "Sign up with your email and we'll send a confirmation link. Once you confirm, you'll get free restock emails for the trackers you pick: Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes and Tomoe River planners. "
-     "You choose Instant alerts (every restock right away, which can mean multiple emails per day when items drop) or Daily roundup (once-a-day evening roundup at 8:30 PM ET: a single email covering only the trackers you picked, with what's still in stock and what's already sold out). "
+     "With Instant alerts, we email you after we detect and verify a matching restock. You may get several emails in a day. Items can sell out between checks or before we can send an alert. The Daily roundup is one email at 8:30 PM ET on days your chosen trackers have restocks. It shows what's still in stock and what's already sold out. "
      "You can switch later from a link in a restock email. "
      "We also send an occasional update when we add a tracker or release something new. "
      "Ink restocks also show on the inks page. "
@@ -6519,7 +6524,7 @@ def hobo_design_nav():
     return (f'<details class="design-fold" id="by-product"><summary>Design pages ({len(links)})</summary>'
             f'<ul class="link-list">{"".join(links)}</ul></details>')
 
-STATIC_LASTMOD = {"about/": "2026-12-13", "privacy/": "2026-12-31", "terms/": TERMS_UPDATED_ISO, "transparency/": TRANSPARENCY_LASTMOD, TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
+STATIC_LASTMOD = {"about/": "2026-12-13", "privacy/": "2027-01-01", "terms/": TERMS_UPDATED_ISO, "transparency/": TRANSPARENCY_LASTMOD, TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
 
 def build_sitemap():
     home_mod = latest(*[p.get("status_since") for p in stock["products"]], *[c["at"] for c in changes], CONTENT_LASTMOD)
@@ -9243,7 +9248,7 @@ def build_after_christmas_watch():
 {("<h3>Sold out everywhere outside Hobonichi</h3><ul>" + other_so_list + "</ul>") if other_so_list else ""}
 
 <h2 id="catch-restocks">How to catch quick restocks</h2>
-<p>Restocks often sell out again fast, in every category. Use the email signup above to get <strong>Instant alerts</strong> as soon as something restocks, or a <strong>daily roundup</strong> at 8:30 PM ET with what's still in stock. Pick the trackers you care about in the form.</p>
+<p>Restocks often sell out again fast, in every category. Use the email signup above to get <strong>Instant alerts</strong> after we verify a matching restock, or a <strong>daily roundup</strong> at 8:30 PM ET with what's still in stock. Pick the trackers you care about in the form.</p>
 <p>While you wait for a restock, you can make your own pages with The Print Drop, our free beta tool for making custom planner pages you print at home.</p>
 
 <section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
@@ -10954,7 +10959,7 @@ def social_icon(name):
             f'<path fill="currentColor" d="{SOCIAL_GLYPHS[name]}"/></svg>')
 
 SOCIALS = [  # (platform, handle, url, note)
-    ("X", "@stationerydrop", "https://x.com/stationerydrop", "Restock alerts the moment we confirm them, plus planner news."),
+    ("X", "@stationerydrop", "https://x.com/stationerydrop", "Restock updates and planner news."),
     ("Instagram", "@stationerydropwatch", "https://www.instagram.com/stationerydropwatch/", "Planner photos and restock alerts."),
     ("Threads", "@stationerydropwatch", "https://www.threads.com/@stationerydropwatch", "Restock alerts and planner chat."),
     ("TikTok", "@stationerydrop", "https://www.tiktok.com/@stationerydrop", "Short videos on stationery and planner news."),

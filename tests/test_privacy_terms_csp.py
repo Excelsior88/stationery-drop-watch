@@ -69,7 +69,7 @@ class PrivacyCopyTests(unittest.TestCase):
         self.text = visible(self.doc)
 
     def test_hosting_analytics_and_required_disclosures(self):
-        self.assertIn("updated Dec 31, 2026", self.text)
+        self.assertIn("updated Jan 1, 2027", self.text)
         self.assertIn("The lock expires after one minute.", self.text)
         self.assertIn("The lock is found using a keyed hash of your address, and it holds only a random save ID, "
                       "a keyed hash of a random link identifier, and an expiration time.", self.text)
@@ -77,7 +77,7 @@ class PrivacyCopyTests(unittest.TestCase):
         self.assertIn("It's removed when your save finishes, or soon after it expires if the save doesn't finish.", self.text)
         self.assertIn("briefly locking alert preferences to prevent simultaneous saves", self.text)
         self.assertIn("a temporary save lock identified by a keyed hash of your address", self.text)
-        self.assertRegex(self.doc, r'"dateModified"\s*:\s*"2026-12-31"')
+        self.assertRegex(self.doc, r'"dateModified"\s*:\s*"2027-01-01"')
         self.assertIn("Both open a form at stationerydropwatch.com/api/email-prefs.", self.text)
         self.assertIn("The link in our current restock emails is the same for everyone and doesn't contain your email address or a personal code.", self.text)
         self.assertIn("we email it a management link through Cloudflare Email Sending.", self.text)

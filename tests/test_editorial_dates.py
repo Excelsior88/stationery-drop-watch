@@ -12,7 +12,7 @@ import build_site as site  # noqa: E402
 
 SITE = ROOT / "site"
 LD_RE = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
-UPDATED_RE = re.compile(r"updated ([A-Z][a-z]{2} \d{1,2}, 2026)")
+UPDATED_RE = re.compile(r"updated ([A-Z][a-z]{2} \d{1,2}, \d{4})")
 MONTHS = {m: i for i, m in enumerate(
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
 
