@@ -296,7 +296,8 @@ class WeeksColorsVaTests(unittest.TestCase):
                 if fail and "atlasstationers" in url:
                     raise TimeoutError("timed out")
                 payload = atlas_js if "atlasstationers" in url else yoseka_js
-                return _Resp(payload)
+                listing = ATLAS_PINK if "atlasstationers" in url else URLS[PINK]["yoseka"]
+                return _Resp(dict(payload, handle=listing.rsplit("/", 1)[1]))
 
         with patch.object(checker, "ROOT", tmp), patch.object(checker, "Host", Host):
             checker.main()

@@ -22,7 +22,8 @@ OLD = "2026-10-25T21:40:55+00:00"
 
 
 def mixed():
-    return {"title": "[Hobonichi 2027] Weeks (English)", "available": True, "tags": ["Hobonichi Weeks"],
+    return {"handle": "hobonichi-2027-weeks-colors-english",
+            "title": "[Hobonichi 2027] Weeks (English)", "available": True, "tags": ["Hobonichi Weeks"],
             "variants": [
                 {"id": 43546058817603, "title": "Colors: Midnight Blue", "public_title": "Colors: Midnight Blue", "available": True},
                 {"id": 43546076676163, "title": "V&A Series: Leicester [SOLD OUT]", "public_title": "V&A Series: Leicester [SOLD OUT]", "available": False},
@@ -238,7 +239,7 @@ class BaumExactVariantTests(unittest.TestCase):
                     {"id": 1, "title": "A5", "public_title": "A5", "available": False},
                     {"id": 2, "title": "B5", "public_title": "B5", "available": False},
                 ]}
-        songbird = {"title": "Songbird in Blue", "available": True, "tags": [],
+        songbird = {"handle": "songbird-in-blue", "title": "Songbird in Blue", "available": True, "tags": [],
                     "variants": [
                         {"id": 47128956928155, "title": "A5: 192 Pages / Dot Grid", "public_title": "A5: 192 Pages / Dot Grid", "available": False},
                         {"id": 47128956862619, "title": "B5: 160 Pages / Dot Grid", "public_title": "B5: 160 Pages / Dot Grid", "available": True},

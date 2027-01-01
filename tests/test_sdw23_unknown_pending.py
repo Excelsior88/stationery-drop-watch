@@ -30,7 +30,7 @@ def stock_change(**extra):
         "store_id": "atlas",
         "store": "Atlas Stationers",
         "label": "Weeks",
-        "url": "https://shop.example/weeks",
+        "url": "https://shop.example/products/weeks",
         "from": "sold_out",
         "to": "in_stock",
     }
@@ -71,9 +71,9 @@ def git(cwd, *args):
                    cwd=cwd, check=True, capture_output=True)
 
 
-IN_STOCK = FakeResponse(200, {"title": "Weeks", "available": True,
+IN_STOCK = FakeResponse(200, {"handle": "weeks", "title": "Weeks", "available": True,
                               "variants": [{"id": 1, "available": True, "title": "Default Title"}]})
-PREORDER = FakeResponse(200, {"title": "Weeks preorder", "available": True,
+PREORDER = FakeResponse(200, {"handle": "weeks", "title": "Weeks preorder", "available": True,
                               "variants": [{"id": 1, "available": True, "title": "Default Title"}]})
 
 
@@ -589,7 +589,7 @@ class PendingUnknownObservationTests(unittest.TestCase):
         self._checker_run(FakeResponse(404))
         self.assertEqual(self._collect(), [])
         self.assertEqual(self._pending_ids(), {nis.event_id(self.change)})
-        self._checker_run(FakeResponse(200, {"title": "Weeks", "available": False,
+        self._checker_run(FakeResponse(200, {"handle": "weeks", "title": "Weeks", "available": False,
                                              "variants": [{"id": 1, "available": False, "title": "Default Title"}]}))
         self.assertEqual(self._collect(), [])
         self.assertEqual(self._pending_ids(), set())

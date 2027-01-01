@@ -49,17 +49,17 @@ class _Resp:
         return self._payload
 
 
-def _product(title, variants):
-    return {"title": title, "available": any(v["available"] for v in variants), "tags": [], "variants": variants}
+def _product(handle, title, variants):
+    return {"handle": handle, "title": title, "available": any(v["available"] for v in variants), "tags": [], "variants": variants}
 
 
 class FetchCacheTests(unittest.TestCase):
     def test_shared_shopify_js_is_fetched_once_per_variant_status(self):
-        js = _product("Storybook", [
+        js = _product("storybook", "Storybook", [
             {"id": 11, "title": "A5", "public_title": "A5", "available": True, "price": "3200"},
             {"id": 22, "title": "B5", "public_title": "B5", "available": False, "price": "3600"},
         ])
-        other = _product("Songbird", [
+        other = _product("songbird", "Songbird", [
             {"id": 33, "title": "Default Title", "available": True, "price": "2800"},
         ])
         calls = []
@@ -263,7 +263,8 @@ class ApexHistoryTests(unittest.TestCase):
             "url": www, "status": "in_stock", "first_seen": seen, "status_since": seen,
             "label": "Planner A6 book (English)", "store_id": "goldspot"}]}))
         (tmp / "data" / "changes.json").write_text("[]")
-        js = _product("Planner", [{"id": 1, "title": "Default Title", "available": True}])
+        js = _product("hobonichi-2027-techo-original-planner-book", "Planner",
+                      [{"id": 1, "title": "Default Title", "available": True}])
 
         class Session:
             def __init__(self):

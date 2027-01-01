@@ -81,7 +81,8 @@ class GoneDetectionTests(unittest.TestCase):
         self.assertNotIn("gone_now", rows[0])
 
     def test_working_listing_is_untouched(self):
-        js = {"title": "X", "available": True, "variants": [{"id": 1, "available": True, "title": "Default Title", "price": 100}]}
+        js = {"handle": DEAD.rsplit("/", 1)[1], "title": "X", "available": True,
+              "variants": [{"id": 1, "available": True, "title": "Default Title", "price": 100}]}
         rows, _ = run_store({DEAD + ".js": Resp(200, js)})
         self.assertEqual(rows[0]["status"], "in_stock")
         self.assertNotIn("gone_now", rows[0])

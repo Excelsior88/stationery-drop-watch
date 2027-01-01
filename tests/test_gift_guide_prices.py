@@ -52,7 +52,7 @@ class _Resp:
 
 
 class CheckerRecordsPrices(unittest.TestCase):
-    PRODUCT = {"title": "Weeks", "available": True, "variants": [
+    PRODUCT = {"handle": "w", "title": "Weeks", "available": True, "variants": [
         {"id": 1, "title": "A5", "available": True, "price": 3700},
         {"id": 2, "title": "B5", "available": False, "price": 4200},
         {"id": 3, "title": "A6", "available": True, "price": 3100}]}

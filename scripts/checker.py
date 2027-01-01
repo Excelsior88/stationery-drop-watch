@@ -717,6 +717,34 @@ def named_variants_disagree(js):
             flags.append(bool(v.get("available")))
     return len(flags) > 1 and len(set(flags)) > 1
 
+
+def shopify_variant_error(listing):
+    """A catalog can specify a variant on a bare URL. An explicit query must agree."""
+    vid = listing.get("variant_id")
+    query = urlparse(listing["url"]).query
+    if vid is None and not query:
+        return None
+    if type(vid) is not int or vid < 1:
+        return "variant ID missing or invalid"
+    if query and query != f"variant={vid}":
+        return f"variant {vid} does not match the listing URL"
+    return None
+
+
+def classify_shopify_listing(js, listing):
+    """A redirect can return valid stock data for a different product."""
+    product = re.fullmatch(r"/products/([^/]+)", urlparse(listing["url"]).path)
+    if not product or not isinstance(js, dict) or js.get("handle") != product.group(1):
+        return None, "Shopify product handle mismatch"
+    vid = listing.get("variant_id")
+    if vid is None:
+        return classify_shopify(js), None
+    result = classify_shopify_variant(js, vid)
+    if result is None:
+        return None, f"variant {vid} no longer on this product"
+    return result, None
+
+
 def shopify_variants(js):
     """Missing fields and strings such as 'false' are never stock evidence."""
     if not isinstance(js, dict) or not isinstance(js.get("title"), str) or not js["title"].strip():
@@ -1134,17 +1162,14 @@ def check_shopify_store(store, host=None, *, progress=None):
                    **({"section": p["section"]} if p.get("section") else {}))
         try:
             vid = p.get("variant_id")   # optional: track one size/paper option, not the whole product
-            query = urlparse(p["url"]).query
-            if ((vid is not None and (type(vid) is not int or vid < 1))
-                    or (query and (not vid or query != f"variant={vid}"))):
-                reason = (f"variant {vid} does not match the listing URL"
-                          if type(vid) is int and vid > 0 else "variant ID missing or invalid")
+            reason = shopify_variant_error(p)
+            if reason:
                 rec.update(checked_at=now(), error=reason)
             else:
                 r = h.get(p["url"].split("?")[0] + ".js"); rec["checked_at"] = now()
                 if r.ok and r.headers.get("content-type", "").startswith(("application/json", "text/javascript", "application/javascript")):
                     js = r.json()
-                    res = classify_shopify_variant(js, vid) if vid else classify_shopify(js)
+                    res, rec["error"] = classify_shopify_listing(js, p)
                     if res:
                         st, a, t, title = res
                         rec.update(status=st, available_variants=a, total_variants=t, title=title, method="shopify .js variant" if vid else "shopify .js")
@@ -1153,8 +1178,6 @@ def check_shopify_store(store, host=None, *, progress=None):
                             rec.update(currency="USD", price_cents=pr[0], **({"price_max_cents": pr[1]} if pr[1] != pr[0] else {}))
                         if not vid and named_variants_disagree(js):
                             rec["error"] = "named variants do not share one availability"
-                    else:
-                        rec["error"] = f"variant {vid} no longer on this product"
                 elif r.status_code in (401, 403, 429, 503) or (vid and r.status_code not in GONE_CODES):
                     rec["error"] = f"HTTP {r.status_code} on .js"
                 else:
