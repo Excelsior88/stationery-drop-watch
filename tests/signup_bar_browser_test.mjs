@@ -573,6 +573,95 @@ try {
     }
   }
 
+  // A watchlist must remain usable in this page even when it cannot be saved.
+  await setViewport(390, 844);
+  for (const blocked of ["getItem", "setItem", "silent"]) {
+    await evaluate("localStorage.clear()");
+    await goto(origin + "/hobonichi-weeks-2027/bow-tie-sheep-sheep-sheep/");
+    const draft = await evaluate(`(() => {
+      const method = "${blocked}";
+      if (method === "silent") Storage.prototype.setItem = () => {};
+      else Storage.prototype[method] = () => { throw new DOMException("Storage blocked"); };
+      const form = document.querySelector(".kit-signup-form");
+      const btn = document.querySelector("[data-alert-item]");
+      const daily = form.querySelector("input[value=daily]");
+      daily.click();
+      btn.click();
+      // A restored page or a notification from another tab must not discard the draft.
+      window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+      window.dispatchEvent(new StorageEvent("storage", { key:"sdw-draft-watchlist" }));
+      const note = form.querySelector(".draft-storage-notice");
+      const result = {
+        warning: note && note.offsetHeight > 0 && note.getAttribute("role") === "status" && note.textContent,
+        near: btn.parentElement.querySelector(".watch-confirm")?.textContent,
+        name: btn.getAttribute("aria-label"),
+        ready: new FormData(form).get("items[]") === btn.dataset.alertItem,
+        fits: document.documentElement.scrollWidth <= innerWidth
+      };
+      form.querySelector(".draft-scope-tracker").click();
+      result.daily = daily.checked && !daily.disabled;
+      result.temporary = form.querySelector(".draft-scope-use").textContent;
+      form.querySelector(".draft-scope-use").click();
+      result.restored = new FormData(form).get("items[]") === btn.dataset.alertItem;
+      return result;
+    })()`);
+    assert.match(draft.warning, /only on this page/, blocked);
+    assert.equal(draft.near, draft.warning, blocked);
+    assert.match(draft.name, /^In this draft/, blocked);
+    assert.doesNotMatch(draft.temporary, /saved/i, blocked);
+    assert.ok(draft.ready && draft.fits && draft.daily && draft.restored, JSON.stringify(draft));
+  }
+  // A previous saved version can still exist when a removal fails.
+  await goto(origin + "/hobonichi-weeks-2027/bow-tie-sheep-sheep-sheep/");
+  const removed = await evaluate(`(() => {
+    const btn = document.querySelector("[data-alert-item]");
+    btn.click();
+    const remove = Storage.prototype.removeItem;
+    Storage.prototype.removeItem = () => { throw new DOMException("Storage blocked"); };
+    document.querySelector(".watch-remove-inline").click();
+    const warning = document.querySelector(".draft-storage-notice");
+    const text = warning.offsetHeight && warning.textContent;
+    const kept = localStorage.getItem("sdw-draft-watchlist");
+    Storage.prototype.removeItem = remove;
+    btn.click();
+    return { text, kept: !!kept, recovered: warning.hidden && btn.textContent === "On watchlist" };
+  })()`);
+  assert.match(removed.text, /earlier draft may return/);
+  assert.ok(removed.kept && removed.recovered);
+  await evaluate("localStorage.clear()");
+
+  // A regular page-width check misses content cut off by a fixed-width table.
+  await goto(origin + "/where-to-buy-hobonichi-2027/");
+  await evaluate(`document.querySelector(".wtb-items li").insertAdjacentHTML("beforeend",
+    '<span class="badge gone_confirmed">Listing unavailable · under review</span>')`);
+  for (const width of [320, 360, 390, 430]) {
+    await setViewport(width, 844);
+    for (const size of [100, 200]) {
+      await evaluate(`document.documentElement.style.fontSize = "${size}%"`);
+      assert.ok(await evaluate(`[...document.querySelectorAll(".wtb-items .badge, .wtb-items .more-info")].every(b => {
+        const rect = b.getBoundingClientRect();
+        const text = document.createRange();
+        text.selectNodeContents(b);
+        const cell = b.closest("td").getBoundingClientRect();
+        const words = text.getBoundingClientRect();
+        return rect.width > 0 && rect.right <= cell.right + 1 &&
+          words.left >= cell.left - 1 && words.right <= cell.right + 1;
+      })`), "guide label clipped at " + width + " and text size " + size + "%");
+    }
+  }
+  await setViewport(390, 844);
+  for (const path of ["/", "/best-dot-grid-journals/", "/dot-grid-journal-restock-tracker/",
+      "/shop/reading-journal/", "/hobonichi-japanese-edition-for-english-speakers/"]) {
+    await goto(origin + path);
+    const fits = await evaluate(`(async () => {
+      document.documentElement.style.fontSize = "200%";
+      for (const d of document.querySelectorAll("main details")) d.open = true;
+      await document.fonts.ready;
+      return document.documentElement.scrollWidth <= innerWidth;
+    })()`);
+    assert.ok(fits, path + " overflowed with enlarged text");
+  }
+
   console.log("signup_bar_browser_test ok");
 } finally {
   try { ws && ws.close(); } catch (_) {}
