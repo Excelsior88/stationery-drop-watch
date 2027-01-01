@@ -5,6 +5,9 @@ import re
 import unittest
 from pathlib import Path
 
+import scripts.build_site as site
+from brand_tallies import expected_brand_tallies
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 PAGE = (SITE / "dot-grid-journal-restock-tracker" / "index.html").read_text()
@@ -23,8 +26,8 @@ class DotGridBrandAccordionTests(unittest.TestCase):
         self.assertNotRegex(PAGE, r'<details class="fam-block brand-accordion"[^>]*\sopen')
         names = [b[1] for b in blocks]
         self.assertEqual(names[0], "Archer and Olive")
-        for _id, name, tally in blocks:
-            self.assertRegex(tally, r"^\d+ of \d+ in stock|^Link only")
+        self.assertEqual({bid: tally for bid, _, tally in blocks},
+                         expected_brand_tallies(site, site.DOTGRID_SLUG))
         self.assertGreater(len(stock["products"]), 1000)
 
     def test_every_product_table_sits_inside_a_brand_and_rows_are_unchanged(self):

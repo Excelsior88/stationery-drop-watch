@@ -522,6 +522,35 @@ def test_progress_never_nominates_an_alert_or_counts_twice(fixture):
             cp.coverage(f.scan, f.stores["stores"], {}, START)
 
 
+def test_partial_limits_apply_to_worst_case_checkpoint_coverage(fixture):
+    scan = fixture.scan
+    rows = [dict(listing(i), checked_at=AT) for i in range(400)]
+    inks = [dict(r, ink_id=f"ink{i}", hidden=False) for i, r in enumerate(rows)]
+    shops = [shop("fast", rows)]
+    for stock_known, ink_known, safe in ((279, 300, False), (280, 299, False), (280, 300, True)):
+        cp.write(scan / "shops/0.stock", dict(started=START, rows=rows[:stock_known]))
+        cp.write(scan / "shops/0.ink", dict(started=START, rows=inks[:ink_known]))
+        assert cp.coverage(scan, shops, {"fast": inks}, START) is safe
+
+
+@pytest.mark.parametrize("feed", ["stock", "ink"])
+def test_checkpoint_cannot_republish_degraded_base(fixture, feed):
+    f = fixture
+    offer(f)
+    rows = [dict(listing(i), status="unknown" if i < 125 else "sold_out") for i in range(400)]
+    if feed == "stock":
+        f.stock["products"] = rows
+        cp.write(cp.STOCK, f.stock)
+        f.public["/data/stock.json"] = site.public_stock(f.stock, f.stores)
+    else:
+        Path("data/inks").mkdir()
+        cp.write(Path("data/inks/stock.json"), {"products": rows})
+    assert not cp.collect(f.scan, clock=lambda: pytest.fail("must refuse before polling"))
+    with pytest.raises(cp.DeployRefused, match="checkpoint base"):
+        cp.prepare(f.scan, fetch=f.public.__getitem__)
+    assert cp.read(cp.PENDING) == {"events": []}
+
+
 def test_proof_bound_for_all_remaining_statuses():
     for total in range(1, 21):
         for known in range(total + 1):

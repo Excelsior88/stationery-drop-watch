@@ -81,7 +81,7 @@ class GiftGuideLiveStockTests(unittest.TestCase):
         for key in site.GIFT_PICKS:
             self.assertTrue(site.gift_listings(key), f"{key} has no tracked listings")
             cls, badge, _ = site.gift_status(key)
-            self.assertIn(f'<span class="badge {cls}">{badge}</span> <a href=', doc, key)
+            self.assertIn(f'<span class="badge {cls}">{html.escape(badge)}</span> <a href=', doc, key)
             self.assertIn(site.gift_glance(key), doc, key)
         self.assertIn(site.time_tag(site.stock["run_finished"]), doc)
 

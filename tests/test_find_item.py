@@ -162,6 +162,15 @@ class SearchIndexTests(unittest.TestCase):
         self.assertNotIn("bullet", self.by_id["lt-bullet-journal-ed2"]["n"].lower())
         self.assertIn("dot grid", self.by_id["lt-bullet-journal-ed2"]["n"].lower())
 
+    def test_search_extras_do_not_repeat_shop_or_tracker_words(self):
+        for item in self.idx["items"]:
+            if item["t"] in ("g", "p"):
+                continue
+            labels = [self.idx["trackers"][item["t"]]["l"]]
+            labels.extend(self.idx["shops"][i]["n"] for i in item["sh"])
+            shared = set(site._SEARCH_WORD.findall(site._search_fold(" ".join(labels))))
+            self.assertFalse(shared.intersection(item.get("q", "").split()), item["id"])
+
     def test_compact_and_written_by_the_build(self):
         raw = raw_index(self.idx)
         zipped = len(gzip.compress(raw, mtime=0))

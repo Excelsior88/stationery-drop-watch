@@ -103,7 +103,16 @@ class IndexingBatchTests(unittest.TestCase):
             doc = site.build_design(d)[1]
             text = lede(doc)
             with self.subTest(page=slug):
-                self.assertRegex(text, r"^(In stock|On preorder|In stock or on preorder|Not in stock|We couldn't check)")
+                statuses = {r["status"] for r in site.design_listings(d)}
+                if statuses.intersection(site.BUYABLE):
+                    self.assertRegex(text, r"^(In stock|On preorder)")
+                elif statuses == {"unknown"}:
+                    self.assertTrue(text.startswith("We couldn't check the shops that list it"))
+                elif "unknown" in statuses:
+                    self.assertTrue(text.startswith("No checked listing was in stock or on preorder. "
+                                                    "Other listings remain unverified"))
+                else:
+                    self.assertTrue(text.startswith("Not in stock or on preorder"))
                 self.assertIn("Hobonichi", meta(doc)[0])
                 self.assertLessEqual(len(site.title_core(meta(doc)[0])), site.TITLE_LIMIT)
                 if slug != "meteor-shower-in-the-light-blue-forest":

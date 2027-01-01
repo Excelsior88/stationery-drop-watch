@@ -7,6 +7,8 @@ import re
 import unittest
 from pathlib import Path
 
+from brand_tallies import expected_brand_tallies
+
 ROOT = Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -41,8 +43,8 @@ class EverydayBrandAccordionTests(unittest.TestCase):
                          ["Leuchtturm1917", "Rhodia", "Archer and Olive", "Hobonichi", "Stalogy",
                           "Maruman Mnemosyne", "Tomoe River", "Sterling Ink", "Aura Estelle",
                           "Wonderland 222", "Nakabayashi Yu-Sari", "Sakae Iroful", "LIFE"])
-        for _id, _name, tally in self.blocks:
-            self.assertRegex(tally, r"^\d+ of \d+ in stock")
+        self.assertEqual({bid: tally for bid, _, tally in self.blocks},
+                         expected_brand_tallies(site, site.EVERYDAY_SLUG))
         self.assertNotRegex(self.tracker, r'<details class="fam-block brand-accordion"[^>]*\sopen')
         self.assertNotIn("group-fold", self.tracker)
         self.assertNotIn('class="shop-head"', self.tracker)
