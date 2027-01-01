@@ -250,7 +250,8 @@ table.stock{width:100%;border-collapse:collapse;font-size:.93rem}
 .badge.link_only{color:var(--muted,#5b5663);background:transparent;border-color:currentColor;border-style:dotted;font-weight:500}
 .lo-wrap{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 10px;max-width:100%}
 .lo-wrap .badge{margin-left:0}
-.more-info{font-family:var(--sans);font-size:.76rem;font-weight:500;line-height:1.2;color:var(--muted,#5b5663);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+@media(any-pointer:coarse){.more-info{min-height:44px}}
+.more-info{display:inline-flex;align-items:center;min-height:32px;font-family:var(--sans);font-size:.76rem;font-weight:500;line-height:1.2;color:var(--muted,#5b5663);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .stock td a.more-info,.more-info{color:var(--accent-2);font-weight:500;text-decoration:underline;text-underline-offset:2px}
 .stock td a.more-info:hover,.more-info:hover{color:var(--accent);text-decoration-thickness:2px}
 .more-info:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
@@ -1483,7 +1484,8 @@ main>.hero:has(.quick-cats){display:grid;grid-template-columns:59% minmax(0,1fr)
 #hub-restocks .feed-controls label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 #hub-restocks .feed-controls input{position:absolute;clip-path:inset(50%);width:1px;height:1px;margin:0}
 #hub-restocks .feed,#hub-restocks .feed-empty{grid-column:1/-1;gap:16px}
-#hub-restocks .just-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;grid-template-rows:auto 1fr;gap:13px 6px;padding:17px 18px 15px;border:1px solid var(--line);border-radius:15px;background:var(--card);box-shadow:var(--warm-shadow)}
+/* Let the multi-word status wrap before the tracker name splits midword. */
+#hub-restocks .just-item{display:grid;grid-template-columns:minmax(0,1fr) fit-content(53%);align-content:start;align-items:center;grid-template-rows:auto 1fr;gap:13px 6px;padding:17px 18px 15px;border:1px solid var(--line);border-radius:15px;background:var(--card);box-shadow:var(--warm-shadow)}
 #hub-restocks .just-over,#hub-restocks:not(.just-ready) .just-item:nth-child(n+4),#hub-restocks:has(.restock-in:checked) .just-item:not([data-now=in_stock]){display:none}
 #hub-restocks .feed-now{justify-self:end;width:auto;max-width:168px}
 #hub-restocks .badge{font:600 .76rem/1.25 var(--sans);padding:5px 9px;gap:4px;max-width:100%}
@@ -1493,12 +1495,24 @@ main>.hero:has(.quick-cats){display:grid;grid-template-columns:59% minmax(0,1fr)
 #hub-restocks .just-store{grid-column:1/-1;font:400 .94rem/1.4 var(--sans);margin-bottom:11px}
 #hub-restocks .feed-when,#hub-restocks .feed-checked{grid-column:1;font-size:.84rem;white-space:normal}
 #hub-restocks .just-actions{grid-column:2;grid-row:3/5;width:fit-content;align-self:center;margin:0;justify-self:end}
+#hub-restocks .feed-body:has(.feed-history) .just-actions,
 #hub-restocks .just-actions:has(button,.just-watch){grid-column:1/-1;grid-row:auto;justify-self:start;margin-top:6px}
 #hub-restocks .just-visit{display:inline-flex;justify-content:center;align-items:center;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:var(--paper);color:var(--accent-2);font-size:.9rem;border-radius:10px;padding:7px 12px;min-height:44px;text-decoration:none}
 #hub-restocks .just-visit:hover{background:var(--paper-2)}
 #hub-restocks .just-more{text-align:center}
 #hub-restocks .just-more a{font:600 .93rem var(--sans)}
-#hub-restocks .feed-history{grid-column:1/-1}
+#hub-restocks .just-actions .alert-item-btn{margin:0}
+#hub-restocks .feed-history summary{text-decoration:underline;text-underline-offset:3px}
+#hub-restocks .feed-history{grid-column:2;grid-row:3/5;align-self:center;max-width:9rem;overflow-wrap:anywhere}
+/* Share category, title, shop, both times and action rows across each
+   multi-column group. Phone cards retain their independent heights. */
+@media(min-width:641px){
+ @supports(grid-template-rows:subgrid){
+  #hub-restocks .just-item{grid-row:span 6;grid-template-rows:subgrid;row-gap:8px}
+  #hub-restocks .feed-body{grid-row:2/-1;grid-template-rows:subgrid}
+  #hub-restocks .just-item .feed-body .just-actions{grid-column:1/-1;grid-row:5;justify-self:start;align-self:start;margin:5px 0 0}
+ }
+}
 .hub-trackers .hub-card a{border:1px solid var(--line);border-top:4px solid var(--fill);background:var(--card);box-shadow:var(--warm-shadow);padding:19px 20px}
 .hub-card .hub-go{margin-top:auto}
 .hub-card .hub-count{padding-bottom:12px}
@@ -1530,7 +1544,8 @@ html:not(.has-js) #tracker .compare .compare-head .alert-item-btn{display:none}
 #tracker .compare .row-fold{margin:2px 0}
 #tracker [data-shop-table] .stock th{background:color-mix(in srgb,var(--tint) 63%,white)}
 #tracker [data-shop-table] .stock td.shop-action a{color:var(--accent)}
-body .signup-strip.signup-bar{padding:0;border:0;background:transparent;box-shadow:none}
+/* The disclosure supplies the frame on both full and compact forms. */
+body .signup-strip#alerts{padding:0;border:0;background:transparent;box-shadow:none}
 .signup-strip .signup-disclosure{container-type:inline-size;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);position:relative;border-radius:14px;box-shadow:var(--warm-shadow)}
 .signup-disclosure .signup-disclosure-summary{padding:17px;align-items:center}
 .signup-strip .signup-disclosure .signup-bar-heading{display:flex;gap:8px;align-items:center;font:650 1.55rem/1.15 var(--serif);letter-spacing:-.02em}

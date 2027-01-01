@@ -1821,6 +1821,8 @@ def link_listings(match):
     """Link-only listings that a page's own matcher (group or design) covers."""
     return [r for r in LINK_ROWS if match(r)]
 
+# Where a row links both the shop name and the action to the same listing,
+# leave the more descriptive name in the Tab sequence. Keep both clickable.
 def link_status_rows(ls, compact=False):
     """Table rows for link-only listings: the shop's own page, no status and no check time."""
     rows = []
@@ -1836,7 +1838,7 @@ def link_status_rows(ls, compact=False):
             attrs.append(f'data-country="{E(country)}"')
         rows.append(f'<tr class="link-only-row" {" ".join(attrs)}><td><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(l["store"])}</a>{region_tag(l["store_id"], compact=compact)} <span class="sub variant">{E(l.get("title") or l["label"])}</span></td>'
                     f'<td>{status_badge("link_only")} <span class="sub">{LINK_HINT}</span></td>'
-                    f'<td class="shop-action"><a href="{E(l["url"])}" rel="noopener" target="_blank">Check shop</a></td></tr>')
+                    f'<td class="shop-action"><a href="{E(l["url"])}" rel="noopener" target="_blank" tabindex="-1">Check shop</a></td></tr>')
     return "".join(rows)
 
 def link_note(ls):
@@ -2067,7 +2069,7 @@ def compare_product(ls):
             f'<li><span class="compare-shop"><a href="{E(r["u"])}" target="_blank" rel="noopener">{E(r["s"])}</a>{region}{variant}{title}</span>'
             f'{status_badge(dst, gone_confirmed=bool(r.get("gc")))}{observed}{flag}'
             + (f'<span class="official-note">{E(r["on"])}</span>' if r.get("on") and r.get("st") == "sold_out" else "")
-            + f'<a class="shop-action" href="{E(r["u"])}" target="_blank" rel="noopener">{"Shop" if r["st"] in ("in_stock", "preorder") else "Check shop"}</a></li>')
+            + f'<a class="shop-action" href="{E(r["u"])}" target="_blank" rel="noopener" tabindex="-1">{"Shop" if r["st"] in ("in_stock", "preorder") else "Check shop"}</a></li>')
     anchor = f' id="{E(h["g"])}"' if re.fullmatch(r"[A-Za-z][\w-]*", h.get("g") or "") else ""
     return f'''<article class="compare"{anchor}>
   <header class="compare-head"><h3>{name}</h3>{badge}{alert}<p class="compare-tally">{E(shop_tally(ls))}</p><p class="sub">{" · ".join(b for b in bits if b)}</p>{note}</header>
@@ -2822,11 +2824,11 @@ def just_restocked_item(events, category, href, now=None):
     return f"""<li class="feed-item just-item" data-tone="{tone}" data-now="{E(st)}">
   <span class="just-cat"><a class="hub-tag" href="{E(href)}">{E(category)}</a></span>
   <span class="feed-now">{badge}</span>
-  <span class="feed-body">{listing_link(newest['url'], feed_label, st, "just-title")}
+  <div class="feed-body">{listing_link(newest['url'], feed_label, st, "just-title")}
   <span class="muted just-store">at {E(newest['store'])}</span>
   <span class="feed-when"><span class="just-restock-label">Restocked</span> {elapsed_tag(restock_iso)}</span>
   <span class="feed-checked"><span class="just-check-label">Checked</span> {elapsed_tag(check_iso)}</span>
-  <span class="just-actions">{visit}{watch}</span></span>{history}</li>"""
+  {history}<span class="just-actions">{visit}{watch}</span></div></li>"""
 
 
 def just_restocked_feed(groups, limit=12, now=None):
@@ -2885,9 +2887,9 @@ def build_hobo_tracker():
   <h1>Hobonichi 2027 restock tracker</h1>
   {stock_answer_html(prods, stock.get("run_finished"))}
   {LISTINGS_JUMP}
+  {signup_for(section="hobonichi", compact=True)}
   <p class="lede">We check the official Hobonichi store and independent shops for sold-out Hobonichi planners and covers, and tell you when they come back.</p>
   {christmas_order_line()}
-  {signup_for(section="hobonichi", compact=True)}
   {hero_facts(prods)}
   {unchecked_detail(prods)}
   {also_tracked(HOBO_TRACKER)}
@@ -4694,7 +4696,8 @@ GROUPS = [
                             f'<p class="small">Guide: <a href="{FN_GUIDE_SLUG}/">Field Notes Quarterly Editions and where to buy</a>.</p>'),
     # Indie Tomoe River planners: one collapsible brand block per maker, same accordion as Dot grid journals.
     dict(slug=TOMOE_SLUG, short="Tomoe River planners", product="Indie Tomoe River planner", section="tomoe",
-         h1="2027 Tomoe River Planner Restock Tracker", seo_title="Indie Tomoe River planners restock tracker",
+         h1="2027 Tomoe River Planner Restock Tracker", display_heading="2027 Tomoe River planner restock tracker",
+         seo_title="Indie Tomoe River planners restock tracker",
          search_hint="Sterling Ink, Magnet Planner, Wonderland 222…",
          match=lambda p: section_of(p) == "tomoe",
          eyebrow="Indie Tomoe River planners", unit="listings",
@@ -4849,7 +4852,7 @@ def status_rows(ls, oe=None, compact=False):
         action = "Check shop" if l["status"] in ("sold_out", "unknown", "coming_soon") else "Shop"
         rows.append(f'<tr {" ".join(attrs)}><td><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(l["store"])}</a>{region} <span class="sub variant">{E(l.get("title") or l["label"])}</span></td>'
                     f'<td>{status_badge(dst)}{since_html}</td>'
-                    f'<td class="shop-action"><a href="{E(l["url"])}" rel="noopener" target="_blank">{E(action)}</a></td></tr>')
+                    f'<td class="shop-action"><a href="{E(l["url"])}" rel="noopener" target="_blank" tabindex="-1">{E(action)}</a></td></tr>')
     return "".join(rows)
 
 def shop_table(rows, label):
@@ -5132,7 +5135,7 @@ def design_seo_desc(d, shops):
 
 def group_signup(g, buy):
     """Section, product and design trackers use a brand-level label, never a single item.
-    The box is the compact bar under the intro."""
+    The compact bar precedes the intro on tracker hubs only."""
     return signup_for(section=g_sec(g), compact=True)
 
 
@@ -5344,13 +5347,14 @@ def build_group(g, oe=None):
 {crumbs(*hub_trail(g), (g["slug"] + "/", g["short"]))}
 <section class="hero{' hero-compact' if not ext or g.get('parent') else ''}">
   {eyebrow(g.get('eyebrow', 'Hobonichi Techo 2027'), nshops(shops), f"{N_STORES} across all trackers", f"checked {CHECK_FREQ}") if ext and not g.get("parent") else eyebrow(g.get('eyebrow', 'Hobonichi Techo 2027'), nshops(shops), f"checked {CHECK_FREQ}")}
-  <h1>{E(g['h1'])}</h1>
+  <h1>{E(g.get('display_heading', g['h1']))}</h1>
   {stock_answer_html(ls, stock.get("run_finished"))}
   {LISTINGS_JUMP if tracker_hub else ''}
+  {group_signup(g, buy) if tracker_hub else ''}
   <p class="lede">{E(g['intro'])}</p>
   {g["after_lede"]() if g.get("after_lede") else ""}
   {xmas}
-  {group_signup(g, buy)}
+  {group_signup(g, buy) if not tracker_hub else ''}
   {hero_facts(ls)}
   {unchecked_detail(ls)}
   {also_tracked(g["slug"] + "/") if ext and not g.get("parent") else ""}
@@ -11318,8 +11322,8 @@ def build_inks():
   {ink_delay_notice()}
   {stock_answer_html(ls, INK_STOCK.get("run_finished"))}
   {LISTINGS_JUMP}
-  <p class="lede">{E(INK_INTRO)}</p>
   {signup_for(section="inks")}
+  <p class="lede">{E(INK_INTRO)}</p>
   {ink_hero_facts(ls)}
   {unchecked_detail(ls)}
   {also_tracked(fname)}

@@ -128,7 +128,7 @@ class IndieTomoeRiverPageTests(unittest.TestCase):
         cls.home = text("index.html")
 
     def test_page_nav_sitemap_and_homepage_title(self):
-        self.assertIn("<h1>2027 Tomoe River Planner Restock Tracker</h1>", self.doc)
+        self.assertIn("<h1>2027 Tomoe River planner restock tracker</h1>", self.doc)
         self.assertIn("Indie Tomoe River planners", self.doc)
         self.assertIn('href="/tomoe-river-planners/">Tomoe River planners</a>', self.home)
         self.assertIn('id="hub-h-tomoe">Indie Tomoe River planners</h3>', self.home)

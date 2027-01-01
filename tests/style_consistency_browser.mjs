@@ -152,6 +152,33 @@ async function styles(sessionId, expression) {
 
 try {
   await withPage(1440, 900, async (sessionId) => {
+    // A row of mixed restocks needs a stable fixture even on days with no changes.
+    await goto(sessionId, origin + "/");
+    const layout = await styles(sessionId, `(() => {
+      const feed = document.createElement("div");
+      feed.id = "hub-restocks";
+      feed.className = "restocks just-restocks";
+      const card = (name, extra = "", watch = "") =>
+        '<li class="feed-item just-item"><span class="just-cat">Tracker</span><span class="feed-now">Status</span>' +
+        '<div class="feed-body"><a class="just-title">' + name + '</a><span class="just-store">Shop name</span>' +
+        '<span class="feed-when">Restocked 2 hr ago</span><span class="feed-checked">Checked 3 min ago</span>' + extra +
+        '<span class="just-actions"><a class="just-visit">Visit shop</a>' + watch + '</span></div></li>';
+      feed.innerHTML = '<ol class="feed">' + card("Short title") +
+        card("A longer product title with edition and size that wraps onto another line",
+          '<details class="feed-history"><summary>Earlier restock (1)</summary>Restocked yesterday</details>',
+          '<button class="alert-item-btn">Add to watchlist</button>') + card("Another title") + '</ol>';
+      document.querySelector("main").replaceChildren(feed);
+      const spread = selector => {
+        const tops = [...feed.querySelectorAll(selector)].map(el => el.getBoundingClientRect().top);
+        return tops.length === 3 ? Math.max(...tops) - Math.min(...tops) : -1;
+      };
+      const rows = () => [spread(".feed-when"), spread(".just-visit")];
+      const closed = rows();
+      feed.querySelector("details").open = true;
+      return [...closed, ...rows()];
+    })()`);
+    assert.ok(layout.every(delta => delta >= 0 && delta <= 1), JSON.stringify(layout));
+
     await goto(sessionId, origin + "/privacy/");
     const privacy = await styles(sessionId, `(() => {
       const eyebrow = document.querySelector("p.eyebrow");
@@ -261,6 +288,43 @@ try {
     await goto(sessionId, origin + "/field-notes-quarterly-editions/");
     const mobileTip = await styles(sessionId, `getComputedStyle(document.querySelector("p.tip-line")).fontSize`);
     assert.equal(mobileTip, "16px");
+
+    for (const route of ["/hobonichi-restock-tracker/", "/dot-grid-journal-restock-tracker/",
+      "/everyday-notebooks/", "/limited-edition-fountain-pen-ink/", "/field-notes-restock-tracker/",
+      "/tomoe-river-planners/", "/follow/"]) {
+      await goto(sessionId, origin + route);
+      const panel = await styles(sessionId, `(() => {
+        const wrap = document.querySelector("#alerts");
+        const disclosure = wrap.querySelector(".signup-disclosure");
+        const jump = document.querySelector(".listings-jump");
+        return {
+          frames: [wrap, disclosure].map(el => parseFloat(getComputedStyle(el).borderTopWidth) > 0),
+          afterJump: jump && jump.nextElementSibling === wrap,
+          aboveIntro: jump && disclosure.getBoundingClientRect().bottom <= document.querySelector(".hero .lede").getBoundingClientRect().top
+        };
+      })()`);
+      assert.deepEqual(panel.frames, [false, true], route);
+      if (route !== "/follow/") assert.ok(panel.afterJump && panel.aboveIntro, route);
+    }
+
+    for (const route of ["/hobonichi-weeks-2027/", "/hobonichi-restock-tracker/"]) {
+      await goto(sessionId, origin + route);
+      await waitFor(async () => {
+        const links = await styles(sessionId, `(() => {
+          const actions = [...document.querySelectorAll("td.shop-action a, .compare-shops a.shop-action")];
+          const paired = actions.every(link => {
+            const row = link.closest("tr,li");
+            const name = row.querySelector("td:first-child a, .compare-shop a");
+            return name && name.href === link.href && name.tabIndex === 0 && link.tabIndex === -1;
+          });
+          for (const fold of document.querySelectorAll("main details")) fold.open = true;
+          for (const toggle of document.querySelectorAll('.shop-toggle[aria-expanded="false"]')) toggle.click();
+          const info = [...document.querySelectorAll("a.more-info")].filter(a => a.offsetHeight);
+          return {count: actions.length, paired, hit: info.length && info.every(a => a.offsetHeight >= 32 && a.tabIndex === 0)};
+        })()`);
+        assert.ok(links.count > 0 && links.paired && links.hit, route + JSON.stringify(links));
+      });
+    }
   });
 
   console.log("style consistency browser checks passed");
