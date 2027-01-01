@@ -160,11 +160,18 @@
     const words = categoryWords(idx.trackers[key]);
     return tokens.every(t => words.has(t));
   });
+  const titleKey = text => foldSearch(text).replace(/\s+/g, " ").trim();
   const destinationFromIndex = (idx, raw) => {
     if (!idx) return "";
     const tokens = searchTokens(raw);
-    const query = foldSearch(raw).replace(/\s+/g, " ").trim();
+    const query = titleKey(raw);
     if (query.length < 2 || !tokens.length) return "";
+    // Product names can contain shop or category words. Resolve a full
+    // title first. Null keeps the choices open when URLs genuinely differ.
+    const exact = idx.items.filter(item => titleKey(item.n) === query);
+    if (exact.length) {
+      return exact.every(item => item.u === exact[0].u) ? safeHref(exact[0].u) : null;
+    }
     // A category can also be part of a shop name (ink, notebooks, Hobonichi).
     // Keep broad searches across shops. A picked shop link still filters by store.
     const category = categoryMatch(idx, tokens);
@@ -2064,7 +2071,7 @@
     const render = () => {
       if (!findData) return;
       const raw = findInput.value.trim();
-      const query = fold(raw);
+      const query = titleKey(raw);
       const tokens = tokensOf(raw);
       findList.replaceChildren();
       active = -1;
@@ -2082,8 +2089,8 @@
       shopRows.sort((a, b) => (fold(a.n).startsWith(query) ? 0 : 1) - (fold(b.n).startsWith(query) ? 0 : 1)
         || fold(a.n).localeCompare(fold(b.n)) || ((TYPE_RANK[a.t] ?? 9) - (TYPE_RANK[b.t] ?? 9)));
       const itemRows = findData.items.map(item => {
-        if (category && item.t !== category) return null;
-        const name = fold(item.n);
+        const name = titleKey(item.n);
+        if (category && item.t !== category && name !== query) return null;
         const hay = hayOf(item);
         if (!tokens.every(t => hay.includes(t))) return null;
         let score = 30;
@@ -2093,7 +2100,7 @@
         return { n: item.n, t: item.t, s: item.s, u: item.u, score };
       }).filter(Boolean).sort((a, b) => b.score - a.score || ((TYPE_RANK[a.t] ?? 9) - (TYPE_RANK[b.t] ?? 9)) || a.n.localeCompare(b.n));
       // Variants can share a destination. Keep the highest ranked suggestion.
-      const rows = shopRows.slice(0, 3);
+      const rows = itemRows.some(row => row.score === 100) ? [] : shopRows.slice(0, 3);
       const seen = new Set(rows.map(row => row.u));
       for (const row of itemRows) {
         if (seen.has(row.u)) continue;
@@ -2134,15 +2141,17 @@
       } else if (e.key === "Escape") {
         if (!findList.hidden) { e.preventDefault(); closeList(); }
         else if (findInput.value) { findInput.value = ""; say(""); }
-      } else if (e.key === "Enter" && activeLink()) {
-        e.preventDefault();
-        location.href = activeLink();
       }
     });
     // Clicking an option follows its link. Only keyboard selection overrides
-    // Enter, so moving the pointer over the menu never changes a submission.
+    // a submission, so moving the pointer over the menu never changes it.
     findForm.addEventListener("submit", e => {
       e.preventDefault();
+      const selected = activeLink();
+      if (selected) {
+        location.href = selected;
+        return;
+      }
       const raw = findInput.value.trim();
       if (raw.length < 2) {
         closeList();
@@ -2153,9 +2162,16 @@
         if (findInput.value.trim() !== raw) return;
         const destination = generalUrl(raw);
         if (destination) location.href = destination;
-        else noResults();
+        else if (destination === null) {
+          render();
+          say("Choose a matching item from the suggestions.");
+        } else noResults();
       }).catch(fail);
     });
+    // Expose the form only after its submit handler is ready.
+    const fallback = document.getElementById("find-fallback");
+    if (fallback) fallback.hidden = true;
+    findForm.hidden = false;
     document.addEventListener("pointerdown", e => { if (!findForm.contains(e.target)) closeList(); });
     document.addEventListener("keydown", e => {
       const typing = e.target && e.target.closest && e.target.closest("input, textarea, select, [contenteditable='true']");

@@ -3071,10 +3071,10 @@ def how_we_check(prods):
 
 
 def find_bar():
-    """Compact homepage search. Without JavaScript the form opens the Hobonichi tracker search.
-    With JavaScript, app.js loads the search index on focus and shows matches under the field."""
+    """Offer the tracker directory until the client-side search is ready."""
     return """<div class="find-bar">
-  <form class="find-form" id="find-form" action="/hobonichi-restock-tracker/" method="get" role="search" aria-label="Find my item">
+  <p id="find-fallback">Search requires JavaScript. <a href="#trackers">Browse all trackers</a> or use the shortcuts below.</p>
+  <form class="find-form" id="find-form" hidden role="search" aria-label="Find my item">
     <label id="find-label" for="find-q">Find my item</label>
     <div class="find-row">
       <span class="find-field"><input id="find-q" type="search" name="q" placeholder="Planner, dot grid, ink, pen…" autocomplete="off" enterkeyhint="search" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list" aria-haspopup="listbox" aria-keyshortcuts="/ Control+K Meta+K"><kbd class="find-kbd" aria-hidden="true">/</kbd></span>

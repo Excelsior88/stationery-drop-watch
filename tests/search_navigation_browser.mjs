@@ -18,6 +18,7 @@ try {
   const errors = [];
   let offline = false;
   let trackerOffline = false;
+  let ambiguous = false;
   page.on("pageerror", err => errors.push(err.message));
   page.setDefaultTimeout(8000);
   await page.setRequestInterception(true);
@@ -27,6 +28,11 @@ try {
     if (url.origin !== origin || !file.startsWith(site + path.sep) || !existsSync(file)) return req.abort();
     if (trackerOffline && url.pathname.startsWith("/data/tracker/")) return req.respond({ status: 503 });
     if (offline && url.pathname === "/data/search-index.json") return req.respond({ status: 503 });
+    if (ambiguous && url.pathname === "/data/search-index.json") {
+      const items = ["Planner A6 book (English)", "Covers · Moomin: My Yard"].map(name =>
+        ({ ...index.items.find(item => item.n === name), n: "Shared title" }));
+      return req.respond({ contentType: "application/json", body: JSON.stringify({ ...index, items }) });
+    }
     return req.respond({ contentType: mime[path.extname(file)] || "application/octet-stream", body: readFileSync(file) });
   });
 
@@ -246,6 +252,37 @@ try {
     assert.equal(page.url(), origin + series);
   }
 
+  // Submitting the displayed product name must take the same route as
+  // clicking its suggestion, even when a shop shares part of the name.
+  for (const title of ["Archer and Olive · Lunar Veil dot grid notebook", "Planner A6 book (English)", "Covers · Moomin: My Yard"]) {
+    const expected = index.items.find(item => item.n === title).u;
+    for (const action of ["enter", "submit", "suggestion"]) {
+      await open("/");
+      await page.focus("#find-q");
+      await page.keyboard.sendCharacter(title);
+      await page.waitForSelector("#find-opt-0", { visible: true });
+      assert.equal(await page.$eval("#find-opt-0", el => el.getAttribute("href")), expected);
+      await submit(() => action === "enter" ? page.keyboard.press("Enter")
+        : page.click(action === "submit" ? "#find-form button[type=submit]" : "#find-opt-0"));
+      assert.equal(page.url(), origin + expected, title + " via " + action);
+    }
+  }
+
+  // Ambiguous names stay on the homepage until a suggestion is chosen.
+  ambiguous = true;
+  await open("/");
+  await page.type("#find-q", "Shared title");
+  await page.waitForSelector("#find-opt-1", { visible: true });
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => document.querySelector("#find-count").textContent.includes("Choose a matching item"));
+  assert.equal(page.url(), origin + "/");
+  const second = await page.$eval("#find-opt-1", el => el.href);
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await submit(() => page.click("#find-form button[type=submit]"));
+  assert.equal(page.url(), second);
+  ambiguous = false;
+
   // Product comparisons start compact. Opening a comparison never adds an alert.
   await open(index.trackers.d.u);
   const cardId = await page.$eval("#tracker .shop-toggle", button => {
@@ -313,6 +350,12 @@ try {
   }
 
   await page.setJavaScriptEnabled(false);
+  await page.goto(origin + "/");
+  await page.waitForSelector("#find-form", { hidden: true });
+  await page.waitForSelector("#find-fallback", { visible: true });
+  assert.equal(await page.$$eval(".quick-cats a", links => links.filter(a => a.offsetWidth).length), 6);
+  await page.click("#find-fallback a");
+  assert.equal(page.url(), origin + "/#trackers");
   await page.goto(origin + index.trackers.d.u);
   assert.equal(await page.$("#tracker .shop-toggle"), null);
   await page.click("#tracker .fam-block summary");
