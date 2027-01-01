@@ -3489,5 +3489,17 @@
   "rejected_at": "2026-12-21",
   "rejected_reason": "Dec 21, 2026 approved-Herbin audit: permanent Jacques Herbin Prestige Collection catalog line (1670 Anniversary / 1798 Anniversary / 350th Ink 350 Vert Atlantide), not a limited, numbered, discontinued or shop-exclusive edition; removed from the Limited-Edition Inks tracker. Was tracked in herbin-1670-anniversary (added directly, not via a pending find).",
   "ledger_only": true
+ },
+ {
+  "id": "find-penboutique-sailor-manyo-ink-bottle-sakura-50ml",
+  "status": "pending",
+  "store_id": "penboutique",
+  "brand": "sailor",
+  "url": "https://www.penboutique.com/products/sailor-manyo-ink-bottle-sakura-50ml",
+  "title": "Sailor Manyo Ink Bottle - Sakura - 50ml",
+  "found_at": "2027-01-01T19:07:58+00:00",
+  "upcoming": null,
+  "published_at": "2026-12-31T22:47:56-05:00",
+  "baseline": false
  }
 ]
