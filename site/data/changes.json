@@ -21539,5 +21539,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kitagishi/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2027-01-01T21:35:26+00:00",
+  "store_id": "archerolive",
+  "store": "Archer and Olive (official)",
+  "label": "Winter Train · TN dot grid · ships now",
+  "url": "https://www.archerandolive.com/products/winter-train-notebook?variant=49699372466331",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
