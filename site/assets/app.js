@@ -129,8 +129,11 @@
     return `<span class="badge ${esc(key)}">${LABEL[key] || esc(key)}</span>`;
   };
   // Shared homepage and tracker search: fold accents, collapse space, match every token.
-  const foldSearch = s => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC");
-  const searchTokens = q => foldSearch(q).replace(/\s+/g, " ").trim().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  // Keep paired initials such as V&A together. Two single-letter matches
+  // elsewhere in a title or shop name don't identify the same collection.
+  const foldSearch = s => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC")
+    .replace(/\b([a-z])(?:\s*&\s*|\s+and\s+)([a-z])\b/g, "$1&$2");
+  const searchTokens = q => foldSearch(q).match(/\b[a-z]&[a-z]\b|[\p{L}\p{N}]+/gu) || [];
   const searchHay = text => foldSearch(text);
   const searchMatch = (hay, tokens) => {
     if (!tokens || !tokens.length) return true;
@@ -181,8 +184,9 @@
       if (store && (item.sh || []).indexOf(storeAt) < 0) return false;
       return rest.every(t => itemHay(idx, item).includes(t));
     });
-    if (hits.length === 1 && !store) return safeHref(hits[0].u);
     if (!hits.length) return "";
+    // Enter and the suggestion list should agree when variants share a page.
+    if (!store && hits.every(item => item.u === hits[0].u)) return safeHref(hits[0].u);
     const counts = {};
     hits.forEach(item => { counts[item.t] = (counts[item.t] || 0) + 1; });
     const best = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || (SEARCH_RANK[a] ?? 9) - (SEARCH_RANK[b] ?? 9))[0];

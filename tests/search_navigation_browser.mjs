@@ -218,6 +218,18 @@ try {
   await page.waitForSelector("#rows article.compare");
   assert.equal(await page.$eval("#f-q", el => el.value), "weeks");
   assert.equal(await page.$("#rows-static"), null);
+  // Two different designs can lead to one comparison page. Enter should
+  // open that page, even when plenty of other names contain both letters.
+  const series = "/hobonichi-weeks-2027/v-and-a/";
+  for (const query of ["Weeks V&A", "Weeks V and A"]) {
+    await open("/");
+    await page.type("#find-q", query);
+    await page.waitForFunction(href => document.querySelector("#find-opt-0")?.getAttribute("href") === href, {}, series);
+    assert.deepEqual(await page.$$eval("#find-list a", links => links.map(a => a.pathname)), [series]);
+    await submit(() => page.keyboard.press("Enter"));
+    assert.equal(page.url(), origin + series);
+  }
+
   // Product comparisons start compact. Opening a comparison never adds an alert.
   await open(index.trackers.d.u);
   const cardId = await page.$eval("#tracker .shop-toggle", button => {
