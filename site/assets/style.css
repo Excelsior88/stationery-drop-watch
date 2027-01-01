@@ -305,6 +305,7 @@ html:not(.has-js) .alert-item-btn,.signup-strip:not(.signup-ready) .signup-form,
 .signup-strip .draft-scope{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 4px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .signup-strip .draft-scope[hidden],.signup-strip .draft-scope [hidden]{display:none}
 .signup-strip .draft-scope-detail{flex-basis:100%;margin:0;font:500 .86rem/1.4 var(--sans);color:var(--ink);overflow-wrap:anywhere}
+.signup-strip .draft-storage-notice{margin:0;font:600 .9rem/1.4 var(--sans);color:var(--ink);overflow-wrap:anywhere}
 .signup-strip .draft-scope button{flex:0 1 auto;min-height:44px;max-width:100%;padding:6px 10px;font:600 .86rem var(--sans);background:transparent;color:var(--tracker-accent-strong);border:1.5px solid currentColor;border-radius:999px}
 .signup-strip .draft-scope .draft-scope-discard{border-color:transparent;text-decoration:underline;color:var(--ink-2)}
 .signup-strip .draft-scope button:hover,.signup-strip .draft-scope button[aria-pressed=true]{background:var(--tracker-accent-strong);color:#fff}
@@ -458,7 +459,11 @@ p.muted.tip-line{font-size:1rem}
 .section-head h3{font-size:1.3rem;margin:0 0 .6em}
 .wtb-items{list-style:none;margin:0;padding:0}
 .wtb-items li{margin:.2rem 0}
-.wtb-items .badge{margin-left:.35rem}
+/* A long review label must fit even inside a narrow, fixed-width guide cell. */
+.guide li>.badge,.wtb-items .lo-wrap .badge,.wtb-items .more-info{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.guide li>.badge,.wtb-items .lo-wrap .badge{border-radius:.8rem}
+.wtb-items li>.badge{margin-left:.35rem}
+.wtb-items li>.badge,.wtb-items .lo-wrap{max-width:calc(100% - .35rem)}
 .compare th[scope=row]{text-align:left;white-space:nowrap;font-weight:600}
 .compare td,.compare th{vertical-align:top}
 .related ul{margin:0 0 .6em;padding-left:1.1em}
@@ -817,7 +822,7 @@ table.stock.compare thead th{vertical-align:top}
 .card>.group-fold>summary{padding:12px 0 12px 1.4em}
 .card>.group-fold>summary::before{left:0}
 .card>.group-fold>ul.link-list{padding:0 0 12px 1.4em}
-.fam-name{font-family:var(--serif);font-weight:600;font-size:1.28rem}
+.fam-name{font-family:var(--serif);font-weight:600;font-size:1.28rem;min-width:0;overflow-wrap:anywhere}
 .fam-meta{font-weight:500;font-size:.82rem;color:var(--ink-2);text-align:right}
 .compare{padding:12px 0 14px;border-top:1px solid var(--line)}
 .compare-head h2,.compare-head h3{margin:0 0 2px;font-size:1.12rem}
@@ -944,7 +949,7 @@ html.nav-locked body{overscroll-behavior:none}
   .foot-badge{justify-content:center}
 }
 /* Guides, shop, about, follow, calendar, and sold-out pages use the homepage heading scale and card surface. */
-.prose h1{font-size:clamp(2rem,3.55vw,3.25rem);letter-spacing:-.01em}
+.prose h1{overflow-wrap:anywhere;font-size:clamp(2rem,3.55vw,3.25rem);letter-spacing:-.01em}
 .prose .lede{font-size:1.15rem;color:var(--ink-2);max-width:none}
 .prose h2{font-size:1.45rem}
 .guide-list{display:grid;gap:12px}
@@ -1220,6 +1225,7 @@ a.dmca-revealed{font:inherit;color:inherit}
 .shop-more{margin:28px 0 0;padding:14px 16px;border:1px solid #e6dccb;border-radius:12px;background:#fff}
 .shop-more .eyebrow{margin:0 0 6px}
 .shop-more p{margin:0}
+.shop-more a{white-space:normal}
 .follow-card h3{font-size:1.17em}.follow-ico.print-drop-ico{background:none;overflow:hidden;border-radius:10px}.follow-ico.print-drop-ico img{width:44px;height:44px;display:block}
 /* Christmas cutoff guide: shop tables fold with no JS (details/summary). */
 .guide-fold>summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 8px 4px 0;cursor:pointer;list-style:none;font:600 1.15rem/1.3 var(--serif);border-radius:10px}
@@ -1461,7 +1467,7 @@ main>.hero:has(.quick-cats){display:grid;grid-template-columns:59% minmax(0,1fr)
 .find-list a+a{border-top:1px solid var(--line);border-radius:0}
 .find-name{font-size:1.12rem}
 .hero>.quick-cats{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:26px 0 0}
-.hero>.quick-cats a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:74px;border:1px solid color-mix(in srgb,var(--fill) 38%,var(--line));border-radius:14px;background:var(--tint);color:var(--ink);font:650 1rem/1.15 var(--sans);padding:9px 6px;text-decoration:none;box-shadow:0 2px 0 color-mix(in srgb,var(--fill) 16%,transparent)}
+.hero>.quick-cats a{display:flex;flex-wrap:wrap;white-space:normal;overflow-wrap:anywhere;align-items:center;justify-content:center;gap:9px;min-height:74px;border:1px solid color-mix(in srgb,var(--fill) 38%,var(--line));border-radius:14px;background:var(--tint);color:var(--ink);font:650 1rem/1.15 var(--sans);padding:9px 6px;text-decoration:none;box-shadow:0 2px 0 color-mix(in srgb,var(--fill) 16%,transparent)}
 .hero>.quick-cats a:hover{background:color-mix(in srgb,var(--fill) 20%,var(--card));border-color:var(--fill)}
 .scan-ribbon{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;padding:6px 0 5px;border-bottom:1px solid var(--line)}
 .scan-ribbon .stat-strip{color:var(--ink-2);font-size:.91rem;margin:0;line-height:1.55}

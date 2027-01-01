@@ -301,7 +301,13 @@
   const WATCH_KEY = "sdw-draft-watchlist";
   const CADENCE_KEY = "sdw-draft-cadence";
   const watchedItems = [];
+  const pageDraftNotice = "Draft changes are only on this page. Finish setting up alerts before leaving.";
+  let lastStoredDraft = null;
+  let draftUnsaved = false;
+  let pageCadence = "";
   let draftScope = "";
+  const scopePrompt = () => draftUnsaved ? "Choose this draft or trackers before you subscribe." :
+    "Choose your saved watchlist or trackers before you subscribe.";
   const parseFacets = raw => {
     if (!raw) return [];
     if (raw.charAt(0) === "[") {
@@ -451,8 +457,10 @@
   window.DropWatchFilters = { parseFacets, listingMatches, matchingListings, cardMatches, distinctShopIds, listingTallyCopy, filteredCardCopy, filteredCardParts, filteredBrandCopy, conditionLead, soldOutShopNote };
   function loadDraftWatch() {
     try {
-      const raw = JSON.parse(localStorage.getItem(WATCH_KEY) || "[]");
+      const stored = localStorage.getItem(WATCH_KEY);
+      const raw = JSON.parse(stored || "[]");
       if (!Array.isArray(raw)) return;
+      lastStoredDraft = stored;
       watchedItems.length = 0;
       raw.slice(0, ITEM_WATCH_LIMIT).forEach(it => {
         if (it && it.id && !watchedItems.some(x => x.id === it.id)) watchedItems.push({ id: String(it.id), label: String(it.label || it.id) });
@@ -460,11 +468,22 @@
     } catch (e) {}
   }
   function saveDraftWatch() {
+    const value = watchedItems.length ? JSON.stringify(watchedItems) : null;
+    const wasUnsaved = draftUnsaved;
     try {
-      if (watchedItems.length) localStorage.setItem(WATCH_KEY, JSON.stringify(watchedItems));
-      else localStorage.removeItem(WATCH_KEY);
+      // Don't overwrite an unseen draft if reads were blocked or another tab
+      // updated it while this page had unsaved edits.
+      const stored = localStorage.getItem(WATCH_KEY);
+      if (stored === lastStoredDraft && stored !== value) {
+        if (value === null) localStorage.removeItem(WATCH_KEY);
+        else localStorage.setItem(WATCH_KEY, value);
+      }
+      draftUnsaved = localStorage.getItem(WATCH_KEY) !== value;
+      if (!draftUnsaved) lastStoredDraft = value;
+    } catch (e) {
+      draftUnsaved = true;
     }
-    catch (e) {}
+    if (draftUnsaved !== wasUnsaved) document.querySelectorAll(".watch-confirm").forEach(note => note.remove());
   }
   loadDraftWatch();
   function syncAlertButtons() {
@@ -476,11 +495,12 @@
       const idle = btn.getAttribute("data-alert-text") || "Add to watchlist";
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       const label = btn.getAttribute("data-alert-label") || id;
-      btn.setAttribute("aria-label", on ? "On watchlist: " + label : idle + ": " + label);
+      if (on && draftUnsaved) btn.textContent = "In this draft";
+      else btn.textContent = on ? "On watchlist" : idle;
+      btn.setAttribute("aria-label", btn.textContent + ": " + label);
       if (on) btn.setAttribute("aria-disabled", "true");
       else btn.removeAttribute("aria-disabled");
       btn.classList.toggle("is-added", on);
-      btn.textContent = on ? "On watchlist" : idle;
       const extra = Array.from(btn.parentElement.querySelectorAll(".watch-remove-inline"))
         .find(el => el.getAttribute("data-remove-item") === id);
       if (on && !extra) {
@@ -1599,7 +1619,7 @@
         if (btn.disabled) return;
         const watchingItem = draftScope === "draft" && watchedItems.length > 0;
         if (draftScope === "ask" && watchedItems.length) {
-          say("Choose your saved watchlist or trackers before you subscribe.", false);
+          say(scopePrompt(), false);
           form.querySelector(".draft-scope-use").focus();
           return;
         }
@@ -1675,6 +1695,15 @@
       form.closest(".signup-strip").classList.add("signup-ready");
     });
     const signupForm = document.querySelector("form.kit-signup-form");
+    const storageNotice = document.createElement("p");
+    storageNotice.className = "draft-storage-notice";
+    storageNotice.setAttribute("role", "status");
+    storageNotice.hidden = true;
+    if (signupForm) signupForm.prepend(storageNotice);
+    const scopeUse = signupForm && signupForm.querySelector(".draft-scope-use");
+    const scopeDiscard = signupForm && signupForm.querySelector(".draft-scope-discard");
+    const useLabel = scopeUse && scopeUse.textContent;
+    const discardLabel = scopeDiscard && scopeDiscard.textContent;
     const writeItemFields = () => {
       if (!signupForm) return;
       const itemInput = signupForm.querySelector("input[name=item]");
@@ -1701,6 +1730,9 @@
       const limitNote = signupForm.querySelector(".item-watch-limit");
       if (!watch || !count || !chips) return;
       const n = watchedItems.length;
+      storageNotice.hidden = !draftUnsaved;
+      storageNotice.textContent = !draftUnsaved ? "" : n ? pageDraftNotice :
+        "We couldn't save the removal. An earlier draft may return when you reload.";
       if (n && !draftScope) draftScope = "ask";
       if (!n) draftScope = "";
       const asking = n > 0 && draftScope === "ask";
@@ -1708,11 +1740,16 @@
       const scopeBox = signupForm.querySelector(".draft-scope");
       if (scopeBox) {
         scopeBox.hidden = !n;
-        scopeBox.querySelector(".draft-scope-use").setAttribute("aria-pressed", String(watching));
+        scopeUse.textContent = draftUnsaved ? "Use this draft" : useLabel;
+        scopeDiscard.textContent = draftUnsaved ? "Discard this draft" : discardLabel;
+        scopeUse.setAttribute("aria-pressed", String(watching));
         scopeBox.querySelector(".draft-scope-tracker").setAttribute("aria-pressed", String(draftScope === "tracker"));
-        scopeBox.querySelector(".draft-scope-discard").hidden = watching;
+        scopeDiscard.hidden = watching;
         const detail = scopeBox.querySelector(".draft-scope-detail");
-        if (detail) {
+        if (detail && asking && draftUnsaved) {
+          detail.hidden = false;
+          detail.textContent = "Use this temporary draft for instant item alerts or choose whole trackers below.";
+        } else if (detail) {
           detail.hidden = !asking;
           const names = watchedItems.map(it => it.label).join(", ");
           detail.textContent = asking
@@ -1745,9 +1782,10 @@
       const daily = signupForm.querySelector('input[name=cadence][value=daily]');
       const cadenceNote = signupForm.querySelector(".item-cadence-note");
       if (watching) {
+        if (!pageCadence) pageCadence = daily && daily.checked ? "daily" : "instant";
         try {
           if (!localStorage.getItem(CADENCE_KEY)) {
-            localStorage.setItem(CADENCE_KEY, daily && daily.checked ? "daily" : "instant");
+            localStorage.setItem(CADENCE_KEY, pageCadence);
           }
         } catch (e) {}
         if (instant) instant.checked = true;
@@ -1756,12 +1794,14 @@
       } else {
         if (daily) daily.disabled = false;
         if (cadenceNote) cadenceNote.hidden = true;
+        let prev = pageCadence;
         try {
-          const prev = localStorage.getItem(CADENCE_KEY);
-          if (prev === "daily" && daily) { daily.checked = true; if (instant) instant.checked = false; }
-          if (prev === "instant" && instant) { instant.checked = true; if (daily) daily.checked = false; }
+          prev = localStorage.getItem(CADENCE_KEY) || prev;
           if (!n) localStorage.removeItem(CADENCE_KEY);
         } catch (e) {}
+        if (prev === "daily" && daily) { daily.checked = true; if (instant) instant.checked = false; }
+        if (prev === "instant" && instant) { instant.checked = true; if (daily) daily.checked = false; }
+        if (!n) pageCadence = "";
       }
       writeItemFields();
       syncAlertButtons();
@@ -1792,7 +1832,7 @@
         return;
       }
       if (draftScope === "ask" && watchedItems.length) {
-        summary.textContent = "Choose your saved watchlist or trackers before you subscribe.";
+        summary.textContent = scopePrompt();
         return;
       }
       const names = [...signupForm.querySelectorAll("input[name='tags[]']:checked")].map(box => (box.parentElement && box.parentElement.textContent || "").trim()).filter(Boolean);
@@ -1830,7 +1870,7 @@
       saveDraftWatch();
       draftScope = "draft";
       renderWatch();
-      confirmNear(btn, "Added to draft watchlist.");
+      confirmNear(btn, draftUnsaved ? pageDraftNotice : "Added to draft watchlist.");
       const box = document.getElementById("alerts");
       const disclosure = box && box.querySelector("details.signup-disclosure");
       if (disclosure) disclosure.open = true;
@@ -1849,6 +1889,7 @@
         if (note) note.remove();
       });
       renderWatch();
+      if (draftUnsaved && original) confirmNear(original, storageNotice.textContent);
       const next = (original && original.isConnected && original)
         || Array.from(document.querySelectorAll("[data-alert-item]")).find(el => el.getAttribute("data-alert-item") === item)
         || (fromEl && fromEl.parentElement && fromEl.parentElement.querySelector("button"))
@@ -1899,6 +1940,7 @@
       signupForm.addEventListener("change", ev => {
         const t = ev.target;
         if (t && t.name === "cadence" && watchedItems.length && draftScope !== "draft") {
+          pageCadence = t.value;
           try { localStorage.setItem(CADENCE_KEY, t.value); } catch (_) {}
         }
         if (t && (t.name === "cadence" || t.name === "tags[]")) updateSignupSummary();
@@ -1934,6 +1976,7 @@
     }
     // A verified save in another tab or while this page was cached can remove draft items.
     const refreshDraft = () => {
+      if (draftUnsaved) return;
       const before = JSON.stringify(watchedItems);
       loadDraftWatch();
       if (JSON.stringify(watchedItems) === before) return;
