@@ -839,7 +839,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:47:02+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no unambiguous product offer",
    "cleared_at": null,
    "candidates": [],
@@ -855,7 +855,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:47:07+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no unambiguous product offer",
    "cleared_at": null,
    "candidates": [],
@@ -871,7 +871,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:50:24+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -925,7 +925,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:50:34+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -979,7 +979,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:50:40+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1030,7 +1030,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:50:53+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1082,7 +1082,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:14+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1134,7 +1134,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:19+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1190,7 +1190,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:30+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1246,7 +1246,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:38+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1298,7 +1298,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:43+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1354,7 +1354,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:51:56+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1412,7 +1412,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:01+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1470,7 +1470,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:07+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1524,7 +1524,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:12+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1571,7 +1571,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:17+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1625,7 +1625,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:23+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1681,7 +1681,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:28+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1735,7 +1735,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:33+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1788,7 +1788,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:39+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1846,7 +1846,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:44+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1898,7 +1898,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:49+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -1950,7 +1950,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:52:55+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2002,7 +2002,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:32+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2054,7 +2054,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:37+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2108,7 +2108,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:42+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2162,7 +2162,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:48+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2215,7 +2215,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:53+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2271,7 +2271,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:53:58+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2323,7 +2323,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:03+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2375,7 +2375,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:09+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2431,7 +2431,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:14+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [],
@@ -2447,7 +2447,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:19+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2499,7 +2499,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:25+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2551,7 +2551,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:30+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2605,7 +2605,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:35+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2663,7 +2663,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:41+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2721,7 +2721,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:46+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2773,7 +2773,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:51+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [],
@@ -2789,7 +2789,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:54:56+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2840,7 +2840,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:02+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2892,7 +2892,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:07+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [],
@@ -2908,7 +2908,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:12+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [],
@@ -2924,7 +2924,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:18+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -2971,7 +2971,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:23+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -3027,7 +3027,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:36+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -3079,7 +3079,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:41+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -3137,7 +3137,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:47+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -3189,7 +3189,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:52+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [],
@@ -3205,7 +3205,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T17:55:57+00:00",
    "confirmed_at": "2026-12-27T18:25:41+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no matching variant offer",
    "cleared_at": null,
    "candidates": [
@@ -3259,7 +3259,7 @@
    "status": "gone",
    "first_seen_gone": "2026-12-27T18:14:48+00:00",
    "confirmed_at": "2026-12-27T23:24:40+00:00",
-   "last_seen_gone": "2027-01-01T08:36:56+00:00",
+   "last_seen_gone": "2027-01-01T09:07:54+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no unambiguous product offer",
    "cleared_at": null,
    "candidates": [
@@ -3342,12 +3342,12 @@
    "canonical": "fn-hometown",
    "label": "Hometown Edition · Chicago",
    "source_title": "Home Town Series 'Chicago' 3-Pack Notebooks",
-   "status": "gone",
+   "status": "cleared",
    "first_seen_gone": "2026-12-28T19:00:24+00:00",
    "confirmed_at": "2026-12-28T19:38:31+00:00",
    "last_seen_gone": "2027-01-01T08:36:56+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no unambiguous product offer",
-   "cleared_at": null,
+   "cleared_at": "2027-01-01T09:07:54+00:00",
    "candidates": [
     {
      "url": "https://www.greenstarpaperie.com/products/chicago-flag",
@@ -3385,7 +3385,8 @@
      "flags": []
     }
    ],
-   "candidates_checked_at": "2026-12-31T20:07:18+00:00"
+   "candidates_checked_at": "2026-12-31T20:07:18+00:00",
+   "cleared_because": "listing no longer gone"
   },
   "https://www.greenstarpaperie.com/products/the-chicago-look-2-packs": {
    "url": "https://www.greenstarpaperie.com/products/the-chicago-look-2-packs",
@@ -3394,14 +3395,15 @@
    "canonical": "fn-chicago-look",
    "label": "The Chicago Look",
    "source_title": "The Chicago Look 2-Pack Notebook Set",
-   "status": "gone",
+   "status": "cleared",
    "first_seen_gone": "2026-12-28T19:00:32+00:00",
    "confirmed_at": "2026-12-28T19:38:31+00:00",
    "last_seen_gone": "2027-01-01T08:36:56+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no unambiguous product offer",
-   "cleared_at": null,
+   "cleared_at": "2027-01-01T09:07:54+00:00",
    "candidates": [],
-   "candidates_checked_at": "2026-12-31T20:07:18+00:00"
+   "candidates_checked_at": "2026-12-31T20:07:18+00:00",
+   "cleared_because": "listing no longer gone"
   },
   "https://www.greenstarpaperie.com/products/heavy-duty": {
    "url": "https://www.greenstarpaperie.com/products/heavy-duty",
@@ -3410,14 +3412,15 @@
    "canonical": "fn-heavy-duty",
    "label": "Heavy Duty",
    "source_title": "Heavy Duty Notebook, 2 Pack",
-   "status": "gone",
+   "status": "cleared",
    "first_seen_gone": "2026-12-28T19:00:37+00:00",
    "confirmed_at": "2026-12-28T19:38:31+00:00",
    "last_seen_gone": "2027-01-01T08:36:56+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no unambiguous product offer",
-   "cleared_at": null,
+   "cleared_at": "2027-01-01T09:07:54+00:00",
    "candidates": [],
-   "candidates_checked_at": "2026-12-31T20:07:18+00:00"
+   "candidates_checked_at": "2026-12-31T20:07:18+00:00",
+   "cleared_because": "listing no longer gone"
   },
   "https://shop.archsupplies.com/products/hobonichi-techo-2027-english-cousin-book-a5-size-daily-jan-start-mon-start": {
    "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027-english-cousin-book-a5-size-daily-jan-start-mon-start",
@@ -3426,14 +3429,15 @@
    "canonical": "cousin-a5-en",
    "label": "Cousin A5 book (English)",
    "source_title": "Hobonichi Techo 2027 English Cousin Book A5 size / Daily / Jan start / Mon start",
-   "status": "gone",
+   "status": "cleared",
    "first_seen_gone": "2026-12-28T19:31:13+00:00",
    "confirmed_at": "2026-12-28T20:07:22+00:00",
    "last_seen_gone": "2027-01-01T08:36:56+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no unambiguous product offer",
-   "cleared_at": null,
+   "cleared_at": "2027-01-01T09:07:54+00:00",
    "candidates": [],
-   "candidates_checked_at": "2026-12-31T21:07:40+00:00"
+   "candidates_checked_at": "2026-12-31T21:07:40+00:00",
+   "cleared_because": "listing no longer gone"
   },
   "https://shop.archsupplies.com/products/hobonichi-techo-2027-english-original-book-a6-size-daily-jan-start-mon-start": {
    "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027-english-original-book-a6-size-daily-jan-start-mon-start",
@@ -3442,12 +3446,12 @@
    "canonical": "original-a6-en",
    "label": "Original A6 book (English)",
    "source_title": "Hobonichi Techo 2027 English Original Book [A6 size/Daily/Jan start/Mon start]",
-   "status": "gone",
+   "status": "cleared",
    "first_seen_gone": "2026-12-29T00:11:23+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
    "last_seen_gone": "2027-01-01T08:36:56+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no unambiguous product offer",
-   "cleared_at": null,
+   "cleared_at": "2027-01-01T09:07:54+00:00",
    "candidates": [
     {
      "url": "https://shop.archsupplies.com/products/hobonichi-techo-2026-english-original-book-january-start-a6-size-daily-jan-start-mon-start",
@@ -3459,7 +3463,8 @@
      ]
     }
    ],
-   "candidates_checked_at": "2027-01-01T02:38:12+00:00"
+   "candidates_checked_at": "2027-01-01T02:38:12+00:00",
+   "cleared_because": "listing no longer gone"
   },
   "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-natal-design-lucky-swallow-hardcover-book-weekly-horizontal-eng": {
    "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-natal-design-lucky-swallow-hardcover-book-weekly-horizontal-eng",
@@ -3468,14 +3473,15 @@
    "canonical": "weeks-natal-lucky-swallow",
    "label": "Weeks · Natal Design: Lucky Swallow",
    "source_title": "Hobonichi Techo Weeks 2027 Natal Design: Lucky Swallow Hardcover Book / Weekly Horizontal / ENG",
-   "status": "gone",
+   "status": "cleared",
    "first_seen_gone": "2026-12-29T00:12:47+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
    "last_seen_gone": "2027-01-01T08:36:56+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no unambiguous product offer",
-   "cleared_at": null,
+   "cleared_at": "2027-01-01T09:07:54+00:00",
    "candidates": [],
-   "candidates_checked_at": "2027-01-01T02:38:12+00:00"
+   "candidates_checked_at": "2027-01-01T02:38:12+00:00",
+   "cleared_because": "listing no longer gone"
   },
   "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-leo-lionni-frederick-poet": {
    "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-leo-lionni-frederick-poet",
@@ -3484,14 +3490,15 @@
    "canonical": "weeks-lionni-frederick",
    "label": "Weeks · Leo Lionni: Frederick (Poet)",
    "source_title": "Hobonichi Techo Weeks 2027 English - Leo Lionni: Frederick (Poet)",
-   "status": "gone",
+   "status": "cleared",
    "first_seen_gone": "2026-12-29T00:13:10+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
    "last_seen_gone": "2027-01-01T08:36:56+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no unambiguous product offer",
-   "cleared_at": null,
+   "cleared_at": "2027-01-01T09:07:54+00:00",
    "candidates": [],
-   "candidates_checked_at": "2027-01-01T02:38:12+00:00"
+   "candidates_checked_at": "2027-01-01T02:38:12+00:00",
+   "cleared_because": "listing no longer gone"
   },
   "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-mother-mr-saturn-pattern": {
    "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-mother-mr-saturn-pattern",
@@ -3500,14 +3507,15 @@
    "canonical": "weeks-mother-mr-saturn",
    "label": "Weeks · MOTHER: Mr. Saturn Pattern",
    "source_title": "Hobonichi Techo Weeks 2027 English - MOTHER: Mr. Saturn Pattern",
-   "status": "gone",
+   "status": "cleared",
    "first_seen_gone": "2026-12-29T00:13:20+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
    "last_seen_gone": "2027-01-01T08:36:56+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no unambiguous product offer",
-   "cleared_at": null,
+   "cleared_at": "2027-01-01T09:07:54+00:00",
    "candidates": [],
-   "candidates_checked_at": "2027-01-01T02:38:12+00:00"
+   "candidates_checked_at": "2027-01-01T02:38:12+00:00",
+   "cleared_because": "listing no longer gone"
   },
   "https://shop.archsupplies.com/products/hobonichi-blank-notebook-a6": {
    "url": "https://shop.archsupplies.com/products/hobonichi-blank-notebook-a6",
@@ -3516,12 +3524,12 @@
    "canonical": "hobo-blank-a6",
    "label": "Hobonichi · Blank notebook A6",
    "source_title": "Hobonichi Blank Notebook, A6",
-   "status": "gone",
+   "status": "cleared",
    "first_seen_gone": "2026-12-29T00:14:15+00:00",
    "confirmed_at": "2026-12-29T01:10:17+00:00",
    "last_seen_gone": "2027-01-01T08:36:56+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no unambiguous product offer",
-   "cleared_at": null,
+   "cleared_at": "2027-01-01T09:07:54+00:00",
    "candidates": [
     {
      "url": "https://shop.archsupplies.com/products/md-notebook-size-a6-with-blank-grid-or-lined-pages",
@@ -3534,7 +3542,8 @@
      ]
     }
    ],
-   "candidates_checked_at": "2027-01-01T02:38:12+00:00"
+   "candidates_checked_at": "2027-01-01T02:38:12+00:00",
+   "cleared_because": "listing no longer gone"
   },
   "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-medium-a5-forest-green?variant=49927079067891": {
    "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-medium-a5-forest-green?variant=49927079067891",
@@ -3908,12 +3917,12 @@
    "canonical": "weeks-cover-alettone-sweets",
    "label": "Weeks cover · Alettone: Sweets",
    "source_title": "Hobonichi Techo Weeks Cover - Alettone: Sweets",
-   "status": "gone",
+   "status": "cleared",
    "first_seen_gone": "2026-12-29T10:09:27+00:00",
    "confirmed_at": "2026-12-29T11:13:51+00:00",
    "last_seen_gone": "2027-01-01T08:36:56+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no unambiguous product offer",
-   "cleared_at": null,
+   "cleared_at": "2027-01-01T09:07:54+00:00",
    "candidates": [
     {
      "url": "https://minimaru.com/products/hobonichi-techo-a5-cousins-planner-cover-alettone-sweets-4580812709200",
@@ -3936,7 +3945,8 @@
      ]
     }
    ],
-   "candidates_checked_at": "2026-12-31T12:38:22+00:00"
+   "candidates_checked_at": "2026-12-31T12:38:22+00:00",
+   "cleared_because": "listing no longer gone"
   },
   "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-bow-tie-candy-dream": {
    "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-bow-tie-candy-dream",
@@ -3945,14 +3955,15 @@
    "canonical": "weeks-mega-candy-dream",
    "label": "Weeks Mega · Bow & Tie: Candy Dream",
    "source_title": "Hobonichi Techo Weeks Mega 2027 English - Bow & Tie: Candy Dream",
-   "status": "gone",
+   "status": "cleared",
    "first_seen_gone": "2026-12-29T21:08:25+00:00",
    "confirmed_at": "2026-12-29T21:42:39+00:00",
    "last_seen_gone": "2027-01-01T08:36:56+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no unambiguous product offer",
-   "cleared_at": null,
+   "cleared_at": "2027-01-01T09:07:54+00:00",
    "candidates": [],
-   "candidates_checked_at": "2026-12-31T22:37:42+00:00"
+   "candidates_checked_at": "2026-12-31T22:37:42+00:00",
+   "cleared_because": "listing no longer gone"
   },
   "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-akiko-miyakoshi-an-airport-at-night-4580812708784": {
    "url": "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-akiko-miyakoshi-an-airport-at-night-4580812708784",
@@ -3961,14 +3972,15 @@
    "canonical": "cover-a6-akiko-miyakoshi-airport",
    "label": "A6 cover · Akiko Miyakoshi: An Airport at Night",
    "source_title": "Hobonichi Techo A6 Original Planner Cover - Akiko Miyakoshi: An Airport at Night",
-   "status": "gone",
+   "status": "cleared",
    "first_seen_gone": "2026-12-30T05:30:44+00:00",
    "confirmed_at": "2026-12-30T06:09:23+00:00",
    "last_seen_gone": "2027-01-01T08:36:56+00:00",
    "error": "HTTP 404 on .js, HTTP 404 on page, no unambiguous product offer",
-   "cleared_at": null,
+   "cleared_at": "2027-01-01T09:07:54+00:00",
    "candidates": [],
-   "candidates_checked_at": "2027-01-01T07:08:28+00:00"
+   "candidates_checked_at": "2027-01-01T07:08:28+00:00",
+   "cleared_because": "listing no longer gone"
   },
   "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-medium-a5-sage?variant=49927078838515": {
    "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-medium-a5-sage?variant=49927078838515",
@@ -6600,6 +6612,126 @@
    "store": "Cult Pens",
    "label": "Weekly Planner & Notebook Medium (A5) Softcover 2027 · Lilac",
    "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-softcover-medium-a5-lilac?variant=49927079690483",
+   "because": "listing no longer gone",
+   "review": "pending"
+  },
+  {
+   "at": "2027-01-01T09:07:54+00:00",
+   "kind": "cleared",
+   "store_id": "greenstar",
+   "store": "Greenstar Paperie",
+   "label": "Hometown Edition · Chicago",
+   "url": "https://www.greenstarpaperie.com/products/home-town-series-chicago-3-packs",
+   "because": "listing no longer gone",
+   "review": "pending"
+  },
+  {
+   "at": "2027-01-01T09:07:54+00:00",
+   "kind": "cleared",
+   "store_id": "greenstar",
+   "store": "Greenstar Paperie",
+   "label": "The Chicago Look",
+   "url": "https://www.greenstarpaperie.com/products/the-chicago-look-2-packs",
+   "because": "listing no longer gone",
+   "review": "pending"
+  },
+  {
+   "at": "2027-01-01T09:07:54+00:00",
+   "kind": "cleared",
+   "store_id": "greenstar",
+   "store": "Greenstar Paperie",
+   "label": "Heavy Duty",
+   "url": "https://www.greenstarpaperie.com/products/heavy-duty",
+   "because": "listing no longer gone",
+   "review": "pending"
+  },
+  {
+   "at": "2027-01-01T09:07:54+00:00",
+   "kind": "cleared",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Cousin A5 book (English)",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027-english-cousin-book-a5-size-daily-jan-start-mon-start",
+   "because": "listing no longer gone",
+   "review": "pending"
+  },
+  {
+   "at": "2027-01-01T09:07:54+00:00",
+   "kind": "cleared",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Original A6 book (English)",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-2027-english-original-book-a6-size-daily-jan-start-mon-start",
+   "because": "listing no longer gone",
+   "review": "pending"
+  },
+  {
+   "at": "2027-01-01T09:07:54+00:00",
+   "kind": "cleared",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks · Natal Design: Lucky Swallow",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-natal-design-lucky-swallow-hardcover-book-weekly-horizontal-eng",
+   "because": "listing no longer gone",
+   "review": "pending"
+  },
+  {
+   "at": "2027-01-01T09:07:54+00:00",
+   "kind": "cleared",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks · Leo Lionni: Frederick (Poet)",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-leo-lionni-frederick-poet",
+   "because": "listing no longer gone",
+   "review": "pending"
+  },
+  {
+   "at": "2027-01-01T09:07:54+00:00",
+   "kind": "cleared",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks · MOTHER: Mr. Saturn Pattern",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-2027-english-mother-mr-saturn-pattern",
+   "because": "listing no longer gone",
+   "review": "pending"
+  },
+  {
+   "at": "2027-01-01T09:07:54+00:00",
+   "kind": "cleared",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Hobonichi · Blank notebook A6",
+   "url": "https://shop.archsupplies.com/products/hobonichi-blank-notebook-a6",
+   "because": "listing no longer gone",
+   "review": "pending"
+  },
+  {
+   "at": "2027-01-01T09:07:54+00:00",
+   "kind": "cleared",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "label": "Weeks cover · Alettone: Sweets",
+   "url": "https://minimaru.com/products/hobonichi-techo-weeks-cover-alettone-sweets-4580812710138",
+   "because": "listing no longer gone",
+   "review": "pending"
+  },
+  {
+   "at": "2027-01-01T09:07:54+00:00",
+   "kind": "cleared",
+   "store_id": "arch",
+   "store": "ARCH Art Supplies",
+   "label": "Weeks Mega · Bow & Tie: Candy Dream",
+   "url": "https://shop.archsupplies.com/products/hobonichi-techo-weeks-mega-2027-english-bow-tie-candy-dream",
+   "because": "listing no longer gone",
+   "review": "pending"
+  },
+  {
+   "at": "2027-01-01T09:07:54+00:00",
+   "kind": "cleared",
+   "store_id": "minimaru",
+   "store": "Minimaru",
+   "label": "A6 cover · Akiko Miyakoshi: An Airport at Night",
+   "url": "https://minimaru.com/products/hobonichi-techo-a6-original-planner-cover-akiko-miyakoshi-an-airport-at-night-4580812708784",
    "because": "listing no longer gone",
    "review": "pending"
   }

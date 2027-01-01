@@ -1307,5 +1307,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2027-01-01T09:05:03+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Dawning Silver",
+  "url": "https://cultpens.com/products/ferris-wheel-press-lord-of-the-rings-fountain-pen-ink-10ml-dawning-silver",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "fwp-lotr-ferritales-10ml"
  }
 ]
