@@ -21737,5 +21737,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kitagishi/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2027-01-01T22:22:59+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Shirt Fabric: Graph Plaid (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-01T22:26:24+00:00",
+  "store_id": "dromgooles",
+  "store": "Dromgoole's",
+  "label": "A5 cover · Colors: Mango Latte",
+  "url": "https://www.dromgooles.com/products/hobonichi-a5-cousin-cover-only-colors-mango-latte",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
