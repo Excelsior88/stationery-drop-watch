@@ -21446,5 +21446,43 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2027-01-01T18:22:11+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kitagishi/",
+  "from": "sold_out",
+  "to": "in_stock"
+ },
+ {
+  "at": "2027-01-01T18:26:49+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "A5 5-year cover · Red Leather",
+  "url": "https://www.thepapermouse.com/products/hobonichi-5-year-a5-techo-book-cover-leather-cover-red",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-01T18:36:04+00:00",
+  "store_id": "bosc",
+  "store": "Bosc Paper Supply Co.",
+  "label": "Paletas · Pack A",
+  "url": "https://boscpapersupplyco.com/products/field-notes-paletas-memo-book?variant=52712368898359",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-01T18:36:04+00:00",
+  "store_id": "bosc",
+  "store": "Bosc Paper Supply Co.",
+  "label": "Paletas · Pack C",
+  "url": "https://boscpapersupplyco.com/products/field-notes-paletas-memo-book?variant=52712368963895",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
