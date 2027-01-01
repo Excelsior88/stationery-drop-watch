@@ -21484,5 +21484,33 @@
   "section": "fieldnotes",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2027-01-01T18:52:06+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kitagishi/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-01T18:56:36+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weekly Planner & Notebook Composition (B5) 2027 · Sunflower",
+  "url": "https://hunterpaperco.com/products/leuchtturm-2027-b5-hardcover-diary-weekly-planner-notebook?variant=56915145589122",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-01T19:04:09+00:00",
+  "store_id": "arch",
+  "store": "ARCH Art Supplies",
+  "label": "HON A6 · V&A Series: Vine",
+  "url": "https://shop.archsupplies.com/products/hobonichi-techo-hon-2027-a6-v-a-series-vine",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
