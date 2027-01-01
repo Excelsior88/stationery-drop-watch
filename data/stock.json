@@ -2,10 +2,10 @@
  "run_started": "2027-01-01T18:52:02+00:00",
  "run_finished": "2027-01-01T19:07:27+00:00",
  "summary": {
-  "in_stock": 1571,
+  "in_stock": 1572,
   "preorder": 18,
   "coming_soon": 6,
-  "sold_out": 2114,
+  "sold_out": 2113,
   "unknown": 91
  },
  "not_checked": [
@@ -192,15 +192,15 @@
    "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper (English edition)",
    "type": "Weeks",
    "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kitagishi/",
-   "checked_at": "2027-01-01T18:52:06+00:00",
-   "status": "sold_out",
+   "checked_at": "2027-01-01T19:56:29+00:00",
+   "status": "in_stock",
    "method": "1101 items.json",
-   "available_variants": 0,
+   "available_variants": 1,
    "total_variants": 1,
    "title": "White Cat Wallpaper (English edition)",
    "error": null,
    "first_seen": "2026-10-25T21:40:51+00:00",
-   "status_since": "2027-01-01T18:52:06+00:00"
+   "status_since": "2027-01-01T19:56:29+00:00"
   },
   {
    "store_id": "1101",
@@ -71728,5 +71728,8 @@
    "first_seen": "2026-12-26T07:54:23+00:00",
    "status_since": "2026-12-26T07:54:23+00:00"
   }
+ ],
+ "checkpoint_shops": [
+  "1101"
  ]
 }
