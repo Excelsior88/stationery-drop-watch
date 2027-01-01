@@ -1,4 +1,5 @@
 """26 Dec 2026 PR 3: tracker accuracy, buying decision, watch eligibility, timestamps, filters."""
+from collections import Counter
 import html
 import json
 import re
@@ -68,20 +69,34 @@ class PerListingFilterTests(unittest.TestCase):
         self.assertIn("data-listing-facets", APP)
         self.assertIn("listingMatches", APP)
         self.assertIn("cardMatches", APP)
-        doc = (SITE / "everyday-notebooks/index.html").read_text(encoding="utf-8")
-        facets = facets_from(doc, "lt-hardcover-a5-ruled")
-        buchan = [f for f in facets if f["s"] == "buchan"]
-        self.assertTrue(buchan)
-        self.assertTrue(all(f["st"] == "sold_out" for f in buchan))
-        fox = [f for f in facets if "Fox Red" in f.get("q", "") and f["s"] == "buchan"]
-        self.assertTrue(fox)
-        self.assertEqual(fox[0]["st"], "sold_out")
+        rows = [
+            dict(store_id="buchan", status="sold_out", title="Fox Red"),
+            dict(store_id="other", status="in_stock", title="Fox Red"),
+        ]
+        facets = facets_from(f'<article id="fixture"{site.listings_attr(rows)}>', "fixture")
+        self.assertEqual([f["q"] for f in facets], ["Fox Red", "Fox Red"])
         # Cross-listing false match: Buchan's sold-out Fox Red must not pass store+in_stock.
         self.assertFalse(any(listing_matches(f, store="buchan", status="in_stock") for f in facets))
         self.assertTrue(any(listing_matches(f, store="buchan", status="sold_out") for f in facets))
         self.assertTrue(any(f["st"] == "in_stock" for f in facets))
 
-    def test_snapshot_cards_have_no_cross_listing_false_positives(self):
+    def test_ruled_card_reflects_each_current_listing(self):
+        cid = "lt-hardcover-a5-ruled"
+        rows = [r for r in site.stock["products"] + site.LINK_ROWS if r.get("canonical") == cid]
+        fox = [r for r in rows if r["store_id"] == "buchan" and "Fox Red" in r["label"]]
+        self.assertTrue(fox)
+        doc = (SITE / "everyday-notebooks/index.html").read_text(encoding="utf-8")
+        facets = facets_from(doc, cid)
+        expected = Counter((r["store_id"], "gone_confirmed" if r.get("gone_confirmed") else r["status"])
+                           for r in rows)
+        self.assertEqual(Counter((f["s"], f["st"]) for f in facets), expected)
+        for row in fox:
+            status = "gone_confirmed" if row.get("gone_confirmed") else row["status"]
+            self.assertTrue(any("Fox Red" in f["q"] and listing_matches(f, store="buchan", status=status)
+                                for f in facets))
+
+    def test_snapshot_cards_have_valid_filter_values(self):
+        # tracker_accuracy.test.js checks the real matcher against all these pairs.
         pages = [
             SITE / "everyday-notebooks/index.html",
             SITE / "dot-grid-journal-restock-tracker/index.html",
@@ -101,18 +116,11 @@ class PerListingFilterTests(unittest.TestCase):
                             continue
                         p = row.split("|")
                         facets.append({"s": p[0], "st": p[1] if len(p) > 1 else "", "c": p[2] if len(p) > 2 else ""})
-                stores = {f["s"] for f in facets}
-                statuses = {f["st"] for f in facets}
-                for store in stores:
-                    for status in statuses:
-                        independent = store in stores and status in statuses
-                        together = any(listing_matches(f, store=store, status=status) for f in facets)
-                        if independent and not together:
-                            # Old aggregated matching would keep the card; per-listing matching must not.
-                            self.assertFalse(together)
-                        if together:
-                            self.assertTrue(any(f["s"] == store and f["st"] == status for f in facets))
-                        checked += 1
+                for f in facets:
+                    self.assertTrue(f["s"], path)
+                    self.assertIn(f["st"], {"in_stock", "sold_out", "coming_soon", "preorder",
+                                            "link_only", "unknown", "gone_confirmed"}, path)
+                    checked += 1
         self.assertGreater(checked, 50)
 
 

@@ -4,6 +4,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -51,27 +52,28 @@ class HomepageLayoutTests(unittest.TestCase):
 
 
 class JustRestockedTests(unittest.TestCase):
-    def test_separate_restock_and_check_labels_and_sold_through_watch(self):
+    def render_feed(self, count):
         now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
-        restock_at = (now - dt.timedelta(minutes=12)).isoformat()
-        url = "https://example.test/just-sold"
-        products = [{
-            "url": url, "status": "sold_out", "section": "hobonichi", "store_id": "fixture",
-            "store": "Fixture", "label": "Sold Through Cover", "type": "Cover",
-            "canonical": "cover-a5-glow-chianti",
-        }]
-        events = [{
-            "url": url, "to": "in_stock", "from": "sold_out", "at": restock_at,
-            "label": "Sold Through Cover", "store": "Fixture Shop",
-        }]
-        orig_products, orig_changes = site.stock["products"], site.changes
-        try:
-            site.stock["products"] = list(orig_products) + products
-            site.changes = list(orig_changes) + events
-            doc = site.build_index()
-        finally:
-            site.stock["products"] = orig_products
-            site.changes = orig_changes
+        urls = [f"https://example.test/sold-{i}" for i in range(count)]
+        products = [dict(url=url, status="sold_out", section="hobonichi", store_id="fixture",
+                         store="Fixture", label="Sold Through Cover", type="Cover",
+                         canonical="cover-a5-glow-chianti", checked_at=now.isoformat(),
+                         first_seen=(now - dt.timedelta(days=1)).isoformat()) for url in urls]
+        events = [{"url": url, "to": "in_stock", "from": "sold_out",
+                   "at": (now - dt.timedelta(minutes=12 + i)).isoformat(),
+                   "label": "Sold Through Cover", "store": "Fixture Shop"}
+                  for i, url in enumerate(urls)]
+        # Give the builder oldest-first history and no competing events from either feed.
+        with patch.dict(site.stock, products=products), patch.object(site, "changes", events[::-1]), \
+                patch.object(site, "INK_CHANGES", []):
+            return site.build_index(), urls
+
+    def test_newest_twelve_distinct_restocks_are_shown_in_order(self):
+        doc, urls = self.render_feed(13)
+        self.assertEqual(re.findall(r'<a class="just-visit" href="([^"]+)"', doc), urls[:12])
+
+    def test_separate_restock_and_check_labels_and_sold_through_watch(self):
+        doc, (url,) = self.render_feed(1)
         item = next(li for li in re.findall(r'<li class="feed-item just-item\b.*?</li>', doc, re.S) if url in li)
         self.assertIn("Restocked", item)
         self.assertIn("Checked", item)
@@ -82,14 +84,7 @@ class JustRestockedTests(unittest.TestCase):
         self.assertIn("See all", doc)
 
     def test_empty_state_when_nothing_new(self):
-        orig_changes, orig_ink = site.changes, site.INK_CHANGES
-        try:
-            site.changes = []
-            site.INK_CHANGES = []
-            doc = site.build_index()
-        finally:
-            site.changes = orig_changes
-            site.INK_CHANGES = orig_ink
+        doc, _ = self.render_feed(0)
         self.assertIn("Just restocked", doc)
         self.assertTrue("Nothing new" in doc or "No restocks" in doc)
 

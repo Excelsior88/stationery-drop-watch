@@ -106,12 +106,15 @@ class DisplayTitleTests(unittest.TestCase):
             self.assertEqual(site.display_title(t), t)
 
     def test_built_pages_show_no_preview_prefix_but_data_keeps_the_raw_title(self):
-        raw_previews = [p for p in RAW_STOCK["products"] if re.match(r"\s*PREVIEW\b", p.get("title") or "")]
-        self.assertTrue(raw_previews, "fixture: raw data should still carry shop PREVIEW titles")
+        name = "Hobonichi 2027 - English Weeks - Colors: Midnight Blue"
+        self.assertEqual(site.display_title("PREVIEW - " + name), name)
+        raw = {p["url"]: p.get("title") for p in RAW_STOCK["products"]}
+        public = json.loads((ROOT / "site/data/stock.json").read_text())
+        self.assertEqual({p["url"]: p.get("title") for p in public["products"]},
+                         {p["url"]: raw[p["url"]] for p in site.stock["products"]})
         weeks = next(g for g in site.GROUPS if g["slug"] == "hobonichi-weeks-2027")
         doc = site.build_group(weeks, None)[1]
         self.assertNotRegex(text_of(doc), r"\bPREVIEW - ")
-        self.assertIn("English Weeks - Colors: Midnight Blue", text_of(doc))
 
     def test_cleaning_never_changes_status_url_or_row_count(self):
         raw = {p["url"]: p for p in RAW_STOCK["products"]}

@@ -2,7 +2,7 @@
 import hashlib
 import json
 import os
-import shutil
+import tempfile
 import subprocess
 import sys
 import threading
@@ -11,6 +11,8 @@ import unittest
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+from browser_env import browser_env
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -122,9 +124,7 @@ class TestPingIsolationTests(unittest.TestCase):
             "from": "sold_out",
             "to": "in_stock",
         }
-        work = Path("/tmp/sdw-test-ping-fixture")
-        if work.exists():
-            shutil.rmtree(work)
+        work = Path(self.enterContext(tempfile.TemporaryDirectory()))
         (work / "data" / "inks").mkdir(parents=True)
         pending_path = work / "data" / "pending-webhooks.json"
         changes_path = work / "data" / "changes.json"
@@ -208,10 +208,6 @@ class TestPingIsolationTests(unittest.TestCase):
 
 
 class BrowserRecheckTests(unittest.TestCase):
-    def _chrome_ready(self):
-        chrome = "/usr/local/bin/google-chrome"
-        return Path(chrome).exists() and Path("/tmp/qa-browser/node_modules/puppeteer-core").exists()
-
     def _serve_site(self, port):
         server = subprocess.Popen(
             [sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1"],
@@ -225,11 +221,8 @@ class BrowserRecheckTests(unittest.TestCase):
                 time.sleep(0.1)
         return server
 
-    def test_ink_store_filters_across_sixteen_shops(self):
-        if not self._chrome_ready():
-            self.skipTest("Chrome or puppeteer-core is not available")
-        env = os.environ.copy()
-        env["NODE_PATH"] = "/tmp/qa-browser/node_modules"
+    def test_ink_store_filters_across_current_shops(self):
+        env = browser_env(self)
         env["SITE_ORIGIN"] = "http://127.0.0.1:8795"
         server = self._serve_site(8795)
         try:
@@ -242,10 +235,7 @@ class BrowserRecheckTests(unittest.TestCase):
         self.assertIn("browser ink store filters ok", run.stdout)
 
     def test_store_filter_listing_counts_and_clear_all(self):
-        if not self._chrome_ready():
-            self.skipTest("Chrome or puppeteer-core is not available")
-        env = os.environ.copy()
-        env["NODE_PATH"] = "/tmp/qa-browser/node_modules"
+        env = browser_env(self)
         env["SITE_ORIGIN"] = "http://127.0.0.1:8796"
         server = self._serve_site(8796)
         try:

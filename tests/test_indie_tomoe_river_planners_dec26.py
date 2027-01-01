@@ -5,6 +5,8 @@ import re
 import sys
 import unittest
 from pathlib import Path
+
+from listing_rows import assert_listing_rows
 from urllib.parse import urlparse
 
 from brand_tallies import expected_brand_tallies
@@ -160,15 +162,14 @@ class IndieTomoeRiverPageTests(unittest.TestCase):
         self.assertEqual(jumps, [b[0] for b in blocks])
         inside = "".join(re.findall(r'<div class="fam-products">(.*?)\n</details>', tracker, re.S))
         rows = [p for p in site.stock["products"] if site.section_of(p) == "tomoe"]
-        for p in rows:
-            self.assertIn('href="' + site.E(p["url"]) + '"', inside, p["url"])
+        assert_listing_rows(self, inside, rows)
         self.assertIsNone(DESIGNPHIL.search(re.sub(r"<script.*?</script>", "", self.doc, flags=re.S)))
 
     def test_in_stock_before_sold_out(self):
         tracker = self.doc.split('id="tracker"', 1)[1]
         for body in re.findall(r"<tbody>(.*?)</tbody>", tracker, re.S):
             statuses = re.findall(r'data-status="([^"]+)"', body)
-            ranked = [{"in_stock": 0, "preorder": 1, "coming_soon": 2, "sold_out": 3, "unknown": 4}.get(s, 9) for s in statuses]
+            ranked = [{"in_stock": 0, "preorder": 1, "coming_soon": 2, "sold_out": 3, "unknown": 4, "gone_confirmed": 4}.get(s, 9) for s in statuses]
             self.assertEqual(ranked, sorted(ranked), statuses)
 
 

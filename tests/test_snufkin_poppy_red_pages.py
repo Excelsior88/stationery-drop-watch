@@ -10,6 +10,9 @@ import sys
 import unittest
 from pathlib import Path
 
+from listing_rows import assert_listing_rows
+from reviewed_urls import reviewed_url
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site as site  # noqa: E402
@@ -84,7 +87,7 @@ class SnufkinPoppyRedTests(unittest.TestCase):
             self.assertEqual(set(found), set(urls), canonical)
             for sid, url in urls.items():
                 if url:  # Blesket and Kinokuniya USA are link-only; their rows keep the URLs already in stores.json
-                    self.assertEqual(found[sid]["url"], url, (canonical, sid))
+                    self.assertEqual(found[sid]["url"], reviewed_url(url), (canonical, sid))
                 self.assertEqual(found[sid]["type"], "Weeks" if canonical == "weeks-moomin-snufkin" else "Weeks Mega")
 
     def test_standard_size_poppy_red_is_not_on_the_mega_page(self):
@@ -121,8 +124,7 @@ class SnufkinPoppyRedTests(unittest.TestCase):
             self.assertEqual(fname, f'{d["parent"]}/{slug}/')
             ls = site.design_listings(d)
             self.assertTrue(all(l["canonical"] == canonical for l in ls))
-            for l in ls:
-                self.assertIn(site.E(l["url"]), html)
+            assert_listing_rows(self, html, ls)
             self.assertIn('class="signup', html)  # the same email sign-up box the other design pages carry
             self.assertIn("so it is approximate", html)
             evs = [c for c in site.design_events(ls) if site.is_restock_event(c)]

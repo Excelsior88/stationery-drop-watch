@@ -113,14 +113,26 @@ class BrandSeoSubpageTests(unittest.TestCase):
         samples = [
             ("everyday-notebooks/rhodia", "rhodia-webbie-a5-lined"),
             ("everyday-notebooks/hobonichi", "hobo-graph-a5"),
-            ("limited-edition-fountain-pen-ink/diamine", "ink-diamine-inkvent-2026"),
+            ("limited-edition-fountain-pen-ink/diamine", None),
             ("limited-edition-fountain-pen-ink/ferris-wheel-press", None),
         ]
         for rel, anchor in samples:
             doc = page(rel)
-            self.assertIn('<table class="stock">', doc, rel)
-            self.assertGreater(doc.count("<tr "), 5, rel)
-            if anchor:
+            if rel.startswith("limited-edition-fountain-pen-ink/"):
+                brand = next(b for b, slug, _ in INK_NEW if rel.endswith("/" + slug))
+                active = {r["ink_id"] for r in site.INK_ROWS if r["brand"] == brand} - site.INK_RETIRED.keys()
+                self.assertTrue(active)
+                for ink_id in active:
+                    marker = f'id="ink-{ink_id}"'
+                    self.assertIn(marker, doc, rel)
+                    card = doc.split(marker, 1)[1].split("</section>", 1)[0]
+                    # Color matrices are the only tables left when the calendar retires.
+                    css = "stock ink-colors" if site.INKS[ink_id].get("display") == "colors" else "stock"
+                    self.assertIn(f'<table class="{css}">', card, ink_id)
+                    self.assertIn("<tr ", card, ink_id)
+            else:
+                self.assertIn('<table class="stock">', doc, rel)
+                self.assertGreater(doc.count("<tr "), 5, rel)
                 self.assertIn(f'id="{anchor}"', doc, rel)
             select = doc.split('data-filter="store"', 1)[1].split("</select>", 1)[0]
             opts = re.findall(r'<option value="([^"]*)"', select)

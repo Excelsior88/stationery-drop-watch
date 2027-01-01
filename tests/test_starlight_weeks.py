@@ -10,6 +10,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from reviewed_urls import reviewed_url
+
 import scripts.checker as checker
 import scripts.build_site as site
 
@@ -86,7 +88,7 @@ class StarlightWeeksTests(unittest.TestCase):
                 found[store["id"]] = hits[0]
         self.assertEqual(set(found), set(URLS))
         for sid, url in URLS.items():
-            self.assertEqual(found[sid]["url"], url)
+            self.assertEqual(found[sid]["url"], reviewed_url(url))
             self.assertEqual(found[sid]["type"], "Weeks")
         self.assertEqual(found["1101"]["source_key"], "wb27_tdaisuke")
         urls = [p["url"] for s in self.cfg["stores"] for p in s["products"]]

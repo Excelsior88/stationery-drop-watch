@@ -4,11 +4,15 @@ import html
 import os
 import re
 import shutil
+import tempfile
 import subprocess
 import sys
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from browser_env import browser_env
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -70,7 +74,7 @@ class RestockFeedTests(unittest.TestCase):
             self.assertIn(">now <", li)
 
     def test_homepage_keeps_history_and_drops_stale_in_stock_claims(self):
-        now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+        now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0) - dt.timedelta(hours=7)
         def at(delta):
             return (now + delta).isoformat()
         sold_at, again_at = at(dt.timedelta(hours=5)), at(dt.timedelta(hours=1))
@@ -101,14 +105,9 @@ class RestockFeedTests(unittest.TestCase):
             {"url": "https://example.test/missing", "to": "in_stock", "from": "sold_out", "at": missing_at,
              "label": "Gone Listing", "store": "Nowhere"},
         ]
-        orig_products, orig_changes = site.stock["products"], site.changes
-        try:
-            site.stock["products"] = list(orig_products) + products
-            site.changes = list(orig_changes) + events
+        with patch.dict(site.stock, products=products), patch.object(site, "changes", events), \
+                patch.object(site, "INK_CHANGES", []):
             doc = site.build_index()
-        finally:
-            site.stock["products"] = orig_products
-            site.changes = orig_changes
 
         items = feed_items(doc)
         def item_for(url):
@@ -151,7 +150,7 @@ class RestockFeedTests(unittest.TestCase):
         self.assertIn("None of these are in stock now.", doc)
 
     def test_homepage_keeps_newest_twelve_in_the_last_14_days(self):
-        base = dt.datetime.now(dt.timezone.utc).replace(microsecond=0) + dt.timedelta(days=2)
+        base = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
         products, events = [], []
         for i in range(13):
             url = f"https://example.test/limit-{i}"
@@ -160,14 +159,9 @@ class RestockFeedTests(unittest.TestCase):
             events.append({"url": url, "to": "in_stock", "from": "sold_out",
                            "at": (base - dt.timedelta(minutes=i)).isoformat(),
                            "label": f"Limit {i}", "store": "Fixture"})
-        orig_products, orig_changes = site.stock["products"], site.changes
-        try:
-            site.stock["products"] = list(orig_products) + products
-            site.changes = list(orig_changes) + events
+        with patch.dict(site.stock, products=products), patch.object(site, "changes", events), \
+                patch.object(site, "INK_CHANGES", []):
             doc = site.build_index()
-        finally:
-            site.stock["products"] = orig_products
-            site.changes = orig_changes
         items = feed_items(doc)
         self.assertEqual(len(items), 12)
         shown = [re.search(r'datetime="([^"]+)"', li).group(1) for li in items]
@@ -322,12 +316,8 @@ class RestockViewBrowserTests(unittest.TestCase):
     """Synthetic listings only. Not shop data and not the live site."""
 
     def test_chrome_toggles_filters_keyboard_and_time_zones(self):
-        chrome = "/usr/local/bin/google-chrome"
-        if not Path(chrome).exists() or not Path("/tmp/qa-browser/node_modules/puppeteer-core").exists():
-            self.skipTest("Chrome or puppeteer-core is not available")
-        out = Path("/tmp/qa-feed")
-        if out.exists():
-            shutil.rmtree(out)
+        env = browser_env(self)
+        out = Path(self.enterContext(tempfile.TemporaryDirectory()))
         (out / "assets").mkdir(parents=True)
         shutil.copy(ROOT / "site/assets/style.css", out / "assets/style.css")
         shutil.copy(ROOT / "site/assets/local-time.js", out / "assets/local-time.js")
@@ -369,8 +359,6 @@ class RestockViewBrowserTests(unittest.TestCase):
 </body></html>"""
         (out / "mixed.html").write_text(wrap(mixed))
         (out / "empty.html").write_text(wrap(empty))
-        env = os.environ.copy()
-        env["NODE_PATH"] = "/tmp/qa-browser/node_modules"
         env["FIXTURE_ORIGIN"] = "http://127.0.0.1:8770"
         server = subprocess.Popen([sys.executable, "-m", "http.server", "8770", "--bind", "127.0.0.1"],
                                   cwd=out, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

@@ -106,12 +106,20 @@ class InkBrandAccordionTests(unittest.TestCase):
         names = {b: info["name"] for b, info in site.INK_CFG["brands"].items()}
         expected = []
         for b, info in site.INK_CFG["brands"].items():
-            if any(i["brand"] == b and any(r["ink_id"] == i["id"] for r in site.INK_ROWS) for i in site.INK_CFG["inks"]):
+            if any(i["brand"] == b and i["id"] not in site.INK_RETIRED
+                   and any(r["ink_id"] == i["id"] for r in site.INK_ROWS) for i in site.INK_CFG["inks"]):
                 expected.append(("brand-" + b, names[b]))
         self.assertEqual([(i, n) for i, n, _t in self.blocks], expected)
-        self.assertGreaterEqual(len(self.blocks), 4)
-        for _id, _name, tally in self.blocks:
-            self.assertRegex(tally, r"^\d+ of \d+ in stock")
+        self.assertTrue(self.blocks)
+        for block, _name, tally in self.blocks:
+            active = [r for r in site.INK_ROWS if block == "brand-" + r["brand"]
+                      and r["ink_id"] not in site.INK_RETIRED]
+            known = [r for r in active if r["status"] != "unknown"]
+            if known:
+                count = sum(r["status"] == "in_stock" for r in known)
+                self.assertTrue(tally.startswith(f"{count} of {len(known)} in stock"), block)
+            else:
+                self.assertEqual(tally, site.E(f"couldn't check these {len(active)} listings"), block)
         self.assertNotRegex(self.tracker, r'brand-accordion"[^>]*\sopen')
         self.assertNotIn('class="shop-head"', self.tracker)
         self.assertNotIn("group-fold", self.tracker)
@@ -128,8 +136,16 @@ class InkBrandAccordionTests(unittest.TestCase):
         seen = set()
         for r in site.INK_ROWS:
             href = 'href="' + site.E(r["url"]) + '"'
+            if r["ink_id"] in site.INK_RETIRED:
+                self.assertFalse(href in inside or href in brand_pages, r["url"])
+                continue
             self.assertTrue(href in inside or href in brand_pages, r["url"])
             seen.add(r["ink_id"])
+        for ink_id, info in site.INK_RETIRED.items():
+            self.assertNotIn(f'id="ink-{ink_id}"', inside)
+            retired = self.doc.split("<h2>No longer tracked</h2>", 1)[1].split("</section>", 1)[0]
+            self.assertIn(f'<li>{site.E(info["name"])} ', retired)
+            self.assertIn(info["sold_out_since"], retired)
         for ink_id in seen:
             self.assertIn(f'id="ink-{ink_id}"', inside)
         self.assertEqual(len(seen), inside.count('class="compare group-sec ink-card"'))

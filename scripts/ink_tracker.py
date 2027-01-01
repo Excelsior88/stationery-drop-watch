@@ -449,6 +449,15 @@ def approve(argv):
     f["status"] = "approved"
     f["approved_into"] = ink["id"]
     validate(cfg, stores_by_id())
+    # Approval changes the catalog before the next scan can replace the old
+    # hidden find. Record exactly which observation is awaiting that first scan.
+    snapshot = load(DATA / "stock.json", None)
+    if snapshot is not None:
+        previous = [r for r in snapshot["products"] if r["url"] == f["url"]]
+        if previous and (len(previous) != 1 or previous[0].get("hidden") is not True
+                         or previous[0]["ink_id"] != f["id"] or previous[0]["store_id"] != f["store_id"]):
+            raise SystemExit("A different listing already has this URL. Review it before approving.")
+        f["first_check"] = dict(after=snapshot["run_finished"], hidden=bool(previous), color=a.color)
     dump(CONFIG, cfg)
     dump(DATA / "pending.json", pending)
     print(f"approved {a.find_id} into {ink['id']}; it shows on the site after the next check")

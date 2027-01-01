@@ -52,7 +52,7 @@ class HerbinApprovedAuditDec21Tests(unittest.TestCase):
         self.assert_herbin_audit(self.pending)
 
     def test_new_discovery_is_allowed_but_requeueing_an_audited_ink_is_not(self):
-        new = dict(id="new", brand="sailor", status="pending", url="https://example.test/new")
+        new = load("tests/fixtures/inventory/scenarios.json")["pending"]
         for brand in ("sailor", "herbin"):
             with self.subTest(brand=brand):
                 self.assert_herbin_audit([*self.pending, dict(new, brand=brand)])
