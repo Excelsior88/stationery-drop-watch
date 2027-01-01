@@ -2,10 +2,10 @@
  "run_started": "2027-01-01T02:52:56+00:00",
  "run_finished": "2027-01-01T03:07:53+00:00",
  "summary": {
-  "in_stock": 1587,
+  "in_stock": 1589,
   "preorder": 18,
   "coming_soon": 6,
-  "sold_out": 2096,
+  "sold_out": 2094,
   "unknown": 93
  },
  "not_checked": [
@@ -192,15 +192,15 @@
    "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper (English edition)",
    "type": "Weeks",
    "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kitagishi/",
-   "checked_at": "2027-01-01T02:53:00+00:00",
-   "status": "sold_out",
+   "checked_at": "2027-01-01T03:23:15+00:00",
+   "status": "in_stock",
    "method": "1101 items.json",
-   "available_variants": 0,
+   "available_variants": 1,
    "total_variants": 1,
    "title": "White Cat Wallpaper (English edition)",
    "error": null,
    "first_seen": "2026-10-25T21:40:51+00:00",
-   "status_since": "2027-01-01T02:53:00+00:00"
+   "status_since": "2027-01-01T03:23:15+00:00"
   },
   {
    "store_id": "1101",
@@ -515,15 +515,15 @@
    "label": "Weeks · Shirt Fabric: Graph Plaid (Japanese edition)",
    "type": "Weeks",
    "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/#japanese-edition",
-   "checked_at": "2027-01-01T02:53:00+00:00",
-   "status": "sold_out",
+   "checked_at": "2027-01-01T03:23:15+00:00",
+   "status": "in_stock",
    "method": "1101 items.json",
-   "available_variants": 0,
+   "available_variants": 1,
    "total_variants": 1,
    "title": "Graph Plaid (Japanese edition)",
    "error": null,
    "first_seen": "2026-12-08T05:33:37+00:00",
-   "status_since": "2027-01-01T02:23:17+00:00"
+   "status_since": "2027-01-01T03:23:15+00:00"
   },
   {
    "store_id": "1101",
@@ -71731,5 +71731,8 @@
    "first_seen": "2026-12-26T07:54:23+00:00",
    "status_since": "2026-12-26T07:54:23+00:00"
   }
+ ],
+ "checkpoint_shops": [
+  "1101"
  ]
 }
