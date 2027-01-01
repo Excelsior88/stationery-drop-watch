@@ -99,14 +99,18 @@ async function errorDocument(context) {
   }
 }
 
+const ERROR_HEADERS = {
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "no-referrer",
+  "cache-control": "no-store",
+  "x-robots-tag": "noindex",
+};
+
 async function notFoundPage(context, status) {
   const headers = {
     ...SECURITY_HEADERS,
+    ...ERROR_HEADERS,
     "content-type": "text/html; charset=utf-8",
-    "x-content-type-options": "nosniff",
-    "referrer-policy": "no-referrer",
-    "cache-control": "no-store",
-    "x-robots-tag": "noindex",
   };
   const body = context.request.method === "HEAD" ? null : await errorDocument(context);
   return new Response(body, { status, headers });
@@ -118,5 +122,13 @@ export async function onRequest(context) {
   if (url.pathname === SECURITY_TXT) return withSecurityHeaders(await context.next());
   if (NOT_FOUND.has(url.pathname)) return notFoundPage(context, 404);
   if (GONE_PATHS.has(url.pathname)) return notFoundPage(context, 410);
-  return context.next();
+  const response = await context.next();
+  // Pages can serve its own 404 at an arbitrary address. Keep its body and
+  // status, and leave API responses, redirects and non-HTML assets alone.
+  if (response.status !== 404 || !["GET", "HEAD"].includes(context.request.method)
+      || /^\/api(?:\/|$)/.test(url.pathname)
+      || !/^text\/html\s*(?:;|$)/i.test(response.headers.get("content-type") || "")) {
+    return response;
+  }
+  return withSecurityHeaders(response, ERROR_HEADERS);
 }
