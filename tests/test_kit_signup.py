@@ -79,9 +79,10 @@ class KitSignup(unittest.TestCase):
         self.assertIn('"27596425"', src)
         self.assertIn('"27596334"', src)
 
-    def test_tracker_bar_sits_under_the_intro_and_ids_stay_unique(self):
+    def test_signup_precedes_tracker_intro_only_and_ids_stay_unique(self):
         doc = site.build_hobo_tracker()
-        self.assertLess(doc.index('class="lede"'), doc.index('id="alerts"'))
+        self.assertLess(doc.index(site.LISTINGS_JUMP), doc.index('id="alerts"'))
+        self.assertLess(doc.index('id="alerts"'), doc.index('class="lede"'))
         self.assertLess(doc.index('id="alerts"'), doc.index('class="stats five"'))
         self.assertLess(doc.index('class="stats five"'), doc.index('id="tracker"'))
         self.assertIn('class="signup-strip signup-bar"', doc)
