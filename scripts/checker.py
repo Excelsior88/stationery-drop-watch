@@ -327,8 +327,9 @@ def robots_cache_path():
 
 ROBOTS_CACHE_FILE = ROOT / "data" / "robots-cache.json"
 ROBOTS_CACHE_TTL = dt.timedelta(hours=24)
-# Do not treat an access denial as a missing robots file. A 429 remains transient.
-ROBOTS_ABSENT = tuple(code for code in range(400, 500) if code not in (403, 429))
+# Only an explicitly missing file or a fresh policy can lift an access denial.
+ROBOTS_ABSENT = (404, 410)
+ROBOTS_DENIED = (401, 403)
 ROBOTS_SNAPSHOT_MAX = 20000   # characters of robots.txt kept per record
 ROBOTS_SAMPLE_URLS = 5
 _robots_lock = threading.Lock()
@@ -424,12 +425,17 @@ def load_robots_cache(path=None):
     return doc if isinstance(doc, dict) else {}
 
 
+def robots_denied(entry):
+    # Legacy checkers saved HTTP denials as an empty allow-all policy.
+    return isinstance(entry, dict) and bool(
+        entry.get("access_denied") or entry.get("status") in ROBOTS_DENIED)
+
+
 def cached_robots_policy(base, now=None, path=None):
     """A still-valid cached robots policy, or None."""
     entry = load_robots_cache(path).get(base)
-    if not isinstance(entry, dict) or entry.get("access_denied"):
+    if not isinstance(entry, dict) or robots_denied(entry):
         return None
-    # Older checkers stored 403 with an empty body. Never reuse it as permission.
     if entry.get("status") != 200 and entry.get("status") not in ROBOTS_ABSENT:
         return None
     fetched = _parse_cache_time(entry.get("fetched_at"))
@@ -445,21 +451,27 @@ def remember_robots_policy(base, status, body, path=None):
     path = Path(path or robots_cache_path())
     with _robots_lock:
         doc = load_robots_cache(path)
-        if status == 403:
+        if status in ROBOTS_DENIED:
             # Preserve the last policy and its original age. A later transient
             # error must not reactivate it after a denial.
             prior = doc.get(base)
-            if not isinstance(prior, dict) or prior.get("access_denied") or prior.get("status") == 403:
+            if robots_denied(prior):
                 return
-            prior["access_denied"] = True
-        else:
+            doc[base] = dict(prior if isinstance(prior, dict) else {}, access_denied=True)
+        elif status == 200 or status in ROBOTS_ABSENT:
             doc[base] = {
                 "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                 "status": status,
                 "body": body if status == 200 else "",
             }
+        else:
+            return
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+        # The foreground checkpoint can read this while other shops finish.
+        with tempfile.TemporaryDirectory(dir=path.parent) as directory:
+            temp = Path(directory) / path.name
+            temp.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+            temp.replace(path)
 
 
 def robots_lines_from_cache(entry):
@@ -482,8 +494,8 @@ class Host:
     this run. There are no connection retries for robots.txt and no retries
     for plain HTTP errors.
 
-    For robots.txt a 403 pauses this host even with a cached allow.
-    A fresh policy or an absent file (e.g. 404 or 410) clears the pause.
+    For robots.txt a 401 or 403 pauses this host even with a cached allow.
+    A fresh policy or an absent file (404 or 410) clears the pause.
     A transient failure can use a still-valid policy without a later denial.
     During a pause prior observations are history only.
     """
@@ -522,21 +534,28 @@ class Host:
             response = self.get(url, check_robots=False, retry=False)
         except Exception as exc:
             return self._robots_fallback(failure_reason(exc))
-        if response.status_code == 403:
+        status = response.status_code
+        if status in ROBOTS_DENIED:
             try:
-                remember_robots_policy(self.base, 403, "")
+                remember_robots_policy(self.base, status, "")
             except OSError:
                 print(f"::warning::{self.base}: could not save robots.txt denial")
-            return self._pause_robots("HTTP 403")
-        if response.ok:
+            return self._pause_robots(f"HTTP {status}")
+        if status == 200:
+            if (response.headers.get("cf-mitigated", "").strip().lower() == "challenge"
+                    or "text/html" in response.headers.get("Content-Type", "").lower()
+                    or response.text.lstrip().lower().startswith(("<!doctype html", "<html"))):
+                return self._pause_robots("unexpected robots.txt response")
             remember_robots_policy(self.base, 200, response.text)
             self.robots_source = "live"
             return response.text.splitlines(), response.text
-        if response.status_code in ROBOTS_ABSENT:
-            remember_robots_policy(self.base, response.status_code, "")
+        if status in ROBOTS_ABSENT:
+            remember_robots_policy(self.base, status, "")
             self.robots_source = "absent"
             return [], ""
-        return self._robots_fallback(f"HTTP {response.status_code}")
+        if status == 429 or status >= 500:
+            return self._robots_fallback(f"HTTP {status}")
+        return self._pause_robots(f"HTTP {status}")
 
     def _robots_fallback(self, reason):
         cached = cached_robots_policy(self.base)
@@ -591,7 +610,7 @@ class Host:
                 return resp
             raise
         if robots:
-            if via_curl.status_code == 403:
+            if via_curl.status_code in ROBOTS_DENIED:
                 return via_curl
             if resp.status_code == 403 and (
                     via_curl.status_code != 200

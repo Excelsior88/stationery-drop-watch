@@ -161,6 +161,7 @@ jobs:
       # Stage ink reads off-tree in the same per-shop session. Fold them only after the stock guard.
       # Same polite checker as local: robots.txt respected, 2.5 s/host, one worker per host.
       - name: Run stock checker
+        id: scan
         if: github.event_name != 'push' && inputs.test_ping != true && steps.sync.outputs.skip_publish != 'true'
         env:
           SDW_INK_STAGE: ${{ runner.temp }}/ink-scan.json
@@ -794,6 +795,16 @@ jobs:
           else
             echo "No status changes; not committing."
           fi
+
+      # Normal commits already include the robots cache. A held publication
+      # or a failed scan must not leave a cached allow active after a denial.
+      - name: Save robots access changes without publishing
+        id: robotskeep
+        if: >-
+          !cancelled() && github.event_name == 'workflow_dispatch' && inputs.test_ping != true &&
+          steps.sync.outputs.skip_publish != 'true' && steps.scan.outcome == 'success' &&
+          steps.commit.outcome == 'skipped' && steps.stockkeep.outcome == 'skipped'
+        run: bash scripts/checkpoint_commit.sh robots
 
       # Catch-up for a restock whose section publish or webhook did not succeed.
       # Those events were queued in pending-webhooks.json before the stock commit.

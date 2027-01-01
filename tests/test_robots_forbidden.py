@@ -1,16 +1,21 @@
 """Exercise denied robots reads offline, including the shared stock and ink pass."""
 import json
+import os
 from pathlib import Path
+import shutil
+import subprocess
 import sys
 from unittest.mock import Mock
 
 import pytest
 import requests
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import checker
 import ink_tracker
 import shop_scan
+import stock_checkpoint as cp
 
 
 BASE = "https://paper.example"
@@ -52,7 +57,8 @@ def test_plain_denial_stops_both_feeds_and_keeps_alert_history(offline, tmp_path
     host = hosts["paper"]
     assert host.robots_source == "paused" and not host.allowed(URL)
     assert checker.ROBOTS_PAUSED == {BASE: "HTTP 403"}
-    assert not checker.robots_cache_path().exists()
+    assert checker.load_robots_cache() == {BASE: {"access_denied": True}}
+    assert checker.cached_robots_policy(BASE) is None
     with pytest.raises(PermissionError, match="HTTP 403"):
         host.get(URL + ".js")
     for row in rows + json.loads(stage.read_text())["rows"]:
@@ -97,8 +103,9 @@ def test_deny_preserves_policy_but_suspends_cache_until_recovery(offline, previo
 
 
 @pytest.mark.parametrize("failure", [response(503), response(429), requests.Timeout()])
-def test_legacy_403_never_grants_permission_on_a_transient_failure(offline, failure):
-    legacy = {BASE: dict(fetched_at=checker.now(), status=403, body="")}
+@pytest.mark.parametrize("code", [401, 403])
+def test_legacy_denial_never_grants_permission_on_a_transient_failure(offline, failure, code):
+    legacy = {BASE: dict(fetched_at=checker.now(), status=code, body="")}
     checker.robots_cache_path().write_text(json.dumps(legacy))
     offline.side_effect = [failure, response(200, ALLOW)]
     assert checker.Host(BASE).robots_paused
@@ -155,3 +162,151 @@ def test_pause_does_not_clear_a_block_or_recheck_a_dead_link(offline, tmp_path):
         assert result["listings"] == old["listings"] and result["events"] == []
     lookup.assert_not_called()
     offline.assert_called_once_with(ROBOTS, timeout=checker.TIMEOUT)
+
+
+@pytest.mark.parametrize("code", [401, 403])
+@pytest.mark.parametrize("recovery", [200, 404, 410])
+def test_only_new_policy_or_explicit_absence_lifts_denial(offline, code, recovery):
+    checker.remember_robots_policy(BASE, 200, ALLOW)
+    for failure in [response(code), response(204), response(400), response(429),
+                    response(200, "<html>login</html>"), response(200, **{"cf-mitigated": "challenge"}),
+                    response(503), requests.Timeout()]:
+        offline.side_effect = [failure]
+        assert checker.Host(BASE).robots_paused
+        assert checker.cached_robots_policy(BASE) is None
+    offline.side_effect = [response(recovery, ALLOW)]
+    assert checker.Host(BASE).allowed(URL)
+    assert checker.cached_robots_policy(BASE)["status"] == recovery
+    assert all(call.args[0] == ROBOTS for call in offline.call_args_list)
+
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOW = yaml.safe_load((ROOT / ".github/workflows/check-and-deploy.yml").read_text())
+STEPS = {s["id"]: s for s in WORKFLOW["jobs"]["check"]["steps"] if "id" in s}
+OTHER = "https://other.example"
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], text=True).strip()
+
+
+@pytest.fixture
+def checkout(tmp_path, monkeypatch, offline):
+    """Real foreground checkout and separate scanner, with a file-only origin."""
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    monkeypatch.setenv("RUNNER_TEMP", str(tmp_path))
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "output"))
+    scripts = Path("scripts")
+    scripts.mkdir()
+    for name in ("checkpoint_commit.sh", "require_tested_code.py", "stock_checkpoint.py"):
+        (scripts / name).symlink_to(ROOT / "scripts" / name)
+    checker.remember_robots_policy(BASE, 200, ALLOW, cp.ROBOTS)
+    checker.remember_robots_policy(OTHER, 200, ALLOW, cp.ROBOTS)
+    for path in (cp.STOCK, cp.HISTORY, cp.PENDING):
+        cp.write(path, {})
+    git("init", "-b", "main")
+    git("config", "user.name", "test")
+    git("config", "user.email", "test@example.invalid")
+    git("add", "data")
+    git("commit", "-m", "input with cached allows")
+    git("init", "--bare", "remote.git")
+    git("remote", "add", "origin", str(tmp_path / "remote.git"))
+    git("push", "origin", "HEAD:main")
+    monkeypatch.setenv("TESTED_SHA", git("rev-parse", "HEAD"))
+    scan = tmp_path / "stock-scan"
+    shutil.copytree("data", scan / "data")
+    monkeypatch.setenv("SDW_ROBOTS_CACHE", str(scan / cp.ROBOTS))
+    return scan
+
+
+def run_hold():
+    step = STEPS["robotskeep"]
+    assert "env" not in step and "continue-on-error" not in step
+    for guard in ("!cancelled()", "github.event_name == 'workflow_dispatch'",
+                  "inputs.test_ping != true", "steps.sync.outputs.skip_publish != 'true'",
+                  "steps.scan.outcome == 'success'", "steps.commit.outcome == 'skipped'",
+                  "steps.stockkeep.outcome == 'skipped'"):
+        assert guard in step["if"]
+    assert step["run"] == "bash scripts/checkpoint_commit.sh robots"
+    subprocess.run(["bash", "-ec", step["run"]], check=True)
+
+
+@pytest.mark.parametrize("failure", [response(503), requests.Timeout()])
+def test_held_403_survives_a_fresh_checkout_and_transient_error(checkout, offline, monkeypatch, failure):
+    scan = checkout
+    original = cp.read(cp.ROBOTS)
+    assert checker.Host(BASE).robots_paused
+    checker.remember_robots_policy(OTHER, 200, DENY)
+    cp.write(scan / cp.STOCK, {"products": [{"status": "unknown"}] * 100})
+    cp.write(scan / cp.HISTORY, [{"unpublished": True}])
+    (scan / "exit").write_text("0")
+    cp.finish(scan)
+    cp.write(cp.PENDING, {"events": ["unpublished"]})
+    git("add", str(cp.PENDING))
+    assert cp.guard.decide(*cp.guard.counts(cp.STOCK), 0, 0)[0]
+    run_hold()
+    held = git("rev-parse", "origin/main")
+    assert git("diff", "--name-only", "HEAD~", held) == str(cp.ROBOTS)
+    assert git("diff", "--cached", "--name-only") == str(cp.PENDING)
+    run_hold()
+    assert git("rev-parse", "origin/main") == held
+
+    git("clone", "-b", "main", "remote.git", "next")
+    new_cache = Path("next") / cp.ROBOTS
+    monkeypatch.setenv("SDW_ROBOTS_CACHE", str(new_cache))
+    checker.ROBOTS_PAUSED.clear()
+    saved = cp.read(new_cache)
+    assert saved[BASE] == dict(original[BASE], access_denied=True)
+    assert saved[OTHER] == original[OTHER]
+    offline.side_effect = [failure]
+    paused = checker.Host(BASE)
+    assert paused.robots_paused
+    with pytest.raises(PermissionError):
+        paused.get(URL)
+    assert [call.args[0] for call in offline.call_args_list] == [ROBOTS, ROBOTS]
+
+    # Even if publication is still held, a new real policy lifts the denial.
+    monkeypatch.setenv("SDW_ROBOTS_CACHE", str(scan / cp.ROBOTS))
+    offline.side_effect = [response(200, DENY)]
+    live = checker.Host(BASE)
+    assert not live.robots_paused and not live.allowed(URL)
+    run_hold()
+    assert git("diff", "--name-only", held, "origin/main") == str(cp.ROBOTS)
+    restored = json.loads(git("show", f"origin/main:{cp.ROBOTS}"))
+    assert not checker.robots_denied(restored[BASE])
+    assert restored[BASE]["body"] == DENY and restored[OTHER] == original[OTHER]
+
+
+@pytest.mark.parametrize("denial_at", ["save", "receipt", "after"])
+def test_checkpoint_saves_denials_as_the_scan_progresses(checkout, offline, denial_at):
+    for path in (cp.STOCK, cp.HISTORY, cp.PENDING):
+        cp.write(path, {"checkpoint": True})
+    for phase in ("save", "receipt", "after"):
+        if phase == denial_at:
+            assert checker.Host(BASE).robots_paused
+        if phase == "after":
+            run_hold()
+        else:
+            subprocess.run(["bash", "scripts/checkpoint_commit.sh", phase], check=True)
+        saved = json.loads(git("show", f"origin/main:{cp.ROBOTS}"))
+        assert checker.robots_denied(saved[BASE]) == bool(offline.call_count)
+    checker.robots_cache_path().write_text(git("show", f"origin/main:{cp.ROBOTS}"))
+    offline.return_value = response(503)
+    assert checker.Host(BASE).robots_paused
+    assert [c.args[0] for c in offline.call_args_list] == [ROBOTS, ROBOTS]
+
+
+def test_cache_only_commit_refuses_a_newer_remote(checkout, offline):
+    assert checker.Host(BASE).robots_paused
+    git("clone", "-b", "main", "remote.git", "other")
+    git("-C", "other", "config", "user.name", "other")
+    git("-C", "other", "config", "user.email", "test@example.invalid")
+    cp.write(Path("other") / cp.ROBOTS, {"newer": {}})
+    git("-C", "other", "commit", "-am", "newer observations")
+    git("-C", "other", "push", "origin", "HEAD:main")
+    with pytest.raises(subprocess.CalledProcessError):
+        run_hold()
+    assert json.loads(git("show", f"origin/main:{cp.ROBOTS}")) == {"newer": {}}

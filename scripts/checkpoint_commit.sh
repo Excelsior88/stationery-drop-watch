@@ -4,12 +4,6 @@
 set -euo pipefail
 scan="$RUNNER_TEMP/stock-scan"
 base=$(git rev-parse HEAD)
-git fetch --no-tags origin main
-python scripts/require_tested_code.py check "$TESTED_SHA" origin/main
-if [[ "$base" != "$(git rev-parse origin/main)" ]]; then
-  echo "::warning::Main moved. Deferring the checkpoint to the full scan."
-  exit 1
-fi
 case "$1" in
   save)
     paths=(data/stock.json data/changes.json data/pending-webhooks.json)
@@ -17,14 +11,38 @@ case "$1" in
   receipt)
     test -f "$scan/saved"
     paths=(data/pending-webhooks.json)
-    git diff --quiet HEAD -- "${paths[@]}" && exit 0
+    ;;
+  robots)
+    paths=()
     ;;
   *) exit 1 ;;
 esac
+# The scanner runs outside the checkout. Save denials observed so far with
+# each checkpoint, and on their own if there is no normal data commit.
+changes=$(python "$(dirname "$0")/stock_checkpoint.py" robots)
+if [[ "$changes" == changed ]]; then
+  paths+=(data/robots-cache.json)
+elif [[ -n "$changes" ]]; then
+  echo "::error::Unexpected robots cache result."
+  exit 1
+elif [[ "$1" == robots ]]; then
+  exit 0
+fi
+if [[ "$1" == receipt ]] && git diff --quiet HEAD -- "${paths[@]}"; then
+  exit 0
+fi
+git fetch --no-tags origin main
+python scripts/require_tested_code.py check "$TESTED_SHA" origin/main
+if [[ "$base" != "$(git rev-parse origin/main)" ]]; then
+  echo "::error::Main moved. Refusing to overwrite newer observations."
+  exit 1
+fi
 git config user.name drop-watch-bot
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git add -- "${paths[@]}"
-git commit --only -m "data: stock checkpoint $1 $(date -u +%Y-%m-%dT%H:%MZ)" -- "${paths[@]}"
+message="stock checkpoint $1"
+if [[ "$1" == robots ]]; then message="robots access changes"; fi
+git commit --only -m "data: $message $(date -u +%Y-%m-%dT%H:%MZ)" -- "${paths[@]}"
 if ! git push origin HEAD:main; then
   # Keep HEAD at the original inputs for the normal compare/retry guards.
   # An ambiguous push is also protected by the observation-base check.

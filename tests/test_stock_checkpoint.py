@@ -272,7 +272,7 @@ def test_workflow_credentials_and_order():
     window = names[names.index("Run stock checker"):names.index("Stock mass-block check")]
     steps = [STEPS[n] for n in window]
     assert [s["id"] for s in steps if "id" in s] == [
-        "checkpoint", "checkpointstage", "checkpointsave", "checkpointpublish", "checkpointping"]
+        "scan", "checkpoint", "checkpointstage", "checkpointsave", "checkpointpublish", "checkpointping"]
     assert not steps[-1].get("continue-on-error")
     for i, step in enumerate(steps):
         cond = step["if"]
