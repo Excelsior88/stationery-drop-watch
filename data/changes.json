@@ -21386,5 +21386,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/#japanese-edition",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2027-01-01T06:24:13+00:00",
+  "store_id": "buchan",
+  "store": "Buchan's Kerrisdale Stationery",
+  "label": "Leuchtturm1917 · Bullet Journal Edition 2",
+  "url": "https://www.buchanst.com/products/leuchtturm1917-bullet-journal-edition-2-purple-26",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
