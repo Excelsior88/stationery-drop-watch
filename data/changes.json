@@ -21357,5 +21357,25 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/#japanese-edition",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2027-01-01T04:34:51+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Weekly Planner & Notebook Master (A4+) 2027 · Black",
+  "url": "https://laywines.com/products/leuchtturm1917-weekly-planner-notebook-master-a4-2027?variant=55508165198123",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-01T04:35:08+00:00",
+  "store_id": "wonderland222",
+  "store": "Wonderland 222 (official)",
+  "label": "Wonderland 222 · 2027 A5 Weekly Planner · All-in-One · Stacked Weekends",
+  "url": "https://wonderland222.com/products/2027-a5-weekly-planner-all-in-one-stacked-weekends",
+  "section": "tomoe",
+  "from": "preorder",
+  "to": "sold_out"
  }
 ]
