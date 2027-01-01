@@ -89,6 +89,20 @@ try {
   for (const width of [390, 1280]) {
     await page.setViewport({ width, height: 844 });
     await open("/");
+    await page.evaluate(() => document.fonts.ready);
+    const home = await page.evaluate(() => {
+      const grid = selector => {
+        const boxes = [...document.querySelectorAll(selector)].map(el => el.getBoundingClientRect());
+        return [boxes.length, new Set(boxes.map(box => Math.round(box.left))).size];
+      };
+      const clip = getComputedStyle(document.querySelector(".studio"), "::after");
+      return {
+        shortcuts: grid(".quick-cats a"), cards: grid(".hub-grid .hub-card"),
+        clip: clip.backgroundImage.includes("clip.webp") && parseFloat(clip.width) >= 60 &&
+          clip.transform === "none" && clip.filter === "none",
+      };
+    });
+    assert.deepEqual(home, { shortcuts: [6, width === 390 ? 3 : 6], cards: [6, width === 390 ? 1 : 2], clip: true });
     await page.type("#find-q", "weeks");
     await page.waitForSelector("#find-opt-7");
     assert.equal(await page.$eval("#find-count", el => el.textContent), "Showing 8 suggestions");
@@ -134,6 +148,8 @@ try {
   await page.setViewport({ width: 390, height: 844 });
   for (const key of ["h", "d", "e", "f", "t", "i"]) {
     await open(index.trackers[key].u);
+    assert.ok(await page.$eval(".hero .signup-bar-heading", heading =>
+      heading.offsetHeight <= parseFloat(getComputedStyle(heading).lineHeight) + 1), key);
     assert.ok(await page.$eval(".hero .listings-jump", el => el.getBoundingClientRect().bottom <= innerHeight), key);
     await page.click(".listings-jump");
     await checkLanding();
@@ -218,7 +234,90 @@ try {
   await page.waitForSelector("#rows article.compare");
   assert.equal(await page.$eval("#f-q", el => el.value), "weeks");
   assert.equal(await page.$("#rows-static"), null);
+  // Two different designs can lead to one comparison page. Enter should
+  // open that page, even when plenty of other names contain both letters.
+  const series = "/hobonichi-weeks-2027/v-and-a/";
+  for (const query of ["Weeks V&A", "Weeks V and A"]) {
+    await open("/");
+    await page.type("#find-q", query);
+    await page.waitForFunction(href => document.querySelector("#find-opt-0")?.getAttribute("href") === href, {}, series);
+    assert.deepEqual(await page.$$eval("#find-list a", links => links.map(a => a.pathname)), [series]);
+    await submit(() => page.keyboard.press("Enter"));
+    assert.equal(page.url(), origin + series);
+  }
+
+  // Product comparisons start compact. Opening a comparison never adds an alert.
+  await open(index.trackers.d.u);
+  const cardId = await page.$eval("#tracker .shop-toggle", button => {
+    const card = button.closest(".compare");
+    card.closest(".fam-block").open = true;
+    return card.id;
+  });
+  const card = "#" + cardId;
+  const toggle = card + " .shop-toggle";
+  const checkComparison = async expanded => {
+    const state = await page.$eval(toggle, button => {
+      const panel = document.getElementById(button.getAttribute("aria-controls"));
+      return {
+        expanded: button.getAttribute("aria-expanded"),
+        visible: !panel.hidden && panel.offsetHeight > 0,
+        rows: !!panel.querySelector("tbody tr"),
+        watched: !!button.closest(".compare").querySelector('.alert-item-btn[aria-pressed="true"]'),
+      };
+    });
+    assert.deepEqual(state, { expanded: String(expanded), visible: expanded, rows: true, watched: false });
+  };
+  await checkComparison(false);
+  await page.focus(toggle);
+  await page.keyboard.press("Enter");
+  await checkComparison(true);
+  await page.keyboard.press("Space");
+  await checkComparison(false);
+
+  // A search exposes matching shops. Clearing it restores the previous view.
+  const filterBy = value => page.$eval('#filters [data-filter="q"]', (input, value) => {
+    input.value = value;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }, value);
+  await filterBy(await page.$eval(card, el => el.dataset.listingFacets.split("|")[5]));
+  await page.waitForSelector(card + " .shop-comparison", { visible: true });
+  await checkComparison(true);
+  await filterBy("");
+  await page.waitForSelector(card + " .shop-comparison", { hidden: true });
+  await checkComparison(false);
+  await open("/");
+  await open(index.trackers.d.u + card);
+  await page.waitForSelector(card + " .shop-comparison", { visible: true });
+  await checkComparison(true);
+
+  // Dynamically loaded products also expose their shop list on demand.
+  await open(index.trackers.h.u);
+  await page.waitForSelector("#rows .shop-toggle");
+  await page.$eval("#rows .shop-toggle", button => {
+    button.closest(".fam-block").open = true;
+    button.click();
+  });
+  await page.waitForSelector("#rows .shop-comparison .compare-shops", { visible: true });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+  // Shop links stay alongside observation times, including dates that wrap.
+  for (const width of [390, 320]) {
+    await page.setViewport({ width, height: 640 });
+    assert.ok(await page.$$eval("#rows .compare-shops .obs-when ~ .shop-action", links => {
+      const visible = links.filter(a => a.offsetHeight);
+      return visible.length > 0 && visible.every(a => {
+        const link = a.getBoundingClientRect();
+        const when = a.parentElement.querySelector(".obs-when").getBoundingClientRect();
+        return link.left >= when.right - 1 && link.top < when.bottom && link.bottom > when.top;
+      });
+    }), width);
+  }
+
   await page.setJavaScriptEnabled(false);
+  await page.goto(origin + index.trackers.d.u);
+  assert.equal(await page.$("#tracker .shop-toggle"), null);
+  await page.click("#tracker .fam-block summary");
+  await page.waitForSelector("#tracker .compare table", { visible: true });
+  assert.ok(await page.$$eval("#tracker .alert-item-btn", buttons => buttons.every(b => !b.offsetHeight)));
   await page.goto(origin + "/reports/2026-11/");
   assert.ok(await page.$$eval(".report .table-wrap", wraps => {
     const wide = wraps.filter(w => w.scrollWidth > w.clientWidth);

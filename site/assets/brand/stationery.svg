@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 384">
+<!-- hobonichi -->
+<svg y="0" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#2d2a32" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-9 32 32)">
+<rect x="14" y="9" width="37" height="48" rx="4" fill="#a8452e"/>
+<rect x="13" y="7" width="37" height="47" rx="4" fill="#fbf6ec"/>
+<rect x="12" y="5" width="37" height="46" rx="4" fill="#a8452e"/>
+<path d="M18 6v44" stroke="#a8452e" stroke-width="2.6"/>
+<path d="M32 54v8l3-2 3 2v-8" fill="#a8452e" stroke-width="1.4"/>
+<g stroke-width="1.5">
+<rect x="19" y="16" width="26" height="17" rx="1" fill="#fbf6ec"/>
+<path d="M24 22h16m-16 5h10" stroke-width="1.6"/>
+<path d="M38 5v9l3-2 3 2V5" fill="#fbf6ec"/>
+</g>
+</g>
+</svg>
+<!-- dotgrid -->
+<svg y="64" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#2d2a32" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(6 32 32)">
+<rect x="14" y="9" width="37" height="48" rx="4" fill="#456b50"/>
+<rect x="13" y="7" width="37" height="47" rx="4" fill="#fbf6ec"/>
+<rect x="12" y="5" width="37" height="46" rx="4" fill="#5f8a6b"/>
+<path d="M18 6v44" stroke="#456b50" stroke-width="2.6"/>
+<path d="M32 54v8l3-2 3 2v-8" fill="#a8452e" stroke-width="1.4"/>
+<g stroke-width="1.5">
+<circle cx="23" cy="17" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="28" cy="17" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="33" cy="17" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="38" cy="17" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="23" cy="23" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="28" cy="23" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="33" cy="23" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="38" cy="23" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="23" cy="29" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="28" cy="29" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="33" cy="29" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="38" cy="29" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="23" cy="35" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="28" cy="35" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="33" cy="35" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="38" cy="35" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="23" cy="41" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="28" cy="41" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="33" cy="41" r=".94" stroke="none" fill="#2d2a32"/>
+<circle cx="38" cy="41" r=".94" stroke="none" fill="#2d2a32"/>
+<path d="M45 7v43" stroke-width="3" stroke="#fbf6ec"/>
+</g>
+</g>
+</svg>
+<!-- everyday -->
+<svg y="128" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#2d2a32" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-6 32 32)">
+<rect x="14" y="9" width="37" height="48" rx="4" fill="#3e5a73"/>
+<rect x="13" y="7" width="37" height="47" rx="4" fill="#fbf6ec"/>
+<rect x="12" y="5" width="37" height="46" rx="4" fill="#4e6e8a"/>
+<path d="M18 6v44" stroke="#3e5a73" stroke-width="2.6"/>
+<path d="M32 54v8l3-2 3 2v-8" fill="#a8452e" stroke-width="1.4"/>
+<g stroke-width="1.5">
+<rect x="19" y="17" width="25" height="15" rx="2" fill="#fbf6ec"/>
+<path d="M23 22h16m-16 5h11"/>
+<path d="M20 38h13" stroke="#fbf6ec"/>
+</g>
+</g>
+</svg>
+<!-- fieldnotes -->
+<svg y="192" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#2d2a32" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(9 32 32)">
+<rect x="14" y="9" width="37" height="48" rx="4" fill="#75502d"/>
+<rect x="13" y="7" width="37" height="47" rx="4" fill="#fbf6ec"/>
+<rect x="12" y="5" width="37" height="46" rx="4" fill="#8c6239"/>
+<path d="M18 6v44" stroke="#75502d" stroke-width="2.6"/>
+<path d="M32 54v8l3-2 3 2v-8" fill="#a8452e" stroke-width="1.4"/>
+<g stroke-width="1.5">
+<ellipse cx="32" cy="22" rx="12" ry="7" fill="#f4ecdc"/>
+<path d="M24 25l6-7 3 4 3-2 4 5M25 36h14m-12 4h10"/>
+</g>
+</g>
+</svg>
+<!-- tomoe -->
+<svg y="256" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#2d2a32" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-5 32 32)">
+<rect x="14" y="9" width="37" height="48" rx="4" fill="#2f6360"/>
+<rect x="13" y="7" width="37" height="47" rx="4" fill="#fbf6ec"/>
+<rect x="12" y="5" width="37" height="46" rx="4" fill="#3f7d7a"/>
+<path d="M18 6v44" stroke="#2f6360" stroke-width="2.6"/>
+<path d="M32 54v8l3-2 3 2v-8" fill="#a8452e" stroke-width="1.4"/>
+<g stroke-width="1.5">
+<rect x="20" y="15" width="25" height="24" rx="1.5" fill="#fbf6ec"/>
+<path d="M20 21h25M26 13v5m12-5v5M25 26h2m4 0h2m4 0h2m-14 6h2m4 0h2m4 0h2" stroke-width="1.9"/>
+</g>
+</g>
+</svg>
+<!-- inks -->
+<svg y="320" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#2d2a32" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(6 32 32)">
+<path fill="#674b77" d="M23 12v8l-9 6q-4 2-4 10v15q0 5 6 5h32q6 0 6-5V34q0-6-5-8l-9-6v-8z"/>
+<rect x="20" y="5" width="24" height="11" rx="3" fill="#5b5560"/>
+<path d="M25 8v5m5-5v5m5-5v5" stroke="#e6dccb"/>
+<path d="M14 37q0-8 9-11h18" stroke="#f4ecdc" stroke-width="3"/>
+<rect x="18" y="31" width="28" height="19" rx="3" fill="#fbf6ec"/>
+<path fill="#7a5c8a" d="M32 34q-9 10 0 12 9-2 0-12Z"/>
+</g>
+</svg>
+</svg>

@@ -129,8 +129,11 @@
     return `<span class="badge ${esc(key)}">${LABEL[key] || esc(key)}</span>`;
   };
   // Shared homepage and tracker search: fold accents, collapse space, match every token.
-  const foldSearch = s => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC");
-  const searchTokens = q => foldSearch(q).replace(/\s+/g, " ").trim().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  // Keep paired initials such as V&A together. Two single-letter matches
+  // elsewhere in a title or shop name don't identify the same collection.
+  const foldSearch = s => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC")
+    .replace(/\b([a-z])(?:\s*&\s*|\s+and\s+)([a-z])\b/g, "$1&$2");
+  const searchTokens = q => foldSearch(q).match(/\b[a-z]&[a-z]\b|[\p{L}\p{N}]+/gu) || [];
   const searchHay = text => foldSearch(text);
   const searchMatch = (hay, tokens) => {
     if (!tokens || !tokens.length) return true;
@@ -181,8 +184,9 @@
       if (store && (item.sh || []).indexOf(storeAt) < 0) return false;
       return rest.every(t => itemHay(idx, item).includes(t));
     });
-    if (hits.length === 1 && !store) return safeHref(hits[0].u);
     if (!hits.length) return "";
+    // Enter and the suggestion list should agree when variants share a page.
+    if (!store && hits.every(item => item.u === hits[0].u)) return safeHref(hits[0].u);
     const counts = {};
     hits.forEach(item => { counts[item.t] = (counts[item.t] || 0) + 1; });
     const best = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || (SEARCH_RANK[a] ?? 9) - (SEARCH_RANK[b] ?? 9))[0];
@@ -205,6 +209,62 @@
     listingsTitle.textContent = shop ? title + " at " + shop : title;
   }
 
+  // Enhance only tracker cards with real comparison rows. Without JS the original
+  // tables stay readable. Keep availability, warnings and design links outside.
+  let comparisonNumber = 0;
+  const comparisons = new WeakMap();
+  function compactListings(root) {
+    const panels = [];
+    for (const card of root.querySelectorAll(".compare")) {
+      const head = card.querySelector(".compare-head");
+      const title = head?.querySelector("h2, h3");
+      const rows = [...card.children].filter(el =>
+        el.matches(".compare-shops, .table-wrap, details.row-fold, .shop-hint"));
+      // Some cards already link to a dedicated shop page or use native
+      // pagination disclosures. Don't create a redundant or empty control.
+      if (!title || !rows.some(el => !el.matches(".shop-hint")) || comparisons.has(card)) continue;
+      const panel = document.createElement("div");
+      panel.id = "shop-comparison-" + ++comparisonNumber;
+      panel.className = "shop-comparison";
+      rows[0].before(panel);
+      panel.append(...rows);
+      const button = document.createElement("button");
+      button.className = "shop-toggle";
+      button.type = "button";
+      button.setAttribute("aria-controls", panel.id);
+      head.append(button);
+      const show = open => {
+        panel.hidden = !open;
+        button.setAttribute("aria-expanded", String(open));
+        button.textContent = open ? "Hide shops" : "Compare shops";
+        button.setAttribute("aria-label", button.textContent + " for " + title.textContent);
+        // A sold-out or link-only product may have every row in a fold.
+        if (open && !panel.querySelector(":scope > .table-wrap:not([hidden])")) {
+          panel.querySelectorAll("details.row-fold:not([hidden])").forEach(d => { d.open = true; });
+        }
+      };
+      button.addEventListener("click", () => show(panel.hidden));
+      show(false);
+      comparisons.set(card, show);
+      panels.push({ card, panel, show });
+    }
+    // Keep matching shops visible when filtering. Clearing the last filter
+    // restores the shopper's expansion choices from before the search.
+    let filtering = false;
+    return active => {
+      if (!active && !filtering) return;
+      for (const entry of panels) {
+        if (!filtering) entry.wasOpen = !entry.panel.hidden;
+        entry.show(active ? !entry.card.hidden : entry.wasOpen);
+      }
+      filtering = active;
+    };
+  }
+  function revealComparison(el) {
+    const card = el.closest(".compare");
+    if (card) comparisons.get(card)?.(true);
+  }
+
   const groupSel = "details.fam-block, details.group-fold";
   function bindGroupToggle(btn, root) {
     if (!btn) return () => {};
@@ -223,6 +283,7 @@
         const items = [...scope.querySelectorAll(groupSel)].filter(d => !d.hidden);
         const open = !items.every(d => d.open);
         items.forEach(d => { d.open = open; });
+        scope.querySelectorAll(".compare").forEach(card => comparisons.get(card)?.(open));
         sync();
       });
       scope.addEventListener("toggle", ev => {
@@ -826,6 +887,7 @@
         }).join("");
       }
       box.innerHTML = html;
+      if (hasFam && !contentFiltersOn()) compactListings(box);
       if (window.DropWatchTime) window.DropWatchTime.showLocalTimes(box);
       const emptyReset = document.getElementById("f-reset-empty");
       if (emptyReset && reset) emptyReset.addEventListener("click", () => reset.click());
@@ -835,6 +897,7 @@
         const target = linked && $(linked);
         const panel = target && target.matches("article.compare") && target.querySelector(".shop-options");
         if (panel) panel.open = true;
+        if (target) revealComparison(target);
       }
       renderChips();
       const countEl = $("count");
@@ -944,6 +1007,7 @@
   if (form) {
     const wrap = form.closest("#tracker") || form.closest("#stock") || form.parentElement;
     const cards = wrap.classList.contains("group-sec") ? [wrap] : [...wrap.querySelectorAll(".group-sec")];
+    const syncComparisons = wrap.id === "tracker" ? compactListings(wrap) : null;
     const syncShopTables = shopTableFilter(wrap);
     const pageMatch = wrap.querySelector(".page-match");
     const productTally = c => c.querySelector(".compare-tally") || c.closest("details.group-fold")?.querySelector("summary .fam-meta");
@@ -1187,6 +1251,7 @@
         if (any) shown++;
       }
       syncShopTables(filtersOn);
+      if (syncComparisons) syncComparisons(filtersOn);
       if (!matchText) matchText = shown + " of " + cards.length + " " + pluralWord(cards.length, "product", "products");
       if (pageMatch) {
         pageMatch.hidden = !filtersOn;
@@ -1356,7 +1421,7 @@
     }
     const pid = new URLSearchParams(location.search).get("product");
     const target = pid && document.getElementById(pid);
-    if (target) revealHash(target);
+    if (target) { revealComparison(target); revealHash(target); }
   }
   // A #anchor inside a closed group (a guide section, a family, a product) opens that group.
   const openLinkedDetails = (scroll) => {
@@ -1371,6 +1436,7 @@
       if (node.tagName === "DETAILS") node.open = true;
       node = node.parentElement;
     }
+    revealComparison(el);
     const signupBox = (el.id === "alerts" || el.id === "signup") ? (document.getElementById("alerts") || el) : el.closest("#alerts");
     if (signupBox) {
       const disclosure = signupBox.querySelector("details.signup-disclosure");
@@ -2026,7 +2092,15 @@
         else if (tokens.every(t => name.includes(t))) score = 60;
         return { n: item.n, t: item.t, s: item.s, u: item.u, score };
       }).filter(Boolean).sort((a, b) => b.score - a.score || ((TYPE_RANK[a.t] ?? 9) - (TYPE_RANK[b.t] ?? 9)) || a.n.localeCompare(b.n));
-      const rows = shopRows.slice(0, 3).concat(itemRows.slice(0, Math.max(0, 8 - Math.min(shopRows.length, 3))));
+      // Variants can share a destination. Keep the highest ranked suggestion.
+      const rows = shopRows.slice(0, 3);
+      const seen = new Set(rows.map(row => row.u));
+      for (const row of itemRows) {
+        if (seen.has(row.u)) continue;
+        rows.push(row);
+        seen.add(row.u);
+        if (rows.length === 8) break;
+      }
       if (!rows.length) { noResults(); return; }
       rows.forEach((row, i) => {
         const link = document.createElement("a");
@@ -2228,6 +2302,12 @@
   window.addEventListener("resize", () => {
     if (menu && window.matchMedia && !window.matchMedia("(max-width: 900px)").matches && menu.open) menu.open = false;
     syncNavLock();
+  });
+  document.addEventListener("focusin", e => {
+    document.querySelectorAll(sel).forEach(d => {
+      if (d.open && !d.contains(e.target)) d.open = false;
+    });
+    if (!menu?.open) unlockNav();
   });
   document.addEventListener("pointerdown", e => {
     document.querySelectorAll(sel + "[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; });

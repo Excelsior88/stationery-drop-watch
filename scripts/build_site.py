@@ -876,7 +876,7 @@ HOBO_TRACKER = "hobonichi-restock-tracker/"
 # the mobile Menu panel, and the footer. Lamy releases is added beside them and is not a tracker.
 NAV_TRACKERS = ([(HOBO_TRACKER, "Hobonichi tracker")] + [(SECTIONS[k]["slug"] + "/", SECTIONS[k]["nav"]) for k in LIVE]
                 + ([(INK_SLUG + "/", INK_NAV)] if INK_LIVE else []))
-# Desktop header (owner t3027u, Dec 12, 2026): a Trackers dropdown, then these four links on one row.
+# Desktop header (owner t3027u, Dec 12, 2026): a Trackers dropdown, then these links on one row.
 # Follow us lives in the footer and the mobile Menu panel only.
 NAV = [("hobonichi-2027/", "2027 calendar"), ("guides/", "Guides"),
        ("shop/", "Shop"), ("about/", "About"), ("/#alerts", "Alerts")]
@@ -1281,7 +1281,7 @@ def _page(fname, title, desc, body, ld=(), og_type="website", og_image=OG_IMAGE,
     trk = "".join(nav_a(h, t) for h, t in NAV_TRACKERS)
     if LAMY_LIVE:  # the Lamy release calendar sits beside the trackers but is not one (not in NAV_TRACKERS or the count)
         trk += nav_a(LAMY_SLUG + "/", LAMY_NAV)
-    # Desktop bar (owner t3027u, Dec 12, 2026): five items on one row. The trackers sit in a Trackers dropdown
+    # Desktop bar: The trackers sit in a Trackers dropdown
     # (details/summary, so it opens by click, tap, Enter or Space without JavaScript; app.js closes it on an
     # outside click or Escape). The summary is marked when the current page is a tracker or sits under one.
     trk_hrefs = [h for h, _ in NAV_TRACKERS] + ([LAMY_SLUG + "/"] if LAMY_LIVE else [])
@@ -3062,7 +3062,7 @@ def scan_warning(prods):
 
 def how_we_check(prods):
     """Coverage detail sits behind a disclosure so the homepage intro stays short."""
-    return f'''<details class="how-check" id="how-we-check" open>
+    return f'''<details class="how-check" id="how-we-check">
   <summary>How we check stock</summary>
   <p>We read each shop's public product data {CHECK_FREQ}. A listing we could not check stays marked unresolved instead of guessed as in stock or sold out. <span class="time-zone-note">Times are labeled Eastern Time.</span></p>
   {trust_strip(prods)}
@@ -3103,7 +3103,7 @@ def category_quick_links():
     return f'<nav class="quick-cats" aria-label="Tracker categories">{items}</nav>'
 
 def build_index():
-    """Hub homepage: hero and signup, the four trackers, recent restocks from every tracker, guides, FAQ.
+    """Hub homepage: search, tracker shortcuts, recent restocks, tracker cards, signup, guides, FAQ.
     Our own products are not on this page. The header and footer Shop links go to /shop."""
     prods = stock["products"]
     s = {k: sum(p["status"] == k for p in prods) for k in STATUS}
@@ -3187,15 +3187,17 @@ def build_index():
         scan_html = "Last scan"
     body = f"""
 <section class="hero">
-  <h1>Never miss a stationery restock.</h1>
+  <div class="studio" aria-hidden="true"></div>
+  <h1>Never miss a stationery <em>restock.</em></h1>
   <p class="lede">Search live stock for Hobonichi, dot grid journals, notebooks, Field Notes, planners and inks.</p>
-  <p class="stat-strip">{tracker_count_label()} · {N_STORES} shops · Checked {CHECK_FREQ} · {scan_html}</p>
-  {ink_delay_notice()}
   {find_bar()}
   {category_quick_links()}
-  {how_we_check(scan_rows)}
+  <div class="scan-ribbon">
+    <p class="stat-strip">{tracker_count_label()} · {N_STORES} shops · Checked {CHECK_FREQ} · {scan_html}</p>
+    {how_we_check(scan_rows)}
+  </div>
+  {ink_delay_notice()}
   {scan_warning(scan_rows)}
-  <p class="small section-switch">More on the site: <a href="hobonichi-2027/">2027 calendar</a> · {f'<a href="{LAMY_SLUG}/">Lamy release calendar</a> · ' if LAMY_LIVE else ""}<a href="guides/">Guides</a> · <a href="shop/">Shop</a> · <a class="nobr" href="sold-out-everywhere/">Sold out everywhere</a>.</p>
 </section>
 
 <section class="card just-restocked" id="restocked" aria-labelledby="just-restocked-h">
@@ -3205,6 +3207,8 @@ def build_index():
   <p class="muted small">Newest first. Last 14 days. Restock time and the latest availability check are labeled separately.</p>
   {feed_html}
 </section>
+
+<p class="small section-switch">More on the site: <a href="hobonichi-2027/">2027 calendar</a> · {f'<a href="{LAMY_SLUG}/">Lamy release calendar</a> · ' if LAMY_LIVE else ""}<a href="guides/">Guides</a> · <a href="shop/">Shop</a> · <a class="nobr" href="sold-out-everywhere/">Sold out everywhere</a>.</p>
 
 <section class="hub-trackers" id="trackers" aria-labelledby="trackers-h">
   <h2 id="trackers-h" tabindex="-1">Pick a tracker</h2>

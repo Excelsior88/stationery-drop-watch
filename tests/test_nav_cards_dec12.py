@@ -1,5 +1,5 @@
-"""Dec 12, 2026 (owner t3027u): Trackers dropdown + four links in the desktop header, Follow us in the footer and
-the mobile Menu, a 2x2 / one-column homepage tracker grid, and the reworded shop-order sentence on /transparency/."""
+"""Dec 12, 2026 (owner t3027u): Trackers dropdown + five links in the desktop header, Follow us in the footer and
+the mobile Menu, the homepage tracker grid, and the reworded shop-order sentence on /transparency/."""
 import re
 import sys
 import unittest
@@ -27,7 +27,7 @@ class HeaderTests(unittest.TestCase):
     def setUp(self):
         self.home = (ROOT / "site/index.html").read_text()
 
-    def test_desktop_bar_is_a_trackers_dropdown_and_four_links(self):
+    def test_desktop_bar_is_a_trackers_dropdown_and_five_links(self):
         b = bar(self.home)
         drop = re.match(r'<details class="nav-dropdown"><summary>Trackers</summary><div class="nav-dropdown-panel">(.*?)</div></details>(.*)$', b, re.S)
         self.assertIsNotNone(drop, b)
@@ -61,7 +61,16 @@ class HeaderTests(unittest.TestCase):
 
 
 class HubGridTests(unittest.TestCase):
-    def test_two_by_two_above_phones_and_one_column_on_phones(self):
+    def test_illustrations_use_the_site_palette(self):
+        # External SVGs cannot reference the page's custom properties.
+        colors = r"#[a-fA-F0-9]{6}\b"
+        palette = set(re.findall(colors, CSS.split("/* Per-tracker accents:", 1)[0]))
+        for name in ("desk.svg", "stationery.svg"):
+            with self.subTest(name=name):
+                svg = (ROOT / "site/assets/brand" / name).read_text()
+                self.assertFalse(set(re.findall(colors, svg)) - palette)
+
+    def test_two_columns_above_phones_and_one_column_on_phones(self):
         self.assertIn("grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}", CSS)
         self.assertIn("@media (max-width:560px){.hub-grid{grid-template-columns:1fr;gap:14px}}", CSS)
         self.assertIn(".hub-notice{grid-column:1/-1}", CSS)
@@ -69,8 +78,7 @@ class HubGridTests(unittest.TestCase):
         self.assertNotIn("nth-child(3):not(.hub-notice):nth-last-child(2)", CSS)
         self.assertNotIn(".hub-grid{grid-template-columns:1fr 1fr", CSS)
 
-    def test_home_has_five_tracker_cards(self):
-        # Field Notes made it five (Dec 12, 2026): 3 + 2 on wide screens, the fifth card full width on tablets.
+    def test_home_has_six_tracker_cards(self):
         grid = re.search(r'<ul class="hub-grid(?: five)?">(.*?)</ul>', site.build_index(), re.S).group(1)
         self.assertEqual(len(re.findall(r'<li class="hub-card', grid)), 6)
         self.assertIn(".hub-grid.five>li:nth-child(n+4){grid-column:span 3}", CSS)

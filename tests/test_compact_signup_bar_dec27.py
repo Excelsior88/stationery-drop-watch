@@ -22,7 +22,7 @@ class CompactSignupBarTests(unittest.TestCase):
         built = site.build_index()
         for doc in (built, HOME):
             self.assertIn("<title>Hobonichi, dot grid and ink restock tracker · Drop Watch</title>", doc)
-            self.assertIn('<details class="how-check" id="how-we-check" open>', doc)
+            self.assertIn('<details class="how-check" id="how-we-check">', doc)
             self.assertIn("<summary>How we check stock</summary>", doc)
 
     def test_signup_bar_markup_is_collapsed_disclosure_with_compact_controls(self):
