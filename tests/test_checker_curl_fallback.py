@@ -97,6 +97,8 @@ class CurlFallbackTests(unittest.TestCase):
 
     def test_curl_also_challenged_is_tried_once_and_returns_the_403(self):
         def always(h, is_python):
+            if h.path == "/robots.txt":
+                return _send(h, 200)
             _send(h, 403, b"<html>Just a moment</html>", CHALLENGE)
         h, log, port = self._host(always)
         for n in range(4):
@@ -107,16 +109,34 @@ class CurlFallbackTests(unittest.TestCase):
 
     def test_plain_403_without_the_challenge_header_does_not_use_curl(self):
         def plain(h, is_python):
+            if h.path == "/robots.txt":
+                return _send(h, 200)
             _send(h, 403, b"forbidden", {"Content-Type": "text/plain"})
         h, log, port = self._host(plain)
         self.assertEqual(h.get(f"http://127.0.0.1:{port}/products/thing.js").status_code, 403)
         self.assertEqual([x for x in log if not x[0]], [])
 
     def test_no_curl_binary_keeps_the_old_behaviour(self):
+        def product_challenge(h, is_python):
+            if h.path == "/robots.txt":
+                return _send(h, 200)
+            return challenge_python_only(h, is_python)
+
         with patch.object(checker, "CURL_BIN", None):
-            h, log, port = self._host(challenge_python_only)
+            h, log, port = self._host(product_challenge)
             self.assertEqual(h.get(f"http://127.0.0.1:{port}/products/thing.js").status_code, 403)
         self.assertEqual([x for x in log if not x[0]], [])
+
+    def test_unresolved_robots_challenge_stops_before_products(self):
+        def deny(h, is_python):
+            _send(h, 403, b"denied", CHALLENGE)
+
+        h, log, port = self._host(deny)
+        self.assertTrue(h.robots_paused)
+        self.assertEqual(h.robots_pause_reason, "HTTP 403")
+        with self.assertRaises(PermissionError):
+            h.get(f"http://127.0.0.1:{port}/products/thing.js")
+        self.assertEqual(log, [(True, "/robots.txt", checker.UA), (False, "/robots.txt", checker.UA)])
 
     def test_curl_refuses_to_follow_a_redirect_to_a_link_only_host(self):
         def redirect(h, is_python):
