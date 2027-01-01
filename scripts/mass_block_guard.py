@@ -47,19 +47,23 @@ def ink_limit(unknown, total):
 
 
 def counts(path):
-    """(unknown, total) for a stock file. A missing file is 0/0 (nothing new to judge)."""
-    path = Path(path)
-    if not path.is_file():
+    """Unreadable or incomplete input is never evidence of a healthy feed."""
+    try:
+        data = json.loads(Path(path).read_text())
+    except (OSError, ValueError, RecursionError):
         return 0, 0
-    data = json.loads(path.read_text())
-    products = data.get("products") or []
-    if not isinstance(products, list):
-        raise SystemExit(f"{path}: products is not a list")
-    unknown = sum(1 for row in products if isinstance(row, dict) and row.get("status") == "unknown")
-    return unknown, len(products)
+    products = data.get("products") if isinstance(data, dict) else None
+    statuses = ("unknown", "in_stock", "sold_out", "preorder", "coming_soon")
+    if (not isinstance(products, list) or not products or
+            any(not isinstance(row, dict) or row.get("status") not in statuses for row in products)):
+        return 0, 0
+    return sum(row["status"] == "unknown" for row in products), len(products)
 
 def decide(stock_unknown, stock_total, ink_unknown, ink_total):
     """Return (blocked, one-line message) for the pair of feeds."""
+    if stock_total <= 0 or ink_total <= 0:
+        feed = "stock" if stock_total <= 0 else "ink"
+        return True, f"Missing, empty or invalid {feed} feed. Holding publication."
     stock_hit = stock_limit(stock_unknown, stock_total)
     ink_hit = ink_limit(ink_unknown, ink_total)
     counts_line = (f"{stock_unknown}/{stock_total} stock listings unknown, "
@@ -76,6 +80,8 @@ def decide(stock_unknown, stock_total, ink_unknown, ink_total):
         "Skipping rebuild, commit, and deploy so the live site keeps the last good data.")
 
 def stock_hold(unknown, total):
+    if total <= 0:
+        return True, "Missing, empty or invalid stock feed. Holding stock alerts."
     limit = stock_limit(unknown, total)
     if limit is None:
         return False, (f"Stock check: {unknown}/{total} listings unknown. "

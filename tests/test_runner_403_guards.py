@@ -104,7 +104,9 @@ class MassBlockGuardTests(unittest.TestCase):
         self.assertFalse(guard.decide(0, 1478, 11, 353)[0])    # a healthy stock run, a few ink misses
         self.assertTrue(guard.decide(0, 1478, 353, 353)[0])    # ink fully blocked, stock fine
         self.assertTrue(guard.decide(1343, 1478, 11, 353)[0])  # stock blocked, ink fine
-        self.assertFalse(guard.decide(0, 0, 0, 0)[0])
+        self.assertTrue(guard.decide(0, 0, 0, 0)[0])
+        self.assertTrue(guard.decide(0, 10, 0, 0)[0])
+        self.assertTrue(guard.decide(0, 0, 0, 10)[0])
 
     def test_stock_line_alone_ignores_ink(self):
         clear, message = guard.stock_hold(20, 40)  # small catalog at exactly half
@@ -115,7 +117,7 @@ class MassBlockGuardTests(unittest.TestCase):
         self.assertTrue(held)
         self.assertIn("exceeds 50%", held_message)
         self.assertIn("Not pinging stock restocks", held_message)
-        self.assertFalse(guard.stock_hold(0, 0)[0])
+        self.assertTrue(guard.stock_hold(0, 0)[0])
 
     def test_partial_outage_holds_each_feed_independently_then_recovers(self):
         for stock, ink in ((1435, 142), (1435, 8), (92, 142)):

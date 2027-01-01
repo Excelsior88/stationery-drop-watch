@@ -156,6 +156,10 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
 
+      - name: Verify both committed feeds and history before any observation
+        if: success() && steps.sync.outputs.skip_publish != 'true' && inputs.test_ping != true
+        run: python scripts/feed_integrity.py baseline
+
       # Live checks only. A push renders the committed data files: it does not
       # request shops, rewrite data/stock.json or data/changes.json, or alert.
       # Stage ink reads off-tree in the same per-shop session. Fold them only after the stock guard.
@@ -210,6 +214,7 @@ jobs:
           # Carry ink and its history exactly. The staged scan has not finished.
           export SDW_INK_CARRIED=1
           python scripts/build_site.py
+          python scripts/feed_integrity.py built
           python scripts/indexnow.py preserve --out site/data/indexnow-pages.json
           python scripts/require_fresh_pages_artifact.py live-guard site
           stage=$(mktemp -d)
@@ -319,6 +324,10 @@ jobs:
           echo "SDW_INK_CARRIED=1" >> "$GITHUB_ENV"
           echo "::warning::Ink check failed. Only an exact match to the live ink feed can be published."
 
+      - name: Verify the joined observations and retained history
+        if: success() && github.event_name != 'push' && inputs.test_ping != true && steps.sync.outputs.skip_publish != 'true'
+        run: python scripts/feed_integrity.py candidate
+
       # Classify both sections before an early upload. A blocked ink
       # pass can never reach the live site through the stock upload.
       - name: Skip publish when most checks failed
@@ -404,6 +413,7 @@ jobs:
             fi
             unset GITHUB_TOKEN
             python scripts/build_site.py
+            python scripts/feed_integrity.py built
             # This publish is a stock update. Keep the live IndexNow baseline on the site:
             # site/data/indexnow-pages.json is never committed, and build_site.py does not write it.
             python scripts/indexnow.py preserve --out site/data/indexnow-pages.json \
@@ -533,6 +543,7 @@ jobs:
             fi
             unset GITHUB_TOKEN
             python scripts/build_site.py
+            python scripts/feed_integrity.py built
             # Same as the stock restock publish: keep the live IndexNow baseline on the site.
             python scripts/indexnow.py preserve --out site/data/indexnow-pages.json \
               || echo "::warning::IndexNow fingerprints missing from this restock publish."
@@ -698,6 +709,7 @@ jobs:
             exit "$code"
           fi
           python scripts/build_site.py
+          python scripts/feed_integrity.py built
           python scripts/check_guide_freshness.py || echo "::warning::Guide freshness report failed; the deploy continues."
 
       # Find this run's new in_stock changes before the commit moves HEAD.
@@ -785,6 +797,7 @@ jobs:
                 exit "$code"
               fi
               python scripts/build_site.py
+              python scripts/feed_integrity.py built
               if ! python scripts/status_changed.py; then
                 echo "Latest main already has these statuses; nothing to push."
                 break
@@ -972,6 +985,7 @@ jobs:
             exit "$code"
           fi
           python scripts/build_site.py
+          python scripts/feed_integrity.py built
           python scripts/indexnow.py fingerprint || echo "::warning::IndexNow fingerprint failed after the rebuild; the deploy continues."
 
       # Only the publication job of this same attempt can use this artifact.

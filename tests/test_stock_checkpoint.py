@@ -51,17 +51,22 @@ def fixture(tmp_path, monkeypatch):
     fast, slow = shop("fast", [a, b]), shop("slow", [c])
     stores = {"stores": [fast, slow]}
     monkeypatch.setattr(site, "stores", stores)
-    monkeypatch.setattr(cp.ink_tracker, "plan", lambda: ({}, {}, {}, {}, set()))
+    ink = dict(a, ink_id="blue", hidden=False, checked_at=AT)
+    plan = {"fast": [ink]}
+    monkeypatch.setattr(cp.ink_tracker, "plan", lambda: ({}, {}, plan, {}, set()))
     cp.write(Path("stores.json"), stores)
     stock = dict(run_started=BEFORE, run_finished=BEFORE, products=[a, b, c])
     prior = dict(at=BEFORE, store_id="fast", store="Test", url=a["url"], label=a["label"],
                  **{"from": "in_stock", "to": "sold_out"})
     cp.STOCK.parent.mkdir()
     cp.write(cp.STOCK, stock)
+    Path("data/inks").mkdir()
+    cp.write(Path("data/inks/stock.json"), {"products": [dict(ink, checked_at=BEFORE)]})
     cp.write(cp.HISTORY, [prior])
     cp.write(cp.PENDING, {"events": []})
     scan = tmp_path / "stock-scan"
     (scan / "shops").mkdir(parents=True)
+    cp.write(scan / "shops/0.ink", dict(started=START, rows=[ink]))
     (scan / "data").mkdir()
     batch = dict(started=START, rows=[dict(a, status="in_stock", checked_at=AT),
                                     dict(b, status="preorder", checked_at=AT)])
@@ -70,7 +75,7 @@ def fixture(tmp_path, monkeypatch):
                    "/data/inks/stock.json": {"products": [dict(c, ink_id="blue")]},
                    "/data/inks/changes.json": []})
     return SimpleNamespace(scan=scan, fast=fast, stock=stock, prev={r["url"]: r for r in [a,b,c]},
-                           public=public, batch=batch, stores=stores)
+                           public=public, batch=batch, stores=stores, plan=plan)
 
 
 def offer(f):
@@ -102,7 +107,7 @@ def test_observed_to_batch_does_not_wait_for_slow_shop(fixture, monkeypatch):
     f = fixture
     ready, release = threading.Event(), threading.Event()
     monkeypatch.setenv("SDW_SHOP_RESULTS", str(f.scan / "shops"))
-    monkeypatch.setattr(shop_scan.ink_tracker, "plan", lambda: ({}, {}, {}, {}, set()))
+    monkeypatch.setattr(shop_scan.ink_tracker, "check_shop", lambda *args, **kw: f.plan["fast"])
     monkeypatch.setattr(shop_scan.checker, "Host", lambda *a: SimpleNamespace(robots_paused=False, delay=2.5))
     calls = []
 
@@ -478,6 +483,7 @@ def test_late_shop_collapse_cannot_follow_an_early_save(fixture, monkeypatch):
 
 def test_ink_coverage_delays_batch_until_full_guard_is_irreversible(fixture, monkeypatch):
     f = fixture
+    (f.scan / "shops/0.ink").unlink()  # replace the one-ink plan with five slow-shop inks
     ink = [dict(listing(i, "slow"), ink_id=f"ink{i}", checked_at=AT, hidden=i == 4) for i in range(5)]
     plan = {"slow": ink}
     monkeypatch.setattr(cp.ink_tracker, "plan", lambda: ({}, {}, plan, {}, set()))
@@ -509,17 +515,18 @@ def test_progress_never_nominates_an_alert_or_counts_twice(fixture):
     slow = [dict(listing(i, "slow"), checked_at=AT) for i in range(4)]
     f.stores["stores"][1] = shop("slow", slow)
     # Both files for the fast shop represent the same two listings.
-    assert not cp.coverage(f.scan, f.stores["stores"], {}, START)
+    assert not cp.coverage(f.scan, f.stores["stores"], f.plan, START)
     cp.write(f.scan / "shops/1.stock", dict(started=START, rows=slow[:1]))
-    assert cp.coverage(f.scan, f.stores["stores"], {}, START)  # 3/6 exactly
+    assert cp.coverage(f.scan, f.stores["stores"], f.plan, START)  # 3/6 exactly
+    assert not cp.coverage(f.scan, f.stores["stores"], {}, START)
     for bad in (dict(slow[0], robots_paused=True), dict(slow[0], status="unknown")):
         cp.write(f.scan / "shops/1.stock", dict(started=START, rows=[bad]))
-        assert not cp.coverage(f.scan, f.stores["stores"], {}, START)
+        assert not cp.coverage(f.scan, f.stores["stores"], f.plan, START)
     for wrong in (dict(started=BEFORE, rows=slow), dict(started=START, rows=slow[::-1]),
                   dict(started=START, rows=[slow[0]] * 5)):
         cp.write(f.scan / "shops/1.stock", wrong)
         with pytest.raises(cp.DeployRefused):
-            cp.coverage(f.scan, f.stores["stores"], {}, START)
+            cp.coverage(f.scan, f.stores["stores"], f.plan, START)
 
 
 def test_partial_limits_apply_to_worst_case_checkpoint_coverage(fixture):
@@ -543,7 +550,6 @@ def test_checkpoint_cannot_republish_degraded_base(fixture, feed):
         cp.write(cp.STOCK, f.stock)
         f.public["/data/stock.json"] = site.public_stock(f.stock, f.stores)
     else:
-        Path("data/inks").mkdir()
         cp.write(Path("data/inks/stock.json"), {"products": rows})
     assert not cp.collect(f.scan, clock=lambda: pytest.fail("must refuse before polling"))
     with pytest.raises(cp.DeployRefused, match="checkpoint base"):
