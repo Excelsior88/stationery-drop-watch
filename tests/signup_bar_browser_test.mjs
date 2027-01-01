@@ -334,11 +334,56 @@ try {
     btn.click();
     return result;
   })()`);
-  assert.equal(watchLabels.selected, "On watchlist: " + watchLabels.label);
+  assert.equal(watchLabels.selected, "In draft: " + watchLabels.label);
   assert.equal(watchLabels.disabled, "true");
   assert.equal(watchLabels.remove, "Remove " + watchLabels.label + " from watchlist");
   assert.ok(watchLabels.add.includes(watchLabels.label));
   assert.equal(watchLabels.focus, true);
+
+  await setViewport(320, 640);
+  const finishDraft = await evaluate(`(() => {
+    const form = document.querySelector("form.kit-signup-form");
+    let submissions = 0;
+    form.addEventListener("submit", e => { e.preventDefault(); submissions++; });
+    const first = document.querySelector('[data-alert-item][aria-pressed="true"]');
+    const second = document.querySelector('[data-alert-item][aria-pressed="false"]');
+    const setup = first.nextElementSibling;
+    const finish = setup.querySelector(".watch-finish");
+    const one = setup.querySelector(".watch-setup-count").textContent;
+    second.click();
+    const two = setup.querySelector(".watch-setup-count").textContent;
+    const keptFocus = document.activeElement === first;
+    form.querySelector(".draft-scope-tracker").click();
+    form.querySelector("input[value=daily]").click();
+    const disclosure = form.closest("details");
+    disclosure.open = false;
+    finish.focus();
+    finish.click();
+    const result = {
+      one, two, keptFocus, submissions,
+      visible: finish.offsetHeight >= 44 && document.documentElement.scrollWidth <= innerWidth,
+      open: disclosure.open && location.hash === "#alerts",
+      focused: document.activeElement === disclosure.querySelector("summary"),
+      expected: [first.dataset.alertItem, second.dataset.alertItem],
+      items: new FormData(form).getAll("items[]"),
+      mode: form.classList.contains("item-mode"),
+      notes: form.querySelector(".item-watch").textContent,
+      manage: form.querySelector(".item-watch-draft-note a").pathname
+    };
+    second.nextElementSibling.querySelector(".watch-remove-inline").click();
+    result.backToOne = setup.querySelector(".watch-setup-count").textContent;
+    return result;
+  })()`);
+  assert.equal(finishDraft.one, "1 item selected · Alerts still need setup");
+  assert.equal(finishDraft.two, "2 items selected · Alerts still need setup");
+  assert.equal(finishDraft.backToOne, finishDraft.one);
+  assert.ok(finishDraft.keptFocus && finishDraft.visible, JSON.stringify(finishDraft));
+  assert.ok(finishDraft.open && finishDraft.focused && finishDraft.mode);
+  assert.deepEqual(finishDraft.items, finishDraft.expected);
+  assert.equal(finishDraft.submissions, 0, "finish opens the form without submitting it");
+  assert.match(finishDraft.notes, /Notify me.*confirm by email/);
+  assert.match(finishDraft.notes, /this browser.*Add reviewed draft items.*Save/);
+  assert.equal(finishDraft.manage, "/api/email-prefs");
 
   const cadenceLock = await evaluate(`(() => {
     const daily = document.querySelector('input[name=cadence][value=daily]');
@@ -355,6 +400,7 @@ try {
   assert.equal(cadenceLock.locked.dailyDisabled, true);
   assert.equal(cadenceLock.locked.noteHidden, false);
   assert.equal(cadenceLock.restoredDailyDisabled, false);
+  assert.equal(await evaluate('document.querySelectorAll(".watch-setup").length'), 0);
 
   await goto(origin + "/");
   await setViewport(320, 568);
