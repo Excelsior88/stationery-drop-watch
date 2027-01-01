@@ -21560,5 +21560,23 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kitagishi/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2027-01-01T15:52:37+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kitagishi/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-01T15:52:37+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "A6 cover · Yoshie Watanabe: Petit Bloom",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/oc27_watanabe/",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
