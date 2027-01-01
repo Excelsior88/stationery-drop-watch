@@ -89,6 +89,20 @@ try {
   for (const width of [390, 1280]) {
     await page.setViewport({ width, height: 844 });
     await open("/");
+    await page.evaluate(() => document.fonts.ready);
+    const home = await page.evaluate(() => {
+      const grid = selector => {
+        const boxes = [...document.querySelectorAll(selector)].map(el => el.getBoundingClientRect());
+        return [boxes.length, new Set(boxes.map(box => Math.round(box.left))).size];
+      };
+      const clip = getComputedStyle(document.querySelector(".studio"), "::after");
+      return {
+        shortcuts: grid(".quick-cats a"), cards: grid(".hub-grid .hub-card"),
+        clip: clip.backgroundImage.includes("clip.webp") && parseFloat(clip.width) >= 60 &&
+          clip.transform === "none" && clip.filter === "none",
+      };
+    });
+    assert.deepEqual(home, { shortcuts: [6, width === 390 ? 3 : 6], cards: [6, width === 390 ? 1 : 2], clip: true });
     await page.type("#find-q", "weeks");
     await page.waitForSelector("#find-opt-7");
     assert.equal(await page.$eval("#find-count", el => el.textContent), "Showing 8 suggestions");
@@ -134,6 +148,8 @@ try {
   await page.setViewport({ width: 390, height: 844 });
   for (const key of ["h", "d", "e", "f", "t", "i"]) {
     await open(index.trackers[key].u);
+    assert.ok(await page.$eval(".hero .signup-bar-heading", heading =>
+      heading.offsetHeight <= parseFloat(getComputedStyle(heading).lineHeight) + 1), key);
     assert.ok(await page.$eval(".hero .listings-jump", el => el.getBoundingClientRect().bottom <= innerHeight), key);
     await page.click(".listings-jump");
     await checkLanding();
@@ -283,6 +299,18 @@ try {
   });
   await page.waitForSelector("#rows .shop-comparison .compare-shops", { visible: true });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+  // Shop links stay alongside observation times, including dates that wrap.
+  for (const width of [390, 320]) {
+    await page.setViewport({ width, height: 640 });
+    assert.ok(await page.$$eval("#rows .compare-shops .obs-when ~ .shop-action", links => {
+      const visible = links.filter(a => a.offsetHeight);
+      return visible.length > 0 && visible.every(a => {
+        const link = a.getBoundingClientRect();
+        const when = a.parentElement.querySelector(".obs-when").getBoundingClientRect();
+        return link.left >= when.right - 1 && link.top < when.bottom && link.bottom > when.top;
+      });
+    }), width);
+  }
 
   await page.setJavaScriptEnabled(false);
   await page.goto(origin + index.trackers.d.u);

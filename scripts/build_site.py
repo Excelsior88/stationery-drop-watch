@@ -876,9 +876,10 @@ HOBO_TRACKER = "hobonichi-restock-tracker/"
 # the mobile Menu panel, and the footer. Lamy releases is added beside them and is not a tracker.
 NAV_TRACKERS = ([(HOBO_TRACKER, "Hobonichi tracker")] + [(SECTIONS[k]["slug"] + "/", SECTIONS[k]["nav"]) for k in LIVE]
                 + ([(INK_SLUG + "/", INK_NAV)] if INK_LIVE else []))
-# Desktop navigation also surfaces Follow us beside Shop.
+# Desktop header (owner t3027u, Dec 12, 2026): a Trackers dropdown, then these links on one row.
+# Follow us lives in the footer and the mobile Menu panel only.
 NAV = [("hobonichi-2027/", "2027 calendar"), ("guides/", "Guides"),
-       ("shop/", "Shop"), ("follow/", "Follow us"), ("about/", "About"), ("/#alerts", "Alerts")]
+       ("shop/", "Shop"), ("about/", "About"), ("/#alerts", "Alerts")]
 # Mobile Menu panel: every tracker, then the rest of the site, including Follow us.
 NAV_MENU = [("hobonichi-2027/", "2027 calendar"), ("guides/", "Guides"),
             ("follow/", "Follow us"), ("about/", "About"), ("shop/", "Shop"),
