@@ -40,10 +40,10 @@ class BoscPaperSupplyTests(unittest.TestCase):
             stores = re.findall(r'<tr data-store="([^"]+)" data-status="in_stock"', body)
             if "bosc" in stores:
                 self.assertEqual(stores[0], "bosc")
-        # Partner-first still holds whenever Bosc has an in-stock row; a later sold-out or
-        # "Couldn't check" run must not fail this catalog test.
-        if any(self.stock[p["url"]]["status"] == "in_stock" for p in self.shop["products"]):
-            self.assertIn('data-store="bosc" data-status="in_stock"', page)
+        design = next(d for d in site.DESIGNS if d["slug"] == "leuchtturm1917-hardcover-a5-dotted")
+        expected = sum(r["store_id"] == "bosc" and r["status"] == "in_stock" and not r.get("gone_confirmed")
+                       for r in site.design_listings(design))
+        self.assertEqual(page.count('data-store="bosc" data-status="in_stock"'), expected)
 
     def test_all_29_products_are_checked_per_variant(self):
         # Field Notes rows (Dec 12, 2026) are covered by test_field_notes_dec12.py; these are the dot grid and Leuchtturm rows.

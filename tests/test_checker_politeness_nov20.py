@@ -17,6 +17,7 @@ import scripts.build_site as site
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baseline  # noqa: E402
+from reviewed_urls import reviewed_url  # noqa: E402
 UA = checker.UA
 OLD = "2026-10-25T21:40:49+00:00"
 LAY = "https://laywines.com/products/hobonichi-a6-planner-english-book-2027"
@@ -375,7 +376,7 @@ class CatalogFixTests(unittest.TestCase):
     def test_pen_boutique_hon_a6_labels_are_distinct_and_history_stays(self):
         pen = next(s for s in self.stores["stores"] if s["id"] == "penboutique")
         labels = {p["url"]: p["label"] for p in pen["products"]}
-        self.assertEqual({url: labels[url] for url in PEN}, PEN)
+        self.assertEqual({url: labels[reviewed_url(url)] for url in PEN}, PEN)
         saved = {p["url"]: p for p in self.stock["products"]}
         history = {
             "https://www.penboutique.com/products/hobonichi-hon-a6-2027-english-slash-navy":
@@ -388,7 +389,7 @@ class CatalogFixTests(unittest.TestCase):
                 ("2026-11-15T01:03:04+00:00", "2026-12-01T21:18:42+00:00"),
         }
         for url, (first, since) in history.items():
-            row = saved[url]
+            row = saved[reviewed_url(url)]
             self.assertEqual(row["label"], PEN[url])
             # Live status can change after later checker runs, including "unknown" when the shop cannot be read.
             self.assertIn(row["status"], ("in_stock", "preorder", "coming_soon", "sold_out", "unknown"), url)

@@ -1,0 +1,37 @@
+{
+  "listing": {
+    "store_id": "buchan", "store": "Buchan's", "label": "Fox Red", "type": "Ruled notebook",
+    "canonical": "lt-hardcover-a5-ruled", "url": "https://paper.test/products/fox-red?variant=17",
+    "first_seen": "2026-01-01T00:00:00+00:00", "status_since": "2026-01-01T00:00:00+00:00",
+    "checked_at": "2026-01-02T00:00:00+00:00"
+  },
+  "observations": [
+    {"status": "in_stock"},
+    {"status": "sold_out"},
+    {"status": "coming_soon"},
+    {"status": "preorder"},
+    {"status": "unknown", "error": "timeout", "status_held": "sold_out"},
+    {"status": "unknown", "gone": true, "gone_confirmed": false},
+    {"status": "unknown", "gone": true, "gone_confirmed": true}
+  ],
+  "mixed": {"store_id": "other", "store": "Other Shop", "url": "https://other.test/products/fox", "status": "in_stock"},
+  "renamed": [
+    ["The Writer's Desk · 192 Pags", "The Writer's Desk · 192 Pages"],
+    ["PREVIEW - Notebook No. 2", "Notebook No. 2"],
+    ["New collection · Ruled / Autumn", "New collection · Ruled / Autumn"]
+  ],
+  "moved": "https://paper.test/products/autumn-ruled?variant=17",
+  "outages": [
+    {"stock": [216, 1478], "ink": [11, 353], "hold": false},
+    {"stock": [1435, 3800], "ink": [142, 468], "hold": true},
+    {"stock": [1435, 3800], "ink": [8, 468], "hold": true},
+    {"stock": [92, 3800], "ink": [142, 468], "hold": true},
+    {"stock": [92, 3800], "ink": [8, 468], "hold": false}
+  ],
+  "pending": {"id": "new", "brand": "sailor", "status": "pending", "url": "https://paper.test/products/sakura"},
+  "retiring": {
+    "ink_id": "diamine-inkvent-2026", "ink": "Fixture calendar", "label": "Fixture calendar", "brand": "diamine",
+    "store_id": "atlas", "store": "Atlas Stationers", "status": "sold_out",
+    "url": "https://paper.test/products/calendar", "status_since": "2026-01-01T00:00:00+00:00"
+  }
+}

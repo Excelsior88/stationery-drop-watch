@@ -8,6 +8,8 @@ import re
 import unittest
 from pathlib import Path
 
+from reviewed_urls import reviewed_url
+
 ROOT = Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -56,11 +58,12 @@ class LaywinesLeuchtturmTests(unittest.TestCase):
         cls.cfg = json.loads((ROOT / "stores.json").read_text())
         cls.stock = {p["url"]: p for p in json.loads((ROOT / "data" / "stock.json").read_text())["products"]}
         cls.lay = next(s for s in cls.cfg["stores"] if s["id"] == "laywines")
-        cls.rows = [p for p in cls.lay["products"] if p["url"] in NEW_URLS]
+        cls.expected_urls = {reviewed_url(url) for url in NEW_URLS}
+        cls.rows = [p for p in cls.lay["products"] if p["url"] in cls.expected_urls]
 
     def test_twenty_nine_rows_match_variant_conventions(self):
         self.assertEqual(len(self.rows), 29)
-        self.assertEqual({p["url"] for p in self.rows}, NEW_URLS)
+        self.assertEqual({p["url"] for p in self.rows}, self.expected_urls)
         for p in self.rows:
             self.assertFalse(any(k.startswith("_") for k in p), p["url"])
             self.assertEqual(set(p) - {"section"}, {"canonical", "label", "type", "url", "variant_id", "source_title"})

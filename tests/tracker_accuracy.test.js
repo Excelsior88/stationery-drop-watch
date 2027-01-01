@@ -114,6 +114,27 @@ if (F.cardMatches(mixed, { store: "cultpens", status: "sold_out" })) {
   ok("cult pens is not sold out");
 }
 
+// Compare the shipped matcher with an independent set of actual shop/status
+// pairs for every generated card, including combinations that must be hidden.
+for (const slug of ["everyday-notebooks", "dot-grid-journal-restock-tracker", "limited-edition-fountain-pen-ink"]) {
+  const doc = fs.readFileSync(path.join(ROOT, "site", slug, "index.html"), "utf8");
+  const cards = [...doc.matchAll(/data-listing-facets="([^"]+)"/g)];
+  assert.ok(cards.length, slug);
+  for (const [, raw] of cards) {
+    const rows = F.parseFacets(raw.replaceAll("&quot;", '"'));
+    const pairs = new Set(rows.map(row => row.s + "|" + row.st));
+    const stores = new Set(rows.map(row => row.s));
+    assert.ok(stores.size, slug);
+    for (const store of stores) {
+      for (const status of ["in_stock", "sold_out", "preorder", "coming_soon", "unknown", "gone_confirmed", "link_only"]) {
+        assert.equal(F.cardMatches(rows, { store, status }), pairs.has(store + "|" + status),
+          slug + " " + store + " " + status);
+      }
+    }
+  }
+  ok(slug + " checked " + cards.length + " filter payloads");
+}
+
 const parsed = F.parseFacets(JSON.stringify(mixed));
 if (parsed.length !== 3) fail("parseFacets", String(parsed.length));
 else ok("parseFacets");

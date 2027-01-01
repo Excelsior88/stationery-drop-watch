@@ -70,13 +70,27 @@ class HobonichiTitleTests(unittest.TestCase):
         self.assertGreaterEqual(by_url[PLANNER]["status_since"], by_url[PLANNER]["first_seen"])
         self.assertEqual(by_url[ONE_PIECE_WONDER]["first_seen"], "2026-10-25T21:40:49+00:00")
         self.assertGreaterEqual(by_url[ONE_PIECE_WONDER]["status_since"], by_url[ONE_PIECE_WONDER]["first_seen"])
-        events = [c for c in site.changes if c["url"] == ONE_PIECE_WONDER]
+        self.assert_original_sale(site.changes)
+
+    def assert_original_sale(self, changes):
+        events = [c for c in changes if c["url"] == ONE_PIECE_WONDER
+                  and c["at"] == "2026-10-31T19:06:20+00:00"]
         self.assertEqual(len(events), 1)
         ev = events[0]
-        self.assertEqual(ev["at"], "2026-10-31T19:06:20+00:00")
+        self.assertEqual(ev["store_id"], "wonder")
+        self.assertEqual(ev["store"], "Wonder Pens")
         self.assertEqual(ev["from"], "in_stock")
         self.assertEqual(ev["to"], "sold_out")
         self.assertEqual(ev["label"], "Original A6 book (Japanese) · One Piece Edition")
+
+    def test_later_restock_cannot_replace_or_duplicate_the_original_sale(self):
+        sale = next(c for c in site.changes if c["url"] == ONE_PIECE_WONDER
+                    and c["at"] == "2026-10-31T19:06:20+00:00")
+        later = {**sale, "at": "2026-11-01T10:00:00+00:00", "from": "sold_out", "to": "in_stock"}
+        self.assert_original_sale([sale, later])
+        for rows in ([later], [sale, sale], [dict(sale, to="preorder")], [dict(sale, label="Other book")]):
+            with self.subTest(rows=rows), self.assertRaises(AssertionError):
+                self.assert_original_sale(rows)
 
     def test_tracker_headings_use_the_clean_names(self):
         doc = site.build_hobo_tracker()

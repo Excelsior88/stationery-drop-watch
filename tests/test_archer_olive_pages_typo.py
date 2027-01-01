@@ -31,10 +31,10 @@ class ArcherOlivePagesTypoTests(unittest.TestCase):
             expected = f"The Writer's Desk | Notebook · A5: 192 Pages / {ruling}"
             for spelling in (expected, expected.replace("Pages", "Pags")):
                 self.assertEqual(site.display_title(spelling), expected)
-            self.assertIn(by_url[url]["title"], (expected, expected.replace("Pages", "Pags")))
-        shown = {row["url"]: row["title"] for row in site.stock["products"] if row["url"] in (DOT, BLANK)}
-        self.assertEqual(shown[DOT], "The Writer's Desk | Notebook · A5: 192 Pages / Dot Grid")
-        self.assertEqual(shown[BLANK], "The Writer's Desk | Notebook · A5: 192 Pages / Blank")
+        shown = {r["url"]: r for r in site.stock["products"]}
+        for url in (DOT, BLANK):
+            title = by_url[url].get("title")
+            self.assertEqual(shown[url].get("title"), site.display_title(title) if title else title)
 
     def test_checker_matches_the_variant_id_not_the_title(self):
         js = {"title": "The Writer's Desk | Notebook", "tags": [], "variants": [{
@@ -54,11 +54,12 @@ class ArcherOlivePagesTypoTests(unittest.TestCase):
             self.assertNotIn("192 Pags", doc, slug)
         everyday_brand = site.build_everyday_brand("archerandolive")[1]
         self.assertNotIn("192 Pags", everyday_brand)
-        self.assertIn("192 Pages", site.build_group(groups[site.DOTGRID_SLUG], None)[1])
-        self.assertIn("192 Pages", site.build_group(groups[site.AO_SLUG], None)[1])
-        self.assertIn("192 Pages", everyday_brand)
-        self.assertIn(DOT, site.build_group(groups[site.DOTGRID_SLUG], None)[1])
-        self.assertIn(BLANK, everyday_brand)
+        rows = {r["url"]: r for r in site.stock["products"]}
+        for url, page in ((DOT, site.build_group(groups[site.DOTGRID_SLUG])[1]),
+                          (DOT, site.build_group(groups[site.AO_SLUG])[1]), (BLANK, everyday_brand)):
+            row = rows[url]
+            self.assertIn(site.E(row.get("title") or row["label"]), page)
+            self.assertEqual(f'href="{site.E(url)}"' in page, not row.get("gone_confirmed", False))
 
 
 if __name__ == "__main__":

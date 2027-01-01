@@ -1,11 +1,12 @@
 """Dec 26 2026 recheck PR 2: R3, R4, R5, R6, R7, and SDW-20."""
-import os
 import subprocess
 import sys
 import time
 import unittest
 import urllib.request
 from pathlib import Path
+
+from browser_env import browser_env
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -96,15 +97,8 @@ class StickyHeaderSourceTests(unittest.TestCase):
 
 
 class BrowserRecheckTests(unittest.TestCase):
-    def _chrome_ready(self):
-        chrome = "/usr/local/bin/google-chrome"
-        return Path(chrome).exists() and Path("/tmp/qa-browser/node_modules/puppeteer-core").exists()
-
     def test_browser_covers_r3_through_sdw20(self):
-        if not self._chrome_ready():
-            self.skipTest("Chrome or puppeteer-core is not available")
-        env = os.environ.copy()
-        env["NODE_PATH"] = "/tmp/qa-browser/node_modules"
+        env = browser_env(self)
         env["SITE_ORIGIN"] = "http://127.0.0.1:8797"
         server = subprocess.Popen(
             [sys.executable, "-m", "http.server", "8797", "--bind", "127.0.0.1"],

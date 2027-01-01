@@ -9,6 +9,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from reviewed_urls import reviewed_url
+
 import scripts.checker as checker
 import scripts.build_site as site
 
@@ -52,14 +54,21 @@ class BaumExactVariantTests(unittest.TestCase):
         self.assertNotIn(MEGA, urls)
         self.assertNotIn(OMOI, urls)  # MIDORI rows were removed on Nov 19, 2026
         baum = next(s for s in self.cfg["stores"] if s["id"] == "baum")
-        weeks = [p for p in baum["products"] if "weeks-colors-english?variant=" in p["url"]]
-        mega = [p for p in baum["products"] if "weeks-mega-english?variant=" in p["url"]]
-        self.assertEqual(len(weeks), 11)
-        self.assertEqual(len(mega), 7)
-        self.assertEqual(len({p["variant_id"] for p in weeks + mega}), 18)
-        lei = next(p for p in weeks if p["variant_id"] == 43546076676163)
-        self.assertEqual(lei["canonical"], "weeks-va-leicester")
-        self.assertEqual(lei["url"], LEICESTER)
+        by_url = {p["url"]: p for p in baum["products"]}
+        variants = {
+            AGG: (43546059636803, 43545928269891, 43546082246723, 43546076676163, 43545982435395,
+                  43546058817603, 43546062159939, 43546068385859, 43733001928771, 43546089291843,
+                  43546093191235),
+            MEGA: (43546097352771, 43546097385539, 43546097418307, 43546097451075,
+                   43546097483843, 43546097647683, 67668417904707),
+        }
+        for base, ids in variants.items():
+            expected = {reviewed_url(f"{base}?variant={vid}"): vid for vid in ids}
+            handles = {url.split("?")[0] for url in expected} | {base}
+            actual = {url: row.get("variant_id") for url, row in by_url.items()
+                      if url.split("?")[0] in handles}
+            self.assertEqual(actual, expected)
+        self.assertEqual(by_url[reviewed_url(LEICESTER)]["canonical"], "weeks-va-leicester")
         official = next(p for s in self.cfg["stores"] if s["id"] == "1101" for p in s["products"] if p.get("source_key") == "wb27_colorscyellow")
         self.assertEqual(official["canonical"], "weeks-canaria-yellow")
         self.assertEqual(official["type"], "Weeks")

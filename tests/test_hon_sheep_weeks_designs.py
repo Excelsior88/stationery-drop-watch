@@ -9,6 +9,8 @@ import json
 import unittest
 from pathlib import Path
 
+from reviewed_urls import reviewed_shops, reviewed_url
+
 import scripts.build_site as site
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -129,21 +131,22 @@ class HonSheepWeeksDesignsTests(unittest.TestCase):
 
     def test_verified_shop_urls_and_conflicts_left_out(self):
         a5 = self._hits("hon-a5-sheep")
-        self.assertEqual({sid: rows[0]["url"] for sid, rows in a5.items()}, A5_SHOPS)
+        self.assertEqual({sid: rows[0]["url"] for sid, rows in a5.items()}, reviewed_shops(A5_SHOPS))
         self.assertTrue(all(len(rows) == 1 for rows in a5.values()))
 
         a6 = self._hits("hon-a6-sheep")
         self.assertEqual(set(a6), set(A6_EN_SHOPS) | {"penboutique"})
         for sid, url in A6_EN_SHOPS.items():
             urls = [p["url"] for p in a6[sid]]
-            self.assertIn(url, urls)
-        self.assertEqual({p["url"] for p in a6["penboutique"]}, {A6_EN_SHOPS["penboutique"], PEN_JP_A6})
-        self.assertIn("Japanese", next(p for p in a6["penboutique"] if p["url"] == PEN_JP_A6)["source_title"])
+            self.assertIn(reviewed_url(url), urls)
+        self.assertEqual({p["url"] for p in a6["penboutique"]},
+                         {reviewed_url(A6_EN_SHOPS["penboutique"]), reviewed_url(PEN_JP_A6)})
+        self.assertIn("Japanese", next(p for p in a6["penboutique"] if p["url"] == reviewed_url(PEN_JP_A6))["source_title"])
 
         once = self._hits("weeks-once-in-spring")
-        self.assertEqual({sid: rows[0]["url"] for sid, rows in once.items()}, ONCE_SHOPS)
+        self.assertEqual({sid: rows[0]["url"] for sid, rows in once.items()}, reviewed_shops(ONCE_SHOPS))
         meteor = self._hits("weeks-meteor-shower")
-        self.assertEqual({sid: rows[0]["url"] for sid, rows in meteor.items()}, METEOR_SHOPS)
+        self.assertEqual({sid: rows[0]["url"] for sid, rows in meteor.items()}, reviewed_shops(METEOR_SHOPS))
 
         urls = [p["url"] for s in self.cfg["stores"] for p in s["products"]]
         self.assertEqual(len(urls), len(set(urls)))
@@ -195,8 +198,9 @@ class HonSheepWeeksDesignsTests(unittest.TestCase):
         # stock.json may still hold rows for listings just removed from stores.json
         # until the next checker run. The build already ignores those URLs.
         self.assertTrue(set(cfg_urls) <= set(saved))
-        for url in NEW_URLS:
-            events = [c for c in self.changes if c["url"] == url]
+        for original in NEW_URLS:
+            url = reviewed_url(original)
+            events = [c for c in self.changes if c["url"] in (original, url)]
             if url in lo_urls:
                 self.assertNotIn(url, saved)
                 self.assertEqual(events, [], url)

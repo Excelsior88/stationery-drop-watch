@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import yaml
 
@@ -25,16 +26,17 @@ def visible(doc):
 
 
 class InkventUnknownWordingTests(unittest.TestCase):
-    def setUp(self):
-        self.rows = [r for r in site.INK_ROWS if r["ink_id"] in INKVENT]
-        self.saved = [r["status"] for r in self.rows]
-
-    def tearDown(self):
-        for row, status in zip(self.rows, self.saved):
-            row["status"] = status
+    def controlled_rows(self):
+        rows = [dict(ink_id=ink, store_id=sid, store=sid, label="Mittens", status="sold_out",
+                     url=f"https://example.test/{sid}/{ink}")
+                for ink in INKVENT for sid in ("atlas", "dromgooles", "penboutique", "goldspot")]
+        self.enterContext(patch.object(site, "INK_ROWS", rows))
+        self.enterContext(patch.object(site, "INK_RETIRED", {}))
+        return rows
 
     def test_current_data_still_names_the_shops_we_could_read(self):
-        cal = [r for r in self.rows if r["ink_id"] == site.INKVENT_CAL]
+        cal = [r for r in site.INK_ROWS if r["ink_id"] == site.INKVENT_CAL
+               and r["ink_id"] not in site.INK_RETIRED]
         shops = {r["store_id"] for r in cal}
         buy = {r["store_id"] for r in cal if r["status"] in site.BUYABLE}
         checked = {r["store_id"] for r in cal if r["status"] != "unknown"}
@@ -49,10 +51,11 @@ class InkventUnknownWordingTests(unittest.TestCase):
             site.check_none_claim("where-to-buy-diamine-inkvent-2026/", doc)
 
     def test_all_unknown_passes_check_none_claim(self):
-        for row in self.rows:
+        rows = self.controlled_rows()
+        for row in rows:
             row["status"] = "unknown"
-        n_cal = len({r["store_id"] for r in self.rows if r["ink_id"] == site.INKVENT_CAL})
-        n_teal = len({r["store_id"] for r in self.rows if r["ink_id"] == site.INKVENT_TEAL})
+        n_cal = len({r["store_id"] for r in rows if r["ink_id"] == site.INKVENT_CAL})
+        n_teal = len({r["store_id"] for r in rows if r["ink_id"] == site.INKVENT_TEAL})
         fname, doc = site.build_inkvent()
         site.check_none_claim(fname, doc)
         text = visible(doc)
@@ -66,7 +69,7 @@ class InkventUnknownWordingTests(unittest.TestCase):
         self.assertIsNone(site._NONE_CLAIM.search(doc))
 
     def test_partial_unknown_counts_only_shops_we_could_check(self):
-        cal = [r for r in self.rows if r["ink_id"] == site.INKVENT_CAL]
+        cal = [r for r in self.controlled_rows() if r["ink_id"] == site.INKVENT_CAL]
         shops = sorted({r["store_id"] for r in cal})
         self.assertGreaterEqual(len(shops), 2)
         unknown = set(shops[: len(shops) // 2])

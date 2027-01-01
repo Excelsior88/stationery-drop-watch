@@ -5,6 +5,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -14,6 +15,11 @@ SLUG = "where-to-buy-diamine-inkvent-2026"
 BANNED = re.compile(r"designphil|midori|traveler|yoseka|pen heaven|appelboom|oblation|pen chalet|amazon\.|amzn\.|[?&]tag=", re.I)
 # JetPens may appear in site-wide Hobonichi link-only notes; it must not be a source on this guide.
 GUIDE_BANNED_SOURCES = re.compile(r"jetpens", re.I)
+
+
+def active_rows():
+    return [r for r in site.INK_ROWS if r["ink_id"] in (site.INKVENT_CAL, site.INKVENT_TEAL)
+            and r["ink_id"] not in site.INK_RETIRED]
 
 
 def doc():
@@ -74,8 +80,7 @@ class InkventGuideTests(unittest.TestCase):
     def test_every_shop_is_on_diamines_own_list_and_statuses_are_live(self):
         diamine_shops = set(site.INK_CFG["brands"]["diamine"]["shops"])
         html = doc()
-        rows = [r for r in site.INK_ROWS if r["ink_id"] in (site.INKVENT_CAL, site.INKVENT_TEAL)]
-        self.assertTrue(rows)
+        rows = active_rows()
         self.assertTrue({r["store_id"] for r in rows} <= diamine_shops)
         cal = [r for r in rows if r["ink_id"] == site.INKVENT_CAL]
         for r in cal:
@@ -83,6 +88,10 @@ class InkventGuideTests(unittest.TestCase):
         shops = {r["store_id"] for r in cal}
         checked = {r["store_id"] for r in cal if r["status"] != "unknown"}
         buy = {r["store_id"] for r in cal if r["status"] in site.BUYABLE}
+        if not shops:
+            self.assertIn("aren't checking this calendar", visible(html))
+            self.assertNotIn(f"#ink-{site.INKVENT_CAL}", html)
+            return
         if not checked:
             claim = site._inkvent_could_not_check(len(shops))
         elif buy:
@@ -100,7 +109,7 @@ class InkventGuideTests(unittest.TestCase):
         not_listed = len(re.findall(r'<td data-label="[^"]+"><span class="muted small">Not listed</span></td>', html))
         links = len(re.findall(r'aria-label="[^"]+ · [^"]+ at [^"]+"', html))
         self.assertEqual(not_listed + links,
-                         25 * len({r["store_id"] for r in site.INK_ROWS if r["ink_id"] == site.INKVENT_TEAL}))
+                         25 * len({r["store_id"] for r in active_rows() if r["ink_id"] == site.INKVENT_TEAL}))
 
     def test_pigment_and_pen_care_lines_are_sourced(self):
         html = doc()
@@ -124,7 +133,25 @@ class InkventGuideTests(unittest.TestCase):
         self.assertNotIn("delayed dealer", text)
         self.assertNotIn("first-ever pigment", text.lower())
         self.assertNotIn("first ever pigment", text.lower())
-        self.assertIn("calendar at 4 shops, Teal bottles at 5", text.replace("\xa0"," "))
+        cal = {r["store_id"] for r in active_rows() if r["ink_id"] == site.INKVENT_CAL}
+        teal = {r["store_id"] for r in active_rows() if r["ink_id"] == site.INKVENT_TEAL}
+        if cal:
+            self.assertIn(f"calendar at {len(cal)} shops", text.replace("\xa0", " "))
+        if teal:
+            self.assertIn(f"Teal bottles at {len(teal)}", text.replace("\xa0", " "))
+
+    def test_retired_and_absent_calendar_never_report_a_zero_shop_sellout(self):
+        last = dict(ink_id=site.INKVENT_CAL, store_id="atlas", status="sold_out",
+                    store="Atlas", url="https://example.test/last-calendar")
+        for rows, retired in (([last], {site.INKVENT_CAL: {}}), ([], {})):
+            with self.subTest(rows=rows), patch.object(site, "INK_ROWS", rows), \
+                    patch.object(site, "INK_RETIRED", retired):
+                html = doc()
+                self.assertIn("aren't checking this calendar", visible(html))
+                self.assertNotIn(last["url"], html)
+                self.assertNotIn("0 shops", html)
+                self.assertNotIn("The table above lists each shop", html)
+                self.assertNotIn(f"#ink-{site.INKVENT_CAL}", html)
 
 
 if __name__ == "__main__":

@@ -65,15 +65,17 @@ async function run() {
   try {
     const page = await browser.newPage();
     await page.setViewport({ width: 1280, height: 900 });
-    await page.goto(base + "/limited-edition-fountain-pen-ink/", { waitUntil: "networkidle0" });
+    await page.goto(base + "/limited-edition-fountain-pen-ink/", { waitUntil: "load" });
+    await page.waitForFunction(() => !!window.DropWatchFilters);
     const shops = await page.$$eval("[data-filter=store] option", (opts) => opts.map((o) => o.value).filter(Boolean));
-    check("ink tracker lists 16 shops", shops.length === 16, JSON.stringify(shops));
-
     const start = await snapshot(page);
+    const expectedShops = [...new Set(start.cards.flatMap(c => parseFacets(c.facets).map(l => l.s)))].sort();
+    check("ink shop options cover the listing facets", expectedShops.length > 0 &&
+      JSON.stringify([...shops].sort()) === JSON.stringify(expectedShops), JSON.stringify(shops));
     const allIds = start.cards.map((c) => c.id).sort();
 
     for (const store of shops) {
-      await page.goto(base + "/limited-edition-fountain-pen-ink/", { waitUntil: "networkidle0" });
+      await page.goto(base + "/limited-edition-fountain-pen-ink/", { waitUntil: "load" });
       await applyStoreStatus(page, store);
       let state = await snapshot(page);
       const want = expectedShown(start.cards, store, "in_stock");
@@ -89,17 +91,17 @@ async function run() {
         }
       }
 
-      await page.goto(base + "/limited-edition-fountain-pen-ink/?store=" + store + "&status=in_stock", { waitUntil: "networkidle0" });
+      await page.goto(base + "/limited-edition-fountain-pen-ink/?store=" + store + "&status=in_stock", { waitUntil: "load" });
       state = await snapshot(page);
       check(store + " direct URL cards", JSON.stringify(state.shown) === JSON.stringify(want), JSON.stringify({ got: state.shown, want }));
 
-      await page.reload({ waitUntil: "networkidle0" });
+      await page.reload({ waitUntil: "load" });
       state = await snapshot(page);
       check(store + " reload cards", JSON.stringify(state.shown) === JSON.stringify(want), JSON.stringify({ got: state.shown, want }));
 
-      await page.goto(base + "/limited-edition-fountain-pen-ink/", { waitUntil: "networkidle0" });
+      await page.goto(base + "/limited-edition-fountain-pen-ink/", { waitUntil: "load" });
       await applyStoreStatus(page, store);
-      await page.goto(base + "/limited-edition-fountain-pen-ink/", { waitUntil: "networkidle0" });
+      await page.goto(base + "/limited-edition-fountain-pen-ink/", { waitUntil: "load" });
       await page.goBack();
       await page.waitForFunction((sid) => location.search.includes("store=" + sid), {}, store);
       state = await snapshot(page);
@@ -109,7 +111,7 @@ async function run() {
       state = await snapshot(page);
       check(store + " forward restores unfiltered cards", JSON.stringify(state.shown) === JSON.stringify(allIds), JSON.stringify(state.shown));
 
-      await page.goto(base + "/limited-edition-fountain-pen-ink/?store=" + store + "&status=in_stock", { waitUntil: "networkidle0" });
+      await page.goto(base + "/limited-edition-fountain-pen-ink/?store=" + store + "&status=in_stock", { waitUntil: "load" });
       await page.click("[data-filter=reset]");
       await page.waitForFunction(() => !location.search);
       state = await snapshot(page);

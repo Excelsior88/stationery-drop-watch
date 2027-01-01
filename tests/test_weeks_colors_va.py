@@ -10,6 +10,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from reviewed_urls import reviewed_url
+
 import scripts.checker as checker
 import scripts.build_site as site
 
@@ -153,7 +155,7 @@ class WeeksColorsVaTests(unittest.TestCase):
             self.assertEqual(set(found[cid]), set(urls))
             for sid, url in urls.items():
                 row = found[cid][sid]
-                self.assertEqual(row["url"], url)
+                self.assertEqual(row["url"], reviewed_url(url))
                 self.assertEqual(row["type"], "Weeks")
                 self.assertNotIn("mega", row["url"])
             self.assertEqual(found[cid]["1101"]["source_key"], KEYS[cid])
@@ -177,6 +179,7 @@ class WeeksColorsVaTests(unittest.TestCase):
             (URLS[WELCOME]["bobo"], "2026-10-25T21:40:57+00:00", "2026-12-01T21:17:52+00:00"),
             (URLS[LEICESTER]["bobo"], "2026-10-25T21:41:00+00:00", "2026-12-01T21:17:55+00:00"),
         ):
+            url = reviewed_url(url)
             self.assertEqual(saved[url]["first_seen"], seen)
             self.assertGreaterEqual(saved[url]["status_since"], seen)
             # Live status can move after later checker runs, including "unknown" when a shop cannot be read.

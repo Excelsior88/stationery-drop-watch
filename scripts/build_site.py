@@ -7906,8 +7906,9 @@ def _inkvent_could_not_check(n):
 def build_inkvent():
     fname = INKVENT_SLUG + "/"
     d = INKVENT_DATA
-    cal = [r for r in INK_ROWS if r["ink_id"] == INKVENT_CAL]
-    teal = [r for r in INK_ROWS if r["ink_id"] == INKVENT_TEAL]
+    # On the retirement run the last observation is still in the snapshot.
+    cal = [] if INKVENT_CAL in INK_RETIRED else [r for r in INK_ROWS if r["ink_id"] == INKVENT_CAL]
+    teal = [] if INKVENT_TEAL in INK_RETIRED else [r for r in INK_ROWS if r["ink_id"] == INKVENT_TEAL]
     last = time_tag(INK_STOCK["run_finished"])
     diamine_read = time_tag(d["diamine_read_at"])
     cal_order, cal_by = _inkvent_shop_order(cal)
@@ -7971,7 +7972,9 @@ def build_inkvent():
     if cal_checked:
         sold_n = sum(cal_by[x][0]["status"] == "sold_out" for x in cal_by)
         tip_split = f" Right now the calendar is sold out at {sold_n} of {n_cal} shops and available at {len(cal_buy)}."
-    if cal_by and not cal_checked:
+    if not cal_by:
+        cal_answer = "We aren't checking this calendar right now."
+    elif not cal_checked:
         cal_answer = _inkvent_could_not_check(n_cal) + "."
     elif cal_buy:
         cal_answer = f"{len(cal_buy)} of the {n_cal} shops we check had it in stock or on preorder: {names_and(cal_buy)}."
@@ -7981,9 +7984,9 @@ def build_inkvent():
         cal_answer = f"none of the {n_cal} shops we check had it in stock or on preorder."
     faq = [
         ("Where can I buy the Diamine Inkvent 2026 calendar?",
-         f"At the shops on Diamine's retailer list, or at Diamine's own UK shop. At our last check ({fmt_et(INK_STOCK['run_finished'])}), "
-         + cal_answer
-         + " The table above lists each shop."),
+         "At the shops on Diamine's retailer list, or at Diamine's own UK shop. "
+         + (f"At our last check ({fmt_et(INK_STOCK['run_finished'])}), {cal_answer} The table above lists each shop."
+            if cal_by else cal_answer)),
         ("What is in the Diamine Inkvent 2026 calendar?",
          "Diamine's page says 24 bottles of 12 ml ink, one 30 ml bottle, a swatch card set and a collectable pin. All 25 colors are new to Diamine's range, in standard, sheen, extreme sheen, scented, shimmer, shimmer and sheen, shimmer and scent, chameleon, pigment, pigment shimmer and pigment chameleon types."),
         ("Are the Inkvent inks waterproof?",
@@ -7999,6 +8002,13 @@ def build_inkvent():
     faq_html = "".join(
         f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a).replace(E(checked_at), time_tag(INK_STOCK["run_finished"]), 1)}</p></details>' for q, a in faq)
     desc = (f"Where to buy the Diamine Inkvent 2026 calendar ({n_cal} shops) and Teal 50 ml bottles ({n_teal} shops): live stock, what's inside and pen care.")
+    if not cal_by or not teal_by:
+        desc = "Where to buy Diamine Inkvent 2026, what's inside the calendar, Teal Edition bottles and pen care."
+    coverage = ", ".join(part for part in (
+        f"calendar at {n_cal} shops" if cal_by else "calendar not currently tracked",
+        f"Teal bottles at {n_teal}" if teal_by else "Teal bottles not currently tracked"))
+    tracker_tip = (f' The <a href="{INK_SLUG}/#ink-{INKVENT_CAL}">ink tracker</a> shows every shop side by side.'
+                   if cal_by else "")
     guide_updated(build_inkvent)  # records the template date that guide_modified() and the sitemap read
     published = INKVENT_PUBLISHED
     modified = max(published, article_modified(build_inkvent, INK_STOCK.get("run_finished")))
@@ -8037,7 +8047,7 @@ def build_inkvent():
     body = f"""
 <article class="prose guide">
 {crumbs(("guides/", "Guides"), (fname, "Where to buy Diamine Inkvent 2026"))}
-{eyebrow("Guide", "Diamine Inkvent 2026", f"calendar at {n_cal} shops, Teal bottles at {n_teal}")}
+{eyebrow("Guide", "Diamine Inkvent 2026", coverage)}
 <h1>Where to buy Diamine Inkvent 2026</h1>
 <p class="lede">{ink_lead}</p>
 {guide_meta_html("Inks", INKVENT_PUBLISHED, guide_updated(build_inkvent), "", INK_SLUG + "/", "Limited-edition ink restock tracker")}
@@ -8074,7 +8084,7 @@ def build_inkvent():
 <section class="card" id="tips">
   <h2>How do you catch an Inkvent restock?</h2>
   <ul>
-    <li><strong>Check more than one shop.</strong> When one shop sells out, another often still has it.{tip_split} The <a href="{INK_SLUG}/#ink-{INKVENT_CAL}">ink tracker</a> shows every shop side by side.</li>
+    <li><strong>Check more than one shop.</strong> When one shop sells out, another often still has it.{tip_split}{tracker_tip}</li>
     <li><strong>Watch for preorders.</strong>{" Cult Pens' calendar listing is on preorder at our last check." if pbuy_cal else ""} We count preorders as available. A preorder isn't a delivery date, so read the shop's page.</li>
     <li><strong>Don't mistake "not yet on sale" for sold out.</strong> A shop can put a page up before it takes orders.</li>
     <li><strong>Get our alerts.</strong> We check about every 30 minutes and send a free email when a tracked ink comes back. <a href="#alerts">Sign up above</a>; Limited-edition inks is already ticked.</li>
