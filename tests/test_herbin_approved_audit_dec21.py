@@ -31,12 +31,35 @@ class HerbinApprovedAuditDec21Tests(unittest.TestCase):
             self.assertIn("permanent", f["rejected_reason"])
         self.assertFalse(any(f["status"] == "approved" and f.get("brand") == "herbin" for f in self.pending))
 
-    def test_the_60_herbin_rows_rejected_by_the_pending_audit_stay_rejected(self):
-        # Dec 21, 2026: PR #290 (pending-ink audit) rejected these 60 Herbin rows, so none is "pending" any more.
-        herbin = [f for f in self.pending if f.get("brand") == "herbin" and "approved_into" not in f and not f.get("ledger_only")]
+    def assert_herbin_audit(self, rows):
+        # PR #290 audited a fixed cohort. Daily discovery keeps adding new candidates.
+        audited = [f for f in rows if f.get("brand") == "herbin" and f.get("rejected_at") == "2026-12-21"]
+        herbin = [f for f in audited if "approved_into" not in f and not f.get("ledger_only")]
         self.assertEqual(len(herbin), 60)
-        self.assertTrue(all(f["status"] == "rejected" for f in herbin))
-        self.assertFalse(any(f["status"] == "pending" for f in self.pending))
+        self.assertEqual(len({f["id"] for f in herbin}), 60)
+        for f in herbin:
+            self.assertEqual(f["status"], "rejected", f["id"])
+
+        # Catch a second, requeued copy even if it has a new ID or variant query.
+        ids = {f["id"] for f in audited}
+        urls = {f["url"].split("?")[0] for f in audited}
+        for f in rows:
+            if f["status"] == "pending":
+                self.assertNotIn(f["id"], ids)
+                self.assertNotIn(f["url"].split("?")[0], urls)
+
+    def test_the_60_herbin_rows_rejected_by_the_pending_audit_stay_rejected(self):
+        self.assert_herbin_audit(self.pending)
+
+    def test_new_discovery_is_allowed_but_requeueing_an_audited_ink_is_not(self):
+        new = dict(id="new", brand="sailor", status="pending", url="https://example.test/new")
+        for brand in ("sailor", "herbin"):
+            with self.subTest(brand=brand):
+                self.assert_herbin_audit([*self.pending, dict(new, brand=brand)])
+        old = next(f for f in self.pending if f.get("brand") == "herbin" and f.get("rejected_at") == "2026-12-21")
+        for duplicate in (dict(new, id=old["id"]), dict(new, url=old["url"].split("?")[0] + "?variant=123")):
+            with self.subTest(duplicate=duplicate), self.assertRaises(AssertionError):
+                self.assert_herbin_audit([*self.pending, duplicate])
 
     def test_every_removed_listing_is_remembered_so_discovery_cannot_requeue_it(self):
         seen = load("data/inks/discovery.json")["seen"]
