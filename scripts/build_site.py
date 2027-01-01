@@ -1410,7 +1410,7 @@ SIGNUP_LABELS = {
 
 ITEM_BAR_LINE = "Instant alerts or 8:30 PM ET daily roundup · up to 10 items with instant alerts"
 TRACKER_BAR_LINE = "Whole trackers only · Instant alerts or 8:30 PM ET daily roundup"
-ITEM_HINT = "Pick whole trackers, or click Add to watchlist on up to 10 products to get instant alerts for just those items."
+ITEM_HINT = "Pick whole trackers, or get instant alerts for up to 10 items. Choose Add to watchlist on each product, then Finish alert setup."
 TRACKER_HINT = "Pick whole trackers for restock emails. This page uses whole-tracker alerts."
 
 def item_tracker_link(fname, body):
@@ -1502,7 +1502,8 @@ def signup(kind="alerts", label=None, note=None, kicker=TAGLINE, preselect=None,
         <p class="item-watch-count" aria-live="polite">0 of 10 selected · Alerts still need setup</p>
         <ul class="item-watch-chips" aria-label="Draft watchlist"></ul>
         <p class="item-watch-limit" hidden>You can watch up to 10 items at once. Remove one to add another.</p>
-        <p class="item-watch-draft-note">New subscribers must confirm by email. Already subscribed? <a href="/api/email-prefs">Manage existing alerts</a> to save your draft.</p>
+        <p class="item-watch-draft-note"><strong>New here?</strong> Enter your email, choose <strong>Notify me</strong> and confirm by email.</p>
+        <p class="item-watch-draft-note"><strong>Already subscribed?</strong> <a href="/api/email-prefs">Manage existing alerts</a>. Open the emailed link in this browser, check the items you want, choose <strong>Add reviewed draft items</strong>, then <strong>Save</strong>.</p>
         <button type="button" class="item-watch-clear">Clear list</button>
       </div>
       <input type="hidden" name="item" value="">

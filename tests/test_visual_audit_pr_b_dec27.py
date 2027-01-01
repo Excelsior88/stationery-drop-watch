@@ -184,7 +184,7 @@ process.stdout.write(JSON.stringify({
         self.assertIn(".badge.restock-count{", CSS)
         self.assertIn(".stock td.shop-action a,a.shop-action,.compare-shops a.shop-action{color:var(--accent);font-weight:700;text-decoration:underline;", CSS)
         self.assertIn('content:" \\2192"', CSS)
-        self.assertIn('btn.textContent = on ? "On watchlist"', APP)
+        self.assertIn('btn.textContent = on ? "In draft"', APP)
         self.assertIn('class="alert-item-btn"', EVERYDAY)
         self.assertIn(">Shop</a>", BRAND)
         self.assertIn('class="btn"', PREFS)

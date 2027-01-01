@@ -46,7 +46,7 @@ class KitSignup(unittest.TestCase):
         self.assertNotIn("buttondown", doc.lower())
         self.assertIn("Dot grid journals", doc)
         self.assertIn("Limited-edition inks", doc)
-        self.assertIn("Pick whole trackers, or click Add to watchlist on up to 10 products to get instant alerts for just those items.", doc)
+        self.assertIn("Pick whole trackers, or get instant alerts for up to 10 items. Choose Add to watchlist on each product, then Finish alert setup.", doc)
         self.assertIn("What would you like to watch?", doc)
         self.assertIn("How often should we email you?", doc)
         self.assertIn("Manage existing alerts", doc)

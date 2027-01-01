@@ -476,24 +476,41 @@
       const idle = btn.getAttribute("data-alert-text") || "Add to watchlist";
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       const label = btn.getAttribute("data-alert-label") || id;
-      btn.setAttribute("aria-label", on ? "On watchlist: " + label : idle + ": " + label);
+      btn.textContent = on ? "In draft" : idle;
+      // Some design pages have a separate button for each edition.
+      if (on && idle !== "Add to watchlist") btn.textContent += ": " + label;
+      btn.setAttribute("aria-label", (on ? "In draft" : idle) + ": " + label);
       if (on) btn.setAttribute("aria-disabled", "true");
       else btn.removeAttribute("aria-disabled");
       btn.classList.toggle("is-added", on);
-      btn.textContent = on ? "On watchlist" : idle;
-      const extra = Array.from(btn.parentElement.querySelectorAll(".watch-remove-inline"))
-        .find(el => el.getAttribute("data-remove-item") === id);
-      if (on && !extra) {
+      // Keep the next step by the item, even after filtering or restoring a draft.
+      let setup = btn.nextElementSibling;
+      if (!setup || !setup.classList.contains("watch-setup")) setup = null;
+      if (!on) {
+        if (setup) setup.remove();
+        return;
+      }
+      if (!setup) {
+        setup = document.createElement("span");
+        setup.className = "watch-setup";
+        const count = document.createElement("span");
+        count.className = "watch-setup-count";
+        const finish = document.createElement("a");
+        finish.className = "watch-finish";
+        finish.href = "#alerts";
+        finish.textContent = "Finish alert setup";
         const remove = document.createElement("button");
         remove.type = "button";
         remove.className = "watch-remove-inline";
         remove.setAttribute("data-remove-item", id);
         remove.setAttribute("aria-label", "Remove " + label + " from watchlist");
         remove.textContent = "Remove";
-        btn.after(remove);
-      } else if (!on) {
-        if (extra) extra.remove();
+        setup.append(count, finish, remove);
+        btn.after(setup);
       }
+      const n = watchedItems.length;
+      setup.querySelector(".watch-setup-count").textContent =
+        n + (n === 1 ? " item" : " items") + (draftScope === "draft" ? " selected \u00b7 Alerts still need setup" : " in draft");
     });
   }
   function syncDraftBar() {
@@ -1800,15 +1817,16 @@
       const cadence = picked && picked.value === "daily" ? "Daily roundup" : "Instant alerts";
       summary.textContent = (names.length ? names.join(", ") : "No trackers picked") + " \u00b7 " + cadence;
     };
-    const confirmNear = (btn, msg) => {
+    const confirmNear = (btn, msg, announceOnly = false) => {
       if (!btn) return;
       let note = btn.parentElement && btn.parentElement.querySelector(".watch-confirm");
       if (!note) {
         note = document.createElement("span");
         note.className = "watch-confirm";
         note.setAttribute("role", "status");
-        btn.after(note);
+        btn.parentElement.append(note);
       }
+      note.classList.toggle("sr", announceOnly);
       note.textContent = msg;
     };
     const addWatchedItem = (item, label, btn) => {
@@ -1830,7 +1848,7 @@
       saveDraftWatch();
       draftScope = "draft";
       renderWatch();
-      confirmNear(btn, "Added to draft watchlist.");
+      confirmNear(btn, "Added to draft watchlist. Choose Finish alert setup when ready.", true);
       const box = document.getElementById("alerts");
       const disclosure = box && box.querySelector("details.signup-disclosure");
       if (disclosure) disclosure.open = true;
@@ -1838,16 +1856,12 @@
     const removeWatchedItem = (item, fromEl) => {
       const idx = watchedItems.findIndex(it => it.id === item);
       if (idx < 0) return;
-      const original = fromEl && fromEl.parentElement &&
-        Array.from(fromEl.parentElement.querySelectorAll("[data-alert-item]"))
-          .find(el => el.getAttribute("data-alert-item") === item);
+      const setup = fromEl && fromEl.closest(".watch-setup");
+      const original = setup && setup.previousElementSibling;
       watchedItems.splice(idx, 1);
       saveDraftWatch();
-      document.querySelectorAll("[data-alert-item]").forEach(btn => {
-        if ((btn.getAttribute("data-alert-item") || "") !== item) return;
-        const note = btn.parentElement && btn.parentElement.querySelector(".watch-confirm");
-        if (note) note.remove();
-      });
+      // Any previous "list is full" notice is now out of date.
+      document.querySelectorAll(".watch-confirm").forEach(note => note.remove());
       renderWatch();
       const next = (original && original.isConnected && original)
         || Array.from(document.querySelectorAll("[data-alert-item]")).find(el => el.getAttribute("data-alert-item") === item)
@@ -1915,6 +1929,12 @@
       const box = document.getElementById("alerts");
       if (!box) return;
       ev.preventDefault();
+      // Only the explicit item action selects the draft. Ordinary alerts links
+      // preserve the reader's tracker choice, including daily delivery.
+      if (link.classList.contains("watch-finish") && watchedItems.length && draftScope !== "draft") {
+        draftScope = "draft";
+        renderWatch();
+      }
       const menu = link.closest("details.nav-menu");
       if (menu) menu.open = false;
       const disclosure = box.querySelector("details.signup-disclosure");
