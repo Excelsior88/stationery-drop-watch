@@ -62,7 +62,7 @@ class KitSignup(unittest.TestCase):
         self.assertIn('id="alerts-cadence-instant" checked>', doc)
         self.assertIn('name="cadence" value="daily" id="alerts-cadence-daily">', doc)
         self.assertIn("Instant alerts", doc)
-        self.assertIn("Every restock, right away", doc)
+        self.assertIn("After we verify a matching restock", doc)
         self.assertIn("Daily roundup", doc)
         self.assertIn("8:30 PM ET", doc)
         self.assertIn("One evening email on days your trackers have restocks", doc)

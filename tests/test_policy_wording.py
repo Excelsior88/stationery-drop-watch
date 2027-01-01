@@ -15,7 +15,7 @@ NOTE = (
 )
 ALERTS_FAQ = (
     "Sign up with your email and we'll send a confirmation link. Once you confirm, you'll get free restock emails for the trackers you pick: Hobonichi, dot grid journals, limited-edition inks, everyday notebooks, Field Notes and Tomoe River planners. "
-    "You choose Instant alerts (every restock right away, which can mean multiple emails per day when items drop) or Daily roundup (once-a-day evening roundup at 8:30 PM ET: a single email covering only the trackers you picked, with what's still in stock and what's already sold out). "
+    "With Instant alerts, we email you after we detect and verify a matching restock. You may get several emails in a day. Items can sell out between checks or before we can send an alert. The Daily roundup is one email at 8:30 PM ET on days your chosen trackers have restocks. It shows what's still in stock and what's already sold out. "
     "You can switch later from a link in a restock email. "
     "We also send an occasional update when we add a tracker or release something new. "
     "Ink restocks also show on the inks page. "
@@ -111,11 +111,34 @@ class PolicyWordingTests(unittest.TestCase):
             self.assertIn("confirmation link", text)
             self.assertIn("occasional update", text)
 
+    def test_alert_limits_and_shop_links_are_clear(self):
+        privacy = html_of(site.build_privacy())
+        self.assertIn("after we detect and verify a matching restock", privacy)
+        self.assertIn("sell out between checks", privacy)
+        self.assertIn("If browser storage is blocked", privacy)
+        self.assertNotIn("every restock right away", privacy)
+        shops = html_of(site.build_for_shops())
+        self.assertIn("Active listings link directly", shops)
+        self.assertIn("remove the link while we review", shops)
+        self.assertIn("automated buying", shops)
+        self.assertNotIn("the moment we confirm", html_of(site.build_follow()))
+        self.assertIn("Tracker alerts · Instant or 8:30 PM ET daily roundup",
+                      html_of(site.build_follow()))
+
+    def test_product_totals_separate_link_only_groups(self):
+        group = next(g for g in site.GROUPS if g["slug"] == site.DOTGRID_SLUG)
+        doc = html_of(site.build_group(group))
+        checked = {site.listing_group_id(l) for l in site.group_listings(group)}
+        links = {site.listing_group_id(l) for l in site.link_listings(group["match"])}
+        self.assertTrue(links - checked)
+        self.assertIn(f"{len(links | checked)} products in total. We check stock for "
+                      f"{len(checked)} and list {len(links - checked)} by link only.", doc)
+
     def test_privacy_discloses_confirmation_tpt_and_github(self):
         doc = html_of(site.build_privacy())
         text = html.unescape(re.sub(r"<[^>]+>", " ", doc))
-        self.assertIn("updated Dec 31, 2026", text)
-        self.assertEqual(site.STATIC_LASTMOD["privacy/"], "2026-12-31")
+        self.assertIn("updated Jan 1, 2027", text)
+        self.assertEqual(site.STATIC_LASTMOD["privacy/"], "2027-01-01")
         self.assertIn("Instant alerts", text)
         self.assertIn("Daily roundup", text)
         self.assertIn("/api/email-prefs", text)

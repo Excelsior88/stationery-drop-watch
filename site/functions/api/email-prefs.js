@@ -342,7 +342,7 @@ ${overLimit}
   <fieldset><legend>How often</legend>
     <label><input type="radio" name="mode" value="instant"${instantChecked}> Instant alerts</label>
     <label><input type="radio" name="mode" value="daily" id="prefs-cadence-daily"${dailyChecked}${dailyDisabled}> Daily roundup</label>
-    <p class="note item-mode-note" id="item-cadence-note"${trackerNoteHidden}>Item alerts need Instant delivery, so they go out right away when those items restock. Your previous Daily or Instant choice returns when no watched items remain.</p>
+    <p class="note item-mode-note" id="item-cadence-note"${trackerNoteHidden}>Item alerts need Instant delivery. We email you after we verify a matching restock. Your previous Daily or Instant choice returns when no watched items remain.</p>
   </fieldset>
   ${turnstileWidget()}
   <p class="prefs-summary" id="prefs-summary" aria-live="polite">${esc(effectiveSummary(selection))}</p>

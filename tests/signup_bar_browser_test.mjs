@@ -538,7 +538,7 @@ try {
         })()`);
         assert.equal(notes.length, 2, `${pagePath} shows both cadence notes at ${width}`);
         assert.deepEqual(notes.map((n) => n.text), [
-          "Every restock, right away",
+          "After we verify a matching restock",
           "One evening email on days your trackers have restocks",
         ]);
         for (const note of notes) {

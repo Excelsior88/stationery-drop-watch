@@ -1716,7 +1716,7 @@
           detail.hidden = !asking;
           const names = watchedItems.map(it => it.label).join(", ");
           detail.textContent = asking
-            ? ("Choose instant alerts for your saved watchlist (" + names + ") or alerts for the trackers below.")
+            ? ("Resume your saved watchlist (" + names + ") for instant item alerts, or choose whole trackers below.")
             : "";
         }
       }
