@@ -21514,5 +21514,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kitagishi/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2027-01-01T13:53:24+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Shirt Fabric: Graph Plaid (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/#japanese-edition",
+  "from": "sold_out",
+  "to": "in_stock"
  }
 ]
