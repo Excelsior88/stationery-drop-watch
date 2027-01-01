@@ -21343,5 +21343,33 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/#japanese-edition",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2027-01-01T14:22:29+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kitagishi/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-01T14:25:24+00:00",
+  "store_id": "papermouse",
+  "store": "The Paper Mouse",
+  "label": "Weeks cover · minä perhonen: felice (Blue)",
+  "url": "https://www.thepapermouse.com/products/hobonichi-techo-weeks-cover-mina-perhonen-felice-blue",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-01T14:30:49+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Dusty Rose",
+  "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-softcover-pocket-a6-dusty-rose?variant=49927081099507",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
