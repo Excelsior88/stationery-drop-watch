@@ -39,7 +39,7 @@ class HomepageLayoutTests(unittest.TestCase):
         self.assertIn(f"{site.N_STORES} shops · Checked {site.CHECK_FREQ} · Last scan", self.doc)
         self.assertIn(site.tracker_count_label(), self.doc)
         self.assertIn("<summary>How we check stock</summary>", self.doc)
-        self.assertIn('<details class="how-check" id="how-we-check" open>', self.doc)
+        self.assertIn('<details class="how-check" id="how-we-check">', self.doc)
         self.assertIn("listings checked successfully", self.doc)
         self.assertNotIn("We check official stores and independent shops for sold-out Hobonichi planners", self.doc)
         self.assertNotIn("bullet journal", self.doc.lower())

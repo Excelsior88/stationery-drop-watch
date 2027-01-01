@@ -218,7 +218,66 @@ try {
   await page.waitForSelector("#rows article.compare");
   assert.equal(await page.$eval("#f-q", el => el.value), "weeks");
   assert.equal(await page.$("#rows-static"), null);
+  // Product comparisons start compact. Opening a comparison never adds an alert.
+  await open(index.trackers.d.u);
+  const cardId = await page.$eval("#tracker .shop-toggle", button => {
+    const card = button.closest(".compare");
+    card.closest(".fam-block").open = true;
+    return card.id;
+  });
+  const card = "#" + cardId;
+  const toggle = card + " .shop-toggle";
+  const checkComparison = async expanded => {
+    const state = await page.$eval(toggle, button => {
+      const panel = document.getElementById(button.getAttribute("aria-controls"));
+      return {
+        expanded: button.getAttribute("aria-expanded"),
+        visible: !panel.hidden && panel.offsetHeight > 0,
+        rows: !!panel.querySelector("tbody tr"),
+        watched: !!button.closest(".compare").querySelector('.alert-item-btn[aria-pressed="true"]'),
+      };
+    });
+    assert.deepEqual(state, { expanded: String(expanded), visible: expanded, rows: true, watched: false });
+  };
+  await checkComparison(false);
+  await page.focus(toggle);
+  await page.keyboard.press("Enter");
+  await checkComparison(true);
+  await page.keyboard.press("Space");
+  await checkComparison(false);
+
+  // A search exposes matching shops. Clearing it restores the previous view.
+  const filterBy = value => page.$eval('#filters [data-filter="q"]', (input, value) => {
+    input.value = value;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }, value);
+  await filterBy(await page.$eval(card, el => el.dataset.listingFacets.split("|")[5]));
+  await page.waitForSelector(card + " .shop-comparison", { visible: true });
+  await checkComparison(true);
+  await filterBy("");
+  await page.waitForSelector(card + " .shop-comparison", { hidden: true });
+  await checkComparison(false);
+  await open("/");
+  await open(index.trackers.d.u + card);
+  await page.waitForSelector(card + " .shop-comparison", { visible: true });
+  await checkComparison(true);
+
+  // Dynamically loaded products also expose their shop list on demand.
+  await open(index.trackers.h.u);
+  await page.waitForSelector("#rows .shop-toggle");
+  await page.$eval("#rows .shop-toggle", button => {
+    button.closest(".fam-block").open = true;
+    button.click();
+  });
+  await page.waitForSelector("#rows .shop-comparison .compare-shops", { visible: true });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+
   await page.setJavaScriptEnabled(false);
+  await page.goto(origin + index.trackers.d.u);
+  assert.equal(await page.$("#tracker .shop-toggle"), null);
+  await page.click("#tracker .fam-block summary");
+  await page.waitForSelector("#tracker .compare table", { visible: true });
+  assert.ok(await page.$$eval("#tracker .alert-item-btn", buttons => buttons.every(b => !b.offsetHeight)));
   await page.goto(origin + "/reports/2026-11/");
   assert.ok(await page.$$eval(".report .table-wrap", wraps => {
     const wide = wraps.filter(w => w.scrollWidth > w.clientWidth);

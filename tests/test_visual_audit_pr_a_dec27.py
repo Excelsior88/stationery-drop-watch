@@ -1,6 +1,6 @@
 """Visual Audit PR A (Dec 27, 2026): compact mobile filters, sticky Filters panel,
 scroll-locked mobile menu, hash landings below sticky chrome, Tomoe 320px overflow,
-and the homepage How we check stock disclosure open by default.
+and the homepage How we check stock disclosure collapsed by default.
 """
 import unittest
 from pathlib import Path
@@ -19,10 +19,10 @@ COUSIN = (ROOT / "site" / "hobonichi-techo-2027-cousin-a5" / "index.html").read_
 
 
 class VisualAuditPrATests(unittest.TestCase):
-    def test_homepage_how_we_check_starts_open(self):
+    def test_homepage_how_we_check_starts_collapsed(self):
         built = site.build_index()
         for doc in (built, HOME):
-            self.assertIn('<details class="how-check" id="how-we-check" open>', doc)
+            self.assertIn('<details class="how-check" id="how-we-check">', doc)
             self.assertIn("<summary>How we check stock</summary>", doc)
         about = (ROOT / "site" / "about" / "index.html").read_text(encoding="utf-8")
         self.assertNotIn('id="how-we-check"', about)

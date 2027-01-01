@@ -223,7 +223,11 @@ try {
   assert.equal(state.forms, 1);
   assert.equal(state.pills, 6);
   assert.equal(state.cadence, 2);
-  assert.equal(state.howOpen, true, "How we check stock stays open");
+  assert.equal(state.howOpen, false, "How we check stock starts collapsed");
+  await evaluate("document.querySelector('#how-we-check summary').click()");
+  assert.equal((await signupState()).howOpen, true);
+  assert.equal(await evaluate("document.querySelector('#how-we-check .trust').getBoundingClientRect().height > 0"), true);
+  await evaluate("document.querySelector('#how-we-check summary').click()");
   assert.equal(state.title, "Hobonichi, dot grid and ink restock tracker · Drop Watch");
   const collapsedHome = state.height;
 

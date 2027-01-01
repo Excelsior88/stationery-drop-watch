@@ -1,4 +1,4 @@
-"""Dec 12, 2026 (owner t3027u): Trackers dropdown + four links in the desktop header, Follow us in the footer and
+"""Dec 12, 2026 (owner t3027u): Desktop Trackers dropdown with Follow us in the header, footer and
 the mobile Menu, a 2x2 / one-column homepage tracker grid, and the reworded shop-order sentence on /transparency/."""
 import re
 import sys
@@ -27,14 +27,15 @@ class HeaderTests(unittest.TestCase):
     def setUp(self):
         self.home = (ROOT / "site/index.html").read_text()
 
-    def test_desktop_bar_is_a_trackers_dropdown_and_four_links(self):
+    def test_desktop_bar_is_a_trackers_dropdown_and_six_links(self):
         b = bar(self.home)
         drop = re.match(r'<details class="nav-dropdown"><summary>Trackers</summary><div class="nav-dropdown-panel">(.*?)</div></details>(.*)$', b, re.S)
         self.assertIsNotNone(drop, b)
         self.assertEqual(re.findall(r'href="([^"]+)"', drop.group(1)), TRACKERS)
         self.assertEqual(re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>', drop.group(2)),
-                         [("/hobonichi-2027/", "2027 calendar"), ("/guides/", "Guides"), ("/shop/", "Shop"), ("/about/", "About"), ("/#alerts", "Alerts")])
-        self.assertNotIn("/follow/", b)
+                         [("/hobonichi-2027/", "2027 calendar"), ("/guides/", "Guides"), ("/shop/", "Shop"),
+                          ("/follow/", "Follow us"), ("/about/", "About"), ("/#alerts", "Alerts")])
+        self.assertEqual(b.count('href="/follow/"'), 1)
 
     def test_mobile_menu_has_every_link_and_follow_us(self):
         m = menu(self.home)

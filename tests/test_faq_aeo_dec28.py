@@ -122,7 +122,7 @@ class FaqAeoDec28Tests(unittest.TestCase):
         self.assertEqual(found, [("index.html", [HOME_CHECK_Q], [HOME_CHECK_Q])])
         home = dict(self.pages)["index.html"]
         self.assertIn(HOME_CHECK_Q, home)
-        self.assertIn('<details class="how-check" id="how-we-check" open>', home)
+        self.assertIn('<details class="how-check" id="how-we-check">', home)
         title = html.unescape(re.search(r"<title>(.*?)</title>", home).group(1))
         self.assertEqual(title, HOME_TITLE)
 
