@@ -144,6 +144,20 @@ def test_denial_on_second_robots_response_also_overrides_cache(offline, monkeypa
     assert checker.cached_robots_policy(BASE) is None
 
 
+@pytest.mark.parametrize("second", [requests.Timeout(), response(503), response(200, "<html>login")])
+def test_unresolved_challenge_survives_transient_fallback(offline, monkeypatch, second):
+    checker.remember_robots_policy(BASE, 200, ALLOW)
+    monkeypatch.setattr(checker, "CURL_BIN", "mock")
+    fallback = Mock(side_effect=[second])
+    monkeypatch.setattr(checker, "curl_fetch", fallback)
+    offline.side_effect = [response(503, **{"cf-mitigated": "challenge"}), response(503)]
+    assert checker.Host(BASE).robots_paused
+    assert checker.load_robots_cache()[BASE]["access_denied"]
+    assert checker.Host(BASE).robots_paused
+    assert [call.args[0] for call in offline.call_args_list] == [ROBOTS, ROBOTS]
+    fallback.assert_called_once()
+
+
 def test_pause_does_not_clear_a_block_or_recheck_a_dead_link(offline, tmp_path):
     store = dict(id="paper", name="Paper", url=BASE, platform="shopify",
                  products=[dict(label="Pad", type="Notebook", url=URL)])
@@ -178,6 +192,41 @@ def test_only_new_policy_or_explicit_absence_lifts_denial(offline, code, recover
     assert checker.Host(BASE).allowed(URL)
     assert checker.cached_robots_policy(BASE)["status"] == recovery
     assert all(call.args[0] == ROBOTS for call in offline.call_args_list)
+
+
+@pytest.mark.parametrize("first", [
+    response(204), response(451), response(200, "Check your browser"),
+    response(200, "login", **{"Content-Type": "text/html; charset=utf-8"}),
+    response(200, "<script>verify()</script>"),
+    response(200, "User-agent: *\n<html>Check your browser</html>"),
+    response(200, "User-agent: *\nCrawl-delay: 90"),
+])
+def test_every_pause_suspends_an_existing_allow(offline, first):
+    checker.remember_robots_policy(BASE, 200, ALLOW)
+    offline.side_effect = [first, response(503), response(410)]
+    assert checker.Host(BASE).robots_paused
+    assert checker.load_robots_cache()[BASE]["access_denied"] is True
+    assert checker.Host(BASE).robots_paused
+    assert checker.Host(BASE).allowed(URL)
+    assert [call.args[0] for call in offline.call_args_list] == [ROBOTS] * 3
+
+
+@pytest.mark.parametrize("body", ["", "# comment only", "Sitemap: https://paper.example/map.xml", ALLOW])
+def test_valid_robots_200_clears_held_pause(offline, body):
+    offline.side_effect = [response(400), response(200, body), response(503)]
+    assert checker.Host(BASE).robots_paused
+    assert checker.Host(BASE).allowed(URL)
+    assert checker.Host(BASE).robots_source == "cache"
+
+
+def test_legacy_html_cache_cannot_grant_access(offline):
+    legacy = {BASE: dict(fetched_at=checker.now(), status=200, body="<html>Check your browser</html>")}
+    checker.robots_cache_path().write_text(json.dumps(legacy))
+    offline.side_effect = [response(503), response(200, DENY)]
+    assert checker.Host(BASE).robots_paused
+    assert checker.load_robots_cache()[BASE]["access_denied"]
+    live = checker.Host(BASE)
+    assert not live.robots_paused and not live.allowed(URL)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -234,11 +283,24 @@ def run_hold():
     subprocess.run(["bash", "-ec", step["run"]], check=True)
 
 
-@pytest.mark.parametrize("failure", [response(503), requests.Timeout()])
-def test_held_403_survives_a_fresh_checkout_and_transient_error(checkout, offline, monkeypatch, failure):
+PAUSES = [
+    pytest.param(response(403), id="403"),
+    pytest.param(response(400), id="400"),
+    pytest.param(response(200, "<html>Check your browser</html>"), id="html-200"),
+    pytest.param(response(200, **{"cf-mitigated": "challenge"}), id="challenge-200"),
+]
+
+
+@pytest.mark.parametrize("first", PAUSES)
+@pytest.mark.parametrize("failure", [response(503), requests.Timeout(), requests.ConnectionError()],
+                         ids=["503", "timeout", "connection"])
+def test_held_pause_survives_a_fresh_checkout_and_transient_error(
+        checkout, offline, monkeypatch, first, failure):
     scan = checkout
     original = cp.read(cp.ROBOTS)
+    offline.return_value = first
     assert checker.Host(BASE).robots_paused
+    assert checker.load_robots_cache()[BASE] == dict(original[BASE], access_denied=True)
     checker.remember_robots_policy(OTHER, 200, DENY)
     cp.write(scan / cp.STOCK, {"products": [{"status": "unknown"}] * 100})
     cp.write(scan / cp.HISTORY, [{"unpublished": True}])
@@ -267,6 +329,8 @@ def test_held_403_survives_a_fresh_checkout_and_transient_error(checkout, offlin
     with pytest.raises(PermissionError):
         paused.get(URL)
     assert [call.args[0] for call in offline.call_args_list] == [ROBOTS, ROBOTS]
+    assert cp.read(new_cache) == saved
+    checker.curl_fetch.assert_not_called()
 
     # Even if publication is still held, a new real policy lifts the denial.
     monkeypatch.setenv("SDW_ROBOTS_CACHE", str(scan / cp.ROBOTS))
@@ -280,8 +344,10 @@ def test_held_403_survives_a_fresh_checkout_and_transient_error(checkout, offlin
     assert restored[BASE]["body"] == DENY and restored[OTHER] == original[OTHER]
 
 
+@pytest.mark.parametrize("first", PAUSES)
 @pytest.mark.parametrize("denial_at", ["save", "receipt", "after"])
-def test_checkpoint_saves_denials_as_the_scan_progresses(checkout, offline, denial_at):
+def test_checkpoint_saves_denials_as_the_scan_progresses(checkout, offline, denial_at, first):
+    offline.return_value = first
     for path in (cp.STOCK, cp.HISTORY, cp.PENDING):
         cp.write(path, {"checkpoint": True})
     for phase in ("save", "receipt", "after"):

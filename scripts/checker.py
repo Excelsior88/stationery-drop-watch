@@ -425,6 +425,24 @@ def load_robots_cache(path=None):
     return doc if isinstance(doc, dict) else {}
 
 
+def usable_robots_body(text):
+    """An empty or comments-only file is valid. A login page is not a policy."""
+    if not isinstance(text, str):
+        return False
+    has_content = has_directive = False
+    for raw in text.lstrip("\ufeff").splitlines():
+        line = raw.partition("#")[0].strip()
+        if not line:
+            continue
+        if line.startswith("<"):
+            return False
+        has_content = True
+        key, _, value = line.partition(":")
+        if key.strip().lower() in ("user-agent", "sitemap") and value.strip():
+            has_directive = True
+    return not has_content or has_directive
+
+
 def robots_denied(entry):
     # Legacy checkers saved HTTP denials as an empty allow-all policy.
     return isinstance(entry, dict) and bool(
@@ -438,6 +456,8 @@ def cached_robots_policy(base, now=None, path=None):
         return None
     if entry.get("status") != 200 and entry.get("status") not in ROBOTS_ABSENT:
         return None
+    if entry["status"] == 200 and not usable_robots_body(entry.get("body")):
+        return None  # Older caches could contain a challenge page under HTTP 200.
     fetched = _parse_cache_time(entry.get("fetched_at"))
     if fetched is None:
         return None
@@ -448,10 +468,11 @@ def cached_robots_policy(base, now=None, path=None):
 
 
 def remember_robots_policy(base, status, body, path=None):
+    """A None status records a pause without inventing a policy or a response."""
     path = Path(path or robots_cache_path())
     with _robots_lock:
         doc = load_robots_cache(path)
-        if status in ROBOTS_DENIED:
+        if status is None or status in ROBOTS_DENIED:
             # Preserve the last policy and its original age. A later transient
             # error must not reactivate it after a denial.
             prior = doc.get(base)
@@ -478,7 +499,7 @@ def robots_lines_from_cache(entry):
     if not entry:
         return []
     if entry.get("status") == 200:
-        return str(entry.get("body") or "").splitlines()
+        return str(entry.get("body") or "").lstrip("\ufeff").splitlines()
     return []
 
 
@@ -494,7 +515,7 @@ class Host:
     this run. There are no connection retries for robots.txt and no retries
     for plain HTTP errors.
 
-    For robots.txt a 401 or 403 pauses this host even with a cached allow.
+    Every unresolved robots.txt pause suspends cached permission for this host.
     A fresh policy or an absent file (404 or 410) clears the pause.
     A transient failure can use a still-valid policy without a later denial.
     During a pause prior observations are history only.
@@ -523,10 +544,7 @@ class Host:
             self.pause_for_rate()
 
     def pause_for_rate(self):
-        self.robots_paused = True
-        self.robots_pause_reason = "robots.txt rate cannot fit the check budget"
-        ROBOTS_PAUSED[self.base] = self.robots_pause_reason
-        print(f"::warning::{self.base}: {self.robots_pause_reason}. Keeping previous observations.")
+        self._pause_robots("robots.txt rate cannot fit the check budget")
 
     def _read_robots(self):
         url = f"{self.base}/robots.txt"
@@ -535,20 +553,16 @@ class Host:
         except Exception as exc:
             return self._robots_fallback(failure_reason(exc))
         status = response.status_code
-        if status in ROBOTS_DENIED:
-            try:
-                remember_robots_policy(self.base, status, "")
-            except OSError:
-                print(f"::warning::{self.base}: could not save robots.txt denial")
+        if response.headers.get("cf-mitigated", "").strip().lower() == "challenge":
             return self._pause_robots(f"HTTP {status}")
         if status == 200:
-            if (response.headers.get("cf-mitigated", "").strip().lower() == "challenge"
-                    or "text/html" in response.headers.get("Content-Type", "").lower()
-                    or response.text.lstrip().lower().startswith(("<!doctype html", "<html"))):
+            content_type = response.headers.get("Content-Type", "").lower().split(";")[0].strip()
+            text = response.text.lstrip("\ufeff")
+            if content_type in ("text/html", "application/xhtml+xml") or not usable_robots_body(text):
                 return self._pause_robots("unexpected robots.txt response")
-            remember_robots_policy(self.base, 200, response.text)
+            remember_robots_policy(self.base, 200, text)
             self.robots_source = "live"
-            return response.text.splitlines(), response.text
+            return text.splitlines(), text
         if status in ROBOTS_ABSENT:
             remember_robots_policy(self.base, status, "")
             self.robots_source = "absent"
@@ -567,6 +581,12 @@ class Host:
         return self._pause_robots(reason)
 
     def _pause_robots(self, reason):
+        # Persist the decision, independent of HTTP status. This also covers
+        # HTML served as 200 and prevents a later outage reviving a cached allow.
+        try:
+            remember_robots_policy(self.base, None, "")
+        except OSError:
+            print(f"::warning::{self.base}: could not save robots.txt denial")
         self.robots_paused = True
         self.robots_pause_reason = reason
         self.robots_source = "paused"
@@ -606,12 +626,15 @@ class Host:
         except Exception:
             # A failed challenge response must not turn a robots denial into
             # a temporary error that could allow use of a cached policy.
-            if robots and resp.status_code == 403:
+            if robots:
                 return resp
             raise
         if robots:
             if via_curl.status_code in ROBOTS_DENIED:
                 return via_curl
+            # Keep the challenge signal on a transient second response too.
+            if via_curl.status_code == 429 or via_curl.status_code >= 500:
+                return resp
             if resp.status_code == 403 and (
                     via_curl.status_code != 200
                     or via_curl.headers.get("cf-mitigated", "").strip().lower() == "challenge"
