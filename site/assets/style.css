@@ -1271,7 +1271,7 @@ a.dmca-revealed{font:inherit;color:inherit}
 .nav-dropdown>summary::after{content:"";width:.42em;height:.42em;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-.15em) rotate(45deg);transition:transform .15s}
 .nav-dropdown[open]>summary::after{transform:translateY(.1em) rotate(-135deg)}
 .nav-dropdown>summary:hover,.nav-dropdown[open]>summary{background:var(--paper-2);color:var(--ink)}
-.nav-dropdown.is-current>summary{background:var(--ink);color:var(--paper)}
+.masthead .nav-dropdown.is-current>summary{background:var(--ink);color:var(--paper)}
 .nav-dropdown>summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .nav-dropdown-panel{position:absolute;left:0;top:calc(100% + 8px);z-index:9;display:flex;flex-direction:column;gap:2px;min-width:14.5rem;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px -18px rgba(60,40,20,.45)}
 .nav-dropdown-panel a{display:block;border-radius:10px;padding:9px 12px;white-space:nowrap}
@@ -1432,6 +1432,8 @@ body[class*="trk-"]:has(#tracker) .hero::before{--book-size:73px;float:right;mar
 .masthead nav.site-nav-bar>a[href$="#alerts"]:hover,#find-form button[type=submit]:hover{background:var(--accent-2)}
 .masthead .nav-menu>summary{border:1px solid var(--line);background:var(--card);padding:8px 13px}
 .masthead .nav-trackers a{display:flex;align-items:center;gap:9px}
+/* The Lamy calendar has no tracker illustration. Keep its label in the same column. */
+.masthead .nav-trackers a[href*="lamy-"]::before{content:"";flex:none;width:var(--book-size)}
 .foot p,.foot-nav a,.prose code,.follow-text,.follow-card,.follow-text p,.prose p{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .foot-nav{gap:0 18px}
 .foot-nav a{min-height:40px;white-space:normal}
