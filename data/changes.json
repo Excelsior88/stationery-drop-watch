@@ -21458,5 +21458,24 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_shirtfplaid/#japanese-edition",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2027-01-01T10:22:31+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Cousin Avec A5 books, 2-book set (Japanese)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/cb27_avec/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-01T10:24:20+00:00",
+  "store_id": "journalshop",
+  "store": "The Journal Shop",
+  "label": "Hardcover Medium (A5) · blank · Port Red",
+  "url": "https://www.thejournalshop.com/products/leuchtturm1917-classic-hardcover-notebook-a5?variant=42957432815850",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
