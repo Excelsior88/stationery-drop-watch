@@ -88,7 +88,7 @@ class WorkflowPermissionAndSecretTests(unittest.TestCase):
                          if (step.get("uses") or "").startswith("actions/configure-pages"))
         self.assertTrue(configure)
 
-    def assert_pytest_runs(self, wf):
+    def assert_pytest_runs(self, wf, *, deploy=False):
         job = wf["jobs"]["test"]
         # The deploy workflow runs Node in the same script. Require pytest as
         # the first command under the runner's fail-fast shell in both workflows.
@@ -96,8 +96,14 @@ class WorkflowPermissionAndSecretTests(unittest.TestCase):
                  if step.get("run", "").strip().partition("\n")[0] == "python -m pytest tests -q"]
         self.assertEqual(len(steps), 1, "Expected one full pytest invocation")
         step = steps[0]
+        self.assertNotIn("if", job)
+        if deploy:
+            # Only a proven dispatch may use the scan suite.
+            self.assertEqual(step.get("if"), "steps.proof.outputs.scan_only != 'true'")
+            self.assertEqual(step.get("id"), "full")
+        else:
+            self.assertNotIn("if", step)
         for scope in (job, step):
-            self.assertNotIn("if", scope)
             self.assertIs(scope.get("continue-on-error", False), False)
         for scope in (wf, job, step):
             self.assertNotIn("PYTEST_ADDOPTS", scope.get("env") or {})
@@ -107,7 +113,7 @@ class WorkflowPermissionAndSecretTests(unittest.TestCase):
     def test_ci_does_not_deselect_or_skip_pytest(self):
         for path in (CHECK, TESTS):
             with self.subTest(workflow=path.name):
-                self.assert_pytest_runs(load(path))
+                self.assert_pytest_runs(load(path), deploy=path == CHECK)
 
     def test_rejects_leaked_contacts(self):
         secret = "${{ secrets['SDW_DMCA_PHONE'] }}"

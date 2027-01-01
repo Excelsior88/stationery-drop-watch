@@ -45,6 +45,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
+      actions: read  # Verify the latest full regression run on main.
     outputs:
       tested_sha: ${{ steps.tested.outputs.tested_sha }}
     env:
@@ -54,17 +55,33 @@ jobs:
       SDW_DMCA_EMAIL: test@example.com
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
           cache: pip
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Check for full release tests on this code
+        id: proof
+        if: github.event_name == 'workflow_dispatch' && inputs.test_ping != true && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/scan_revision.py
+      - name: Run dedicated scan safety checks
+        id: safety
+        if: steps.proof.outputs.scan_only == 'true'
+        run: bash scripts/test_scan.sh
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.proof.outputs.scan_only != 'true'
         with:
           node-version: "22"
-      - run: pip install -r requirements.txt -r requirements-dev.txt
       - name: Build the gitignored terms page for link checks
+        if: steps.proof.outputs.scan_only != 'true'
         run: python scripts/build_site.py
       - name: Run deterministic regression tests
+        id: full
+        if: steps.proof.outputs.scan_only != 'true'
         run: |
           python -m pytest tests -q
           node tests/local-time.test.js
@@ -76,11 +93,17 @@ jobs:
           node tests/email_prefs_client_test.mjs
           node tests/prefs_opaque_token_test.mjs
           node tests/signup_bar_browser_test.mjs
-      # Recorded only after the suite above succeeds, so a later publish can name
-      # the exact revision those tests passed.
+      # Require one successful path before recording this checkout's SHA.
       - name: Record the tested revision
         id: tested
-        run: echo "tested_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        run: |
+          if [ "${{ steps.proof.outputs.scan_only }}" = true ]; then
+            test "${{ steps.proof.outcome }}" = success
+            test "${{ steps.safety.outcome }}" = success
+          else
+            test "${{ steps.full.outcome }}" = success
+          fi
+          echo "tested_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   check:
     # Daily discovery reads the same retailers. Never overlap their network passes.
