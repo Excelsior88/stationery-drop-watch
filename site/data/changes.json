@@ -21224,5 +21224,23 @@
   "url": "https://www.penboutique.com/products/hobonichi-hon-a6-2027-english-january-start",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2027-01-01T07:22:36+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Yumi Kitagishi: White Cat Wallpaper (English edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_kitagishi/",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-01T07:25:13+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "A5 cover · tanakadaisuke: White Handkerchief Diary",
+  "url": "https://yosekastationery.com/products/hobonichi-techo-cousin-cover-2027-tanakadaisuke-white-handkerchief-diary-a5",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
