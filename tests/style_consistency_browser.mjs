@@ -227,6 +227,19 @@ try {
     await goto(sessionId, origin + "/lamy-special-edition-release-calendar/");
     const lamy = await styles(sessionId, `getComputedStyle(document.querySelector(".lamy-entry")).backgroundColor`);
     assert.equal(lamy, "rgb(255, 253, 248)");
+    const pill = await styles(sessionId, `(() => {
+      const menu = document.querySelector(".nav-dropdown.is-current");
+      const summary = menu.querySelector("summary");
+      const colors = () => [getComputedStyle(summary).backgroundColor, getComputedStyle(summary).color,
+        getComputedStyle(summary, "::after").borderRightColor];
+      const closed = colors();
+      summary.click();
+      return { closed, open: menu.open, expanded: colors() };
+    })()`);
+    const paperOnInk = ["rgb(45, 42, 50)", "rgb(251, 246, 236)", "rgb(251, 246, 236)"];
+    assert.equal(pill.open, true);
+    assert.deepEqual(pill.closed, paperOnInk, "Lamy Trackers label and arrow before opening");
+    assert.deepEqual(pill.expanded, paperOnInk, "Lamy Trackers label and arrow while open");
 
     const prosePages = [
       "/privacy/", "/terms/", "/about/", "/shop/", "/guides/",
@@ -261,6 +274,18 @@ try {
     await goto(sessionId, origin + "/field-notes-quarterly-editions/");
     const mobileTip = await styles(sessionId, `getComputedStyle(document.querySelector("p.tip-line")).fontSize`);
     assert.equal(mobileTip, "16px");
+
+    await goto(sessionId, origin + "/lamy-special-edition-release-calendar/");
+    const labels = await styles(sessionId, `(() => {
+      document.querySelector(".nav-menu > summary").click();
+      return [...document.querySelectorAll(".nav-trackers a")].map(link => {
+        const range = document.createRange();
+        range.selectNodeContents(link);
+        return range.getBoundingClientRect().left;
+      });
+    })()`);
+    assert.equal(labels.length, 7);
+    assert.ok(labels[0] > 0 && labels.every(x => x === labels[0]), "Lamy aligns with the six tracker labels");
   });
 
   console.log("style consistency browser checks passed");
