@@ -22195,5 +22195,53 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/#japanese-edition",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2027-01-02T17:26:05+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "LIFE · Noble Note B5 grid",
+  "url": "https://www.atlasstationers.com/products/life-noble-notebook-red-grid-b5",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-02T17:26:31+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Stalogy · 1/2 Year A6 grid notebook",
+  "url": "https://www.jennibick.com/products/stalogy-1-2-year-notebook-size-a5?variant=12831464063075",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-02T17:21:32+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "HON A6 · Yumi Kitagishi: White Cat and Rabbit’s Tea Room",
+  "url": "https://hunterpaperco.com/products/hobonichi-techo-a6-hon-2027-yumi-kitagishi-white-cat-and-rabbits-tea-room-january-start",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-02T17:26:02+00:00",
+  "store_id": "zakkajoy",
+  "store": "Zakka Joy",
+  "label": "Steno Book",
+  "url": "https://zakkajoy.com/products/field-notes-steno-book",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-02T17:24:53+00:00",
+  "store_id": "takenote",
+  "store": "Take Note",
+  "label": "A6 cover · TRAGEN: Black",
+  "url": "https://takenotestore.ca/products/hobonichi-planner-cover-tragen-black?variant=41332620755027",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]

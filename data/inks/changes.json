@@ -1388,5 +1388,16 @@
   "from": "sold_out",
   "to": "in_stock",
   "ink_id": "wearingeul-night-before-christmas"
+ },
+ {
+  "at": "2027-01-02T17:26:45+00:00",
+  "store_id": "zakkajoy",
+  "store": "Zakka Joy",
+  "label": "Wearingeul The Night Before Christmas (Winter limited edition, 30ml)",
+  "url": "https://zakkajoy.com/products/the-night-before-christmas-bottled-ink",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "wearingeul-night-before-christmas"
  }
 ]
