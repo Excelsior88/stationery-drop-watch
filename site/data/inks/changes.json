@@ -1318,5 +1318,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "fwp-lotr-ferritales-10ml"
+ },
+ {
+  "at": "2027-01-02T12:26:51+00:00",
+  "store_id": "goldspot",
+  "store": "Goldspot Pens",
+  "label": "Chaos",
+  "url": "https://goldspot.com/products/diamine-inkvent-teal-edition-extreme-sheen-bottled-ink-in-chaos-50-ml",
+  "section": "inks",
+  "from": "in_stock",
+  "to": "sold_out",
+  "ink_id": "diamine-inkvent-teal-singles"
  }
 ]
