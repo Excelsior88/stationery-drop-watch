@@ -21912,5 +21912,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_m_sneakerlgreen/",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2027-01-02T06:19:51+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "A6 cover · TRAGEN: Black",
+  "url": "https://yosekastationery.com/products/hobonichi-original-cover-2027-tragen-black-a6",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
