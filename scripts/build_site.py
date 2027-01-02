@@ -10234,8 +10234,9 @@ PRINT_DROP_ICON = "/assets/brand/the-print-drop-icon.svg?v=20261213"
 PRINT_DROP_COPY = {
     "eyebrow": "Made by us",
     "title": "The Print Drop",
-    "body": ("Pick a page size and a template, add stickers or washi tape, "
-             "then download a PDF to print at home."),
+    "body": ("A little studio for custom planner pages you make yourself and print at home. "
+             "Pick your size and a theme, add stickers, washi tape and templates, "
+             "then download a print-ready PDF."),
     "note": "Design and print for free without an account. The paid Pro plan adds more templates and printing options.",
     "short": "Start free without an account or choose Pro for more templates.",
     # Owner rule (2026-11-27, applied site-wide Dec 5, 2026): on this site The Print Drop
@@ -10269,7 +10270,7 @@ PRINT_DROP_SLIM_WEEKLY = (("85 × 175 mm", PRINT_DROP_INSERTS + "slim-weekly-85"
 def print_drop_weekly_line():
     """Weeks tracker only: the free slim weekly insert sizes on The Print Drop. Generic sizes, no fit claim."""
     a, b = (f'<a href="{u}" rel="noopener" target="_blank">{E(size)} slim weekly inserts</a>' for size, u in PRINT_DROP_SLIM_WEEKLY)
-    return f"Make custom planner pages at The Print Drop: free {a} or {b}. Measure your planner first."
+    return f"Print free {a} or {b}. Measure your planner first."
 
 def print_drop_compact(extra=""):
     """One-line 'Made by us' strip for The Print Drop, placed above the listings. Same one link target as the full card.
