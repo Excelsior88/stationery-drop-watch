@@ -22128,5 +22128,14 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/#japanese-edition",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2027-01-02T15:57:00+00:00",
+  "store_id": "minimaru",
+  "store": "Minimaru",
+  "label": "A5 5-year cover · Red Leather",
+  "url": "https://minimaru.com/products/hobonichi-techo-5-year-techo-leather-a5-large-size-cover-red",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
