@@ -135,7 +135,7 @@ Stationery Drop Watch is an independent restock tracker. We check authorized ret
 - [5-Minute Shutdown](https://stationerydropwatch.com/shop/5-minute-shutdown/): An undated A5 evening journal: 120 one-page nights with three short prompts to close the day in five minutes, plus free printable refill pages.
 - [Reading Journal: A Record of Books Read](https://stationerydropwatch.com/shop/reading-journal/): An undated 7 x 10 in reading journal: 100 one-page book reviews, a monthly reading log, a genre tracker, TBR lists and a 100-book shelf to color in.
 - [Habit & Mood Tracker Journal](https://stationerydropwatch.com/shop/habit-and-mood-tracker-journal/): An undated 12-month habit and mood tracker journal in A5 or 6 x 9: a 10-habit tracker, 31-day mood log, monthly review and 52 weekly check-ins.
-- [The Print Drop](https://theprintdrop.com/): our free beta tool for making custom planner pages you print at home.
+- [The Print Drop](https://theprintdrop.com/) is our tool for making custom planner pages. Start free without an account or choose Pro for more templates.
 
 ## Printed books on Amazon (sold and shipped by Amazon)
 
