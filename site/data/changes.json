@@ -21884,5 +21884,23 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2027-01-02T14:52:37+00:00",
+  "store_id": "yoseka",
+  "store": "Yoseka Stationery",
+  "label": "A5 5-year cover · Red Leather",
+  "url": "https://yosekastationery.com/products/hobonichi-5-year-techo-leather-cover-2027-a5-red",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-02T14:57:47+00:00",
+  "store_id": "scribbles",
+  "store": "Scribbles That Matter (official)",
+  "label": "Dotted Journal Pro · B5 160gsm · Charcoal",
+  "url": "https://scribblesthatmatter.com/products/dotted-journal-pro?variant=42136311955632",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
