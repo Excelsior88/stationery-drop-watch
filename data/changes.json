@@ -22243,5 +22243,34 @@
   "url": "https://takenotestore.ca/products/hobonichi-planner-cover-tragen-black?variant=41332620755027",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2027-01-02T18:18:46+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Midnight Blue (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-02T18:26:17+00:00",
+  "store_id": "laywines",
+  "store": "Laywine's",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Black",
+  "url": "https://laywines.com/products/leuchtturm1917-weekly-planner-notebook-medium-a5-2027?variant=55508165525803",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-02T18:23:07+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Weekly Planner & Notebook Pocket (A6) Softcover 2027 · Dusty Rose",
+  "url": "https://hunterpaperco.com/products/leuchtturm-2027-hardcover-diary-weekly-planner-a6-1?variant=56915198542210",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
