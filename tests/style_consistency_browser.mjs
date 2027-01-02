@@ -286,6 +286,13 @@ try {
     })()`);
     assert.equal(labels.length, 7);
     assert.ok(labels[0] > 0 && labels.every(x => x === labels[0]), "Lamy aligns with the six tracker labels");
+    const pen = await styles(sessionId, `(() => {
+      const link = document.querySelector('.nav-trackers a[aria-current="page"]');
+      const icon = getComputedStyle(link, "::before");
+      return { image: icon.backgroundImage, width: icon.width, height: icon.height };
+    })()`);
+    assert.match(pen.image, /\/brand\/lamy-pen\.svg/, "Lamy releases has its own pen illustration");
+    assert.ok(parseFloat(pen.width) > 0 && pen.width === pen.height, "The pen has a visible square slot");
   });
 
   console.log("style consistency browser checks passed");
