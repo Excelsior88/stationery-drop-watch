@@ -81,7 +81,8 @@ class GoneDetectionTests(unittest.TestCase):
         self.assertNotIn("gone_now", rows[0])
 
     def test_working_listing_is_untouched(self):
-        js = {"title": "X", "available": True, "variants": [{"id": 1, "available": True, "title": "Default Title", "price": 100}]}
+        js = {"handle": DEAD.rsplit("/", 1)[1], "title": "X", "available": True,
+              "variants": [{"id": 1, "available": True, "title": "Default Title", "price": 100}]}
         rows, _ = run_store({DEAD + ".js": Resp(200, js)})
         self.assertEqual(rows[0]["status"], "in_stock")
         self.assertNotIn("gone_now", rows[0])
@@ -102,13 +103,32 @@ class GoneStateTests(unittest.TestCase):
         r3 = checker.note_gone(r2, self.rec(T3))
         self.assertEqual((r3["first_seen_gone"], r3["gone_confirmed"]), (T1, True))
 
-    def test_a_non_gone_run_resets_everything(self):
+    def test_a_verified_recovery_resets_everything(self):
         r1 = checker.note_gone(None, self.rec(T1)); r2 = checker.note_gone(r1, self.rec(T2))
-        r3 = checker.note_gone(r2, self.rec(T3, gone=False))
+        r3 = checker.note_gone(r2, dict(self.rec(T3, gone=False), status="in_stock", error=None))
         for k in ("gone", "first_seen_gone", "gone_confirmed", "gone_now"):
             self.assertNotIn(k, r3)
         r4 = checker.note_gone(r3, self.rec("2026-12-06T11:30:00+00:00"))
         self.assertEqual((r4["first_seen_gone"], r4["gone_confirmed"]), ("2026-12-06T11:30:00+00:00", False))
+
+    def test_error_preserves_confirmed_removal_but_breaks_a_single_missing_streak(self):
+        first = checker.note_gone(None, self.rec(T1))
+        failed = checker.note_gone(first, dict(self.rec(T2, False), error="timeout"))
+        self.assertNotIn("gone", failed)
+        self.assertFalse(checker.note_gone(failed, self.rec(T3))["gone_confirmed"])
+        old = checker.note_gone(first, self.rec(T2))
+        ledger = checker.update_dead_links({}, [old], [STORE], T2)
+        for error in ("HTTP 503", "invalid product", "timeout", "HTTP 403"):
+            row = checker.note_gone(old, dict(self.rec(T3, False), error=error))
+            self.assertEqual((row["gone"], row["gone_confirmed"], row["first_seen_gone"]), (True, True, T1))
+            self.assertEqual(checker.note_transition(old, row, [], link_only=set()), [])
+            lookup = mock.Mock()
+            self.assertEqual(ledger, checker.update_dead_links(
+                ledger, [row], [STORE], T3, catalog_for=lookup, unverified={DEAD}))
+            lookup.assert_not_called()
+            back = dict(self.rec("2026-12-06T11:30:00+00:00", False), status="in_stock", error=None)
+            self.assertEqual(checker.note_transition(row, checker.note_gone(row, back), [], link_only=set()), [])
+            self.assertNotIn("gone", back)
 
     def test_gone_row_never_becomes_a_change_or_an_alert(self):
         old = {"status": "sold_out", "checked_at": T1, "first_seen": T1, "status_since": T1}

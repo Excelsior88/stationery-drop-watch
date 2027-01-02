@@ -175,14 +175,14 @@ def check_shop(sid, store, listings, cfg, host=None, *, progress=None):
                    **({"color": l["color"]} if l.get("color") else {}), **({"hidden": True} if l["hidden"] else {}))
         try:
             vid = l.get("variant_id")
-            r = h.get(l["url"].split("?")[0] + ".js")
+            reason = checker.shopify_variant_error(l)
+            r = None if reason else h.get(l["url"].split("?")[0] + ".js")
             rec["checked_at"] = checker.now()
-            if r.ok and r.headers.get("content-type", "").startswith(("application/json", "text/javascript", "application/javascript")):
-                js = r.json()
-                res = checker.classify_shopify_variant(js, vid) if vid else checker.classify_shopify(js)
-                if res is None:
-                    rec["error"] = f"variant {vid} no longer on this product"
-                else:
+            if reason:
+                rec["error"] = reason
+            elif r.ok and r.headers.get("content-type", "").startswith(("application/json", "text/javascript", "application/javascript")):
+                res, rec["error"] = checker.classify_shopify_listing(r.json(), l)
+                if res:
                     st, a, t, title = res
                     method = "shopify .js variant" if vid else "shopify .js"
                     kind = "coming_soon_collections" if st == "sold_out" else "preorder_collections" if st == "in_stock" else None

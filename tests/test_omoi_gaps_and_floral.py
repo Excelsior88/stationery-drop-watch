@@ -167,7 +167,8 @@ class OmoiGapsAndFloralTests(unittest.TestCase):
             def get(self, url, check_robots=True):
                 if "omoionline" in url:
                     raise checker.requests.HTTPError("404")
-                return _Resp(_shopify("Hobonichi Techo Weeks - Shirt Fabric: Graph Plaid", False))
+                js = _shopify("Hobonichi Techo Weeks - Shirt Fabric: Graph Plaid", False)
+                return _Resp(dict(js, handle=new_url.rsplit("/", 1)[1]))
 
         with patch.object(checker, "ROOT", tmp), patch.object(checker, "Host", Host):
             checker.main()

@@ -91,7 +91,8 @@ def setup_scan(monkeypatch, tmp_path, shops, by, robots="User-agent: *\nCrawl-de
             key, path = url.split(".example")
             calls[key + ".example"].append((clock[0], path))
             return SimpleNamespace(ok=True, status_code=200, text=robots, headers={"content-type": "application/json"},
-                                   json=lambda: dict(currency="USD", title="Blue", available=True, tags=[],
+                                   json=lambda: dict(handle=path.rsplit("/", 1)[1].removesuffix(".js"),
+                                                     currency="USD", title="Blue", available=True, tags=[],
                                                      variants=[dict(available=True, id=1, price=500)]))
     monkeypatch.setattr(c, "GuardedSession", Session)
     monkeypatch.setattr(c, "time", SimpleNamespace(monotonic=lambda: clock[0], sleep=lambda n: clock.__setitem__(0, clock[0]+n)))

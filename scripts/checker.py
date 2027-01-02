@@ -717,9 +717,52 @@ def named_variants_disagree(js):
             flags.append(bool(v.get("available")))
     return len(flags) > 1 and len(set(flags)) > 1
 
+
+def shopify_variant_error(listing):
+    """A catalog can specify a variant on a bare URL. An explicit query must agree."""
+    vid = listing.get("variant_id")
+    query = urlparse(listing["url"]).query
+    if vid is None and not query:
+        return None
+    if type(vid) is not int or vid < 1:
+        return "variant ID missing or invalid"
+    if query and query != f"variant={vid}":
+        return f"variant {vid} does not match the listing URL"
+    return None
+
+
+def classify_shopify_listing(js, listing):
+    """A redirect can return valid stock data for a different product."""
+    product = re.fullmatch(r"/products/([^/]+)", urlparse(listing["url"]).path)
+    if not product or not isinstance(js, dict) or js.get("handle") != product.group(1):
+        return None, "Shopify product handle mismatch"
+    vid = listing.get("variant_id")
+    if vid is None:
+        return classify_shopify(js), None
+    result = classify_shopify_variant(js, vid)
+    if result is None:
+        return None, f"variant {vid} no longer on this product"
+    return result, None
+
+
+def shopify_variants(js):
+    """Missing fields and strings such as 'false' are never stock evidence."""
+    if not isinstance(js, dict) or not isinstance(js.get("title"), str) or not js["title"].strip():
+        raise ValueError("missing Shopify product title")
+    variants = js.get("variants")
+    if (not isinstance(variants, list) or not variants
+            or any(not isinstance(v, dict) or type(v.get("available")) is not bool for v in variants)):
+        raise ValueError("missing or invalid Shopify variant availability")
+    if "available" in js and type(js["available"]) is not bool:
+        raise ValueError("invalid Shopify product availability")
+    return variants
+
+
 def classify_shopify(js):
-    variants = js.get("variants") or []
+    variants = shopify_variants(js)
     avail = [v for v in variants if v.get("available")]
+    if "available" in js and js["available"] != bool(avail):
+        raise ValueError("inconsistent Shopify product and variant availability")
     tags = list(js.get("tags") or [])
     text = " ".join([js.get("title", "")] + [v.get("title") or "" for v in variants] + tags)
     if named_variants_disagree(js):
@@ -750,8 +793,12 @@ def variant_display_name(v):
 def classify_shopify_variant(js, vid):
     """One size/paper option of a multi-variant product (e.g. a notebook sold in A5 and B5).
     Returns None if the variant id isn't on the product any more."""
-    v = next((v for v in js.get("variants") or [] if v.get("id") == vid), None)
-    if v is None: return None
+    matches = [v for v in shopify_variants(js) if type(v.get("id")) is int and v["id"] == vid]
+    if not matches:
+        return None
+    if len(matches) != 1:
+        raise ValueError("duplicate Shopify variant")
+    v = matches[0]
     title = re.sub(r"<[^>]+>", "", js.get("title", ""))
     vname = variant_display_name(v)
     if vname:
@@ -882,6 +929,11 @@ def note_gone(old, rec):
         return rec
     for k in ("gone", "first_seen_gone", "gone_confirmed"):
         rec.pop(k, None)
+    if (not now_gone and rec.get("status") == "unknown" and old and old.get("gone_confirmed")
+            and old.get("store_id") == rec.get("store_id") and old.get("canonical") == rec.get("canonical")):
+        # A failed observation neither proves recovery nor refreshes the removal date.
+        rec.update(gone=True, gone_confirmed=True, first_seen_gone=old["first_seen_gone"])
+        return rec
     if not now_gone or rec.get("status") != "unknown":
         return rec
     was = bool(old and old.get("gone"))
@@ -1001,7 +1053,8 @@ def find_candidates(store, row, catalog, limit=CANDIDATE_MAX):
     for c in found: c.pop("_s")
     return found[:limit]
 
-def update_dead_links(doc, results, stores, at, catalog_for=None, recheck_hours=CANDIDATE_RECHECK_HOURS):
+def update_dead_links(doc, results, stores, at, catalog_for=None, recheck_hours=CANDIDATE_RECHECK_HOURS,
+                      *, unverified=()):
     """Pure-ish: the next data/dead-links.json document.
     A row confirmed gone (2 gone runs in a row) opens an entry and a pending "gone" event for the CEO; its candidates come
     from the shop's own feed (catalog_for(store) -> product list; searched at most once per recheck_hours). An entry whose
@@ -1014,7 +1067,7 @@ def update_dead_links(doc, results, stores, at, catalog_for=None, recheck_hours=
     by_store = {s["id"]: s for s in stores}
     gone = {r["url"]: r for r in results if r.get("gone_confirmed") and r.get("store_id") in by_store}
     checked = {r["url"] for r in results}
-    paused = {r["url"] for r in results if r.get("robots_paused")}
+    paused = {r["url"] for r in results if r.get("robots_paused")} | set(unverified)
     catalogs = {}
     def cands(store, row):
         if store.get("platform") != "shopify" or catalog_for is None: return []
@@ -1047,11 +1100,11 @@ def update_dead_links(doc, results, stores, at, catalog_for=None, recheck_hours=
                            "url": url, "because": why, "review": "pending"})
     return doc
 
-def write_dead_links(stores, results, at, path=None, catalog_for=shopify_catalog):
+def write_dead_links(stores, results, at, path=None, catalog_for=shopify_catalog, *, unverified=()):
     path = path or dead_links_path()
     try:
         old = json.loads(path.read_text()) if path.exists() else {}
-        new = update_dead_links(old, results, stores, at, catalog_for=catalog_for)
+        new = update_dead_links(old, results, stores, at, catalog_for=catalog_for, unverified=unverified)
         if new != old or not path.exists():
             if new.get("listings") or path.exists():
                 path.write_text(json.dumps(new, indent=1, ensure_ascii=False) + "\n")
@@ -1109,17 +1162,14 @@ def check_shopify_store(store, host=None, *, progress=None):
                    **({"section": p["section"]} if p.get("section") else {}))
         try:
             vid = p.get("variant_id")   # optional: track one size/paper option, not the whole product
-            query = urlparse(p["url"]).query
-            if ((vid is not None and (type(vid) is not int or vid < 1))
-                    or (query and (not vid or query != f"variant={vid}"))):
-                reason = (f"variant {vid} does not match the listing URL"
-                          if type(vid) is int and vid > 0 else "variant ID missing or invalid")
+            reason = shopify_variant_error(p)
+            if reason:
                 rec.update(checked_at=now(), error=reason)
             else:
                 r = h.get(p["url"].split("?")[0] + ".js"); rec["checked_at"] = now()
                 if r.ok and r.headers.get("content-type", "").startswith(("application/json", "text/javascript", "application/javascript")):
                     js = r.json()
-                    res = classify_shopify_variant(js, vid) if vid else classify_shopify(js)
+                    res, rec["error"] = classify_shopify_listing(js, p)
                     if res:
                         st, a, t, title = res
                         rec.update(status=st, available_variants=a, total_variants=t, title=title, method="shopify .js variant" if vid else "shopify .js")
@@ -1128,8 +1178,6 @@ def check_shopify_store(store, host=None, *, progress=None):
                             rec.update(currency="USD", price_cents=pr[0], **({"price_max_cents": pr[1]} if pr[1] != pr[0] else {}))
                         if not vid and named_variants_disagree(js):
                             rec["error"] = "named variants do not share one availability"
-                    else:
-                        rec["error"] = f"variant {vid} no longer on this product"
                 elif r.status_code in (401, 403, 429, 503) or (vid and r.status_code not in GONE_CODES):
                     rec["error"] = f"HTTP {r.status_code} on .js"
                 else:
@@ -1164,6 +1212,8 @@ def hobonichi_note(item, status):
         return None
     lineup = item.get("message_lineup")
     lineup = (lineup.get("en") or "") if isinstance(lineup, dict) else ""
+    if not isinstance(lineup, str):
+        return None
     if item.get("sales_termination") == 1 or lineup.strip().lower() == "no restock planned":
         return HOBO_NOTE_ENDED
     if item.get("sales_termination") == 0 and lineup.strip().lower() == "restock coming":
@@ -1178,7 +1228,13 @@ def check_hobonichi(store):
     if getattr(h, "robots_paused", False):
         return paused_store_rows(store, h.robots_pause_reason)
     try:
-        feed = h.get("https://www.1101.com/store/techo/2027/items.json").json()["items"]; err = None
+        response = h.get("https://www.1101.com/store/techo/2027/items.json")
+        if getattr(response, "ok", True) is False:
+            raise ValueError("unsuccessful official catalog response")
+        feed = response.json()["items"]
+        if not isinstance(feed, dict):
+            raise ValueError("invalid official catalog")
+        err = None
     except Exception as e:
         feed, err = {}, failure_reason(e)
     t = now()
@@ -1189,7 +1245,15 @@ def check_hobonichi(store):
                    **({"section": p["section"]} if p.get("section") else {}))
         it = feed.get(p["source_key"])
         if it is not None:
-            sales_by_key = it.get("sales") or {}
+            sales_by_key = it.get("sales") if isinstance(it, dict) else None
+            if (not isinstance(sales_by_key, dict) or not sales_by_key
+                    or it.get("soldout") not in (0, 1)
+                    or any(not isinstance(key, str) or not isinstance(sale, dict)
+                           or any(sale.get(flag) not in (0, 1) for flag in ("soldout", "unreleased"))
+                           for key, sale in sales_by_key.items())):
+                rec["error"] = "invalid official item or availability"
+                out.append(rec)
+                continue
             suffix = p.get("sale_key_suffix")  # e.g. "_me": read only the English-edition sale keys for this row
             if suffix:
                 sales_by_key = {k: v for k, v in sales_by_key.items() if k.endswith(suffix)}
@@ -1311,6 +1375,8 @@ def main(ink_stage=None):
         for old in json.loads(stock_f.read_text())["products"]:
             prev[canonical_stock_url(old["url"])] = old
     results = restore_paused_rows(results, prev)
+    # Do not refresh or clear the dead-link ledger, or fetch candidates, on a failed read.
+    unverified = {r["url"] for r in results if r["status"] == "unknown" and not r.get("gone_now")}
     changes = json.loads(changes_f.read_text()) if changes_f.exists() else []
     for r in results:
         note_gone(prev.get(canonical_stock_url(r["url"])), r)
@@ -1323,7 +1389,7 @@ def main(ink_stage=None):
     changes = [c for c in changes if c.get("store_id") not in link_only]  # self-heals if a stale copy brings old link-only events back
     changes_f.write_text(json.dumps(changes, indent=1, ensure_ascii=False))
     write_robots_blocks(cfg["stores"], results, now())
-    write_dead_links(cfg["stores"], results, now(), catalog_for=catalog_for)
+    write_dead_links(cfg["stores"], results, now(), catalog_for=catalog_for, unverified=unverified)
     ok = len(results) - summary["unknown"]
     print(f"checked {len(results)} products: {ok} classified, {summary['unknown']} failed -> {summary}")
     for r in results:
