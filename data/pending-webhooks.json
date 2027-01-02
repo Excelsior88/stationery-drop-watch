@@ -1,3 +1,22 @@
 {
- "events": []
+ "events": [
+  {
+   "id": "2027-01-02T09:48:38+00:00|1101|https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/#japanese-edition|Weeks · Colors: Midnight Blue (Japanese edition)|in_stock",
+   "change": {
+    "at": "2027-01-02T09:48:38+00:00",
+    "store_id": "1101",
+    "store": "Hobonichi Online Store (official)",
+    "label": "Weeks · Colors: Midnight Blue (Japanese edition)",
+    "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/#japanese-edition",
+    "from": "sold_out",
+    "to": "in_stock"
+   },
+   "attempts": 0,
+   "last_status": null,
+   "last_error": "awaiting acknowledged delivery",
+   "kind": "unsent",
+   "exhausted": false,
+   "permanent": false
+  }
+ ]
 }
