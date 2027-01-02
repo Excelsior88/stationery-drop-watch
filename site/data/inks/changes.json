@@ -1329,5 +1329,16 @@
   "from": "in_stock",
   "to": "sold_out",
   "ink_id": "diamine-inkvent-teal-singles"
+ },
+ {
+  "at": "2027-01-02T16:55:47+00:00",
+  "store_id": "penboutique",
+  "store": "Pen Boutique",
+  "label": "Wearingeul The Night Before Christmas (Winter limited edition, 30ml)",
+  "url": "https://www.penboutique.com/products/wearingeul-the-night-before-christmas-ink-30ml",
+  "section": "inks",
+  "from": "sold_out",
+  "to": "in_stock",
+  "ink_id": "wearingeul-night-before-christmas"
  }
 ]

@@ -21976,5 +21976,35 @@
   "section": "everyday",
   "from": "in_stock",
   "to": "sold_out"
+ },
+ {
+  "at": "2027-01-02T16:55:14+00:00",
+  "store_id": "jennibick",
+  "store": "Jenni Bick",
+  "label": "Daily Planner Medium (A5) 2027 · Forest Green",
+  "url": "https://www.jennibick.com/products/2027-leuchtturm-1917-daily-planner-forest-green?variant=44085399584867",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-02T16:52:16+00:00",
+  "store_id": "hunterpaper",
+  "store": "Hunter Paper Co",
+  "label": "Pitch Black Note Book · Dot-Graph",
+  "url": "https://hunterpaperco.com/products/field-notes-pitch-black-large-notebooks-2-pack?variant=56620869779842",
+  "section": "fieldnotes",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-02T16:49:46+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Spring Leaf",
+  "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-medium-a5-spring-leaf?variant=49927078904051",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
