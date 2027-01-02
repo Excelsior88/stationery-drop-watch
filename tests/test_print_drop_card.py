@@ -1,8 +1,8 @@
 """The Print Drop card on the home page and /shop.
 
-Copy comes from https://theprintdrop.com/ and its beta studio (read Nov 26, 2026).
+The free studio needs no account and Pro is optional.
 The card links only to theprintdrop.com, with no tracking or affiliate params,
-and carries no price, Pro or monthly-drop claims.
+and carries no prices or time-limited offers.
 """
 import re
 import unittest
@@ -32,7 +32,10 @@ class PrintDropCardTests(unittest.TestCase):
             html = card(doc)
             self.assertIn("The Print Drop", html)
             self.assertIn("Make custom planner pages", html)
-            self.assertIn("open in beta", html)
+            self.assertIn("Made by us", html)
+            self.assertIn("free without an account", html)
+            self.assertIn("paid Pro plan", html)
+            self.assertNotIn("beta", html.lower())
 
     def test_links_are_plain_theprintdrop(self):
         html = card(self.home)
@@ -40,10 +43,16 @@ class PrintDropCardTests(unittest.TestCase):
         self.assertEqual(hrefs, [URL, URL])
         self.assertIn('rel="noopener"', html)
 
-    def test_no_prices_pro_or_monthly_claims(self):
-        html = card(self.home)
-        for banned in ("$", "Pro", "month", "membership", "subscri", "?utm", "tag="):
-            self.assertNotIn(banned, html)
+    def test_no_prices_or_monthly_claims(self):
+        for html in (card(self.home), card(self.shop), site.print_drop_compact()):
+            for banned in ("$", "month", "membership", "subscri", "?utm", "tag=", "founder"):
+                self.assertNotIn(banned, html.lower())
+
+    def test_shop_faq_describes_both_options(self):
+        answer = dict(site.SHOP_FAQ)["What is The Print Drop?"]
+        self.assertIn("free without an account", answer)
+        self.assertIn("paid Pro plan", answer)
+        self.assertIn(answer, self.shop)
 
     def test_home_card_sits_below_guides_above_faq(self):
         pos = self.home.find('id="the-print-drop"')
@@ -55,7 +64,7 @@ class PrintDropCardTests(unittest.TestCase):
         self.assertLess(pos, self.shop.find("Printed planners and journals on Amazon"))
 
     def test_shop_card_is_first_and_signup_is_last(self):
-        """Owner, Nov 27: the beta invite is the first thing on /shop; the email signup sits at the bottom."""
+        """The Print Drop comes first on /shop and email signup stays at the bottom."""
         doc = self.shop
         card, lede, signup = doc.find('id="the-print-drop"'), doc.find('class="lede"'), doc.find('id="alerts"')
         self.assertTrue(0 < lede < card < signup)

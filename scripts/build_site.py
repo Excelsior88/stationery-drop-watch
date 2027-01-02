@@ -989,6 +989,7 @@ OG_ALT = ("Stationery Drop Watch: Never miss a stationery restock. "
 OG_DOTGRID = BASE + "assets/brand/og-dotgrid.png"  # same script; used on the dot grid journaling page
 OG_DOTGRID_ALT = ("Stationery Drop Watch: dot grid journal restock tracker for " + dotgrid_checked_brand_names() + ", checked " + CHECK_FREQ
                   + ("." + " " + dotgrid_link_only_clause() if dotgrid_link_only_clause() else ""))
+PRINT_DROP_LASTMOD = "2027-01-02"  # Current Free and Pro descriptions on the static pages
 CONTENT_LASTMOD = "2026-11-12"  # floor for pages whose HTML changed in the Nov 12 refresh
 X_HANDLE = "@stationerydrop"
 LOCAL_LINK = re.compile(r'\b(href|src|srcset)="(?!https?:|mailto:|#|/|\.\./|data:)([^"]*)"')
@@ -1156,7 +1157,7 @@ def page_reviewed_day(fname):
     if fname == "shop/":
         return shop_lastmod()[:10]
     if fname == "follow/":
-        return "2026-12-08"
+        return PRINT_DROP_LASTMOD
     if fname == "contact/":
         return "2026-11-20"
     if fname == "guides/":
@@ -3888,7 +3889,7 @@ def build_tpt_page():
 
 # Detail pages for our undated printed books. Visible copy is the owner's approved text
 # (Dec 16-17, 2026). Do not reword the approved body copy or add a price.
-BOOK_PAGE_DATE = "2026-12-25"
+BOOK_PAGE_DATE = PRINT_DROP_LASTMOD
 BOOK_PAGES = [
     {
         "path": "shop/raised-bed-garden-planner/",
@@ -3923,7 +3924,7 @@ BOOK_PAGES = [
             ("Does it work for mild-winter gardens?",
              "Yes. Each season runs from your first seeds to your off-season, whether that's winter cold or summer heat, and the frost pages include a line for your hottest weeks."),
             ("What if I have more than 8 beds?",
-             "Print the free Bed Map tip-in from The Print Drop, our free tool for making custom planner pages. Each sheet holds one bed with a first and a later planting, and it trims to fit inside the book."),
+             "Print the free Bed Map tip-in from The Print Drop, our tool for making custom planner pages. Each sheet holds one bed with a first and a later planting, and it trims to fit inside the book."),
             ("Where can I buy it?",
              "It's sold as a paperback on Amazon."),
         ],
@@ -3974,7 +3975,7 @@ BOOK_PAGES = [
             ("h2", "Who it's for"),
             ("p", "Home gardeners who grow in raised beds, start seeds indoors, and want one place to keep three seasons of plans, plantings and harvest notes. It suits anyone who plans around a frost date, and gardeners whose off-season is summer heat rather than winter cold."),
             ("h2", "Free companion pages"),
-            ("p", "Run out of room? The Print Drop, our free tool for making custom planner pages, has four free tip-in pages made to fit this planner:"),
+            ("p", "Run out of room? The Print Drop, our tool for making custom planner pages, has four free tip-in pages made to fit this planner:"),
             ("ul", [
                 ("Bed Map:", "for more than the 8 beds the planner holds each season"),
                 ("Garden Layout:", "a fresh sketch when beds, paths or trellises change"),
@@ -4016,7 +4017,7 @@ BOOK_PAGES = [
             ("Who is it designed for?",
              "It's a neurodivergent-friendly journal for ADHD and AuDHD brains, autistic adults, and anyone whose head feels like 47 open browser tabs. Every prompt is optional, and one word counts as an entry."),
             ("Are there free add-on pages?",
-             "Yes. The Print Drop, our free tool for making custom planner pages, has four free printables made to fit it: a bookmark card, a Waiting On flap, a Stuck Decoder card and refill pages."),
+             "Yes. The Print Drop, our tool for making custom planner pages, has four free printables made to fit it: a bookmark card, a Waiting On flap, a Stuck Decoder card and refill pages."),
             ("Where can I buy it?",
              "It's sold as a paperback on Amazon."),
         ],
@@ -4052,7 +4053,7 @@ BOOK_PAGES = [
             ("h2", "Who it's for"),
             ("p", "ADHD and AuDHD brains, autistic adults, and anyone whose head feels like 47 open browser tabs."),
             ("h2", "Free companion pages"),
-            ("p", "The Print Drop, our free tool for making custom planner pages, has four free printables made to fit this journal:"),
+            ("p", "The Print Drop, our tool for making custom planner pages, has four free printables made to fit this journal:"),
             ("ul", [
                 ("Hold My Place:", "a bookmark card with a Quick Flip index of the journal's pages on the front and Day Horizon on the back"),
                 ("Waiting On:", "a fold-out flap for things in someone else's hands, with nudge lines on the back"),
@@ -4096,7 +4097,7 @@ BOOK_PAGES = [
             ("How long does each night take?",
              "It's designed to close the day in about five minutes. The prompts are short and there's nothing to get right."),
             ("What happens after Night 120?",
-             "Print the free Night Refills from The Print Drop, our free tool for making custom planner pages. They match the nightly page and are headed \"Night ___\" so you can write your own number."),
+             "Print the free Night Refills from The Print Drop, our tool for making custom planner pages. They match the nightly page and are headed \"Night ___\" so you can write your own number."),
             ("Where can I buy it?",
              "It's sold as a paperback on Amazon."),
         ],
@@ -4131,7 +4132,7 @@ BOOK_PAGES = [
             ("h2", "Who it's for"),
             ("p", "Overextended professionals, neurodivergent thinkers, and anyone whose evenings get crowded by bedtime thoughts or a to-do list that won't go quiet. The prompts are short and low-pressure, so it's easy to pick up when you're tired or can't decide where to start."),
             ("h2", "Free companion pages"),
-            ("p", "The Print Drop, our free tool for making custom planner pages, has four free printables made to match this journal:"),
+            ("p", "The Print Drop, our tool for making custom planner pages, has four free printables made to match this journal:"),
             ("ul", [
                 ("Night Refills:", "the same nightly page, headed \"Night ___\" so you can keep going after Night 120 (5 sheets, 10 nights)"),
                 ("Brain-Dump Overflow:", "extra On my mind pages for heavy nights, 16 lines a side"),
@@ -4409,7 +4410,7 @@ def _book_shopmore(lead):
             '<a href="shop/">shop page</a>. '
             f'{E(lead)} '
             f'<a href="{E(PRINT_DROP_URL)}" rel="noopener" target="_blank">The Print Drop</a> '
-            "is our free tool for making custom planner pages.</p>")
+            "is our tool for making custom planner pages.</p>")
 
 def _book_closing(book):
     end = book["amazon_end"]
@@ -4528,7 +4529,7 @@ def build_about():
 <section class="couple" aria-labelledby="couple-h">
 <h2 id="couple-h">The couple behind Drop Watch</h2>
 <p>Drop Watch is run by Andrew Robinson. He built the tracker after seeing how frustrating it was for his partner, Arden, to keep up with planner restocks, and now they run it together. Stationery Drop Watch is built in Hamtramck, Michigan.</p>
-<p>We also make <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">The Print Drop, a free beta tool for making custom planner pages</a> you print at home.</p>
+<p>We also make <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">The Print Drop, a tool for making custom planner pages</a> you print at home.</p>
 <p>Stationery Drop Watch is operated by Stationery Drop Watch LLC, a Michigan limited liability company.</p>
 </section>
 <h2>How it works</h2>
@@ -6520,7 +6521,7 @@ def hobo_design_nav():
     return (f'<details class="design-fold" id="by-product"><summary>Design pages ({len(links)})</summary>'
             f'<ul class="link-list">{"".join(links)}</ul></details>')
 
-STATIC_LASTMOD = {"about/": "2026-12-13", "privacy/": "2026-12-31", "terms/": TERMS_UPDATED_ISO, "transparency/": TRANSPARENCY_LASTMOD, TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
+STATIC_LASTMOD = {"about/": PRINT_DROP_LASTMOD, "privacy/": "2026-12-31", "terms/": TERMS_UPDATED_ISO, "transparency/": TRANSPARENCY_LASTMOD, TPT_PAGE_PATH: TPT_PAGE_DATE, FOR_SHOPS_SLUG + "/": FOR_SHOPS_DATE}
 
 def build_sitemap():
     home_mod = latest(*[p.get("status_since") for p in stock["products"]], *[c["at"] for c in changes], CONTENT_LASTMOD)
@@ -6546,7 +6547,7 @@ def build_sitemap():
     urls += [(url_for(f), d) for f, d in STATIC_LASTMOD.items()]
     urls += [(url_for(slug + "/"), TAKEDOWN_DATE) for slug in (TN_SLUG,)]  # the indexed takedown notices
     hobo_mod = latest(*[p.get("status_since") for p in hobo_products()], GUIDES_LASTMOD)
-    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(JP_SLUG + "/"), latest(JP_PUBLISHED, guide_modified(build_japanese_edition))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for(FN_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("fieldnotes")], FN_GUIDE_PUBLISHED, guide_modified(build_field_notes_guide))), (url_for(ADHD_GUIDE_SLUG + "/"), latest(ADHD_GUIDE_PUBLISHED, guide_modified(build_adhd_guide))), (url_for(ACW_SLUG + "/"), latest(ACW_PUBLISHED, guide_modified(build_after_christmas_watch))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED, FN_GUIDE_PUBLISHED, ADHD_GUIDE_PUBLISHED, ACW_PUBLISHED)), (url_for(REPORTS_SLUG + "/"), REPORT_NOV_PUBLISHED), (url_for(REPORT_NOV_SLUG + "/"), REPORT_NOV_PUBLISHED), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), "2026-12-08"), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], ink_lastmod(), CONTENT_LASTMOD))]
+    urls += [(url_for(WTB_SLUG + "/"), latest(hobo_mod, CONTENT_LASTMOD)), (url_for(VS_SLUG + "/"), latest(GUIDES_LASTMOD, CONTENT_LASTMOD, guide_modified(build_vs))), (url_for(JAN_APR_SLUG + "/"), latest(JAN_APR_MODIFIED, guide_modified(build_january_april))), (url_for(JP_SLUG + "/"), latest(JP_PUBLISHED, guide_modified(build_japanese_edition))), (url_for(DG_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("dotgrid")], DG_GUIDE_LASTMOD, CONTENT_LASTMOD, guide_modified(build_dotgrid_guide))), (url_for(GIFT_SLUG + "/"), latest(*[p.get("status_since") for k in GIFT_PICKS for p in gift_listings(k)], guide_modified(build_gift_guide))), (url_for(INKVENT_SLUG + "/"), latest(*[r.get("status_since") for r in INK_ROWS if r["brand"] == "diamine"], INKVENT_PUBLISHED, guide_modified(build_inkvent))), (url_for(XMAS_SLUG + "/"), latest(XMAS_PUBLISHED, guide_modified(build_christmas_cutoffs))), (url_for(FN_GUIDE_SLUG + "/"), latest(*[p.get("status_since") for p in section_products("fieldnotes")], FN_GUIDE_PUBLISHED, guide_modified(build_field_notes_guide))), (url_for(ADHD_GUIDE_SLUG + "/"), latest(ADHD_GUIDE_PUBLISHED, guide_modified(build_adhd_guide))), (url_for(ACW_SLUG + "/"), latest(ACW_PUBLISHED, guide_modified(build_after_christmas_watch))), (url_for("guides/"), latest(DG_GUIDE_LASTMOD, TAKEDOWN_DATE, CONTENT_LASTMOD, INKVENT_PUBLISHED, XMAS_PUBLISHED, FN_GUIDE_PUBLISHED, ADHD_GUIDE_PUBLISHED, ACW_PUBLISHED)), (url_for(REPORTS_SLUG + "/"), REPORT_NOV_PUBLISHED), (url_for(REPORT_NOV_SLUG + "/"), REPORT_NOV_PUBLISHED), (url_for("shop/"), shop_lastmod()), (url_for("follow/"), PRINT_DROP_LASTMOD), (url_for("contact/"), "2026-11-20"), (url_for(SOLDOUT_SLUG + "/"), latest(*[p.get("status_since") for p in stock["products"]], ink_lastmod(), CONTENT_LASTMOD))]
     urls += [(url_for(b["path"]), BOOK_PAGE_DATE) for b in BOOK_PAGES]
     def w3c(iso):
         """Every sitemap lastmod is a full W3C datetime, including dates that were stored as YYYY-MM-DD."""
@@ -8366,7 +8367,9 @@ def build_adhd_guide():
     title = "ADHD & Neurodivergent Journals: Pick What Fits"
     desc = ("Short, no-pressure guide to ADHD and neurodivergent journals: brain dumps, evening wind-downs, "
             "trackers and dot grid, plus why skipped days don't count.")
-    guide_updated(build_adhd_guide)  # keep guide_dates.json current; the visible kicker is the approved "updated Dec 2026"
+    guide_updated(build_adhd_guide)
+    modified = guide_modified(build_adhd_guide)
+    updated = dt.date.fromisoformat(modified).strftime("updated %b %Y")
     faq = [
         ("What's a good journal for ADHD or neurodivergent adults?",
          "Look for undated pages, simple layouts and low-pressure prompts, so skipping days doesn't leave a trail of blank dates. Brain dump journals like our own Dump First, Sort Later are built around that idea."),
@@ -8381,10 +8384,10 @@ def build_adhd_guide():
     body = f"""
 <article class="prose guide">
 {crumbs(("guides/", "Guides"), (fname, "ADHD and neurodivergent journals"))}
-{eyebrow("Guide", "Journals", "updated Dec 2026")}
+{eyebrow("Guide", "Journals", updated)}
 <h1>{E(headline)}</h1>
 <p class="lede">A journal doesn't have to be daily to count. If you haven't opened yours in a day, a week, or a month, you haven't failed. You don't need a fresh notebook or a clean start on Monday. Flip to the next blank page and keep going.</p>
-{guide_meta_html("Journals", ADHD_GUIDE_PUBLISHED, "updated Dec 2026", "", DOTGRID_SLUG + "/", "Dot grid journal restock tracker")}
+{guide_meta_html("Journals", ADHD_GUIDE_PUBLISHED, updated, "", DOTGRID_SLUG + "/", "Dot grid journal restock tracker")}
 {signup()}
 
 <h2>The short version</h2>
@@ -8404,7 +8407,7 @@ def build_adhd_guide():
 <p>Our <a href="shop/habit-and-mood-tracker-journal/">Habit &amp; Mood Tracker Journal</a> is our own undated 12-month journal, sold on Amazon, with a habit tracker, a 31-day mood log and a month review for each month, plus a two-page weekly check-in for all 52 weeks. Because it's undated, you can pick it back up after a break without wasted pages.</p>
 <p><strong>You'd rather have a blank page?</strong> Try a dot grid journal.</p>
 <p>A dot grid journal gives you open pages for lists, notes, sketches and trackers, set up however you like. For setups that are ready out of the box, see our <a href="{DG_GUIDE_SLUG}/">dot grid journal comparison</a>. The Scribbles That Matter Dotted Journal Pro comes with numbered pages, an index and a key, and the Leuchtturm1917 Hardcover Medium (A5) has numbered pages and a blank table of contents. Live stock is on the <a href="{DOTGRID_SLUG}/">dot grid journal tracker</a>.</p>
-<p><strong>You want pages built your way?</strong> <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">The Print Drop</a> is our free tool for making custom planner pages. You can start from templates like the Done List or the Full-Energy / Low-Energy Day page, then print them at home.</p>
+<p><strong>You want pages built your way?</strong> <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">The Print Drop</a> is our tool for making custom planner pages. You can start from templates like the Done List or the Full-Energy / Low-Energy Day page, then print them at home.</p>
 
 <h2>Skipped some days? Here's what to do</h2>
 <ol>
@@ -8430,7 +8433,7 @@ def build_adhd_guide():
 {related_block(fname)}
 </article>"""
     art = {"@context": "https://schema.org", "@type": "Article", "headline": headline,
-           "datePublished": ADHD_GUIDE_PUBLISHED, "dateModified": ADHD_GUIDE_PUBLISHED, "url": url_for(fname), "image": OG_IMAGE,
+           "datePublished": ADHD_GUIDE_PUBLISHED, "dateModified": modified, "url": url_for(fname), "image": OG_IMAGE,
            "author": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE},
            "publisher": {"@type": "Organization", "name": "Stationery Drop Watch", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "assets/brand/icon-512.png"}}}
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -9255,7 +9258,7 @@ def build_after_christmas_watch():
 
 <h2 id="catch-restocks">How to catch quick restocks</h2>
 <p>Restocks often sell out again fast, in every category. Use the email signup above to get <strong>Instant alerts</strong> as soon as something restocks, or a <strong>daily roundup</strong> at 8:30 PM ET with what's still in stock. Pick the trackers you care about in the form.</p>
-<p>While you wait for a restock, you can make your own pages with The Print Drop, our free beta tool for making custom planner pages you print at home.</p>
+<p>While you wait for a restock, you can use The Print Drop to make custom planner pages and print them at home.</p>
 
 <section class="card faq" id="faq"><h2>Questions</h2>{faq_html}</section>
 
@@ -9856,21 +9859,21 @@ SHOP_ALSO = {
 SHOP_COMPANION = {
     "B0HV12KYY5": {
         "link_text": "Free companion printables",
-        "after": " made to fit this journal are available on The Print Drop, our free tool for making custom planner pages.",
+        "after": " made to fit this journal are available on The Print Drop, our tool for making custom planner pages.",
         "url": "https://theprintdrop.com/tip-ins/dump-first-sort-later",
     },
     # Same owner-approved text. Page live at theprintdrop.com/tip-ins/5-minute-shutdown (Planner Studio, Dec 14, 2026 10:06 AM ET;
     # curl 200, title "Free Printables for 5-Minute Shutdown"); the URL is printed on page 4 of the book.
     "B0HW2G7T4F": {
         "link_text": "Free companion printables",
-        "after": " made to fit this journal are available on The Print Drop, our free tool for making custom planner pages.",
+        "after": " made to fit this journal are available on The Print Drop, our tool for making custom planner pages.",
         "url": "https://theprintdrop.com/tip-ins/5-minute-shutdown",
     },
     # Owner approved Dec 16, 2026 at 5:10 PM ET. Page live at theprintdrop.com/tip-ins/raised-bed-garden-planner (curl 200).
     # The card calls this book a planner, so the noun is planner.
     "B0HWCRKFQS": {
         "link_text": "Free companion printables",
-        "after": " made to fit this planner are available on The Print Drop, our free tool for making custom planner pages.",
+        "after": " made to fit this planner are available on The Print Drop, our tool for making custom planner pages.",
         "url": "https://theprintdrop.com/tip-ins/raised-bed-garden-planner",
     },
 }
@@ -10219,30 +10222,28 @@ def shop_cta_line():
         return "Planners, journals, and printable inserts we make, printed on Amazon and as PDFs on Etsy"
     return "2027 planners and journals we make, printed on Amazon and printable on Etsy"
 
-SHOP_LASTMOD = "2026-12-25"  # Dec 25 ET: Amazon Associates tag and disclosure on our own KDP book links
+SHOP_LASTMOD = PRINT_DROP_LASTMOD
 
 def shop_lastmod():
     """Sitemap lastmod for /shop/: the day its content last changed. Bump SHOP_LASTMOD with any /shop change."""
     return SHOP_LASTMOD
 
-# The Print Drop: the owner's sister site, a free beta planner page studio.
-# Every phrase below comes from https://theprintdrop.com/ or its beta studio,
-# read Nov 26, 2026. No prices, Pro features or monthly-drop promises.
+# The Print Drop (https://theprintdrop.com/free-vs-pro). Keep prices and promotions on the landing page.
 PRINT_DROP_URL = "https://theprintdrop.com/"
 PRINT_DROP_ICON = "/assets/brand/the-print-drop-icon.svg?v=20261213"
-PRINT_DROP_LASTMOD = "2026-11-26"
 PRINT_DROP_COPY = {
-    "eyebrow": "New from us · Free beta",
+    "eyebrow": "Made by us",
     "title": "The Print Drop",
     "body": ("A little studio for custom planner pages you make yourself and print at home. "
              "Pick your size and a theme, add stickers, washi tape and templates, "
              "then download a print-ready PDF."),
-    "note": "The free studio is open in beta. A Stationery Drop Watch creation.",
+    "note": "Design and print for free without an account. The paid Pro plan adds more templates and printing options.",
+    "short": "Start free without an account or choose Pro for more templates.",
     # Owner rule (2026-11-27, applied site-wide Dec 5, 2026): on this site The Print Drop
     # is always "a tool for making custom planner pages". One phrase, no variants.
     "button": "Make custom planner pages",
     "strip_link": "Make custom planner pages",
-    "thumb_alt": "The Print Drop, a free tool for making custom planner pages",
+    "thumb_alt": "The Print Drop, a tool for making custom planner pages",
 }
 
 def print_drop_card(heading="h2"):
@@ -10269,7 +10270,7 @@ PRINT_DROP_SLIM_WEEKLY = (("85 × 175 mm", PRINT_DROP_INSERTS + "slim-weekly-85"
 def print_drop_weekly_line():
     """Weeks tracker only: the free slim weekly insert sizes on The Print Drop. Generic sizes, no fit claim."""
     a, b = (f'<a href="{u}" rel="noopener" target="_blank">{E(size)} slim weekly inserts</a>' for size, u in PRINT_DROP_SLIM_WEEKLY)
-    return f"Make custom planner pages at The Print Drop: free {a} or {b}. Measure your planner first."
+    return f"Print free {a} or {b}. Measure your planner first."
 
 def print_drop_compact(extra=""):
     """One-line 'Made by us' strip for The Print Drop, placed above the listings. Same one link target as the full card.
@@ -10280,20 +10281,14 @@ def print_drop_compact(extra=""):
   <a class="print-drop-thumb" href="{PRINT_DROP_URL}" rel="noopener" target="_blank" tabindex="-1" aria-hidden="true">
     <img src="{PRINT_DROP_ICON}" alt="{E(c['thumb_alt'])}" width="56" height="56" loading="lazy" decoding="async">
   </a>
-  <p class="print-drop-line"><span class="eyebrow">Made by us</span> <strong>The Print Drop</strong>: a free beta tool for making custom planner pages you print at home. <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">{E(c['strip_link'])}</a>{more}</p>
+  <p class="print-drop-line"><span class="eyebrow">{E(c['eyebrow'])}</span> <strong>The Print Drop</strong> · <a href="{PRINT_DROP_URL}" rel="noopener" target="_blank">{E(c['strip_link'])}</a> to print at home. {E(c['short'])}{more}</p>
 </aside>"""
 
-# Hobonichi tracker full card. Copy lives in this one dict so a later owner-approved
-# swap can replace the free-tool pitch without touching other Print Drop blocks.
-# No date-only auto switch: Pro copy stays out until Pro is live and its facts are confirmed.
+# Keep the same offer beside Pip as on the home and shop cards.
 PRINT_DROP_PIP = "/assets/brand/pip-drop-planner.webp"
 PRINT_DROP_TRACKER_COPY = {
-    "eyebrow": PRINT_DROP_COPY["eyebrow"],
-    "title": PRINT_DROP_COPY["title"],
-    "body": PRINT_DROP_COPY["body"],
-    "note": PRINT_DROP_COPY["note"],
-    "button": PRINT_DROP_COPY["button"],
-    "thumb_alt": "Pip, The Print Drop mascot, a free tool for making custom planner pages",
+    **PRINT_DROP_COPY,
+    "thumb_alt": "Pip, The Print Drop mascot, with a planner",
 }
 
 def print_drop_tracker_card(heading="h2"):
@@ -10515,8 +10510,7 @@ SHOP_FAQ = (
      "Our Etsy printables are instant-download PDFs. After you buy, you download the files from Etsy and print them at home or at a print "
      "shop. They are digital downloads for personal use, and nothing is shipped."),
     ("What is The Print Drop?",
-     "The Print Drop is our free beta tool for making custom planner pages. You pick a size and a theme, add stickers, washi tape and "
-     "templates, then download a print-ready PDF to print at home."),
+     "The Print Drop is our tool for making custom planner pages. " + PRINT_DROP_COPY["note"]),
 )
 
 def shop_specs_html():
@@ -10718,7 +10712,7 @@ def build_llms_txt(updated=None):
          f"- [Shop]({url_for('shop/')}): every planner, journal and printable we make, with sizes and formats, and a short FAQ.",
          f"- [Teachers Pay Teachers resources]({url_for(TPT_PAGE_PATH)}): all {len(TPT_PRODUCTS)} classroom printables in our Teachers Pay Teachers store.",
          *[f"- [{b['h1']}]({url_for(b['path'])}): {b['desc']}" for b in BOOK_PAGES],
-         f"- [The Print Drop]({PRINT_DROP_URL}): our free beta tool for making custom planner pages you print at home.", "",
+         f"- [The Print Drop]({PRINT_DROP_URL}) is our tool for making custom planner pages. {PRINT_DROP_COPY['short']}", "",
          "## Printed books on Amazon (sold and shipped by Amazon)", "",
          AMAZON_ASSOCIATE_DISCLOSURE, ""]
     for asin, title, edition, binding, trim, pages, interior, dating in SHOP_SPECS:
@@ -11098,7 +11092,7 @@ def build_follow():
 <ul class="follow-list">{rows}</ul>
 <h2 id="also-from-us">Also from us</h2>
 <ul class="follow-list" aria-labelledby="also-from-us"><li class="follow-card follow-family"><span class="follow-ico print-drop-ico"><img src="{PRINT_DROP_ICON}" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
-  <div class="follow-text"><h3>The Print Drop</h3><p class="muted small">theprintdrop.com</p><p class="small">Our free beta tool for making custom planner pages you print at home.</p></div>
+  <div class="follow-text"><h3>The Print Drop</h3><p class="muted small">theprintdrop.com</p><p class="small">Our tool for making custom planner pages. {E(PRINT_DROP_COPY['short'])}</p></div>
   <a class="btn" href="{PRINT_DROP_URL}" rel="noopener" target="_blank">{E(PRINT_DROP_COPY['button'])}</a></li></ul>
 </article>"""
     return fname, page(fname, "Follow us",

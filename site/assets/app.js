@@ -1784,6 +1784,7 @@
       syncAlertButtons();
       syncDraftBar();
       updateSignupSummary();
+      // Restoring a draft updates the count without opening a form the reader left closed.
       const badge = document.querySelector("#alerts .signup-draft-badge");
       if (badge) {
         if (n) {
@@ -1793,11 +1794,6 @@
           badge.hidden = true;
           badge.textContent = "";
         }
-      }
-      if (asking) {
-        const box = document.getElementById("alerts");
-        const disclosure = box && box.querySelector("details.signup-disclosure");
-        if (disclosure) disclosure.open = true;
       }
     };
     const updateSignupSummary = () => {

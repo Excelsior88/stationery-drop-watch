@@ -130,7 +130,7 @@ class GuidePolishTests(unittest.TestCase):
         self.assertNotIn("size and page context only", jan)
         self.assertNotIn("size and page context only", adhd)
         self.assertIn("Make <a href=\"https://theprintdrop.com/\" rel=\"noopener\" target=\"_blank\">custom planner pages</a> at The Print Drop.", jan)
-        self.assertIn('<a href="https://theprintdrop.com/" rel="noopener" target="_blank">The Print Drop</a> is our free tool for making custom planner pages.', adhd)
+        self.assertIn('<a href="https://theprintdrop.com/" rel="noopener" target="_blank">The Print Drop</a> is our tool for making custom planner pages.', adhd)
 
 
 if __name__ == "__main__":

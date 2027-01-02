@@ -46,7 +46,7 @@ class RaisedBedShopCardTests(unittest.TestCase):
         self.assertIn(
             '<p class="muted small shop-companion"><a href="https://theprintdrop.com/tip-ins/raised-bed-garden-planner" rel="noopener" target="_blank">'
             'Free companion printables</a> made to fit this planner are available on The Print Drop, '
-            'our free tool for making custom planner pages.</p>',
+            'our tool for making custom planner pages.</p>',
             card)
         self.assertEqual(card.count(TIPINS), 1)
         self.assertNotIn("nofollow", card)

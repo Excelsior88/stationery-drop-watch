@@ -1,7 +1,7 @@
 """VIS-08: the Hobonichi tracker shows one Print Drop promo, in the former holiday-card slot.
 
 The compact strip is folded into that full card. Other Etsy cards and other
-Print Drop placements stay as they were. Copy is the live free tool, not Pro.
+Print Drop placements stay as they were. The free studio and optional paid plan share one card.
 """
 import datetime as dt
 import re
@@ -57,12 +57,13 @@ class Vis08PrintDropTrackerCardTests(unittest.TestCase):
         last_stock = max(self.hobo.rfind('id="rows"'), self.hobo.rfind('<table class="stock">'), tracker)
         self.assertGreater(pos, last_stock)
 
-    def test_card_copy_is_the_free_tool_and_keeps_the_strip_link(self):
+    def test_card_explains_free_and_pro_and_keeps_the_strip_link(self):
         html = self.card
         self.assertIn("custom planner pages", html)
         self.assertIn("Make custom planner pages", html)
         self.assertIn("The Print Drop", html)
-        self.assertIn("open in beta", html)
+        self.assertIn("free without an account", html)
+        self.assertIn("paid Pro plan", html)
         self.assertIn(site.PRINT_DROP_TRACKER_COPY["body"], html)
         self.assertIn(site.PRINT_DROP_TRACKER_COPY["note"], html)
         hrefs = re.findall(r'href="([^"]*)"', html)
@@ -74,14 +75,14 @@ class Vis08PrintDropTrackerCardTests(unittest.TestCase):
         self.assertNotIn("Stillpage", html)
         self.assertNotIn("Planner Studio", html)
         self.assertNotIn("Hobonichi", html)
-        for banned in ("$", "Pro", "month", "membership", "subscri"):
+        for banned in ("$", "beta", "month", "membership", "subscri", "founder"):
             self.assertNotIn(banned, html)
         self.assertIsNone(re.search(r"[\U0001F300-\U0001FAFF]", html))
 
     def test_pip_is_the_approved_local_art(self):
         self.assertTrue(PIP.is_file())
         self.assertIn(site.PRINT_DROP_PIP, self.card)
-        self.assertIn('alt="Pip, The Print Drop mascot, a free tool for making custom planner pages"', self.card)
+        self.assertIn('alt="Pip, The Print Drop mascot, with a planner"', self.card)
         self.assertNotIn(site.PRINT_DROP_ICON, self.card)
         from PIL import Image
         im = Image.open(PIP)
@@ -95,7 +96,7 @@ class Vis08PrintDropTrackerCardTests(unittest.TestCase):
         app = (ROOT / "site" / "assets" / "app.js").read_text(encoding="utf-8")
         self.assertIn('el.classList.contains("print-drop-pip") ? el : null', app)
 
-    def test_no_date_only_switch_to_pro_on_jan_1(self):
+    def test_offer_does_not_switch_by_date(self):
         orig = site.site_today
         try:
             site.site_today = lambda: dt.date(2027, 1, 1)
@@ -105,8 +106,8 @@ class Vis08PrintDropTrackerCardTests(unittest.TestCase):
         html = card(doc)
         self.assertEqual(print_drop_promos(doc), 1)
         self.assertIn("custom planner pages", html)
-        self.assertIn("open in beta", html)
-        self.assertNotIn("Pro", html)
+        self.assertEqual(html, self.card)
+        self.assertNotIn("beta", html.lower())
         self.assertNotIn("$", html)
 
     def test_other_etsy_and_print_drop_placements_are_untouched(self):

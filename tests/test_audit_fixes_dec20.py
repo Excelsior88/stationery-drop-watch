@@ -79,8 +79,9 @@ class TitleAndCopyTests(unittest.TestCase):
 
     def test_weeks_print_drop_line_says_custom_planner_pages(self):
         doc = page("hobonichi-weeks-2027")
-        self.assertIn("custom planner pages", doc)
-        self.assertIn("Make custom planner pages at The Print Drop", doc)
+        card = re.search(r'<aside class="card print-drop-compact".*?</aside>', doc, re.S).group(0)
+        self.assertIn("<strong>The Print Drop</strong>", card)
+        self.assertIn(f'href="{site.PRINT_DROP_URL}" rel="noopener" target="_blank">Make custom planner pages</a>', card)
         self.assertNotIn("Want a free weekly insert?", doc)
 
 

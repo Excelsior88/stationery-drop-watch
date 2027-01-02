@@ -116,7 +116,7 @@ class BookPageTests(unittest.TestCase):
                 elif kind == "shopmore":
                     self.assertIn("shop page", text, book["path"])
                     self.assertIn(block[1], text, book["path"])
-                    self.assertIn("The Print Drop is our free tool for making custom planner pages.", text, book["path"])
+                    self.assertIn("The Print Drop is our tool for making custom planner pages.", text, book["path"])
                 elif kind == "table":
                     for row in block[2]:
                         for cell in row:

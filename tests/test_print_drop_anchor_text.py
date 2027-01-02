@@ -54,6 +54,15 @@ class PrintDropAnchorTextTests(unittest.TestCase):
         self.assertIn("custom planner pages", site.print_drop_compact())
         self.assertIn("planner pages", site.print_drop_card())
 
+    def test_retired_labels_are_gone_from_the_promo_and_summary(self):
+        for copy in (site.print_drop_card(), site.print_drop_compact(), site.print_drop_tracker_card(),
+                     site.build_llms_txt(), site.build_after_christmas_watch()[1]):
+            # Limit checks to Print Drop copy so unrelated product names cannot fail a scan.
+            lines = [line for line in copy.splitlines() if "The Print Drop" in line]
+            self.assertTrue(lines)
+            for line in lines:
+                self.assertNotRegex(line, r"(?i)\b(?:free beta|open in beta|free tool for making custom planner pages)\b")
+
 
 if __name__ == "__main__":
     unittest.main()
