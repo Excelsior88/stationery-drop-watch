@@ -206,7 +206,7 @@ class HomepageSearchMarkupTests(unittest.TestCase):
         self.assertNotIn("<nav", self.bar)
         self.assertEqual(self.doc.count('id="find-q"'), 1)
 
-    def test_search_box_is_accessible_and_submits_without_javascript(self):
+    def test_search_box_is_accessible_and_offers_tracker_links_without_javascript(self):
         self.assertIn('role="search"', self.bar)
         self.assertIn('aria-label="Find my item"', self.bar)
         self.assertIn(">Find my item</label>", self.bar)
@@ -217,7 +217,10 @@ class HomepageSearchMarkupTests(unittest.TestCase):
         self.assertIn('aria-autocomplete="list"', self.bar)
         self.assertIn('role="listbox"', self.bar)
         self.assertIn('aria-live="polite"', self.bar)
-        self.assertIn('action="/hobonichi-restock-tracker/" method="get"', self.bar)
+        self.assertIn('id="find-form" hidden', self.bar)
+        self.assertIn('id="find-fallback"', self.bar)
+        self.assertIn('href="#trackers"', self.bar)
+        self.assertNotIn('action="/hobonichi-restock-tracker/"', self.bar)
         self.assertIn("Planner, dot grid, ink, pen…", self.bar)
         self.assertNotIn("bullet", self.bar.lower())
         self.assertNotIn("midori", self.bar.lower())

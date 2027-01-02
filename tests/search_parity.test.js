@@ -74,6 +74,33 @@ const cousinHay = "Cousin A5 books Yoseka Stationery Hobonichi";
 const moominHay = "Weeks · Moomin: At the Table Hobonichi Online Store";
 const accentHay = "A5 cover · minä perhonen: felice (Blue)";
 
+// Exercise every published title, including words that also appear in shop
+// names. Multiple variants can legitimately share both a name and a URL.
+const titles = new Map();
+for (const item of INDEX.items) {
+  const key = S.fold(item.n).replace(/\s+/g, " ").trim();
+  if (!titles.has(key)) titles.set(key, new Set());
+  titles.get(key).add(item.u);
+}
+for (const item of INDEX.items) {
+  const urls = titles.get(S.fold(item.n).replace(/\s+/g, " ").trim());
+  const expected = urls.size === 1 ? item.u : null;
+  const actual = S.destination(INDEX, item.n);
+  if (actual !== expected) fail("exact title " + item.n, JSON.stringify({ actual, expected }));
+}
+if (!process.exitCode) ok("all " + INDEX.items.length + " indexed titles resolve to their exact destinations or choices");
+
+const planner = { n: "Planner A6 book (English)", u: "/planner/", t: "h", sh: [] };
+const fixture = { ...INDEX, items: [planner, { ...planner, n: planner.n + " cover", u: "/cover/" }] };
+if (S.destination(fixture, "  PLANNER  a6   BOOK (English) ") !== planner.u) fail("an exact name wins over related items");
+fixture.items.push({ ...planner });
+if (S.destination(fixture, planner.n) !== planner.u) fail("a shared destination is unambiguous");
+fixture.items.push({ ...planner, u: "/other/" });
+if (S.destination(fixture, planner.n) !== null) fail("different destinations require a choice");
+if (S.destination({ ...INDEX, items: [{ ...planner, u: "javascript:bad()" }] }, planner.n) !== "#") {
+  fail("direct title links must use the same URL guard as suggestions");
+}
+
 for (const [query, expected] of [
   ["weeks", INDEX.trackers.h.u + "?q=weeks#tracker"],
   ["hobonichi weeks", INDEX.trackers.h.u + "?q=hobonichi%20weeks#tracker"],
