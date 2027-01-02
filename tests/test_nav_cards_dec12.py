@@ -65,7 +65,7 @@ class HubGridTests(unittest.TestCase):
         # External SVGs cannot reference the page's custom properties.
         colors = r"#[a-fA-F0-9]{6}\b"
         palette = set(re.findall(colors, CSS.split("/* Per-tracker accents:", 1)[0]))
-        for name in ("desk.svg", "stationery.svg"):
+        for name in ("desk.svg", "stationery.svg", "lamy-pen.svg"):
             with self.subTest(name=name):
                 svg = (ROOT / "site/assets/brand" / name).read_text()
                 self.assertFalse(set(re.findall(colors, svg)) - palette)

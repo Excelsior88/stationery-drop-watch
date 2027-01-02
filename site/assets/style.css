@@ -1403,13 +1403,14 @@ body.trk-fieldnotes,:is(.quick-cats,.nav-trackers,.hub-card,.just-cat) a[href="/
 body.trk-tomoe,:is(.quick-cats,.nav-trackers,.hub-card,.just-cat) a[href="/tomoe-river-planners/"],.strip-check:has(input[id$="-tag-tomoe-river-planners"]){--book-y:80%;--fill:var(--trk-tomoe)}
 body.trk-inks,:is(.quick-cats,.nav-trackers,.hub-card,.just-cat) a[href="/limited-edition-fountain-pen-ink/"],.strip-check:has(input[id$="-tag-inks"]){--book-y:100%;--fill:var(--trk-inks)}
 body,.quick-cats a,.strip-check{--tint:color-mix(in srgb,var(--fill) 13%,var(--card))}
-.quick-cats a::before,.nav-trackers a:not([href*="lamy-"])::before,.just-cat .hub-tag::before,
+.quick-cats a::before,.nav-trackers a::before,.just-cat .hub-tag::before,
 body[class*="trk-"]:has(#tracker) .hero::before{
   content:"";display:block;flex:none;width:var(--book-size);height:var(--book-size);
   background:url(brand/stationery.svg) center var(--book-y,0)/100% 600% no-repeat;filter:drop-shadow(0 2px color-mix(in srgb,var(--ink) 7%,transparent))
 }
 .quick-cats{--book-size:42px}
 .nav-trackers{--book-size:27px}
+.nav-trackers a[href="/lamy-special-edition-release-calendar/"]::before{background:url(brand/lamy-pen.svg) center/contain no-repeat}
 .just-cat{--book-size:26px}
 body[class*="trk-"]:has(#tracker) .hero .eyebrow{max-width:calc(100% - 95px)}
 body[class*="trk-"]:has(#tracker) .hero::before{--book-size:73px;float:right;margin:0 0 0 14px}
@@ -1446,8 +1447,6 @@ body[class*="trk-"]:has(#tracker) .hero::before{--book-size:73px;float:right;mar
 .masthead nav.site-nav-bar>a[href$="#alerts"]:hover,#find-form button[type=submit]:hover{background:var(--accent-2)}
 .masthead .nav-menu>summary{border:1px solid var(--line);background:var(--card);padding:8px 13px}
 .masthead .nav-trackers a{display:flex;align-items:center;gap:9px}
-/* The Lamy calendar has no tracker illustration. Keep its label in the same column. */
-.masthead .nav-trackers a[href*="lamy-"]::before{content:"";flex:none;width:var(--book-size)}
 .foot p,.foot-nav a,.prose code,.follow-text,.follow-card,.follow-text p,.prose p{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .foot-nav{gap:0 18px}
 .foot-nav a{min-height:40px;white-space:normal}
