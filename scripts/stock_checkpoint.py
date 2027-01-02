@@ -105,6 +105,8 @@ def coverage(scan, shops, ink_plan, started):
                 count += 1
         return count
 
+    if not any(ink_plan.values()):
+        return False
     now = dt.datetime.now(dt.timezone.utc)
     stocks = inks = known_stock = known_ink = 0
     for i, shop in enumerate(shops):

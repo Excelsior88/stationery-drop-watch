@@ -308,7 +308,7 @@ def test_held_pause_survives_a_fresh_checkout_and_transient_error(
     cp.finish(scan)
     cp.write(cp.PENDING, {"events": ["unpublished"]})
     git("add", str(cp.PENDING))
-    assert cp.guard.decide(*cp.guard.counts(cp.STOCK), 0, 0)[0]
+    assert cp.guard.decide(*cp.guard.counts(cp.STOCK), 0, 1)[0]
     run_hold()
     held = git("rev-parse", "origin/main")
     assert git("diff", "--name-only", "HEAD~", held) == str(cp.ROBOTS)

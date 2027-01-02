@@ -75,6 +75,9 @@ jobs:
       - name: Require a fresh checker artifact
         run: python scripts/require_fresh_pages_artifact.py accept artifact/artifact.tar out
 
+      - name: Verify both public feeds and histories from the downloaded artifact
+        run: python scripts/feed_integrity.py artifact
+
       - name: Check Cloudflare secrets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
