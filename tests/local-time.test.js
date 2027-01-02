@@ -86,4 +86,32 @@ assert.equal(elapsed.textContent, "44 min ago");
 assert.equal(applyElapsedTimes(elapsedRoot, "2026-06-15T16:00:00Z"), 1);
 assert.equal(elapsed.textContent, "1 hr ago");
 
+// Rendering a tracker with many listings should allocate a fixed number of
+// formatters per pass, even across a year boundary or DST change.
+const batch = Array.from({length: 1404}, (_, i) => el({datetime: [
+  "2026-11-01T05:30:00Z", "2026-11-01T06:30:00Z", "2026-01-01T04:30:00Z"
+][i % 3]}, "unchanged"));
+const batchRoot = {querySelectorAll: () => batch};
+const nativeFormat = Intl.DateTimeFormat;
+let allocated = 0;
+try {
+  Intl.DateTimeFormat = new Proxy(nativeFormat, {
+    construct(target, args) {
+      allocated++;
+      return Reflect.construct(target, args);
+    }
+  });
+  assert.equal(applyLocalTimes(batchRoot, "America/New_York", "en-US", NOW), batch.length);
+  assert.ok(allocated <= 3, `Created ${allocated} formatters for a single tracker`);
+  assert.deepEqual(batch.slice(0, 3).map(n => n.textContent), [
+    "Nov 1, 1:30 AM EDT", "Nov 1, 1:30 AM EST", "Dec 31, 2025, 11:30 PM EST"
+  ]);
+  assert.equal(applyLocalTimes(batchRoot, "Asia/Tokyo", "en-US", NOW), batch.length);
+  assert.equal(batch[2].textContent, "Jan 1, 1:30 PM GMT+9");
+  assert.equal(applyLocalTimes(batchRoot, "Asia/Tokyo", "en-US", "2027-01-01T00:00:00Z"), batch.length);
+  assert.equal(batch[2].textContent, "Jan 1, 2026, 1:30 PM GMT+9");
+} finally {
+  Intl.DateTimeFormat = nativeFormat;
+}
+
 console.log("local-time tests ok");
