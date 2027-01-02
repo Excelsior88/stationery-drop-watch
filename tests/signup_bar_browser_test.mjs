@@ -403,13 +403,41 @@ try {
   assert.equal(await evaluate('document.querySelectorAll(".watch-setup").length'), 0);
 
   await goto(origin + "/");
+  const savedWatch = [{id: "weeks-midnight-blue", label: "Weeks Midnight Blue"}];
+  const setDraft = items => evaluate(`(() => {
+    const key = "sdw-draft-watchlist";
+    localStorage.setItem(key, JSON.stringify(${JSON.stringify(items)}));
+    window.dispatchEvent(new StorageEvent("storage", {key}));
+  })()`);
+  await setDraft(savedWatch);
+  await setViewport(1280, 800);
+  await goto(origin + "/everyday-notebooks/");
+  state = await signupState();
+  assert.equal(state.open, false, "a saved watchlist leaves tracker signup collapsed");
+  assert.equal(state.badgeHidden, false);
+  assert.equal(state.badge, "1 item in draft");
+  await evaluate(`document.querySelector(".signup-disclosure-summary").click()`);
+  assert.equal((await signupState()).open, true);
+  await evaluate(`document.querySelector(".signup-disclosure-summary").click()`);
+
+  // A change from another tab updates the count without undoing the reader's close.
+  await setDraft([...savedWatch, {id: "another-item", label: "Another item"}]);
+  state = await signupState();
+  assert.equal(state.open, false, "a draft refresh respects a manual close");
+  assert.equal(state.badge, "2 items in draft");
+  await setDraft(savedWatch);
+
   await setViewport(320, 568);
-  await evaluate(`localStorage.setItem("sdw-draft-watchlist", JSON.stringify([{id:"weeks-midnight-blue", label:"Weeks Midnight Blue"}]))`);
   await goto(origin + "/");
   state = await signupState();
-  assert.equal(state.open, true, "saved draft that needs a scope choice expands the bar");
-  assert.match(state.badge, /1 item in draft/);
+  assert.equal(state.open, false, "returning home with a draft keeps the form closed");
+  assert.equal(state.badgeHidden, false);
+  assert.equal(state.badge, "1 item in draft");
   assert.equal(await evaluate("document.documentElement.scrollWidth"), 320, "draft fits at 320px");
+  await goto(origin + "/#alerts");
+  assert.equal((await signupState()).open, true, "an explicit alert link opens a saved draft");
+  assert.equal(await evaluate(`document.querySelector(".draft-scope-detail").offsetHeight > 0`), true);
+  assert.equal(await evaluate(`document.querySelectorAll('.draft-scope [aria-pressed="true"]').length`), 0);
   const switchBack = await evaluate(`(() => {
     const draft = document.querySelector(".draft-scope-use");
     const trackers = document.querySelector(".draft-scope-tracker");
