@@ -106,3 +106,37 @@ def test_ink_filter_keeps_shop_title_and_variant_once_in_search_payload():
     fields = unescape(site.listings_attr([row])).split('"')[1].split("|")
     assert fields[5] == "Example Pens"
     assert fields[6] == "Bottle Cobalt"
+
+def test_display_range_keeps_latest_timestamp_when_same_minute(monkeypatch):
+    monkeypatch.setattr(site, "stock", {"run_started": "2026-12-30T20:00:00Z"})
+    early = listing(checked_at="2026-12-30T20:10:01+00:00")
+    later = listing(checked_at="2026-12-30T20:10:58+00:00")
+    for render in (site.checked_line, lambda ls: site.availability_details(site.HOBO_TRACKER, ls)):
+        line = render([early, later])
+        assert line.count("<time ") == 1 and later["checked_at"] in line
+        assert render([early, listing(checked_at="2026-12-30T20:11:00+00:00")]).count("<time ") == 2
+        # Both local clocks show 1:10 at the autumn transition, an hour apart.
+        fall = [listing(checked_at=f"2026-11-01T{hour}:10:00+00:00") for hour in ("05", "06")]
+        assert render(fall).count("<time ") == 2
+
+
+def test_comparisons_agree_with_mixed_scan_summary(monkeypatch):
+    end = "2026-12-30T20:10:00+00:00"
+    monkeypatch.setattr(site, "stock", dict(run_started="2026-12-30T20:00:00Z",
+                                          run_finished=end, checkpoint_shops=["test"]))
+    for kwargs, expected in [
+        ({}, "Previous observation"),
+        ({"checked_at": "2026-12-30T20:10:01+00:00"}, "Observed"),
+        ({"status": "unknown"}, "Attempted"),
+        ({"status": "unknown", "robots_paused": True}, "Check paused"),
+        ({"status": "unknown", "gone_confirmed": True}, "Listing unavailable"),
+    ]:
+        row = listing(type="book", **kwargs)
+        packed = site.tracker_rows([row])
+        assert bool(packed[0].get("previous")) == (expected == "Previous observation")
+        for html in (site.compare_product(packed), site.status_rows([row])):
+            assert expected in html
+            if expected != "Observed":
+                assert "Observed " not in html
+            if expected in ("Check paused", "Listing unavailable"):
+                assert "Attempted " not in html

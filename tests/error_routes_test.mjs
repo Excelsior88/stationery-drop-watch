@@ -70,3 +70,34 @@ for (const path of ["/", "/hobonichi-restock-tracker/", "/api/email-prefs", "/da
   const ordinary = new Response("normal page");
   assert.equal(await onRequest({ request: new Request(origin + path), next: () => ordinary }), ordinary);
 }
+
+// The downstream Pages 404 does not pass through the explicit /404 route.
+for (const method of ["GET", "HEAD"]) {
+  let calls = 0;
+  const response = await onRequest({
+    request: new Request(origin + "/missing/page/?q=test", { method }),
+    next: () => {
+      calls++;
+      return new Response(method === "HEAD" ? null : page, { status: 404, headers: {
+        "content-type": "text/html; charset=utf-8", "cache-control": "public",
+        "referrer-policy": "strict-origin-when-cross-origin", "content-language": "en"
+      } });
+    }
+  });
+  assert.equal(calls, 1);
+  assert.equal(response.status, 404);
+  assert.equal(response.headers.get("x-robots-tag"), "noindex");
+  assert.equal(response.headers.get("cache-control"), "no-store");
+  assert.equal(response.headers.get("referrer-policy"), "no-referrer");
+  assert.equal(response.headers.get("content-security-policy"), policy);
+  assert.equal(response.headers.get("content-language"), "en");
+  assert.equal(await response.text(), method === "HEAD" ? "" : page);
+}
+for (const [path, method, type, status] of [
+  ["/api/missing", "GET", "text/html", 404], ["/any", "POST", "text/html", 404],
+  ["/missing", "GET", "application/json", 404], ["/asset", "GET", "text/plain", 404],
+  ["/old", "GET", "text/html", 301], ["/down", "GET", "text/html", 503],
+]) {
+  const res = new Response("unchanged", { status, headers: { "content-type": type } });
+  assert.equal(await onRequest({ request: new Request(origin + path, { method }), next: () => res }), res);
+}

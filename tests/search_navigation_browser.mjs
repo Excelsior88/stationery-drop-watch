@@ -290,6 +290,26 @@ try {
   await page.waitForSelector(card + " .shop-comparison", { visible: true });
   await checkComparison(true);
 
+  // Exercise a partial scan in the same UI the live packed rows use.
+  const mockRows = await page.evaluateOnNewDocument(() => {
+    const original = window.fetch;
+    window.fetch = async (input, init) => {
+      if (!String(input).includes("/data/tracker/")) return original(input, init);
+      const base = {g:"test-item", p:"Test", gn:"Test", t:"book", c:"", famn:"Test",
+        fam:"test-family", st:"in_stock", u:"https://example.org/test", ck:"2026-12-30T20:10:00Z"};
+      return Response.json([{}, {previous:true}, {st:"unknown"}, {paused:true, st:"unknown"}]
+        .map((props, i) => ({...base, s:"Shop " + i, sid:"shop-" + i, ...props})));
+    };
+  });
+  await open(index.trackers.h.u);
+  await page.waitForSelector("#rows .compare-shops li");
+  const observed = await page.$$eval("#rows .compare-shops li", rows =>
+    Object.fromEntries(rows.map(row => [row.querySelector(".compare-shop").textContent.trim(),
+      row.querySelector(".obs-when")?.firstChild.textContent.trim() || row.querySelector(".obs-flag")?.textContent])));
+  assert.deepEqual(observed, {"Shop 0":"Observed", "Shop 1":"Previous observation",
+    "Shop 2":"Attempted", "Shop 3":"Check paused"});
+  await page.removeScriptToEvaluateOnNewDocument(mockRows.identifier);
+
   // Dynamically loaded products also expose their shop list on demand.
   await open(index.trackers.h.u);
   await page.waitForSelector("#rows .shop-toggle");

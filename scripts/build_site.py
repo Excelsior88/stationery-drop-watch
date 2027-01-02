@@ -698,16 +698,37 @@ def scan_completed_html(run=None):
     iso = run or stock.get("run_finished")
     return f'Latest scan completed {elapsed_tag(iso)}' if iso else ""
 
+def same_display_minute(first, last):
+    # Compare instants in UTC so the repeated local hour at DST end stays distinct.
+    return (first.astimezone(dt.timezone.utc).replace(second=0, microsecond=0) ==
+            last.astimezone(dt.timezone.utc).replace(second=0, microsecond=0))
+
+
 def checked_line(ls):
     """Product-group observation time: one stamp, or a range when shops were checked at different times."""
     if not ls:
         return ""
-    times = observation_times([l for l in ls if l.get("status") != "unknown"])
+    times = sorted((iso for iso in observation_times([l for l in ls if l.get("status") != "unknown"])
+                    if _parse_instant(iso)), key=_parse_instant)
     if not times:
         return scan_completed_html()
-    if len(times) == 1:
-        return f'checked {time_tag(times[0])}'
+    if len(times) == 1 or same_display_minute(_parse_instant(times[0]), _parse_instant(times[-1])):
+        return f'checked {time_tag(times[-1])}'
     return f'checked {time_tag(times[0])}–{time_tag(times[-1])}'
+
+def observation_html(row):
+    # Both primary listing rows and compact tracker rows use the same labels
+    # as the shop summary. A pause or removal isn't a fresh attempt.
+    checked = row.get("checked_at") or row.get("ck")
+    if not _parse_instant(checked) or listing_gone(row) or row.get("robots_paused") or row.get("paused"):
+        return ""
+    if "ck" in row:
+        stamp = "Attempted" if row["st"] == "unknown" else (
+            "Previous observation" if row.get("previous") else "Observed")
+    else:
+        stamp = availability_observation(HOBO_TRACKER, row)[1]
+    return f'<span class="sub obs-when">{stamp} {time_tag(checked)}</span>'
+
 
 def observation_flag(listing, run_started=None):
     """Failed and stale observations stay distinct from a successful sold-out check.
@@ -2057,8 +2078,7 @@ def compare_product(ls):
         region = f' <span class="region" title="Shop\'s home country">{E(r["rg"])}</span> ' if r.get("rg") else ""
         variant = f'<span class="sub variant">{E(r["p"])}</span>' if r.get("p") and r["p"] != r.get("gn") else ""
         title = f'<span class="sub">{E(r["title"])}</span>' if r.get("title") and r["title"] not in (r.get("gn"), r.get("p")) else ""
-        stamp = "Attempted" if r["st"] == "unknown" else "Observed"
-        observed = f'<span class="sub obs-when">{stamp} {time_tag(r["ck"])}</span>' if r.get("ck") else ""
+        observed = observation_html(r)
         flag = observation_flag(r)
         dst = display_status(r)
         if listing_gone(r):
@@ -2211,6 +2231,8 @@ def tracker_rows(prods, out_everywhere=None, links=()):
                  ck=p.get("checked_at") or ""))
         if p.get("robots_paused"):
             rows[-1]["paused"] = True
+        elif availability_observation(HOBO_TRACKER, p)[1] == "Previous observation":
+            rows[-1]["previous"] = True
         if p.get("gone_confirmed"):
             rows[-1]["gc"] = True  # SDW-13: app.js shows Listing unavailable · under review
         if p.get("first_seen"):
@@ -2466,7 +2488,8 @@ def availability_details(fname, rows):
                 labels.append(unavailable_count(counts["gone_confirmed"]))
             parts.append(E(", ".join(labels)) + ".")
             if group:
-                bounds = sorted({min(times[group]), max(times[group])})
+                first, last = min(times[group]), max(times[group])
+                bounds = [last] if same_display_minute(first, last) else [first, last]
                 stamp = " to ".join(time_tag(t.isoformat()) for t in bounds)
                 parts.append(f"{group} {stamp}.")
         items.append(f'<li><strong>{E(shop)}</strong> · {" ".join(parts)}</li>')
@@ -4827,10 +4850,9 @@ def status_rows(ls, oe=None, compact=False):
         note = official_note(l)
         if note:
             since_html += f' <span class="sub official-note">{E(note)}</span>'
-        checked = l.get("checked_at")
-        if checked:
-            stamp = "Attempted" if l["status"] == "unknown" else "Observed"
-            since_html += f' <span class="sub obs-when">{stamp} {time_tag(checked)}</span>'
+        observed = observation_html(l)
+        if observed:
+            since_html += " " + observed
         flag = observation_flag(l)
         if flag:
             since_html += " " + flag

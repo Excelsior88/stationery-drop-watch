@@ -723,7 +723,8 @@
       return `<p class="muted small">${text}</p>`;
     }
     function observationBits(r) {
-      const when = r.ck ? `<span class="sub obs-when">${r.st === "unknown" ? "Attempted" : "Observed"} <time class="time-instant" datetime="${esc(r.ck)}" title="${esc(r.ck)}">${esc(r.ck)}</time></span>` : "";
+      const stamp = r.st === "unknown" ? "Attempted" : r.previous ? "Previous observation" : "Observed";
+      const when = r.ck && !r.paused && !r.gc ? `<span class="sub obs-when">${stamp} <time class="time-instant" datetime="${esc(r.ck)}" title="${esc(r.ck)}">${esc(r.ck)}</time></span>` : "";
       if (r.gc) return when;
       const flag = r.paused ? '<span class="obs-flag obs-failed">Check paused</span>' : (r.st === "unknown") ? `<span class="obs-flag obs-failed">Check failed</span>` : "";
       const action = `<a class="shop-action" href="${esc(safeHref(r.u))}" target="_blank" rel="noopener">${r.st === "in_stock" || r.st === "preorder" ? "Shop" : "Check shop"}</a>`;
