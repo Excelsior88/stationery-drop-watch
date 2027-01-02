@@ -22091,5 +22091,33 @@
   "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
   "from": "sold_out",
   "to": "in_stock"
+ },
+ {
+  "at": "2027-01-02T15:18:42+00:00",
+  "store_id": "1101",
+  "store": "Hobonichi Online Store (official)",
+  "label": "Weeks · Colors: Midnight Blue (Japanese edition)",
+  "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_colorsmblue/#japanese-edition",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-02T15:21:16+00:00",
+  "store_id": "atlas",
+  "store": "Atlas Stationers",
+  "label": "A5 cover · Colors: Mango Latte",
+  "url": "https://www.atlasstationers.com/products/hobonichi-techo-a5-cousin-cover-colors-mango-latte",
+  "from": "in_stock",
+  "to": "sold_out"
+ },
+ {
+  "at": "2027-01-02T15:20:30+00:00",
+  "store_id": "cultpens",
+  "store": "Cult Pens",
+  "label": "Weekly Planner & Notebook Medium (A5) 2027 · Navy",
+  "url": "https://cultpens.com/products/leuchtturm1917-weekly-planner-notebook-2027-hardcover-medium-a5-navy?variant=49927079166195",
+  "section": "everyday",
+  "from": "in_stock",
+  "to": "sold_out"
  }
 ]
