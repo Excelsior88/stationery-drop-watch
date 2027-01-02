@@ -13,7 +13,7 @@ URL_GARDEN = "https://theprintdrop.com/tip-ins/raised-bed-garden-planner"
 def line(url, noun="journal"):
     return (f'<p class="muted small shop-companion"><a href="{url}" rel="noopener" target="_blank">'
             f'Free companion printables</a> made to fit this {noun} are available on The Print Drop, '
-            'our free tool for making custom planner pages.</p>')
+            'our tool for making custom planner pages.</p>')
 
 
 LINE = line(URL)

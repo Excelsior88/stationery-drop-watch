@@ -34,7 +34,9 @@ class PrintDropCompactTests(unittest.TestCase):
             extra = [u for _, u in site.PRINT_DROP_SLIM_WEEKLY] if name == "hobonichi-weeks-2027/" else []
             self.assertEqual(re.findall(r'href="([^"]+)"', strip), [site.PRINT_DROP_URL] * 2 + extra, name)
             low = strip.lower()
-            for bad in ("teacherspayteachers", "tpt", "amazon", "designphil", "affiliate"):
+            self.assertIn("Start free", strip, name)
+            self.assertIn("Pro", strip, name)
+            for bad in ("beta", "teacherspayteachers", "tpt", "amazon", "designphil", "affiliate"):
                 self.assertNotIn(bad, low, name)
 
     def test_design_links_follow_the_filter_bar(self):

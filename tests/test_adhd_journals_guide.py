@@ -1,4 +1,5 @@
 """ADHD and neurodivergent journals guide: slug, registration, approved copy, SEO and content rules."""
+import datetime as dt
 import html
 import json
 import re
@@ -54,7 +55,8 @@ class AdhdJournalsGuideTests(unittest.TestCase):
         escaped = TITLE.replace("&", "&amp;")
         self.assertIn(f'<meta property="og:title" content="{escaped}">', self.doc)
         self.assertIn(f'<meta name="twitter:title" content="{escaped}">', self.doc)
-        self.assertIn('<p class="eyebrow">Guide · Journals · updated Dec 2026</p>', self.doc)
+        modified = dt.date.fromisoformat(site.guide_modified(site.build_adhd_guide))
+        self.assertIn(f'<p class="eyebrow">Guide · Journals · updated {modified:%b %Y}</p>', self.doc)
         self.assertIn(f"<h1>{H1}</h1>", self.doc)
 
     def test_approved_copy_and_links(self):
@@ -99,7 +101,7 @@ class AdhdJournalsGuideTests(unittest.TestCase):
         art = types["Article"]
         self.assertEqual(art["headline"], H1)
         self.assertEqual(art["datePublished"], "2026-12-23")
-        self.assertEqual(art["dateModified"], "2026-12-23")
+        self.assertEqual(art["dateModified"], site.guide_modified(site.build_adhd_guide))
         self.assertEqual(art["url"], "https://stationerydropwatch.com/adhd-neurodivergent-journals/")
         crumbs = types["BreadcrumbList"]["itemListElement"]
         self.assertEqual([c["name"] for c in crumbs], ["Home", "Guides", "ADHD and neurodivergent journals"])
