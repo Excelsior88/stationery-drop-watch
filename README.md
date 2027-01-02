@@ -37,9 +37,18 @@ After each production Cloudflare deploy, pages whose content changed are sent to
 
 ### Ink tracker (`scripts/ink_tracker.py`)
 
-The production checker groups stock and ink by shop. Ten workers serve distinct shops.
-The official feed and shops with the most unique product pages start first. Each shop
-has one session, clock and cache. Both feeds retain catalog order. The scan writes ink
+The production checker groups stock and ink by shop. Up to 14 distinct shops can
+be in progress, with at most 10 requests in flight. Waiting for a shop's next
+permitted request leaves a slot free for another shop. The official feed and
+shops with the most unique product pages start first. Each shop has one
+session, clock, retry budget and cache. Both feeds retain catalog order.
+
+For checkpoint scans, the longest mixed Shopify queue with at least 270 estimated
+pages (distinct product pages plus currency) checks up to 40 planned ink rows
+before stock, then finishes its ink rows after stock. Only one shop can do this.
+It contributes ink coverage earlier, at the cost of later stock reads at that
+shop and older readings for those inks. Other shops keep stock first. Prefixes
+only prove coverage. They cannot nominate an alert. The scan writes ink
 observations to runner temporary storage. The ink step validates and consumes them
 without a second network pass. A missing or incomplete batch fails the ink step.
 Daily discovery shares a retailer lock with the production check. The schedule,
@@ -152,13 +161,14 @@ On a normal main dispatch the checker runs once in a separate working directory.
 Only complete, healthy shops can nominate new stock alerts. The first batch
 waits at least five seconds and can grow while the safety checks run. There is
 at most one checkpoint in the first 12 minutes. Late batches, unfinished shops,
-ink and prior retries use the usual full-scan path. Retailer requests, clocks,
-concurrency and the dispatch schedule stay the same.
+ink and prior retries use the usual full-scan path. Both feeds share the
+shop schedule above, with no second scan or additional dispatch.
 
 Before saving or uploading, apply the full mass-block thresholds to the worst
 possible outcome. Count every unobserved, paused or unreadable listing as
-unknown. At least half of all planned stock and one fifth of all planned ink
-(including hidden pending ink) must already have real readings. Each shop
+unknown. Hold if more than half of stock or more than 80% of ink is unknown.
+For either feed with at least 100 unknown listings, stricter limits apply
+(30% for stock, 25% for ink). Hidden pending inks count in the plan. Each shop
 reports progress every ten listings. A complete result replaces that shop's
 progress. No listing counts twice. If either threshold cannot be proved in
 time, the normal scan takes over. Both normal mass-block checks still run.

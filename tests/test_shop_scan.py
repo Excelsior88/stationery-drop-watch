@@ -173,3 +173,178 @@ def test_prefix_handoffs_reuse_the_paced_session_without_new_requests(tmp_path, 
     assert len(json.loads((tmp_path / "0.ink").read_text())["rows"]) == 11
     assert len(calls[s["url"]]) == 25  # robots, currency, 12 stock, 11 ink
     assert all(b[0] - a[0] >= 4 for a, b in zip(calls[s["url"]], calls[s["url"]][1:]))
+
+
+def ink_rows(shop, count):
+    return [dict(listing(shop), url=shop["url"] + f"/products/ink-{i}",
+                 ink_id=f"ink-{i}", hidden=i % 9 == 0) for i in range(count)]
+
+
+def test_only_longest_active_mixed_queue_gets_a_head_start():
+    a, b = store("a", 228), store("b", 230)
+    other = store("stock", 300)
+    by = {"a": ink_rows(a, 40), "b": ink_rows(b, 41)}
+    assert scan.pages(a, by["a"]) == 269
+    assert scan.early_ink_shop(scan.schedule([a], by), by) is None
+    a["products"].append(dict(a["products"][0], url=a["products"][0]["url"] + "?variant=1"))
+    assert scan.early_ink_shop(scan.schedule([a], by), by) is None
+    by["a"] = ink_rows(a, 41)
+    assert scan.pages(a, by["a"]) == 270
+    assert scan.early_ink_shop(scan.schedule([a, dict(b, link_only=True), other], by), by) == "a"
+    assert scan.early_ink_shop(scan.schedule([a, b, other], by), by) == "b"
+
+
+@pytest.mark.parametrize("num_inks", [7, 40, 42, 53])
+def test_split_reuses_one_host_and_only_hands_off_cumulative_prefixes(tmp_path, monkeypatch, num_inks):
+    # Exactly 270 pages, within the allowed time at this shop's 4s interval.
+    a = store("a", 269 - num_inks)
+    by = {"a": ink_rows(a, num_inks)}
+    calls = setup_scan(monkeypatch, tmp_path, [a], by)
+    monkeypatch.setenv("SDW_SHOP_RESULTS", str(tmp_path))
+    stage = tmp_path / "stage"
+    saved, handoff = [], scan.handoff
+
+    def capture(path, started, rows):
+        if path.suffix == ".ink":
+            assert [r["url"] for r in rows] == [r["url"] for r in by["a"][:len(rows)]]
+        saved.append((path.name, len(rows)))
+        handoff(path, started, rows)
+
+    def finish(shop, rows):
+        assert shop is a and len(rows) == len(a["products"])
+        assert not stage.exists()
+        assert len(json.loads((tmp_path / "0.ink").read_text())["rows"]) == min(num_inks, 40)
+        assert saved[-1] == ("0.json", len(a["products"]))
+        return rows
+
+    monkeypatch.setattr(scan, "handoff", capture)
+    stock, hosts = scan.collect({"stores": [a]}, c.now(), stage, finish)
+    assert len(stock) == len(a["products"])
+    assert [r["url"] for r in stock] == [r["url"] for r in a["products"]]
+    assert set(hosts) == {"a"}
+    trace = calls[a["url"]]
+    ink_paths = [f"/products/ink-{i}.js" for i in range(num_inks)]
+    assert [path for _, path in trace] == (
+        ["/robots.txt"] + ink_paths[:40] + ["/meta.json"] +
+        [f"/products/{i}.js" for i in range(len(a["products"]))] + ink_paths[40:])
+    assert all(right[0] - left[0] >= 4 for left, right in zip(trace, trace[1:]))
+    counts = [n for name, n in saved if name == "0.ink"]
+    assert counts == sorted(counts) and counts[-1] == num_inks
+    if num_inks == 53:
+        assert counts == [10, 20, 30, 40, 50, 53]
+    actual = json.loads(stage.read_text())["rows"]
+    assert actual == json.loads((tmp_path / "0.ink").read_text())["rows"]
+    assert [(r["url"], r.get("hidden", False)) for r in actual] == [
+        (r["url"], r["hidden"]) for r in by["a"]]
+    before = list(trace)
+    assert ink.check(["--from-scan", str(stage)]) == 0
+    assert trace == before
+
+
+@pytest.mark.parametrize("failed", [False, True])
+def test_collection_cache_spans_both_ink_portions(tmp_path, monkeypatch, failed):
+    a = store("a", 230)
+    by = {"a": ink_rows(a, 42)}
+    setup_scan(monkeypatch, tmp_path, [a], by)
+    monkeypatch.setenv("SDW_SHOP_RESULTS", str(tmp_path))
+    cfg = {"preorder_collections": {"a": ["preorders"]}}
+    monkeypatch.setattr(ink, "plan", lambda: (cfg, {"a": a}, by, {}, set()))
+    seen = []
+
+    def handles(host, base, names):
+        seen.append(host)
+        if failed:
+            raise OSError("collection unavailable")
+        return {"ink-0", "ink-41"}
+
+    monkeypatch.setattr(ink, "collection_handles", handles)
+    _, hosts = scan.collect({"stores": [a]}, c.now(), tmp_path / "stage")
+    assert seen == [hosts["a"]]
+    rows = json.loads((tmp_path / "stage").read_text())["rows"]
+    assert rows[0]["status"] == rows[-1]["status"] == ("unknown" if failed else "preorder")
+
+
+@pytest.mark.parametrize("failure", ["prefix", "tail", "short"])
+def test_split_failure_never_restarts_or_stages_partial_ink(tmp_path, monkeypatch, failure):
+    a = store("a", 230)
+    by = {"a": ink_rows(a, 42)}
+    setup_scan(monkeypatch, tmp_path, [a], by)
+    monkeypatch.setenv("SDW_SHOP_RESULTS", str(tmp_path))
+    batches = []
+    check = ink.check_shop
+
+    def flaky(sid, shop, listings, *args, **kwargs):
+        batches.append(len(listings))
+        if failure == "short":
+            return []
+        if failure == "prefix" or len(batches) == 2:
+            raise OSError
+        return check(sid, shop, listings, *args, **kwargs)
+
+    monkeypatch.setattr(ink, "check_shop", flaky)
+    stage = tmp_path / "stage"
+    stage.write_text("old")
+    stock, _ = scan.collect({"stores": [a]}, c.now(), stage)
+    assert len(stock) == 230 and all(r["status"] == "in_stock" for r in stock)
+    assert batches == ([40, 2] if failure == "tail" else [40])
+    assert not stage.exists()
+
+
+def test_long_queue_obeys_robots_pause_before_early_ink(tmp_path, monkeypatch):
+    a = store("a", 230)
+    calls = setup_scan(monkeypatch, tmp_path, [a], {"a": ink_rows(a, 42)},
+                       "User-agent: *\nCrawl-delay: 8")
+    monkeypatch.setenv("SDW_SHOP_RESULTS", str(tmp_path))
+    stock, _ = scan.collect({"stores": [a]}, c.now(), tmp_path / "stage")
+    inks = json.loads((tmp_path / "stage").read_text())["rows"]
+    assert calls[a["url"]] == [(100, "/robots.txt")]
+    assert all(r["robots_paused"] for r in stock + inks)
+
+
+def test_fourteen_distinct_shops_share_ten_network_slots(tmp_path, monkeypatch):
+    shops = [store(f"s{i}") for i in range(14)]
+    monkeypatch.setenv("SDW_ROBOTS_CACHE", str(tmp_path / "robots.json"))
+    monkeypatch.setattr(ink, "plan", lambda: ({}, {}, {}, {}, set()))
+    assert scan.WORKERS == 14 and c.MAX_IN_FLIGHT == 10
+    # Keep the first ten robots reads open until four more shops are waiting
+    # for an actual network slot. No clock-based ordering assumptions.
+    original = c._request_slots
+    ready, release = threading.Event(), threading.Event()
+    lock = threading.Lock()
+    waiting, busy = set(), set()
+
+    class Observe:
+        def __enter__(self):
+            with lock:
+                waiting.add(threading.get_ident())
+                if len(waiting) == 14 and len(busy) == 10:
+                    ready.set()
+            original.acquire()
+
+        def __exit__(self, *args):
+            original.release()
+
+    def send(host, url):
+        assert url == host.base + "/robots.txt"
+        with lock:
+            busy.add(url)
+            if len(waiting) == 14 and len(busy) == 10:
+                ready.set()
+        assert release.wait(10)
+        with lock:
+            busy.remove(url)
+        return SimpleNamespace(status_code=200, text="User-agent: *\nDisallow: /", headers={})
+
+    monkeypatch.setattr(c, "_request_slots", Observe())
+    monkeypatch.setattr(c.Host, "_send", send)
+    with scan.ThreadPoolExecutor(max_workers=1) as pool:
+        future = pool.submit(scan.collect, {"stores": shops}, c.now(), tmp_path / "stage")
+        try:
+            assert ready.wait(5)
+            assert not original.acquire(blocking=False)
+            assert len(busy) == 10
+        finally:
+            release.set()
+        rows, hosts = future.result(timeout=5)
+    assert len(hosts) == len(rows) == 14 and not busy
+    assert all(r["status"] == "unknown" for r in rows)
