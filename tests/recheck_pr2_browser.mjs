@@ -48,6 +48,13 @@ async function expandHub(page, hobonichi) {
   });
 }
 
+async function openSavedDraft(page) {
+  const closed = await page.$eval(".signup-disclosure", el => !el.open);
+  check("a restored watchlist leaves the form closed", closed, page.url());
+  await page.click(".signup-disclosure-summary");
+  await page.waitForSelector(".draft-scope-use", { visible: true });
+}
+
 async function run() {
   const browser = await puppeteer.launch({
     executablePath: chrome,
@@ -143,6 +150,7 @@ async function run() {
       const added = await page.$eval(".watch-confirm", (el) => el.textContent).catch(() => "");
       check("adding an item confirms the draft", /Added to draft watchlist/.test(added), added);
       await page.goto(base + "/limited-edition-fountain-pen-ink/", { waitUntil: "networkidle0" });
+      await openSavedDraft(page);
       const scopeHidden = await page.$eval(".draft-scope", (el) => el.hidden);
       const itemMode = await page.$eval("form.kit-signup-form", (el) => el.classList.contains("item-mode"));
       check("cross-page draft asks before hijacking the tracker form", !scopeHidden && !itemMode, JSON.stringify({ scopeHidden, itemMode }));
@@ -151,6 +159,7 @@ async function run() {
       check("choosing this tracker leaves tracker choices visible", !trackerMode, String(trackerMode));
       await page.click(".draft-scope-use");
       await page.goto(base + "/field-notes-restock-tracker/", { waitUntil: "networkidle0" });
+      await openSavedDraft(page);
       await page.click(".draft-scope-discard");
       const stored = await page.evaluate(() => localStorage.getItem("sdw-draft-watchlist"));
       check("discard clears the saved draft", !stored || stored === "[]", String(stored));
@@ -175,6 +184,7 @@ async function run() {
       await page.reload({ waitUntil: "networkidle0" });
       const persisted = await page.evaluate(() => localStorage.getItem("sdw-draft-watchlist"));
       check("draft watchlist persists across reload", !!(persisted && persisted !== "[]"), String(persisted));
+      await openSavedDraft(page);
       await page.setRequestInterception(true);
       const onReq = (req) => {
         if (req.url().includes("/api/subscribe")) {
