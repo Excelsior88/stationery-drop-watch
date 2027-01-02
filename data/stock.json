@@ -2,10 +2,10 @@
  "run_started": "2027-01-02T14:48:47+00:00",
  "run_finished": "2027-01-02T15:03:46+00:00",
  "summary": {
-  "in_stock": 1551,
+  "in_stock": 1552,
   "preorder": 18,
   "coming_soon": 6,
-  "sold_out": 2134,
+  "sold_out": 2133,
   "unknown": 91
  },
  "not_checked": [
@@ -600,15 +600,15 @@
    "label": "Weeks · Akiko Miyakoshi: Once, in Spring (English edition)",
    "type": "Weeks",
    "url": "https://www.1101.com/store/techo/en/2027/pc/detail_cover/wb27_miyakoshi/",
-   "checked_at": "2027-01-02T14:48:50+00:00",
-   "status": "sold_out",
+   "checked_at": "2027-01-02T15:18:42+00:00",
+   "status": "in_stock",
    "method": "1101 items.json",
-   "available_variants": 0,
+   "available_variants": 1,
    "total_variants": 1,
    "title": "Akiko Miyakoshi: Once, in Spring (English edition)",
    "error": null,
    "first_seen": "2026-11-15T01:02:21+00:00",
-   "status_since": "2026-12-28T02:20:44+00:00"
+   "status_since": "2027-01-02T15:18:42+00:00"
   },
   {
    "store_id": "1101",
@@ -71728,5 +71728,8 @@
    "first_seen": "2026-12-26T07:54:23+00:00",
    "status_since": "2026-12-26T07:54:23+00:00"
   }
+ ],
+ "checkpoint_shops": [
+  "1101"
  ]
 }
