@@ -148,6 +148,8 @@ jobs:
         if: success() && steps.sync.outputs.skip_publish != 'true' && inputs.test_ping != true
         run: |
           echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          # A checkpoint may advance HEAD during this same scan.
+          echo "observation_base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "started=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -314,6 +316,15 @@ jobs:
         if: github.event_name != 'push' && inputs.test_ping != true && steps.sync.outputs.skip_publish != 'true'
         continue-on-error: true
         run: python scripts/ink_tracker.py check --from-scan "$RUNNER_TEMP/ink-scan.json"
+
+      # Observe the joined scan before a held ink result is replaced by prior data.
+      - name: Report changes in retailer coverage
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.test_ping != true && steps.sync.outputs.skip_publish != 'true'
+        continue-on-error: true
+        env:
+          COVERAGE_BASE: ${{ steps.window.outputs.observation_base }}
+          INK_OUTCOME: ${{ steps.ink.outcome }}
+        run: python scripts/retailer_coverage.py "$COVERAGE_BASE" --ink-outcome "$INK_OUTCOME"
 
       # An interrupted ink run may already have written some of its output.
       # Restore the whole snapshot before reading it, including any pending changes.
