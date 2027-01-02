@@ -9,7 +9,7 @@ from urllib.parse import urlparse
 import checker
 import ink_tracker
 
-WORKERS = 10  # different shops only
+WORKERS = 14  # distinct shops. Host.get separately limits simultaneous requests.
 
 
 def pages(store, inks):
@@ -94,6 +94,7 @@ def collect(cfg, started, stage, finish_stock=None):
             if not host.robots_paused and host.delay > checker.DELAY and host.delay * pages(store, by.get(sid, [])) > 20 * 60:
                 host.pause_for_rate()
             stock = checker.check_shopify_store(store, host=host, **progress("stock"))
+        # Hand off complete stock before any ink work can delay this shop.
         if finish_stock is not None:
             stock = finish_stock(store, stock)
         if sid in by and host is not None:

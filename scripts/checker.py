@@ -29,6 +29,10 @@ ROOT = Path(__file__).resolve().parent.parent
 UA = "Mozilla/5.0 (compatible; StationeryDropWatch/0.1; Agent/StationeryDropWatch; restock tracker; +https://stationerydropwatch.com/; contact: admin@stationerydropwatch.com)"
 DELAY = 2.5          # seconds between requests to one host
 TIMEOUT = 25
+# A paced shop can sleep without taking a network slot. Keep the previous
+# ceiling across all shops, including robots reads, redirects and fallbacks.
+MAX_IN_FLIGHT = 10
+_request_slots = threading.BoundedSemaphore(MAX_IN_FLIGHT)
 # Product token in the User-Agent. A robots.txt group with this name is used
 # before the "*" group. Matching is case-insensitive and ignores a /version suffix.
 ROBOTS_TOKEN = "stationerydropwatch"
@@ -669,7 +673,8 @@ class Host:
             if wait > 0:
                 time.sleep(wait)
             try:
-                resp = self._send(url)
+                with _request_slots:
+                    resp = self._send(url)
             except (LinkOnlyHostError, PermissionError) as exc:
                 self.cache[key] = exc
                 self.last = time.monotonic()
