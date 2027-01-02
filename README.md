@@ -43,14 +43,12 @@ permitted request leaves a slot free for another shop. The official feed and
 shops with the most unique product pages start first. Each shop has one
 session, clock, retry budget and cache. Both feeds retain catalog order.
 
-For checkpoint scans, the longest mixed Shopify queue with at least 270 estimated
-pages (distinct product pages plus currency) checks up to 40 planned ink rows
-before stock, then finishes its ink rows after stock. Only one shop can do this.
-It contributes ink coverage earlier, at the cost of later stock reads at that
-shop and older readings for those inks. Other shops keep stock first. Prefixes
-only prove coverage. They cannot nominate an alert. The scan writes ink
-observations to runner temporary storage. The ink step validates and consumes them
-without a second network pass. A missing or incomplete batch fails the ink step.
+Each shop finishes stock before reading ink. On checkpoint scans its complete
+stock result is available immediately, even if the shop has a long ink queue.
+Partial results can only prove coverage. They cannot nominate an alert.
+The scan writes ink observations to runner temporary storage. The ink step
+validates and consumes them without a second network pass. A missing or
+incomplete batch fails the ink step.
 Daily discovery shares a retailer lock with the production check. The schedule,
 25-second timeout, identity and 2.5-second minimum are unchanged. Longer applicable
 Crawl-delay or numeric Request-rate intervals can slow or pause a shop.

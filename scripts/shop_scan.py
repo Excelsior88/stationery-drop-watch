@@ -10,8 +10,6 @@ import checker
 import ink_tracker
 
 WORKERS = 14  # distinct shops. Host.get separately limits simultaneous requests.
-LONG_QUEUE_PAGES = 270
-EARLY_INK_ROWS = 40
 
 
 def pages(store, inks):
@@ -63,16 +61,6 @@ def schedule(stores, by):
     return sorted(active, key=lambda s: (s["platform"] != "hobonichi", -pages(s, by.get(s["id"], []))))
 
 
-def early_ink_shop(ordered, by):
-    """At most one long mixed queue, using the same ranking as schedule()."""
-    for store in ordered:
-        sid = store["id"]
-        if (store["platform"] == "shopify" and store["products"] and by.get(sid)
-                and pages(store, by[sid]) >= LONG_QUEUE_PAGES):
-            return sid
-    return None
-
-
 def collect(cfg, started, stage, finish_stock=None):
     stage.unlink(missing_ok=True)
     try:
@@ -82,47 +70,22 @@ def collect(cfg, started, stage, finish_stock=None):
         ink_cfg, by = None, {}
     stores = cfg["stores"]
     ordered = schedule(stores, by)
-    lead = early_ink_shop(ordered, by)
     if spool := os.environ.get("SDW_SHOP_RESULTS"):
         finish_stock = checkpoint_writer(spool, stores, started, finish_stock)
         slots = {s["id"]: i for i, s in enumerate(stores)}
 
     def scan(store):
         sid = store["id"]
-        listings = by.get(sid, [])
-        inks = []
-        collections = {}
 
         def progress(section):
             # Prefixes prove coverage only. They never nominate a restock.
             if not spool:
                 return {}
             path = Path(spool) / f"{slots[sid]}.{section}"
-            def report(rows):
-                # One cumulative file per feed, even across the ink split.
-                handoff(path, started, inks + rows if section == "ink" else rows)
-
-            return {"progress": report}
-
-        def read_ink(batch):
-            # The synchronous reader finishes before we extend the prefix.
-            # Never restart a failed batch or stage a partial ink scan.
-            try:
-                rows = ink_tracker.check_shop(sid, store, batch, ink_cfg, host=host,
-                                              collection_cache=collections, **progress("ink"))
-                if len(rows) != len(batch):
-                    raise ValueError("incomplete ink batch")
-                inks.extend(rows)
-                if spool and len(inks) == len(listings):
-                    handoff(Path(spool) / f"{slots[sid]}.ink", started, inks)
-                return True
-            except Exception as exc:
-                print(f"::warning::Ink check failed for {sid} ({type(exc).__name__})")
-                return False
+            return {"progress": lambda rows: handoff(path, started, rows)}
 
         begin = time.monotonic()
-        host = None
-        ink_ok = True
+        host, inks = None, []
         if store["platform"] == "hobonichi":
             stock = checker.check_hobonichi(store)
         else:
@@ -130,13 +93,17 @@ def collect(cfg, started, stage, finish_stock=None):
             # Do not let a long shop-specific delay consume the entire job.
             if not host.robots_paused and host.delay > checker.DELAY and host.delay * pages(store, by.get(sid, [])) > 20 * 60:
                 host.pause_for_rate()
-            if spool and sid == lead and not host.robots_paused:
-                ink_ok = read_ink(listings[:EARLY_INK_ROWS])
             stock = checker.check_shopify_store(store, host=host, **progress("stock"))
+        # Hand off complete stock before any ink work can delay this shop.
         if finish_stock is not None:
             stock = finish_stock(store, stock)
-        if host is not None and ink_ok and len(inks) < len(listings):
-            read_ink(listings[len(inks):])
+        if sid in by and host is not None:
+            try:
+                inks = ink_tracker.check_shop(sid, store, by[sid], ink_cfg, host=host, **progress("ink"))
+                if spool:
+                    handoff(Path(spool) / f"{slots[sid]}.ink", started, inks)
+            except Exception as exc:
+                print(f"::warning::Ink check failed for {sid} ({type(exc).__name__})")
         print(f"Shop {sid} finished in {time.monotonic() - begin:.1f}s", flush=True)
         return sid, (stock, inks, host)
 

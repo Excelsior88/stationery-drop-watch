@@ -180,69 +180,46 @@ def ink_rows(shop, count):
                  ink_id=f"ink-{i}", hidden=i % 9 == 0) for i in range(count)]
 
 
-def test_only_longest_active_mixed_queue_gets_a_head_start():
-    a, b = store("a", 228), store("b", 230)
-    other = store("stock", 300)
-    by = {"a": ink_rows(a, 40), "b": ink_rows(b, 41)}
-    assert scan.pages(a, by["a"]) == 269
-    assert scan.early_ink_shop(scan.schedule([a], by), by) is None
-    a["products"].append(dict(a["products"][0], url=a["products"][0]["url"] + "?variant=1"))
-    assert scan.early_ink_shop(scan.schedule([a], by), by) is None
-    by["a"] = ink_rows(a, 41)
-    assert scan.pages(a, by["a"]) == 270
-    assert scan.early_ink_shop(scan.schedule([a, dict(b, link_only=True), other], by), by) == "a"
-    assert scan.early_ink_shop(scan.schedule([a, b, other], by), by) == "b"
+@pytest.mark.parametrize("count", [7, 40, 42, 53])
+def test_long_mixed_shop_completes_stock_before_ink_at_checkpoint(tmp_path, monkeypatch, count):
+    # Synthetic long queue, independent of the current catalog. At the minimum
+    # interval, moving 40 ink requests ahead of stock would miss the window.
+    from stock_checkpoint import BATCH_SECONDS, WINDOW_SECONDS
 
-
-@pytest.mark.parametrize("num_inks", [7, 40, 42, 53])
-def test_split_reuses_one_host_and_only_hands_off_cumulative_prefixes(tmp_path, monkeypatch, num_inks):
-    # Exactly 270 pages, within the allowed time at this shop's 4s interval.
-    a = store("a", 269 - num_inks)
-    by = {"a": ink_rows(a, num_inks)}
-    calls = setup_scan(monkeypatch, tmp_path, [a], by)
+    shop = store("long", 254)
+    by = {"long": ink_rows(shop, count)}
+    calls = setup_scan(monkeypatch, tmp_path, [shop], by, "User-agent: *\nAllow: /")
     monkeypatch.setenv("SDW_SHOP_RESULTS", str(tmp_path))
+    trace = calls[shop["url"]]
     stage = tmp_path / "stage"
-    saved, handoff = [], scan.handoff
+    handoffs = []
 
-    def capture(path, started, rows):
-        if path.suffix == ".ink":
-            assert [r["url"] for r in rows] == [r["url"] for r in by["a"][:len(rows)]]
-        saved.append((path.name, len(rows)))
-        handoff(path, started, rows)
-
-    def finish(shop, rows):
-        assert shop is a and len(rows) == len(a["products"])
+    def finish(s, rows):
+        assert s is shop and len(rows) == 254
+        assert json.loads((tmp_path / "0.json").read_text())["rows"] == rows
+        handoffs.append(trace[-1][0] - trace[0][0])
+        assert not (tmp_path / "0.ink").exists()
         assert not stage.exists()
-        assert len(json.loads((tmp_path / "0.ink").read_text())["rows"]) == min(num_inks, 40)
-        assert saved[-1] == ("0.json", len(a["products"]))
         return rows
 
-    monkeypatch.setattr(scan, "handoff", capture)
-    stock, hosts = scan.collect({"stores": [a]}, c.now(), stage, finish)
-    assert len(stock) == len(a["products"])
-    assert [r["url"] for r in stock] == [r["url"] for r in a["products"]]
-    assert set(hosts) == {"a"}
-    trace = calls[a["url"]]
-    ink_paths = [f"/products/ink-{i}.js" for i in range(num_inks)]
+    stock, hosts = scan.collect({"stores": [shop]}, c.now(), stage, finish)
+    assert handoffs == [(1 + len(stock)) * c.DELAY]  # Currency, then stock after robots.
+    assert handoffs[0] + BATCH_SECONDS < WINDOW_SECONDS
+    assert set(hosts) == {"long"}
+    assert len(stock) == 254
+    assert [row["url"] for row in stock] == [p["url"] for p in shop["products"]]
     assert [path for _, path in trace] == (
-        ["/robots.txt"] + ink_paths[:40] + ["/meta.json"] +
-        [f"/products/{i}.js" for i in range(len(a["products"]))] + ink_paths[40:])
-    assert all(right[0] - left[0] >= 4 for left, right in zip(trace, trace[1:]))
-    counts = [n for name, n in saved if name == "0.ink"]
-    assert counts == sorted(counts) and counts[-1] == num_inks
-    if num_inks == 53:
-        assert counts == [10, 20, 30, 40, 50, 53]
+        ["/robots.txt", "/meta.json"] + [f"/products/{i}.js" for i in range(254)]
+        + [f"/products/ink-{i}.js" for i in range(count)])
+    assert all(b[0] - a[0] >= c.DELAY for a, b in zip(trace, trace[1:]))
     actual = json.loads(stage.read_text())["rows"]
     assert actual == json.loads((tmp_path / "0.ink").read_text())["rows"]
     assert [(r["url"], r.get("hidden", False)) for r in actual] == [
-        (r["url"], r["hidden"]) for r in by["a"]]
-    before = list(trace)
-    assert ink.check(["--from-scan", str(stage)]) == 0
-    assert trace == before
+        (r["url"], r["hidden"]) for r in by["long"]]
 
 
 @pytest.mark.parametrize("failed", [False, True])
-def test_collection_cache_spans_both_ink_portions(tmp_path, monkeypatch, failed):
+def test_long_queue_reads_each_ink_collection_only_once(tmp_path, monkeypatch, failed):
     a = store("a", 230)
     by = {"a": ink_rows(a, 42)}
     setup_scan(monkeypatch, tmp_path, [a], by)
@@ -264,33 +241,30 @@ def test_collection_cache_spans_both_ink_portions(tmp_path, monkeypatch, failed)
     assert rows[0]["status"] == rows[-1]["status"] == ("unknown" if failed else "preorder")
 
 
-@pytest.mark.parametrize("failure", ["prefix", "tail", "short"])
-def test_split_failure_never_restarts_or_stages_partial_ink(tmp_path, monkeypatch, failure):
+@pytest.mark.parametrize("short", [False, True])
+def test_long_queue_ink_failure_preserves_stock_without_partial_stage(tmp_path, monkeypatch, short):
     a = store("a", 230)
     by = {"a": ink_rows(a, 42)}
     setup_scan(monkeypatch, tmp_path, [a], by)
     monkeypatch.setenv("SDW_SHOP_RESULTS", str(tmp_path))
-    batches = []
-    check = ink.check_shop
-
-    def flaky(sid, shop, listings, *args, **kwargs):
-        batches.append(len(listings))
-        if failure == "short":
-            return []
-        if failure == "prefix" or len(batches) == 2:
-            raise OSError
-        return check(sid, shop, listings, *args, **kwargs)
-
-    monkeypatch.setattr(ink, "check_shop", flaky)
     stage = tmp_path / "stage"
     stage.write_text("old")
-    stock, _ = scan.collect({"stores": [a]}, c.now(), stage)
-    assert len(stock) == 230 and all(r["status"] == "in_stock" for r in stock)
-    assert batches == ([40, 2] if failure == "tail" else [40])
-    assert not stage.exists()
+    batches = []
+
+    def fail(sid, shop, listings, *args, **kwargs):
+        batches.append(len(listings))
+        if short:
+            return []
+        raise OSError
+
+    monkeypatch.setattr(ink, "check_shop", fail)
+    rows, _ = scan.collect({"stores": [a]}, c.now(), stage)
+    assert len(rows) == 230 and all(row["status"] == "in_stock" for row in rows)
+    assert json.loads((tmp_path / "0.json").read_text())["rows"] == rows
+    assert batches == [42] and not stage.exists()
 
 
-def test_long_queue_obeys_robots_pause_before_early_ink(tmp_path, monkeypatch):
+def test_long_queue_obeys_robots_pause_for_stock_and_ink(tmp_path, monkeypatch):
     a = store("a", 230)
     calls = setup_scan(monkeypatch, tmp_path, [a], {"a": ink_rows(a, 42)},
                        "User-agent: *\nCrawl-delay: 8")

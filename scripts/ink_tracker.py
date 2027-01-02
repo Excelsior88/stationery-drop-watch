@@ -144,13 +144,10 @@ def apply_collections(status, handle, soon, pre):
     return status
 
 
-def check_shop(sid, store, listings, cfg, host=None, *, progress=None, collection_cache=None):
+def check_shop(sid, store, listings, cfg, host=None, *, progress=None):
     base = store["url"].rstrip("/")
     h = host or checker.Host(base)
-    # A split shop scan shares collection results (including failed reads)
-    # across both portions, just like the unsplit pass.
-    out = []
-    cache = {} if collection_cache is None else collection_cache
+    out, cache = [], {}
     if getattr(h, "robots_paused", False):
         for listing in listings:
             rec = dict(store_id=sid, store=store["name"], ink_id=listing["ink_id"], ink=listing["ink"], brand=listing["brand"],
