@@ -1,19 +1,6 @@
 {
- "run_at": "2027-01-01T19:07:58+00:00",
- "date": "2027-01-01",
- "finds": [
-  {
-   "id": "find-penboutique-sailor-manyo-ink-bottle-sakura-50ml",
-   "status": "pending",
-   "store_id": "penboutique",
-   "brand": "sailor",
-   "url": "https://www.penboutique.com/products/sailor-manyo-ink-bottle-sakura-50ml",
-   "title": "Sailor Manyo Ink Bottle - Sakura - 50ml",
-   "found_at": "2027-01-01T19:07:58+00:00",
-   "upcoming": null,
-   "published_at": "2026-12-31T22:47:56-05:00",
-   "baseline": false
-  }
- ],
- "note": "Ink tracker: 1 new limited ink listing found. They're being checked but stay off the site until you approve them.\n- Sailor at Pen Boutique: Sailor Manyo Ink Bottle - Sakura - 50ml https://www.penboutique.com/products/sailor-manyo-ink-bottle-sakura-50ml"
+ "run_at": "2027-01-02T17:34:30+00:00",
+ "date": "2027-01-02",
+ "finds": [],
+ "note": ""
 }
